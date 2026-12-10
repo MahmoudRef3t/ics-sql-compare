@@ -3,7 +3,7 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         Icon="app.ico"
         Title="Connect — ICS SQL COMPARE"
-        Width="900" Height="470" MinWidth="840" MinHeight="440"
+        Width="900" Height="352" MinWidth="840" MinHeight="336"
         Background="{DynamicResource Brush.Window}"
         FontFamily="{StaticResource Font.Ui}"
         WindowStartupLocation="CenterScreen"
@@ -101,7 +101,7 @@
                             <TextBlock Text="SOURCE" Style="{StaticResource Text.Label}" Margin="6,0,0,0" />
                         </StackPanel>
                         <ComboBox HorizontalAlignment="Right" Width="150" Style="{StaticResource ComboBox.Field}"
-                                  ItemsSource="{Binding Recent}" DisplayMemberPath="Caption"
+                                  ItemsSource="{Binding Recent}" DisplayMemberPath="ShortCaption"
                                   SelectionChanged="OnSourceRecentChanged" ToolTip="Fill this side from a remembered connection" />
                     </Grid>
 
@@ -207,7 +207,7 @@
                             <TextBlock Text="TARGET" Style="{StaticResource Text.Label}" Margin="6,0,0,0" />
                         </StackPanel>
                         <ComboBox HorizontalAlignment="Right" Width="150" Style="{StaticResource ComboBox.Field}"
-                                  ItemsSource="{Binding Recent}" DisplayMemberPath="Caption"
+                                  ItemsSource="{Binding Recent}" DisplayMemberPath="ShortCaption"
                                   SelectionChanged="OnTargetRecentChanged" ToolTip="Fill this side from a remembered connection" />
                     </Grid>
 

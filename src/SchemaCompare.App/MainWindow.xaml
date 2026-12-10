@@ -42,7 +42,7 @@
         <Grid.RowDefinitions>
             <RowDefinition Height="40" />
             <RowDefinition Height="*" />
-            <RowDefinition Height="26" />
+            <RowDefinition Height="Auto" />
         </Grid.RowDefinitions>
 
         <!-- ===================================================== top bar -->
@@ -644,7 +644,7 @@
                                    TextWrapping="NoWrap" ToolTip="{Binding StatusToolTip}" />
                     </Grid>
                     <TextBlock Text="{Binding StatusDetail}" FontSize="10" Margin="12,2,0,0" TextWrapping="Wrap"
-                               MaxHeight="30" TextTrimming="CharacterEllipsis"
+                               MaxHeight="72" TextTrimming="CharacterEllipsis"
                                Foreground="{DynamicResource Brush.Danger}" ToolTip="{Binding StatusToolTip}"
                                Visibility="{Binding HasStatusDetail, Converter={StaticResource BoolToVisibility}}" />
                 </StackPanel>

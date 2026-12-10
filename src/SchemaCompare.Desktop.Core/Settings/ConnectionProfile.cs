@@ -25,6 +25,17 @@ namespace SchemaCompare.Desktop.Settings
             }
         }
 
+        /// <summary>The one-line label the per-side picker shows: database and login, no server.</summary>
+        public string ShortCaption
+        {
+            get
+            {
+                string login = IntegratedSecurity ? "Windows" : (string.IsNullOrEmpty(UserName) ? "SQL" : UserName);
+                string database = string.IsNullOrEmpty(Database) ? "(no database)" : Database;
+                return database + " \u00b7 " + login;
+            }
+        }
+
         public string GetPassword(ISecretProtector protector)
         {
             if (string.IsNullOrEmpty(ProtectedPassword) || protector == null)
