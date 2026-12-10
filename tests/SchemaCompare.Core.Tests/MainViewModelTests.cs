@@ -85,12 +85,12 @@ namespace SchemaCompare.Core.Tests
         public void TogglingTheme_FlipsTheFlagTheWindowBindsTo()
         {
             MainViewModel viewModel = CreateViewModel();
-            Assert.True(viewModel.IsDarkTheme);
+            Assert.False(viewModel.IsDarkTheme); // a fresh install opens in light
 
             viewModel.ToggleThemeCommand.Execute(null);
 
-            Assert.False(viewModel.IsDarkTheme);
-            Assert.Equal("Light", viewModel.ThemeName);
+            Assert.True(viewModel.IsDarkTheme);
+            Assert.Equal("Dark", viewModel.ThemeName);
         }
 
         [Fact]

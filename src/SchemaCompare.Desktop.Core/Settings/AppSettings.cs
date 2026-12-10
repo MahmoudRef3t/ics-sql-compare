@@ -5,7 +5,8 @@ namespace SchemaCompare.Desktop.Settings
     /// <summary>Everything the app remembers between runs.</summary>
     public sealed class AppSettings
     {
-        public AppTheme Theme { get; set; } = AppTheme.Dark;
+        /// <summary>A fresh install opens in light; whatever the user picks is saved and wins.</summary>
+        public AppTheme Theme { get; set; } = AppTheme.Light;
 
         /// <summary>The accent colour, as a hex string. Kept between runs.</summary>
         public string AccentColor { get; set; } = AccentPalette.DefaultHex;

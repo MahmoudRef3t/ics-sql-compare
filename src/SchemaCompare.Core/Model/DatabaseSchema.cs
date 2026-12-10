@@ -25,6 +25,12 @@ namespace SchemaCompare.Core.Model
 
         public List<SynonymSchema> Synonyms { get; set; } = new List<SynonymSchema>();
 
+        /// <summary>
+        /// Catalog parts the server refused to answer for (an old server without sys.sequences, a
+        /// login that cannot see a view). A comparison carries on without them and says so.
+        /// </summary>
+        public List<SkippedObjectType> SkippedTypes { get; set; } = new List<SkippedObjectType>();
+
         public string DisplayName
         {
             get

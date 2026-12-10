@@ -20,6 +20,7 @@ namespace SchemaCompare.Desktop.ViewModels
         private readonly SettingsService _settings;
         private readonly ISecretProtector _protector;
         private readonly AccentService _accents;
+        private readonly ThemeService _themes;
         private string _errorMessage = string.Empty;
         private bool _isBusy;
         private string _statusText = "Pick the source and the target database.";
@@ -29,7 +30,8 @@ namespace SchemaCompare.Desktop.ViewModels
             ISecretProtector protector,
             ConnectionViewModel source,
             ConnectionViewModel target,
-            AccentService accents = null)
+            AccentService accents = null,
+            ThemeService themes = null)
         {
             if (settings == null)
             {
@@ -42,6 +44,8 @@ namespace SchemaCompare.Desktop.ViewModels
             Target = target ?? new ConnectionViewModel();
 
             _accents = accents;
+            _themes = themes;
+            ToggleThemeCommand = new RelayCommand(ToggleTheme);
             Accents = new ObservableCollection<AccentChoice>();
             foreach (AccentOption option in AccentPalette.All)
             {
@@ -81,6 +85,35 @@ namespace SchemaCompare.Desktop.ViewModels
         public AsyncRelayCommand ConnectCommand { get; private set; }
 
         public RelayCommand SwapCommand { get; private set; }
+
+        /// <summary>Day/night switch in the header; the choice is saved by the theme service.</summary>
+        public RelayCommand ToggleThemeCommand { get; private set; }
+
+        public string ProductTitle
+        {
+            get { return Core.ProductInfo.Title; }
+        }
+
+        public string ProductVersion
+        {
+            get { return Core.ProductInfo.Version; }
+        }
+
+        public bool IsDarkTheme
+        {
+            get { return _themes != null && _themes.Current == AppTheme.Dark; }
+        }
+
+        private void ToggleTheme()
+        {
+            if (_themes == null)
+            {
+                return;
+            }
+
+            _themes.Toggle();
+            OnPropertyChanged("IsDarkTheme");
+        }
 
         /// <summary>The swatches in the header, one per accent colour.</summary>
         public ObservableCollection<AccentChoice> Accents { get; private set; }

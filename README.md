@@ -1,4 +1,4 @@
-# ICS SQL COMPARE 1.3.0
+# ICS SQL COMPARE 1.3.1
 
 A Windows desktop tool that compares two SQL Server databases and writes the
 migration script that turns one into the other.
@@ -6,7 +6,7 @@ migration script that turns one into the other.
 | | |
 | --- | --- |
 | Product name | ICS SQL COMPARE |
-| Version | 1.3.0 (assembly, file and informational version) |
+| Version | 1.3.1 (assembly, file and informational version) |
 | Executable | `IcsSqlCompare.exe` |
 | Solution | `SchemaCompare.sln` (project and folder names kept) |
 
@@ -15,7 +15,30 @@ every assembly reports the same values, and `ProductInfo` in `SchemaCompare.Core
 is the one place the window title, the command line, the reports and the error
 dialog read the version from.
 
-## What is new in 1.3.0
+## What is new in 1.3.1
+
+- **A comparison no longer dies on an optional catalog object.** If the server or the login cannot
+  read `sys.sequences` (SQL Server 2012 and older have no such view), the sequence reader is skipped
+  instead of throwing. The comparison carries on with every other type, the Sequences pill is greyed
+  out and disabled, and its tooltip and the status line say what was skipped and why. The same
+  treatment covers the other optional parts of the read (synonyms, indexes, constraints, triggers).
+  Only the mandatory column read can still stop a comparison, because nothing meaningful can be
+  compared without columns.
+- **The connect strip at the top of the main window sizes to its content.** It was a fixed height
+  and the fields, the Windows-auth checkbox and the user box overlapped the card edge; it is now
+  Auto height with sensible minimums, and it stays readable at the smallest window size.
+- **Empty panels explain themselves.** After a failed or empty comparison the object list and both
+  DDL panes show a short explanation instead of sitting blank.
+- **Combo boxes and password boxes are fully themed.** The saved-connection picker and the Database
+  picker used to paint with the system light background while the text stayed light; both are now
+  explicitly templated (button chrome, chevron, popup, items, hover, selection) in light and dark,
+  and so are PasswordBox, the login toggle buttons and the Test connection buttons.
+- **Light theme is the default.** A fresh install opens light with a day/night toggle on the connect
+  screen and the main window; the choice persists.
+- **The middle and drawer rows are proportional.** The object/diff area and the script drawer share
+  the height 3:2 (drawer capped at 216 px) so nothing is clipped at 1160x700.
+
+## What was new in 1.3.0
 
 - **The object type filter bar.** A row of pills under the title bar - Tables, Views, Procedures,
   Functions, Indexes, Sequences, Synonyms - each with the number of changed objects of that type.

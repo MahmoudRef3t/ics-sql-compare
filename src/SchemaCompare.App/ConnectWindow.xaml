@@ -27,11 +27,13 @@
                     </Border>
                     <TextBlock Text="ICS SQL COMPARE" FontSize="13" FontWeight="SemiBold" Margin="8,0,0,0"
                                Foreground="{DynamicResource Brush.Text}" VerticalAlignment="Center" />
-                    <TextBlock Text="1.2" FontSize="10" Margin="6,0,0,0"
+                    <TextBlock Text="{Binding ProductVersion}" FontSize="10" Margin="6,0,0,0"
                                Foreground="{DynamicResource Brush.TextMuted}" VerticalAlignment="Center" />
                 </StackPanel>
 
                 <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+                    <Button Command="{Binding ToggleThemeCommand}" Style="{StaticResource Button.ThemeSwitch}"
+                            Margin="0,0,12,0" ToolTip="Switch between the light and dark theme" />
                     <TextBlock Text="ACCENT" Style="{StaticResource Text.Label}" VerticalAlignment="Center"
                                Margin="0,0,8,0" />
                     <ItemsControl ItemsSource="{Binding Accents}">
@@ -141,10 +143,7 @@
                                  Text="{Binding Source.UserName, UpdateSourceTrigger=PropertyChanged}" />
                         <TextBlock Grid.Column="2" Text="Pass" Style="{StaticResource Text.Muted}"
                                    VerticalAlignment="Center" HorizontalAlignment="Right" Margin="0,0,6,0" />
-                        <PasswordBox x:Name="SourcePassword" Grid.Column="3" Padding="6,4" FontSize="12"
-                                     Background="{DynamicResource Brush.Chip}"
-                                     BorderBrush="{DynamicResource Brush.BorderSoft}"
-                                     Foreground="{DynamicResource Brush.Text}"
+                        <PasswordBox x:Name="SourcePassword" Grid.Column="3" Style="{StaticResource PasswordBox.Field}"
                                      PasswordChanged="OnSourcePasswordChanged" />
                     </Grid>
 
@@ -247,10 +246,7 @@
                                  Text="{Binding Target.UserName, UpdateSourceTrigger=PropertyChanged}" />
                         <TextBlock Grid.Column="2" Text="Pass" Style="{StaticResource Text.Muted}"
                                    VerticalAlignment="Center" HorizontalAlignment="Right" Margin="0,0,6,0" />
-                        <PasswordBox x:Name="TargetPassword" Grid.Column="3" Padding="6,4" FontSize="12"
-                                     Background="{DynamicResource Brush.Chip}"
-                                     BorderBrush="{DynamicResource Brush.BorderSoft}"
-                                     Foreground="{DynamicResource Brush.Text}"
+                        <PasswordBox x:Name="TargetPassword" Grid.Column="3" Style="{StaticResource PasswordBox.Field}"
                                      PasswordChanged="OnTargetPasswordChanged" />
                     </Grid>
 

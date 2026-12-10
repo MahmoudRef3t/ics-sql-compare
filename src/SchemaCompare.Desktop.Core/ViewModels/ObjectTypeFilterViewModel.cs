@@ -13,6 +13,8 @@ namespace SchemaCompare.Desktop.ViewModels
         private readonly SchemaScope _scope;
         private readonly Action<ObjectTypeFilterViewModel> _changed;
         private int _count;
+        private bool _isAvailable = true;
+        private string _unavailableReason;
 
         public ObjectTypeFilterViewModel(SchemaObjectCategory category, SchemaScope scope, Action<ObjectTypeFilterViewModel> changed)
         {
@@ -45,6 +47,60 @@ namespace SchemaCompare.Desktop.ViewModels
                     _changed(this);
                 }
             }
+        }
+
+        /// <summary>False when the server could not answer for this type; the pill greys out.</summary>
+        public bool IsAvailable
+        {
+            get { return _isAvailable; }
+        }
+
+        public string UnavailableReason
+        {
+            get { return _unavailableReason; }
+        }
+
+        public string ToolTipText
+        {
+            get
+            {
+                return _isAvailable
+                    ? "Tick to include this object type in the comparison and the script"
+                    : "Not available on this server: " + _unavailableReason;
+            }
+        }
+
+        /// <summary>
+        /// Called after a read the server refused part of. It writes the scope directly instead of
+        /// going through IsIncluded, so the screen does not start a second comparison by itself.
+        /// </summary>
+        public void MarkUnavailable(string reason)
+        {
+            _scope[Category] = false;
+            _isAvailable = false;
+            _unavailableReason = reason;
+            _count = 0;
+            OnPropertyChanged("IsIncluded");
+            OnPropertyChanged("IsAvailable");
+            OnPropertyChanged("UnavailableReason");
+            OnPropertyChanged("ToolTipText");
+            OnPropertyChanged("Count");
+            OnPropertyChanged("HasCount");
+            OnPropertyChanged("CountText");
+        }
+
+        public void MarkAvailable()
+        {
+            if (_isAvailable && _unavailableReason == null)
+            {
+                return;
+            }
+
+            _isAvailable = true;
+            _unavailableReason = null;
+            OnPropertyChanged("IsAvailable");
+            OnPropertyChanged("UnavailableReason");
+            OnPropertyChanged("ToolTipText");
         }
 
         public int Count

@@ -40,11 +40,11 @@ namespace SchemaCompare.Core.Tests
         }
 
         [Fact]
-        public void Settings_MissingFileGivesDefaultsWithDarkTheme()
+        public void Settings_MissingFileGivesDefaultsWithLightTheme()
         {
             AppSettings loaded = new SettingsFileStore(TempSettingsPath()).Load();
 
-            Assert.Equal(AppTheme.Dark, loaded.Theme);
+            Assert.Equal(AppTheme.Light, loaded.Theme);
             Assert.Null(loaded.SourceConnectionString);
         }
 
@@ -57,7 +57,7 @@ namespace SchemaCompare.Core.Tests
 
             AppSettings loaded = new SettingsFileStore(path).Load();
 
-            Assert.Equal(AppTheme.Dark, loaded.Theme);
+            Assert.Equal(AppTheme.Light, loaded.Theme);
         }
 
         [Fact]
@@ -67,14 +67,14 @@ namespace SchemaCompare.Core.Tests
             var settings = new SettingsService(store);
             var themes = new ThemeService(settings);
 
-            Assert.Equal(AppTheme.Dark, themes.Current);
+            Assert.Equal(AppTheme.Light, themes.Current);
             themes.Toggle();
 
-            Assert.Equal(AppTheme.Light, themes.Current);
+            Assert.Equal(AppTheme.Dark, themes.Current);
 
             // A fresh service over the same store is what the next launch does.
             var reopened = new SettingsService(store);
-            Assert.Equal(AppTheme.Light, reopened.Current.Theme);
+            Assert.Equal(AppTheme.Dark, reopened.Current.Theme);
         }
 
         [Fact]
@@ -85,11 +85,12 @@ namespace SchemaCompare.Core.Tests
             int raised = 0;
             themes.ThemeChanged += delegate { raised++; };
 
-            themes.Set(AppTheme.Dark);
-            themes.Toggle();
-            themes.Toggle();
+            themes.Set(AppTheme.Light); // already light: no event
+            themes.Set(AppTheme.Dark);  // 1
+            themes.Toggle();            // 2
+            themes.Toggle();            // 3
 
-            Assert.Equal(2, raised);
+            Assert.Equal(3, raised);
         }
 
         [Fact]

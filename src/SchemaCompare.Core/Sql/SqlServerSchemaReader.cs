@@ -46,35 +46,87 @@ namespace SchemaCompare.Core.Sql
                 break;
             }
 
+            // Columns are the one thing a schema comparison cannot do without, so they are allowed
+            // to fail loudly. Everything else is optional: an old server or a narrow login costs
+            // that one object type, not the whole comparison.
             if (scope.NeedsTableStructure)
             {
                 ReadColumns(schema);
-                ReadIndexes(schema);
+                TryRead(schema, SchemaObjectCategory.Indexes, ReadIndexes);
             }
 
             if (scope.Tables)
             {
-                ReadForeignKeys(schema);
-                ReadCheckConstraints(schema);
+                TryRead(schema, SchemaObjectCategory.Tables, ReadForeignKeys);
+                TryRead(schema, SchemaObjectCategory.Tables, ReadCheckConstraints);
             }
 
             if (scope.NeedsProgrammableObjects)
             {
-                ReadProgrammableObjects(schema, scope);
-                ReadDependencies(schema);
+                TryReadProgrammable(schema, scope);
             }
 
             if (scope.Sequences)
             {
-                ReadSequences(schema);
+                TryRead(schema, SchemaObjectCategory.Sequences, ReadSequences);
             }
 
             if (scope.Synonyms)
             {
-                ReadSynonyms(schema);
+                TryRead(schema, SchemaObjectCategory.Synonyms, ReadSynonyms);
             }
 
             return schema;
+        }
+
+        private void TryRead(DatabaseSchema schema, SchemaObjectCategory category, Action<DatabaseSchema> read)
+        {
+            try
+            {
+                read(schema);
+            }
+            catch (Exception exception)
+            {
+                schema.SkippedTypes.Add(new SkippedObjectType(category, OneLine(exception)));
+            }
+        }
+
+        private void TryReadProgrammable(DatabaseSchema schema, SchemaScope scope)
+        {
+            try
+            {
+                ReadProgrammableObjects(schema, scope);
+                ReadDependencies(schema);
+            }
+            catch (Exception exception)
+            {
+                // A failure here can be one kind or all of them; blame the kinds that were asked for.
+                string reason = OneLine(exception);
+                foreach (SchemaObjectCategory category in SchemaScope.Categories())
+                {
+                    if (category == SchemaObjectCategory.Views
+                        || category == SchemaObjectCategory.Procedures
+                        || category == SchemaObjectCategory.Functions)
+                    {
+                        if (scope[category])
+                        {
+                            schema.SkippedTypes.Add(new SkippedObjectType(category, reason));
+                        }
+                    }
+                }
+            }
+        }
+
+        private static string OneLine(Exception exception)
+        {
+            string message = (exception == null ? string.Empty : exception.Message) ?? string.Empty;
+            message = message.Replace("\r", " ").Replace("\n", " ").Trim();
+            while (message.Contains("  "))
+            {
+                message = message.Replace("  ", " ");
+            }
+
+            return message.Length > 200 ? message.Substring(0, 200) + "…" : message;
         }
 
         private void ReadColumns(DatabaseSchema schema)

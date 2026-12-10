@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Diagnostics;
 using System.Linq;
+using System.Text;
 using System.Threading.Tasks;
 using SchemaCompare.Core;
 using SchemaCompare.Core.Compare;
@@ -197,6 +198,53 @@ namespace SchemaCompare.Desktop.ViewModels
             }
         }
 
+        /// <summary>True while the object list has nothing to show, so the panel can explain itself.</summary>
+        public bool IsListEmpty
+        {
+            get { return VisibleDifferences.Count == 0; }
+        }
+
+        public string ListEmptyTitle
+        {
+            get
+            {
+                if (HasStatusDetail)
+                {
+                    return "The comparison did not finish";
+                }
+
+                if (_result == null)
+                {
+                    return "Nothing compared yet";
+                }
+
+                return "No differences in the types you ticked";
+            }
+        }
+
+        public string ListEmptyText
+        {
+            get
+            {
+                if (HasStatusDetail)
+                {
+                    return StatusText + " - the full message is under the status bar.";
+                }
+
+                if (_result == null)
+                {
+                    return "Set the source and the target above, then press Compare.";
+                }
+
+                return "Every object in scope matches on both sides. Tick more types or press Reset.";
+            }
+        }
+
+        public bool IsDetailEmpty
+        {
+            get { return SelectedDifference == null; }
+        }
+
         public bool ScopeIsPartial
         {
             get
@@ -344,6 +392,7 @@ namespace SchemaCompare.Desktop.ViewModels
                 if (SetProperty(ref _selectedDifference, value))
                 {
                     ShowDetails(value);
+                    OnPropertyChanged("IsDetailEmpty");
                 }
             }
         }
@@ -453,6 +502,80 @@ namespace SchemaCompare.Desktop.ViewModels
             OnPropertyChanged("ScopeSummary");
             OnPropertyChanged("ScopeIsPartial");
             UpdateTypeCounts();
+            ApplySkippedTypes();
+            OnPropertyChanged("IsListEmpty");
+            OnPropertyChanged("ListEmptyTitle");
+            OnPropertyChanged("ListEmptyText");
+            OnPropertyChanged("IsDetailEmpty");
+        }
+
+        /// <summary>
+        /// Turns what the server refused to answer for into a greyed-out pill and one honest line in
+        /// the status bar, instead of a comparison that dies on an object type nobody asked about.
+        /// </summary>
+        private void ApplySkippedTypes()
+        {
+            foreach (ObjectTypeFilterViewModel filter in TypeFilters)
+            {
+                filter.MarkAvailable();
+            }
+
+            var skipped = new List<SkippedObjectType>();
+            CollectSkipped(_sourceSchema, skipped);
+            CollectSkipped(_targetSchema, skipped);
+            if (skipped.Count == 0)
+            {
+                return;
+            }
+
+            var seen = new List<SchemaObjectCategory>();
+            var names = new StringBuilder();
+            string firstReason = null;
+            foreach (SkippedObjectType item in skipped)
+            {
+                if (seen.Contains(item.Category))
+                {
+                    continue;
+                }
+
+                seen.Add(item.Category);
+                if (firstReason == null)
+                {
+                    firstReason = item.Reason;
+                }
+
+                foreach (ObjectTypeFilterViewModel filter in TypeFilters)
+                {
+                    if (filter.Category == item.Category)
+                    {
+                        filter.MarkUnavailable(item.Reason);
+                    }
+                }
+
+                if (names.Length > 0)
+                {
+                    names.Append(", ");
+                }
+
+                names.Append(SchemaScope.Label(item.Category).ToLowerInvariant());
+            }
+
+            StatusText = StatusText + " · skipped: " + names + " (" + firstReason + ")";
+            OnPropertyChanged("ScopeSummary");
+            OnPropertyChanged("ScopeIsPartial");
+        }
+
+        private static void CollectSkipped(DatabaseSchema schema, List<SkippedObjectType> target)
+        {
+            if (schema == null || schema.SkippedTypes == null)
+            {
+                return;
+            }
+
+            foreach (SkippedObjectType item in schema.SkippedTypes)
+            {
+                target.Add(item);
+            }
         }
 
         /// <summary>How many objects of the scope the source actually holds - the number the header shows.</summary>
@@ -606,6 +729,11 @@ namespace SchemaCompare.Desktop.ViewModels
             {
                 SelectedDifference = VisibleDifferences.Count > 0 ? VisibleDifferences[0] : null;
             }
+
+            OnPropertyChanged("IsListEmpty");
+            OnPropertyChanged("ListEmptyTitle");
+            OnPropertyChanged("ListEmptyText");
+            OnPropertyChanged("IsDetailEmpty");
         }
 
         private bool Matches(DifferenceItemViewModel item)

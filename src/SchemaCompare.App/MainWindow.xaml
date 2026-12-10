@@ -99,9 +99,9 @@
             <Grid Grid.Row="1">
                 <Grid.RowDefinitions>
                     <RowDefinition Height="Auto" />
-                    <RowDefinition Height="92" />
-                    <RowDefinition Height="*" />
-                    <RowDefinition Height="216" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="3*" MinHeight="268" />
+                    <RowDefinition Height="2*" MinHeight="150" MaxHeight="216" />
                 </Grid.RowDefinitions>
 
                 <!-- object type filter: decides what is read, listed and scripted -->
@@ -121,7 +121,8 @@
                                     <DataTemplate>
                                         <ToggleButton Style="{StaticResource Chip.Type}" Margin="0,0,6,0"
                                                       IsChecked="{Binding IsIncluded, Mode=TwoWay}"
-                                                      ToolTip="Tick to include this object type in the comparison and the script">
+                                                      IsEnabled="{Binding IsAvailable}"
+                                                      ToolTip="{Binding ToolTipText}">
                                             <StackPanel Orientation="Horizontal">
                                                 <TextBlock Text="{Binding Label}" VerticalAlignment="Center" />
                                                 <Border Style="{StaticResource Border.CountBadge}" Margin="6,0,0,0"
@@ -155,7 +156,7 @@
                 </Border>
 
                 <!-- connections -->
-                <Grid Grid.Row="1" Margin="10,8,10,0">
+                <Grid Grid.Row="1" Margin="10,8,10,0" MinHeight="96">
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="*" />
                         <ColumnDefinition Width="36" />
@@ -163,7 +164,7 @@
                         <ColumnDefinition Width="Auto" />
                     </Grid.ColumnDefinitions>
 
-                    <Border Grid.Column="0" Style="{StaticResource Glass.Panel}" Padding="11,8">
+                    <Border Grid.Column="0" Style="{StaticResource Glass.Panel}" Padding="11,9" MinHeight="94">
                         <Grid>
                             <Grid.RowDefinitions>
                                 <RowDefinition Height="Auto" />
@@ -212,7 +213,7 @@
                                    HorizontalAlignment="Center" VerticalAlignment="Center" />
                     </Border>
 
-                    <Border Grid.Column="2" Style="{StaticResource Glass.Panel}" Padding="11,8">
+                    <Border Grid.Column="2" Style="{StaticResource Glass.Panel}" Padding="11,9" MinHeight="94">
                         <Grid>
                             <Grid.RowDefinitions>
                                 <RowDefinition Height="Auto" />
@@ -317,6 +318,15 @@
                                         </DataTemplate>
                                     </ListBox.ItemTemplate>
                                 </ListBox>
+                                <Border Grid.Row="1" Background="Transparent" IsHitTestVisible="False"
+                                        Visibility="{Binding IsListEmpty, Converter={StaticResource BoolToVisibility}}">
+                                    <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" Margin="24,0">
+                                        <TextBlock Text="{Binding ListEmptyTitle}" Style="{StaticResource Text.Secondary}"
+                                                   FontWeight="SemiBold" HorizontalAlignment="Center" />
+                                        <TextBlock Text="{Binding ListEmptyText}" Style="{StaticResource Text.Muted}"
+                                                   TextWrapping="Wrap" TextAlignment="Center" MaxWidth="320" Margin="0,6,0,0" />
+                                    </StackPanel>
+                                </Border>
                             </Grid>
 
                             <Grid Visibility="{Binding IsDataTab, Converter={StaticResource BoolToVisibility}}">
@@ -364,8 +374,8 @@
                             <Grid Visibility="{Binding IsSchemaTab, Converter={StaticResource BoolToVisibility}}">
                                 <Grid.RowDefinitions>
                                     <RowDefinition Height="50" />
-                                    <RowDefinition Height="*" />
-                                    <RowDefinition Height="168" />
+                                    <RowDefinition Height="3*" MinHeight="96" />
+                                    <RowDefinition Height="2*" MinHeight="110" MaxHeight="168" />
                                 </Grid.RowDefinitions>
 
                                 <Border Grid.Row="0" Background="Transparent"
@@ -493,6 +503,17 @@
                                     </Grid>
                                 </Border>
                             </Grid>
+
+                            <Border Background="Transparent" IsHitTestVisible="False"
+                                    Visibility="{Binding IsDetailEmpty, Converter={StaticResource BoolToVisibility}}">
+                                <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" Margin="24,0">
+                                    <TextBlock Text="Nothing selected" Style="{StaticResource Text.Secondary}"
+                                               FontWeight="SemiBold" HorizontalAlignment="Center" />
+                                    <TextBlock Text="Pick an object in the list to see the source and target definitions side by side."
+                                               Style="{StaticResource Text.Muted}" TextWrapping="Wrap"
+                                               TextAlignment="Center" MaxWidth="380" Margin="0,6,0,0" />
+                                </StackPanel>
+                            </Border>
 
                             <!-- data view: same cell as the schema view, shown on the Data tab -->
                             <Grid Visibility="{Binding IsDataTab, Converter={StaticResource BoolToVisibility}}">

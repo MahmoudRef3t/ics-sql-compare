@@ -113,7 +113,7 @@ namespace SchemaCompare.Desktop.ViewModels
 
         public ConnectViewModel CreateConnectViewModel()
         {
-            return new ConnectViewModel(_settings, Protector, Source, Target, Accents);
+            return new ConnectViewModel(_settings, Protector, Source, Target, Accents, _themes);
         }
 
         // ------------------------------------------------------------ snapshots

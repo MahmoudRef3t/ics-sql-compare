@@ -60,6 +60,9 @@ namespace SchemaCompare.Desktop.ViewModels
                 ? exception.Message
                 : exception.Message + "   (full details: " + logPath + ")";
             HasStatusDetail = true;
+            OnPropertyChanged("ListEmptyTitle");
+            OnPropertyChanged("ListEmptyText");
+            OnPropertyChanged("IsListEmpty");
         }
 
         /// <summary>One readable sentence for the status line; the rest stays in the detail line.</summary>

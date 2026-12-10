@@ -251,6 +251,78 @@ namespace SchemaCompare.Core.Tests
             Assert.Contains(provider.Queries, sql => sql.Contains("sys.synonyms"));
         }
 
+        [Fact]
+        public void AServerWithoutSequencesCostsOnlyTheSequences()
+        {
+            // This is the 1.3.0 field failure: "Invalid object name 'sys.sequences'" killed the
+            // whole comparison. It must cost that one type and nothing else.
+            var provider = new FailingQueryProvider("sys.sequences");
+            DatabaseSchema schema = new SqlServerSchemaReader(provider).Read();
+
+            Assert.Single(schema.SkippedTypes);
+            Assert.Equal(SchemaObjectCategory.Sequences, schema.SkippedTypes[0].Category);
+            Assert.Contains("sys.sequences", schema.SkippedTypes[0].Reason);
+        }
+
+        [Fact]
+        public void ASkippedTypeGreysOutItsPillInsteadOfTakingTheScreenDown()
+        {
+            var provider = new FailingQueryProvider("sys.sequences");
+            var settings = new SettingsService(new InMemorySettingsStore());
+            var viewModel = new MainViewModel(new BrokenSchemaProvider(provider), settings, new ThemeService(settings));
+            viewModel.Source.Server = "SRV";
+            viewModel.Source.Database = "A";
+            viewModel.Target.Server = "SRV";
+            viewModel.Target.Database = "B";
+
+            RunCompare(viewModel);
+
+            ObjectTypeFilterViewModel sequences = Pill(viewModel, SchemaObjectCategory.Sequences);
+            Assert.False(sequences.IsAvailable);
+            Assert.False(sequences.IsIncluded);
+            Assert.Contains("sys.sequences", sequences.ToolTipText);
+            Assert.Contains("skipped", viewModel.StatusText);
+
+            // the comparison itself was not treated as a failure
+            Assert.False(viewModel.HasStatusDetail);
+            Assert.False(viewModel.IsBusy);
+        }
+
+        private sealed class BrokenSchemaProvider : ISchemaProvider
+        {
+            private readonly ISqlQueryProvider _queries;
+
+            public BrokenSchemaProvider(ISqlQueryProvider queries)
+            {
+                _queries = queries;
+            }
+
+            public DatabaseSchema Read(string connectionString, SchemaScope scope)
+            {
+                return new SqlServerSchemaReader(_queries).Read(scope);
+            }
+        }
+
+        private sealed class FailingQueryProvider : ISqlQueryProvider
+        {
+            private readonly string _failingMarker;
+
+            public FailingQueryProvider(string failingMarker)
+            {
+                _failingMarker = failingMarker;
+            }
+
+            public IReadOnlyList<IDictionary<string, object>> Query(string sql)
+            {
+                if (sql.Contains(_failingMarker))
+                {
+                    throw new InvalidOperationException("Invalid object name '" + _failingMarker + "'.");
+                }
+
+                return new List<IDictionary<string, object>>();
+            }
+        }
+
         private sealed class RecordingQueryProvider : ISqlQueryProvider
         {
             public readonly List<string> Queries = new List<string>();
