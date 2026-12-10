@@ -7,5 +7,11 @@ namespace SchemaCompare.Desktop.Schema
     {
         /// <summary>Reads the database, limited to the object types in <paramref name="scope"/>.</summary>
         DatabaseSchema Read(string connectionString, SchemaScope scope);
+
+        /// <summary>
+        /// The same read, reporting each phase as it starts ("tables", "indexes", "keys",
+        /// "programmable", "sequences", "synonyms"). The caller counts the steps.
+        /// </summary>
+        DatabaseSchema Read(string connectionString, SchemaScope scope, System.Action<string> onPhase);
     }
 }

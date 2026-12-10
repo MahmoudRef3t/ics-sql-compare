@@ -17,6 +17,11 @@ namespace SchemaCompare.Core.Tests
             {
                 return SchemaCompare.Core.Demo.DemoSchemas.Source();
             }
+
+            public DatabaseSchema Read(string connectionString, SchemaScope scope, System.Action<string> onPhase)
+            {
+                return Read(connectionString, scope);
+            }
         }
 
         private static MainViewModel CreateViewModel()

@@ -84,6 +84,11 @@ namespace SchemaCompare.Core.Tests
                 _calls++;
                 return _calls % 2 == 1 ? _source : _target;
             }
+
+            public DatabaseSchema Read(string connectionString, SchemaScope scope, System.Action<string> onPhase)
+            {
+                return Read(connectionString, scope);
+            }
         }
 
         private static MainViewModel CreateViewModel(RecordingProvider provider)
@@ -300,6 +305,11 @@ namespace SchemaCompare.Core.Tests
             public DatabaseSchema Read(string connectionString, SchemaScope scope)
             {
                 return new SqlServerSchemaReader(_queries).Read(scope);
+            }
+
+            public DatabaseSchema Read(string connectionString, SchemaScope scope, System.Action<string> onPhase)
+            {
+                return new SqlServerSchemaReader(_queries).Read(scope, onPhase);
             }
         }
 

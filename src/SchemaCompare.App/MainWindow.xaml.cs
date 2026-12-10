@@ -119,14 +119,8 @@ namespace SchemaCompare.App
                 return;
             }
 
-            string warning = "Run " + apply.StatementCount + " statement(s) on " + apply.TargetLabel + "?"
-                + Environment.NewLine + Environment.NewLine
-                + (apply.DestructiveCount > 0
-                    ? apply.DestructiveCount + " of them are destructive (they drop objects)." + Environment.NewLine + Environment.NewLine
-                    : string.Empty)
-                + "Everything runs inside one transaction. If a statement fails, the whole script is rolled back.";
-
-            if (MessageBox.Show(this, warning, "Apply to target", MessageBoxButton.OKCancel, MessageBoxImage.Warning) != MessageBoxResult.OK)
+            var confirm = new ConfirmApplyWindow(apply) { Owner = this };
+            if (confirm.ShowDialog() != true)
             {
                 return;
             }
@@ -177,6 +171,25 @@ namespace SchemaCompare.App
             if (dialog.ShowDialog(this) == true)
             {
                 viewModel.ExportReport(dialog.FileName, true);
+            }
+        }
+
+        /// <summary>Fills the picker from the server itself the moment the list opens.</summary>
+        private void OnSourceDatabasePickerOpened(object sender, RoutedEventArgs e)
+        {
+            MainViewModel viewModel = ViewModel;
+            if (viewModel != null && viewModel.LoadSourceDatabasesCommand.CanExecute(null))
+            {
+                viewModel.LoadSourceDatabasesCommand.Execute(null);
+            }
+        }
+
+        private void OnTargetDatabasePickerOpened(object sender, RoutedEventArgs e)
+        {
+            MainViewModel viewModel = ViewModel;
+            if (viewModel != null && viewModel.LoadTargetDatabasesCommand.CanExecute(null))
+            {
+                viewModel.LoadTargetDatabasesCommand.Execute(null);
             }
         }
 

@@ -43,9 +43,16 @@ namespace SchemaCompare.Desktop.ViewModels
                 if (SetProperty(ref _database, value))
                 {
                     OnPropertyChanged("DisplayName");
+                    OnPropertyChanged("DatabaseCaption");
                     OnPropertyChanged("IsConfigured");
                 }
             }
+        }
+
+        /// <summary>What the database picker shows: the name, or a plain invitation.</summary>
+        public string DatabaseCaption
+        {
+            get { return string.IsNullOrWhiteSpace(_database) ? "(pick a database)" : _database; }
         }
 
         public bool IntegratedSecurity

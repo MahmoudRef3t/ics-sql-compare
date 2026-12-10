@@ -76,12 +76,14 @@ namespace SchemaCompare.Desktop.ViewModels
 
             Source = new ConnectionViewModel();
             Target = new ConnectionViewModel();
+            InitializeGroups();
             Differences = new ObservableCollection<DifferenceItemViewModel>();
             VisibleDifferences = new ObservableCollection<DifferenceItemViewModel>();
             Details = new ObservableCollection<ChangeRowViewModel>();
             Statements = new ObservableCollection<ScriptItemViewModel>();
 
             CompareCommand = new AsyncRelayCommand(CompareAsync, CanCompare);
+            InitializeProgress();
             ToggleThemeCommand = new RelayCommand(ToggleTheme);
             InitializeWorkspace(protector);
             InitializeData(dataProvider);
@@ -433,13 +435,18 @@ namespace SchemaCompare.Desktop.ViewModels
                     return;
                 }
 
-                DatabaseSchema source = await Task.Run(() => _provider.Read(sourceConnection, scope));
-                DatabaseSchema target = await Task.Run(() => _provider.Read(targetConnection, scope));
+                BeginProgress(scope);
+                DatabaseSchema source = await Task.Run(() => _provider.Read(sourceConnection, scope, phase => ReportPhase(0, phase)));
+                CompleteCurrentStep();
+                DatabaseSchema target = await Task.Run(() => _provider.Read(targetConnection, scope, phase => ReportPhase(1, phase)));
+                CompleteCurrentStep();
                 _readScope = scope;
                 stopwatch.Stop();
 
                 PersistConnections();
                 ApplySchemas(source, target, stopwatch.Elapsed);
+                CompleteStep("Compare and build the script");
+                IsCompareStale = false;
             }
             catch (Exception exception)
             {
@@ -447,6 +454,7 @@ namespace SchemaCompare.Desktop.ViewModels
             }
             finally
             {
+                EndProgress();
                 IsBusy = false;
                 CompareCommand.RaiseCanExecuteChanged();
             }
@@ -503,6 +511,7 @@ namespace SchemaCompare.Desktop.ViewModels
             OnPropertyChanged("ScopeIsPartial");
             UpdateTypeCounts();
             ApplySkippedTypes();
+            ApplyGroupCollapse();
             OnPropertyChanged("IsListEmpty");
             OnPropertyChanged("ListEmptyTitle");
             OnPropertyChanged("ListEmptyText");
@@ -916,6 +925,8 @@ namespace SchemaCompare.Desktop.ViewModels
             {
                 CompareCommand.RaiseCanExecuteChanged();
             }
+
+            MarkStaleIfNeeded(e.PropertyName);
         }
 
         private void LoadSavedConnections()

@@ -14,11 +14,17 @@ namespace SchemaCompare.Data.SqlServer
 
         public static DatabaseSchema ReadSchema(string connectionString, SchemaScope scope)
         {
+            return ReadSchema(connectionString, scope, null);
+        }
+
+        public static DatabaseSchema ReadSchema(string connectionString, SchemaScope scope, Action<string> onPhase)
+        {
             using (var provider = new SqlConnectionQueryProvider(connectionString))
             {
-                return new SqlServerSchemaReader(provider).Read(scope);
+                return new SqlServerSchemaReader(provider).Read(scope, onPhase);
             }
         }
+
 
         /// <summary>Cheap connectivity check used by the connection dialog's "Test" button.</summary>
         public static bool CanConnect(string connectionString, out string error)

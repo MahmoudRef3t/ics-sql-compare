@@ -8,7 +8,7 @@ namespace SchemaCompare.Core
     {
         public const string Name = "ICS SQL COMPARE";
 
-        public const string Version = "1.3.2";
+        public const string Version = "1.4.0";
 
         public static string Title
         {

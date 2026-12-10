@@ -35,6 +35,15 @@ namespace SchemaCompare.Core.Sql
         /// </summary>
         public DatabaseSchema Read(SchemaScope scope)
         {
+            return Read(scope, null);
+        }
+
+        /// <summary>
+        /// Same read, but it tells the caller which phase it is starting. The phases are fixed and
+        /// known before the first query runs, which is what makes a step-based progress honest.
+        /// </summary>
+        public DatabaseSchema Read(SchemaScope scope, Action<string> onPhase)
+        {
             scope = scope ?? SchemaScope.All();
             var schema = new DatabaseSchema { CapturedAtUtc = DateTime.UtcNow };
 
@@ -51,32 +60,46 @@ namespace SchemaCompare.Core.Sql
             // that one object type, not the whole comparison.
             if (scope.NeedsTableStructure)
             {
+                Report(onPhase, "tables");
                 ReadColumns(schema);
+                Report(onPhase, "indexes");
                 TryRead(schema, SchemaObjectCategory.Indexes, ReadIndexes);
             }
 
             if (scope.Tables)
             {
+                Report(onPhase, "keys");
                 TryRead(schema, SchemaObjectCategory.Tables, ReadForeignKeys);
                 TryRead(schema, SchemaObjectCategory.Tables, ReadCheckConstraints);
             }
 
             if (scope.NeedsProgrammableObjects)
             {
+                Report(onPhase, "programmable");
                 TryReadProgrammable(schema, scope);
             }
 
             if (scope.Sequences)
             {
+                Report(onPhase, "sequences");
                 TryRead(schema, SchemaObjectCategory.Sequences, ReadSequences);
             }
 
             if (scope.Synonyms)
             {
+                Report(onPhase, "synonyms");
                 TryRead(schema, SchemaObjectCategory.Synonyms, ReadSynonyms);
             }
 
             return schema;
+        }
+
+        private static void Report(Action<string> onPhase, string phase)
+        {
+            if (onPhase != null)
+            {
+                onPhase(phase);
+            }
         }
 
         private void TryRead(DatabaseSchema schema, SchemaObjectCategory category, Action<DatabaseSchema> read)

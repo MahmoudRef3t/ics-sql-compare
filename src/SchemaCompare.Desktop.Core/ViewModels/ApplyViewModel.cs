@@ -54,6 +54,17 @@ namespace SchemaCompare.Desktop.ViewModels
             _takeBackup = settings == null || settings.Current.TakeBackupBeforeApply;
             _backupFolder = settings == null ? null : settings.Current.BackupFolder;
 
+            var preview = new List<string>();
+            for (int index = 0; index < _statements.Count && index < 5; index++)
+            {
+                preview.Add(_statements[index].Description);
+            }
+
+            PreviewLines = preview;
+            PreviewMoreText = _statements.Count > preview.Count
+                ? "+ " + (_statements.Count - preview.Count) + " more statement(s)"
+                : string.Empty;
+
             Log = new ObservableCollection<ApplyLogEntry>();
             StartCommand = new AsyncRelayCommand(StartAsync, CanStart);
             CloseCommand = new RelayCommand(delegate { }, () => !IsBusy);
@@ -64,6 +75,21 @@ namespace SchemaCompare.Desktop.ViewModels
         public int StatementCount
         {
             get { return _statements.FindAll(statement => statement.IsSelected && !statement.IsManual).Count; }
+        }
+
+        /// <summary>The first few statements, in plain words, for the confirmation dialog.</summary>
+        public IList<string> PreviewLines { get; private set; }
+
+        public string PreviewMoreText { get; private set; }
+
+        public string DestructiveNote
+        {
+            get
+            {
+                return DestructiveCount == 0
+                    ? "Nothing here drops an object."
+                    : DestructiveCount + " of these drop objects and cannot be undone by re-running the comparison.";
+            }
         }
 
         public int DestructiveCount

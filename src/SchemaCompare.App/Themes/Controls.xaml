@@ -5,6 +5,7 @@
     <app:InverseBooleanToVisibilityConverter x:Key="InverseBoolToVisibility" />
     <app:EmptyTextToVisibilityConverter x:Key="EmptyTextToVisibility" />
     <BooleanToVisibilityConverter x:Key="BoolToVisibility" />
+    <app:GroupChevronConverter x:Key="GroupChevron" />
 
     <FontFamily x:Key="Font.Ui">Segoe UI</FontFamily>
     <FontFamily x:Key="Font.Mono">Consolas</FontFamily>
@@ -469,38 +470,46 @@
     </Style>
 
     <!-- ========================================================== lists -->
+    <Style x:Key="List.Row" TargetType="ListBoxItem">
+        <Setter Property="Padding" Value="0" />
+        <Setter Property="Margin" Value="0,1,0,1" />
+        <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ListBoxItem">
+                    <Border x:Name="Chrome" Background="Transparent" BorderBrush="Transparent"
+                            BorderThickness="1" CornerRadius="7" Padding="8,5">
+                        <ContentPresenter />
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="Chrome" Property="Background" Value="{DynamicResource Brush.Chip}" />
+                        </Trigger>
+                        <Trigger Property="IsSelected" Value="True">
+                            <Setter TargetName="Chrome" Property="Background" Value="{DynamicResource Brush.ItemSelected}" />
+                            <Setter TargetName="Chrome" Property="BorderBrush" Value="{DynamicResource Brush.ItemSelectedBorder}" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- A row that can be folded away with its section: the container collapses completely, so a
+         collapsed group leaves no empty rows behind, only its header. -->
+    <Style x:Key="List.Row.Foldable" TargetType="ListBoxItem" BasedOn="{StaticResource List.Row}">
+        <Style.Triggers>
+            <DataTrigger Binding="{Binding IsGroupCollapsed}" Value="True">
+                <Setter Property="Visibility" Value="Collapsed" />
+            </DataTrigger>
+        </Style.Triggers>
+    </Style>
+
     <Style x:Key="List.Plain" TargetType="ListBox">
         <Setter Property="Background" Value="Transparent" />
         <Setter Property="BorderThickness" Value="0" />
         <Setter Property="ScrollViewer.HorizontalScrollBarVisibility" Value="Disabled" />
-        <Setter Property="ItemContainerStyle">
-            <Setter.Value>
-                <Style TargetType="ListBoxItem">
-                    <Setter Property="Padding" Value="0" />
-                    <Setter Property="Margin" Value="0,1,0,1" />
-                    <Setter Property="HorizontalContentAlignment" Value="Stretch" />
-                    <Setter Property="Template">
-                        <Setter.Value>
-                            <ControlTemplate TargetType="ListBoxItem">
-                                <Border x:Name="Chrome" Background="Transparent" BorderBrush="Transparent"
-                                        BorderThickness="1" CornerRadius="7" Padding="8,5">
-                                    <ContentPresenter />
-                                </Border>
-                                <ControlTemplate.Triggers>
-                                    <Trigger Property="IsMouseOver" Value="True">
-                                        <Setter TargetName="Chrome" Property="Background" Value="{DynamicResource Brush.Chip}" />
-                                    </Trigger>
-                                    <Trigger Property="IsSelected" Value="True">
-                                        <Setter TargetName="Chrome" Property="Background" Value="{DynamicResource Brush.ItemSelected}" />
-                                        <Setter TargetName="Chrome" Property="BorderBrush" Value="{DynamicResource Brush.ItemSelectedBorder}" />
-                                    </Trigger>
-                                </ControlTemplate.Triggers>
-                            </ControlTemplate>
-                        </Setter.Value>
-                    </Setter>
-                </Style>
-            </Setter.Value>
-        </Setter>
+        <Setter Property="ItemContainerStyle" Value="{StaticResource List.Row}" />
     </Style>
 
     <Style x:Key="List.Script" TargetType="ListBox" BasedOn="{StaticResource List.Plain}" />
@@ -533,11 +542,29 @@
     </Style>
 
     <Style x:Key="Border.CountBadge" TargetType="Border">
-        <Setter Property="Background" Value="{DynamicResource Brush.Glass.Badge}" />
+        <Setter Property="Background" Value="{DynamicResource Brush.Chip}" />
         <Setter Property="CornerRadius" Value="8" />
         <Setter Property="Padding" Value="5,0" />
         <Setter Property="MinWidth" Value="17" />
         <Setter Property="VerticalAlignment" Value="Center" />
+        <Style.Triggers>
+            <DataTrigger Binding="{Binding IsChecked, RelativeSource={RelativeSource AncestorType=ToggleButton}}" Value="True">
+                <Setter Property="Background" Value="#4DFFFFFF" />
+            </DataTrigger>
+        </Style.Triggers>
+    </Style>
+
+    <Style x:Key="Badge.Count.Text" TargetType="TextBlock">
+        <Setter Property="FontSize" Value="9" />
+        <Setter Property="FontWeight" Value="Bold" />
+        <Setter Property="Foreground" Value="{DynamicResource Brush.Text}" />
+        <Setter Property="HorizontalAlignment" Value="Center" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+        <Style.Triggers>
+            <DataTrigger Binding="{Binding IsChecked, RelativeSource={RelativeSource AncestorType=ToggleButton}}" Value="True">
+                <Setter Property="Foreground" Value="#FFFFFF" />
+            </DataTrigger>
+        </Style.Triggers>
     </Style>
 
     <!-- ================================================ raised surfaces -->
@@ -620,4 +647,48 @@
     </Style>
 
 
+
+    <!-- the database name is the control you touch most, so it reads as a control, not a text box -->
+    <Style x:Key="Db.Picker" TargetType="ToggleButton">
+        <Setter Property="Background" Value="{DynamicResource Brush.Chip}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource Brush.BorderSoft}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="Padding" Value="8,4" />
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="Focusable" Value="False" />
+        <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ToggleButton">
+                    <Border x:Name="Chrome" CornerRadius="8" Background="{TemplateBinding Background}"
+                            BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}"
+                            Padding="{TemplateBinding Padding}">
+                        <ContentPresenter VerticalAlignment="Center" />
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="Chrome" Property="BorderBrush" Value="{DynamicResource Brush.Accent}" />
+                        </Trigger>
+                        <Trigger Property="IsChecked" Value="True">
+                            <Setter TargetName="Chrome" Property="BorderBrush" Value="{DynamicResource Brush.Accent}" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style x:Key="Db.Name" TargetType="TextBlock">
+        <Setter Property="FontSize" Value="15" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+        <Setter Property="Foreground" Value="{DynamicResource Brush.Text}" />
+    </Style>
+
+    <Style x:Key="Db.Caret" TargetType="TextBlock">
+        <Setter Property="FontSize" Value="9" />
+        <Setter Property="Margin" Value="8,0,0,0" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+        <Setter Property="Foreground" Value="{DynamicResource Brush.TextMuted}" />
+    </Style>
 </ResourceDictionary>

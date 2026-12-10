@@ -15,6 +15,27 @@ every assembly reports the same values, and `ProductInfo` in `SchemaCompare.Core
 is the one place the window title, the command line, the reports and the error
 dialog read the version from.
 
+## What is new in 1.4.0
+
+- **The connect header no longer collides.** The theme switch used to sit on top of the ACCENT
+  label. The brand and the accent cluster are now two columns of one grid, so they cannot overlap
+  at any window width.
+- **The saved-connection list shows the name you gave it.** The dropdown was bound to the type name;
+  it now shows the saved connection's own short caption.
+- **The count badges are visible in the light theme.** They were drawn in a colour that matched the
+  card behind them. They now use the theme's own badge colours, including when a filter is on.
+- **The object list is grouped by type**, with a header per type and its count. Click a header to
+  fold that type away; folded types stay folded while you type in the search box or change a filter.
+- **The source/target bar is now about switching databases.** The database name is the big control
+  on each side: click it and pick from the databases that actually exist on that server. The Compare
+  button is larger, shows the last comparison summary and the F5 hint, and turns into "Compare again"
+  when you change a database after comparing.
+- **A real progress screen.** The card counts planned steps (two database reads of known phases plus
+  the compare) and shows a percentage from that count, not a guess.
+- **The apply confirmation is part of the app.** It replaces the Windows message box: it names the
+  target, lists the first statements in plain words, says how many are destructive and what the
+  rollback promise is, and its button reads "Apply N statements".
+
 ## What is new in 1.3.2
 
 - **The app opens again.** 1.3.1 threw XamlParseException on launch, before the connect screen was

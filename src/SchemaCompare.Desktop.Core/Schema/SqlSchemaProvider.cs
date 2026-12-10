@@ -9,5 +9,10 @@ namespace SchemaCompare.Desktop.Schema
         {
             return SqlServerSchemaSource.ReadSchema(connectionString, scope);
         }
+
+        public DatabaseSchema Read(string connectionString, SchemaScope scope, System.Action<string> onPhase)
+        {
+            return SqlServerSchemaSource.ReadSchema(connectionString, scope, onPhase);
+        }
     }
 }
