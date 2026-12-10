@@ -10,6 +10,7 @@ using SchemaCompare.Core.Model;
 using SchemaCompare.Core.Script;
 using SchemaCompare.Desktop.Mvvm;
 using SchemaCompare.Desktop.Schema;
+using SchemaCompare.Desktop.Security;
 using SchemaCompare.Desktop.Settings;
 
 namespace SchemaCompare.Desktop.ViewModels
@@ -39,7 +40,12 @@ namespace SchemaCompare.Desktop.ViewModels
         private int _selectedStatementCount;
         private DifferenceFilter _filter = DifferenceFilter.All;
 
-        public MainViewModel(ISchemaProvider provider, SettingsService settings, ThemeService themes, IDataProvider dataProvider = null)
+        public MainViewModel(
+            ISchemaProvider provider,
+            SettingsService settings,
+            ThemeService themes,
+            IDataProvider dataProvider = null,
+            ISecretProtector protector = null)
         {
             if (provider == null)
             {
@@ -69,6 +75,7 @@ namespace SchemaCompare.Desktop.ViewModels
 
             CompareCommand = new AsyncRelayCommand(CompareAsync, CanCompare);
             ToggleThemeCommand = new RelayCommand(ToggleTheme);
+            InitializeWorkspace(protector);
             InitializeData(dataProvider);
             ExportScriptCommand = new RelayCommand(RequestExport, () => HasActiveStatements);
             SelectAllStatementsCommand = new RelayCommand(() => SetAllStatements(true), () => HasActiveStatements);
@@ -80,6 +87,10 @@ namespace SchemaCompare.Desktop.ViewModels
 
             Source.PropertyChanged += OnConnectionChanged;
             Target.PropertyChanged += OnConnectionChanged;
+
+            // The label must follow whatever was actually applied, so it is driven by the theme
+            // service rather than by the click that changed it.
+            _themes.ThemeChanged += OnThemeChanged;
             LoadSavedConnections();
         }
 
@@ -319,6 +330,7 @@ namespace SchemaCompare.Desktop.ViewModels
             OnPropertyChanged("TargetOnlyCount");
             OnPropertyChanged("ModifiedCount");
             ResetData();
+            RecordSchemaHistory();
         }
 
         private void SetFilter(DifferenceFilter filter)
@@ -487,6 +499,10 @@ namespace SchemaCompare.Desktop.ViewModels
         private void ToggleTheme()
         {
             _themes.Toggle();
+        }
+
+        private void OnThemeChanged(object sender, EventArgs e)
+        {
             OnPropertyChanged("ThemeName");
             OnPropertyChanged("IsDarkTheme");
             StatusText = "Theme: " + ThemeName;

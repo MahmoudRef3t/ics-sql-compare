@@ -68,6 +68,16 @@ namespace SchemaCompare.Core.Script
             {
                 builder.AppendLine();
                 builder.AppendLine("-- [" + statement.Order + "] " + statement.Description + (statement.IsDestructive ? "   (DESTRUCTIVE)" : string.Empty));
+
+                // SQL Server stores a module's text from the first comment in its batch, so a header
+                // comment written above a CREATE PROCEDURE would end up inside the module body and
+                // show up as a difference on the next comparison. Modules therefore start their own
+                // batch, after the comment.
+                if (statement.Phase == ExecutionPhase.CreateOrAlterProgrammableObjects && options.IncludeGoBatches)
+                {
+                    AppendGo(builder, options);
+                }
+
                 builder.AppendLine(statement.Sql);
                 AppendGo(builder, options);
             }

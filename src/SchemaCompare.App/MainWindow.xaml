@@ -2,7 +2,7 @@
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:cmp="clr-namespace:SchemaCompare.Core.Compare;assembly=SchemaCompare.Core"
-        Title="ICS SQL COMPARE 1.0"
+        Title="ICS SQL COMPARE 1.1"
         Width="1280" Height="820" MinWidth="1120" MinHeight="680"
         Background="{DynamicResource Brush.Window}"
         FontFamily="{StaticResource Font.Ui}"
@@ -62,10 +62,10 @@
                     <RadioButton Style="{StaticResource Tab.Item}" Content="Data" GroupName="MainTab" Margin="2,0,0,0"
                                  IsChecked="{Binding IsDataTab, Mode=OneWay}"
                                  Command="{Binding ShowDataTabCommand}" />
-                    <TextBlock Text="Snapshots" FontSize="11.5" Foreground="{DynamicResource Brush.TextSecondary}"
-                               Margin="12,0,0,0" VerticalAlignment="Center" />
-                    <TextBlock Text="History" FontSize="11.5" Foreground="{DynamicResource Brush.TextSecondary}"
-                               Margin="12,0,0,0" VerticalAlignment="Center" />
+                    <Button Content="Snapshots" Style="{StaticResource Button.Ghost}" Margin="10,0,0,0"
+                            Click="OnSnapshots" ToolTip="Save the current schema and compare against it later" />
+                    <Button Content="History" Style="{StaticResource Button.Ghost}" Margin="2,0,0,0"
+                            Click="OnHistory" ToolTip="Every comparison and apply, newest first" />
                 </StackPanel>
 
                 <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
@@ -78,6 +78,10 @@
                             ToolTip="Compare the rows of every table that exists on both sides" />
                     <Button Content="Export .sql" Command="{Binding ExportScriptCommand}"
                             Style="{StaticResource Button.Base}" Margin="6,0,0,0" />
+                    <Button Content="Report" Style="{StaticResource Button.Base}" Margin="6,0,0,0"
+                            Click="OnReport" ToolTip="Save an HTML or Excel (CSV) report" />
+                    <Button Content="Connections…" Style="{StaticResource Button.Base}" Margin="6,0,0,0"
+                            Click="OnConnections" ToolTip="Choose the two databases" />
                 </StackPanel>
             </Grid>
         </Border>
@@ -332,7 +336,7 @@
                         <Grid.RowDefinitions>
                             <RowDefinition Height="52" />
                             <RowDefinition Height="*" />
-                            <RowDefinition Height="150" />
+                            <RowDefinition Height="176" />
                         </Grid.RowDefinitions>
 
                         <Border Grid.Row="0" Background="{DynamicResource Brush.Surface}"
@@ -397,38 +401,57 @@
                             <Grid>
                                 <Grid.RowDefinitions>
                                     <RowDefinition Height="26" />
+                                    <RowDefinition Height="20" />
                                     <RowDefinition Height="*" />
                                 </Grid.RowDefinitions>
                                 <Border Style="{StaticResource Border.PaneHeader}">
                                     <TextBlock Text="Changes on the selected object" Style="{StaticResource Text.Label}"
                                                VerticalAlignment="Center" />
                                 </Border>
-                                <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+                                <Grid Grid.Row="1" Margin="10,0,10,0">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="18" />
+                                        <ColumnDefinition Width="160" />
+                                        <ColumnDefinition Width="110" />
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="66" />
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock Grid.Column="1" Text="NAME" Style="{StaticResource Text.Label}" FontSize="9" VerticalAlignment="Center" />
+                                    <TextBlock Grid.Column="2" Text="PROPERTY" Style="{StaticResource Text.Label}" FontSize="9" VerticalAlignment="Center" />
+                                    <TextBlock Grid.Column="3" Text="SOURCE" Style="{StaticResource Text.Label}" FontSize="9" VerticalAlignment="Center" />
+                                    <TextBlock Grid.Column="4" Text="TARGET" Style="{StaticResource Text.Label}" FontSize="9" VerticalAlignment="Center" />
+                                    <TextBlock Grid.Column="5" Text="ACTION" Style="{StaticResource Text.Label}" FontSize="9" VerticalAlignment="Center" />
+                                </Grid>
+                                <ScrollViewer Grid.Row="2" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
                                     <ItemsControl ItemsSource="{Binding Details}" Margin="10,4">
                                         <ItemsControl.ItemTemplate>
                                             <DataTemplate>
                                                 <Grid Height="22">
                                                     <Grid.ColumnDefinitions>
-                                                        <ColumnDefinition Width="20" />
-                                                        <ColumnDefinition Width="180" />
-                                                        <ColumnDefinition Width="120" />
+                                                        <ColumnDefinition Width="18" />
+                                                        <ColumnDefinition Width="160" />
+                                                        <ColumnDefinition Width="110" />
                                                         <ColumnDefinition Width="*" />
                                                         <ColumnDefinition Width="*" />
-                                                        <ColumnDefinition Width="72" />
+                                                        <ColumnDefinition Width="66" />
                                                     </Grid.ColumnDefinitions>
                                                     <TextBlock Text="{Binding Glyph}" Style="{StaticResource Text.Mono}"
                                                                Foreground="{DynamicResource Brush.Warning}" />
-                                                    <TextBlock Grid.Column="1" Text="{Binding Name}"
+                                                    <TextBlock Grid.Column="1" Text="{Binding Name}" TextTrimming="CharacterEllipsis"
+                                                               ToolTip="{Binding Name}"
                                                                Style="{StaticResource Text.Mono}" FontSize="10.5" />
-                                                    <TextBlock Grid.Column="2" Text="{Binding Property}"
+                                                    <TextBlock Grid.Column="2" Text="{Binding Property}" TextTrimming="CharacterEllipsis"
                                                                Style="{StaticResource Text.Muted}" />
-                                                    <TextBlock Grid.Column="3" Text="{Binding SourceValue}"
+                                                    <TextBlock Grid.Column="3" Text="{Binding SourceValue}" TextTrimming="CharacterEllipsis"
+                                                               ToolTip="{Binding SourceValue}"
                                                                Style="{StaticResource Text.Mono}" FontSize="10.5"
                                                                Foreground="{DynamicResource Brush.TextSecondary}" />
-                                                    <TextBlock Grid.Column="4" Text="{Binding TargetValue}"
+                                                    <TextBlock Grid.Column="4" Text="{Binding TargetValue}" TextTrimming="CharacterEllipsis"
+                                                               ToolTip="{Binding TargetValue}"
                                                                Style="{StaticResource Text.Mono}" FontSize="10.5"
                                                                Foreground="{DynamicResource Brush.TextMuted}" />
-                                                    <TextBlock Grid.Column="5" Text="{Binding Action}"
+                                                    <TextBlock Grid.Column="5" Text="{Binding Action}" TextTrimming="CharacterEllipsis"
                                                                Style="{StaticResource Text.Muted}" FontWeight="SemiBold" />
                                                 </Grid>
                                             </DataTemplate>
@@ -554,8 +577,8 @@
                                     <Button Content="&#x2913; .sql" Style="{StaticResource Button.Base}" Margin="6,0,0,0"
                                             Command="{Binding ExportScriptCommand}" />
                                     <Button Content="Apply to target" Style="{StaticResource Button.Apply}" Margin="6,0,0,0"
-                                            IsEnabled="False"
-                                            ToolTip="Locked in this build: executing against a real database is not wired yet" />
+                                            Click="OnApply"
+                                            ToolTip="Run the ticked statements on the target inside one transaction" />
                                 </StackPanel>
                             </Grid>
                         </Border>
@@ -589,7 +612,7 @@
                         <Border Grid.Row="2" Background="{DynamicResource Brush.WarnBackground}" Padding="10,0">
                             <TextBlock Style="{StaticResource Text.Muted}" VerticalAlignment="Center"
                                        Foreground="{DynamicResource Brush.WarnText}"
-                                       Text="Preview build: nothing runs by itself. Apply to target stays locked until the execute step is wired and confirmed." />
+                                       Text="Nothing runs by itself: Apply to target asks first, takes a backup, runs inside one transaction and rolls everything back if a statement fails." />
                         </Border>
                     </Grid>
                 </Border>

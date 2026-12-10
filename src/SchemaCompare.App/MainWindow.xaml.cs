@@ -1,3 +1,4 @@
+using System;
 using System.ComponentModel;
 using System.Windows;
 using System.Windows.Controls;
@@ -58,9 +59,14 @@ namespace SchemaCompare.App
             base.OnClosing(e);
         }
 
-        private void OnExportRequested(object sender, System.EventArgs e)
+        private MainViewModel ViewModel
         {
-            var viewModel = DataContext as MainViewModel;
+            get { return DataContext as MainViewModel; }
+        }
+
+        private void OnExportRequested(object sender, EventArgs e)
+        {
+            MainViewModel viewModel = ViewModel;
             if (viewModel == null)
             {
                 return;
@@ -81,9 +87,105 @@ namespace SchemaCompare.App
             }
         }
 
+        private void OnConnections(object sender, RoutedEventArgs e)
+        {
+            MainViewModel viewModel = ViewModel;
+            if (viewModel == null)
+            {
+                return;
+            }
+
+            var window = new ConnectWindow(viewModel.CreateConnectViewModel()) { Owner = this };
+            bool? result = window.ShowDialog();
+            if (result == true)
+            {
+                viewModel.CompareCommand.Execute(null);
+            }
+            else if (window.DemoRequested)
+            {
+                viewModel.LoadDemo();
+            }
+        }
+
+        private void OnApply(object sender, RoutedEventArgs e)
+        {
+            MainViewModel viewModel = ViewModel;
+            if (viewModel == null)
+            {
+                return;
+            }
+
+            ApplyViewModel apply = viewModel.CreateApplyViewModel();
+            if (apply.StatementCount == 0)
+            {
+                MessageBox.Show(this, "Nothing is ticked, so there is nothing to apply.", "ICS SQL COMPARE", MessageBoxButton.OK, MessageBoxImage.Information);
+                return;
+            }
+
+            string warning = "Run " + apply.StatementCount + " statement(s) on " + apply.TargetLabel + "?"
+                + Environment.NewLine + Environment.NewLine
+                + (apply.DestructiveCount > 0
+                    ? apply.DestructiveCount + " of them are destructive (they drop objects)." + Environment.NewLine + Environment.NewLine
+                    : string.Empty)
+                + "Everything runs inside one transaction. If a statement fails, the whole script is rolled back.";
+
+            if (MessageBox.Show(this, warning, "Apply to target", MessageBoxButton.OKCancel, MessageBoxImage.Warning) != MessageBoxResult.OK)
+            {
+                return;
+            }
+
+            var window = new ApplyWindow(apply) { Owner = this };
+            window.ShowDialog();
+            if (window.Succeeded)
+            {
+                viewModel.CompareCommand.Execute(null);
+            }
+        }
+
+        private void OnSnapshots(object sender, RoutedEventArgs e)
+        {
+            MainViewModel viewModel = ViewModel;
+            if (viewModel != null)
+            {
+                new SnapshotsWindow(viewModel) { Owner = this }.ShowDialog();
+            }
+        }
+
+        private void OnHistory(object sender, RoutedEventArgs e)
+        {
+            MainViewModel viewModel = ViewModel;
+            if (viewModel != null)
+            {
+                new HistoryWindow(viewModel) { Owner = this }.ShowDialog();
+            }
+        }
+
+        private void OnReport(object sender, RoutedEventArgs e)
+        {
+            MainViewModel viewModel = ViewModel;
+            if (viewModel == null)
+            {
+                return;
+            }
+
+            var dialog = new Microsoft.Win32.SaveFileDialog
+            {
+                Title = "Save report",
+                Filter = "HTML report (*.html)|*.html|Excel (CSV) (*.csv)|*.csv",
+                FileName = viewModel.IsDataTab ? "data-report.html" : "schema-report.html",
+                AddExtension = true,
+                DefaultExt = ".html"
+            };
+
+            if (dialog.ShowDialog(this) == true)
+            {
+                viewModel.ExportReport(dialog.FileName, true);
+            }
+        }
+
         private void OnSourcePasswordChanged(object sender, RoutedEventArgs e)
         {
-            MainViewModel viewModel = DataContext as MainViewModel;
+            MainViewModel viewModel = ViewModel;
             if (viewModel != null)
             {
                 viewModel.Source.Password = ((PasswordBox)sender).Password;
@@ -92,7 +194,7 @@ namespace SchemaCompare.App
 
         private void OnTargetPasswordChanged(object sender, RoutedEventArgs e)
         {
-            MainViewModel viewModel = DataContext as MainViewModel;
+            MainViewModel viewModel = ViewModel;
             if (viewModel != null)
             {
                 viewModel.Target.Password = ((PasswordBox)sender).Password;

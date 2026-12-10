@@ -2,6 +2,7 @@ using System;
 using System.Windows;
 using System.Windows.Threading;
 using SchemaCompare.Desktop.Schema;
+using SchemaCompare.Desktop.Security;
 using SchemaCompare.Desktop.Settings;
 using SchemaCompare.Desktop.ViewModels;
 
@@ -18,25 +19,50 @@ namespace SchemaCompare.App
             DispatcherUnhandledException += OnDispatcherUnhandledException;
             AppDomain.CurrentDomain.UnhandledException += OnDomainUnhandledException;
 
+            // The connect dialog is the first window; without this the app would treat its close as
+            // "last window closed" and shut down before the main window exists.
+            ShutdownMode = ShutdownMode.OnExplicitShutdown;
+
             try
             {
-                _settings = new SettingsService(new SettingsFileStore(SettingsFileStore.DefaultPath));
+                _settings = new SettingsService(new SettingsFileStore(AppPaths.SettingsFile));
                 var themes = new ThemeService(_settings);
                 ThemeManager.Apply(themes.Current);
 
-                var viewModel = new MainViewModel(new SqlSchemaProvider(), _settings, themes, new SqlDataProvider());
+                ISecretProtector protector = new DpapiSecretProtector();
+                var viewModel = new MainViewModel(
+                    new SqlSchemaProvider(),
+                    _settings,
+                    themes,
+                    new SqlDataProvider(),
+                    protector);
                 themes.ThemeChanged += delegate { ThemeManager.Apply(themes.Current); };
 
-                // First run: show the demo comparison so the window is never an empty shell.
-                if (string.IsNullOrEmpty(_settings.Current.SourceConnectionString)
-                    && string.IsNullOrEmpty(_settings.Current.TargetConnectionString))
+                bool demo = false;
+                bool connect = false;
+                var connectWindow = new ConnectWindow(viewModel.CreateConnectViewModel());
+                if (connectWindow.ShowDialog() == true)
                 {
-                    viewModel.LoadDemo();
+                    connect = true;
+                }
+                else
+                {
+                    demo = connectWindow.DemoRequested;
                 }
 
                 var window = new MainWindow(viewModel, _settings);
                 MainWindow = window;
+                ShutdownMode = ShutdownMode.OnMainWindowClose;
                 window.Show();
+
+                if (connect)
+                {
+                    viewModel.CompareCommand.Execute(null);
+                }
+                else if (demo)
+                {
+                    viewModel.LoadDemo();
+                }
             }
             catch (Exception ex)
             {
@@ -80,7 +106,7 @@ namespace SchemaCompare.App
             {
                 MessageBox.Show(
                     headline + Environment.NewLine + Environment.NewLine + detail,
-                    "ICS SQL COMPARE 1.0",
+                    "ICS SQL COMPARE 1.1",
                     MessageBoxButton.OK,
                     MessageBoxImage.Error);
             }

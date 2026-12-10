@@ -1,7 +1,9 @@
 using System;
+using System.Collections.Generic;
 using System.Globalization;
 using System.IO;
 using System.Text;
+using System.Text.Json;
 
 namespace SchemaCompare.Desktop.Settings
 {
@@ -18,6 +20,15 @@ namespace SchemaCompare.Desktop.Settings
         private const string WidthKey = "windowwidth";
         private const string HeightKey = "windowheight";
         private const string MaximizedKey = "windowmaximized";
+        private const string RecentKey = "recent";
+        private const string BackupFolderKey = "backupfolder";
+        private const string TakeBackupKey = "takebackup";
+        private const string RememberPasswordsKey = "rememberpasswords";
+
+        private static readonly JsonSerializerOptions RecentOptions = new JsonSerializerOptions
+        {
+            WriteIndented = false
+        };
 
         public SettingsFileStore(string filePath)
         {
@@ -93,6 +104,18 @@ namespace SchemaCompare.Desktop.Settings
                         case MaximizedKey:
                             settings.WindowMaximized = string.Equals(value, "true", StringComparison.OrdinalIgnoreCase);
                             break;
+                        case RecentKey:
+                            settings.RecentConnections = ReadRecent(value);
+                            break;
+                        case BackupFolderKey:
+                            settings.BackupFolder = value;
+                            break;
+                        case TakeBackupKey:
+                            settings.TakeBackupBeforeApply = !string.Equals(value, "false", StringComparison.OrdinalIgnoreCase);
+                            break;
+                        case RememberPasswordsKey:
+                            settings.RememberPasswords = !string.Equals(value, "false", StringComparison.OrdinalIgnoreCase);
+                            break;
                     }
                 }
             }
@@ -129,6 +152,10 @@ namespace SchemaCompare.Desktop.Settings
             builder.AppendLine(WidthKey + "=" + settings.WindowWidth.ToString(CultureInfo.InvariantCulture));
             builder.AppendLine(HeightKey + "=" + settings.WindowHeight.ToString(CultureInfo.InvariantCulture));
             builder.AppendLine(MaximizedKey + "=" + (settings.WindowMaximized ? "true" : "false"));
+            builder.AppendLine(RecentKey + "=" + Escape(WriteRecent(settings.RecentConnections)));
+            builder.AppendLine(BackupFolderKey + "=" + Escape(settings.BackupFolder));
+            builder.AppendLine(TakeBackupKey + "=" + (settings.TakeBackupBeforeApply ? "true" : "false"));
+            builder.AppendLine(RememberPasswordsKey + "=" + (settings.RememberPasswords ? "true" : "false"));
 
             // Write to a temp file first so a crash mid-write cannot leave a half-written config.
             string tempPath = FilePath + ".tmp";
@@ -139,6 +166,53 @@ namespace SchemaCompare.Desktop.Settings
             }
 
             File.Move(tempPath, FilePath);
+        }
+
+        private static List<ConnectionProfile> ReadRecent(string value)
+        {
+            var list = new List<ConnectionProfile>();
+            if (string.IsNullOrWhiteSpace(value))
+            {
+                return list;
+            }
+
+            try
+            {
+                List<ConnectionProfile> parsed = JsonSerializer.Deserialize<List<ConnectionProfile>>(value, RecentOptions);
+                if (parsed != null)
+                {
+                    foreach (ConnectionProfile profile in parsed)
+                    {
+                        if (profile != null && !string.IsNullOrWhiteSpace(profile.Server))
+                        {
+                            list.Add(profile);
+                        }
+                    }
+                }
+            }
+            catch (JsonException)
+            {
+                // A corrupted list costs the history, never the launch.
+            }
+
+            return list;
+        }
+
+        private static string WriteRecent(List<ConnectionProfile> profiles)
+        {
+            if (profiles == null || profiles.Count == 0)
+            {
+                return string.Empty;
+            }
+
+            try
+            {
+                return JsonSerializer.Serialize(profiles, RecentOptions);
+            }
+            catch (Exception)
+            {
+                return string.Empty;
+            }
         }
 
         private static double ReadDouble(string value, double fallback)

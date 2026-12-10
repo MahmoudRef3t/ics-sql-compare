@@ -240,6 +240,7 @@ namespace SchemaCompare.Desktop.ViewModels
 
             OnPropertyChanged("HasDataComparison");
             CompareDataCommand.RaiseCanExecuteChanged();
+            RecordDataHistory();
         }
 
         /// <summary>Called when the schema comparison changes: old row results no longer apply.</summary>

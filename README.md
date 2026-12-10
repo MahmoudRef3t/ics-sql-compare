@@ -119,3 +119,87 @@ Top bar: object type tabs, theme switch, export. Left rail: sections. Connection
 cards for source and target with the Compare button. Below that: the differences
 list with filter chips, the two DDL panes side by side, the change table for the
 selected object, and the script drawer at the bottom.
+
+## Version 1.1.0
+
+### Connect screen (new)
+The app now opens on a Connect window instead of the demo.
+
+- Server, authentication (Windows or SQL Server), user and password for the source and the target.
+- **Load list** reads the database names from the server itself, so a name that does not exist can
+  never be picked.
+- **Test connection** runs a real login and explains the failure in plain words: server not found,
+  login rejected, database not reachable, timeout, or an untrusted certificate.
+- The last connections are remembered (up to six) and offered back at the top of the window.
+- **Remember password** stores the password encrypted with Windows DPAPI (current user). The file
+  lives in `%APPDATA%\ICS SQL COMPARE\settings.ini`. Because DPAPI is tied to the Windows account,
+  copying that file to another PC (or another Windows user) does **not** give the password back; it
+  simply has to be typed again there. Untick the box and nothing is stored at all.
+- **Load demo instead** keeps the old sample comparison available for trying the UI without a server.
+
+### Apply to target (new)
+- Asks for confirmation, shows how many statements will run and how many are destructive.
+- Optionally takes a full `BACKUP DATABASE` of the target first (the folder is on the SQL Server
+  machine, not on the PC running the app). If the backup fails, nothing is applied.
+- Runs every ticked statement inside **one transaction**. The first failure rolls everything back,
+  so the target is never left half migrated.
+- Writes a log to `%APPDATA%\ICS SQL COMPARE\logs\apply-<date>.log` containing the result of every
+  statement and the script that ran, and saves a **rollback script** beside it (the same comparison
+  with the two sides swapped) for undoing the change by hand.
+- After a successful apply the app re-compares automatically, so the result is visible instead of
+  assumed.
+
+### Snapshots (new)
+Save the source schema as a JSON file and compare against it later, even when the server is gone.
+A snapshot is compared as the source side against a live target.
+
+### History (new)
+Every comparison and every apply is appended to `%APPDATA%\ICS SQL COMPARE\history.jsonl` and shown
+newest first. The file is append-only: a crash can lose one line, never the whole history.
+
+### Reports (new)
+**Report** writes a single self-contained HTML file (no external CSS, no scripts, prints cleanly) or
+a CSV that Excel opens directly. Both contain the summary, every difference with source and target
+values, and optionally the generated script.
+
+### Command line (new)
+```
+IcsSqlCompare.Cli compare --source "<conn>" --target "<conn>" [--script out.sql] [--report out.html] [--csv out.csv] [--fail-on-diff]
+IcsSqlCompare.Cli data    --source "<conn>" --target "<conn>" [--script out.sql] [--report out.html] [--csv out.csv] [--fail-on-diff]
+IcsSqlCompare.Cli test    --connection "<conn>"
+IcsSqlCompare.Cli demo
+```
+Exit codes: `0` ran fine (nothing to do, or `--fail-on-diff` was not used), `1` differences found and
+`--fail-on-diff` was used, `2` an error. This is what makes it usable as a CI gate.
+
+### Fixed
+- The status bar theme label now follows the theme that was actually applied, not the click that
+  changed it.
+- The "Changes on the selected object" table no longer runs under the script drawer: it has a header
+  row, trimmed cells with tooltips, and more height.
+- A generated script no longer leaks its own header comment into a stored procedure, view, function
+  or trigger body. SQL Server keeps a module's text from the first comment in the batch, so those
+  modules now start their own batch. This was found by the real-server tests below, not by a unit test.
+
+## Real SQL Server tests
+
+`tests/SchemaCompare.IntegrationTests` runs against a real SQL Server. Without the environment
+variable the tests are reported as **skipped**, never as passed:
+
+```
+set ICS_SQL_CONNECTION=Server=.;User Id=sa;Password=***;TrustServerCertificate=true;Encrypt=false
+dotnet test tests/SchemaCompare.IntegrationTests
+```
+
+What they do on the server, for real:
+
+1. Create two databases and give them deliberately different schemas (missing column, different
+   length and precision, missing default, missing check constraint, extra index, missing foreign key,
+   different view, missing procedure, function, trigger and sequence).
+2. Compare them, generate the script, run the script on the target, compare again and assert **zero
+   differences**.
+3. Seed rows that differ (insert / update / delete), compare the data, generate the data script, run
+   it on the target, compare again and assert **zero row changes**.
+4. Check that an update scripts only the changed columns.
+5. Check the connection diagnostics: a wrong password must come back as a login failure, not as a
+   raw exception, and the database list must contain the databases that exist.

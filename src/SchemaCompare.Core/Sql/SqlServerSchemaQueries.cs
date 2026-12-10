@@ -6,7 +6,15 @@ namespace SchemaCompare.Core.Sql
     /// </summary>
     public static class SqlServerSchemaQueries
     {
-        public const string ServerInfo = @"
+        /// <summary>Databases the current login can open; used by the database picker in the connect dialog.</summary>
+    public const string Databases = @"
+SELECT [name]
+FROM sys.databases
+WHERE [state] = 0
+  AND HAS_DBACCESS([name]) = 1
+ORDER BY [name];";
+
+    public const string ServerInfo = @"
 SELECT @@SERVERNAME AS ServerName,
        DB_NAME() AS DatabaseName,
        CAST(SERVERPROPERTY('ProductVersion') AS nvarchar(64)) AS ProductVersion,

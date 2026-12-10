@@ -25,7 +25,7 @@ namespace SchemaCompare.Core.Compare
         public static string Normalize(string sql, ComparisonOptions options)
         {
             options = options ?? new ComparisonOptions();
-            List<string> lines = CleanLines(sql, options);
+            List<string> lines = DropLeadingComments(CleanLines(sql, options));
             string joined = string.Join(options.IgnoreWhitespace ? " " : "\n", lines);
             joined = ModuleHeader.Replace(joined, "CREATE ", 1);
             if (options.IgnoreCaseInDefinitions)
@@ -75,6 +75,30 @@ namespace SchemaCompare.Core.Compare
             }
 
             return lines;
+        }
+
+        /// <summary>
+        /// A module body often starts with a comment block ("-- customer list, 2024"). Those lines
+        /// are documentation, not behaviour, and some tools re-emit them into the module text, so
+        /// they are dropped before the comparison.
+        /// </summary>
+        private static List<string> DropLeadingComments(List<string> lines)
+        {
+            int first = 0;
+            while (first < lines.Count && IsCommentLine(lines[first]))
+            {
+                first++;
+            }
+
+            return first == 0 ? lines : lines.GetRange(first, lines.Count - first);
+        }
+
+        private static bool IsCommentLine(string line)
+        {
+            string trimmed = (line ?? string.Empty).Trim();
+            return trimmed.Length == 0
+                || trimmed.StartsWith("--", StringComparison.Ordinal)
+                || trimmed.StartsWith("/*", StringComparison.Ordinal);
         }
 
         /// <summary>
