@@ -197,7 +197,7 @@ namespace SchemaCompare.Desktop.ViewModels
             }
             catch (Exception exception)
             {
-                StatusText = "Data compare failed: " + exception.Message;
+                ReportFailure("Data compare failed", exception);
             }
             finally
             {

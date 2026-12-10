@@ -101,10 +101,7 @@ namespace SchemaCompare.App
             {
                 viewModel.CompareCommand.Execute(null);
             }
-            else if (window.DemoRequested)
-            {
-                viewModel.LoadDemo();
-            }
+
         }
 
         private void OnApply(object sender, RoutedEventArgs e)

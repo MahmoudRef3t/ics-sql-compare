@@ -27,7 +27,9 @@ namespace SchemaCompare.App
             {
                 _settings = new SettingsService(new SettingsFileStore(AppPaths.SettingsFile));
                 var themes = new ThemeService(_settings);
+                var accents = new AccentService(_settings);
                 ThemeManager.Apply(themes.Current);
+                AccentManager.Apply(accents.Current);
 
                 ISecretProtector protector = new DpapiSecretProtector();
                 var viewModel = new MainViewModel(
@@ -35,19 +37,20 @@ namespace SchemaCompare.App
                     _settings,
                     themes,
                     new SqlDataProvider(),
-                    protector);
-                themes.ThemeChanged += delegate { ThemeManager.Apply(themes.Current); };
+                    protector,
+                    accents);
+                themes.ThemeChanged += delegate
+                {
+                    ThemeManager.Apply(themes.Current);
+                    AccentManager.Apply(accents.Current);
+                };
+                accents.AccentChanged += delegate { AccentManager.Apply(accents.Current); };
 
-                bool demo = false;
                 bool connect = false;
                 var connectWindow = new ConnectWindow(viewModel.CreateConnectViewModel());
                 if (connectWindow.ShowDialog() == true)
                 {
                     connect = true;
-                }
-                else
-                {
-                    demo = connectWindow.DemoRequested;
                 }
 
                 var window = new MainWindow(viewModel, _settings);
@@ -58,10 +61,6 @@ namespace SchemaCompare.App
                 if (connect)
                 {
                     viewModel.CompareCommand.Execute(null);
-                }
-                else if (demo)
-                {
-                    viewModel.LoadDemo();
                 }
             }
             catch (Exception ex)

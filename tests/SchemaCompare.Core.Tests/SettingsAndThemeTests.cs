@@ -107,5 +107,49 @@ namespace SchemaCompare.Core.Tests
             Assert.Contains("Password=secret", connection.BuildConnectionString());
             Assert.DoesNotContain("secret", connection.BuildPersistedConnectionString());
         }
+
+        [Fact]
+        public void Accent_IsPersistedAndDefaultsToSky()
+        {
+            string path = TempSettingsPath();
+            var store = new SettingsFileStore(path);
+
+            Assert.Equal(AccentPalette.DefaultHex, store.Load().AccentColor);
+
+            var settings = new AppSettings { AccentColor = "#34D399" };
+            store.Save(settings);
+
+            Assert.Equal("#34D399", new SettingsFileStore(path).Load().AccentColor);
+            Assert.Equal("#34D399", AccentPalette.Find(new SettingsFileStore(path).Load().AccentColor).Hex);
+
+            // An unknown or hand-edited value falls back to the default instead of breaking the app.
+            File.WriteAllText(path, "accent=#123456\n");
+            Assert.Equal(AccentPalette.DefaultHex, new SettingsFileStore(path).Load().AccentColor);
+        }
+
+        [Fact]
+        public void SavedPassword_ComesBackOutOfTheProfile()
+        {
+            string path = TempSettingsPath();
+            var protector = new Desktop.Security.PlainSecretProtector();
+            var connection = new Desktop.ViewModels.ConnectionViewModel
+            {
+                Server = "SRV-SQL01",
+                Database = "CityLand_Prod",
+                IntegratedSecurity = false,
+                UserName = "sa",
+                Password = "Str0ng!Passw0rd#2026",
+                RememberPassword = true
+            };
+
+            var settings = new AppSettings();
+            settings.RecentConnections.Add(connection.ToProfile(protector));
+            new SettingsFileStore(path).Save(settings);
+
+            AppSettings loaded = new SettingsFileStore(path).Load();
+            Assert.Single(loaded.RecentConnections);
+            Assert.Equal("sa", loaded.RecentConnections[0].UserName);
+            Assert.Equal("Str0ng!Passw0rd#2026", loaded.RecentConnections[0].GetPassword(protector));
+        }
     }
 }

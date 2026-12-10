@@ -33,6 +33,7 @@ namespace SchemaCompare.Data.SqlServer
         {
             _connection = new SqlConnection(_connectionString);
             _connection.Open();
+            SqlSessionOptions.Apply(_connection);
             DatabaseName = _connection.Database;
             _transaction = _connection.BeginTransaction();
         }

@@ -15,6 +15,7 @@ namespace SchemaCompare.Desktop.Settings
     public sealed class SettingsFileStore : ISettingsStore
     {
         private const string ThemeKey = "theme";
+        private const string AccentKey = "accent";
         private const string SourceKey = "source";
         private const string TargetKey = "target";
         private const string WidthKey = "windowwidth";
@@ -89,6 +90,9 @@ namespace SchemaCompare.Desktop.Settings
                             }
 
                             break;
+                        case AccentKey:
+                            settings.AccentColor = AccentPalette.Find(value).Hex;
+                            break;
                         case SourceKey:
                             settings.SourceConnectionString = value;
                             break;
@@ -147,6 +151,7 @@ namespace SchemaCompare.Desktop.Settings
             var builder = new StringBuilder();
             builder.AppendLine("# ICS SQL COMPARE settings");
             builder.AppendLine(ThemeKey + "=" + settings.Theme.ToString().ToLowerInvariant());
+            builder.AppendLine(AccentKey + "=" + AccentPalette.Find(settings.AccentColor).Hex);
             builder.AppendLine(SourceKey + "=" + Escape(settings.SourceConnectionString));
             builder.AppendLine(TargetKey + "=" + Escape(settings.TargetConnectionString));
             builder.AppendLine(WidthKey + "=" + settings.WindowWidth.ToString(CultureInfo.InvariantCulture));

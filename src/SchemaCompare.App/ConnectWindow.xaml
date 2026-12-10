@@ -1,217 +1,325 @@
 <Window x:Class="SchemaCompare.App.ConnectWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Icon="app.ico"
         Title="Connect — ICS SQL COMPARE"
-        Width="860" Height="520" MinWidth="780" MinHeight="480"
+        Width="900" Height="470" MinWidth="840" MinHeight="440"
         Background="{DynamicResource Brush.Window}"
         FontFamily="{StaticResource Font.Ui}"
         WindowStartupLocation="CenterScreen"
         UseLayoutRounding="True">
-    <Grid Margin="16">
+    <Grid>
         <Grid.RowDefinitions>
-            <RowDefinition Height="Auto" />
             <RowDefinition Height="Auto" />
             <RowDefinition Height="*" />
             <RowDefinition Height="Auto" />
             <RowDefinition Height="Auto" />
         </Grid.RowDefinitions>
 
-        <StackPanel Grid.Row="0" Margin="0,0,0,12">
-            <TextBlock Text="Connect to two databases" Style="{StaticResource Text.Title}" />
-            <TextBlock Text="Pick the server, load its database list, and test before comparing. Nothing is written to either database."
-                       Style="{StaticResource Text.Muted}" Margin="0,3,0,0" />
-        </StackPanel>
+        <!-- brand + accent picker -->
+        <Border Grid.Row="0" Background="{DynamicResource Brush.TopBar}"
+                BorderBrush="{DynamicResource Brush.Border}" BorderThickness="0,0,0,1" Padding="14,9">
+            <Grid>
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                    <Border Width="22" Height="22" CornerRadius="6" Background="{DynamicResource Brush.Logo}">
+                        <TextBlock Text="ICS" FontSize="8" FontWeight="Bold" Foreground="White"
+                                   HorizontalAlignment="Center" VerticalAlignment="Center" />
+                    </Border>
+                    <TextBlock Text="ICS SQL COMPARE" FontSize="13" FontWeight="SemiBold" Margin="8,0,0,0"
+                               Foreground="{DynamicResource Brush.Text}" VerticalAlignment="Center" />
+                    <TextBlock Text="1.2" FontSize="10" Margin="6,0,0,0"
+                               Foreground="{DynamicResource Brush.TextMuted}" VerticalAlignment="Center" />
+                </StackPanel>
 
-        <ItemsControl Grid.Row="1" ItemsSource="{Binding Recent}" Margin="0,0,0,10"
-                      Visibility="{Binding HasRecent, Converter={StaticResource BoolToVisibility}}">
-            <ItemsControl.ItemsPanel>
-                <ItemsPanelTemplate>
-                    <WrapPanel />
-                </ItemsPanelTemplate>
-            </ItemsControl.ItemsPanel>
-            <ItemsControl.ItemTemplate>
-                <DataTemplate>
-                    <Button Style="{StaticResource Button.Ghost}" Margin="0,0,6,6"
-                            Content="{Binding Caption}" Tag="{Binding}"
-                            Click="OnRecentClick" ToolTip="Use this connection" />
-                </DataTemplate>
-            </ItemsControl.ItemTemplate>
-        </ItemsControl>
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+                    <TextBlock Text="ACCENT" Style="{StaticResource Text.Label}" VerticalAlignment="Center"
+                               Margin="0,0,8,0" />
+                    <ItemsControl ItemsSource="{Binding Accents}">
+                        <ItemsControl.ItemsPanel>
+                            <ItemsPanelTemplate>
+                                <StackPanel Orientation="Horizontal" />
+                            </ItemsPanelTemplate>
+                        </ItemsControl.ItemsPanel>
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Button Width="15" Height="15" Margin="3,0" Padding="0" Cursor="Hand"
+                                        Background="{Binding Hex, Converter={StaticResource HexToBrush}}"
+                                        ToolTip="{Binding Name}" Click="OnAccentClick">
+                                    <Button.Style>
+                                        <Style TargetType="Button">
+                                            <Setter Property="Template">
+                                                <Setter.Value>
+                                                    <ControlTemplate TargetType="Button">
+                                                        <Grid>
+                                                            <Ellipse x:Name="Ring" Stroke="Transparent" StrokeThickness="2"
+                                                                     Margin="-3" />
+                                                            <Ellipse Fill="{TemplateBinding Background}"
+                                                                     Stroke="{DynamicResource Brush.BorderSoft}" StrokeThickness="1" />
+                                                        </Grid>
+                                                        <ControlTemplate.Triggers>
+                                                            <DataTrigger Binding="{Binding IsSelected}" Value="True">
+                                                                <Setter TargetName="Ring" Property="Stroke"
+                                                                        Value="{DynamicResource Brush.Text}" />
+                                                            </DataTrigger>
+                                                        </ControlTemplate.Triggers>
+                                                    </ControlTemplate>
+                                                </Setter.Value>
+                                            </Setter>
+                                        </Style>
+                                    </Button.Style>
+                                </Button>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+            </Grid>
+        </Border>
 
-        <Grid Grid.Row="2">
+        <!-- the two sides, always both visible -->
+        <Grid Grid.Row="1" Margin="12,12,12,0">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="*" />
-                <ColumnDefinition Width="14" />
+                <ColumnDefinition Width="10" />
                 <ColumnDefinition Width="*" />
             </Grid.ColumnDefinitions>
 
-            <!-- source -->
-            <Border Grid.Column="0" Style="{StaticResource Border.Card}" Padding="12">
-                <StackPanel>
-                    <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
-                        <Ellipse Width="7" Height="7" Fill="{DynamicResource Brush.Success}" VerticalAlignment="Center" />
-                        <TextBlock Text="SOURCE" Style="{StaticResource Text.Label}" Margin="6,0,0,0" />
-                    </StackPanel>
+            <Border Grid.Column="0" Style="{StaticResource Border.Card}" Padding="12,10">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                    </Grid.RowDefinitions>
 
-                    <TextBlock Text="Server" Style="{StaticResource Text.Muted}" Margin="0,0,0,3" />
-                    <TextBox Style="{StaticResource TextBox.Field}" Text="{Binding Source.Server, UpdateSourceTrigger=PropertyChanged}" />
+                    <Grid Grid.Row="0" Margin="0,0,0,8">
+                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                            <Ellipse Width="7" Height="7" Fill="{DynamicResource Brush.Success}" VerticalAlignment="Center" />
+                            <TextBlock Text="SOURCE" Style="{StaticResource Text.Label}" Margin="6,0,0,0" />
+                        </StackPanel>
+                        <ComboBox HorizontalAlignment="Right" Width="150" Style="{StaticResource ComboBox.Field}"
+                                  ItemsSource="{Binding Recent}" DisplayMemberPath="Caption"
+                                  SelectionChanged="OnSourceRecentChanged" ToolTip="Fill this side from a remembered connection" />
+                    </Grid>
 
-                    <TextBlock Text="Authentication" Style="{StaticResource Text.Muted}" Margin="0,10,0,3" />
-                    <StackPanel Orientation="Horizontal">
-                        <RadioButton Content="Windows" GroupName="SourceAuth" Style="{StaticResource Radio.Small}"
-                                     IsChecked="{Binding Source.IntegratedSecurity, Mode=TwoWay}" />
-                        <RadioButton Content="SQL Server" GroupName="SourceAuth" Style="{StaticResource Radio.Small}" Margin="12,0,0,0"
-                                     IsChecked="{Binding Source.UsesSqlAuthentication, Mode=TwoWay}" />
-                    </StackPanel>
-
-                    <Grid Margin="0,8,0,0" Visibility="{Binding Source.UsesSqlAuthentication, Converter={StaticResource BoolToVisibility}}">
+                    <Grid Grid.Row="1" Margin="0,0,0,6">
                         <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="*" />
-                            <ColumnDefinition Width="10" />
+                            <ColumnDefinition Width="62" />
                             <ColumnDefinition Width="*" />
                         </Grid.ColumnDefinitions>
-                        <StackPanel Grid.Column="0">
-                            <TextBlock Text="User" Style="{StaticResource Text.Muted}" Margin="0,0,0,3" />
-                            <TextBox Style="{StaticResource TextBox.Field}" Text="{Binding Source.UserName, UpdateSourceTrigger=PropertyChanged}" />
-                        </StackPanel>
-                        <StackPanel Grid.Column="2">
-                            <TextBlock Text="Password" Style="{StaticResource Text.Muted}" Margin="0,0,0,3" />
-                            <PasswordBox x:Name="SourcePassword" Padding="6,4" FontSize="12"
-                                         Background="{DynamicResource Brush.Chip}"
-                                         BorderBrush="{DynamicResource Brush.BorderSoft}"
-                                         Foreground="{DynamicResource Brush.Text}"
-                                         PasswordChanged="OnSourcePasswordChanged" />
+                        <TextBlock Text="Server" Style="{StaticResource Text.Muted}" VerticalAlignment="Center" />
+                        <TextBox Grid.Column="1" Style="{StaticResource TextBox.Field}"
+                                 Text="{Binding Source.Server, UpdateSourceTrigger=PropertyChanged}" />
+                    </Grid>
+
+                    <Grid Grid.Row="2" Margin="0,0,0,6">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="62" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Text="Login" Style="{StaticResource Text.Muted}" VerticalAlignment="Center" />
+                        <StackPanel Grid.Column="1" Orientation="Horizontal">
+                            <RadioButton Content="Windows" GroupName="SourceAuth" Style="{StaticResource Radio.Small}"
+                                         IsChecked="{Binding Source.IntegratedSecurity, Mode=TwoWay}" />
+                            <RadioButton Content="SQL Server" GroupName="SourceAuth" Style="{StaticResource Radio.Small}"
+                                         Margin="10,0,0,0" IsChecked="{Binding Source.UsesSqlAuthentication, Mode=TwoWay}" />
                         </StackPanel>
                     </Grid>
 
-                    <TextBlock Text="Database" Style="{StaticResource Text.Muted}" Margin="0,10,0,3" />
-                    <Grid>
+                    <Grid Grid.Row="3" Margin="0,0,0,6" IsEnabled="{Binding Source.UsesSqlAuthentication}">
                         <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="62" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="40" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Text="User" Style="{StaticResource Text.Muted}" VerticalAlignment="Center" />
+                        <TextBox Grid.Column="1" Style="{StaticResource TextBox.Field}"
+                                 Text="{Binding Source.UserName, UpdateSourceTrigger=PropertyChanged}" />
+                        <TextBlock Grid.Column="2" Text="Pass" Style="{StaticResource Text.Muted}"
+                                   VerticalAlignment="Center" HorizontalAlignment="Right" Margin="0,0,6,0" />
+                        <PasswordBox x:Name="SourcePassword" Grid.Column="3" Padding="6,4" FontSize="12"
+                                     Background="{DynamicResource Brush.Chip}"
+                                     BorderBrush="{DynamicResource Brush.BorderSoft}"
+                                     Foreground="{DynamicResource Brush.Text}"
+                                     PasswordChanged="OnSourcePasswordChanged" />
+                    </Grid>
+
+                    <Grid Grid.Row="4" Margin="0,0,0,6">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="62" />
                             <ColumnDefinition Width="*" />
                             <ColumnDefinition Width="Auto" />
                         </Grid.ColumnDefinitions>
-                        <ComboBox IsEditable="True" Style="{StaticResource ComboBox.Field}"
+                        <TextBlock Text="Database" Style="{StaticResource Text.Muted}" VerticalAlignment="Center" />
+                        <ComboBox Grid.Column="1" IsEditable="True" Style="{StaticResource ComboBox.Field}"
                                   ItemsSource="{Binding SourceDatabases}"
                                   Text="{Binding Source.Database, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
-                        <Button Grid.Column="1" Content="Load list" Style="{StaticResource Button.Base}" Margin="6,0,0,0"
+                        <Button Grid.Column="2" Content="Load list" Style="{StaticResource Button.Base}" Margin="6,0,0,0"
                                 Command="{Binding LoadSourceDatabasesCommand}" />
                     </Grid>
 
-                    <StackPanel Orientation="Horizontal" Margin="0,10,0,0">
-                        <Button Content="Test connection" Style="{StaticResource Button.Base}"
-                                Command="{Binding TestSourceCommand}" />
-                        <CheckBox Content="Remember password" Style="{StaticResource Check.Small}" Margin="10,0,0,0"
-                                  IsChecked="{Binding Source.RememberPassword}" />
-                    </StackPanel>
+                    <Border Grid.Row="5" Height="1" Background="{DynamicResource Brush.Border}" Margin="0,2,0,6" />
 
-                    <TextBlock Text="{Binding Source.TestMessage}" TextWrapping="Wrap" Margin="0,8,0,0" FontSize="11"
-                               Visibility="{Binding Source.HasTestMessage, Converter={StaticResource BoolToVisibility}}">
-                        <TextBlock.Style>
-                            <Style TargetType="TextBlock">
-                                <Setter Property="Foreground" Value="{DynamicResource Brush.Success}" />
-                                <Style.Triggers>
-                                    <DataTrigger Binding="{Binding Source.TestFailed}" Value="True">
-                                        <Setter Property="Foreground" Value="{DynamicResource Brush.Danger}" />
-                                    </DataTrigger>
-                                </Style.Triggers>
-                            </Style>
-                        </TextBlock.Style>
-                    </TextBlock>
-                </StackPanel>
-            </Border>
-
-            <!-- target -->
-            <Border Grid.Column="2" Style="{StaticResource Border.Card}" Padding="12">
-                <StackPanel>
-                    <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
-                        <Ellipse Width="7" Height="7" Fill="{DynamicResource Brush.Warning}" VerticalAlignment="Center" />
-                        <TextBlock Text="TARGET" Style="{StaticResource Text.Label}" Margin="6,0,0,0" />
-                    </StackPanel>
-
-                    <TextBlock Text="Server" Style="{StaticResource Text.Muted}" Margin="0,0,0,3" />
-                    <TextBox Style="{StaticResource TextBox.Field}" Text="{Binding Target.Server, UpdateSourceTrigger=PropertyChanged}" />
-
-                    <TextBlock Text="Authentication" Style="{StaticResource Text.Muted}" Margin="0,10,0,3" />
-                    <StackPanel Orientation="Horizontal">
-                        <RadioButton Content="Windows" GroupName="TargetAuth" Style="{StaticResource Radio.Small}"
-                                     IsChecked="{Binding Target.IntegratedSecurity, Mode=TwoWay}" />
-                        <RadioButton Content="SQL Server" GroupName="TargetAuth" Style="{StaticResource Radio.Small}" Margin="12,0,0,0"
-                                     IsChecked="{Binding Target.UsesSqlAuthentication, Mode=TwoWay}" />
-                    </StackPanel>
-
-                    <Grid Margin="0,8,0,0" Visibility="{Binding Target.UsesSqlAuthentication, Converter={StaticResource BoolToVisibility}}">
+                    <Grid Grid.Row="6" VerticalAlignment="Top">
                         <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="*" />
-                            <ColumnDefinition Width="10" />
+                            <ColumnDefinition Width="Auto" />
                             <ColumnDefinition Width="*" />
                         </Grid.ColumnDefinitions>
-                        <StackPanel Grid.Column="0">
-                            <TextBlock Text="User" Style="{StaticResource Text.Muted}" Margin="0,0,0,3" />
-                            <TextBox Style="{StaticResource TextBox.Field}" Text="{Binding Target.UserName, UpdateSourceTrigger=PropertyChanged}" />
+                        <Button Content="Test connection" Style="{StaticResource Button.Base}"
+                                Command="{Binding TestSourceCommand}" VerticalAlignment="Top" />
+                        <TextBlock Grid.Column="1" Text="{Binding Source.TestMessage}" TextWrapping="Wrap" Margin="10,0,0,0"
+                                   FontSize="11" VerticalAlignment="Center"
+                                   Visibility="{Binding Source.HasTestMessage, Converter={StaticResource BoolToVisibility}}">
+                            <TextBlock.Style>
+                                <Style TargetType="TextBlock">
+                                    <Setter Property="Foreground" Value="{DynamicResource Brush.Success}" />
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding Source.TestFailed}" Value="True">
+                                            <Setter Property="Foreground" Value="{DynamicResource Brush.Danger}" />
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </TextBlock.Style>
+                        </TextBlock>
+                    </Grid>
+                </Grid>
+            </Border>
+
+            <Border Grid.Column="2" Style="{StaticResource Border.Card}" Padding="12,10">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                    </Grid.RowDefinitions>
+
+                    <Grid Grid.Row="0" Margin="0,0,0,8">
+                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                            <Ellipse Width="7" Height="7" Fill="{DynamicResource Brush.Warning}" VerticalAlignment="Center" />
+                            <TextBlock Text="TARGET" Style="{StaticResource Text.Label}" Margin="6,0,0,0" />
                         </StackPanel>
-                        <StackPanel Grid.Column="2">
-                            <TextBlock Text="Password" Style="{StaticResource Text.Muted}" Margin="0,0,0,3" />
-                            <PasswordBox x:Name="TargetPassword" Padding="6,4" FontSize="12"
-                                         Background="{DynamicResource Brush.Chip}"
-                                         BorderBrush="{DynamicResource Brush.BorderSoft}"
-                                         Foreground="{DynamicResource Brush.Text}"
-                                         PasswordChanged="OnTargetPasswordChanged" />
+                        <ComboBox HorizontalAlignment="Right" Width="150" Style="{StaticResource ComboBox.Field}"
+                                  ItemsSource="{Binding Recent}" DisplayMemberPath="Caption"
+                                  SelectionChanged="OnTargetRecentChanged" ToolTip="Fill this side from a remembered connection" />
+                    </Grid>
+
+                    <Grid Grid.Row="1" Margin="0,0,0,6">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="62" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Text="Server" Style="{StaticResource Text.Muted}" VerticalAlignment="Center" />
+                        <TextBox Grid.Column="1" Style="{StaticResource TextBox.Field}"
+                                 Text="{Binding Target.Server, UpdateSourceTrigger=PropertyChanged}" />
+                    </Grid>
+
+                    <Grid Grid.Row="2" Margin="0,0,0,6">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="62" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Text="Login" Style="{StaticResource Text.Muted}" VerticalAlignment="Center" />
+                        <StackPanel Grid.Column="1" Orientation="Horizontal">
+                            <RadioButton Content="Windows" GroupName="TargetAuth" Style="{StaticResource Radio.Small}"
+                                         IsChecked="{Binding Target.IntegratedSecurity, Mode=TwoWay}" />
+                            <RadioButton Content="SQL Server" GroupName="TargetAuth" Style="{StaticResource Radio.Small}"
+                                         Margin="10,0,0,0" IsChecked="{Binding Target.UsesSqlAuthentication, Mode=TwoWay}" />
                         </StackPanel>
                     </Grid>
 
-                    <TextBlock Text="Database" Style="{StaticResource Text.Muted}" Margin="0,10,0,3" />
-                    <Grid>
+                    <Grid Grid.Row="3" Margin="0,0,0,6" IsEnabled="{Binding Target.UsesSqlAuthentication}">
                         <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="62" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="40" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Text="User" Style="{StaticResource Text.Muted}" VerticalAlignment="Center" />
+                        <TextBox Grid.Column="1" Style="{StaticResource TextBox.Field}"
+                                 Text="{Binding Target.UserName, UpdateSourceTrigger=PropertyChanged}" />
+                        <TextBlock Grid.Column="2" Text="Pass" Style="{StaticResource Text.Muted}"
+                                   VerticalAlignment="Center" HorizontalAlignment="Right" Margin="0,0,6,0" />
+                        <PasswordBox x:Name="TargetPassword" Grid.Column="3" Padding="6,4" FontSize="12"
+                                     Background="{DynamicResource Brush.Chip}"
+                                     BorderBrush="{DynamicResource Brush.BorderSoft}"
+                                     Foreground="{DynamicResource Brush.Text}"
+                                     PasswordChanged="OnTargetPasswordChanged" />
+                    </Grid>
+
+                    <Grid Grid.Row="4" Margin="0,0,0,6">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="62" />
                             <ColumnDefinition Width="*" />
                             <ColumnDefinition Width="Auto" />
                         </Grid.ColumnDefinitions>
-                        <ComboBox IsEditable="True" Style="{StaticResource ComboBox.Field}"
+                        <TextBlock Text="Database" Style="{StaticResource Text.Muted}" VerticalAlignment="Center" />
+                        <ComboBox Grid.Column="1" IsEditable="True" Style="{StaticResource ComboBox.Field}"
                                   ItemsSource="{Binding TargetDatabases}"
                                   Text="{Binding Target.Database, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
-                        <Button Grid.Column="1" Content="Load list" Style="{StaticResource Button.Base}" Margin="6,0,0,0"
+                        <Button Grid.Column="2" Content="Load list" Style="{StaticResource Button.Base}" Margin="6,0,0,0"
                                 Command="{Binding LoadTargetDatabasesCommand}" />
                     </Grid>
 
-                    <StackPanel Orientation="Horizontal" Margin="0,10,0,0">
-                        <Button Content="Test connection" Style="{StaticResource Button.Base}"
-                                Command="{Binding TestTargetCommand}" />
-                        <CheckBox Content="Remember password" Style="{StaticResource Check.Small}" Margin="10,0,0,0"
-                                  IsChecked="{Binding Target.RememberPassword}" />
-                    </StackPanel>
+                    <Border Grid.Row="5" Height="1" Background="{DynamicResource Brush.Border}" Margin="0,2,0,6" />
 
-                    <TextBlock Text="{Binding Target.TestMessage}" TextWrapping="Wrap" Margin="0,8,0,0" FontSize="11"
-                               Visibility="{Binding Target.HasTestMessage, Converter={StaticResource BoolToVisibility}}">
-                        <TextBlock.Style>
-                            <Style TargetType="TextBlock">
-                                <Setter Property="Foreground" Value="{DynamicResource Brush.Success}" />
-                                <Style.Triggers>
-                                    <DataTrigger Binding="{Binding Target.TestFailed}" Value="True">
-                                        <Setter Property="Foreground" Value="{DynamicResource Brush.Danger}" />
-                                    </DataTrigger>
-                                </Style.Triggers>
-                            </Style>
-                        </TextBlock.Style>
-                    </TextBlock>
-                </StackPanel>
+                    <Grid Grid.Row="6" VerticalAlignment="Top">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <Button Content="Test connection" Style="{StaticResource Button.Base}"
+                                Command="{Binding TestTargetCommand}" VerticalAlignment="Top" />
+                        <TextBlock Grid.Column="1" Text="{Binding Target.TestMessage}" TextWrapping="Wrap" Margin="10,0,0,0"
+                                   FontSize="11" VerticalAlignment="Center"
+                                   Visibility="{Binding Target.HasTestMessage, Converter={StaticResource BoolToVisibility}}">
+                            <TextBlock.Style>
+                                <Style TargetType="TextBlock">
+                                    <Setter Property="Foreground" Value="{DynamicResource Brush.Success}" />
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding Target.TestFailed}" Value="True">
+                                            <Setter Property="Foreground" Value="{DynamicResource Brush.Danger}" />
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </TextBlock.Style>
+                        </TextBlock>
+                    </Grid>
+                </Grid>
             </Border>
         </Grid>
 
-        <Border Grid.Row="3" Background="{DynamicResource Brush.WarnBackground}" Padding="10,8" Margin="0,12,0,0"
+        <Border Grid.Row="2" Background="{DynamicResource Brush.WarnBackground}" Padding="12,7" Margin="12,10,12,0"
                 CornerRadius="8" Visibility="{Binding HasError, Converter={StaticResource BoolToVisibility}}">
             <TextBlock Text="{Binding ErrorMessage}" TextWrapping="Wrap" FontSize="11.5"
                        Foreground="{DynamicResource Brush.WarnText}" />
         </Border>
 
-        <Grid Grid.Row="4" Margin="0,12,0,0">
-            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                <TextBlock Text="{Binding StatusText}" Style="{StaticResource Text.Muted}" VerticalAlignment="Center" />
-            </StackPanel>
-            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
-                <Button Content="Load demo instead" Style="{StaticResource Button.Ghost}"
-                        Command="{Binding DemoCommand}" />
-                <Button Content="Connect" Style="{StaticResource Button.Primary}" Margin="8,0,0,0" Padding="18,6"
-                        Command="{Binding ConnectCommand}" IsDefault="True" />
-            </StackPanel>
-        </Grid>
+        <!-- footer -->
+        <Border Grid.Row="3" Background="{DynamicResource Brush.TopBar}" BorderBrush="{DynamicResource Brush.Border}"
+                BorderThickness="0,1,0,0" Padding="14,9" Margin="0,12,0,0">
+            <Grid>
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                    <CheckBox Content="Remember password" Style="{StaticResource Check.Small}"
+                              IsChecked="{Binding RememberPasswords, Mode=TwoWay}" />
+                    <TextBlock Text="encrypted with Windows DPAPI, this Windows account only" FontSize="9.5"
+                               Foreground="{DynamicResource Brush.TextMuted}" Margin="10,0,0,0"
+                               VerticalAlignment="Center" />
+                </StackPanel>
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                    <Button Content="&#x21C4;  Swap sides" Style="{StaticResource Button.Ghost}"
+                            Command="{Binding SwapCommand}" />
+                    <Button Content="Connect" Style="{StaticResource Button.Primary}" Margin="8,0,0,0" Padding="18,6"
+                            Command="{Binding ConnectCommand}" IsDefault="True" />
+                </StackPanel>
+            </Grid>
+        </Border>
     </Grid>
 </Window>

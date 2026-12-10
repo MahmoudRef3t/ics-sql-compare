@@ -7,6 +7,9 @@ namespace SchemaCompare.Desktop.Settings
     {
         public AppTheme Theme { get; set; } = AppTheme.Dark;
 
+        /// <summary>The accent colour, as a hex string. Kept between runs.</summary>
+        public string AccentColor { get; set; } = AccentPalette.DefaultHex;
+
         public string SourceConnectionString { get; set; }
 
         public string TargetConnectionString { get; set; }

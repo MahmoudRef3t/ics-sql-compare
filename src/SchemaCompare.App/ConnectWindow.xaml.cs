@@ -1,4 +1,5 @@
 using System;
+using System.ComponentModel;
 using System.Windows;
 using System.Windows.Controls;
 using SchemaCompare.Desktop.Settings;
@@ -16,25 +17,19 @@ namespace SchemaCompare.App
             _viewModel = viewModel;
             DataContext = viewModel;
             viewModel.Load();
-            viewModel.ConnectRequested += OnConnectRequested;
-            viewModel.DemoRequested += OnDemoRequested;
+
+            // A remembered connection (or a Swap) puts a password into the view model; the box has to
+            // follow it, and the guard keeps the two from bouncing the value back and forth.
+            _viewModel.Source.PropertyChanged += OnSourceChanged;
+            _viewModel.Target.PropertyChanged += OnTargetChanged;
+            _viewModel.ConnectRequested += OnConnectRequested;
 
             Loaded += delegate
             {
-                if (!string.IsNullOrEmpty(viewModel.Source.Password))
-                {
-                    SourcePassword.Password = viewModel.Source.Password;
-                }
-
-                if (!string.IsNullOrEmpty(viewModel.Target.Password))
-                {
-                    TargetPassword.Password = viewModel.Target.Password;
-                }
+                SyncPassword(SourcePassword, _viewModel.Source.Password);
+                SyncPassword(TargetPassword, _viewModel.Target.Password);
             };
         }
-
-        /// <summary>True when the user asked for the demo data instead of a real connection.</summary>
-        public bool DemoRequested { get; private set; }
 
         private void OnConnectRequested(object sender, EventArgs e)
         {
@@ -42,11 +37,36 @@ namespace SchemaCompare.App
             Close();
         }
 
-        private void OnDemoRequested(object sender, EventArgs e)
+        protected override void OnClosed(EventArgs e)
         {
-            DemoRequested = true;
-            DialogResult = false;
-            Close();
+            // What was typed is worth keeping even when the user closes the screen without connecting.
+            _viewModel.Persist();
+            base.OnClosed(e);
+        }
+
+        private void OnSourceChanged(object sender, PropertyChangedEventArgs e)
+        {
+            if (e.PropertyName == "Password")
+            {
+                SyncPassword(SourcePassword, _viewModel.Source.Password);
+            }
+        }
+
+        private void OnTargetChanged(object sender, PropertyChangedEventArgs e)
+        {
+            if (e.PropertyName == "Password")
+            {
+                SyncPassword(TargetPassword, _viewModel.Target.Password);
+            }
+        }
+
+        private static void SyncPassword(PasswordBox box, string password)
+        {
+            string next = password ?? string.Empty;
+            if (box.Password != next)
+            {
+                box.Password = next;
+            }
         }
 
         private void OnSourcePasswordChanged(object sender, RoutedEventArgs e)
@@ -59,26 +79,30 @@ namespace SchemaCompare.App
             _viewModel.Target.Password = ((PasswordBox)sender).Password;
         }
 
-        private void OnRecentClick(object sender, RoutedEventArgs e)
+        private void OnAccentClick(object sender, RoutedEventArgs e)
         {
             var button = sender as Button;
-            var profile = button == null ? null : button.Tag as ConnectionProfile;
-            if (profile == null)
-            {
-                return;
-            }
+            var choice = button == null ? null : button.DataContext as AccentChoice;
+            _viewModel.SelectAccent(choice);
+        }
 
-            // Ctrl-click fills the target side, a plain click fills the source side.
-            bool forTarget = (System.Windows.Input.Keyboard.Modifiers & System.Windows.Input.ModifierKeys.Control) == System.Windows.Input.ModifierKeys.Control;
-            _viewModel.UseRecent(profile, forTarget);
-
-            if (forTarget && !string.IsNullOrEmpty(_viewModel.Target.Password))
+        private void OnSourceRecentChanged(object sender, SelectionChangedEventArgs e)
+        {
+            var combo = sender as ComboBox;
+            var profile = combo == null ? null : combo.SelectedItem as ConnectionProfile;
+            if (profile != null)
             {
-                TargetPassword.Password = _viewModel.Target.Password;
+                _viewModel.UseRecent(profile, false);
             }
-            else if (!forTarget && !string.IsNullOrEmpty(_viewModel.Source.Password))
+        }
+
+        private void OnTargetRecentChanged(object sender, SelectionChangedEventArgs e)
+        {
+            var combo = sender as ComboBox;
+            var profile = combo == null ? null : combo.SelectedItem as ConnectionProfile;
+            if (profile != null)
             {
-                SourcePassword.Password = _viewModel.Source.Password;
+                _viewModel.UseRecent(profile, true);
             }
         }
     }

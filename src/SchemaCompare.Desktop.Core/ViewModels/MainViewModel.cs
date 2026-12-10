@@ -24,6 +24,7 @@ namespace SchemaCompare.Desktop.ViewModels
         private readonly ISchemaProvider _provider;
         private readonly SettingsService _settings;
         private readonly ThemeService _themes;
+        private readonly AccentService _accents;
 
         private SchemaComparisonResult _result;
         private DatabaseSchema _sourceSchema;
@@ -45,7 +46,8 @@ namespace SchemaCompare.Desktop.ViewModels
             SettingsService settings,
             ThemeService themes,
             IDataProvider dataProvider = null,
-            ISecretProtector protector = null)
+            ISecretProtector protector = null,
+            AccentService accents = null)
         {
             if (provider == null)
             {
@@ -65,6 +67,7 @@ namespace SchemaCompare.Desktop.ViewModels
             _provider = provider;
             _settings = settings;
             _themes = themes;
+            _accents = accents;
 
             Source = new ConnectionViewModel();
             Target = new ConnectionViewModel();
@@ -92,6 +95,12 @@ namespace SchemaCompare.Desktop.ViewModels
             // service rather than by the click that changed it.
             _themes.ThemeChanged += OnThemeChanged;
             LoadSavedConnections();
+        }
+
+        /// <summary>The accent service the connect screen uses; null when the app has none.</summary>
+        public AccentService Accents
+        {
+            get { return _accents; }
         }
 
         public ConnectionViewModel Source { get; private set; }
@@ -190,7 +199,15 @@ namespace SchemaCompare.Desktop.ViewModels
         public string StatusText
         {
             get { return _statusText; }
-            private set { SetProperty(ref _statusText, value); }
+            private set
+            {
+                if (SetProperty(ref _statusText, value) && HasStatusDetail)
+                {
+                    // Any ordinary status message clears the error line under it.
+                    StatusDetail = string.Empty;
+                    HasStatusDetail = false;
+                }
+            }
         }
 
         public string CompareSummary
@@ -288,7 +305,7 @@ namespace SchemaCompare.Desktop.ViewModels
             }
             catch (Exception exception)
             {
-                StatusText = "Compare failed: " + exception.Message;
+                ReportFailure("Compare failed", exception);
             }
             finally
             {

@@ -1,4 +1,4 @@
-# ICS SQL COMPARE 1.1.2
+# ICS SQL COMPARE 1.2.0
 
 A Windows desktop tool that compares two SQL Server databases and writes the
 migration script that turns one into the other.
@@ -6,13 +6,37 @@ migration script that turns one into the other.
 | | |
 | --- | --- |
 | Product name | ICS SQL COMPARE |
-| Version | 1.1.2 (assembly, file and informational version) |
+| Version | 1.2.0 (assembly, file and informational version) |
 | Executable | `IcsSqlCompare.exe` |
 | Solution | `SchemaCompare.sln` (project and folder names kept) |
 
 The version and product name live in `Directory.Build.props` at the root, so
 every assembly reports the same values. The window title is
-`ICS SQL COMPARE 1.1`.
+`ICS SQL COMPARE 1.2`.
+
+## What is new in 1.2.0
+
+- **Connect screen rebuilt** as one compact screen with both sides visible: server, login,
+  user, password and database for source and target next to each other, a per-side picker of
+  remembered connections, a **Swap sides** button, and the accent picker in the header.
+- **Accent colour**: six accents, applied to buttons, selections and highlights, saved in
+  `settings.ini` and restored on the next launch (works with both the dark and light skin).
+- **Login details are kept**: server, authentication mode, user name and database are saved on
+  every connect and every close, and the password is stored DPAPI-protected for the current
+  Windows account only.
+- **The demo button is gone** from the shipped screens. The demo data is still reachable from
+  the command line with `--demo` for support work.
+- **App icon**: a multi-size `app.ico` (16 to 256 px) wired as the executable icon, the window
+  icon and the taskbar icon.
+- **Fix: databases with indexed views, indexes on computed columns or filtered indexes.** Every
+  connection the app opens now runs `SET ARITHABORT ON; SET ANSI_NULLS ON;
+  SET QUOTED_IDENTIFIER ON; SET ANSI_PADDING ON; SET ANSI_WARNINGS ON;
+  SET CONCAT_NULL_YIELDS_NULL ON; SET NUMERIC_ROUNDABORT OFF;` before any query, so a compare no
+  longer fails with "SELECT failed because the following SET options have incorrect settings:
+  'ARITHABORT'". Covered by real-server tests that build exactly that shape of database.
+- **Readable failures**: the status bar keeps one short line, shows the full message on a second
+  line and in its tooltip, and writes the whole exception to
+  `%AppData%\ICS SQL COMPARE\logs\error-<timestamp>.log`.
 
 ## Requirements
 

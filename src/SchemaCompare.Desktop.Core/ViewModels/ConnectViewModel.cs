@@ -19,6 +19,7 @@ namespace SchemaCompare.Desktop.ViewModels
 
         private readonly SettingsService _settings;
         private readonly ISecretProtector _protector;
+        private readonly AccentService _accents;
         private string _errorMessage = string.Empty;
         private bool _isBusy;
         private string _statusText = "Pick the source and the target database.";
@@ -27,7 +28,8 @@ namespace SchemaCompare.Desktop.ViewModels
             SettingsService settings,
             ISecretProtector protector,
             ConnectionViewModel source,
-            ConnectionViewModel target)
+            ConnectionViewModel target,
+            AccentService accents = null)
         {
             if (settings == null)
             {
@@ -39,6 +41,13 @@ namespace SchemaCompare.Desktop.ViewModels
             Source = source ?? new ConnectionViewModel();
             Target = target ?? new ConnectionViewModel();
 
+            _accents = accents;
+            Accents = new ObservableCollection<AccentChoice>();
+            foreach (AccentOption option in AccentPalette.All)
+            {
+                Accents.Add(new AccentChoice(option));
+            }
+
             Recent = new ObservableCollection<ConnectionProfile>();
             SourceDatabases = new ObservableCollection<string>();
             TargetDatabases = new ObservableCollection<string>();
@@ -48,8 +57,7 @@ namespace SchemaCompare.Desktop.ViewModels
             LoadSourceDatabasesCommand = new AsyncRelayCommand(LoadSourceDatabasesAsync, () => !IsBusy);
             LoadTargetDatabasesCommand = new AsyncRelayCommand(LoadTargetDatabasesAsync, () => !IsBusy);
             ConnectCommand = new AsyncRelayCommand(ConnectAsync, () => !IsBusy);
-            DemoCommand = new RelayCommand(RequestDemo, () => !IsBusy);
-            UseRecentSourceCommand = new RelayCommand(delegate { }, () => true);
+            SwapCommand = new RelayCommand(SwapSides, () => !IsBusy);
         }
 
         public ConnectionViewModel Source { get; private set; }
@@ -72,15 +80,13 @@ namespace SchemaCompare.Desktop.ViewModels
 
         public AsyncRelayCommand ConnectCommand { get; private set; }
 
-        public RelayCommand DemoCommand { get; private set; }
+        public RelayCommand SwapCommand { get; private set; }
 
-        public RelayCommand UseRecentSourceCommand { get; private set; }
+        /// <summary>The swatches in the header, one per accent colour.</summary>
+        public ObservableCollection<AccentChoice> Accents { get; private set; }
 
         /// <summary>Raised when both sides are ready and the user pressed Connect.</summary>
         public event EventHandler ConnectRequested;
-
-        /// <summary>Raised for "Load demo" so the main window can show sample data instead.</summary>
-        public event EventHandler DemoRequested;
 
         public bool RememberPasswords
         {
@@ -133,7 +139,7 @@ namespace SchemaCompare.Desktop.ViewModels
                     TestTargetCommand.RaiseCanExecuteChanged();
                     LoadSourceDatabasesCommand.RaiseCanExecuteChanged();
                     LoadTargetDatabasesCommand.RaiseCanExecuteChanged();
-                    DemoCommand.RaiseCanExecuteChanged();
+                    SwapCommand.RaiseCanExecuteChanged();
                 }
             }
         }
@@ -160,10 +166,111 @@ namespace SchemaCompare.Desktop.ViewModels
 
             Source.LoadFrom(_settings.Current.SourceConnectionString);
             Target.LoadFrom(_settings.Current.TargetConnectionString);
+
+            // The connection string is stored without the password; the remembered profile carries it
+            // DPAPI-protected, so the box comes back filled the way the user left it.
+            RestorePassword(Source);
+            RestorePassword(Target);
+            SyncAccentSelection();
             Source.RememberPassword = _settings.Current.RememberPasswords;
             Target.RememberPassword = _settings.Current.RememberPasswords;
             OnPropertyChanged("RememberPasswords");
             OnPropertyChanged("HasRecent");
+        }
+
+        private void RestorePassword(ConnectionViewModel side)
+        {
+            if (string.IsNullOrEmpty(side.Server) || string.IsNullOrEmpty(side.UserName))
+            {
+                return;
+            }
+
+            foreach (ConnectionProfile profile in _settings.Current.RecentConnections)
+            {
+                if (string.Equals(profile.Server, side.Server, StringComparison.OrdinalIgnoreCase)
+                    && string.Equals(profile.Database, side.Database, StringComparison.OrdinalIgnoreCase)
+                    && string.Equals(profile.UserName, side.UserName, StringComparison.OrdinalIgnoreCase))
+                {
+                    string saved = profile.GetPassword(_protector);
+                    if (!string.IsNullOrEmpty(saved))
+                    {
+                        side.Password = saved;
+                    }
+
+                    return;
+                }
+            }
+        }
+
+        /// <summary>Swaps the two sides, so the same pair can be compared the other way round.</summary>
+        public void SwapSides()
+        {
+            string server = Source.Server;
+            string database = Source.Database;
+            bool integrated = Source.IntegratedSecurity;
+            string user = Source.UserName;
+            string password = Source.Password;
+
+            Source.Server = Target.Server;
+            Source.Database = Target.Database;
+            Source.IntegratedSecurity = Target.IntegratedSecurity;
+            Source.UserName = Target.UserName;
+            Source.Password = Target.Password;
+
+            Target.Server = server;
+            Target.Database = database;
+            Target.IntegratedSecurity = integrated;
+            Target.UserName = user;
+            Target.Password = password;
+
+            StatusText = "Swapped: the source is now on the right.";
+        }
+
+        /// <summary>Remembers the picked accent so the next launch keeps it.</summary>
+        public void SelectAccent(AccentChoice choice)
+        {
+            if (choice == null || _accents == null)
+            {
+                return;
+            }
+
+            _accents.Set(choice.Hex);
+            SyncAccentSelection();
+        }
+
+        private void SyncAccentSelection()
+        {
+            string current = _accents == null ? AccentPalette.DefaultHex : _accents.Current.Hex;
+            foreach (AccentChoice choice in Accents)
+            {
+                choice.IsSelected = string.Equals(choice.Hex, current, StringComparison.OrdinalIgnoreCase);
+            }
+        }
+
+        /// <summary>The remembered connection picked for the source side, if any.</summary>
+        public ConnectionProfile SourceRecent
+        {
+            get { return null; }
+            set
+            {
+                if (value != null)
+                {
+                    UseRecent(value, false);
+                }
+            }
+        }
+
+        /// <summary>The remembered connection picked for the target side, if any.</summary>
+        public ConnectionProfile TargetRecent
+        {
+            get { return null; }
+            set
+            {
+                if (value != null)
+                {
+                    UseRecent(value, true);
+                }
+            }
         }
 
         /// <summary>Offers one of the remembered connections to the given side.</summary>
@@ -286,15 +393,6 @@ namespace SchemaCompare.Desktop.ViewModels
             finally
             {
                 IsBusy = false;
-            }
-        }
-
-        private void RequestDemo()
-        {
-            EventHandler handler = DemoRequested;
-            if (handler != null)
-            {
-                handler(this, EventArgs.Empty);
             }
         }
 

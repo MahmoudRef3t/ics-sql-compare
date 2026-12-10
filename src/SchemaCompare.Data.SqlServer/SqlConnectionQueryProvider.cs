@@ -102,6 +102,10 @@ namespace SchemaCompare.Data.SqlServer
             if (_connection.State != ConnectionState.Open)
             {
                 _connection.Open();
+
+                // A database with an indexed view or an index on a computed column rejects every query
+                // unless the session carries the options SQL Server asks for.
+                SqlSessionOptions.Apply(_connection);
             }
 
             return _connection;

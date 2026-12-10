@@ -34,6 +34,7 @@ namespace SchemaCompare.Data.SqlServer
                 using (var connection = new SqlConnection(connectionString))
                 {
                     connection.Open();
+                    SqlSessionOptions.Apply(connection);
                     using (SqlCommand command = connection.CreateCommand())
                     {
                         command.CommandTimeout = 0;
