@@ -1,4 +1,4 @@
-# ICS SQL COMPARE 1.0
+# ICS SQL COMPARE 1.1.2
 
 A Windows desktop tool that compares two SQL Server databases and writes the
 migration script that turns one into the other.
@@ -6,13 +6,13 @@ migration script that turns one into the other.
 | | |
 | --- | --- |
 | Product name | ICS SQL COMPARE |
-| Version | 1.0.0 (assembly, file and informational version) |
+| Version | 1.1.2 (assembly, file and informational version) |
 | Executable | `IcsSqlCompare.exe` |
 | Solution | `SchemaCompare.sln` (project and folder names kept) |
 
 The version and product name live in `Directory.Build.props` at the root, so
 every assembly reports the same values. The window title is
-`ICS SQL COMPARE 1.0`.
+`ICS SQL COMPARE 1.1`.
 
 ## Requirements
 
@@ -103,15 +103,14 @@ drop dependent objects, create new tables, alter columns, then indexes,
 constraints, programmable objects, and finally drops. Destructive statements are
 flagged, and every statement is a separate row you can untick before saving.
 
-Nothing is ever executed by the app. You review the script, edit it, and run it
-yourself. Applying it from inside the tool is not wired yet.
+The app never runs anything on its own. The script is always written for review first, and applying
+it is a separate step that asks for confirmation, takes a backup and runs inside one transaction.
 
 ## Not in this build
 
-- Snapshots and history (tabs are placeholders).
-- Data comparison of views, and of tables with no primary key and no unique index.
-- Applying the script to a target database from inside the app.
-- Object-level filters, ignore rules, and a report export other than the `.sql` file.
+- Data comparison of views.
+- Object-level filters and ignore rules.
+- A saved "compare profile" that restores a whole session in one click.
 
 ## Layout of the window
 
@@ -120,7 +119,7 @@ cards for source and target with the Compare button. Below that: the differences
 list with filter chips, the two DDL panes side by side, the change table for the
 selected object, and the script drawer at the bottom.
 
-## Version 1.1.2
+## What is new since 1.0
 
 ### Connect screen (new)
 The app now opens on a Connect window instead of the demo.
@@ -172,7 +171,7 @@ IcsSqlCompare.Cli demo
 Exit codes: `0` ran fine (nothing to do, or `--fail-on-diff` was not used), `1` differences found and
 `--fail-on-diff` was used, `2` an error. This is what makes it usable as a CI gate.
 
-### Fixed
+### Fixed in 1.1.0
 - The status bar theme label now follows the theme that was actually applied, not the click that
   changed it.
 - The "Changes on the selected object" table no longer runs under the script drawer: it has a header
@@ -182,12 +181,42 @@ Exit codes: `0` ran fine (nothing to do, or `--fail-on-diff` was not used), `1` 
   modules now start their own batch. This was found by the real-server tests below, not by a unit test.
 
 
-### 1.1.2 — two fixes found by testing, not by the UI
+## Version 1.1.2 — the connect screen no longer crashes
 
-- **Backup never ran.** The backup statement used `STATS = 0`, which SQL Server rejects, so every
-  apply with "take a backup first" would have stopped before running anything. Now `STATS = 10`, and
-  the backup is verified on a real server with `RESTORE VERIFYONLY`.
-- The rollback script is now proven end to end: a real apply is run, then the generated rollback
+**What went wrong.** 1.1.1 crashed the moment the connect window opened, with
+`XamlParseException ... 'CheckBox' TargetType does not match type of element 'RadioButton'`.
+The window applied the CheckBox style (`Check.Small`) to its RadioButtons and the TextBox style
+(`TextBox.Field`) to its database ComboBoxes. WPF checks a style's `TargetType` when the element is
+loaded, so the build stayed clean and the app still crashed on launch.
+
+**The fix.**
+
+- Two new styles with the right target type: `Radio.Small` (`TargetType="RadioButton"`, a small circle
+  that follows the theme) and `ComboBox.Field` (`TargetType="ComboBox"`).
+- Every XAML file was re-checked for the same class of mistake; nothing else was mismatched.
+
+**The guard, so it cannot come back.** `tests/SchemaCompare.Core.Tests/XamlIntegrityTests.cs` reads
+every `.xaml` file in the solution and fails the test run when:
+
+| Check | The run-time crash it prevents |
+| --- | --- |
+| A `Style` is applied to an element of a different type (following `BasedOn` to the real type) | `XamlParseException: TargetType does not match` |
+| A `{StaticResource}` / `{DynamicResource}` key is used but defined nowhere | `Cannot find resource named ...` |
+| An event handler named in XAML (`Click`, `Loaded`, `PasswordChanged`, ...) has no method in the code-behind | `XamlParseException: handler not found` |
+| An `x:Name` repeats in the same name scope | `XamlParseException: name already registered` |
+
+The guard was verified by reintroducing the exact 1.1.1 mistake (a RadioButton on `Check.Small`): the
+test failed and pointed at the line, and passed again once reverted. It covers every window:
+main, connect, apply, snapshots and history, plus both theme dictionaries.
+
+## Version 1.1.1 — two defects found by testing the real server
+
+- **The backup never ran.** The backup statement used `STATS = 0`, which SQL Server rejects
+  (`The value '0' is not within range for the STATS parameter`), so every apply with "take a backup
+  first" would have stopped before running a single statement. It is `STATS = 10` now, and the backup
+  is verified on a real server: the `.bak` file is written to the server's folder and
+  `RESTORE VERIFYONLY` on it succeeds.
+- **The rollback script is now proven end to end.** A real apply is run, then the generated rollback
   script is applied, and the target is compared against its pre-apply state and must match exactly.
 
 ## Real SQL Server tests
@@ -212,3 +241,11 @@ What they do on the server, for real:
 4. Check that an update scripts only the changed columns.
 5. Check the connection diagnostics: a wrong password must come back as a login failure, not as a
    raw exception, and the database list must contain the databases that exist.
+6. Run the apply pipeline itself (`ScriptApplier` + `SqlScriptExecutor`) on a real database: a good
+   script commits and leaves the two databases identical; a script whose last statement fails rolls
+   everything back and the target is unchanged.
+7. Apply a script, then apply the generated rollback script, and assert the target is back to exactly
+   the shape it had before (compared schema against schema).
+
+Test counts for 1.1.2: **94 unit tests** (including the four XAML integrity checks) and
+**11 real-server integration tests**, all passing.
