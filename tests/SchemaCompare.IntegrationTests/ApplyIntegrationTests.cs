@@ -106,5 +106,47 @@ CREATE TABLE dbo.CL_ITEM (
 
             Assert.True(Compare().HasChanges, "the failed run must not have changed the target");
         }
+
+        [RealSqlServerFact]
+        public void RollbackScript_TakesTheTargetBackToWhereItWas()
+        {
+            Recreate();
+
+            // What the target looks like before anything runs.
+            DatabaseSchema before = SqlServerSchemaSource.ReadSchema(SqlTestServer.ForDatabase(TargetDatabase));
+
+            List<ScriptStatement> forward = Script();
+            using (var executor = new SqlScriptExecutor(SqlTestServer.ForDatabase(TargetDatabase)))
+            {
+                ApplyResult applied = new ScriptApplier(executor).Apply(forward);
+                Assert.True(applied.Success, applied.Error);
+            }
+
+            Assert.False(Compare().HasChanges, "the forward script must land first");
+
+            // The rollback script is the same comparison with the two sides swapped: it turns the
+            // current (source-shaped) target back into the shape it had before the apply.
+            DatabaseSchema afterApply = SqlServerSchemaSource.ReadSchema(SqlTestServer.ForDatabase(TargetDatabase));
+            SchemaComparisonResult rollbackComparison = new SchemaComparer(new ComparisonOptions()).Compare(before, afterApply);
+            List<ScriptStatement> rollback = new SyncScriptGenerator(
+                SyncScriptOptions.ForTargetVersion(afterApply.ProductVersion)).Generate(rollbackComparison);
+            Assert.NotEmpty(rollback);
+
+            using (var executor = new SqlScriptExecutor(SqlTestServer.ForDatabase(TargetDatabase)))
+            {
+                ApplyResult undone = new ScriptApplier(executor).Apply(rollback);
+                Assert.True(undone.Success, undone.Error);
+            }
+
+            DatabaseSchema restored = SqlServerSchemaSource.ReadSchema(SqlTestServer.ForDatabase(TargetDatabase));
+            SchemaComparisonResult difference = new SchemaComparer(new ComparisonOptions()).Compare(before, restored);
+            Assert.False(difference.HasChanges, "the rollback script must restore the original target exactly");
+
+            object priceColumn = SqlTestServer.Scalar(
+                TargetDatabase,
+                "SELECT COUNT(*) FROM sys.columns WHERE object_id = OBJECT_ID('dbo.CL_ITEM') AND name = 'PRICE';");
+            Assert.Equal(0, Convert.ToInt32(priceColumn));
+        }
+
     }
 }

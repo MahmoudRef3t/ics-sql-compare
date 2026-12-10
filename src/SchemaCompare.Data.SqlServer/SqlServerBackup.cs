@@ -30,7 +30,7 @@ namespace SchemaCompare.Data.SqlServer
                 string name = (string.IsNullOrEmpty(label) ? database : label) + "-" + stamp + ".bak";
                 string path = backupFolderOnServer.TrimEnd('\\', '/') + "\\" + name;
 
-                string sql = "BACKUP DATABASE " + Quote(database) + " TO DISK = @path WITH INIT, COPY_ONLY, CHECKSUM, STATS = 0;";
+                string sql = "BACKUP DATABASE " + Quote(database) + " TO DISK = @path WITH INIT, COPY_ONLY, CHECKSUM, STATS = 10;";
                 using (var connection = new SqlConnection(connectionString))
                 {
                     connection.Open();

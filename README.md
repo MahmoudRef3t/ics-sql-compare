@@ -120,7 +120,7 @@ cards for source and target with the Compare button. Below that: the differences
 list with filter chips, the two DDL panes side by side, the change table for the
 selected object, and the script drawer at the bottom.
 
-## Version 1.1.0
+## Version 1.1.1
 
 ### Connect screen (new)
 The app now opens on a Connect window instead of the demo.
@@ -180,6 +180,15 @@ Exit codes: `0` ran fine (nothing to do, or `--fail-on-diff` was not used), `1` 
 - A generated script no longer leaks its own header comment into a stored procedure, view, function
   or trigger body. SQL Server keeps a module's text from the first comment in the batch, so those
   modules now start their own batch. This was found by the real-server tests below, not by a unit test.
+
+
+### 1.1.1 — two fixes found by testing, not by the UI
+
+- **Backup never ran.** The backup statement used `STATS = 0`, which SQL Server rejects, so every
+  apply with "take a backup first" would have stopped before running anything. Now `STATS = 10`, and
+  the backup is verified on a real server with `RESTORE VERIFYONLY`.
+- The rollback script is now proven end to end: a real apply is run, then the generated rollback
+  script is applied, and the target is compared against its pre-apply state and must match exactly.
 
 ## Real SQL Server tests
 

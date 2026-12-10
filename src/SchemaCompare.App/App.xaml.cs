@@ -106,7 +106,7 @@ namespace SchemaCompare.App
             {
                 MessageBox.Show(
                     headline + Environment.NewLine + Environment.NewLine + detail,
-                    "ICS SQL COMPARE 1.1",
+                    "ICS SQL COMPARE 1.1.1",
                     MessageBoxButton.OK,
                     MessageBoxImage.Error);
             }

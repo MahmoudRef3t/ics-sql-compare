@@ -5,10 +5,10 @@
     <Product>ICS SQL COMPARE</Product>
     <Company>ICS Zoom</Company>
     <Copyright>Copyright (c) 2026 ICS Zoom</Copyright>
-    <Version>1.1.0</Version>
-    <AssemblyVersion>1.1.0.0</AssemblyVersion>
-    <FileVersion>1.1.0.0</FileVersion>
-    <InformationalVersion>1.1.0</InformationalVersion>
+    <Version>1.1.1</Version>
+    <AssemblyVersion>1.1.1.0</AssemblyVersion>
+    <FileVersion>1.1.1.0</FileVersion>
+    <InformationalVersion>1.1.1</InformationalVersion>
     <NeutralLanguage>en</NeutralLanguage>
   </PropertyGroup>
 
