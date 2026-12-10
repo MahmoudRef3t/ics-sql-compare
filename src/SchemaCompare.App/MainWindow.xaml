@@ -40,11 +40,11 @@
     <Grid>
         <!-- the lit base the glass sits on: without something behind it, translucency reads as flat grey -->
         <Grid IsHitTestVisible="False">
-            <Ellipse Width="920" Height="640" Fill="{DynamicResource Brush.Glow.One}"
+            <Ellipse Width="920" Height="640" Visibility="Collapsed" Fill="{DynamicResource Brush.Glow.One}"
                      HorizontalAlignment="Left" VerticalAlignment="Top" Margin="-260,-300,0,0" />
-            <Ellipse Width="780" Height="560" Fill="{DynamicResource Brush.Glow.Two}"
+            <Ellipse Width="780" Height="560" Visibility="Collapsed" Fill="{DynamicResource Brush.Glow.Two}"
                      HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,-240,-200,0" />
-            <Ellipse Width="1000" Height="660" Fill="{DynamicResource Brush.Glow.Three}"
+            <Ellipse Width="1000" Height="660" Visibility="Collapsed" Fill="{DynamicResource Brush.Glow.Three}"
                      HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0,0,-180,-300" />
         </Grid>
 

@@ -2,26 +2,26 @@
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
 
     <!-- Dark skin: the palette from the approved design (design B). -->
-    <SolidColorBrush x:Key="Brush.Window" Color="#0D1320" />
-    <SolidColorBrush x:Key="Brush.Surface" Color="#0F1727" />
-    <SolidColorBrush x:Key="Brush.SurfaceAlt" Color="#121C2D" />
-    <SolidColorBrush x:Key="Brush.Rail" Color="#0B111C" />
-    <SolidColorBrush x:Key="Brush.TopBar" Color="#111A29" />
-    <SolidColorBrush x:Key="Brush.Drawer" Color="#0A101B" />
-    <SolidColorBrush x:Key="Brush.Border" Color="#1A2436" />
-    <SolidColorBrush x:Key="Brush.BorderSoft" Color="#24334B" />
-    <SolidColorBrush x:Key="Brush.Text" Color="#E6EDF6" />
-    <SolidColorBrush x:Key="Brush.TextSecondary" Color="#8FA2BB" />
-    <SolidColorBrush x:Key="Brush.TextMuted" Color="#6F86A3" />
-    <SolidColorBrush x:Key="Brush.Accent" Color="#38BDF8" />
-    <SolidColorBrush x:Key="Brush.AccentDeep" Color="#1B7FD4" />
+    <SolidColorBrush x:Key="Brush.Window" Color="#0E141F" />
+    <SolidColorBrush x:Key="Brush.Surface" Color="#161E2B" />
+    <SolidColorBrush x:Key="Brush.SurfaceAlt" Color="#161E2B" />
+    <SolidColorBrush x:Key="Brush.Rail" Color="#131A26" />
+    <SolidColorBrush x:Key="Brush.TopBar" Color="#161E2B" />
+    <SolidColorBrush x:Key="Brush.Drawer" Color="#161E2B" />
+    <SolidColorBrush x:Key="Brush.Border" Color="#2A3446" />
+    <SolidColorBrush x:Key="Brush.BorderSoft" Color="#2A3446" />
+    <SolidColorBrush x:Key="Brush.Text" Color="#E8EEF7" />
+    <SolidColorBrush x:Key="Brush.TextSecondary" Color="#A9B6C8" />
+    <SolidColorBrush x:Key="Brush.TextMuted" Color="#7E8DA4" />
+    <SolidColorBrush x:Key="Brush.Accent" Color="#60A5FA" />
+    <SolidColorBrush x:Key="Brush.AccentDeep" Color="#2563EB" />
     <SolidColorBrush x:Key="Brush.Success" Color="#34D399" />
     <SolidColorBrush x:Key="Brush.Warning" Color="#FBBF24" />
     <SolidColorBrush x:Key="Brush.Danger" Color="#F87171" />
-    <SolidColorBrush x:Key="Brush.Chip" Color="#16223A" />
-    <SolidColorBrush x:Key="Brush.ChipSelected" Color="#1D3A5C" />
-    <SolidColorBrush x:Key="Brush.ItemSelected" Color="#132A45" />
-    <SolidColorBrush x:Key="Brush.ItemSelectedBorder" Color="#25507D" />
+    <SolidColorBrush x:Key="Brush.Chip" Color="#1E2836" />
+    <SolidColorBrush x:Key="Brush.ChipSelected" Color="#22314A" />
+    <SolidColorBrush x:Key="Brush.ItemSelected" Color="#1B2A42" />
+    <SolidColorBrush x:Key="Brush.ItemSelectedBorder" Color="#2F4A70" />
     <SolidColorBrush x:Key="Brush.Code.Keyword" Color="#7CC4FF" />
     <SolidColorBrush x:Key="Brush.Code.String" Color="#F0A878" />
     <SolidColorBrush x:Key="Brush.Code.Comment" Color="#546B88" />
@@ -37,26 +37,26 @@
     <!-- WPF has no backdrop blur, so the glass is built the way it reads: a lit
          gradient base, translucent panels over it, a 1px light edge and a top
          highlight inside every panel. -->
-    <SolidColorBrush x:Key="Brush.Glass.Border" Color="#2BFFFFFF" />
-    <SolidColorBrush x:Key="Brush.Glass.Highlight" Color="#3DFFFFFF" />
-    <SolidColorBrush x:Key="Brush.Glass.Badge" Color="#33FFFFFF" />
-    <LinearGradientBrush x:Key="Brush.Glass.Card" StartPoint="0,0" EndPoint="0.35,1">
-        <GradientStop Offset="0" Color="#1CFFFFFF" />
-        <GradientStop Offset="1" Color="#09FFFFFF" />
+    <SolidColorBrush x:Key="Brush.Glass.Border" Color="#2A3446" />
+    <SolidColorBrush x:Key="Brush.Glass.Highlight" Color="#FFFFFF" />
+    <SolidColorBrush x:Key="Brush.Glass.Badge" Color="#1E2836" />
+    <LinearGradientBrush x:Key="Brush.Glass.Card" StartPoint="0,0" EndPoint="0,1">
+        <GradientStop Offset="0" Color="#1A2331" />
+        <GradientStop Offset="1" Color="#151C28" />
     </LinearGradientBrush>
-    <LinearGradientBrush x:Key="Brush.Glass.Panel" StartPoint="0,0" EndPoint="0.4,1">
-        <GradientStop Offset="0" Color="#12FFFFFF" />
-        <GradientStop Offset="1" Color="#06FFFFFF" />
+    <LinearGradientBrush x:Key="Brush.Glass.Panel" StartPoint="0,0" EndPoint="0,1">
+        <GradientStop Offset="0" Color="#141C28" />
+        <GradientStop Offset="1" Color="#111823" />
     </LinearGradientBrush>
     <LinearGradientBrush x:Key="Brush.Glass.Strip" StartPoint="0,0" EndPoint="0,1">
-        <GradientStop Offset="0" Color="#1AFFFFFF" />
-        <GradientStop Offset="1" Color="#0AFFFFFF" />
+        <GradientStop Offset="0" Color="#1A2331" />
+        <GradientStop Offset="1" Color="#151C28" />
     </LinearGradientBrush>
     <LinearGradientBrush x:Key="Brush.Pill.On" StartPoint="0,0" EndPoint="1,1">
         <GradientStop Offset="0" Color="#1B7FD4" />
         <GradientStop Offset="1" Color="#38BDF8" />
     </LinearGradientBrush>
-    <SolidColorBrush x:Key="Brush.Pill.Off" Color="#12FFFFFF" />
+    <SolidColorBrush x:Key="Brush.Pill.Off" Color="#1E2836" />
     <RadialGradientBrush x:Key="Brush.Glow.One" GradientOrigin="0.5,0.5" Center="0.5,0.5" RadiusX="0.5" RadiusY="0.5">
         <GradientStop Offset="0" Color="#4D2F9BFF" />
         <GradientStop Offset="1" Color="#002F9BFF" />

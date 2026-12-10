@@ -164,6 +164,217 @@ namespace SchemaCompare.Core.Tests
             Assert.True(problems.Count == 0, "Duplicate x:Name values:\n" + string.Join("\n", problems));
         }
 
+
+        [Fact]
+        public void EveryStaticResourceIsDefinedBeforeItIsUsed()
+        {
+            XNamespace x = "http://schemas.microsoft.com/winfx/2006/xaml";
+            var reference = new Regex(@"\{(?:Static|Dynamic)Resource\s+([A-Za-z0-9_.\-]+)\s*\}", RegexOptions.Compiled);
+            var problems = new List<string>();
+
+            List<string> files = XamlFiles().ToList();
+            var documents = new Dictionary<string, XDocument>(StringComparer.Ordinal);
+            var orderedKeys = new Dictionary<string, List<KeyDefinition>>(StringComparer.Ordinal);
+            var orderOf = new Dictionary<string, Dictionary<XElement, int>>(StringComparer.Ordinal);
+
+            foreach (string path in files)
+            {
+                XDocument document = Parse(path);
+                documents[path] = document;
+                var keys = new List<KeyDefinition>();
+                var positions = new Dictionary<XElement, int>();
+                int position = 0;
+                foreach (XElement element in document.Descendants())
+                {
+                    positions[element] = position++;
+                    XAttribute key = element.Attribute(x + "Key");
+                    if (key != null)
+                    {
+                        keys.Add(new KeyDefinition(key.Value, positions[element], LineOf(element)));
+                    }
+                }
+
+                orderedKeys[path] = keys;
+                orderOf[path] = positions;
+            }
+
+            // Dictionaries merged into Application.Resources are loaded before any window body is
+            // parsed, so their keys are visible everywhere in a window.
+            var appMerged = new HashSet<string>(StringComparer.Ordinal);
+            string appXaml = files.FirstOrDefault(path => Path.GetFileName(path) == "App.xaml");
+            if (appXaml != null)
+            {
+                CollectMergedDictionaries(appXaml, files, appMerged);
+            }
+
+            // Everything else under Themes/ is a skin the WPF layer swaps in at run time, so it can
+            // only ever be reached through DynamicResource.
+            var themeFiles = files
+                .Where(path => !appMerged.Contains(path)
+                    && path.Contains(Path.DirectorySeparatorChar + "Themes" + Path.DirectorySeparatorChar))
+                .ToList();
+
+            // Application.Resources holds the merged dictionaries and its own keys, and it is built
+            // before any window body is parsed, so a window may use any key from either.
+            var appKeys = new HashSet<string>(
+                appMerged.SelectMany(path => orderedKeys[path]).Select(key => key.Key), StringComparer.Ordinal);
+            if (appXaml != null)
+            {
+                foreach (KeyDefinition own in orderedKeys[appXaml])
+                {
+                    appKeys.Add(own.Key);
+                }
+            }
+            var themeKeys = new HashSet<string>(
+                themeFiles.SelectMany(path => orderedKeys[path]).Select(key => key.Key), StringComparer.Ordinal);
+
+            foreach (string path in files)
+            {
+                bool isDictionary = documents[path].Root != null && documents[path].Root.Name.LocalName == "ResourceDictionary";
+                bool isApp = string.Equals(path, appXaml, StringComparison.Ordinal);
+                List<KeyDefinition> keys = orderedKeys[path];
+
+                foreach (XElement element in documents[path].Descendants())
+                {
+                    int position = orderOf[path][element];
+                    foreach (XAttribute attribute in element.Attributes())
+                    {
+                        foreach (Match match in reference.Matches(attribute.Value))
+                        {
+                            string key = match.Groups[1].Value;
+                            if (IgnoredKeys.Contains(key))
+                            {
+                                continue;
+                            }
+
+                            bool dynamic = match.Value.StartsWith("{DynamicResource", StringComparison.Ordinal);
+                            if (dynamic)
+                            {
+                                if (keys.Any(k => k.Key == key) || appKeys.Contains(key) || themeKeys.Contains(key))
+                                {
+                                    continue;
+                                }
+
+                                problems.Add(Path.GetFileName(path) + " line " + LineOf(element)
+                                    + ": {DynamicResource " + key + "} is not defined in any dictionary the app merges");
+                                continue;
+                            }
+
+                            if (keys.Any(k => k.Key == key && k.Position < position))
+                            {
+                                continue;
+                            }
+
+                            // A dictionary merged into the app is fully loaded before a window body
+                            // is parsed, so a window may use any of its keys.
+                            if (!isDictionary && appKeys.Contains(key))
+                            {
+                                continue;
+                            }
+
+                            if (isApp && appKeys.Contains(key))
+                            {
+                                continue;
+                            }
+
+                            KeyDefinition later = keys.FirstOrDefault(k => k.Key == key);
+                            if (later != null)
+                            {
+                                problems.Add(Path.GetFileName(path) + " line " + LineOf(element)
+                                    + ": {StaticResource " + key + "} is used before it is defined (defined on line "
+                                    + later.Line + "). A StaticResource only sees keys above it in the same dictionary,"
+                                    + " so this throws XamlParseException on launch");
+                            }
+                            else
+                            {
+                                problems.Add(Path.GetFileName(path) + " line " + LineOf(element)
+                                    + ": {StaticResource " + key + "} is not defined in " + Path.GetFileName(path)
+                                    + " and not in any dictionary merged into Application.Resources");
+                            }
+                        }
+                    }
+                }
+            }
+
+            Assert.True(problems.Count == 0, "Resource keys that will throw at launch:\n" + string.Join("\n", problems));
+        }
+
+        [Fact]
+        public void BothSkinsDefineTheSameKeys()
+        {
+            List<string> files = XamlFiles().ToList();
+            var skins = files
+                .Where(path => path.Contains(Path.DirectorySeparatorChar + "Themes" + Path.DirectorySeparatorChar))
+                .Where(path => Path.GetFileName(path) == "Dark.xaml" || Path.GetFileName(path) == "Light.xaml")
+                .ToList();
+
+            Assert.Equal(2, skins.Count);
+
+            XNamespace x = "http://schemas.microsoft.com/winfx/2006/xaml";
+            var byFile = skins.ToDictionary(
+                path => Path.GetFileName(path),
+                path => new HashSet<string>(
+                    Parse(path).Descendants()
+                        .Select(element => element.Attribute(x + "Key"))
+                        .Where(attribute => attribute != null)
+                        .Select(attribute => attribute.Value),
+                    StringComparer.Ordinal),
+                StringComparer.Ordinal);
+
+            var problems = new List<string>();
+            foreach (string other in byFile.Keys)
+            {
+                foreach (string key in byFile[other].Except(byFile.Values.First(v => v != byFile[other])))
+                {
+                    problems.Add(key + " is only defined in " + other + ", so switching the skin loses it");
+                }
+            }
+
+            Assert.True(problems.Count == 0, "Skin dictionaries disagree:\n" + string.Join("\n", problems));
+        }
+
+        private sealed class KeyDefinition
+        {
+            public KeyDefinition(string key, int position, string line)
+            {
+                Key = key;
+                Position = position;
+                Line = line;
+            }
+
+            public string Key { get; private set; }
+
+            public int Position { get; private set; }
+
+            public string Line { get; private set; }
+        }
+
+        private static void CollectMergedDictionaries(string path, List<string> files, HashSet<string> found)
+        {
+            string directory = Path.GetDirectoryName(path);
+            foreach (XElement element in Parse(path).Descendants())
+            {
+                if (element.Name.LocalName != "ResourceDictionary")
+                {
+                    continue;
+                }
+
+                XAttribute source = element.Attribute("Source");
+                if (source == null)
+                {
+                    continue;
+                }
+
+                string candidate = Path.GetFullPath(Path.Combine(directory, source.Value.Replace('/', Path.DirectorySeparatorChar)));
+                if (!files.Contains(candidate) || !found.Add(candidate))
+                {
+                    continue;
+                }
+
+                CollectMergedDictionaries(candidate, files, found);
+            }
+        }
+
         // ------------------------------------------------------------- helpers
 
         private static Dictionary<string, XElement> CollectStyles(List<string> problems)
@@ -270,7 +481,7 @@ namespace SchemaCompare.Core.Tests
 
         private static XDocument Parse(string path)
         {
-            return XDocument.Load(path);
+            return XDocument.Load(path, LoadOptions.SetLineInfo);
         }
 
         private static string LineOf(XElement element)

@@ -1,4 +1,4 @@
-# ICS SQL COMPARE 1.3.1
+# ICS SQL COMPARE 1.3.2
 
 A Windows desktop tool that compares two SQL Server databases and writes the
 migration script that turns one into the other.
@@ -6,7 +6,7 @@ migration script that turns one into the other.
 | | |
 | --- | --- |
 | Product name | ICS SQL COMPARE |
-| Version | 1.3.1 (assembly, file and informational version) |
+| Version | 1.3.2 (assembly, file and informational version) |
 | Executable | `IcsSqlCompare.exe` |
 | Solution | `SchemaCompare.sln` (project and folder names kept) |
 
@@ -15,7 +15,22 @@ every assembly reports the same values, and `ProductInfo` in `SchemaCompare.Core
 is the one place the window title, the command line, the reports and the error
 dialog read the version from.
 
-## What is new in 1.3.1
+## What is new in 1.3.2
+
+- **The app opens again.** 1.3.1 threw XamlParseException on launch, before the connect screen was
+  drawn: "Cannot find resource named 'TextBox.Bare'". The new ComboBox template used that style at
+  the top of `Themes/Controls.xaml` while the style itself was defined further down the same
+  dictionary, and a StaticResource only sees keys defined above it. The style now sits above its
+  first use. Nothing else about 1.3.1 changed.
+- **The XAML test now checks resource order and scope, not just existence.** `XamlIntegrityTests`
+  walks every XAML file in document order and resolves every `{StaticResource}` against the keys
+  defined above it in its own dictionary plus the dictionaries merged into `Application.Resources`,
+  and every `{DynamicResource}` against the app dictionaries and the two skin dictionaries. A key
+  that is missing, used too early, or only reachable from a skin fails the build with the file and
+  line. A second check fails the build if `Dark.xaml` and `Light.xaml` stop defining the same keys.
+  Run against the 1.3.1 source, this test reports exactly the launch crash.
+
+## What was new in 1.3.1
 
 - **A comparison no longer dies on an optional catalog object.** If the server or the login cannot
   read `sys.sequences` (SQL Server 2012 and older have no such view), the sequence reader is skipped
