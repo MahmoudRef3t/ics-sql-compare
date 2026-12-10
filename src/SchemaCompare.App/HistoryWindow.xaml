@@ -25,7 +25,7 @@
                 <DataTemplate>
                     <StackPanel>
                         <TextBlock Style="{StaticResource Text.Secondary}" FontSize="11.5">
-                            <Run Text="{Binding TimestampUtc, StringFormat='{}{0:yyyy-MM-dd HH:mm}', Mode=OneWay}" />
+                            <Run Text="{Binding When, Mode=OneWay}" />
                             <Run Text=" · " />
                             <Run Text="{Binding Kind, Mode=OneWay}" />
                             <Run Text=" · " />

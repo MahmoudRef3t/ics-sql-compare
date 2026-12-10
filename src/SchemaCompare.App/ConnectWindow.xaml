@@ -58,9 +58,9 @@
 
                     <TextBlock Text="Authentication" Style="{StaticResource Text.Muted}" Margin="0,10,0,3" />
                     <StackPanel Orientation="Horizontal">
-                        <RadioButton Content="Windows" GroupName="SourceAuth" Style="{StaticResource Check.Small}"
+                        <RadioButton Content="Windows" GroupName="SourceAuth" Style="{StaticResource Radio.Small}"
                                      IsChecked="{Binding Source.IntegratedSecurity, Mode=TwoWay}" />
-                        <RadioButton Content="SQL Server" GroupName="SourceAuth" Style="{StaticResource Check.Small}" Margin="12,0,0,0"
+                        <RadioButton Content="SQL Server" GroupName="SourceAuth" Style="{StaticResource Radio.Small}" Margin="12,0,0,0"
                                      IsChecked="{Binding Source.UsesSqlAuthentication, Mode=TwoWay}" />
                     </StackPanel>
 
@@ -90,7 +90,7 @@
                             <ColumnDefinition Width="*" />
                             <ColumnDefinition Width="Auto" />
                         </Grid.ColumnDefinitions>
-                        <ComboBox IsEditable="True" Style="{StaticResource TextBox.Field}" Padding="6,4"
+                        <ComboBox IsEditable="True" Style="{StaticResource ComboBox.Field}"
                                   ItemsSource="{Binding SourceDatabases}"
                                   Text="{Binding Source.Database, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
                         <Button Grid.Column="1" Content="Load list" Style="{StaticResource Button.Base}" Margin="6,0,0,0"
@@ -133,9 +133,9 @@
 
                     <TextBlock Text="Authentication" Style="{StaticResource Text.Muted}" Margin="0,10,0,3" />
                     <StackPanel Orientation="Horizontal">
-                        <RadioButton Content="Windows" GroupName="TargetAuth" Style="{StaticResource Check.Small}"
+                        <RadioButton Content="Windows" GroupName="TargetAuth" Style="{StaticResource Radio.Small}"
                                      IsChecked="{Binding Target.IntegratedSecurity, Mode=TwoWay}" />
-                        <RadioButton Content="SQL Server" GroupName="TargetAuth" Style="{StaticResource Check.Small}" Margin="12,0,0,0"
+                        <RadioButton Content="SQL Server" GroupName="TargetAuth" Style="{StaticResource Radio.Small}" Margin="12,0,0,0"
                                      IsChecked="{Binding Target.UsesSqlAuthentication, Mode=TwoWay}" />
                     </StackPanel>
 
@@ -165,7 +165,7 @@
                             <ColumnDefinition Width="*" />
                             <ColumnDefinition Width="Auto" />
                         </Grid.ColumnDefinitions>
-                        <ComboBox IsEditable="True" Style="{StaticResource TextBox.Field}" Padding="6,4"
+                        <ComboBox IsEditable="True" Style="{StaticResource ComboBox.Field}"
                                   ItemsSource="{Binding TargetDatabases}"
                                   Text="{Binding Target.Database, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
                         <Button Grid.Column="1" Content="Load list" Style="{StaticResource Button.Base}" Margin="6,0,0,0"

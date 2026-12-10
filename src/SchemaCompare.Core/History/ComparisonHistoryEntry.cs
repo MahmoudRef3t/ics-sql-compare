@@ -39,6 +39,12 @@ namespace SchemaCompare.Core.History
 
         public string Notes { get; set; }
 
+        /// <summary>Local, ready to show. Kept here so the XAML binds a string, not a format expression.</summary>
+        public string When
+        {
+            get { return TimestampUtc.ToLocalTime().ToString("yyyy-MM-dd HH:mm"); }
+        }
+
         public string Summary
         {
             get

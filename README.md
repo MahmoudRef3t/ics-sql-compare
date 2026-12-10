@@ -120,7 +120,7 @@ cards for source and target with the Compare button. Below that: the differences
 list with filter chips, the two DDL panes side by side, the change table for the
 selected object, and the script drawer at the bottom.
 
-## Version 1.1.1
+## Version 1.1.2
 
 ### Connect screen (new)
 The app now opens on a Connect window instead of the demo.
@@ -182,7 +182,7 @@ Exit codes: `0` ran fine (nothing to do, or `--fail-on-diff` was not used), `1` 
   modules now start their own batch. This was found by the real-server tests below, not by a unit test.
 
 
-### 1.1.1 — two fixes found by testing, not by the UI
+### 1.1.2 — two fixes found by testing, not by the UI
 
 - **Backup never ran.** The backup statement used `STATS = 0`, which SQL Server rejects, so every
   apply with "take a backup first" would have stopped before running anything. Now `STATS = 10`, and
