@@ -18,7 +18,7 @@ namespace SchemaCompare.Desktop.ViewModels
     /// Everything the main window binds to. No WPF types here on purpose: the whole screen can be
     /// exercised from tests and from the CLI, and the XAML stays a thin skin over this.
     /// </summary>
-    public sealed class MainViewModel : ObservableObject
+    public sealed partial class MainViewModel : ObservableObject
     {
         private readonly ISchemaProvider _provider;
         private readonly SettingsService _settings;
@@ -39,7 +39,7 @@ namespace SchemaCompare.Desktop.ViewModels
         private int _selectedStatementCount;
         private DifferenceFilter _filter = DifferenceFilter.All;
 
-        public MainViewModel(ISchemaProvider provider, SettingsService settings, ThemeService themes)
+        public MainViewModel(ISchemaProvider provider, SettingsService settings, ThemeService themes, IDataProvider dataProvider = null)
         {
             if (provider == null)
             {
@@ -69,9 +69,10 @@ namespace SchemaCompare.Desktop.ViewModels
 
             CompareCommand = new AsyncRelayCommand(CompareAsync, CanCompare);
             ToggleThemeCommand = new RelayCommand(ToggleTheme);
-            ExportScriptCommand = new RelayCommand(RequestExport, () => Statements.Count > 0);
-            SelectAllStatementsCommand = new RelayCommand(() => SetAllStatements(true), () => Statements.Count > 0);
-            ClearStatementSelectionCommand = new RelayCommand(() => SetAllStatements(false), () => Statements.Count > 0);
+            InitializeData(dataProvider);
+            ExportScriptCommand = new RelayCommand(RequestExport, () => HasActiveStatements);
+            SelectAllStatementsCommand = new RelayCommand(() => SetAllStatements(true), () => HasActiveStatements);
+            ClearStatementSelectionCommand = new RelayCommand(() => SetAllStatements(false), () => HasActiveStatements);
             ShowAllCommand = new RelayCommand(() => SetFilter(DifferenceFilter.All));
             ShowChangedCommand = new RelayCommand(() => SetFilter(DifferenceFilter.Changed));
             ShowSourceOnlyCommand = new RelayCommand(() => SetFilter(DifferenceFilter.SourceOnly));
@@ -317,6 +318,7 @@ namespace SchemaCompare.Desktop.ViewModels
             OnPropertyChanged("SourceOnlyCount");
             OnPropertyChanged("TargetOnlyCount");
             OnPropertyChanged("ModifiedCount");
+            ResetData();
         }
 
         private void SetFilter(DifferenceFilter filter)
@@ -399,7 +401,7 @@ namespace SchemaCompare.Desktop.ViewModels
 
         public void ExportScriptTo(string path)
         {
-            System.IO.File.WriteAllText(path, BuildScriptText());
+            System.IO.File.WriteAllText(path, BuildActiveScriptText());
             StatusText = "Script saved to " + path;
         }
 
@@ -457,7 +459,7 @@ namespace SchemaCompare.Desktop.ViewModels
 
         private void SetAllStatements(bool selected)
         {
-            foreach (ScriptItemViewModel item in Statements)
+            foreach (ScriptItemViewModel item in ActiveStatements)
             {
                 item.IsSelected = selected;
             }

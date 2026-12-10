@@ -13,7 +13,8 @@ namespace SchemaCompare.Core.Script
             SyncScriptOptions options,
             string sourceLabel,
             string targetLabel,
-            DateTime generatedUtc)
+            DateTime generatedUtc,
+            string title = null)
         {
             options = options ?? new SyncScriptOptions();
             var builder = new StringBuilder();
@@ -41,7 +42,7 @@ namespace SchemaCompare.Core.Script
             }
 
             builder.AppendLine("-- ============================================================");
-            builder.AppendLine("-- ICS SQL COMPARE 1.0 - sync script");
+            builder.AppendLine("-- ICS SQL COMPARE 1.0 - " + (string.IsNullOrEmpty(title) ? "sync script" : title));
             builder.AppendLine("-- Source  : " + (sourceLabel ?? string.Empty));
             builder.AppendLine("-- Target  : " + (targetLabel ?? string.Empty));
             builder.AppendLine("-- Created : " + generatedUtc.ToString("yyyy-MM-dd HH:mm:ss", CultureInfo.InvariantCulture) + " UTC");

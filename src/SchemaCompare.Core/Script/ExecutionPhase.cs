@@ -18,6 +18,15 @@ namespace SchemaCompare.Core.Script
         CreateIndexesAndConstraints = 90,
         CreateOrAlterProgrammableObjects = 100,
         AddForeignKeys = 110,
-        CreateSynonyms = 120
+        CreateSynonyms = 120,
+
+        /// <summary>Data compare: rows that exist only in the target go first, children before parents.</summary>
+        DataDelete = 130,
+
+        /// <summary>Data compare: rows missing from the target, parents before children.</summary>
+        DataInsert = 140,
+
+        /// <summary>Data compare: rows that exist on both sides with different values.</summary>
+        DataUpdate = 150
     }
 }

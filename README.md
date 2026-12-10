@@ -71,6 +71,31 @@ Object bodies (views, procedures, functions, triggers) are compared after
 normalizing whitespace and comments, so a reformatted body is not reported as a
 change.
 
+## Data comparison
+
+The **Data** tab compares the rows of every table that exists on both sides.
+
+- Rows are matched on the table's primary key. When a table has no primary key the
+  closest unique index is used instead (narrowest first, non-nullable columns only,
+  no filtered indexes), and the window says so on the table it applied to. A table
+  with neither is listed as skipped with the reason, never compared silently.
+- A row only in the source becomes an `INSERT`, a row only in the target becomes a
+  `DELETE`, and a row present in both with different values becomes an `UPDATE` that
+  sets only the columns that differ.
+- Identity, computed and `rowversion` columns are never compared or scripted; the
+  table's notes say which columns were left out.
+- Values are written as T-SQL literals that keep their meaning: unicode strings get
+  an `N` prefix, binary becomes `0x...`, dates and GUIDs are wrapped in `CAST` so the
+  script does not depend on the server's language or date format.
+- Deletes run first (children before parents), then inserts (parents before children),
+  then updates, all inside the same reviewable statement list as the schema script.
+- A value that cannot be scripted safely (an unsupported type, a huge blob, a null
+  key) becomes a `manual:` line with the reason instead of a wrong statement.
+
+Limits per comparison (all in `DataCompareOptions`): 20,000 rows per table per side,
+5,000 statements per table, 1 MB per literal. A table that hits the row limit is
+marked truncated so the counts are known to be a lower bound.
+
 ## The sync script
 
 Differences are ordered by execution phase so the script can run top to bottom:
@@ -83,8 +108,8 @@ yourself. Applying it from inside the tool is not wired yet.
 
 ## Not in this build
 
-- Data comparison (the *Data* tab is a placeholder). Only schema is compared.
 - Snapshots and history (tabs are placeholders).
+- Data comparison of views, and of tables with no primary key and no unique index.
 - Applying the script to a target database from inside the app.
 - Object-level filters, ignore rules, and a report export other than the `.sql` file.
 

@@ -24,7 +24,7 @@ namespace SchemaCompare.App
                 var themes = new ThemeService(_settings);
                 ThemeManager.Apply(themes.Current);
 
-                var viewModel = new MainViewModel(new SqlSchemaProvider(), _settings, themes);
+                var viewModel = new MainViewModel(new SqlSchemaProvider(), _settings, themes, new SqlDataProvider());
                 themes.ThemeChanged += delegate { ThemeManager.Apply(themes.Current); };
 
                 // First run: show the demo comparison so the window is never an empty shell.

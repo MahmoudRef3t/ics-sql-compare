@@ -3,6 +3,7 @@
                     xmlns:app="clr-namespace:SchemaCompare.App">
 
     <app:InverseBooleanToVisibilityConverter x:Key="InverseBoolToVisibility" />
+    <BooleanToVisibilityConverter x:Key="BoolToVisibility" />
 
     <FontFamily x:Key="Font.Ui">Segoe UI</FontFamily>
     <FontFamily x:Key="Font.Mono">Consolas</FontFamily>
@@ -325,5 +326,32 @@
     </Style>
 
     <Style x:Key="List.Script" TargetType="ListBox" BasedOn="{StaticResource List.Plain}" />
+
+    <!-- =========================================================== tabs -->
+    <Style x:Key="Tab.Item" TargetType="RadioButton">
+        <Setter Property="FontFamily" Value="{StaticResource Font.Ui}" />
+        <Setter Property="FontSize" Value="11.5" />
+        <Setter Property="Foreground" Value="{DynamicResource Brush.TextSecondary}" />
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="RadioButton">
+                    <Border x:Name="Chrome" Background="Transparent" CornerRadius="5" Padding="10,3">
+                        <ContentPresenter VerticalAlignment="Center" />
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsChecked" Value="True">
+                            <Setter TargetName="Chrome" Property="Background" Value="{DynamicResource Brush.ChipSelected}" />
+                            <Setter Property="Foreground" Value="{DynamicResource Brush.Accent}" />
+                            <Setter Property="FontWeight" Value="SemiBold" />
+                        </Trigger>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="Chrome" Property="Background" Value="{DynamicResource Brush.Chip}" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
 
 </ResourceDictionary>
