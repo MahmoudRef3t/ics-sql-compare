@@ -103,7 +103,7 @@ namespace SchemaCompare.Core.Tests
             viewModel.ExportScriptTo(path);
 
             string text = File.ReadAllText(path);
-            Assert.Contains("Schema Compare", text);
+            Assert.Contains("ICS SQL COMPARE", text);
             Assert.Contains("ALTER TABLE", text);
         }
     }

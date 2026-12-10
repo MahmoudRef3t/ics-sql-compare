@@ -2,7 +2,7 @@
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:cmp="clr-namespace:SchemaCompare.Core.Compare;assembly=SchemaCompare.Core"
-        Title="Schema Compare"
+        Title="ICS SQL COMPARE 1.0"
         Width="1280" Height="820" MinWidth="1120" MinHeight="680"
         Background="{DynamicResource Brush.Window}"
         FontFamily="{StaticResource Font.Ui}"
@@ -50,10 +50,10 @@
             <Grid Margin="12,0">
                 <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                     <Border Width="20" Height="20" CornerRadius="6" Background="{DynamicResource Brush.Logo}">
-                        <TextBlock Text="SC" FontSize="9" FontWeight="Bold" Foreground="White"
+                        <TextBlock Text="ICS" FontSize="7.5" FontWeight="Bold" Foreground="White"
                                    HorizontalAlignment="Center" VerticalAlignment="Center" />
                     </Border>
-                    <TextBlock Text="Schema Compare" Margin="8,0,0,0" FontSize="12.5" FontWeight="SemiBold"
+                    <TextBlock Text="ICS SQL COMPARE" Margin="8,0,0,0" FontSize="12.5" FontWeight="SemiBold"
                                Foreground="{DynamicResource Brush.Text}" VerticalAlignment="Center" />
                     <Border Width="1" Height="18" Background="{DynamicResource Brush.BorderSoft}" Margin="12,0" />
                     <Border Background="{DynamicResource Brush.ChipSelected}" CornerRadius="5" Padding="10,3">

@@ -134,7 +134,7 @@ namespace SchemaCompare.Cli
 
         private static void PrintUsage()
         {
-            Console.WriteLine("schemacompare — compare two SQL Server schemas and script the differences");
+            Console.WriteLine("ICS SQL COMPARE 1.0 - compare two SQL Server schemas and script the differences");
             Console.WriteLine();
             Console.WriteLine("  schemacompare --source \"<conn>\" --target \"<conn>\" [--out sync.sql]");
             Console.WriteLine("  schemacompare --demo");

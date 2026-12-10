@@ -5,14 +5,11 @@
     <TargetFrameworks>net8.0-windows;net48</TargetFrameworks>
     <UseWPF>true</UseWPF>
     <LangVersion>latest</LangVersion>
-    <AssemblyName>SchemaCompare</AssemblyName>
+    <AssemblyName>IcsSqlCompare</AssemblyName>
     <RootNamespace>SchemaCompare.App</RootNamespace>
     <EnableWindowsTargeting>true</EnableWindowsTargeting>
     <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
-    <AssemblyTitle>Schema Compare</AssemblyTitle>
-    <Product>Schema Compare</Product>
-    <Company>ICS Zoom</Company>
-    <Version>0.1.0</Version>
+    <AssemblyTitle>ICS SQL COMPARE</AssemblyTitle>
   </PropertyGroup>
 
   <ItemGroup Condition="'$(TargetFramework)' == 'net48'">

@@ -41,7 +41,7 @@ namespace SchemaCompare.Core.Script
             }
 
             builder.AppendLine("-- ============================================================");
-            builder.AppendLine("-- Schema Compare — sync script");
+            builder.AppendLine("-- ICS SQL COMPARE 1.0 - sync script");
             builder.AppendLine("-- Source  : " + (sourceLabel ?? string.Empty));
             builder.AppendLine("-- Target  : " + (targetLabel ?? string.Empty));
             builder.AppendLine("-- Created : " + generatedUtc.ToString("yyyy-MM-dd HH:mm:ss", CultureInfo.InvariantCulture) + " UTC");

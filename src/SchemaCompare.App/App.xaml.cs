@@ -80,7 +80,7 @@ namespace SchemaCompare.App
             {
                 MessageBox.Show(
                     headline + Environment.NewLine + Environment.NewLine + detail,
-                    "Schema Compare",
+                    "ICS SQL COMPARE 1.0",
                     MessageBoxButton.OK,
                     MessageBoxImage.Error);
             }

@@ -37,7 +37,7 @@ namespace SchemaCompare.Desktop.Settings
             {
                 string folder = Path.Combine(
                     Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData),
-                    "SchemaCompare");
+                    "ICS SQL COMPARE");
                 return Path.Combine(folder, "settings.ini");
             }
         }
@@ -122,7 +122,7 @@ namespace SchemaCompare.Desktop.Settings
             }
 
             var builder = new StringBuilder();
-            builder.AppendLine("# Schema Compare settings");
+            builder.AppendLine("# ICS SQL COMPARE settings");
             builder.AppendLine(ThemeKey + "=" + settings.Theme.ToString().ToLowerInvariant());
             builder.AppendLine(SourceKey + "=" + Escape(settings.SourceConnectionString));
             builder.AppendLine(TargetKey + "=" + Escape(settings.TargetConnectionString));

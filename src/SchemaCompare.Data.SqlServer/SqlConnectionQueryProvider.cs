@@ -43,7 +43,7 @@ namespace SchemaCompare.Data.SqlServer
                 InitialCatalog = database,
                 IntegratedSecurity = integratedSecurity,
                 TrustServerCertificate = trustServerCertificate,
-                ApplicationName = "SchemaCompare",
+                ApplicationName = "ICS SQL COMPARE",
                 ConnectTimeout = 15
             };
 

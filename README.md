@@ -1,15 +1,26 @@
-# Schema Compare
+# ICS SQL COMPARE 1.0
 
 A Windows desktop tool that compares two SQL Server databases and writes the
-migration script that turns one into the other. First build of the approved
-design (dark dashboard with a dark/light switch).
+migration script that turns one into the other.
+
+| | |
+| --- | --- |
+| Product name | ICS SQL COMPARE |
+| Version | 1.0.0 (assembly, file and informational version) |
+| Executable | `IcsSqlCompare.exe` |
+| Solution | `SchemaCompare.sln` (project and folder names kept) |
+
+The version and product name live in `Directory.Build.props` at the root, so
+every assembly reports the same values. The window title is
+`ICS SQL COMPARE 1.0`.
 
 ## Requirements
 
 - Windows 10/11
 - To build: Visual Studio 2022 (17.8+) with the **.NET desktop development** workload,
   or the .NET 8 SDK plus the .NET Framework 4.8 targeting pack
-- To run the published exe: .NET 8 Desktop Runtime (x64)
+- To run the published exe: nothing extra for the `net48` build; the .NET 8
+  build needs the .NET 8 Desktop Runtime (x64)
 
 ## Build and run
 
@@ -24,7 +35,8 @@ dotnet run --project src/SchemaCompare.App -f net8.0-windows
 dotnet test tests/SchemaCompare.Core.Tests
 ```
 
-Publish a folder you can copy to another machine:
+Publish a folder you can copy to another machine (`IcsSqlCompare.exe` ends up in
+the output folder):
 
 ```
 dotnet publish src/SchemaCompare.App -c Release -f net8.0-windows -r win-x64 --self-contained false -o dist
