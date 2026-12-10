@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>netstandard2.0</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <AssemblyName>SchemaCompare.Desktop.Core</AssemblyName>
+    <RootNamespace>SchemaCompare.Desktop</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\SchemaCompare.Core\SchemaCompare.Core.csproj" />
+    <ProjectReference Include="..\SchemaCompare.Data.SqlServer\SchemaCompare.Data.SqlServer.csproj" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,36 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <!-- Dark skin: the palette from the approved design (design B). -->
+    <SolidColorBrush x:Key="Brush.Window" Color="#0D1320" />
+    <SolidColorBrush x:Key="Brush.Surface" Color="#0F1727" />
+    <SolidColorBrush x:Key="Brush.SurfaceAlt" Color="#121C2D" />
+    <SolidColorBrush x:Key="Brush.Rail" Color="#0B111C" />
+    <SolidColorBrush x:Key="Brush.TopBar" Color="#111A29" />
+    <SolidColorBrush x:Key="Brush.Drawer" Color="#0A101B" />
+    <SolidColorBrush x:Key="Brush.Border" Color="#1A2436" />
+    <SolidColorBrush x:Key="Brush.BorderSoft" Color="#24334B" />
+    <SolidColorBrush x:Key="Brush.Text" Color="#E6EDF6" />
+    <SolidColorBrush x:Key="Brush.TextSecondary" Color="#8FA2BB" />
+    <SolidColorBrush x:Key="Brush.TextMuted" Color="#6F86A3" />
+    <SolidColorBrush x:Key="Brush.Accent" Color="#38BDF8" />
+    <SolidColorBrush x:Key="Brush.AccentDeep" Color="#1B7FD4" />
+    <SolidColorBrush x:Key="Brush.Success" Color="#34D399" />
+    <SolidColorBrush x:Key="Brush.Warning" Color="#FBBF24" />
+    <SolidColorBrush x:Key="Brush.Danger" Color="#F87171" />
+    <SolidColorBrush x:Key="Brush.Chip" Color="#16223A" />
+    <SolidColorBrush x:Key="Brush.ChipSelected" Color="#1D3A5C" />
+    <SolidColorBrush x:Key="Brush.ItemSelected" Color="#132A45" />
+    <SolidColorBrush x:Key="Brush.ItemSelectedBorder" Color="#25507D" />
+    <SolidColorBrush x:Key="Brush.Code.Keyword" Color="#7CC4FF" />
+    <SolidColorBrush x:Key="Brush.Code.String" Color="#F0A878" />
+    <SolidColorBrush x:Key="Brush.Code.Comment" Color="#546B88" />
+    <SolidColorBrush x:Key="Brush.Code.Type" Color="#B7A6FF" />
+    <SolidColorBrush x:Key="Brush.Row.Added" Color="#12291F" />
+    <SolidColorBrush x:Key="Brush.Row.Removed" Color="#2B1A1A" />
+    <SolidColorBrush x:Key="Brush.Row.Changed" Color="#2A2413" />
+    <SolidColorBrush x:Key="Brush.WarnBackground" Color="#131B12" />
+    <SolidColorBrush x:Key="Brush.WarnText" Color="#C9D97A" />
+    <SolidColorBrush x:Key="Brush.Logo" Color="#0D9488" />
+
+</ResourceDictionary>

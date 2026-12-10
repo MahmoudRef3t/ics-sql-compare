@@ -1,0 +1,523 @@
+using System;
+using System.Collections.Generic;
+using System.Collections.ObjectModel;
+using System.Diagnostics;
+using System.Linq;
+using System.Threading.Tasks;
+using SchemaCompare.Core.Compare;
+using SchemaCompare.Core.Demo;
+using SchemaCompare.Core.Model;
+using SchemaCompare.Core.Script;
+using SchemaCompare.Desktop.Mvvm;
+using SchemaCompare.Desktop.Schema;
+using SchemaCompare.Desktop.Settings;
+
+namespace SchemaCompare.Desktop.ViewModels
+{
+    /// <summary>
+    /// Everything the main window binds to. No WPF types here on purpose: the whole screen can be
+    /// exercised from tests and from the CLI, and the XAML stays a thin skin over this.
+    /// </summary>
+    public sealed class MainViewModel : ObservableObject
+    {
+        private readonly ISchemaProvider _provider;
+        private readonly SettingsService _settings;
+        private readonly ThemeService _themes;
+
+        private SchemaComparisonResult _result;
+        private DatabaseSchema _sourceSchema;
+        private DatabaseSchema _targetSchema;
+        private DifferenceItemViewModel _selectedDifference;
+        private bool _isBusy;
+        private string _statusText = "Ready";
+        private string _compareSummary = "no comparison yet";
+        private string _sourceLabel = "(no source)";
+        private string _targetLabel = "(no target)";
+        private string _sourceDdl = string.Empty;
+        private string _targetDdl = string.Empty;
+        private string _scriptText = string.Empty;
+        private int _selectedStatementCount;
+        private DifferenceFilter _filter = DifferenceFilter.All;
+
+        public MainViewModel(ISchemaProvider provider, SettingsService settings, ThemeService themes)
+        {
+            if (provider == null)
+            {
+                throw new ArgumentNullException("provider");
+            }
+
+            if (settings == null)
+            {
+                throw new ArgumentNullException("settings");
+            }
+
+            if (themes == null)
+            {
+                throw new ArgumentNullException("themes");
+            }
+
+            _provider = provider;
+            _settings = settings;
+            _themes = themes;
+
+            Source = new ConnectionViewModel();
+            Target = new ConnectionViewModel();
+            Differences = new ObservableCollection<DifferenceItemViewModel>();
+            VisibleDifferences = new ObservableCollection<DifferenceItemViewModel>();
+            Details = new ObservableCollection<ChangeRowViewModel>();
+            Statements = new ObservableCollection<ScriptItemViewModel>();
+
+            CompareCommand = new AsyncRelayCommand(CompareAsync, CanCompare);
+            ToggleThemeCommand = new RelayCommand(ToggleTheme);
+            ExportScriptCommand = new RelayCommand(RequestExport, () => Statements.Count > 0);
+            SelectAllStatementsCommand = new RelayCommand(() => SetAllStatements(true), () => Statements.Count > 0);
+            ClearStatementSelectionCommand = new RelayCommand(() => SetAllStatements(false), () => Statements.Count > 0);
+            ShowAllCommand = new RelayCommand(() => SetFilter(DifferenceFilter.All));
+            ShowChangedCommand = new RelayCommand(() => SetFilter(DifferenceFilter.Changed));
+            ShowSourceOnlyCommand = new RelayCommand(() => SetFilter(DifferenceFilter.SourceOnly));
+            ShowTargetOnlyCommand = new RelayCommand(() => SetFilter(DifferenceFilter.TargetOnly));
+
+            Source.PropertyChanged += OnConnectionChanged;
+            Target.PropertyChanged += OnConnectionChanged;
+            LoadSavedConnections();
+        }
+
+        public ConnectionViewModel Source { get; private set; }
+
+        public ConnectionViewModel Target { get; private set; }
+
+        public ObservableCollection<DifferenceItemViewModel> Differences { get; private set; }
+
+        /// <summary>The list actually shown: Differences narrowed by the chip the user picked.</summary>
+        public ObservableCollection<DifferenceItemViewModel> VisibleDifferences { get; private set; }
+
+        public ObservableCollection<ChangeRowViewModel> Details { get; private set; }
+
+        public ObservableCollection<ScriptItemViewModel> Statements { get; private set; }
+
+        public AsyncRelayCommand CompareCommand { get; private set; }
+
+        public RelayCommand ToggleThemeCommand { get; private set; }
+
+        public RelayCommand ExportScriptCommand { get; private set; }
+
+        public RelayCommand SelectAllStatementsCommand { get; private set; }
+
+        public RelayCommand ClearStatementSelectionCommand { get; private set; }
+
+        public RelayCommand ShowAllCommand { get; private set; }
+
+        public RelayCommand ShowChangedCommand { get; private set; }
+
+        public RelayCommand ShowSourceOnlyCommand { get; private set; }
+
+        public RelayCommand ShowTargetOnlyCommand { get; private set; }
+
+        public DifferenceFilter Filter
+        {
+            get { return _filter; }
+            private set
+            {
+                if (SetProperty(ref _filter, value))
+                {
+                    ApplyFilter();
+                }
+            }
+        }
+
+        public int SourceOnlyCount
+        {
+            get { return Count(DifferenceKind.SourceOnly); }
+        }
+
+        public int TargetOnlyCount
+        {
+            get { return Count(DifferenceKind.TargetOnly); }
+        }
+
+        public int ModifiedCount
+        {
+            get { return Count(DifferenceKind.Modified); }
+        }
+
+        public ThemeService Themes
+        {
+            get { return _themes; }
+        }
+
+        /// <summary>Raised when the user asks to save the script; the window owns the file dialog.</summary>
+        public event EventHandler ExportRequested;
+
+        public string ThemeName
+        {
+            get { return _themes.Current == AppTheme.Dark ? "Dark" : "Light"; }
+        }
+
+        public bool IsDarkTheme
+        {
+            get { return _themes.Current == AppTheme.Dark; }
+        }
+
+        public bool IsBusy
+        {
+            get { return _isBusy; }
+            private set
+            {
+                if (SetProperty(ref _isBusy, value))
+                {
+                    OnPropertyChanged("IsIdle");
+                }
+            }
+        }
+
+        public bool IsIdle
+        {
+            get { return !_isBusy; }
+        }
+
+        public string StatusText
+        {
+            get { return _statusText; }
+            private set { SetProperty(ref _statusText, value); }
+        }
+
+        public string CompareSummary
+        {
+            get { return _compareSummary; }
+            private set { SetProperty(ref _compareSummary, value); }
+        }
+
+        public string SourceLabel
+        {
+            get { return _sourceLabel; }
+            private set { SetProperty(ref _sourceLabel, value); }
+        }
+
+        public string TargetLabel
+        {
+            get { return _targetLabel; }
+            private set { SetProperty(ref _targetLabel, value); }
+        }
+
+        public string SourceDdl
+        {
+            get { return _sourceDdl; }
+            private set { SetProperty(ref _sourceDdl, value); }
+        }
+
+        public string TargetDdl
+        {
+            get { return _targetDdl; }
+            private set { SetProperty(ref _targetDdl, value); }
+        }
+
+        public string ScriptText
+        {
+            get { return _scriptText; }
+            private set { SetProperty(ref _scriptText, value); }
+        }
+
+        public int SelectedStatementCount
+        {
+            get { return _selectedStatementCount; }
+            private set { SetProperty(ref _selectedStatementCount, value); }
+        }
+
+        public int ChangedObjectCount
+        {
+            get { return _result == null ? 0 : _result.ChangeCount; }
+        }
+
+        public DifferenceItemViewModel SelectedDifference
+        {
+            get { return _selectedDifference; }
+            set
+            {
+                if (SetProperty(ref _selectedDifference, value))
+                {
+                    ShowDetails(value);
+                }
+            }
+        }
+
+        public DatabaseSchema SourceSchema
+        {
+            get { return _sourceSchema; }
+        }
+
+        public DatabaseSchema TargetSchema
+        {
+            get { return _targetSchema; }
+        }
+
+        // ------------------------------------------------------------- actions
+
+        private bool CanCompare()
+        {
+            return !IsBusy && Source.IsConfigured && Target.IsConfigured;
+        }
+
+        private async Task CompareAsync()
+        {
+            IsBusy = true;
+            StatusText = "Reading both databases…";
+            var stopwatch = Stopwatch.StartNew();
+            try
+            {
+                string sourceConnection = Source.BuildConnectionString();
+                string targetConnection = Target.BuildConnectionString();
+
+                DatabaseSchema source = await Task.Run(() => _provider.Read(sourceConnection));
+                DatabaseSchema target = await Task.Run(() => _provider.Read(targetConnection));
+                stopwatch.Stop();
+
+                PersistConnections();
+                ApplySchemas(source, target, stopwatch.Elapsed);
+            }
+            catch (Exception exception)
+            {
+                StatusText = "Compare failed: " + exception.Message;
+            }
+            finally
+            {
+                IsBusy = false;
+                CompareCommand.RaiseCanExecuteChanged();
+            }
+        }
+
+        /// <summary>Shared by a real comparison and by the demo screen.</summary>
+        public void ApplySchemas(DatabaseSchema source, DatabaseSchema target, TimeSpan? elapsed = null)
+        {
+            _sourceSchema = source;
+            _targetSchema = target;
+            SourceLabel = source.DisplayName;
+            TargetLabel = target.DisplayName;
+
+            var options = new ComparisonOptions();
+            _result = new SchemaComparer(options).Compare(source, target);
+
+            Differences.Clear();
+            foreach (ObjectDifference difference in _result.Differences)
+            {
+                if (difference.Kind != DifferenceKind.Identical)
+                {
+                    Differences.Add(new DifferenceItemViewModel(difference));
+                }
+            }
+
+            RebuildStatements();
+            ApplyFilter();
+            SelectedDifference = VisibleDifferences.Count > 0 ? VisibleDifferences[0] : null;
+
+            int objects = source.Tables.Count + source.ProgrammableObjects.Count + source.Sequences.Count + source.Synonyms.Count;
+            string duration = elapsed.HasValue ? " · " + elapsed.Value.TotalSeconds.ToString("0.0") + " s" : string.Empty;
+            CompareSummary = objects + " objects · " + ChangedObjectCount + " changed" + duration;
+            StatusText = Differences.Count == 0 ? "No differences" : "Compared " + objects + " objects" + duration;
+            OnPropertyChanged("ChangedObjectCount");
+            OnPropertyChanged("SourceOnlyCount");
+            OnPropertyChanged("TargetOnlyCount");
+            OnPropertyChanged("ModifiedCount");
+        }
+
+        private void SetFilter(DifferenceFilter filter)
+        {
+            Filter = filter;
+        }
+
+        private void ApplyFilter()
+        {
+            VisibleDifferences.Clear();
+            foreach (DifferenceItemViewModel item in Differences)
+            {
+                if (Matches(item))
+                {
+                    VisibleDifferences.Add(item);
+                }
+            }
+
+            if (SelectedDifference != null && !VisibleDifferences.Contains(SelectedDifference))
+            {
+                SelectedDifference = VisibleDifferences.Count > 0 ? VisibleDifferences[0] : null;
+            }
+        }
+
+        private bool Matches(DifferenceItemViewModel item)
+        {
+            switch (_filter)
+            {
+                case DifferenceFilter.Changed:
+                    return item.Kind == DifferenceKind.Modified;
+                case DifferenceFilter.SourceOnly:
+                    return item.Kind == DifferenceKind.SourceOnly;
+                case DifferenceFilter.TargetOnly:
+                    return item.Kind == DifferenceKind.TargetOnly;
+                default:
+                    return true;
+            }
+        }
+
+        private int Count(DifferenceKind kind)
+        {
+            int count = 0;
+            foreach (DifferenceItemViewModel item in Differences)
+            {
+                if (item.Kind == kind)
+                {
+                    count++;
+                }
+            }
+
+            return count;
+        }
+
+        public void LoadDemo()
+        {
+            Source.Server = "SRV-SQL01";
+            Source.Database = "CityLand_Prod";
+            Target.Server = "SRV-SQL01";
+            Target.Database = "CityLand_Test";
+            ApplySchemas(DemoSchemas.Source(), DemoSchemas.Target(), TimeSpan.FromMilliseconds(1200));
+            StatusText = "Demo data — set the two connections and press Compare to read the real databases";
+        }
+
+        public string BuildScriptText()
+        {
+            SyncScriptOptions options = SyncScriptOptions.ForTargetVersion(_targetSchema == null ? null : _targetSchema.ProductVersion);
+            var statements = new List<ScriptStatement>();
+            foreach (ScriptItemViewModel item in Statements)
+            {
+                statements.Add(item.Statement);
+            }
+
+            return SyncScriptRenderer.Render(
+                statements,
+                options,
+                SourceLabel,
+                TargetLabel,
+                DateTime.UtcNow);
+        }
+
+        public void ExportScriptTo(string path)
+        {
+            System.IO.File.WriteAllText(path, BuildScriptText());
+            StatusText = "Script saved to " + path;
+        }
+
+        // ------------------------------------------------------------- helpers
+
+        private void RebuildStatements()
+        {
+            foreach (ScriptItemViewModel previous in Statements)
+            {
+                previous.SelectionChanged -= OnStatementSelectionChanged;
+            }
+
+            Statements.Clear();
+            if (_result == null)
+            {
+                ScriptText = string.Empty;
+                SelectedStatementCount = 0;
+                return;
+            }
+
+            SyncScriptOptions options = SyncScriptOptions.ForTargetVersion(_targetSchema == null ? null : _targetSchema.ProductVersion);
+            List<ScriptStatement> generated = new SyncScriptGenerator(options).Generate(_result);
+            foreach (ScriptStatement statement in generated)
+            {
+                var item = new ScriptItemViewModel(statement);
+                item.SelectionChanged += OnStatementSelectionChanged;
+                Statements.Add(item);
+            }
+
+            UpdateScriptText();
+            ExportScriptCommand.RaiseCanExecuteChanged();
+            SelectAllStatementsCommand.RaiseCanExecuteChanged();
+            ClearStatementSelectionCommand.RaiseCanExecuteChanged();
+        }
+
+        private void OnStatementSelectionChanged(object sender, EventArgs e)
+        {
+            UpdateScriptText();
+        }
+
+        private void UpdateScriptText()
+        {
+            ScriptText = BuildScriptText();
+            int selected = 0;
+            foreach (ScriptItemViewModel item in Statements)
+            {
+                if (item.IsSelected)
+                {
+                    selected++;
+                }
+            }
+
+            SelectedStatementCount = selected;
+        }
+
+        private void SetAllStatements(bool selected)
+        {
+            foreach (ScriptItemViewModel item in Statements)
+            {
+                item.IsSelected = selected;
+            }
+        }
+
+        private void ShowDetails(DifferenceItemViewModel difference)
+        {
+            Details.Clear();
+            if (difference == null)
+            {
+                SourceDdl = string.Empty;
+                TargetDdl = string.Empty;
+                return;
+            }
+
+            foreach (ChangeDetail detail in difference.Model.Details)
+            {
+                Details.Add(ChangeRowViewModel.FromDetail(detail));
+            }
+
+            SourceDdl = DdlTextBuilder.ForObject(_sourceSchema, difference.Key);
+            TargetDdl = DdlTextBuilder.ForObject(_targetSchema, difference.Key);
+        }
+
+        private void ToggleTheme()
+        {
+            _themes.Toggle();
+            OnPropertyChanged("ThemeName");
+            OnPropertyChanged("IsDarkTheme");
+            StatusText = "Theme: " + ThemeName;
+        }
+
+        private void RequestExport()
+        {
+            EventHandler handler = ExportRequested;
+            if (handler != null)
+            {
+                handler(this, EventArgs.Empty);
+            }
+        }
+
+        private void OnConnectionChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e)
+        {
+            if (e.PropertyName == "IsConfigured")
+            {
+                CompareCommand.RaiseCanExecuteChanged();
+            }
+        }
+
+        private void LoadSavedConnections()
+        {
+            Source.LoadFrom(_settings.Current.SourceConnectionString);
+            Target.LoadFrom(_settings.Current.TargetConnectionString);
+        }
+
+        private void PersistConnections()
+        {
+            _settings.Current.SourceConnectionString = Source.BuildPersistedConnectionString();
+            _settings.Current.TargetConnectionString = Target.BuildPersistedConnectionString();
+            _settings.Save();
+        }
+    }
+}

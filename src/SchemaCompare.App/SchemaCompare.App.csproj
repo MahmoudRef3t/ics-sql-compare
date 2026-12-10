@@ -1,0 +1,28 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFrameworks>net8.0-windows;net48</TargetFrameworks>
+    <UseWPF>true</UseWPF>
+    <LangVersion>latest</LangVersion>
+    <AssemblyName>SchemaCompare</AssemblyName>
+    <RootNamespace>SchemaCompare.App</RootNamespace>
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+    <AssemblyTitle>Schema Compare</AssemblyTitle>
+    <Product>Schema Compare</Product>
+    <Company>ICS Zoom</Company>
+    <Version>0.1.0</Version>
+  </PropertyGroup>
+
+  <ItemGroup Condition="'$(TargetFramework)' == 'net48'">
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="1.0.3" PrivateAssets="all" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\SchemaCompare.Core\SchemaCompare.Core.csproj" />
+    <ProjectReference Include="..\SchemaCompare.Data.SqlServer\SchemaCompare.Data.SqlServer.csproj" />
+    <ProjectReference Include="..\SchemaCompare.Desktop.Core\SchemaCompare.Desktop.Core.csproj" />
+  </ItemGroup>
+
+</Project>
