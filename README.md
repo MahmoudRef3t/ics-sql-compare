@@ -42,8 +42,12 @@ the output folder):
 dotnet publish src/SchemaCompare.App -c Release -f net8.0-windows -r win-x64 --self-contained false -o dist
 ```
 
-The window opens on a built-in demo pair of databases (CityLand Prod vs Test),
-so there is something to look at before you point it at a real server.
+The release zip carries **one** build: the `net48` folder, which runs on Windows 10/11 with nothing
+installed. The .NET 8 build is not in the zip on purpose; produce it with the `-f net8.0-windows`
+publish command above when you want it.
+
+The app opens on the connect window. Press **Load demo instead** there to look at a
+built-in demo pair of databases (CityLand Prod vs Test) without a server.
 
 If the window fails to open, a dialog shows the full error text and stack trace.
 Copy that text when reporting the problem; it names the exact line.
