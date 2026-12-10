@@ -5,9 +5,9 @@ namespace SchemaCompare.Desktop.Schema
 {
     public sealed class SqlSchemaProvider : ISchemaProvider
     {
-        public DatabaseSchema Read(string connectionString)
+        public DatabaseSchema Read(string connectionString, SchemaScope scope)
         {
-            return SqlServerSchemaSource.ReadSchema(connectionString);
+            return SqlServerSchemaSource.ReadSchema(connectionString, scope);
         }
     }
 }

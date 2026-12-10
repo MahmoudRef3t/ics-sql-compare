@@ -4,6 +4,7 @@ using System.Collections.ObjectModel;
 using System.Diagnostics;
 using System.Linq;
 using System.Threading.Tasks;
+using SchemaCompare.Core;
 using SchemaCompare.Core.Compare;
 using SchemaCompare.Core.Demo;
 using SchemaCompare.Core.Model;
@@ -40,6 +41,9 @@ namespace SchemaCompare.Desktop.ViewModels
         private string _scriptText = string.Empty;
         private int _selectedStatementCount;
         private DifferenceFilter _filter = DifferenceFilter.All;
+        private string _objectSearch = string.Empty;
+        private readonly SchemaScope _scope = SchemaScope.All();
+        private SchemaScope _readScope = SchemaScope.All();
 
         public MainViewModel(
             ISchemaProvider provider,
@@ -87,6 +91,13 @@ namespace SchemaCompare.Desktop.ViewModels
             ShowChangedCommand = new RelayCommand(() => SetFilter(DifferenceFilter.Changed));
             ShowSourceOnlyCommand = new RelayCommand(() => SetFilter(DifferenceFilter.SourceOnly));
             ShowTargetOnlyCommand = new RelayCommand(() => SetFilter(DifferenceFilter.TargetOnly));
+            ResetScopeCommand = new RelayCommand(ResetScope);
+
+            TypeFilters = new ObservableCollection<ObjectTypeFilterViewModel>();
+            foreach (SchemaObjectCategory category in SchemaScope.Categories())
+            {
+                TypeFilters.Add(new ObjectTypeFilterViewModel(category, _scope, OnTypeFilterChanged));
+            }
 
             Source.PropertyChanged += OnConnectionChanged;
             Target.PropertyChanged += OnConnectionChanged;
@@ -116,6 +127,11 @@ namespace SchemaCompare.Desktop.ViewModels
 
         public ObservableCollection<ScriptItemViewModel> Statements { get; private set; }
 
+        /// <summary>The seven type pills in the filter bar; they decide what is read and scripted.</summary>
+        public ObservableCollection<ObjectTypeFilterViewModel> TypeFilters { get; private set; }
+
+        public RelayCommand ResetScopeCommand { get; private set; }
+
         public AsyncRelayCommand CompareCommand { get; private set; }
 
         public RelayCommand ToggleThemeCommand { get; private set; }
@@ -133,6 +149,69 @@ namespace SchemaCompare.Desktop.ViewModels
         public RelayCommand ShowSourceOnlyCommand { get; private set; }
 
         public RelayCommand ShowTargetOnlyCommand { get; private set; }
+
+        /// <summary>The live scope behind the pills; the reader and the comparer both take a copy.</summary>
+        public SchemaScope Scope
+        {
+            get { return _scope; }
+        }
+
+        public string ProductTitle
+        {
+            get { return ProductInfo.Title; }
+        }
+
+        /// <summary>What the object list is searched by, so a 200-object list is one word away.</summary>
+        public string ObjectSearch
+        {
+            get { return _objectSearch; }
+            set
+            {
+                if (SetProperty(ref _objectSearch, value))
+                {
+                    ApplyFilter();
+                }
+            }
+        }
+
+        /// <summary>The line in the script drawer that says what the filter let through.</summary>
+        public string ScopeSummary
+        {
+            get
+            {
+                int off = 0;
+                foreach (SchemaObjectCategory category in SchemaScope.Categories())
+                {
+                    if (!_scope[category])
+                    {
+                        off++;
+                    }
+                }
+
+                if (off == 0)
+                {
+                    return "Scope: all 7 object types";
+                }
+
+                return "Scope: " + _scope.Describe() + " only · " + off + (off == 1 ? " type off" : " types off");
+            }
+        }
+
+        public bool ScopeIsPartial
+        {
+            get
+            {
+                foreach (SchemaObjectCategory category in SchemaScope.Categories())
+                {
+                    if (!_scope[category])
+                    {
+                        return true;
+                    }
+                }
+
+                return false;
+            }
+        }
 
         public DifferenceFilter Filter
         {
@@ -296,8 +375,18 @@ namespace SchemaCompare.Desktop.ViewModels
                 string sourceConnection = Source.BuildConnectionString();
                 string targetConnection = Target.BuildConnectionString();
 
-                DatabaseSchema source = await Task.Run(() => _provider.Read(sourceConnection));
-                DatabaseSchema target = await Task.Run(() => _provider.Read(targetConnection));
+                // Only the ticked types are read at all, so an excluded type cannot leak into the
+                // object list, the DDL panes or the generated script.
+                SchemaScope scope = _scope.Clone();
+                if (scope.IsEmpty)
+                {
+                    StatusText = "Tick at least one object type in the filter bar, otherwise there is nothing to compare.";
+                    return;
+                }
+
+                DatabaseSchema source = await Task.Run(() => _provider.Read(sourceConnection, scope));
+                DatabaseSchema target = await Task.Run(() => _provider.Read(targetConnection, scope));
+                _readScope = scope;
                 stopwatch.Stop();
 
                 PersistConnections();
@@ -321,9 +410,24 @@ namespace SchemaCompare.Desktop.ViewModels
             _targetSchema = target;
             SourceLabel = source.DisplayName;
             TargetLabel = target.DisplayName;
+            RebuildResult(elapsed);
+            ResetData();
+            RecordSchemaHistory();
+        }
 
-            var options = new ComparisonOptions();
-            _result = new SchemaComparer(options).Compare(source, target);
+        /// <summary>
+        /// Compares the two schemas already in hand with the current scope. Called after a read and
+        /// again whenever a type pill is toggled, which costs no database round trip.
+        /// </summary>
+        private void RebuildResult(TimeSpan? elapsed)
+        {
+            if (_sourceSchema == null || _targetSchema == null)
+            {
+                return;
+            }
+
+            var options = new ComparisonOptions { Scope = _scope.Clone() };
+            _result = new SchemaComparer(options).Compare(_sourceSchema, _targetSchema);
 
             Differences.Clear();
             foreach (ObjectDifference difference in _result.Differences)
@@ -338,7 +442,7 @@ namespace SchemaCompare.Desktop.ViewModels
             ApplyFilter();
             SelectedDifference = VisibleDifferences.Count > 0 ? VisibleDifferences[0] : null;
 
-            int objects = source.Tables.Count + source.ProgrammableObjects.Count + source.Sequences.Count + source.Synonyms.Count;
+            int objects = CountInScopeObjects(_sourceSchema);
             string duration = elapsed.HasValue ? " · " + elapsed.Value.TotalSeconds.ToString("0.0") + " s" : string.Empty;
             CompareSummary = objects + " objects · " + ChangedObjectCount + " changed" + duration;
             StatusText = Differences.Count == 0 ? "No differences" : "Compared " + objects + " objects" + duration;
@@ -346,8 +450,140 @@ namespace SchemaCompare.Desktop.ViewModels
             OnPropertyChanged("SourceOnlyCount");
             OnPropertyChanged("TargetOnlyCount");
             OnPropertyChanged("ModifiedCount");
-            ResetData();
-            RecordSchemaHistory();
+            OnPropertyChanged("ScopeSummary");
+            OnPropertyChanged("ScopeIsPartial");
+            UpdateTypeCounts();
+        }
+
+        /// <summary>How many objects of the scope the source actually holds - the number the header shows.</summary>
+        private int CountInScopeObjects(DatabaseSchema schema)
+        {
+            int count = 0;
+            if (_scope.Tables)
+            {
+                count += schema.Tables.Count;
+            }
+
+            foreach (ProgrammableObjectSchema item in schema.ProgrammableObjects)
+            {
+                if (_scope.Includes(item.Kind))
+                {
+                    count++;
+                }
+            }
+
+            if (_scope.Sequences)
+            {
+                count += schema.Sequences.Count;
+            }
+
+            if (_scope.Synonyms)
+            {
+                count += schema.Synonyms.Count;
+            }
+
+            return count;
+        }
+
+        /// <summary>Fills the badge on every pill with the changed objects of that type.</summary>
+        private void UpdateTypeCounts()
+        {
+            var counts = new Dictionary<SchemaObjectCategory, int>();
+            foreach (SchemaObjectCategory category in SchemaScope.Categories())
+            {
+                counts[category] = 0;
+            }
+
+            foreach (DifferenceItemViewModel item in Differences)
+            {
+                switch (item.Key.Kind)
+                {
+                    case ObjectKind.Table:
+                        counts[SchemaObjectCategory.Tables]++;
+                        if (HasIndexChange(item.Model))
+                        {
+                            counts[SchemaObjectCategory.Indexes]++;
+                        }
+
+                        break;
+                    case ObjectKind.View:
+                        counts[SchemaObjectCategory.Views]++;
+                        break;
+                    case ObjectKind.StoredProcedure:
+                        counts[SchemaObjectCategory.Procedures]++;
+                        break;
+                    case ObjectKind.ScalarFunction:
+                    case ObjectKind.InlineTableFunction:
+                    case ObjectKind.TableValuedFunction:
+                        counts[SchemaObjectCategory.Functions]++;
+                        break;
+                    case ObjectKind.Trigger:
+                        counts[SchemaObjectCategory.Tables]++;
+                        break;
+                    case ObjectKind.Sequence:
+                        counts[SchemaObjectCategory.Sequences]++;
+                        break;
+                    case ObjectKind.Synonym:
+                        counts[SchemaObjectCategory.Synonyms]++;
+                        break;
+                }
+            }
+
+            foreach (ObjectTypeFilterViewModel filter in TypeFilters)
+            {
+                filter.Count = counts[filter.Category];
+            }
+        }
+
+        private static bool HasIndexChange(ObjectDifference difference)
+        {
+            foreach (ChangeDetail detail in difference.Details)
+            {
+                if (detail.Scope == ChangeScope.Index)
+                {
+                    return true;
+                }
+            }
+
+            return false;
+        }
+
+        /// <summary>
+        /// A pill was toggled. Switching a type off is answered from the schemas already in hand;
+        /// switching on a type that the last read skipped needs a fresh read before it can be shown.
+        /// </summary>
+        private void OnTypeFilterChanged(ObjectTypeFilterViewModel filter)
+        {
+            OnPropertyChanged("ScopeSummary");
+            OnPropertyChanged("ScopeIsPartial");
+
+            if (_sourceSchema == null || _targetSchema == null)
+            {
+                return;
+            }
+
+            if (!_readScope.Covers(_scope) && Source.IsConfigured && Target.IsConfigured && !IsBusy)
+            {
+                StatusText = "Reading the object types you just switched on…";
+                CompareCommand.Execute(null);
+                return;
+            }
+
+            RebuildResult(null);
+            if (Differences.Count == 0)
+            {
+                StatusText = "No differences in the types you have ticked.";
+            }
+        }
+
+        private void ResetScope()
+        {
+            foreach (ObjectTypeFilterViewModel filter in TypeFilters)
+            {
+                filter.IsIncluded = true;
+            }
+
+            StatusText = "All object types are back in scope.";
         }
 
         private void SetFilter(DifferenceFilter filter)
@@ -374,6 +610,17 @@ namespace SchemaCompare.Desktop.ViewModels
 
         private bool Matches(DifferenceItemViewModel item)
         {
+            if (!_scope.Includes(item.Key.Kind))
+            {
+                return false;
+            }
+
+            if (!string.IsNullOrWhiteSpace(_objectSearch)
+                && item.FullName.IndexOf(_objectSearch.Trim(), StringComparison.OrdinalIgnoreCase) < 0)
+            {
+                return false;
+            }
+
             switch (_filter)
             {
                 case DifferenceFilter.Changed:
@@ -403,6 +650,7 @@ namespace SchemaCompare.Desktop.ViewModels
 
         public void LoadDemo()
         {
+            _readScope = SchemaScope.All(); // the demo schemas carry every object type
             Source.Server = "SRV-SQL01";
             Source.Database = "CityLand_Prod";
             Target.Server = "SRV-SQL01";

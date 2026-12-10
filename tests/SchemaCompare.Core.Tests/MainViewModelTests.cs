@@ -18,7 +18,7 @@ namespace SchemaCompare.Core.Tests
 
         private sealed class StubSchemaProvider : Desktop.Schema.ISchemaProvider
         {
-            public SchemaCompare.Core.Model.DatabaseSchema Read(string connectionString)
+            public SchemaCompare.Core.Model.DatabaseSchema Read(string connectionString, SchemaCompare.Core.Model.SchemaScope scope)
             {
                 return SchemaCompare.Core.Demo.DemoSchemas.Source();
             }

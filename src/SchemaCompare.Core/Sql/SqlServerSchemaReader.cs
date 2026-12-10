@@ -25,6 +25,17 @@ namespace SchemaCompare.Core.Sql
 
         public DatabaseSchema Read()
         {
+            return Read(SchemaScope.All());
+        }
+
+        /// <summary>
+        /// Reads only the object types the scope asks for: a comparison of tables alone never pays
+        /// for the procedure bodies or the index metadata, and nothing out of scope can leak into
+        /// the result because it was never read.
+        /// </summary>
+        public DatabaseSchema Read(SchemaScope scope)
+        {
+            scope = scope ?? SchemaScope.All();
             var schema = new DatabaseSchema { CapturedAtUtc = DateTime.UtcNow };
 
             foreach (IDictionary<string, object> row in _provider.Query(SqlServerSchemaQueries.ServerInfo))
@@ -35,14 +46,34 @@ namespace SchemaCompare.Core.Sql
                 break;
             }
 
-            ReadColumns(schema);
-            ReadIndexes(schema);
-            ReadForeignKeys(schema);
-            ReadCheckConstraints(schema);
-            ReadProgrammableObjects(schema);
-            ReadDependencies(schema);
-            ReadSequences(schema);
-            ReadSynonyms(schema);
+            if (scope.NeedsTableStructure)
+            {
+                ReadColumns(schema);
+                ReadIndexes(schema);
+            }
+
+            if (scope.Tables)
+            {
+                ReadForeignKeys(schema);
+                ReadCheckConstraints(schema);
+            }
+
+            if (scope.NeedsProgrammableObjects)
+            {
+                ReadProgrammableObjects(schema, scope);
+                ReadDependencies(schema);
+            }
+
+            if (scope.Sequences)
+            {
+                ReadSequences(schema);
+            }
+
+            if (scope.Synonyms)
+            {
+                ReadSynonyms(schema);
+            }
+
             return schema;
         }
 
@@ -170,12 +201,23 @@ namespace SchemaCompare.Core.Sql
             }
         }
 
-        private void ReadProgrammableObjects(DatabaseSchema schema)
+        private void ReadProgrammableObjects(DatabaseSchema schema, SchemaScope scope)
         {
-            foreach (IDictionary<string, object> row in _provider.Query(SqlServerSchemaQueries.ProgrammableObjects))
+            string query = SqlServerSchemaQueries.ProgrammableObjectsFor(scope);
+            if (query == null)
+            {
+                return;
+            }
+
+            foreach (IDictionary<string, object> row in _provider.Query(query))
             {
                 ObjectKind kind;
                 if (!TryParseKind(row.GetString("ObjectType"), out kind))
+                {
+                    continue;
+                }
+
+                if (!scope.Includes(kind))
                 {
                     continue;
                 }

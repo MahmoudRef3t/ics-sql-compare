@@ -33,4 +33,41 @@
     <SolidColorBrush x:Key="Brush.WarnText" Color="#C9D97A" />
     <SolidColorBrush x:Key="Brush.Logo" Color="#0D9488" />
 
+    <!-- ================================================== glass surfaces -->
+    <!-- WPF has no backdrop blur, so the glass is built the way it reads: a lit
+         gradient base, translucent panels over it, a 1px light edge and a top
+         highlight inside every panel. -->
+    <SolidColorBrush x:Key="Brush.Glass.Border" Color="#2BFFFFFF" />
+    <SolidColorBrush x:Key="Brush.Glass.Highlight" Color="#3DFFFFFF" />
+    <SolidColorBrush x:Key="Brush.Glass.Badge" Color="#33FFFFFF" />
+    <LinearGradientBrush x:Key="Brush.Glass.Card" StartPoint="0,0" EndPoint="0.35,1">
+        <GradientStop Offset="0" Color="#1CFFFFFF" />
+        <GradientStop Offset="1" Color="#09FFFFFF" />
+    </LinearGradientBrush>
+    <LinearGradientBrush x:Key="Brush.Glass.Panel" StartPoint="0,0" EndPoint="0.4,1">
+        <GradientStop Offset="0" Color="#12FFFFFF" />
+        <GradientStop Offset="1" Color="#06FFFFFF" />
+    </LinearGradientBrush>
+    <LinearGradientBrush x:Key="Brush.Glass.Strip" StartPoint="0,0" EndPoint="0,1">
+        <GradientStop Offset="0" Color="#1AFFFFFF" />
+        <GradientStop Offset="1" Color="#0AFFFFFF" />
+    </LinearGradientBrush>
+    <LinearGradientBrush x:Key="Brush.Pill.On" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Offset="0" Color="#1B7FD4" />
+        <GradientStop Offset="1" Color="#38BDF8" />
+    </LinearGradientBrush>
+    <SolidColorBrush x:Key="Brush.Pill.Off" Color="#12FFFFFF" />
+    <RadialGradientBrush x:Key="Brush.Glow.One" GradientOrigin="0.5,0.5" Center="0.5,0.5" RadiusX="0.5" RadiusY="0.5">
+        <GradientStop Offset="0" Color="#4D2F9BFF" />
+        <GradientStop Offset="1" Color="#002F9BFF" />
+    </RadialGradientBrush>
+    <RadialGradientBrush x:Key="Brush.Glow.Two" GradientOrigin="0.5,0.5" Center="0.5,0.5" RadiusX="0.5" RadiusY="0.5">
+        <GradientStop Offset="0" Color="#3D14B8A6" />
+        <GradientStop Offset="1" Color="#0014B8A6" />
+    </RadialGradientBrush>
+    <RadialGradientBrush x:Key="Brush.Glow.Three" GradientOrigin="0.5,0.5" Center="0.5,0.5" RadiusX="0.5" RadiusY="0.5">
+        <GradientStop Offset="0" Color="#407C3AED" />
+        <GradientStop Offset="1" Color="#007C3AED" />
+    </RadialGradientBrush>
+
 </ResourceDictionary>

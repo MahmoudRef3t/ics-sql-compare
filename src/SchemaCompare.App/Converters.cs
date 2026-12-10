@@ -19,4 +19,19 @@ namespace SchemaCompare.App
             return value is Visibility && (Visibility)value == Visibility.Collapsed;
         }
     }
+
+    /// <summary>Shows the placeholder of a search box only while the box is empty.</summary>
+    public sealed class EmptyTextToVisibilityConverter : IValueConverter
+    {
+        public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
+        {
+            string text = value as string;
+            return string.IsNullOrEmpty(text) ? Visibility.Visible : Visibility.Collapsed;
+        }
+
+        public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture)
+        {
+            return Binding.DoNothing;
+        }
+    }
 }

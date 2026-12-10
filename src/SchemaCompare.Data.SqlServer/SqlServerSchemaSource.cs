@@ -9,9 +9,14 @@ namespace SchemaCompare.Data.SqlServer
     {
         public static DatabaseSchema ReadSchema(string connectionString)
         {
+            return ReadSchema(connectionString, SchemaScope.All());
+        }
+
+        public static DatabaseSchema ReadSchema(string connectionString, SchemaScope scope)
+        {
             using (var provider = new SqlConnectionQueryProvider(connectionString))
             {
-                return new SqlServerSchemaReader(provider).Read();
+                return new SqlServerSchemaReader(provider).Read(scope);
             }
         }
 

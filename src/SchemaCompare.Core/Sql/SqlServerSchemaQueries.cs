@@ -1,3 +1,7 @@
+using System.Collections.Generic;
+using System.Globalization;
+using SchemaCompare.Core.Model;
+
 namespace SchemaCompare.Core.Sql
 {
     /// <summary>
@@ -99,8 +103,46 @@ SELECT s.name AS SchemaName, o.name AS ObjectName, RTRIM(o.type) AS ObjectType, 
 FROM sys.objects o
 JOIN sys.schemas s ON s.schema_id = o.schema_id
 LEFT JOIN sys.sql_modules m ON m.object_id = o.object_id
-WHERE o.is_ms_shipped = 0 AND o.type IN ('V', 'P', 'FN', 'IF', 'TF', 'TR')
+WHERE o.is_ms_shipped = 0 AND o.type IN ({0})
 ORDER BY s.name, o.name;";
+
+        /// <summary>
+        /// The programmable-object query narrowed to the types in scope, so an unticked type is not
+        /// even sent over the wire. Null when no programmable type is in scope at all.
+        /// </summary>
+        public static string ProgrammableObjectsFor(SchemaScope scope)
+        {
+            scope = scope ?? SchemaScope.All();
+            var codes = new List<string>();
+            if (scope.Tables)
+            {
+                codes.Add("'TR'"); // triggers belong to tables
+            }
+
+            if (scope.Views)
+            {
+                codes.Add("'V'");
+            }
+
+            if (scope.Procedures)
+            {
+                codes.Add("'P'");
+            }
+
+            if (scope.Functions)
+            {
+                codes.Add("'FN'");
+                codes.Add("'IF'");
+                codes.Add("'TF'");
+            }
+
+            if (codes.Count == 0)
+            {
+                return null;
+            }
+
+            return string.Format(CultureInfo.InvariantCulture, ProgrammableObjects, string.Join(", ", codes));
+        }
 
         public const string Dependencies = @"
 SELECT OBJECT_SCHEMA_NAME(d.referencing_id) AS SchemaName,

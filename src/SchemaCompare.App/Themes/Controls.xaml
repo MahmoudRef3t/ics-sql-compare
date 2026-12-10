@@ -3,6 +3,7 @@
                     xmlns:app="clr-namespace:SchemaCompare.App">
 
     <app:InverseBooleanToVisibilityConverter x:Key="InverseBoolToVisibility" />
+    <app:EmptyTextToVisibilityConverter x:Key="EmptyTextToVisibility" />
     <BooleanToVisibilityConverter x:Key="BoolToVisibility" />
 
     <FontFamily x:Key="Font.Ui">Segoe UI</FontFamily>
@@ -389,6 +390,92 @@
                             <Setter TargetName="Chrome" Property="Background" Value="{DynamicResource Brush.Chip}" />
                         </Trigger>
                     </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- ==================================================== glass surfaces -->
+    <Style x:Key="Glass.Card" TargetType="Border">
+        <Setter Property="Background" Value="{DynamicResource Brush.Glass.Card}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource Brush.Glass.Border}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="CornerRadius" Value="14" />
+    </Style>
+
+    <Style x:Key="Glass.Panel" TargetType="Border">
+        <Setter Property="Background" Value="{DynamicResource Brush.Glass.Panel}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource Brush.Glass.Border}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="CornerRadius" Value="10" />
+    </Style>
+
+    <Style x:Key="Glass.Strip" TargetType="Border">
+        <Setter Property="Background" Value="{DynamicResource Brush.Glass.Strip}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource Brush.Glass.Border}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="CornerRadius" Value="12" />
+    </Style>
+
+    <Style x:Key="Glass.Input" TargetType="Border">
+        <Setter Property="Background" Value="{DynamicResource Brush.Glass.Panel}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource Brush.Glass.Border}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="CornerRadius" Value="8" />
+        <Setter Property="Padding" Value="8,0" />
+        <Setter Property="Height" Value="26" />
+    </Style>
+
+    <Style x:Key="Border.CountBadge" TargetType="Border">
+        <Setter Property="Background" Value="{DynamicResource Brush.Glass.Badge}" />
+        <Setter Property="CornerRadius" Value="8" />
+        <Setter Property="Padding" Value="5,0" />
+        <Setter Property="MinWidth" Value="17" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+    </Style>
+
+    <!-- ================================================= object type pills -->
+    <Style x:Key="Chip.Type" TargetType="ToggleButton">
+        <Setter Property="FontFamily" Value="{StaticResource Font.Ui}" />
+        <Setter Property="FontSize" Value="10.5" />
+        <Setter Property="Foreground" Value="{DynamicResource Brush.TextSecondary}" />
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ToggleButton">
+                    <Border x:Name="Chrome" Background="{DynamicResource Brush.Pill.Off}"
+                            BorderBrush="{DynamicResource Brush.Glass.Border}" BorderThickness="1"
+                            CornerRadius="12" Padding="11,4">
+                        <ContentPresenter VerticalAlignment="Center" />
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsChecked" Value="True">
+                            <Setter TargetName="Chrome" Property="Background" Value="{DynamicResource Brush.Pill.On}" />
+                            <Setter TargetName="Chrome" Property="BorderBrush" Value="Transparent" />
+                            <Setter Property="Foreground" Value="White" />
+                            <Setter Property="FontWeight" Value="SemiBold" />
+                        </Trigger>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="Chrome" Property="BorderBrush" Value="{DynamicResource Brush.Accent}" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style x:Key="TextBox.Bare" TargetType="TextBox">
+        <Setter Property="FontFamily" Value="{StaticResource Font.Mono}" />
+        <Setter Property="FontSize" Value="11" />
+        <Setter Property="Foreground" Value="{DynamicResource Brush.Text}" />
+        <Setter Property="CaretBrush" Value="{DynamicResource Brush.Accent}" />
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="BorderThickness" Value="0" />
+        <Setter Property="VerticalContentAlignment" Value="Center" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="TextBox">
+                    <ScrollViewer x:Name="PART_ContentHost" VerticalAlignment="Center" />
                 </ControlTemplate>
             </Setter.Value>
         </Setter>

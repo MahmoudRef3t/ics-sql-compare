@@ -11,6 +11,8 @@ namespace SchemaCompare.Desktop.Security
     /// </summary>
     public sealed class DpapiSecretProtector : ISecretProtector
     {
+        // Never bump this with the product version: it is the key material for the passwords the
+        // user already saved, and changing it would make every stored password unreadable.
         private static readonly byte[] Entropy = Encoding.UTF8.GetBytes("ICS SQL COMPARE 1.1");
 
         public bool IsAvailable

@@ -13,6 +13,12 @@ namespace SchemaCompare.Core.Compare
     {
         private readonly ComparisonOptions _options;
 
+        /// <summary>Which object types take part; everything outside it is skipped entirely.</summary>
+        private SchemaScope Scope
+        {
+            get { return _options.Scope ?? SchemaScope.All(); }
+        }
+
         public SchemaComparer(ComparisonOptions options = null)
         {
             _options = options ?? new ComparisonOptions();
@@ -31,10 +37,28 @@ namespace SchemaCompare.Core.Compare
             }
 
             var differences = new List<ObjectDifference>();
-            CompareTables(source, target, differences);
-            CompareProgrammableObjects(source, target, differences);
-            CompareSequences(source, target, differences);
-            CompareSynonyms(source, target, differences);
+
+            // Indexes live inside a table, so the table pass still runs when only indexes are wanted.
+            if (Scope.Tables || Scope.Indexes)
+            {
+                CompareTables(source, target, differences);
+            }
+
+            if (Scope.NeedsProgrammableObjects)
+            {
+                CompareProgrammableObjects(source, target, differences);
+            }
+
+            if (Scope.Sequences)
+            {
+                CompareSequences(source, target, differences);
+            }
+
+            if (Scope.Synonyms)
+            {
+                CompareSynonyms(source, target, differences);
+            }
+
             return new SchemaComparisonResult(source, target, differences);
         }
 
@@ -50,11 +74,20 @@ namespace SchemaCompare.Core.Compare
                 TableSchema counterpart;
                 if (!targetTables.TryGetValue(NameKey(table.Schema, table.Name), out counterpart))
                 {
-                    differences.Add(CreateMissingObject(table.Key, "Table", DifferenceKind.SourceOnly));
+                    if (Scope.Tables)
+                    {
+                        differences.Add(CreateMissingObject(table.Key, "Table", DifferenceKind.SourceOnly));
+                    }
+
                     continue;
                 }
 
                 differences.Add(CompareTable(table, counterpart));
+            }
+
+            if (!Scope.Tables)
+            {
+                return;
             }
 
             foreach (TableSchema table in target.Tables)
@@ -69,18 +102,22 @@ namespace SchemaCompare.Core.Compare
         private ObjectDifference CompareTable(TableSchema source, TableSchema target)
         {
             var details = new List<ChangeDetail>();
-            CompareColumns(source, target, details);
-            if (_options.CompareIndexes)
+            if (Scope.Tables)
+            {
+                CompareColumns(source, target, details);
+            }
+
+            if (Scope.Indexes && _options.CompareIndexes)
             {
                 CompareIndexes(source, target, details);
             }
 
-            if (_options.CompareCheckConstraints)
+            if (Scope.Tables && _options.CompareCheckConstraints)
             {
                 CompareCheckConstraints(source, target, details);
             }
 
-            if (_options.CompareForeignKeys)
+            if (Scope.Tables && _options.CompareForeignKeys)
             {
                 CompareForeignKeys(source, target, details);
             }
@@ -344,6 +381,11 @@ namespace SchemaCompare.Core.Compare
 
             foreach (ProgrammableObjectSchema item in source.ProgrammableObjects)
             {
+                if (!Scope.Includes(item.Kind))
+                {
+                    continue;
+                }
+
                 ProgrammableObjectSchema other;
                 if (!targetMap.TryGetValue(item.Key, out other))
                 {
@@ -394,6 +436,11 @@ namespace SchemaCompare.Core.Compare
 
             foreach (ProgrammableObjectSchema item in target.ProgrammableObjects)
             {
+                if (!Scope.Includes(item.Kind))
+                {
+                    continue;
+                }
+
                 if (!sourceMap.ContainsKey(item.Key))
                 {
                     differences.Add(CreateMissingObject(item.Key, Label(item.Kind), DifferenceKind.TargetOnly));

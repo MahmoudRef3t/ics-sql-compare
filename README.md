@@ -1,4 +1,4 @@
-# ICS SQL COMPARE 1.2.0
+# ICS SQL COMPARE 1.3.0
 
 A Windows desktop tool that compares two SQL Server databases and writes the
 migration script that turns one into the other.
@@ -6,15 +6,35 @@ migration script that turns one into the other.
 | | |
 | --- | --- |
 | Product name | ICS SQL COMPARE |
-| Version | 1.2.0 (assembly, file and informational version) |
+| Version | 1.3.0 (assembly, file and informational version) |
 | Executable | `IcsSqlCompare.exe` |
 | Solution | `SchemaCompare.sln` (project and folder names kept) |
 
 The version and product name live in `Directory.Build.props` at the root, so
-every assembly reports the same values. The window title is
-`ICS SQL COMPARE 1.2`.
+every assembly reports the same values, and `ProductInfo` in `SchemaCompare.Core`
+is the one place the window title, the command line, the reports and the error
+dialog read the version from.
 
-## What is new in 1.2.0
+## What is new in 1.3.0
+
+- **The object type filter bar.** A row of pills under the title bar - Tables, Views, Procedures,
+  Functions, Indexes, Sequences, Synonyms - each with the number of changed objects of that type.
+  The pills are not cosmetic: the reader only queries the types that are ticked, the comparer only
+  looks at what was read, and the object list and the sync script can only contain those types.
+  Switching a type off is answered instantly from the schemas already in hand; switching one on
+  that the last read skipped reads the databases again, because that data was never fetched.
+- **Search box** next to the pills narrows the object list by name.
+- **Glass layout.** Dark navy base with three soft light sources, translucent rounded panels with a
+  1px light edge, accent gradient pills, and a scope line in the script drawer so the filter can
+  never be a guess. Light theme carries the same surfaces in light values.
+- **Dead controls removed.** The five decorative icons in the left rail (none of them did anything)
+  and the duplicated comparison summary next to the theme switch are gone.
+- **One version number.** The window title, the HTML report footer, the command line banner and its
+  report notes, and the error dialog all read `ProductInfo.Version`; a test fails the build if a
+  hand-typed version comes back. The DPAPI entropy string is deliberately left at its original text:
+  it is the key material for already-saved passwords, not a version label.
+
+## What was new in 1.2.0
 
 - **Connect screen rebuilt** as one compact screen with both sides visible: server, login,
   user, password and database for source and target next to each other, a per-side picker of
@@ -70,8 +90,9 @@ The release zip carries **one** build: the `net48` folder, which runs on Windows
 installed. The .NET 8 build is not in the zip on purpose; produce it with the `-f net8.0-windows`
 publish command above when you want it.
 
-The app opens on the connect window. Press **Load demo instead** there to look at a
-built-in demo pair of databases (CityLand Prod vs Test) without a server.
+The app opens on the connect window. To look at the built-in demo pair of databases
+(CityLand Prod vs Test) without a server, run the command line with `--demo`
+(`dotnet run --project src/SchemaCompare.Cli -- demo`).
 
 If the window fails to open, a dialog shows the full error text and stack trace.
 Copy that text when reporting the problem; it names the exact line.
@@ -85,7 +106,7 @@ Copy that text when reporting the problem; it names the exact line.
 | `SchemaCompare.Desktop.Core` | netstandard2.0 | View-models, settings and theme service. Testable, no WPF types. |
 | `SchemaCompare.App` | net8.0-windows;net48 | The WPF window, theme dictionaries, connection fields. |
 | `SchemaCompare.Cli` | net8.0 | Console runner: `schemacompare --demo` prints the diff and the script. |
-| `SchemaCompare.Core.Tests` | net8.0 | 46 xunit tests over in-memory models. |
+| `SchemaCompare.Core.Tests` | net8.0 | 106 xunit tests over in-memory models, including the XAML integrity and version checks. |
 
 ## What the comparison covers
 
@@ -137,7 +158,7 @@ it is a separate step that asks for confirmation, takes a backup and runs inside
 ## Not in this build
 
 - Data comparison of views.
-- Object-level filters and ignore rules.
+- Per-object include/exclude lists (the filter works by object type, not by name) and ignore rules.
 - A saved "compare profile" that restores a whole session in one click.
 
 ## Layout of the window

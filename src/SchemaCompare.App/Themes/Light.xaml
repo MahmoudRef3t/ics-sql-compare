@@ -33,4 +33,38 @@
     <SolidColorBrush x:Key="Brush.WarnText" Color="#7A5C00" />
     <SolidColorBrush x:Key="Brush.Logo" Color="#0D9488" />
 
+    <!-- ================================================== glass surfaces -->
+    <SolidColorBrush x:Key="Brush.Glass.Border" Color="#3D0B1B33" />
+    <SolidColorBrush x:Key="Brush.Glass.Highlight" Color="#B3FFFFFF" />
+    <SolidColorBrush x:Key="Brush.Glass.Badge" Color="#1F0B1B33" />
+    <LinearGradientBrush x:Key="Brush.Glass.Card" StartPoint="0,0" EndPoint="0.35,1">
+        <GradientStop Offset="0" Color="#E6FFFFFF" />
+        <GradientStop Offset="1" Color="#B8FFFFFF" />
+    </LinearGradientBrush>
+    <LinearGradientBrush x:Key="Brush.Glass.Panel" StartPoint="0,0" EndPoint="0.4,1">
+        <GradientStop Offset="0" Color="#CCFFFFFF" />
+        <GradientStop Offset="1" Color="#99FFFFFF" />
+    </LinearGradientBrush>
+    <LinearGradientBrush x:Key="Brush.Glass.Strip" StartPoint="0,0" EndPoint="0,1">
+        <GradientStop Offset="0" Color="#F2FFFFFF" />
+        <GradientStop Offset="1" Color="#D9FFFFFF" />
+    </LinearGradientBrush>
+    <LinearGradientBrush x:Key="Brush.Pill.On" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Offset="0" Color="#2563EB" />
+        <GradientStop Offset="1" Color="#0EA5E9" />
+    </LinearGradientBrush>
+    <SolidColorBrush x:Key="Brush.Pill.Off" Color="#66FFFFFF" />
+    <RadialGradientBrush x:Key="Brush.Glow.One" GradientOrigin="0.5,0.5" Center="0.5,0.5" RadiusX="0.5" RadiusY="0.5">
+        <GradientStop Offset="0" Color="#4D9BD7FF" />
+        <GradientStop Offset="1" Color="#009BD7FF" />
+    </RadialGradientBrush>
+    <RadialGradientBrush x:Key="Brush.Glow.Two" GradientOrigin="0.5,0.5" Center="0.5,0.5" RadiusX="0.5" RadiusY="0.5">
+        <GradientStop Offset="0" Color="#3D5EEAD4" />
+        <GradientStop Offset="1" Color="#005EEAD4" />
+    </RadialGradientBrush>
+    <RadialGradientBrush x:Key="Brush.Glow.Three" GradientOrigin="0.5,0.5" Center="0.5,0.5" RadiusX="0.5" RadiusY="0.5">
+        <GradientStop Offset="0" Color="#40C4B5FD" />
+        <GradientStop Offset="1" Color="#00C4B5FD" />
+    </RadialGradientBrush>
+
 </ResourceDictionary>

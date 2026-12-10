@@ -1,8 +1,13 @@
+using SchemaCompare.Core.Model;
+
 namespace SchemaCompare.Core.Compare
 {
     /// <summary>Toggles that decide what counts as a difference.</summary>
     public sealed class ComparisonOptions
     {
+        /// <summary>Which object types are compared at all; anything outside it is invisible here.</summary>
+        public SchemaScope Scope { get; set; } = SchemaScope.All();
+
         /// <summary>Collapse runs of whitespace and drop blank lines before comparing definitions.</summary>
         public bool IgnoreWhitespace { get; set; } = true;
 
@@ -15,6 +20,7 @@ namespace SchemaCompare.Core.Compare
         public bool IgnoreCollation { get; set; } = true;
 
         public bool CompareIndexes { get; set; } = true;
+
 
         public bool CompareForeignKeys { get; set; } = true;
 

@@ -3,8 +3,8 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:cmp="clr-namespace:SchemaCompare.Core.Compare;assembly=SchemaCompare.Core"
         Icon="app.ico"
-        Title="ICS SQL COMPARE 1.1"
-        Width="1280" Height="820" MinWidth="1120" MinHeight="680"
+        Title="{Binding ProductTitle}"
+        Width="1320" Height="860" MinWidth="1160" MinHeight="700"
         Background="{DynamicResource Brush.Window}"
         FontFamily="{StaticResource Font.Ui}"
         WindowStartupLocation="CenterScreen"
@@ -30,536 +30,573 @@
             </Style.Triggers>
         </Style>
 
-        <Style x:Key="RailGlyph" TargetType="TextBlock">
-            <Setter Property="FontSize" Value="15" />
-            <Setter Property="Foreground" Value="{DynamicResource Brush.TextMuted}" />
-            <Setter Property="HorizontalAlignment" Value="Center" />
+        <Style x:Key="Glyph.PaneTitle" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="9.5" />
+            <Setter Property="FontWeight" Value="SemiBold" />
             <Setter Property="VerticalAlignment" Value="Center" />
         </Style>
     </Window.Resources>
 
     <Grid>
-        <Grid.RowDefinitions>
-            <RowDefinition Height="40" />
-            <RowDefinition Height="*" />
-            <RowDefinition Height="Auto" />
-        </Grid.RowDefinitions>
+        <!-- the lit base the glass sits on: without something behind it, translucency reads as flat grey -->
+        <Grid IsHitTestVisible="False">
+            <Ellipse Width="920" Height="640" Fill="{DynamicResource Brush.Glow.One}"
+                     HorizontalAlignment="Left" VerticalAlignment="Top" Margin="-260,-300,0,0" />
+            <Ellipse Width="780" Height="560" Fill="{DynamicResource Brush.Glow.Two}"
+                     HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,-240,-200,0" />
+            <Ellipse Width="1000" Height="660" Fill="{DynamicResource Brush.Glow.Three}"
+                     HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0,0,-180,-300" />
+        </Grid>
 
-        <!-- ===================================================== top bar -->
-        <Border Grid.Row="0" Background="{DynamicResource Brush.TopBar}"
-                BorderBrush="{DynamicResource Brush.Border}" BorderThickness="0,0,0,1">
-            <Grid Margin="12,0">
-                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                    <Border Width="20" Height="20" CornerRadius="6" Background="{DynamicResource Brush.Logo}">
-                        <TextBlock Text="ICS" FontSize="7.5" FontWeight="Bold" Foreground="White"
-                                   HorizontalAlignment="Center" VerticalAlignment="Center" />
-                    </Border>
-                    <TextBlock Text="ICS SQL COMPARE" Margin="8,0,0,0" FontSize="12.5" FontWeight="SemiBold"
-                               Foreground="{DynamicResource Brush.Text}" VerticalAlignment="Center" />
-                    <Border Width="1" Height="18" Background="{DynamicResource Brush.BorderSoft}" Margin="12,0" />
-                    <RadioButton Style="{StaticResource Tab.Item}" Content="Schema" GroupName="MainTab"
-                                 IsChecked="{Binding IsSchemaTab, Mode=OneWay}"
-                                 Command="{Binding ShowSchemaTabCommand}" />
-                    <RadioButton Style="{StaticResource Tab.Item}" Content="Data" GroupName="MainTab" Margin="2,0,0,0"
-                                 IsChecked="{Binding IsDataTab, Mode=OneWay}"
-                                 Command="{Binding ShowDataTabCommand}" />
-                    <Button Content="Snapshots" Style="{StaticResource Button.Ghost}" Margin="10,0,0,0"
-                            Click="OnSnapshots" ToolTip="Save the current schema and compare against it later" />
-                    <Button Content="History" Style="{StaticResource Button.Ghost}" Margin="2,0,0,0"
-                            Click="OnHistory" ToolTip="Every comparison and apply, newest first" />
-                </StackPanel>
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="44" />
+                <RowDefinition Height="*" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
 
-                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
-                    <TextBlock Text="{Binding CompareSummary}" Style="{StaticResource Text.Secondary}"
-                               VerticalAlignment="Center" Margin="0,0,10,0" />
-                    <Button Command="{Binding ToggleThemeCommand}" Style="{StaticResource Button.ThemeSwitch}"
-                            ToolTip="Switch between the dark and light theme" />
-                    <Button Content="Compare data" Command="{Binding CompareDataCommand}"
-                            Style="{StaticResource Button.Base}" Margin="8,0,0,0"
-                            ToolTip="Compare the rows of every table that exists on both sides" />
-                    <Button Content="Export .sql" Command="{Binding ExportScriptCommand}"
-                            Style="{StaticResource Button.Base}" Margin="6,0,0,0" />
-                    <Button Content="Report" Style="{StaticResource Button.Base}" Margin="6,0,0,0"
-                            Click="OnReport" ToolTip="Save an HTML or Excel (CSV) report" />
-                    <Button Content="Connections…" Style="{StaticResource Button.Base}" Margin="6,0,0,0"
-                            Click="OnConnections" ToolTip="Choose the two databases" />
-                </StackPanel>
-            </Grid>
-        </Border>
-
-        <!-- ======================================================== body -->
-        <Grid Grid.Row="1">
-            <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="58" />
-                <ColumnDefinition Width="*" />
-            </Grid.ColumnDefinitions>
-
-            <Border Grid.Column="0" Background="{DynamicResource Brush.Rail}"
-                    BorderBrush="{DynamicResource Brush.Border}" BorderThickness="0,0,1,0">
-                <StackPanel Margin="0,10,0,0">
-                    <Border Background="{DynamicResource Brush.ChipSelected}" CornerRadius="8"
-                            Width="38" Height="34" HorizontalAlignment="Center">
-                        <TextBlock Text="&#x21C4;" Style="{StaticResource RailGlyph}"
-                                   Foreground="{DynamicResource Brush.Accent}" />
-                    </Border>
-                    <Border Width="38" Height="34" Margin="0,4,0,0" HorizontalAlignment="Center">
-                        <TextBlock Text="&#x25A4;" Style="{StaticResource RailGlyph}" />
-                    </Border>
-                    <Border Width="38" Height="34" Margin="0,4,0,0" HorizontalAlignment="Center">
-                        <TextBlock Text="&#x2317;" Style="{StaticResource RailGlyph}" />
-                    </Border>
-                    <Border Width="38" Height="34" Margin="0,4,0,0" HorizontalAlignment="Center">
-                        <TextBlock Text="&#x25F7;" Style="{StaticResource RailGlyph}" />
-                    </Border>
-                    <Border Width="38" Height="34" Margin="0,4,0,0" HorizontalAlignment="Center">
-                        <TextBlock Text="&#x2699;" Style="{StaticResource RailGlyph}" />
-                    </Border>
-                </StackPanel>
-            </Border>
-
-            <Grid Grid.Column="1">
-                <Grid.RowDefinitions>
-                    <RowDefinition Height="94" />
-                    <RowDefinition Height="*" />
-                    <RowDefinition Height="240" />
-                </Grid.RowDefinitions>
-
-                <!-- connections -->
-                <Border Grid.Row="0" Background="{DynamicResource Brush.Surface}"
-                        BorderBrush="{DynamicResource Brush.Border}" BorderThickness="0,0,0,1" Padding="12,10">
-                    <Grid>
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="*" />
-                            <ColumnDefinition Width="36" />
-                            <ColumnDefinition Width="*" />
-                            <ColumnDefinition Width="Auto" />
-                        </Grid.ColumnDefinitions>
-
-                        <Border Grid.Column="0" Style="{StaticResource Border.Card}">
-                            <Grid>
-                                <Grid.RowDefinitions>
-                                    <RowDefinition Height="Auto" />
-                                    <RowDefinition Height="Auto" />
-                                    <RowDefinition Height="Auto" />
-                                </Grid.RowDefinitions>
-                                <StackPanel Orientation="Horizontal">
-                                    <Ellipse Width="7" Height="7" Fill="{DynamicResource Brush.Success}"
-                                             VerticalAlignment="Center" />
-                                    <TextBlock Text="SOURCE" Style="{StaticResource Text.Label}" Margin="6,0,0,0" />
-                                </StackPanel>
-                                <Grid Grid.Row="1" Margin="0,5,0,0">
-                                    <Grid.ColumnDefinitions>
-                                        <ColumnDefinition Width="*" />
-                                        <ColumnDefinition Width="Auto" />
-                                        <ColumnDefinition Width="*" />
-                                    </Grid.ColumnDefinitions>
-                                    <TextBox Style="{StaticResource TextBox.Field}" ToolTip="Server"
-                                             Text="{Binding Source.Server, UpdateSourceTrigger=PropertyChanged}" />
-                                    <TextBlock Grid.Column="1" Text="/" Margin="6,0" VerticalAlignment="Center"
-                                               Foreground="{DynamicResource Brush.TextMuted}" />
-                                    <TextBox Grid.Column="2" Style="{StaticResource TextBox.Field}" ToolTip="Database"
-                                             Text="{Binding Source.Database, UpdateSourceTrigger=PropertyChanged}" />
-                                </Grid>
-                                <StackPanel Grid.Row="2" Orientation="Horizontal" Margin="0,6,0,0">
-                                    <CheckBox Style="{StaticResource Check.Small}" Content="Windows auth"
-                                              IsChecked="{Binding Source.IntegratedSecurity}" />
-                                    <TextBox Style="{StaticResource TextBox.Field}" Width="92" Margin="10,0,0,0" ToolTip="SQL user"
-                                             Text="{Binding Source.UserName, UpdateSourceTrigger=PropertyChanged}"
-                                             Visibility="{Binding Source.IntegratedSecurity, Converter={StaticResource InverseBoolToVisibility}}" />
-                                    <PasswordBox x:Name="SourcePasswordBox" Width="92" Margin="6,0,0,0" Padding="6,3"
-                                                 FontFamily="{StaticResource Font.Mono}" FontSize="11"
-                                                 Background="{DynamicResource Brush.Chip}"
-                                                 BorderBrush="{DynamicResource Brush.BorderSoft}"
-                                                 Foreground="{DynamicResource Brush.Text}"
-                                                 PasswordChanged="OnSourcePasswordChanged"
-                                                 Visibility="{Binding Source.IntegratedSecurity, Converter={StaticResource InverseBoolToVisibility}}" />
-                                </StackPanel>
-                            </Grid>
-                        </Border>
-
-                        <Border Grid.Column="1" Width="30" Height="30" CornerRadius="15" HorizontalAlignment="Center"
-                                VerticalAlignment="Center" Background="{DynamicResource Brush.Chip}"
-                                BorderBrush="{DynamicResource Brush.BorderSoft}" BorderThickness="1">
-                            <TextBlock Text="&#x21C4;" FontSize="13" Foreground="{DynamicResource Brush.TextSecondary}"
+            <!-- ===================================================== top bar -->
+            <Border Grid.Row="0" Background="{DynamicResource Brush.Glass.Strip}"
+                    BorderBrush="{DynamicResource Brush.Glass.Border}" BorderThickness="0,0,0,1">
+                <Grid Margin="12,0">
+                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                        <Border Width="22" Height="22" CornerRadius="7" Background="{DynamicResource Brush.Logo}">
+                            <TextBlock Text="ICS" FontSize="7.5" FontWeight="Bold" Foreground="White"
                                        HorizontalAlignment="Center" VerticalAlignment="Center" />
                         </Border>
+                        <TextBlock Text="{Binding ProductTitle}" Margin="9,0,0,0" FontSize="12.5" FontWeight="SemiBold"
+                                   Foreground="{DynamicResource Brush.Text}" VerticalAlignment="Center" />
+                        <Border Width="1" Height="18" Background="{DynamicResource Brush.Glass.Border}" Margin="12,0" />
+                        <RadioButton Style="{StaticResource Tab.Item}" Content="Schema" GroupName="MainTab"
+                                     IsChecked="{Binding IsSchemaTab, Mode=OneWay}"
+                                     Command="{Binding ShowSchemaTabCommand}" />
+                        <RadioButton Style="{StaticResource Tab.Item}" Content="Data" GroupName="MainTab" Margin="2,0,0,0"
+                                     IsChecked="{Binding IsDataTab, Mode=OneWay}"
+                                     Command="{Binding ShowDataTabCommand}" />
+                        <Button Content="Snapshots" Style="{StaticResource Button.Ghost}" Margin="10,0,0,0"
+                                Click="OnSnapshots" ToolTip="Save the current schema and compare against it later" />
+                        <Button Content="History" Style="{StaticResource Button.Ghost}" Margin="2,0,0,0"
+                                Click="OnHistory" ToolTip="Every comparison and apply, newest first" />
+                    </StackPanel>
 
-                        <Border Grid.Column="2" Style="{StaticResource Border.Card}">
-                            <Grid>
-                                <Grid.RowDefinitions>
-                                    <RowDefinition Height="Auto" />
-                                    <RowDefinition Height="Auto" />
-                                    <RowDefinition Height="Auto" />
-                                </Grid.RowDefinitions>
-                                <StackPanel Orientation="Horizontal">
-                                    <Ellipse Width="7" Height="7" Fill="{DynamicResource Brush.Warning}"
-                                             VerticalAlignment="Center" />
-                                    <TextBlock Text="TARGET" Style="{StaticResource Text.Label}" Margin="6,0,0,0" />
-                                </StackPanel>
-                                <Grid Grid.Row="1" Margin="0,5,0,0">
-                                    <Grid.ColumnDefinitions>
-                                        <ColumnDefinition Width="*" />
-                                        <ColumnDefinition Width="Auto" />
-                                        <ColumnDefinition Width="*" />
-                                    </Grid.ColumnDefinitions>
-                                    <TextBox Style="{StaticResource TextBox.Field}" ToolTip="Server"
-                                             Text="{Binding Target.Server, UpdateSourceTrigger=PropertyChanged}" />
-                                    <TextBlock Grid.Column="1" Text="/" Margin="6,0" VerticalAlignment="Center"
-                                               Foreground="{DynamicResource Brush.TextMuted}" />
-                                    <TextBox Grid.Column="2" Style="{StaticResource TextBox.Field}" ToolTip="Database"
-                                             Text="{Binding Target.Database, UpdateSourceTrigger=PropertyChanged}" />
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+                        <Button Command="{Binding ToggleThemeCommand}" Style="{StaticResource Button.ThemeSwitch}"
+                                ToolTip="Switch between the dark and light theme" />
+                        <Button Content="Compare data" Command="{Binding CompareDataCommand}"
+                                Style="{StaticResource Button.Base}" Margin="8,0,0,0"
+                                ToolTip="Compare the rows of every table that exists on both sides" />
+                        <Button Content="Export .sql" Command="{Binding ExportScriptCommand}"
+                                Style="{StaticResource Button.Base}" Margin="6,0,0,0" />
+                        <Button Content="Report" Style="{StaticResource Button.Base}" Margin="6,0,0,0"
+                                Click="OnReport" ToolTip="Save an HTML or Excel (CSV) report" />
+                        <Button Content="Connections…" Style="{StaticResource Button.Base}" Margin="6,0,0,0"
+                                Click="OnConnections" ToolTip="Choose the two databases" />
+                    </StackPanel>
+                </Grid>
+            </Border>
+
+            <!-- ======================================================== body -->
+            <Grid Grid.Row="1">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="92" />
+                    <RowDefinition Height="*" />
+                    <RowDefinition Height="216" />
+                </Grid.RowDefinitions>
+
+                <!-- object type filter: decides what is read, listed and scripted -->
+                <Border Grid.Row="0" Style="{StaticResource Glass.Strip}" Margin="10,8,10,0" Padding="12,6">
+                    <Grid>
+                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                            <TextBlock Text="CONVERT" Style="{StaticResource Text.Label}" VerticalAlignment="Center"
+                                       Margin="0,0,10,0"
+                                       ToolTip="Only the ticked object types are read from both databases, listed, and written into the script" />
+                            <ItemsControl ItemsSource="{Binding TypeFilters}">
+                                <ItemsControl.ItemsPanel>
+                                    <ItemsPanelTemplate>
+                                        <StackPanel Orientation="Horizontal" />
+                                    </ItemsPanelTemplate>
+                                </ItemsControl.ItemsPanel>
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <ToggleButton Style="{StaticResource Chip.Type}" Margin="0,0,6,0"
+                                                      IsChecked="{Binding IsIncluded, Mode=TwoWay}"
+                                                      ToolTip="Tick to include this object type in the comparison and the script">
+                                            <StackPanel Orientation="Horizontal">
+                                                <TextBlock Text="{Binding Label}" VerticalAlignment="Center" />
+                                                <Border Style="{StaticResource Border.CountBadge}" Margin="6,0,0,0"
+                                                        Visibility="{Binding HasCount, Converter={StaticResource BoolToVisibility}}">
+                                                    <TextBlock Text="{Binding CountText}" FontSize="9" FontWeight="Bold"
+                                                               HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                                </Border>
+                                            </StackPanel>
+                                        </ToggleButton>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </StackPanel>
+
+                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+                            <Border Style="{StaticResource Glass.Input}" Width="210">
+                                <Grid>
+                                    <TextBlock Text="search objects by name" FontSize="11" VerticalAlignment="Center"
+                                               Foreground="{DynamicResource Brush.TextMuted}"
+                                               IsHitTestVisible="False"
+                                               Visibility="{Binding ObjectSearch, Converter={StaticResource EmptyTextToVisibility}}" />
+                                    <TextBox Style="{StaticResource TextBox.Bare}"
+                                             Text="{Binding ObjectSearch, UpdateSourceTrigger=PropertyChanged}"
+                                             ToolTip="Type part of a name to narrow the object list" />
                                 </Grid>
-                                <StackPanel Grid.Row="2" Orientation="Horizontal" Margin="0,6,0,0">
-                                    <CheckBox Style="{StaticResource Check.Small}" Content="Windows auth"
-                                              IsChecked="{Binding Target.IntegratedSecurity}" />
-                                    <TextBox Style="{StaticResource TextBox.Field}" Width="92" Margin="10,0,0,0" ToolTip="SQL user"
-                                             Text="{Binding Target.UserName, UpdateSourceTrigger=PropertyChanged}"
-                                             Visibility="{Binding Target.IntegratedSecurity, Converter={StaticResource InverseBoolToVisibility}}" />
-                                    <PasswordBox x:Name="TargetPasswordBox" Width="92" Margin="6,0,0,0" Padding="6,3"
-                                                 FontFamily="{StaticResource Font.Mono}" FontSize="11"
-                                                 Background="{DynamicResource Brush.Chip}"
-                                                 BorderBrush="{DynamicResource Brush.BorderSoft}"
-                                                 Foreground="{DynamicResource Brush.Text}"
-                                                 PasswordChanged="OnTargetPasswordChanged"
-                                                 Visibility="{Binding Target.IntegratedSecurity, Converter={StaticResource InverseBoolToVisibility}}" />
-                                </StackPanel>
-                            </Grid>
-                        </Border>
-
-                        <Button Grid.Column="3" Command="{Binding CompareCommand}" Style="{StaticResource Button.Primary}"
-                                Height="42" Margin="12,0,0,0" VerticalAlignment="Center" Padding="16,4">
-                            <StackPanel>
-                                <TextBlock Text="&#x21C4;  Compare" FontWeight="SemiBold" HorizontalAlignment="Center" />
-                                <TextBlock Text="{Binding CompareSummary}" FontSize="9.5" Opacity="0.85"
-                                           HorizontalAlignment="Center" />
-                            </StackPanel>
-                        </Button>
+                            </Border>
+                            <Button Content="Reset" Style="{StaticResource Button.Ghost}" Margin="6,0,0,0"
+                                    Command="{Binding ResetScopeCommand}" ToolTip="Tick every object type again" />
+                        </StackPanel>
                     </Grid>
                 </Border>
 
-                <!-- differences + detail -->
-                <Grid Grid.Row="1">
+                <!-- connections -->
+                <Grid Grid.Row="1" Margin="10,8,10,0">
                     <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="470" />
                         <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="36" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
                     </Grid.ColumnDefinitions>
 
-                    <Border Grid.Column="0" Background="{DynamicResource Brush.Surface}"
-                            BorderBrush="{DynamicResource Brush.Border}" BorderThickness="0,0,1,0">
+                    <Border Grid.Column="0" Style="{StaticResource Glass.Panel}" Padding="11,8">
                         <Grid>
-                        <Grid Visibility="{Binding IsSchemaTab, Converter={StaticResource BoolToVisibility}}">
                             <Grid.RowDefinitions>
                                 <RowDefinition Height="Auto" />
-                                <RowDefinition Height="*" />
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
                             </Grid.RowDefinitions>
-                            <StackPanel Orientation="Horizontal" Margin="12,10,12,8">
-                                <RadioButton Style="{StaticResource Chip.Filter}" Content="All" GroupName="DiffFilter"
-                                             IsChecked="True" Command="{Binding ShowAllCommand}" />
-                                <RadioButton Style="{StaticResource Chip.Filter}" Content="Changed" GroupName="DiffFilter"
-                                             Command="{Binding ShowChangedCommand}" />
-                                <RadioButton Style="{StaticResource Chip.Filter}" Content="Source only" GroupName="DiffFilter"
-                                             Command="{Binding ShowSourceOnlyCommand}" />
-                                <RadioButton Style="{StaticResource Chip.Filter}" Content="Target only" GroupName="DiffFilter"
-                                             Command="{Binding ShowTargetOnlyCommand}" />
+                            <StackPanel Orientation="Horizontal">
+                                <Ellipse Width="7" Height="7" Fill="{DynamicResource Brush.Success}"
+                                         VerticalAlignment="Center" />
+                                <TextBlock Text="SOURCE" Style="{StaticResource Text.Label}" Margin="6,0,0,0" />
                             </StackPanel>
-                            <ListBox Grid.Row="1" Style="{StaticResource List.Plain}" Margin="6,0,6,6"
-                                     ItemsSource="{Binding VisibleDifferences}"
-                                     SelectedItem="{Binding SelectedDifference, Mode=TwoWay}">
-                                <ListBox.ItemTemplate>
-                                    <DataTemplate>
-                                        <Grid>
-                                            <Grid.ColumnDefinitions>
-                                                <ColumnDefinition Width="24" />
-                                                <ColumnDefinition Width="*" />
-                                                <ColumnDefinition Width="Auto" />
-                                            </Grid.ColumnDefinitions>
-                                            <Border Width="20" Height="20" CornerRadius="6"
-                                                    Background="{DynamicResource Brush.Chip}" VerticalAlignment="Top">
-                                                <TextBlock Text="{Binding Glyph}" Style="{StaticResource Glyph.Difference}" />
-                                            </Border>
-                                            <StackPanel Grid.Column="1" Margin="8,0,0,0">
-                                                <TextBlock Text="{Binding FullName}" Style="{StaticResource Text.Mono}"
-                                                           FontWeight="SemiBold" />
-                                                <TextBlock Text="{Binding Summary}" Style="{StaticResource Text.Muted}"
-                                                           Margin="0,1,0,0" />
-                                            </StackPanel>
-                                            <Border Grid.Column="2" Style="{StaticResource Border.Chip}" VerticalAlignment="Top">
-                                                <TextBlock Text="{Binding ChangeCount}" FontSize="10"
-                                                           Foreground="{DynamicResource Brush.TextSecondary}" />
-                                            </Border>
-                                        </Grid>
-                                    </DataTemplate>
-                                </ListBox.ItemTemplate>
-                            </ListBox>
-                        </Grid>
-
-                        <Grid Visibility="{Binding IsDataTab, Converter={StaticResource BoolToVisibility}}">
-                            <Grid.RowDefinitions>
-                                <RowDefinition Height="Auto" />
-                                <RowDefinition Height="*" />
-                            </Grid.RowDefinitions>
-                            <TextBlock Text="{Binding DataSummary}" Style="{StaticResource Text.Secondary}"
-                                       Margin="12,10,12,8" TextTrimming="CharacterEllipsis" />
-                            <ListBox Grid.Row="1" Style="{StaticResource List.Plain}" Margin="6,0,6,6"
-                                     ItemsSource="{Binding DataTables}"
-                                     SelectedItem="{Binding SelectedDataTable, Mode=TwoWay}">
-                                <ListBox.ItemTemplate>
-                                    <DataTemplate>
-                                        <Grid>
-                                            <Grid.ColumnDefinitions>
-                                                <ColumnDefinition Width="24" />
-                                                <ColumnDefinition Width="*" />
-                                                <ColumnDefinition Width="Auto" />
-                                            </Grid.ColumnDefinitions>
-                                            <Border Width="20" Height="20" CornerRadius="6"
-                                                    Background="{DynamicResource Brush.Chip}" VerticalAlignment="Top">
-                                                <TextBlock Text="{Binding Glyph}" Style="{StaticResource Glyph.Difference}" />
-                                            </Border>
-                                            <StackPanel Grid.Column="1" Margin="8,0,0,0">
-                                                <TextBlock Text="{Binding FullName}" Style="{StaticResource Text.Mono}"
-                                                           FontWeight="SemiBold" />
-                                                <TextBlock Text="{Binding Summary}" Style="{StaticResource Text.Muted}"
-                                                           Margin="0,1,0,0" />
-                                            </StackPanel>
-                                            <Border Grid.Column="2" Style="{StaticResource Border.Chip}" VerticalAlignment="Top">
-                                                <TextBlock Text="{Binding ChangeCount}" FontSize="10"
-                                                           Foreground="{DynamicResource Brush.TextSecondary}" />
-                                            </Border>
-                                        </Grid>
-                                    </DataTemplate>
-                                </ListBox.ItemTemplate>
-                            </ListBox>
-                        </Grid>
+                            <Grid Grid.Row="1" Margin="0,5,0,0">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+                                <TextBox Style="{StaticResource TextBox.Field}" ToolTip="Server"
+                                         Text="{Binding Source.Server, UpdateSourceTrigger=PropertyChanged}" />
+                                <TextBlock Grid.Column="1" Text="/" Margin="6,0" VerticalAlignment="Center"
+                                           Foreground="{DynamicResource Brush.TextMuted}" />
+                                <TextBox Grid.Column="2" Style="{StaticResource TextBox.Field}" ToolTip="Database"
+                                         Text="{Binding Source.Database, UpdateSourceTrigger=PropertyChanged}" />
+                            </Grid>
+                            <StackPanel Grid.Row="2" Orientation="Horizontal" Margin="0,6,0,0">
+                                <CheckBox Style="{StaticResource Check.Small}" Content="Windows auth"
+                                          IsChecked="{Binding Source.IntegratedSecurity}" />
+                                <TextBox Style="{StaticResource TextBox.Field}" Width="92" Margin="10,0,0,0" ToolTip="SQL user"
+                                         Text="{Binding Source.UserName, UpdateSourceTrigger=PropertyChanged}"
+                                         Visibility="{Binding Source.IntegratedSecurity, Converter={StaticResource InverseBoolToVisibility}}" />
+                                <PasswordBox x:Name="SourcePasswordBox" Width="92" Margin="6,0,0,0" Padding="6,3"
+                                             FontFamily="{StaticResource Font.Mono}" FontSize="11"
+                                             Background="{DynamicResource Brush.Chip}"
+                                             BorderBrush="{DynamicResource Brush.BorderSoft}"
+                                             Foreground="{DynamicResource Brush.Text}"
+                                             PasswordChanged="OnSourcePasswordChanged"
+                                             Visibility="{Binding Source.IntegratedSecurity, Converter={StaticResource InverseBoolToVisibility}}" />
+                            </StackPanel>
                         </Grid>
                     </Border>
 
-                    <Grid Grid.Column="1" Visibility="{Binding IsSchemaTab, Converter={StaticResource BoolToVisibility}}">
-                        <Grid.RowDefinitions>
-                            <RowDefinition Height="52" />
-                            <RowDefinition Height="*" />
-                            <RowDefinition Height="176" />
-                        </Grid.RowDefinitions>
+                    <Border Grid.Column="1" Width="30" Height="30" CornerRadius="15" HorizontalAlignment="Center"
+                            VerticalAlignment="Center" Background="{DynamicResource Brush.Pill.Off}"
+                            BorderBrush="{DynamicResource Brush.Glass.Border}" BorderThickness="1">
+                        <TextBlock Text="&#x21C4;" FontSize="13" Foreground="{DynamicResource Brush.TextSecondary}"
+                                   HorizontalAlignment="Center" VerticalAlignment="Center" />
+                    </Border>
 
-                        <Border Grid.Row="0" Background="{DynamicResource Brush.Surface}"
-                                BorderBrush="{DynamicResource Brush.Border}" BorderThickness="0,0,0,1" Padding="12,0">
-                            <Grid>
-                                <StackPanel VerticalAlignment="Center">
-                                    <TextBlock Text="{Binding SelectedDifference.FullName}" Style="{StaticResource Text.Mono}"
-                                               FontSize="13" FontWeight="SemiBold" />
-                                    <TextBlock Style="{StaticResource Text.Muted}" Margin="0,1,0,0">
-                                        <Run Text="{Binding SelectedDifference.TypeLabel, Mode=OneWay}" />
-                                        <Run Text=" · " />
-                                        <Run Text="{Binding SelectedDifference.Summary, Mode=OneWay}" />
-                                    </TextBlock>
-                                </StackPanel>
-                                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
-                                    <Border Style="{StaticResource Border.Chip}"
-                                            Background="{DynamicResource Brush.ChipSelected}"
-                                            BorderBrush="{DynamicResource Brush.Warning}">
-                                        <TextBlock Text="{Binding SelectedDifference.Glyph}" FontSize="10"
-                                                   Foreground="{DynamicResource Brush.Warning}" />
-                                    </Border>
-                                </StackPanel>
-                            </Grid>
-                        </Border>
-
-                        <Grid Grid.Row="1">
-                            <Grid.ColumnDefinitions>
-                                <ColumnDefinition />
-                                <ColumnDefinition />
-                            </Grid.ColumnDefinitions>
-
-                            <DockPanel Grid.Column="0" Background="{DynamicResource Brush.Surface}">
-                                <Border DockPanel.Dock="Top" Style="{StaticResource Border.PaneHeader}">
-                                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                                        <TextBlock Text="SOURCE" Style="{StaticResource Text.Label}"
-                                                   Foreground="{DynamicResource Brush.Accent}" />
-                                        <TextBlock Text="{Binding SourceLabel}" Style="{StaticResource Text.Muted}"
-                                                   Margin="8,0,0,0" VerticalAlignment="Center" />
-                                    </StackPanel>
-                                </Border>
-                                <TextBox Style="{StaticResource TextBox.Code}" Text="{Binding SourceDdl, Mode=OneWay}" />
-                            </DockPanel>
-
-                            <Border Grid.Column="1" Width="1" HorizontalAlignment="Left"
-                                    Background="{DynamicResource Brush.Border}" />
-
-                            <DockPanel Grid.Column="1" Background="{DynamicResource Brush.Surface}">
-                                <Border DockPanel.Dock="Top" Style="{StaticResource Border.PaneHeader}">
-                                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                                        <TextBlock Text="TARGET" Style="{StaticResource Text.Label}"
-                                                   Foreground="{DynamicResource Brush.Warning}" />
-                                        <TextBlock Text="{Binding TargetLabel}" Style="{StaticResource Text.Muted}"
-                                                   Margin="8,0,0,0" VerticalAlignment="Center" />
-                                    </StackPanel>
-                                </Border>
-                                <TextBox Style="{StaticResource TextBox.Code}" Text="{Binding TargetDdl, Mode=OneWay}" />
-                            </DockPanel>
-                        </Grid>
-
-                        <Border Grid.Row="2" Background="{DynamicResource Brush.Surface}"
-                                BorderBrush="{DynamicResource Brush.Border}" BorderThickness="0,1,0,0">
-                            <Grid>
-                                <Grid.RowDefinitions>
-                                    <RowDefinition Height="26" />
-                                    <RowDefinition Height="20" />
-                                    <RowDefinition Height="*" />
-                                </Grid.RowDefinitions>
-                                <Border Style="{StaticResource Border.PaneHeader}">
-                                    <TextBlock Text="Changes on the selected object" Style="{StaticResource Text.Label}"
-                                               VerticalAlignment="Center" />
-                                </Border>
-                                <Grid Grid.Row="1" Margin="10,0,10,0">
-                                    <Grid.ColumnDefinitions>
-                                        <ColumnDefinition Width="18" />
-                                        <ColumnDefinition Width="160" />
-                                        <ColumnDefinition Width="110" />
-                                        <ColumnDefinition Width="*" />
-                                        <ColumnDefinition Width="*" />
-                                        <ColumnDefinition Width="66" />
-                                    </Grid.ColumnDefinitions>
-                                    <TextBlock Grid.Column="1" Text="NAME" Style="{StaticResource Text.Label}" FontSize="9" VerticalAlignment="Center" />
-                                    <TextBlock Grid.Column="2" Text="PROPERTY" Style="{StaticResource Text.Label}" FontSize="9" VerticalAlignment="Center" />
-                                    <TextBlock Grid.Column="3" Text="SOURCE" Style="{StaticResource Text.Label}" FontSize="9" VerticalAlignment="Center" />
-                                    <TextBlock Grid.Column="4" Text="TARGET" Style="{StaticResource Text.Label}" FontSize="9" VerticalAlignment="Center" />
-                                    <TextBlock Grid.Column="5" Text="ACTION" Style="{StaticResource Text.Label}" FontSize="9" VerticalAlignment="Center" />
-                                </Grid>
-                                <ScrollViewer Grid.Row="2" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
-                                    <ItemsControl ItemsSource="{Binding Details}" Margin="10,4">
-                                        <ItemsControl.ItemTemplate>
-                                            <DataTemplate>
-                                                <Grid Height="22">
-                                                    <Grid.ColumnDefinitions>
-                                                        <ColumnDefinition Width="18" />
-                                                        <ColumnDefinition Width="160" />
-                                                        <ColumnDefinition Width="110" />
-                                                        <ColumnDefinition Width="*" />
-                                                        <ColumnDefinition Width="*" />
-                                                        <ColumnDefinition Width="66" />
-                                                    </Grid.ColumnDefinitions>
-                                                    <TextBlock Text="{Binding Glyph}" Style="{StaticResource Text.Mono}"
-                                                               Foreground="{DynamicResource Brush.Warning}" />
-                                                    <TextBlock Grid.Column="1" Text="{Binding Name}" TextTrimming="CharacterEllipsis"
-                                                               ToolTip="{Binding Name}"
-                                                               Style="{StaticResource Text.Mono}" FontSize="10.5" />
-                                                    <TextBlock Grid.Column="2" Text="{Binding Property}" TextTrimming="CharacterEllipsis"
-                                                               Style="{StaticResource Text.Muted}" />
-                                                    <TextBlock Grid.Column="3" Text="{Binding SourceValue}" TextTrimming="CharacterEllipsis"
-                                                               ToolTip="{Binding SourceValue}"
-                                                               Style="{StaticResource Text.Mono}" FontSize="10.5"
-                                                               Foreground="{DynamicResource Brush.TextSecondary}" />
-                                                    <TextBlock Grid.Column="4" Text="{Binding TargetValue}" TextTrimming="CharacterEllipsis"
-                                                               ToolTip="{Binding TargetValue}"
-                                                               Style="{StaticResource Text.Mono}" FontSize="10.5"
-                                                               Foreground="{DynamicResource Brush.TextMuted}" />
-                                                    <TextBlock Grid.Column="5" Text="{Binding Action}" TextTrimming="CharacterEllipsis"
-                                                               Style="{StaticResource Text.Muted}" FontWeight="SemiBold" />
-                                                </Grid>
-                                            </DataTemplate>
-                                        </ItemsControl.ItemTemplate>
-                                    </ItemsControl>
-                                </ScrollViewer>
-                            </Grid>
-                        </Border>
-                    </Grid>
-
-                    <!-- data view: same cell as the schema view, shown on the Data tab -->
-                    <Grid Grid.Column="1" Visibility="{Binding IsDataTab, Converter={StaticResource BoolToVisibility}}">
-                        <Grid.RowDefinitions>
-                            <RowDefinition Height="52" />
-                            <RowDefinition Height="Auto" />
-                            <RowDefinition Height="*" />
-                        </Grid.RowDefinitions>
-
-                        <Border Grid.Row="0" Background="{DynamicResource Brush.Surface}"
-                                BorderBrush="{DynamicResource Brush.Border}" BorderThickness="0,0,0,1" Padding="12,0">
-                            <Grid>
-                                <StackPanel VerticalAlignment="Center">
-                                    <TextBlock Text="{Binding SelectedDataTable.FullName}" Style="{StaticResource Text.Mono}"
-                                               FontSize="13" FontWeight="SemiBold" />
-                                    <TextBlock Text="{Binding SelectedDataTable.Summary}" Style="{StaticResource Text.Muted}"
-                                               Margin="0,1,0,0" />
-                                </StackPanel>
-                                <Border HorizontalAlignment="Right" VerticalAlignment="Center"
-                                        Style="{StaticResource Border.Chip}"
-                                        Background="{DynamicResource Brush.ChipSelected}"
-                                        BorderBrush="{DynamicResource Brush.Warning}">
-                                    <TextBlock Text="{Binding SelectedDataTable.Glyph}" FontSize="10"
-                                               Foreground="{DynamicResource Brush.Warning}" />
-                                </Border>
-                            </Grid>
-                        </Border>
-
-                        <Border Grid.Row="1" Background="{DynamicResource Brush.SurfaceAlt}"
-                                BorderBrush="{DynamicResource Brush.Border}" BorderThickness="0,0,0,1" Padding="12,6">
-                            <StackPanel>
-                                <TextBlock Text="{Binding SelectedDataTable.KeyText}" Style="{StaticResource Text.Muted}" />
-                                <ItemsControl ItemsSource="{Binding SelectedDataTable.Model.Notes}" Margin="0,3,0,0">
-                                    <ItemsControl.ItemTemplate>
-                                        <DataTemplate>
-                                            <TextBlock Text="{Binding}" Style="{StaticResource Text.Muted}" FontSize="10" />
-                                        </DataTemplate>
-                                    </ItemsControl.ItemTemplate>
-                                </ItemsControl>
+                    <Border Grid.Column="2" Style="{StaticResource Glass.Panel}" Padding="11,8">
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                            </Grid.RowDefinitions>
+                            <StackPanel Orientation="Horizontal">
+                                <Ellipse Width="7" Height="7" Fill="{DynamicResource Brush.Warning}"
+                                         VerticalAlignment="Center" />
+                                <TextBlock Text="TARGET" Style="{StaticResource Text.Label}" Margin="6,0,0,0" />
                             </StackPanel>
-                        </Border>
+                            <Grid Grid.Row="1" Margin="0,5,0,0">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+                                <TextBox Style="{StaticResource TextBox.Field}" ToolTip="Server"
+                                         Text="{Binding Target.Server, UpdateSourceTrigger=PropertyChanged}" />
+                                <TextBlock Grid.Column="1" Text="/" Margin="6,0" VerticalAlignment="Center"
+                                           Foreground="{DynamicResource Brush.TextMuted}" />
+                                <TextBox Grid.Column="2" Style="{StaticResource TextBox.Field}" ToolTip="Database"
+                                         Text="{Binding Target.Database, UpdateSourceTrigger=PropertyChanged}" />
+                            </Grid>
+                            <StackPanel Grid.Row="2" Orientation="Horizontal" Margin="0,6,0,0">
+                                <CheckBox Style="{StaticResource Check.Small}" Content="Windows auth"
+                                          IsChecked="{Binding Target.IntegratedSecurity}" />
+                                <TextBox Style="{StaticResource TextBox.Field}" Width="92" Margin="10,0,0,0" ToolTip="SQL user"
+                                         Text="{Binding Target.UserName, UpdateSourceTrigger=PropertyChanged}"
+                                         Visibility="{Binding Target.IntegratedSecurity, Converter={StaticResource InverseBoolToVisibility}}" />
+                                <PasswordBox x:Name="TargetPasswordBox" Width="92" Margin="6,0,0,0" Padding="6,3"
+                                             FontFamily="{StaticResource Font.Mono}" FontSize="11"
+                                             Background="{DynamicResource Brush.Chip}"
+                                             BorderBrush="{DynamicResource Brush.BorderSoft}"
+                                             Foreground="{DynamicResource Brush.Text}"
+                                             PasswordChanged="OnTargetPasswordChanged"
+                                             Visibility="{Binding Target.IntegratedSecurity, Converter={StaticResource InverseBoolToVisibility}}" />
+                            </StackPanel>
+                        </Grid>
+                    </Border>
 
-                        <Border Grid.Row="2" Background="{DynamicResource Brush.Surface}">
-                            <Grid>
+                    <Button Grid.Column="3" Command="{Binding CompareCommand}" Style="{StaticResource Button.Primary}"
+                            Height="46" Margin="12,0,0,0" VerticalAlignment="Center" Padding="18,4">
+                        <StackPanel>
+                            <TextBlock Text="&#x21C4;  Compare" FontWeight="SemiBold" HorizontalAlignment="Center" />
+                            <TextBlock Text="{Binding CompareSummary}" FontSize="9.5" Opacity="0.85"
+                                       HorizontalAlignment="Center" />
+                        </StackPanel>
+                    </Button>
+                </Grid>
+
+                <!-- differences + detail -->
+                <Grid Grid.Row="2" Margin="10,8,10,0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="420" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+
+                    <Border Grid.Column="0" Style="{StaticResource Glass.Card}" Margin="0,0,10,0">
+                        <Grid>
+                            <Grid Visibility="{Binding IsSchemaTab, Converter={StaticResource BoolToVisibility}}">
                                 <Grid.RowDefinitions>
-                                    <RowDefinition Height="26" />
+                                    <RowDefinition Height="Auto" />
                                     <RowDefinition Height="*" />
                                 </Grid.RowDefinitions>
-                                <Border Style="{StaticResource Border.PaneHeader}">
-                                    <TextBlock Text="Rows that differ" Style="{StaticResource Text.Label}"
-                                               VerticalAlignment="Center" />
-                                </Border>
-                                <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
-                                    <ItemsControl ItemsSource="{Binding DataRows}" Margin="10,4">
-                                        <ItemsControl.ItemTemplate>
-                                            <DataTemplate>
-                                                <Grid Height="22">
-                                                    <Grid.ColumnDefinitions>
-                                                        <ColumnDefinition Width="20" />
-                                                        <ColumnDefinition Width="90" />
-                                                        <ColumnDefinition Width="260" />
-                                                        <ColumnDefinition Width="*" />
-                                                    </Grid.ColumnDefinitions>
-                                                    <TextBlock Text="{Binding Glyph}" Style="{StaticResource Text.Mono}"
-                                                               Foreground="{DynamicResource Brush.Warning}" />
-                                                    <TextBlock Grid.Column="1" Text="{Binding Kind}"
-                                                               Style="{StaticResource Text.Muted}" />
-                                                    <TextBlock Grid.Column="2" Text="{Binding KeyText}"
-                                                               Style="{StaticResource Text.Mono}" FontSize="10.5" />
-                                                    <TextBlock Grid.Column="3" Text="{Binding Detail}"
-                                                               Style="{StaticResource Text.Muted}" />
-                                                </Grid>
-                                            </DataTemplate>
-                                        </ItemsControl.ItemTemplate>
-                                    </ItemsControl>
-                                </ScrollViewer>
+                                <StackPanel Orientation="Horizontal" Margin="12,10,12,8">
+                                    <RadioButton Style="{StaticResource Chip.Filter}" Content="All" GroupName="DiffFilter"
+                                                 IsChecked="True" Command="{Binding ShowAllCommand}" />
+                                    <RadioButton Style="{StaticResource Chip.Filter}" Content="Changed" GroupName="DiffFilter"
+                                                 Command="{Binding ShowChangedCommand}" />
+                                    <RadioButton Style="{StaticResource Chip.Filter}" Content="Source only" GroupName="DiffFilter"
+                                                 Command="{Binding ShowSourceOnlyCommand}" />
+                                    <RadioButton Style="{StaticResource Chip.Filter}" Content="Target only" GroupName="DiffFilter"
+                                                 Command="{Binding ShowTargetOnlyCommand}" />
+                                </StackPanel>
+                                <ListBox Grid.Row="1" Style="{StaticResource List.Plain}" Margin="6,0,6,8"
+                                         ItemsSource="{Binding VisibleDifferences}"
+                                         SelectedItem="{Binding SelectedDifference, Mode=TwoWay}">
+                                    <ListBox.ItemTemplate>
+                                        <DataTemplate>
+                                            <Grid>
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="24" />
+                                                    <ColumnDefinition Width="*" />
+                                                    <ColumnDefinition Width="Auto" />
+                                                </Grid.ColumnDefinitions>
+                                                <Border Width="20" Height="20" CornerRadius="6"
+                                                        Background="{DynamicResource Brush.Chip}" VerticalAlignment="Top">
+                                                    <TextBlock Text="{Binding Glyph}" Style="{StaticResource Glyph.Difference}" />
+                                                </Border>
+                                                <StackPanel Grid.Column="1" Margin="8,0,0,0">
+                                                    <TextBlock Text="{Binding FullName}" Style="{StaticResource Text.Mono}"
+                                                               FontWeight="SemiBold" />
+                                                    <TextBlock Text="{Binding Summary}" Style="{StaticResource Text.Muted}"
+                                                               Margin="0,1,0,0" />
+                                                </StackPanel>
+                                                <Border Grid.Column="2" Style="{StaticResource Border.Chip}" VerticalAlignment="Top">
+                                                    <TextBlock Text="{Binding ChangeCount}" FontSize="10"
+                                                               Foreground="{DynamicResource Brush.TextSecondary}" />
+                                                </Border>
+                                            </Grid>
+                                        </DataTemplate>
+                                    </ListBox.ItemTemplate>
+                                </ListBox>
                             </Grid>
-                        </Border>
-                    </Grid>
+
+                            <Grid Visibility="{Binding IsDataTab, Converter={StaticResource BoolToVisibility}}">
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="*" />
+                                </Grid.RowDefinitions>
+                                <TextBlock Text="{Binding DataSummary}" Style="{StaticResource Text.Secondary}"
+                                           Margin="12,10,12,8" TextTrimming="CharacterEllipsis" />
+                                <ListBox Grid.Row="1" Style="{StaticResource List.Plain}" Margin="6,0,6,8"
+                                         ItemsSource="{Binding DataTables}"
+                                         SelectedItem="{Binding SelectedDataTable, Mode=TwoWay}">
+                                    <ListBox.ItemTemplate>
+                                        <DataTemplate>
+                                            <Grid>
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="24" />
+                                                    <ColumnDefinition Width="*" />
+                                                    <ColumnDefinition Width="Auto" />
+                                                </Grid.ColumnDefinitions>
+                                                <Border Width="20" Height="20" CornerRadius="6"
+                                                        Background="{DynamicResource Brush.Chip}" VerticalAlignment="Top">
+                                                    <TextBlock Text="{Binding Glyph}" Style="{StaticResource Glyph.Difference}" />
+                                                </Border>
+                                                <StackPanel Grid.Column="1" Margin="8,0,0,0">
+                                                    <TextBlock Text="{Binding FullName}" Style="{StaticResource Text.Mono}"
+                                                               FontWeight="SemiBold" />
+                                                    <TextBlock Text="{Binding Summary}" Style="{StaticResource Text.Muted}"
+                                                               Margin="0,1,0,0" />
+                                                </StackPanel>
+                                                <Border Grid.Column="2" Style="{StaticResource Border.Chip}" VerticalAlignment="Top">
+                                                    <TextBlock Text="{Binding ChangeCount}" FontSize="10"
+                                                               Foreground="{DynamicResource Brush.TextSecondary}" />
+                                                </Border>
+                                            </Grid>
+                                        </DataTemplate>
+                                    </ListBox.ItemTemplate>
+                                </ListBox>
+                            </Grid>
+                        </Grid>
+                    </Border>
+
+                    <Border Grid.Column="1" Style="{StaticResource Glass.Card}">
+                        <Grid>
+                            <Grid Visibility="{Binding IsSchemaTab, Converter={StaticResource BoolToVisibility}}">
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="50" />
+                                    <RowDefinition Height="*" />
+                                    <RowDefinition Height="168" />
+                                </Grid.RowDefinitions>
+
+                                <Border Grid.Row="0" Background="Transparent"
+                                        BorderBrush="{DynamicResource Brush.Glass.Border}" BorderThickness="0,0,0,1"
+                                        Padding="14,0">
+                                    <Grid>
+                                        <StackPanel VerticalAlignment="Center">
+                                            <TextBlock Text="{Binding SelectedDifference.FullName}" Style="{StaticResource Text.Mono}"
+                                                       FontSize="13" FontWeight="SemiBold" />
+                                            <TextBlock Style="{StaticResource Text.Muted}" Margin="0,1,0,0">
+                                                <Run Text="{Binding SelectedDifference.TypeLabel, Mode=OneWay}" />
+                                                <Run Text=" · " />
+                                                <Run Text="{Binding SelectedDifference.Summary, Mode=OneWay}" />
+                                            </TextBlock>
+                                        </StackPanel>
+                                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+                                            <Border Style="{StaticResource Border.Chip}"
+                                                    Background="{DynamicResource Brush.ChipSelected}"
+                                                    BorderBrush="{DynamicResource Brush.Warning}">
+                                                <TextBlock Text="{Binding SelectedDifference.Glyph}" FontSize="10"
+                                                           Foreground="{DynamicResource Brush.Warning}" />
+                                            </Border>
+                                        </StackPanel>
+                                    </Grid>
+                                </Border>
+
+                                <Grid Grid.Row="1" Margin="8,8,8,0">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition />
+                                        <ColumnDefinition />
+                                    </Grid.ColumnDefinitions>
+
+                                    <Border Grid.Column="0" Style="{StaticResource Glass.Panel}" Margin="0,0,4,0">
+                                        <DockPanel>
+                                            <Border DockPanel.Dock="Top" Style="{StaticResource Border.PaneHeader}"
+                                                    Background="Transparent">
+                                                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                                    <TextBlock Text="SOURCE" Style="{StaticResource Glyph.PaneTitle}"
+                                                               Foreground="{DynamicResource Brush.Accent}" />
+                                                    <TextBlock Text="{Binding SourceLabel}" Style="{StaticResource Text.Muted}"
+                                                               Margin="8,0,0,0" VerticalAlignment="Center" />
+                                                </StackPanel>
+                                            </Border>
+                                            <TextBox Style="{StaticResource TextBox.Code}" Text="{Binding SourceDdl, Mode=OneWay}" />
+                                        </DockPanel>
+                                    </Border>
+
+                                    <Border Grid.Column="1" Style="{StaticResource Glass.Panel}" Margin="4,0,0,0">
+                                        <DockPanel>
+                                            <Border DockPanel.Dock="Top" Style="{StaticResource Border.PaneHeader}"
+                                                    Background="Transparent">
+                                                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                                    <TextBlock Text="TARGET" Style="{StaticResource Glyph.PaneTitle}"
+                                                               Foreground="{DynamicResource Brush.Warning}" />
+                                                    <TextBlock Text="{Binding TargetLabel}" Style="{StaticResource Text.Muted}"
+                                                               Margin="8,0,0,0" VerticalAlignment="Center" />
+                                                </StackPanel>
+                                            </Border>
+                                            <TextBox Style="{StaticResource TextBox.Code}" Text="{Binding TargetDdl, Mode=OneWay}" />
+                                        </DockPanel>
+                                    </Border>
+                                </Grid>
+
+                                <Border Grid.Row="2" Style="{StaticResource Glass.Panel}" Margin="8">
+                                    <Grid>
+                                        <Grid.RowDefinitions>
+                                            <RowDefinition Height="24" />
+                                            <RowDefinition Height="20" />
+                                            <RowDefinition Height="*" />
+                                        </Grid.RowDefinitions>
+                                        <Border Style="{StaticResource Border.PaneHeader}" Background="Transparent">
+                                            <TextBlock Text="Changes on the selected object" Style="{StaticResource Text.Label}"
+                                                       VerticalAlignment="Center" />
+                                        </Border>
+                                        <Grid Grid.Row="1" Margin="10,0,10,0">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="18" />
+                                                <ColumnDefinition Width="160" />
+                                                <ColumnDefinition Width="110" />
+                                                <ColumnDefinition Width="*" />
+                                                <ColumnDefinition Width="*" />
+                                                <ColumnDefinition Width="66" />
+                                            </Grid.ColumnDefinitions>
+                                            <TextBlock Grid.Column="1" Text="NAME" Style="{StaticResource Text.Label}" FontSize="9" VerticalAlignment="Center" />
+                                            <TextBlock Grid.Column="2" Text="PROPERTY" Style="{StaticResource Text.Label}" FontSize="9" VerticalAlignment="Center" />
+                                            <TextBlock Grid.Column="3" Text="SOURCE" Style="{StaticResource Text.Label}" FontSize="9" VerticalAlignment="Center" />
+                                            <TextBlock Grid.Column="4" Text="TARGET" Style="{StaticResource Text.Label}" FontSize="9" VerticalAlignment="Center" />
+                                            <TextBlock Grid.Column="5" Text="ACTION" Style="{StaticResource Text.Label}" FontSize="9" VerticalAlignment="Center" />
+                                        </Grid>
+                                        <ScrollViewer Grid.Row="2" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                                            <ItemsControl ItemsSource="{Binding Details}" Margin="10,2,10,6">
+                                                <ItemsControl.ItemTemplate>
+                                                    <DataTemplate>
+                                                        <Grid Height="22">
+                                                            <Grid.ColumnDefinitions>
+                                                                <ColumnDefinition Width="18" />
+                                                                <ColumnDefinition Width="160" />
+                                                                <ColumnDefinition Width="110" />
+                                                                <ColumnDefinition Width="*" />
+                                                                <ColumnDefinition Width="*" />
+                                                                <ColumnDefinition Width="66" />
+                                                            </Grid.ColumnDefinitions>
+                                                            <TextBlock Text="{Binding Glyph}" Style="{StaticResource Text.Mono}"
+                                                                       Foreground="{DynamicResource Brush.Warning}" />
+                                                            <TextBlock Grid.Column="1" Text="{Binding Name}" TextTrimming="CharacterEllipsis"
+                                                                       ToolTip="{Binding Name}"
+                                                                       Style="{StaticResource Text.Mono}" FontSize="10.5" />
+                                                            <TextBlock Grid.Column="2" Text="{Binding Property}" TextTrimming="CharacterEllipsis"
+                                                                       Style="{StaticResource Text.Muted}" />
+                                                            <TextBlock Grid.Column="3" Text="{Binding SourceValue}" TextTrimming="CharacterEllipsis"
+                                                                       ToolTip="{Binding SourceValue}"
+                                                                       Style="{StaticResource Text.Mono}" FontSize="10.5"
+                                                                       Foreground="{DynamicResource Brush.TextSecondary}" />
+                                                            <TextBlock Grid.Column="4" Text="{Binding TargetValue}" TextTrimming="CharacterEllipsis"
+                                                                       ToolTip="{Binding TargetValue}"
+                                                                       Style="{StaticResource Text.Mono}" FontSize="10.5"
+                                                                       Foreground="{DynamicResource Brush.TextMuted}" />
+                                                            <TextBlock Grid.Column="5" Text="{Binding Action}" TextTrimming="CharacterEllipsis"
+                                                                       Style="{StaticResource Text.Muted}" FontWeight="SemiBold" />
+                                                        </Grid>
+                                                    </DataTemplate>
+                                                </ItemsControl.ItemTemplate>
+                                            </ItemsControl>
+                                        </ScrollViewer>
+                                    </Grid>
+                                </Border>
+                            </Grid>
+
+                            <!-- data view: same cell as the schema view, shown on the Data tab -->
+                            <Grid Visibility="{Binding IsDataTab, Converter={StaticResource BoolToVisibility}}">
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="50" />
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="*" />
+                                </Grid.RowDefinitions>
+
+                                <Border Grid.Row="0" Background="Transparent"
+                                        BorderBrush="{DynamicResource Brush.Glass.Border}" BorderThickness="0,0,0,1"
+                                        Padding="14,0">
+                                    <Grid>
+                                        <StackPanel VerticalAlignment="Center">
+                                            <TextBlock Text="{Binding SelectedDataTable.FullName}" Style="{StaticResource Text.Mono}"
+                                                       FontSize="13" FontWeight="SemiBold" />
+                                            <TextBlock Text="{Binding SelectedDataTable.Summary}" Style="{StaticResource Text.Muted}"
+                                                       Margin="0,1,0,0" />
+                                        </StackPanel>
+                                        <Border HorizontalAlignment="Right" VerticalAlignment="Center"
+                                                Style="{StaticResource Border.Chip}"
+                                                Background="{DynamicResource Brush.ChipSelected}"
+                                                BorderBrush="{DynamicResource Brush.Warning}">
+                                            <TextBlock Text="{Binding SelectedDataTable.Glyph}" FontSize="10"
+                                                       Foreground="{DynamicResource Brush.Warning}" />
+                                        </Border>
+                                    </Grid>
+                                </Border>
+
+                                <Border Grid.Row="1" Style="{StaticResource Glass.Panel}" Margin="8,8,8,0" Padding="12,6">
+                                    <StackPanel>
+                                        <TextBlock Text="{Binding SelectedDataTable.KeyText}" Style="{StaticResource Text.Muted}" />
+                                        <ItemsControl ItemsSource="{Binding SelectedDataTable.Model.Notes}" Margin="0,3,0,0">
+                                            <ItemsControl.ItemTemplate>
+                                                <DataTemplate>
+                                                    <TextBlock Text="{Binding}" Style="{StaticResource Text.Muted}" FontSize="10" />
+                                                </DataTemplate>
+                                            </ItemsControl.ItemTemplate>
+                                        </ItemsControl>
+                                    </StackPanel>
+                                </Border>
+
+                                <Border Grid.Row="2" Style="{StaticResource Glass.Panel}" Margin="8">
+                                    <Grid>
+                                        <Grid.RowDefinitions>
+                                            <RowDefinition Height="24" />
+                                            <RowDefinition Height="*" />
+                                        </Grid.RowDefinitions>
+                                        <Border Style="{StaticResource Border.PaneHeader}" Background="Transparent">
+                                            <TextBlock Text="Rows that differ" Style="{StaticResource Text.Label}"
+                                                       VerticalAlignment="Center" />
+                                        </Border>
+                                        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+                                            <ItemsControl ItemsSource="{Binding DataRows}" Margin="10,2,10,6">
+                                                <ItemsControl.ItemTemplate>
+                                                    <DataTemplate>
+                                                        <Grid Height="22">
+                                                            <Grid.ColumnDefinitions>
+                                                                <ColumnDefinition Width="20" />
+                                                                <ColumnDefinition Width="90" />
+                                                                <ColumnDefinition Width="260" />
+                                                                <ColumnDefinition Width="*" />
+                                                            </Grid.ColumnDefinitions>
+                                                            <TextBlock Text="{Binding Glyph}" Style="{StaticResource Text.Mono}"
+                                                                       Foreground="{DynamicResource Brush.Warning}" />
+                                                            <TextBlock Grid.Column="1" Text="{Binding Kind}"
+                                                                       Style="{StaticResource Text.Muted}" />
+                                                            <TextBlock Grid.Column="2" Text="{Binding KeyText}"
+                                                                       Style="{StaticResource Text.Mono}" FontSize="10.5" />
+                                                            <TextBlock Grid.Column="3" Text="{Binding Detail}"
+                                                                       Style="{StaticResource Text.Muted}" />
+                                                        </Grid>
+                                                    </DataTemplate>
+                                                </ItemsControl.ItemTemplate>
+                                            </ItemsControl>
+                                        </ScrollViewer>
+                                    </Grid>
+                                </Border>
+                            </Grid>
+                        </Grid>
+                    </Border>
                 </Grid>
 
                 <!-- script drawer -->
-                <Border Grid.Row="2" Background="{DynamicResource Brush.Drawer}"
-                        BorderBrush="{DynamicResource Brush.Border}" BorderThickness="0,1,0,0">
+                <Border Grid.Row="3" Style="{StaticResource Glass.Card}" Margin="10,8,10,0">
                     <Grid>
                         <Grid.RowDefinitions>
-                            <RowDefinition Height="32" />
+                            <RowDefinition Height="34" />
                             <RowDefinition Height="*" />
-                            <RowDefinition Height="28" />
+                            <RowDefinition Height="26" />
                         </Grid.RowDefinitions>
 
-                        <Border Grid.Row="0" BorderBrush="{DynamicResource Brush.Border}"
-                                BorderThickness="0,0,0,1" Padding="10,0">
+                        <Border Grid.Row="0" BorderBrush="{DynamicResource Brush.Glass.Border}"
+                                BorderThickness="0,0,0,1" Padding="12,0">
                             <Grid>
                                 <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                                    <Border Background="{DynamicResource Brush.Chip}" CornerRadius="5" Padding="10,3">
+                                    <Border Background="{DynamicResource Brush.Chip}" CornerRadius="6" Padding="10,3">
                                         <TextBlock Text="{Binding DrawerTitle}" FontSize="11" FontWeight="SemiBold"
                                                    Foreground="{DynamicResource Brush.Text}" />
+                                    </Border>
+                                    <Border Style="{StaticResource Border.Chip}" Margin="8,0,0,0"
+                                            ToolTip="Only these object types were read, so only these can appear below">
+                                        <TextBlock FontSize="9.5" Foreground="{DynamicResource Brush.Accent}"
+                                                   Text="{Binding ScopeSummary}" />
                                     </Border>
                                     <TextBlock Text="Review and untick anything you do not want" Style="{StaticResource Text.Muted}"
                                                Margin="12,0,0,0" VerticalAlignment="Center" />
@@ -584,14 +621,14 @@
                             </Grid>
                         </Border>
 
-                        <Grid Grid.Row="1">
+                        <Grid Grid.Row="1" Margin="6,4,6,4">
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="400" />
                                 <ColumnDefinition Width="*" />
                             </Grid.ColumnDefinitions>
-                            <ListBox Grid.Column="0" Style="{StaticResource List.Script}" Margin="6,4,0,4"
+                            <ListBox Grid.Column="0" Style="{StaticResource List.Script}"
                                      ItemsSource="{Binding DrawerStatements}"
-                                     BorderBrush="{DynamicResource Brush.Border}" BorderThickness="0,0,1,0">
+                                     BorderBrush="{DynamicResource Brush.Glass.Border}" BorderThickness="0,0,1,0">
                                 <ListBox.ItemTemplate>
                                     <DataTemplate>
                                         <CheckBox Style="{StaticResource Check.Script}" VerticalAlignment="Center"
@@ -606,11 +643,11 @@
                                     </DataTemplate>
                                 </ListBox.ItemTemplate>
                             </ListBox>
-                            <TextBox Grid.Column="1" Style="{StaticResource TextBox.Script}"
+                            <TextBox Grid.Column="1" Style="{StaticResource TextBox.Script}" Background="Transparent"
                                      Text="{Binding DrawerScriptText, Mode=OneWay}" />
                         </Grid>
 
-                        <Border Grid.Row="2" Background="{DynamicResource Brush.WarnBackground}" Padding="10,0">
+                        <Border Grid.Row="2" Background="{DynamicResource Brush.WarnBackground}" Padding="12,0">
                             <TextBlock Style="{StaticResource Text.Muted}" VerticalAlignment="Center"
                                        Foreground="{DynamicResource Brush.WarnText}"
                                        Text="Nothing runs by itself: Apply to target asks first, takes a backup, runs inside one transaction and rolls everything back if a statement fails." />
@@ -618,45 +655,45 @@
                     </Grid>
                 </Border>
             </Grid>
+
+            <!-- ===================================================== status -->
+            <Border Grid.Row="2" Background="{DynamicResource Brush.Glass.Strip}"
+                    BorderBrush="{DynamicResource Brush.Glass.Border}" BorderThickness="0,1,0,0" Padding="12,6">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+
+                    <StackPanel Grid.Column="0" VerticalAlignment="Center">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <Ellipse Width="6" Height="6" Fill="{DynamicResource Brush.Success}" VerticalAlignment="Center"
+                                     Visibility="{Binding HasStatusDetail, Converter={StaticResource InverseBoolToVisibility}}" />
+                            <Ellipse Width="6" Height="6" Fill="{DynamicResource Brush.Danger}" VerticalAlignment="Center"
+                                     Visibility="{Binding HasStatusDetail, Converter={StaticResource BoolToVisibility}}" />
+                            <TextBlock Grid.Column="1" Text="{Binding StatusText}" Style="{StaticResource Text.Muted}"
+                                       Margin="6,0,0,0" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"
+                                       TextWrapping="NoWrap" ToolTip="{Binding StatusToolTip}" />
+                        </Grid>
+                        <TextBlock Text="{Binding StatusDetail}" FontSize="10" Margin="12,2,0,0" TextWrapping="Wrap"
+                                   MaxHeight="72" TextTrimming="CharacterEllipsis"
+                                   Foreground="{DynamicResource Brush.Danger}" ToolTip="{Binding StatusToolTip}"
+                                   Visibility="{Binding HasStatusDetail, Converter={StaticResource BoolToVisibility}}" />
+                    </StackPanel>
+
+                    <StackPanel Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+                        <TextBlock Text="{Binding SourceLabel}" Style="{StaticResource Text.Muted}" />
+                        <TextBlock Text="  &#x2192;  " Style="{StaticResource Text.Muted}" />
+                        <TextBlock Text="{Binding TargetLabel}" Style="{StaticResource Text.Muted}" />
+                        <TextBlock Text="{Binding ThemeName, StringFormat='Theme: {0}'}"
+                                   Style="{StaticResource Text.Muted}" Margin="16,0,0,0" />
+                    </StackPanel>
+                </Grid>
+            </Border>
         </Grid>
-
-        <!-- ===================================================== status -->
-        <Border Grid.Row="2" Background="{DynamicResource Brush.TopBar}"
-                BorderBrush="{DynamicResource Brush.Border}" BorderThickness="0,1,0,0" Padding="12,6">
-            <Grid>
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="*" />
-                    <ColumnDefinition Width="Auto" />
-                </Grid.ColumnDefinitions>
-
-                <StackPanel Grid.Column="0" VerticalAlignment="Center">
-                    <Grid>
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="Auto" />
-                            <ColumnDefinition Width="*" />
-                        </Grid.ColumnDefinitions>
-                        <Ellipse Width="6" Height="6" Fill="{DynamicResource Brush.Success}" VerticalAlignment="Center"
-                                 Visibility="{Binding HasStatusDetail, Converter={StaticResource InverseBoolToVisibility}}" />
-                        <Ellipse Width="6" Height="6" Fill="{DynamicResource Brush.Danger}" VerticalAlignment="Center"
-                                 Visibility="{Binding HasStatusDetail, Converter={StaticResource BoolToVisibility}}" />
-                        <TextBlock Grid.Column="1" Text="{Binding StatusText}" Style="{StaticResource Text.Muted}"
-                                   Margin="6,0,0,0" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"
-                                   TextWrapping="NoWrap" ToolTip="{Binding StatusToolTip}" />
-                    </Grid>
-                    <TextBlock Text="{Binding StatusDetail}" FontSize="10" Margin="12,2,0,0" TextWrapping="Wrap"
-                               MaxHeight="72" TextTrimming="CharacterEllipsis"
-                               Foreground="{DynamicResource Brush.Danger}" ToolTip="{Binding StatusToolTip}"
-                               Visibility="{Binding HasStatusDetail, Converter={StaticResource BoolToVisibility}}" />
-                </StackPanel>
-
-                <StackPanel Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
-                    <TextBlock Text="{Binding SourceLabel}" Style="{StaticResource Text.Muted}" />
-                    <TextBlock Text="  &#x2192;  " Style="{StaticResource Text.Muted}" />
-                    <TextBlock Text="{Binding TargetLabel}" Style="{StaticResource Text.Muted}" />
-                    <TextBlock Text="{Binding ThemeName, StringFormat='Theme: {0}'}"
-                               Style="{StaticResource Text.Muted}" Margin="16,0,0,0" />
-                </StackPanel>
-            </Grid>
-        </Border>
     </Grid>
 </Window>

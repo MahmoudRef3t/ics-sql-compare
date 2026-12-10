@@ -13,7 +13,7 @@ namespace SchemaCompare.Core.Tests
     {
         private sealed class StubSchemaProvider : ISchemaProvider
         {
-            public DatabaseSchema Read(string connectionString)
+            public DatabaseSchema Read(string connectionString, SchemaScope scope)
             {
                 return SchemaCompare.Core.Demo.DemoSchemas.Source();
             }
