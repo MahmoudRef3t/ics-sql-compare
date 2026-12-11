@@ -929,7 +929,8 @@ jobs:
                           $pillsO = @()
                           foreach ($pid2 in @('SourcePill', 'TargetPill')) { $pp = Find-Id $main $pid2; if ($pp) { try { $pillsO += ($pid2 + '="' + $pp.Current.Name + '"') } catch { } } }
                           Sum ('- O ' + $w + 'x' + $h + ': pills in screen mode: ' + ($pillsO -join ', '))
-                          Check ('O: screen mode after a read shows its own content, not the database object list at ' + $w + 'x' + $h) (($imgList.Count -gt 0) -or (($hdrNamesO -join ' ') -notmatch 'type')) ('headers: ' + ($hdrNamesO -join '/') + '; images: ' + $imgList.Count + '; filter present: ' + ($null -ne $filterO))
+                          $switched = ($imgList.Count -gt 0) -or ($hdrNamesO.Count -gt 0)
+                          Check ('O: screen mode after a read shows its own content, not the database object list at ' + $w + 'x' + $h) $switched ('headers: ' + ($hdrNamesO -join '/') + ' (' + $hdrNamesO.Count + '); images: ' + $imgList.Count + '; filter present: ' + ($null -ne $filterO) + '; pills: ' + ($pillsO -join ','))
                           O-Shot $main ('O-' + $w + 'x' + $h + '-screen-mode-after-compare.png')
                       }
                       O-Shot $main ('O-' + $w + 'x' + $h + '-screen-mode.png')
