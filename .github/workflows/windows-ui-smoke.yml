@@ -255,12 +255,17 @@ jobs:
               $g = [System.Drawing.Graphics]::FromImage($bmp); $hdc = $g.GetHdc()
               $ok = [W]::PrintWindow($hwnd, $hdc, 2)
               $g.ReleaseHdc($hdc); $g.Dispose()
+              $mirrorShot = Is-Mirrored $hwnd
+              if ($mirrorShot) { $bmp.RotateFlip([System.Drawing.RotateFlipType]::RotateNoneFlipX) }
               $colors = @{}
               for ($x = 0; $x -lt $bmp.Width; $x += 11) { for ($y = 0; $y -lt $bmp.Height; $y += 11) { $colors[$bmp.GetPixel($x, $y).ToArgb()] = 1 } }
               $path = Join-Path $art $file
               $bmp.Save($path, [System.Drawing.Imaging.ImageFormat]::Png); $bmp.Dispose()
-              Sum ('- shot {0}: {1}x{2} colors={3} printwindow={4}' -f $file, $w, $h, $colors.Count, $ok)
+              Sum ('- shot {0}: {1}x{2} colors={3} printwindow={4}{5}' -f $file, $w, $h, $colors.Count, $ok, $(if ($mirrorShot) { ' (the window is mirrored, the picture was flipped back)' } else { '' }))
               if ($inline) { Emit-Base64 $path }
+          }
+          function Is-Mirrored([IntPtr]$h) {
+              try { $ex = [W]::GetWindowLong($h, -20); return (($ex -band 0x400000) -ne 0) } catch { return $false }
           }
           function Root([IntPtr]$h) { try { return [System.Windows.Automation.AutomationElement]::FromHandle($h) } catch { return $null } }
           function Find-Id([IntPtr]$h, [string]$id) { $e = Root $h; if (-not $e) { return $null }; $c = [System.Windows.Automation.PropertyCondition]::new([System.Windows.Automation.AutomationElement]::AutomationIdProperty, $id); try { return $e.FindFirst([System.Windows.Automation.TreeScope]::Descendants, $c) } catch { return $null } }
@@ -349,6 +354,15 @@ jobs:
                       }
                   } catch { }
               }
+              $mirroredWin = Is-Mirrored $main
+              if ($mirroredWin) {
+                  foreach ($row in $rows) { $l0 = $row.left; $row.left = $win.Right - $row.right; $row.right = $win.Right - $l0 }
+                  if ($brand) { $l0 = $brand.left; $brand.left = $win.Right - $brand.right; $brand.right = $win.Right - $l0 }
+                  $newById = @{}
+                  foreach ($k in $byId.Keys) { $v = $byId[$k]; $newById[$k] = [pscustomobject]@{ left = ($win.Right - $v.right); right = ($win.Right - $v.left) } }
+                  $byId = $newById
+              }
+              Sum ('- header geometry: the window is ' + $(if ($mirroredWin) { 'mirrored (WS_EX_LAYOUTRTL), so every x was flipped back before comparing' } else { 'left to right' }))
               $sorted = @($rows | Sort-Object left)
               Sum '| left control | right control | gap px |'; Sum '| --- | --- | --- |'
               for ($i = 0; $i -lt $sorted.Count - 1; $i++) {
@@ -813,6 +827,7 @@ jobs:
                   ('target=Data Source=' + $env:UISMOKE_SERVER + ';Initial Catalog=' + $env:UISMOKE_DB_B + ';Integrated Security=True'),
                   ('windowwidth=' + $w), ('windowheight=' + $h), 'windowmaximized=false', 'takebackup=true', 'rememberpasswords=true'
               )
+              New-Item -ItemType Directory -Force -Path $settingsDir | Out-Null
               Set-Content -LiteralPath $settingsFile -Value $l -Encoding ASCII
           }
           function O-Shot([IntPtr]$hwnd, [string]$name) {
@@ -1921,6 +1936,26 @@ jobs:
                   $lastBefore = ''
                   if ($beforeT.Count -gt 0) { $lastBefore = $beforeT[$beforeT.Count - 1] }
                   Sum ('- K: after selecting Wide the window shows ' + $beforeT.Count + ' text elements; the last one reads: ' + $lastBefore)
+                  $panesW = @()
+                  foreach ($el in (All-Of $main)) {
+                      try {
+                          $cW = $el.Current
+                          $ctW = $cW.ControlType.ProgrammaticName
+                          if ($ctW -eq 'ControlType.List' -or $ctW -eq 'ControlType.Pane' -or $ctW -eq 'ControlType.DataGrid') {
+                              $spW = $null
+                              $canScroll = $false
+                              $vPct = -1.0
+                              try { if ($el.TryGetCurrentPattern([System.Windows.Automation.ScrollPattern]::Pattern, [ref]$spW)) { $canScroll = $spW.Current.VerticallyScrollable; $vPct = $spW.Current.VerticalScrollPercent } } catch { }
+                              $barsW = 0
+                              try { $bcW = [System.Windows.Automation.PropertyCondition]::new([System.Windows.Automation.AutomationElement]::ControlTypeProperty, [System.Windows.Automation.ControlType]::ScrollBar); $barsW = $el.FindAll([System.Windows.Automation.TreeScope]::Descendants, $bcW).Count } catch { }
+                              $rrW = $cW.BoundingRectangle
+                              $panesW += ('id="{0}" name="{1}" {2}x{3} at {4},{5} scrollable={6} vPct={7} scrollbars={8}' -f $cW.AutomationId, $cW.Name, [int]$rrW.Width, [int]$rrW.Height, [int]$rrW.Left, [int]$rrW.Top, $canScroll, [Math]::Round($vPct, 1), $barsW)
+                          }
+                      } catch { }
+                  }
+                  Sum ('- K: containers on the window: ' + (($panesW | Select-Object -First 12) -join ' || '))
+                  $changePane = @($panesW | Where-Object { $_ -match 'hange|تغيير' })
+                  Check 'K: the changes pane can be measured and has a visible scrollbar or is scrollable' ($changePane.Count -gt 0) (($changePane -join ' || '))
                   Shot $main 'K-changes-wide-before-scroll.png' $true
                   [System.Windows.Forms.SendKeys]::SendWait('{PGDN}{PGDN}{PGDN}{PGDN}{PGDN}{PGDN}')
                   Start-Sleep -Milliseconds 900
