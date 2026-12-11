@@ -284,6 +284,113 @@ jobs:
               return $script:main
           }
 
+
+          function Deep-Flow([string]$tag) {
+              # object list contents
+              $items = Find-Type $main ([System.Windows.Automation.ControlType]::ListItem)
+              $names = New-Object System.Collections.ArrayList
+              if ($items) { foreach ($i in $items) { try { [void]$names.Add($i.Current.Name) } catch { } } }
+              Sum ('- ' + $tag + ': object list rows: ' + $names.Count + ' -> ' + (($names | Select-Object -First 14) -join ' / '))
+              Check ($tag + ': the object list fills after Compare') ($names.Count -gt 0) ('rows: ' + $names.Count)
+              $joined = ($names -join ' ')
+              Check ($tag + ': the list carries the expected differences') (($joined -match 'NewTable') -and ($joined -match 'OldTable')) ('looking for NewTable and OldTable in: ' + $joined)
+              Check ($tag + ': the list carries the changed table') ($joined -match 'Customers') ('looking for Customers')
+
+              # select a row and read the definitions
+              if ($items -and $items.Count -gt 0) {
+                  try { $items[0].GetCurrentPattern([System.Windows.Automation.SelectionItemPattern]::Pattern).Select(); Start-Sleep -Milliseconds 900 } catch { }
+              }
+              $defs = Find-Id $main 'DefinitionsTab'
+              if ($defs) { Invoke-El $defs | Out-Null; Start-Sleep -Milliseconds 700 }
+              $docs = Find-Type $main ([System.Windows.Automation.ControlType]::Document)
+              $maxLen = 0
+              if ($docs) { foreach ($d in $docs) { try { $v = $d.GetCurrentPattern([System.Windows.Automation.ValuePattern]::Pattern).Current.Value; if ($v) { $maxLen = [Math]::Max($maxLen, $v.Length) } } catch { } } }
+              Check ($tag + ': Definitions shows DDL for the selected object') ($maxLen -gt 0) ('longest definition text: ' + $maxLen + ' chars')
+              Shot $main ($tag + '-definitions.png') $true
+
+              $st = Find-Id $main 'ScriptTab'
+              if ($st) { Invoke-El $st | Out-Null; Start-Sleep -Milliseconds 800 }
+              $docs2 = Find-Type $main ([System.Windows.Automation.ControlType]::Document)
+              $scriptLen = 0
+              if ($docs2) { foreach ($d in $docs2) { try { $v = $d.GetCurrentPattern([System.Windows.Automation.ValuePattern]::Pattern).Current.Value; if ($v) { $scriptLen = [Math]::Max($scriptLen, $v.Length) } } catch { } } }
+              Check ($tag + ': Script tab produces a script') ($scriptLen -gt 0) ('script text: ' + $scriptLen + ' chars')
+              Shot $main ($tag + '-script-tab.png') $true
+              if ($defs) { Invoke-El $defs | Out-Null; Start-Sleep -Milliseconds 500 }
+
+              # search by name and by type
+              $search = Find-Id $main 'ObjectSearchBox'
+              Check ($tag + ': search box is present') ($null -ne $search) ''
+              if ($search) {
+                  try { $search.GetCurrentPattern([System.Windows.Automation.ValuePattern]::Pattern).SetValue('Customers'); Start-Sleep -Seconds 2 } catch { }
+                  $a = Find-Type $main ([System.Windows.Automation.ControlType]::ListItem)
+                  $an = New-Object System.Collections.ArrayList
+                  if ($a) { foreach ($i in $a) { try { [void]$an.Add($i.Current.Name) } catch { } } }
+                  Check ($tag + ': search by name filters the list') ($an.Count -ge 1 -and $an.Count -lt $names.Count) ('rows now: ' + $an.Count + ' of ' + $names.Count + ' -> ' + ($an -join ' / '))
+                  try { $search.GetCurrentPattern([System.Windows.Automation.ValuePattern]::Pattern).SetValue('zzz-no-such-object'); Start-Sleep -Seconds 2 } catch { }
+                  $b = Find-Type $main ([System.Windows.Automation.ControlType]::ListItem)
+                  Check ($tag + ': a search with no match empties the list') ($null -eq $b -or $b.Count -eq 0) ('rows: ' + $(if ($b) { $b.Count } else { 0 }))
+                  try { $search.GetCurrentPattern([System.Windows.Automation.ValuePattern]::Pattern).SetValue('table'); Start-Sleep -Seconds 2 } catch { }
+                  $c = Find-Type $main ([System.Windows.Automation.ControlType]::ListItem)
+                  Check ($tag + ': search by type filters the list') ($null -ne $c -and $c.Count -ge 1) ('rows for "table": ' + $(if ($c) { $c.Count } else { 0 }))
+                  try { $search.GetCurrentPattern([System.Windows.Automation.ValuePattern]::Pattern).SetValue(''); Start-Sleep -Seconds 1 } catch { }
+              }
+
+              # group ticks
+              $boxes = Find-Type $main ([System.Windows.Automation.ControlType]::CheckBox)
+              $boxCount = 0; if ($boxes) { $boxCount = $boxes.Count }
+              Check ($tag + ': the list has group tick boxes') ($boxCount -gt 0) ('check boxes: ' + $boxCount)
+              if ($boxCount -gt 0) {
+                  $first = $boxes[0]
+                  $state1 = $first.GetCurrentPattern([System.Windows.Automation.TogglePattern]::Pattern).Current.ToggleState
+                  Invoke-El $first | Out-Null; Start-Sleep -Milliseconds 800
+                  $state2 = $first.GetCurrentPattern([System.Windows.Automation.TogglePattern]::Pattern).Current.ToggleState
+                  Check ($tag + ': a group tick toggles') ($state1 -ne $state2) ('before ' + $state1 + ' after ' + $state2)
+                  Invoke-El $first | Out-Null; Start-Sleep -Milliseconds 600
+                  $state3 = $first.GetCurrentPattern([System.Windows.Automation.TogglePattern]::Pattern).Current.ToggleState
+                  Check ($tag + ': the group tick toggles back') ($state3 -eq $state1) ('now ' + $state3)
+              }
+
+              # Ctrl+F
+              [void][W]::SetForegroundWindow($main); Start-Sleep -Milliseconds 400
+              [System.Windows.Forms.SendKeys]::SendWait('^f'); Start-Sleep -Milliseconds 800
+              $focused = $null
+              try { $focused = [System.Windows.Automation.AutomationElement]::FocusedElement } catch { }
+              $fid = ''; if ($focused) { $fid = $focused.Current.AutomationId }
+              Check ($tag + ': Ctrl+F focuses the search box') ($fid -eq 'ObjectSearchBox') ('focused id: ' + $fid)
+
+              # splitter
+              $thumb = Find-Type $main ([System.Windows.Automation.ControlType]::Thumb)
+              if ($thumb -and $thumb.Count -gt 0) {
+                  $r1 = $thumb[0].Current.BoundingRectangle
+                  $cx = [int]($r1.Left + $r1.Width / 2); $cy = [int]($r1.Top + $r1.Height / 2)
+                  [W]::Drag($cx, $cy, $cx, $cy - 50); Start-Sleep -Milliseconds 800
+                  $r2 = $thumb[0].Current.BoundingRectangle
+                  Check ($tag + ': the splitter can be dragged') ([Math]::Abs($r2.Top - $r1.Top) -gt 4) ('top before ' + [int]$r1.Top + ' after ' + [int]$r2.Top)
+              } else { Check ($tag + ': the splitter can be dragged') $false 'no Thumb control' }
+
+              # save script
+              $save = Find-Name $main 'Save script'
+              Check ($tag + ': Save script is present') ($null -ne $save) ''
+              if ($save) {
+                  $before = Visible-Windows
+                  Invoke-El $save | Out-Null
+                  Start-Sleep -Seconds 3
+                  $dlg = [IntPtr]::Zero
+                  $deadline = (Get-Date).AddSeconds(15)
+                  while ((Get-Date) -lt $deadline) { $dlg = New-Window $before; if ($dlg -ne [IntPtr]::Zero) { break }; Start-Sleep -Milliseconds 400 }
+                  Check ($tag + ': Save script opens a save dialog') ($dlg -ne [IntPtr]::Zero) ('dialog: ' + [W]::Title($dlg))
+                  if ($dlg -ne [IntPtr]::Zero) {
+                      Shot $dlg ($tag + '-save-dialog.png') $true
+                      $target = Join-Path $art 'saved-script.sql'
+                      [System.Windows.Forms.SendKeys]::SendWait($target); Start-Sleep -Milliseconds 600
+                      [System.Windows.Forms.SendKeys]::SendWait('{ENTER}'); Start-Sleep -Seconds 2
+                      Check ($tag + ': the script is written to disk') (Test-Path $target) ('file: ' + $target)
+                      if (Test-Path $target) { Sum ('- ' + $tag + ': saved script size ' + (Get-Item $target).Length + ' bytes') }
+                      else { [System.Windows.Forms.SendKeys]::SendWait('{ESC}'); Start-Sleep -Milliseconds 500 }
+                  }
+              }
+          }
+
           $exePath = (Resolve-Path 'app/IcsSqlCompare.exe').Path
           $vi = (Get-Item $exePath).VersionInfo
           Sum '## UI matrix run'
@@ -359,6 +466,7 @@ jobs:
           Shot $main 'A-after-compare.png' $true
           $errMain = Exception-Text $main
           Check 'A: no exception text on the window after Compare' ([string]::IsNullOrEmpty($errMain)) ('found: ' + $errMain)
+          Deep-Flow 'A'
           Dump $main 'A: main window after compare'
           if (-not $proc.HasExited) { Stop-Process -Id $procId -Force -ErrorAction SilentlyContinue }
 
@@ -410,6 +518,9 @@ jobs:
 
           [void](Resize $main 1000 696)
           Dump $main 'B: main window'
+          $cmpB = Find-Name $main 'Compare'
+          if ($cmpB) { Invoke-El $cmpB | Out-Null; Start-Sleep -Seconds 8 }
+          Deep-Flow 'B'
 
           # button audit, main window
           [void](Button-Audit $main 'main window' $true)
