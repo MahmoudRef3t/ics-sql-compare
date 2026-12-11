@@ -1,5 +1,40 @@
 [
     {
+        "check":  "F: cold 1 reaches a painted, responsive main window",
+        "result":  "PASS",
+        "detail":  "main painted 4172ms, responsive 4565ms"
+    },
+    {
+        "check":  "F: cold 2 reaches a painted, responsive main window",
+        "result":  "PASS",
+        "detail":  "main painted 710ms, responsive 723ms"
+    },
+    {
+        "check":  "F: cold 3 reaches a painted, responsive main window",
+        "result":  "PASS",
+        "detail":  "main painted 721ms, responsive 728ms"
+    },
+    {
+        "check":  "F: warm 1 reaches a painted, responsive main window",
+        "result":  "PASS",
+        "detail":  "main painted 771ms, responsive 778ms"
+    },
+    {
+        "check":  "F: warm 2 reaches a painted, responsive main window",
+        "result":  "PASS",
+        "detail":  "main painted 766ms, responsive 773ms"
+    },
+    {
+        "check":  "F: warm 3 reaches a painted, responsive main window",
+        "result":  "PASS",
+        "detail":  "main painted 770ms, responsive 778ms"
+    },
+    {
+        "check":  "F: the splash window is painted on every launch",
+        "result":  "FAIL",
+        "detail":  "missed on 6 runs"
+    },
+    {
         "check":  "A: main window opens",
         "result":  "PASS",
         "detail":  "title: ICS SQL COMPARE 3.0.7"
@@ -162,7 +197,7 @@
     {
         "check":  "A: the compared count matches the number of rows",
         "result":  "PASS",
-        "detail":  "status says 4, list has 4 rows (\"Compared 4 objects · 2.9 s\")"
+        "detail":  "status says 4, list has 4 rows (\"Compared 4 objects · 4.3 s\")"
     },
     {
         "check":  "A: the list carries the expected differences",
@@ -187,7 +222,7 @@
     {
         "check":  "A: Script tab produces a script",
         "result":  "PASS",
-        "detail":  "script text: 1904 chars, starts: -- ============================================================ -- ICS SQL COMPARE 3.0.7 - sync script -- Source : runnervmadfh8\\LOCALDB#5405B5E7 / CompareA "
+        "detail":  "script text: 1904 chars, starts: -- ============================================================ -- ICS SQL COMPARE 3.0.7 - sync script -- Source : runnervm97w80\\LOCALDB#9A38E419 / CompareA "
     },
     {
         "check":  "A: search box is present",
@@ -427,7 +462,7 @@
     {
         "check":  "B: the compared count matches the number of rows",
         "result":  "PASS",
-        "detail":  "status says 4, list has 4 rows (\"Compared 4 objects · 2.6 s\")"
+        "detail":  "status says 4, list has 4 rows (\"Compared 4 objects · 2.8 s\")"
     },
     {
         "check":  "B: the list carries the expected differences",
@@ -452,7 +487,7 @@
     {
         "check":  "B: Script tab produces a script",
         "result":  "PASS",
-        "detail":  "script text: 1904 chars, starts: -- ============================================================ -- ICS SQL COMPARE 3.0.7 - sync script -- Source : runnervmadfh8\\LOCALDB#5405B5E7 / CompareA "
+        "detail":  "script text: 1904 chars, starts: -- ============================================================ -- ICS SQL COMPARE 3.0.7 - sync script -- Source : runnervm97w80\\LOCALDB#9A38E419 / CompareA "
     },
     {
         "check":  "B: search box is present",
@@ -572,7 +607,7 @@
     {
         "check":  "the window answers a UIA call after the hammer",
         "result":  "PASS",
-        "detail":  "responsive=True in 6ms"
+        "detail":  "responsive=True in 2ms"
     },
     {
         "check":  "no exception text on the window after the hammer",
@@ -612,12 +647,12 @@
     {
         "check":  "D: the pane headers match the pills after Compare",
         "result":  "PASS",
-        "detail":  "source pane says \"runnervmadfh8\\LOCALDB#5405B5E7 / CompareA\" for pill \"CompareA\"; target pane says \"runnervmadfh8\\LOCALDB#5405B5E7 / CompareB\" for pill \"CompareB\""
+        "detail":  "source pane says \"runnervm97w80\\LOCALDB#9A38E419 / CompareA\" for pill \"CompareA\"; target pane says \"runnervm97w80\\LOCALDB#9A38E419 / CompareB\" for pill \"CompareB\""
     },
     {
         "check":  "D: the pane headers match the pills after opening the Definitions tab",
         "result":  "PASS",
-        "detail":  "source pane says \"runnervmadfh8\\LOCALDB#5405B5E7 / CompareA\" for pill \"CompareA\"; target pane says \"runnervmadfh8\\LOCALDB#5405B5E7 / CompareB\" for pill \"CompareB\""
+        "detail":  "source pane says \"runnervm97w80\\LOCALDB#9A38E419 / CompareA\" for pill \"CompareA\"; target pane says \"runnervm97w80\\LOCALDB#9A38E419 / CompareB\" for pill \"CompareB\""
     },
     {
         "check":  "E: the app starts",
@@ -627,7 +662,7 @@
     {
         "check":  "E: the launch status line says a previous comparison is shown and nothing was read",
         "result":  "PASS",
-        "detail":  "status: \"Showing the comparison from 10:44. Nothing was read from either database. Press Compare to refresh it.\""
+        "detail":  "status: \"Showing the comparison from 12:05. Nothing was read from either database. Press Compare to refresh it.\""
     },
     {
         "check":  "E source: pill is present",
@@ -732,7 +767,7 @@
     {
         "check":  "E: Compare replaces the stale line with a real result",
         "result":  "PASS",
-        "detail":  "status: \"Compared 4 objects · 2.6 s\""
+        "detail":  "status: \"Compared 4 objects · 3.6 s\""
     },
     {
         "check":  "E: the stale-comparison line is gone after Compare",
@@ -742,7 +777,7 @@
     {
         "check":  "E: both pane headers name a database after Compare",
         "result":  "PASS",
-        "detail":  "runnervmadfh8\\LOCALDB#5405B5E7 / CompareA | runnervmadfh8\\LOCALDB#5405B5E7 / CompareB"
+        "detail":  "runnervm97w80\\LOCALDB#9A38E419 / CompareA | runnervm97w80\\LOCALDB#9A38E419 / CompareB"
     },
     {
         "check":  "C source: pill is present",
@@ -807,6 +842,6 @@
     {
         "check":  "C: the frame burst produced at least 100 frames",
         "result":  "PASS",
-        "detail":  "frames: 149"
+        "detail":  "frames: 156"
     }
 ]
