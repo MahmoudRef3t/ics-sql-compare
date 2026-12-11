@@ -29,8 +29,8 @@ jobs:
         run: |
           Add-Type -AssemblyName System.IO.Compression | Out-Null
           New-Item -ItemType Directory -Force -Path app, assets | Out-Null
-          $ver = '3.0.23'
-          $expected = 'E8EFDCA0620CC3EDF7EF1CC30865227463D66EC9C3DE9CFE73116E8DBAF57164'
+          $ver = '3.0.24'
+          $expected = '9E25161BA264D1E6A09CB87FA5DA2D605A50A8E2229C8DE63CB40DEFA425B7D2'
           $exePath = 'app/IcsCompare.exe'
           $chunks = @(Get-ChildItem -Path . -Filter 'chunk-*.b64' -File | Sort-Object Name)
           if ($chunks.Count -gt 0) {
@@ -91,7 +91,7 @@ jobs:
       - name: Publish the build to the branch so it has a download link
         shell: powershell
         run: |
-          $target = 'ics-compare-3.0.23-single-cda86193.exe'
+          $target = 'ics-compare-3.0.24-single-bea9d3eb.exe'
           if (Test-Path $target) { Write-Host ('the build is already on the branch: ' + $target); exit 0 }
           Copy-Item 'app/IcsCompare.exe' $target -Force
           git config user.name 'github-actions[bot]'
@@ -135,8 +135,10 @@ jobs:
           sqllocaldb stop MSSQLLocalDB
           Write-Host '--- state after the stop ---'
           sqllocaldb info MSSQLLocalDB
-          sqlcmd -S '(localdb)\MSSQLLocalDB' -b -Q "SELECT name FROM sys.databases" 2>&1 | Write-Host
-          Write-Host 'the app under test has to bring the instance back by itself'
+          Start-Sleep -Seconds 2
+          Write-Host '--- state two seconds later, with nothing connected ---'
+          sqllocaldb info MSSQLLocalDB
+          Write-Host 'no sqlcmd here on purpose: connecting would start the instance, and the app under test has to bring it back by itself'
 
       - name: Start the screen recording
         shell: powershell
@@ -155,7 +157,7 @@ jobs:
           UISMOKE_SERVER: '(localdb)\MSSQLLocalDB'
           UISMOKE_DB_A: 'CompareA'
           UISMOKE_DB_B: 'CompareB'
-          PRODUCT_VERSION: '3.0.23'
+          PRODUCT_VERSION: '3.0.24'
         run: |
           # Full UI matrix for an ICS SQL COMPARE build on a real Windows runner.
           # Phase A: set both sides the way a person would (popovers + database picker), then Compare.
@@ -719,10 +721,12 @@ jobs:
               Sum ((& sqllocaldb info MSSQLLocalDB 2>&1 | Out-String))
               Sum '```'
           } catch { Sum ('- sqllocaldb could not be run: ' + $_.Exception.Message) }
+          Sum '- the instance is not contacted here on purpose: the first launch of the app has to start it, and a sqlcmd here would start it first'
           try {
-              $ping = & sqlcmd -S '(localdb)\MSSQLLocalDB' -b -Q "SELECT name FROM sys.databases" -h -1 2>&1
-              Sum ('- sqlcmd against (localdb)\MSSQLLocalDB at matrix start: ' + (($ping | Out-String).Trim()))
-          } catch { Sum ('- sqlcmd failed: ' + $_.Exception.Message) }
+              $stateBefore = ((& sqllocaldb info MSSQLLocalDB 2>&1 | Out-String) -replace "`r", '')
+              $mState = [regex]::Match($stateBefore, 'State:\s*(\w+)')
+              Sum ('- LocalDB state just before the first app launch: ' + $(if ($mState.Success) { $mState.Groups[1].Value } else { 'unknown' }))
+          } catch { Sum ('- could not read the LocalDB state: ' + $_.Exception.Message) }
 
           # ---------------- PHASE O: window sizes and the two modes ----------------
           Sum '## Phase O: window sizes and the two modes'
@@ -732,6 +736,73 @@ jobs:
               $modes = @(Get-CimInstance -ClassName CIM_VideoControllerResolution -ErrorAction Stop | Select-Object -ExpandProperty Caption -Unique)
               Sum ('- O: display modes the adapter reports: ' + (($modes | Select-Object -First 20) -join ' / '))
           } catch { Sum ('- O: could not list the display modes: ' + $_.Exception.Message) }
+          $dispCode = @'
+          using System;
+          using System.Runtime.InteropServices;
+          public class DispMode {
+            [StructLayout(LayoutKind.Sequential, CharSet=CharSet.Ansi)]
+            public struct DEVMODE {
+              [MarshalAs(UnmanagedType.ByValTStr, SizeConst=32)] public string dmDeviceName;
+              public short dmSpecVersion;
+              public short dmDriverVersion;
+              public short dmSize;
+              public short dmDriverExtra;
+              public int dmFields;
+              public int dmPositionX;
+              public int dmPositionY;
+              public int dmDisplayOrientation;
+              public int dmDisplayFixedOutput;
+              public short dmColor;
+              public short dmDuplex;
+              public short dmYResolution;
+              public short dmTTOption;
+              public short dmCollate;
+              [MarshalAs(UnmanagedType.ByValTStr, SizeConst=32)] public string dmFormName;
+              public short dmLogPixels;
+              public int dmBitsPerPel;
+              public int dmPelsWidth;
+              public int dmPelsHeight;
+              public int dmDisplayFlags;
+              public int dmDisplayFrequency;
+              public int dmICMMethod;
+              public int dmICMIntent;
+              public int dmMediaType;
+              public int dmDitherType;
+              public int dmReserved1;
+              public int dmReserved2;
+              public int dmPanningWidth;
+              public int dmPanningHeight;
+            }
+            [DllImport("user32.dll", CharSet=CharSet.Ansi)]
+            public static extern bool EnumDisplaySettings(string deviceName, int modeNum, ref DEVMODE devMode);
+            [DllImport("user32.dll", CharSet=CharSet.Ansi)]
+            public static extern int ChangeDisplaySettings(ref DEVMODE devMode, int flags);
+            public static int SetMode(int w, int h) {
+              DEVMODE dm = new DEVMODE();
+              dm.dmSize = (short)Marshal.SizeOf(typeof(DEVMODE));
+              if (!EnumDisplaySettings(null, -1, ref dm)) { return -99; }
+              dm.dmPelsWidth = w;
+              dm.dmPelsHeight = h;
+              dm.dmFields = 0x80000 | 0x100000;
+              return ChangeDisplaySettings(ref dm, 0);
+            }
+          }
+          '@
+          $dispReady = $false
+          try { Add-Type -TypeDefinition $dispCode -ErrorAction Stop; $dispReady = $true } catch { Sum ('- O: could not compile the display-mode helper: ' + $_.Exception.Message) }
+          function O-SetDisplayMode([int]$w, [int]$h) {
+              if (-not $dispReady) { return 'helper not available' }
+              try {
+                  $rc = [DispMode]::SetMode($w, $h)
+                  Start-Sleep -Milliseconds 1500
+                  $now = [System.Windows.Forms.Screen]::PrimaryScreen.Bounds
+                  $names = @{ 0 = 'applied'; 1 = 'restart required'; -1 = 'failed'; -2 = 'bad mode'; -3 = 'not updated'; -99 = 'enumeration failed' }
+                  $label = 'code ' + $rc
+                  if ($names.ContainsKey([int]$rc)) { $label = $names[[int]$rc] + ' (code ' + $rc + ')' }
+                  Sum ('- O: asked the display for ' + $w + 'x' + $h + ': ' + $label + ', desktop now ' + $now.Width + 'x' + $now.Height)
+                  return $label
+              } catch { return ('threw: ' + $_.Exception.Message) }
+          }
           function O-Set-Size([int]$w, [int]$h) {
               $l = @(
                   '# ICS COMPARE settings',
@@ -747,8 +818,11 @@ jobs:
               $r = New-Object 'W+RECT'; [void][W]::GetWindowRect($hwnd, [ref]$r)
               Sum ('- O ' + $name + ': window rect ' + ($r.Right - $r.Left) + 'x' + ($r.Bottom - $r.Top) + ' at ' + $r.Left + ',' + $r.Top)
           }
+          $origDisp = [System.Windows.Forms.Screen]::PrimaryScreen.Bounds
+          Sum ('- O: the desktop before the size loop is ' + $origDisp.Width + 'x' + $origDisp.Height)
           foreach ($size in @(@(1280, 720), @(1920, 1080))) {
               $w = $size[0]; $h = $size[1]
+              $modeResult = O-SetDisplayMode $w $h
               O-Set-Size $w $h
               $main = Start-App
               Check ('O: the window opens at ' + $w + 'x' + $h) ($main -ne [IntPtr]::Zero) ('title: ' + [W]::Title($main))
@@ -780,6 +854,8 @@ jobs:
               }
           }
           O-Set-Size 1280 720
+          $null = O-SetDisplayMode $origDisp.Width $origDisp.Height
+          Start-Sleep -Seconds 1
 
           # ---------------- PHASE N: which packaging can connect ----------------
           Sum '## Phase N: the pair build against the single file, same saved pair, connection test'
@@ -1666,6 +1742,14 @@ jobs:
                   $abTexts = Text-Names $about ([System.Windows.Automation.ControlType]::Text)
                   Sum ('- H: About text: ' + (($abTexts | Select-Object -First 12) -join ' | '))
                   Check 'H: the About window names the product' ((($abTexts -join ' ') -match 'ICS COMPARE')) (($abTexts | Select-Object -First 6) -join ' | ')
+                  $abAll = ($abTexts -join ' ')
+                  $abVer = ''
+                  $mvAb = [regex]::Match($abAll, '([0-9]+\.[0-9]+\.[0-9]+(?:\.[0-9]+)?)')
+                  if ($mvAb.Success) { $abVer = $mvAb.Groups[1].Value }
+                  $viH = (Get-Item $exePath).VersionInfo
+                  Sum ('- H: version on the About window "' + $abVer + '", exe FileVersion "' + $viH.FileVersion + '", exe ProductVersion "' + $viH.ProductVersion + '", build name ' + $env:PRODUCT_VERSION)
+                  $verMatch = ($abVer -ne '') -and (($viH.FileVersion -like ($abVer + '*')) -or ($viH.ProductVersion -like ($abVer + '*')) -or ($abVer -like ($env:PRODUCT_VERSION + '*')))
+                  Check 'H: the About window shows the same version as the exe file properties' $verMatch ('About "' + $abVer + '", FileVersion "' + $viH.FileVersion + '", ProductVersion "' + $viH.ProductVersion + '"')
                   Shot $about 'H-about.png' $true
                   # the old name must not appear anywhere on screen, About open
                   $bad = @()
