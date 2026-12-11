@@ -27,7 +27,7 @@ jobs:
           New-Item -ItemType Directory -Force -Path app, assets | Out-Null
           $zip = Get-ChildItem -Path . -Filter '*3.0.7-exe*.zip' -File | Select-Object -First 1
           if ($zip) {
-            $expected = '5A7D450B1068E2C3DBE4D5C9D5ECBB82D4AA173CE25BCEFD4B5DBFE4480C31A3'
+            $expected = '06B37BC89DB43EA9E3F8D3251CA4DFB47E3B193301238383C91CD24768C27777'
             Write-Host ('build under test: ' + $zip.Name + ' (committed to the branch)')
           } else {
             Write-Host 'the 3.0.7 zip is not in the branch, falling back to the published 3.0.1 asset'
