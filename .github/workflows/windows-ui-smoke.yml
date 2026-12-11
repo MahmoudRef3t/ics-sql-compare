@@ -149,6 +149,8 @@ jobs:
           '  [DllImport("user32.dll")] public static extern bool SetCursorPos(int x, int y);'
           '  [DllImport("user32.dll")] public static extern void mouse_event(uint f, uint x, uint y, uint d, IntPtr e);'
           '  [DllImport("user32.dll")] public static extern IntPtr GetForegroundWindow();'
+          '  [DllImport("user32.dll")] public static extern int GetWindowLong(IntPtr h, int i);'
+          '  [DllImport("user32.dll")] public static extern IntPtr GetWindow(IntPtr h, uint c);'
           '  [DllImport("user32.dll")] public static extern bool PostMessage(IntPtr h, uint m, IntPtr w, IntPtr l);'
           '  public static void Close(IntPtr h) { PostMessage(h, 0x0010, IntPtr.Zero, IntPtr.Zero); }'
           '  [DllImport("shcore.dll")] public static extern int GetProcessDpiAwareness(IntPtr proc, out int awareness);'
@@ -663,6 +665,13 @@ jobs:
               }
               return $best
           }
+          function WInfo([IntPtr]$h) {
+              $cls = [W]::Cls($h); $ttl = [W]::Title($h)
+              $st = [W]::GetWindowLong($h, -16); $ex = [W]::GetWindowLong($h, -20)
+              $ow = [W]::GetWindow($h, 4)
+              $r = New-Object 'W+RECT'; [void][W]::GetWindowRect($h, [ref]$r)
+              return ('hwnd=0x{0:X} class="{1}" title="{2}" style=0x{3:X} ex=0x{4:X} owner=0x{5:X} rect={6}x{7}@{8},{9} visible={10}' -f $h.ToInt64(), $cls, $ttl, $st, $ex, $ow.ToInt64(), ($r.Right - $r.Left), ($r.Bottom - $r.Top), $r.Left, $r.Top, [W]::IsWindowVisible($h))
+          }
           function Launch-Timed([string]$kind, [int]$n) {
               Get-Process IcsCompare, IcsSqlCompare -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue
               Start-Sleep -Milliseconds 900
@@ -675,11 +684,27 @@ jobs:
               $splashAt = -1; $splashPaintAt = -1; $mainAt = -1; $mainPaintAt = -1; $respAt = -1
               $splashClosedAt = -1; $splashDone = $false
               $splash = [IntPtr]::Zero; $m = [IntPtr]::Zero
+              $seen = @{}; $timeline = New-Object System.Collections.ArrayList
               while ($sw.ElapsedMilliseconds -lt 30000) {
-                  if ($splash -eq [IntPtr]::Zero) {
-                      foreach ($h in [W]::ForPid($p2)) {
-                          if (-not [W]::IsWindowVisible($h)) { continue }
-                          if ([W]::Title($h) -notmatch 'ICS COMPARE \d') { $splash = $h; $splashAt = $sw.ElapsedMilliseconds; break }
+                  foreach ($h in [W]::ForPid($p2)) {
+                      $vis = [W]::IsWindowVisible($h)
+                      $key = ('{0}:{1}' -f $h.ToInt64(), $vis)
+                      if (-not $seen.ContainsKey($key)) {
+                          $seen[$key] = 1
+                          if ($timeline.Count -lt 40) { [void]$timeline.Add(('t=' + $sw.ElapsedMilliseconds + 'ms ' + (WInfo $h))) }
+                      }
+                      $r = New-Object 'W+RECT'
+                      $hasRect = [W]::GetWindowRect($h, [ref]$r)
+                      $w = 0; $hh = 0
+                      if ($hasRect) { $w = $r.Right - $r.Left; $hh = $r.Bottom - $r.Top }
+                      if ($splash -eq [IntPtr]::Zero -and $vis) {
+                          $cls = [W]::Cls($h)
+                          if ($cls -eq 'IcsSqlCompareSplash' -or ($w -ge 400 -and $w -le 520 -and $hh -ge 150 -and $hh -le 230)) {
+                              $splash = $h; $splashAt = $sw.ElapsedMilliseconds
+                          }
+                      }
+                      if ($m -eq [IntPtr]::Zero -and $vis -and ([W]::Title($h)) -match 'ICS COMPARE \d') {
+                          $m = $h; $mainAt = $sw.ElapsedMilliseconds
                       }
                   }
                   if ($splash -ne [IntPtr]::Zero -and -not $splashDone) {
@@ -691,12 +716,6 @@ jobs:
                               if ((Screen-Count $sr) -gt 2) { $splashPaintAt = $sw.ElapsedMilliseconds; $splashDone = $true }
                           }
                           if (-not $splashDone -and $splashAt -ge 0 -and ($sw.ElapsedMilliseconds - $splashAt) -gt 3000) { $splashDone = $true }
-                      }
-                  }
-                  if ($m -eq [IntPtr]::Zero) {
-                      foreach ($h in [W]::ForPid($p2)) {
-                          if (-not [W]::IsWindowVisible($h)) { continue }
-                          if ([W]::Title($h) -match 'ICS COMPARE \d') { $m = $h; $mainAt = $sw.ElapsedMilliseconds; break }
                       }
                   }
                   if ($m -ne [IntPtr]::Zero -and $mainPaintAt -lt 0) {
@@ -712,11 +731,15 @@ jobs:
                       if ($sw2.ElapsedMilliseconds -lt 1000) { $respAt = $sw.ElapsedMilliseconds }
                   }
                   if ($splashDone -and $mainPaintAt -ge 0 -and $respAt -ge 0) { break }
-                  Start-Sleep -Milliseconds 5
+                  Start-Sleep -Milliseconds 50
               }
               $sw.Stop()
               Sum ('- F ' + $kind + ' ' + $n + ': splash exists ' + $splashAt + 'ms, splash painted ' + $splashPaintAt + 'ms, splash closed ' + $splashClosedAt + 'ms, main window exists ' + $mainAt + 'ms, main painted ' + $mainPaintAt + 'ms, responsive ' + $respAt + 'ms')
               Check ('F: ' + $kind + ' ' + $n + ' reaches a painted, responsive main window') ($mainPaintAt -ge 0 -and $respAt -ge 0) ('main painted ' + $mainPaintAt + 'ms, responsive ' + $respAt + 'ms')
+              if ($splashAt -lt 0 -or ($n -eq 1)) {
+                  Sum ('- F ' + $kind + ' ' + $n + ' window timeline:')
+                  foreach ($l in $timeline) { Sum ('    ' + $l) }
+              }
               return [pscustomobject]@{ kind = $kind; splash = $splashAt; splashPaint = $splashPaintAt; main = $mainAt; mainPaint = $mainPaintAt; resp = $respAt }
           }
           $fResults = @()
