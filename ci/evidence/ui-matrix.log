@@ -1,77 +1,85 @@
-[08:37:15] ## UI matrix run
-[08:37:16] - build under test: file version 3.0.3.0, product 3.0.3
-[08:37:16] - screen 1024x768, session 2
-[08:37:16] ## Phase A: connect through the popovers and the picker, then Compare
-[08:37:18] - window appeared: title "ICS SQL COMPARE" 460x190 at 1800ms
-[08:37:19] - window appeared: title "ICS SQL COMPARE 3.0.3" 1000x696 at 2900ms
-[08:37:20] - **PASS** A: main window opens: title: ICS SQL COMPARE 3.0.3
-[08:37:20] - process DPI awareness: 1 (0=unaware,1=system,2=permonitor)
-[08:37:23] - **PASS** A source: pill is present: 
-[08:37:23] - **PASS** A source: popover opens: 
-[08:37:26] - **PASS** A source: database picker is present: 
-[08:37:26] - **PASS** A source: database list opens: 
-[08:37:29] - A source: database list text: Databases on this server | CompareA | CompareB | master | model | msdb | tempdb
-[08:37:29] - **PASS** A source: database list shows no exception: exception text: 
-[08:37:29] - shot A source-database-list.png: 280x225 colors=21 printwindow=True
-[08:37:29] inline image A source-database-list.png 4250 bytes
-[08:37:29] - **PASS** A source: database list shows CompareA: names: CompareA, CompareB, master, model, msdb, tempdb
-[08:37:29] - A source: clicked the row "CompareA" at 479,315
-[08:37:29] - **PASS** A source: a database row can be clicked: 
-[08:37:30] - **PASS** A source: the clicked row is selected: selected: CompareA
-[08:37:32] - **PASS** A source: the pill shows the chosen database: window texts: ICS | ICS SQL COMPARE 3.0.3 | CompareA | (localdb)\MSSQLLocalDB · Windows login | ? | ? | (pick a database) | no server yet · Windows login | ? | ? | Compare | …
-[08:37:32] - **PASS** A target: pill is present: 
-[08:37:32] - **PASS** A target: popover opens: 
-[08:37:34] - **PASS** A target: database picker is present: 
-[08:37:34] - **PASS** A target: database list opens: 
-[08:37:37] - A target: database list text: Databases on this server | CompareA | CompareB | master | model | msdb | tempdb
-[08:37:37] - **PASS** A target: database list shows no exception: exception text: 
-[08:37:37] - shot A target-database-list.png: 280x225 colors=20 printwindow=True
-[08:37:37] inline image A target-database-list.png 3971 bytes
-[08:37:37] - **PASS** A target: database list shows CompareB: names: CompareA, CompareB, master, model, msdb, tempdb
-[08:37:37] - A target: clicked the row "CompareB" at 769,345
-[08:37:37] - **PASS** A target: a database row can be clicked: 
-[08:37:38] - **PASS** A target: the clicked row is selected: selected: CompareB
-[08:37:40] - **PASS** A target: the pill shows the chosen database: window texts: ICS | ICS SQL COMPARE 3.0.3 | CompareA | (localdb)\MSSQLLocalDB · Windows login | ? | ? | CompareB | (localdb)\MSSQLLocalDB · Windows login | ? | ? | Compare | …
-[08:37:40] - **PASS** A: Compare is present: 
-[08:37:42] - compare dialog: seen=True, closed after 1.8 s
-[08:37:45] - A: object list rows: 4 -> dbo.Customers, Update (Table) / dbo.Orders, Update (Table) / dbo.OldTable, Add (Table) / dbo.NewTable, Remove (Table)
-[08:37:45] - **PASS** A: Compare fills the object list: rows: 4
-[08:37:45] - shot A-after-compare.png: 1000x696 colors=198 printwindow=True
-[08:37:45] inline image A-after-compare.png 56321 bytes
-[08:37:45] - **PASS** A: no exception text on the window after Compare: found: 
-[08:37:45] - A: object list rows: 4 -> dbo.Customers, Update (Table) / dbo.Orders, Update (Table) / dbo.OldTable, Add (Table) / dbo.NewTable, Remove (Table)
-[08:37:45] - **PASS** A: the object list fills after Compare: rows: 4
-[08:37:45] - **PASS** A: the list carries the expected differences: looking for NewTable and OldTable in: dbo.Customers, Update (Table) dbo.Orders, Update (Table) dbo.OldTable, Add (Table) dbo.NewTable, Remove (Table)
-[08:37:45] - **PASS** A: the list carries the changed table: looking for Customers
-[08:37:46] - A: clicked the first list row at 514,235
-[08:37:47] - **FAIL** A: Definitions shows DDL for the selected object: longest definition text: 0 chars, starts: 
-[08:37:47] - shot A-definitions.png: 1000x696 colors=191 printwindow=True
-[08:37:47] inline image A-definitions.png 56881 bytes
-[08:37:48] - **FAIL** A: Script tab produces a script: script text: 0 chars, starts: 
-[08:37:48] - shot A-script-tab.png: 1000x696 colors=158 printwindow=True
-[08:37:48] inline image A-script-tab.png 54839 bytes
-[08:37:48] - **PASS** A: search box is present: 
-[08:37:51] - **PASS** A: search by name filters the list: rows now: 1 of 4 -> dbo.Customers, Update (Table)
-[08:37:53] - **PASS** A: a search with no match empties the list: rows: 0
-[08:37:55] - **PASS** A: search by type filters the list: rows for "table": 4
-[08:37:56] - **PASS** A: the list has group tick boxes: check boxes: 4
-[08:37:57] - **PASS** A: a group tick toggles: before On after Off
-[08:37:57] - **PASS** A: the group tick toggles back: now On
-[08:37:58] - **PASS** A: Ctrl+F focuses the search box: focused id: ObjectSearchBox
-[08:38:00] - **PASS** A: the splitter can be dragged: top before 445 after 395
-[08:38:00] - **PASS** A: Save script is present: 
-[08:38:03] - **PASS** A: Save script opens a save dialog: dialog: Save sync script
-[08:38:03] - shot A-save-dialog.png: 625x480 colors=70 printwindow=True
-[08:38:03] inline image A-save-dialog.png 23432 bytes
-[08:38:07] - **PASS** A: the script is written to disk: file: D:\a\ics-sql-compare\ics-sql-compare\artifacts\saved-script.sql
-[08:38:07] - A: saved script size 1903 bytes
-[08:38:07] <details><summary>A: saved script text</summary>
-[08:38:07] ```sql
-[08:38:07] -- ============================================================
+[08:42:45] ## UI matrix run
+[08:42:45] - build under test: file version 3.0.3.0, product 3.0.3
+[08:42:45] - screen 1024x768, session 2
+[08:42:45] ## Phase A: connect through the popovers and the picker, then Compare
+[08:42:47] - window appeared: title "ICS SQL COMPARE" 460x190 at 2200ms
+[08:42:49] - window appeared: title "ICS SQL COMPARE 3.0.3" 1000x696 at 3400ms
+[08:42:49] - **PASS** A: main window opens: title: ICS SQL COMPARE 3.0.3
+[08:42:49] - process DPI awareness: 1 (0=unaware,1=system,2=permonitor)
+[08:42:53] - **PASS** A source: pill is present: 
+[08:42:53] - **PASS** A source: popover opens: 
+[08:42:56] - **PASS** A source: database picker is present: 
+[08:42:56] - **PASS** A source: database list opens: 
+[08:42:59] - A source: database list text: Databases on this server | CompareA | CompareB | master | model | msdb | tempdb
+[08:42:59] - **PASS** A source: database list shows no exception: exception text: 
+[08:42:59] - shot A source-database-list.png: 280x225 colors=21 printwindow=True
+[08:42:59] inline image A source-database-list.png 4250 bytes
+[08:42:59] - **PASS** A source: database list shows CompareA: names: CompareA, CompareB, master, model, msdb, tempdb
+[08:42:59] - A source: clicked the row "CompareA" at 479,315
+[08:42:59] - **PASS** A source: a database row can be clicked: 
+[08:43:00] - **PASS** A source: the clicked row is selected: selected: CompareA
+[08:43:02] - **PASS** A source: the pill shows the chosen database: window texts: ICS | ICS SQL COMPARE 3.0.3 | CompareA | (localdb)\MSSQLLocalDB · Windows login | ? | ? | (pick a database) | no server yet · Windows login | ? | ? | Compare | …
+[08:43:02] - **PASS** A target: pill is present: 
+[08:43:02] - **PASS** A target: popover opens: 
+[08:43:04] - **PASS** A target: database picker is present: 
+[08:43:04] - **PASS** A target: database list opens: 
+[08:43:07] - A target: database list text: Databases on this server | CompareA | CompareB | master | model | msdb | tempdb
+[08:43:07] - **PASS** A target: database list shows no exception: exception text: 
+[08:43:07] - shot A target-database-list.png: 280x225 colors=20 printwindow=True
+[08:43:07] inline image A target-database-list.png 3971 bytes
+[08:43:07] - **PASS** A target: database list shows CompareB: names: CompareA, CompareB, master, model, msdb, tempdb
+[08:43:07] - A target: clicked the row "CompareB" at 769,345
+[08:43:07] - **PASS** A target: a database row can be clicked: 
+[08:43:09] - **PASS** A target: the clicked row is selected: selected: CompareB
+[08:43:10] - **PASS** A target: the pill shows the chosen database: window texts: ICS | ICS SQL COMPARE 3.0.3 | CompareA | (localdb)\MSSQLLocalDB · Windows login | ? | ? | CompareB | (localdb)\MSSQLLocalDB · Windows login | ? | ? | Compare | …
+[08:43:10] - **PASS** A: Compare is present: 
+[08:43:10] - **PASS** A: Save script is disabled with no statements: IsEnabled=False
+[08:43:11] - **FAIL** A: Copy is disabled with no statements: IsEnabled=True
+[08:43:12] - **FAIL** A: Cancel is enabled during the read: IsEnabled=False
+[08:43:15] - progress card: first seen at 0.1 s, gone at 3.3 s, Cancel enabled during read: False
+[08:43:15] - progress samples: 0.2s: Reading both databases… 0% Reading source: tables and columns… 0 of 17 steps | 0.6s: Reading both databases… 0% Reading source: tables and columns… 0 of 17 steps | 1s: Reading both databases… 6% Reading source: indexes… 1 of 17 steps | 1.4s: Reading both databases… 18% Reading source: keys and constraints… 3 of 17 steps | 1.7s: Reading both databases… 24% Reading source: views, procedures and functions… 4 of 17 steps | 2.1s: Reading both databases… 41% Reading source: permissions… 7 of 17 steps
+[08:43:17] - **PASS** A: Save script is enabled once there are statements: IsEnabled=True
+[08:43:17] - A: object list rows: 4 -> dbo.Customers, Update (Table) / dbo.Orders, Update (Table) / dbo.OldTable, Add (Table) / dbo.NewTable, Remove (Table)
+[08:43:17] - **PASS** A: Compare fills the object list: rows: 4
+[08:43:17] - shot A-after-compare.png: 1000x696 colors=193 printwindow=True
+[08:43:17] inline image A-after-compare.png 55579 bytes
+[08:43:18] - **PASS** A: no exception text on the window after Compare: found: 
+[08:43:18] - A: object list rows: 4 -> dbo.Customers, Update (Table) / dbo.Orders, Update (Table) / dbo.OldTable, Add (Table) / dbo.NewTable, Remove (Table)
+[08:43:18] - **PASS** A: the object list fills after Compare: rows: 4
+[08:43:18] - **FAIL** A: the compared count matches the number of rows: status says 3, list has 4 rows ("Compared 3 objects · 3.2 s")
+[08:43:18] - **PASS** A: the list carries the expected differences: looking for NewTable and OldTable in: dbo.Customers, Update (Table) dbo.Orders, Update (Table) dbo.OldTable, Add (Table) dbo.NewTable, Remove (Table)
+[08:43:18] - **PASS** A: the list carries the changed table: looking for Customers
+[08:43:20] - A: clicked the first list row at 514,235
+[08:43:21] - **FAIL** A: Definitions shows DDL for the selected object: longest definition text: 0 chars, starts: 
+[08:43:21] - shot A-definitions.png: 1000x696 colors=190 printwindow=True
+[08:43:21] inline image A-definitions.png 56353 bytes
+[08:43:22] - **FAIL** A: Script tab produces a script: script text: 0 chars, starts: 
+[08:43:22] - shot A-script-tab.png: 1000x696 colors=158 printwindow=True
+[08:43:22] inline image A-script-tab.png 54225 bytes
+[08:43:22] - **PASS** A: search box is present: 
+[08:43:24] - **PASS** A: search by name filters the list: rows now: 1 of 4 -> dbo.Customers, Update (Table)
+[08:43:26] - **PASS** A: a search with no match empties the list: rows: 0
+[08:43:28] - **PASS** A: search by type filters the list: rows for "table": 4
+[08:43:29] - **PASS** A: the list has group tick boxes: check boxes: 4
+[08:43:30] - **PASS** A: a group tick toggles: before On after Off
+[08:43:31] - **PASS** A: the group tick toggles back: now On
+[08:43:32] - **PASS** A: Ctrl+F focuses the search box: focused id: ObjectSearchBox
+[08:43:34] - **PASS** A: the splitter can be dragged: top before 445 after 395
+[08:43:34] - **PASS** A: Save script is present: 
+[08:43:37] - **PASS** A: Save script opens a save dialog: dialog: Save sync script
+[08:43:37] - shot A-save-dialog.png: 625x480 colors=70 printwindow=True
+[08:43:37] inline image A-save-dialog.png 23434 bytes
+[08:43:41] - **PASS** A: the script is written to disk: file: D:\a\ics-sql-compare\ics-sql-compare\artifacts\saved-script.sql
+[08:43:41] - A: saved script size 1903 bytes
+[08:43:41] - **FAIL** A: the script header version matches the build: header says "1.0", build is 3.0.3
+[08:43:41] - **FAIL** A: the statement numbers are contiguous from 1: header declares 9, numbers found: 1,2,4,5,6,7,8,9,10
+[08:43:41] <details><summary>A: saved script text</summary>
+[08:43:41] ```sql
+[08:43:41] -- ============================================================
 -- ICS SQL COMPARE 1.0 - sync script
--- Source  : runnervmadfh8\LOCALDB#8D7400E8 / CompareA
--- Target  : runnervmadfh8\LOCALDB#8D7400E8 / CompareB
--- Created : 2026-12-11 08:38:05 UTC
+-- Source  : runnervm97w80\LOCALDB#B6298856 / CompareA
+-- Target  : runnervm97w80\LOCALDB#B6298856 / CompareB
+-- Created : 2026-12-11 08:43:39 UTC
 -- Statements: 9 (3 destructive, 0 manual)
 -- Review every line before running. DROP statements destroy data.
 -- ============================================================
@@ -81,18 +89,18 @@ GO
 BEGIN TRANSACTION;
 GO
 
--- [1] drop constraint PK__Customer__3214EC070DC0AD29 on dbo.Customers   (DESTRUCTIVE)
-ALTER TABLE [dbo].[Customers] DROP CONSTRAINT [PK__Customer__3214EC070DC0AD29];
+-- [1] drop constraint PK__Customer__3214EC07AA9C672A on dbo.Customers   (DESTRUCTIVE)
+ALTER TABLE [dbo].[Customers] DROP CONSTRAINT [PK__Customer__3214EC07AA9C672A];
 GO
 
--- [2] drop constraint PK__Orders__3214EC078006872B on dbo.Orders   (DESTRUCTIVE)
-ALTER TABLE [dbo].[Orders] DROP CONSTRAINT [PK__Orders__3214EC078006872B];
+-- [2] drop constraint PK__Orders__3214EC070B9AF3BE on dbo.Orders   (DESTRUCTIVE)
+ALTER TABLE [dbo].[Orders] DROP CONSTRAINT [PK__Orders__3214EC070B9AF3BE];
 GO
 
 -- [4] create table dbo.OldTable
 CREATE TABLE [dbo].[OldTable] (
     [Id] int NOT NULL,
-    CONSTRAINT [PK__OldTable__3214EC07A3EEA9C7] PRIMARY KEY CLUSTERED ([Id] ASC)
+    CONSTRAINT [PK__OldTable__3214EC078F451F4E] PRIMARY KEY CLUSTERED ([Id] ASC)
 );
 GO
 
@@ -112,122 +120,122 @@ GO
 ALTER TABLE [dbo].[Orders] ADD [Total] money NOT NULL;
 GO
 
--- [9] add primary key PK__Customer__3214EC07F730EFD0 on dbo.Customers
-ALTER TABLE [dbo].[Customers] ADD CONSTRAINT [PK__Customer__3214EC07F730EFD0] PRIMARY KEY CLUSTERED ([Id] ASC);
+-- [9] add primary key PK__Customer__3214EC07A937F633 on dbo.Customers
+ALTER TABLE [dbo].[Customers] ADD CONSTRAINT [PK__Customer__3214EC07A937F633] PRIMARY KEY CLUSTERED ([Id] ASC);
 GO
 
--- [10] add primary key PK__Orders__3214EC07106FFB4F on dbo.Orders
-ALTER TABLE [dbo].[Orders] ADD CONSTRAINT [PK__Orders__3214EC07106FFB4F] PRIMARY KEY CLUSTERED ([Id] ASC);
+-- [10] add primary key PK__Orders__3214EC077BA18ACE on dbo.Orders
+ALTER TABLE [dbo].[Orders] ADD CONSTRAINT [PK__Orders__3214EC077BA18ACE] PRIMARY KEY CLUSTERED ([Id] ASC);
 GO
 COMMIT TRANSACTION;
 GO
 
-[08:38:07] ```
-[08:38:07] </details>
-[08:38:08] <details><summary>tree: A: main window after compare (75)</summary>
-[08:38:08] ```
-[08:38:08] ControlType.Window | id="" | name="" | enabled=True | off=False
-[08:38:08] ControlType.ToolTip | id="" | name="Drag to give the list or the lower pane more room" | enabled=True | off=False
-[08:38:08] ControlType.Text | id="" | name="Drag to give the list or the lower pane more room" | enabled=True | off=False
-[08:38:08] ControlType.Text | id="" | name="ICS" | enabled=True | off=False
-[08:38:08] ControlType.Text | id="" | name="ICS SQL COMPARE 3.0.3" | enabled=True | off=False
-[08:38:08] ControlType.Button | id="SourcePill" | name="Source database" | enabled=True | off=False
-[08:38:08] ControlType.Text | id="" | name="CompareA" | enabled=True | off=False
-[08:38:08] ControlType.Text | id="" | name="(localdb)\MSSQLLocalDB · Windows login" | enabled=True | off=False
-[08:38:08] ControlType.Text | id="" | name="?" | enabled=True | off=False
-[08:38:08] ControlType.Text | id="" | name="?" | enabled=True | off=False
-[08:38:08] ControlType.Button | id="TargetPill" | name="Target database" | enabled=True | off=False
-[08:38:08] ControlType.Text | id="" | name="CompareB" | enabled=True | off=False
-[08:38:08] ControlType.Text | id="" | name="(localdb)\MSSQLLocalDB · Windows login" | enabled=True | off=False
-[08:38:08] ControlType.Text | id="" | name="?" | enabled=True | off=False
-[08:38:08] ControlType.Button | id="SwapSides" | name="Swap source and target" | enabled=True | off=False
-[08:38:08] ControlType.Text | id="" | name="?" | enabled=True | off=False
-[08:38:08] ControlType.Button | id="Compare" | name="Compare" | enabled=True | off=False
-[08:38:08] ControlType.Text | id="" | name="Compare" | enabled=True | off=False
-[08:38:08] ControlType.Button | id="ToggleTheme" | name="Switch between the light and dark theme" | enabled=True | off=False
-[08:38:08] ControlType.Button | id="MoreMenu" | name="More: recent pairs, snapshots, history" | enabled=True | off=False
-[08:38:08] ControlType.Text | id="" | name="…" | enabled=True | off=False
-[08:38:08] ControlType.Edit | id="ObjectSearchBox" | name="" | enabled=True | off=False
-[08:38:08] ControlType.Text | id="" | name="Search by name or type" | enabled=True | off=False
-[08:38:08] ControlType.Text | id="" | name="Script saved to D:\a\ics-sql-compare\ics-sql-compare\artifacts\saved-script.sql" | enabled=True | off=False
-[08:38:08] ControlType.Text | id="" | name="TYPE" | enabled=True | off=False
-[08:38:08] ControlType.Text | id="" | name="NAME" | enabled=True | off=False
-[08:38:08] ControlType.Text | id="" | name="CHANGE" | enabled=True | off=False
-[08:38:08] ControlType.Text | id="" | name="WHAT" | enabled=True | off=False
-[08:38:08] ControlType.List | id="" | name="" | enabled=True | off=False
-[08:38:08] ControlType.Group | id="" | name="Different" | enabled=True | off=False
-[08:38:08] ControlType.ListItem | id="" | name="dbo.Customers, Update (Table)" | enabled=True | off=False
-[08:38:08] ControlType.CheckBox | id="TickObject" | name="dbo.Customers" | enabled=True | off=False
-[08:38:08] ControlType.Text | id="" | name="Table" | enabled=True | off=False
-[08:38:08] ControlType.Text | id="" | name="dbo.Customers" | enabled=True | off=False
-[08:38:08] ControlType.Text | id="" | name="Update" | enabled=True | off=False
-[08:38:08] ControlType.Text | id="" | name="3 columns · 2 indexs" | enabled=True | off=False
-[08:38:08] ControlType.ListItem | id="" | name="dbo.Orders, Update (Table)" | enabled=True | off=False
-[08:38:08] ControlType.CheckBox | id="TickObject" | name="dbo.Orders" | enabled=True | off=False
-[08:38:08] ControlType.Text | id="" | name="Table" | enabled=True | off=False
-[08:38:08] ControlType.Text | id="" | name="dbo.Orders" | enabled=True | off=False
-[08:38:08] ControlType.Text | id="" | name="Update" | enabled=True | off=False
-[08:38:08] ControlType.Text | id="" | name="1 column · 2 indexs" | enabled=True | off=False
-[08:38:08] ControlType.Group | id="" | name="Only in source" | enabled=True | off=False
-[08:38:08] ControlType.ListItem | id="" | name="dbo.OldTable, Add (Table)" | enabled=True | off=False
-[08:38:08] ControlType.CheckBox | id="TickObject" | name="dbo.OldTable" | enabled=True | off=False
-[08:38:08] ControlType.Text | id="" | name="Table" | enabled=True | off=False
-[08:38:08] ControlType.Text | id="" | name="dbo.OldTable" | enabled=True | off=False
-[08:38:08] ControlType.Text | id="" | name="Add" | enabled=True | off=False
-[08:38:08] ControlType.Text | id="" | name="created on the target" | enabled=True | off=False
-[08:38:08] ControlType.Group | id="" | name="Only in target" | enabled=True | off=False
-[08:38:08] ControlType.ListItem | id="" | name="dbo.NewTable, Remove (Table)" | enabled=True | off=False
-[08:38:08] ControlType.CheckBox | id="TickObject" | name="dbo.NewTable" | enabled=True | off=False
-[08:38:08] ControlType.Text | id="" | name="Table" | enabled=True | off=False
-[08:38:08] ControlType.Text | id="" | name="dbo.NewTable" | enabled=True | off=False
-[08:38:08] ControlType.Text | id="" | name="Remove" | enabled=True | off=False
-[08:38:08] ControlType.Text | id="" | name="dropped from the target" | enabled=True | off=False
-[08:38:08] ControlType.Thumb | id="" | name="" | enabled=True | off=False
-[08:38:08] ControlType.RadioButton | id="DefinitionsTab" | name="Definitions" | enabled=True | off=False
-[08:38:08] ControlType.Text | id="" | name="Definitions" | enabled=True | off=False
-[08:38:08] ControlType.RadioButton | id="ScriptTab" | name="Script" | enabled=True | off=False
-[08:38:08] ControlType.Text | id="" | name="Script" | enabled=True | off=False
-[08:38:08] ControlType.Text | id="" | name="" | enabled=True | off=False
-[08:38:08] ControlType.Text | id="" | name="SOURCE" | enabled=True | off=False
-[08:38:08] ControlType.Text | id="" | name="runnervmadfh8\LOCALDB#8D7400E8 / CompareA" | enabled=True | off=False
-[08:38:08] ControlType.Document | id="" | name="" | enabled=True | off=False
-[08:38:08] ControlType.Text | id="" | name="TARGET" | enabled=True | off=False
-[08:38:08] ControlType.Text | id="" | name="runnervmadfh8\LOCALDB#8D7400E8 / CompareB" | enabled=True | off=False
-[08:38:08] ControlType.Document | id="" | name="" | enabled=True | off=False
-[08:38:08] ControlType.Text | id="" | name="Select an object in the list to see its definition on both sides." | enabled=True | off=False
-[08:38:08] ControlType.Text | id="" | name="3 of 4 selected" | enabled=True | off=False
-[08:38:08] ControlType.Text | id="" | name="1 removal from the target starts unticked. Nothing has been run." | enabled=True | off=False
-[08:38:08] ControlType.Button | id="RunOnTarget" | name="Run on target" | enabled=True | off=False
-[08:38:08] ControlType.Text | id="" | name="Run on target…" | enabled=True | off=False
-[08:38:08] ControlType.Button | id="SaveScript" | name="Save script" | enabled=True | off=False
-[08:38:08] ControlType.Text | id="" | name="Save script" | enabled=True | off=False
-[08:38:08] ```
-[08:38:08] </details>
-[08:38:11] - **PASS** A: the app closes cleanly with Alt+F4: exited=True
-[08:38:11] ### file after the manual pick: last-comparison.json (9623 bytes)
-[08:38:11] ```
-[08:38:11] {"FormatVersion":1,"ProductVersion":"3.0.3","ComparedAtUtc":"2026-12-11T08:37:42.5333993Z","SourceLabel":"runnervmadfh8\\LOCALDB#8D7400E8 / CompareA","TargetLabel":"runnervmadfh8\\LOCALDB#8D7400E8 / CompareB","Scope":{"Tables":true,"Views":true,"Procedures":true,"Functions":true,"Indexes":true,"Sequences":true,"Synonyms":true,"Permissions":true,"IsEmpty":false,"NeedsTableStructure":true,"NeedsProgrammableObjects":true},"Options":{"Scope":{"Tables":true,"Views":true,"Procedures":true,"Functions":true,"Indexes":true,"Sequences":true,"Synonyms":true,"Permissions":true,"IsEmpty":false,"NeedsTableStructure":true,"NeedsProgrammableObjects":true},"IgnoreWhitespace":true,"IgnoreCaseInDefinitions":true,"IgnoreColumnOrder":true,"IgnoreCollation":true,"DetectRenames":true,"CompareIndexes":true,"CompareForeignKeys":true,"CompareCheckConstraints":true,"CompareDefaults":true,"IncludeIdentical":true},"Source":{"ServerName":"runnervmadfh8\\LOCALDB#8D7400E8","DatabaseName":"CompareA","ProductVersion":"17.0.4025.3","CapturedAtUtc":"2026-12-11T08:37:40.3056759Z","Tables":[{"Schema":"dbo","Name":"Customers","Columns":[{"Name":"Id","Ordinal":1,"TypeName":"int","MaxLength":4,"Precision":10,"Scale":0,"IsNullable":false,"IsIdentity":false,"IsComputed":false,"TypeDisplay":"int","HasDefault":false},{"Name":"Name","Ordinal":2,"TypeName":"nvarchar","MaxLength":100,"Precision":0,"Scale":0,"IsNullable":false,"IsIdentity":false,"IsComputed":false,"CollationName":"SQL_Latin1_General_CP1_CI_AS","TypeDisplay":"nvarchar(50)","HasDefault":false},{"Name":"City","Ordinal":3,"TypeName":"nvarchar","MaxLength":60,"Precision":0,"Scale":0,"IsNullable":true,"IsIdentity":false,"IsComputed":false,"CollationName":"SQL_Latin1_General_CP1_CI_AS","TypeDisplay":"nvarchar(30)","HasDefault":false}],"Indexes":[{"Name":"PK__Customer__3214EC07F730EFD0","IsUnique":true,"IsPrimaryKey":true,"IsUniqueConstraint":false,"TypeDescription":"CLUSTERED","KeyColumns":[{"Name":"Id","Descending":false}],"IncludedColumns":[],"HasFilter":false,"IsDisabled":false,"KeySignature":"Id ASC","IncludedSignature":"","IsConstraintBacked":true}],"ForeignKeys":[],"CheckConstraints":[],"Key":{"Kind":"Table","Schema":"dbo","Name":"Customers","FullName":"dbo.Customers"},"FullName":"dbo.Customers"},{"Schema":"dbo","Name":"OldTable","Columns":[{"Name":"Id","Ordinal":1,"TypeName":"int","MaxLength":4,"Precision":10,"Scale":0,"IsNullable":false,"IsIdentity":false,"IsComputed":false,"TypeDisplay":"int","HasDefault":false}],"Indexes":[{"Name":"PK__OldTable__3214EC07A3EEA9C7","IsUnique":true,"IsPrimaryKey":true,"IsUniqueConstraint":false,"TypeDescription":"CLUSTERED","KeyColumns":[{"Name":"Id","Descending":false}],"IncludedColumns":[],"HasFilter":false,"IsDisabled":false,"KeySignature":"Id ASC","IncludedSignature":"","IsConstraintBacked":true}],"ForeignKeys":[],"CheckConstraints":[],"Key":{"Kind":"Table","Schema":"dbo","Name":"OldTable","FullName":"dbo.OldTable"},"FullName":"dbo.OldTable"},{"Schema":"dbo","Name":"Orders","Columns":[{"Name":"Id","Ordinal":1,"TypeName":"int","MaxLength":4,"Precision":10,"Scale":0,"IsNullable":false,"IsIdentity":false,"IsComputed":false,"TypeDisplay":"int","HasDefault":false},{"Name":"CustomerId","Ordinal":2,"TypeName":"int","MaxLength":4,"Precision":10,"Scale":0,"IsNullable":false,"IsIdentity":false,"IsComputed":false,"TypeDisplay":"int","HasDefault":false},{"Name":"Total","Ordinal":3,"TypeName":"money","MaxLength":8,"Precision":19,"Scale":4,"IsNullable":false,"IsIdentity":false,"IsComputed":false,"TypeDisplay":"money","HasDefault":false}],"Indexes":[{"Name":"PK__Orders__3214EC07106FFB4F","IsUnique":true,"IsPrimaryKey":true,"IsUniqueConstraint":false,"TypeDescription":"CLUSTERED","KeyColumns":[{"Name":"Id","Descending":false}],"IncludedColumns":[],"HasFilter":false,"IsDisabled":false,"KeySignature":"Id ASC","IncludedSignature":"","IsConstraintBacked":true}],"ForeignKeys":[],"CheckConstraints":[],"Key":{"Kind":"Table","Schema":"dbo","Name":"Orders","FullName":"dbo.Orders"},"FullName":"dbo.Orders"}],"ProgrammableObjects":[],"Sequences":[],"Synonyms":[],"Permissions":[],"SkippedTypes":[],"DisplayName":"runnervmadfh8\\LOCALDB#8D7400E8 / CompareA"},"Target":{"ServerName":"runnervmadfh8\\LOCALDB#8D7400E8","DatabaseName":"CompareB","ProductVersion":"17.0.4025.3","CapturedAtUtc":"2026-12-11T08:37:41.5671956Z","Tables":[{"Schema":"dbo","Name":"Customers","Columns":[{"Name":"Id","Ordinal":1,"TypeName":"int","MaxLength":4,"Precision":10,"Scale":0,"IsNullable":false,"IsIdentity":false,"IsComputed":false,"TypeDisplay":"int","HasDefault":false},{"Name":"Name","Ordinal":2,"TypeName":"nvarchar","MaxLength":160,"Precision":0,"Scale":0,"IsNullable":false,"IsIdentity":false,"IsComputed":false,"CollationName":"SQL_Latin1_General_CP1_CI_AS","TypeDisplay":"nvarchar(80)","HasDefault":false},{"Name":"Email","Ordinal":3,"TypeName":"nvarchar","MaxLength":200,"Precision":0,"Scale":0,"IsNullable":true,"IsIdentity":false,"IsComputed":false,"CollationName":"SQL_Latin1_General_CP1_CI_AS","TypeDisplay":"nvarchar(100)","HasDefault":false}],"Indexes":[{"Name":"PK__Customer__3214EC070DC0AD29","IsUnique":true,"IsPrimaryKey":true,"IsUniqueConstraint":false,"TypeDescription":"CLUSTERED","KeyColumns":[{"Name":"Id","Descending":false}],"IncludedColumns":[],"HasFilter":false,"IsDisabled":false,"KeySignature":"Id ASC","IncludedSignature":"","IsConstraintBacked":true}],"ForeignKeys":[],"CheckConstraints":[],"Key":{"Kind":"Table","Schema":"dbo","Name":"Customers","FullName":"dbo.Customers"},"FullName":"dbo.Customers"},{"Schema":"dbo","Name":"NewTable","Columns":[{"Name":"Id","Ordinal":1,"TypeName":"int","MaxLength":4,"Precision":10,"Scale":0,"IsNullable":false,"IsIdentity":false,"IsComputed":false,"TypeDisplay":"int","HasDefault":false},{"Name":"Note","Ordinal":2,"TypeName":"nvarchar","MaxLength":400,"Precision":0,"Scale":0,"IsNullable":true,"IsIdentity":false,"IsComputed":false,"CollationName":"SQL_Latin1_General_CP1_CI_AS","TypeDisplay":"nvarchar(200)","HasDefault":false}],"Indexes":[{"Name":"PK__NewTable__3214EC076FECB4B2","IsUnique":true,"IsPrimaryKey":true,"IsUniqueConstraint":false,"TypeDescription":"CLUSTERED","KeyColumns":[{"Name":"Id","Descending":false}],"IncludedColumns":[],"HasFilter":false,"IsDisabled":false,"KeySignature":"Id ASC","IncludedSignature":"","IsConstraintBacked":true}],"ForeignKeys":[],"CheckConstraints":[],"Key":{"Kind":"Table","Schema":"dbo","Name":"NewTable","FullName":"dbo.NewTable"},"FullName":"dbo.NewTable"},{"Schema":"dbo","Name":"Orders","Columns":[{"Name":"Id","Ordinal":1,"TypeName":"int","MaxLength":4,"Precision":10,"Scale":0,"IsNullable":false,"IsIdentity":false,"IsComputed":false,"TypeDisplay":"int","HasDefault":false},{"Name":"CustomerId","Ordinal":2,"TypeName":"int","MaxLength":4,"Precision":10,"Scale":0,"IsNullable":false,"IsIdentity":false,"IsComputed":false,"TypeDisplay":"int","HasDefault":false}],"Indexes":[{"Name":"PK__Orders__3214EC078006872B","IsUnique":true,"IsPrimaryKey":true,"IsUniqueConstraint":false,"TypeDescription":"CLUSTERED","KeyColumns":[{"Name":"Id","Descending":false}],"IncludedColumns":[],"HasFilter":false,"IsDisabled":false,"KeySignature":"Id ASC","IncludedSignature":"","IsConstraintBacked":true}],"ForeignKeys":[],"CheckConstraints":[],"Key":{"Kind":"Table","Schema":"dbo","Name":"Orders","FullName":"dbo.Orders"},"FullName":"dbo.Orders"}],"ProgrammableObjects":[],"Sequences":[],"Synonyms":[],"Permissions":[],"SkippedTypes":[],"DisplayName":"runnervmadfh8\\LOCALDB#8D7400E8 / CompareB"},"Differences":[{"ObjectKind":"Table","SchemaName":"dbo","ObjectName":"Customers","ObjectTypeLabel":"Table","Kind":"Modified","Details":[{"Type":"Modify","Scope":"Column","Name":"Name","Property":"Type","SourceValue":"nvarchar(50)","TargetValue":"nvarchar(80)","RequiresManualIntervention":false},{"Type":"Add","Scope":"Column","Name":"City","SourceValue":"nvarchar(30) NULL","RequiresManualIntervention":false,"Note":"column exists only in source"},{"Type":"Remove","Scope":"Column","Name":"Email","TargetValue":"nvarchar(100) NULL","RequiresManualIntervention":false,"Note":"column exists only in target"},{"Type":"Add","Scope":"Index","Name":"PK__Customer__3214EC07F730EFD0","SourceValue":"CLUSTERED UNIQUE (Id ASC)","RequiresManualIntervention":false,"Note":"constraint missing in target"},{"Type":"Remove","Scope":"Index","Name":"PK__Customer__3214EC070DC0AD29","TargetValue":"CLUSTERED UNIQUE (Id ASC)","RequiresManualIntervention":false,"Note":"constraint exists only in target"}]},{"ObjectKind":"Table","SchemaName":"dbo","ObjectName":"OldTable","ObjectTypeLabel":"Table","Kind":"SourceOnly","Details":[{"Type":"Add","Scope":"Object","Name":"dbo.OldTable","RequiresManualIntervention":false,"Note":"object exists only in source"}]},{"ObjectKind":"Table","SchemaName":"dbo","ObjectName":"Orders","ObjectTypeLabel":"Table","Kind":"Modified","Details":[{"Type":"Add","Scope":"Column","Name":"Total","SourceValue":"money NOT NULL","RequiresManualIntervention":false,"Note":"column exists only in source"},{"Type":"Add","Scope":"Index","Name":"PK__Orders__3214EC07106FFB4F","SourceValue":"CLUSTERED UNIQUE (Id ASC)","RequiresManualIntervention":false,"Note":"constraint missing in target"},{"Type":"Remove","Scope":"Index","Name":"PK__Orders__3214EC078006872B","TargetValue":"CLUSTERED UNIQUE (Id ASC)","RequiresManualIntervention":false,"Note":"constraint exists only in target"}]},{"ObjectKind":"Table","SchemaName":"dbo","ObjectName":"NewTable","ObjectTypeLabel":"Table","Kind":"TargetOnly","Details":[{"Type":"Remove","Scope":"Object","Name":"dbo.NewTable","RequiresManualIntervention":false,"Note":"object exists only in target"}]}]}
-[08:38:11] ```
-[08:38:11] ### file after the manual pick: projects.json (709 bytes)
-[08:38:11] ```
-[08:38:11] {
+[08:43:41] ```
+[08:43:41] </details>
+[08:43:41] <details><summary>tree: A: main window after compare (75)</summary>
+[08:43:41] ```
+[08:43:41] ControlType.Window | id="" | name="" | enabled=True | off=False
+[08:43:41] ControlType.ToolTip | id="" | name="Drag to give the list or the lower pane more room" | enabled=True | off=False
+[08:43:41] ControlType.Text | id="" | name="Drag to give the list or the lower pane more room" | enabled=True | off=False
+[08:43:41] ControlType.Text | id="" | name="ICS" | enabled=True | off=False
+[08:43:41] ControlType.Text | id="" | name="ICS SQL COMPARE 3.0.3" | enabled=True | off=False
+[08:43:41] ControlType.Button | id="SourcePill" | name="Source database" | enabled=True | off=False
+[08:43:41] ControlType.Text | id="" | name="CompareA" | enabled=True | off=False
+[08:43:41] ControlType.Text | id="" | name="(localdb)\MSSQLLocalDB · Windows login" | enabled=True | off=False
+[08:43:41] ControlType.Text | id="" | name="?" | enabled=True | off=False
+[08:43:41] ControlType.Text | id="" | name="?" | enabled=True | off=False
+[08:43:41] ControlType.Button | id="TargetPill" | name="Target database" | enabled=True | off=False
+[08:43:41] ControlType.Text | id="" | name="CompareB" | enabled=True | off=False
+[08:43:42] ControlType.Text | id="" | name="(localdb)\MSSQLLocalDB · Windows login" | enabled=True | off=False
+[08:43:42] ControlType.Text | id="" | name="?" | enabled=True | off=False
+[08:43:42] ControlType.Button | id="SwapSides" | name="Swap source and target" | enabled=True | off=False
+[08:43:42] ControlType.Text | id="" | name="?" | enabled=True | off=False
+[08:43:42] ControlType.Button | id="Compare" | name="Compare" | enabled=True | off=False
+[08:43:42] ControlType.Text | id="" | name="Compare" | enabled=True | off=False
+[08:43:42] ControlType.Button | id="ToggleTheme" | name="Switch between the light and dark theme" | enabled=True | off=False
+[08:43:42] ControlType.Button | id="MoreMenu" | name="More: recent pairs, snapshots, history" | enabled=True | off=False
+[08:43:42] ControlType.Text | id="" | name="…" | enabled=True | off=False
+[08:43:42] ControlType.Edit | id="ObjectSearchBox" | name="" | enabled=True | off=False
+[08:43:42] ControlType.Text | id="" | name="Search by name or type" | enabled=True | off=False
+[08:43:42] ControlType.Text | id="" | name="Script saved to D:\a\ics-sql-compare\ics-sql-compare\artifacts\saved-script.sql" | enabled=True | off=False
+[08:43:42] ControlType.Text | id="" | name="TYPE" | enabled=True | off=False
+[08:43:42] ControlType.Text | id="" | name="NAME" | enabled=True | off=False
+[08:43:42] ControlType.Text | id="" | name="CHANGE" | enabled=True | off=False
+[08:43:42] ControlType.Text | id="" | name="WHAT" | enabled=True | off=False
+[08:43:42] ControlType.List | id="" | name="" | enabled=True | off=False
+[08:43:42] ControlType.Group | id="" | name="Different" | enabled=True | off=False
+[08:43:42] ControlType.ListItem | id="" | name="dbo.Customers, Update (Table)" | enabled=True | off=False
+[08:43:42] ControlType.CheckBox | id="TickObject" | name="dbo.Customers" | enabled=True | off=False
+[08:43:42] ControlType.Text | id="" | name="Table" | enabled=True | off=False
+[08:43:42] ControlType.Text | id="" | name="dbo.Customers" | enabled=True | off=False
+[08:43:42] ControlType.Text | id="" | name="Update" | enabled=True | off=False
+[08:43:42] ControlType.Text | id="" | name="3 columns · 2 indexs" | enabled=True | off=False
+[08:43:42] ControlType.ListItem | id="" | name="dbo.Orders, Update (Table)" | enabled=True | off=False
+[08:43:42] ControlType.CheckBox | id="TickObject" | name="dbo.Orders" | enabled=True | off=False
+[08:43:42] ControlType.Text | id="" | name="Table" | enabled=True | off=False
+[08:43:42] ControlType.Text | id="" | name="dbo.Orders" | enabled=True | off=False
+[08:43:42] ControlType.Text | id="" | name="Update" | enabled=True | off=False
+[08:43:42] ControlType.Text | id="" | name="1 column · 2 indexs" | enabled=True | off=False
+[08:43:42] ControlType.Group | id="" | name="Only in source" | enabled=True | off=False
+[08:43:42] ControlType.ListItem | id="" | name="dbo.OldTable, Add (Table)" | enabled=True | off=False
+[08:43:42] ControlType.CheckBox | id="TickObject" | name="dbo.OldTable" | enabled=True | off=False
+[08:43:42] ControlType.Text | id="" | name="Table" | enabled=True | off=False
+[08:43:42] ControlType.Text | id="" | name="dbo.OldTable" | enabled=True | off=False
+[08:43:42] ControlType.Text | id="" | name="Add" | enabled=True | off=False
+[08:43:42] ControlType.Text | id="" | name="created on the target" | enabled=True | off=False
+[08:43:42] ControlType.Group | id="" | name="Only in target" | enabled=True | off=False
+[08:43:42] ControlType.ListItem | id="" | name="dbo.NewTable, Remove (Table)" | enabled=True | off=False
+[08:43:42] ControlType.CheckBox | id="TickObject" | name="dbo.NewTable" | enabled=True | off=False
+[08:43:42] ControlType.Text | id="" | name="Table" | enabled=True | off=False
+[08:43:42] ControlType.Text | id="" | name="dbo.NewTable" | enabled=True | off=False
+[08:43:42] ControlType.Text | id="" | name="Remove" | enabled=True | off=False
+[08:43:42] ControlType.Text | id="" | name="dropped from the target" | enabled=True | off=False
+[08:43:42] ControlType.Thumb | id="" | name="" | enabled=True | off=False
+[08:43:42] ControlType.RadioButton | id="DefinitionsTab" | name="Definitions" | enabled=True | off=False
+[08:43:42] ControlType.Text | id="" | name="Definitions" | enabled=True | off=False
+[08:43:42] ControlType.RadioButton | id="ScriptTab" | name="Script" | enabled=True | off=False
+[08:43:42] ControlType.Text | id="" | name="Script" | enabled=True | off=False
+[08:43:42] ControlType.Text | id="" | name="" | enabled=True | off=False
+[08:43:42] ControlType.Text | id="" | name="SOURCE" | enabled=True | off=False
+[08:43:42] ControlType.Text | id="" | name="runnervm97w80\LOCALDB#B6298856 / CompareA" | enabled=True | off=False
+[08:43:42] ControlType.Document | id="" | name="" | enabled=True | off=False
+[08:43:42] ControlType.Text | id="" | name="TARGET" | enabled=True | off=False
+[08:43:42] ControlType.Text | id="" | name="runnervm97w80\LOCALDB#B6298856 / CompareB" | enabled=True | off=False
+[08:43:42] ControlType.Document | id="" | name="" | enabled=True | off=False
+[08:43:42] ControlType.Text | id="" | name="Select an object in the list to see its definition on both sides." | enabled=True | off=False
+[08:43:42] ControlType.Text | id="" | name="3 of 4 selected" | enabled=True | off=False
+[08:43:42] ControlType.Text | id="" | name="1 removal from the target starts unticked. Nothing has been run." | enabled=True | off=False
+[08:43:42] ControlType.Button | id="RunOnTarget" | name="Run on target" | enabled=True | off=False
+[08:43:42] ControlType.Text | id="" | name="Run on target…" | enabled=True | off=False
+[08:43:42] ControlType.Button | id="SaveScript" | name="Save script" | enabled=True | off=False
+[08:43:42] ControlType.Text | id="" | name="Save script" | enabled=True | off=False
+[08:43:42] ```
+[08:43:42] </details>
+[08:43:45] - **PASS** A: the app closes cleanly with Alt+F4: exited=True
+[08:43:45] ### file after the manual pick: last-comparison.json (9623 bytes)
+[08:43:45] ```
+[08:43:45] {"FormatVersion":1,"ProductVersion":"3.0.3","ComparedAtUtc":"2026-12-11T08:43:15.2586322Z","SourceLabel":"runnervm97w80\\LOCALDB#B6298856 / CompareA","TargetLabel":"runnervm97w80\\LOCALDB#B6298856 / CompareB","Scope":{"Tables":true,"Views":true,"Procedures":true,"Functions":true,"Indexes":true,"Sequences":true,"Synonyms":true,"Permissions":true,"IsEmpty":false,"NeedsTableStructure":true,"NeedsProgrammableObjects":true},"Options":{"Scope":{"Tables":true,"Views":true,"Procedures":true,"Functions":true,"Indexes":true,"Sequences":true,"Synonyms":true,"Permissions":true,"IsEmpty":false,"NeedsTableStructure":true,"NeedsProgrammableObjects":true},"IgnoreWhitespace":true,"IgnoreCaseInDefinitions":true,"IgnoreColumnOrder":true,"IgnoreCollation":true,"DetectRenames":true,"CompareIndexes":true,"CompareForeignKeys":true,"CompareCheckConstraints":true,"CompareDefaults":true,"IncludeIdentical":true},"Source":{"ServerName":"runnervm97w80\\LOCALDB#B6298856","DatabaseName":"CompareA","ProductVersion":"17.0.4025.3","CapturedAtUtc":"2026-12-11T08:43:12.1097539Z","Tables":[{"Schema":"dbo","Name":"Customers","Columns":[{"Name":"Id","Ordinal":1,"TypeName":"int","MaxLength":4,"Precision":10,"Scale":0,"IsNullable":false,"IsIdentity":false,"IsComputed":false,"TypeDisplay":"int","HasDefault":false},{"Name":"Name","Ordinal":2,"TypeName":"nvarchar","MaxLength":100,"Precision":0,"Scale":0,"IsNullable":false,"IsIdentity":false,"IsComputed":false,"CollationName":"SQL_Latin1_General_CP1_CI_AS","TypeDisplay":"nvarchar(50)","HasDefault":false},{"Name":"City","Ordinal":3,"TypeName":"nvarchar","MaxLength":60,"Precision":0,"Scale":0,"IsNullable":true,"IsIdentity":false,"IsComputed":false,"CollationName":"SQL_Latin1_General_CP1_CI_AS","TypeDisplay":"nvarchar(30)","HasDefault":false}],"Indexes":[{"Name":"PK__Customer__3214EC07A937F633","IsUnique":true,"IsPrimaryKey":true,"IsUniqueConstraint":false,"TypeDescription":"CLUSTERED","KeyColumns":[{"Name":"Id","Descending":false}],"IncludedColumns":[],"HasFilter":false,"IsDisabled":false,"KeySignature":"Id ASC","IncludedSignature":"","IsConstraintBacked":true}],"ForeignKeys":[],"CheckConstraints":[],"Key":{"Kind":"Table","Schema":"dbo","Name":"Customers","FullName":"dbo.Customers"},"FullName":"dbo.Customers"},{"Schema":"dbo","Name":"OldTable","Columns":[{"Name":"Id","Ordinal":1,"TypeName":"int","MaxLength":4,"Precision":10,"Scale":0,"IsNullable":false,"IsIdentity":false,"IsComputed":false,"TypeDisplay":"int","HasDefault":false}],"Indexes":[{"Name":"PK__OldTable__3214EC078F451F4E","IsUnique":true,"IsPrimaryKey":true,"IsUniqueConstraint":false,"TypeDescription":"CLUSTERED","KeyColumns":[{"Name":"Id","Descending":false}],"IncludedColumns":[],"HasFilter":false,"IsDisabled":false,"KeySignature":"Id ASC","IncludedSignature":"","IsConstraintBacked":true}],"ForeignKeys":[],"CheckConstraints":[],"Key":{"Kind":"Table","Schema":"dbo","Name":"OldTable","FullName":"dbo.OldTable"},"FullName":"dbo.OldTable"},{"Schema":"dbo","Name":"Orders","Columns":[{"Name":"Id","Ordinal":1,"TypeName":"int","MaxLength":4,"Precision":10,"Scale":0,"IsNullable":false,"IsIdentity":false,"IsComputed":false,"TypeDisplay":"int","HasDefault":false},{"Name":"CustomerId","Ordinal":2,"TypeName":"int","MaxLength":4,"Precision":10,"Scale":0,"IsNullable":false,"IsIdentity":false,"IsComputed":false,"TypeDisplay":"int","HasDefault":false},{"Name":"Total","Ordinal":3,"TypeName":"money","MaxLength":8,"Precision":19,"Scale":4,"IsNullable":false,"IsIdentity":false,"IsComputed":false,"TypeDisplay":"money","HasDefault":false}],"Indexes":[{"Name":"PK__Orders__3214EC077BA18ACE","IsUnique":true,"IsPrimaryKey":true,"IsUniqueConstraint":false,"TypeDescription":"CLUSTERED","KeyColumns":[{"Name":"Id","Descending":false}],"IncludedColumns":[],"HasFilter":false,"IsDisabled":false,"KeySignature":"Id ASC","IncludedSignature":"","IsConstraintBacked":true}],"ForeignKeys":[],"CheckConstraints":[],"Key":{"Kind":"Table","Schema":"dbo","Name":"Orders","FullName":"dbo.Orders"},"FullName":"dbo.Orders"}],"ProgrammableObjects":[],"Sequences":[],"Synonyms":[],"Permissions":[],"SkippedTypes":[],"DisplayName":"runnervm97w80\\LOCALDB#B6298856 / CompareA"},"Target":{"ServerName":"runnervm97w80\\LOCALDB#B6298856","DatabaseName":"CompareB","ProductVersion":"17.0.4025.3","CapturedAtUtc":"2026-12-11T08:43:13.1082129Z","Tables":[{"Schema":"dbo","Name":"Customers","Columns":[{"Name":"Id","Ordinal":1,"TypeName":"int","MaxLength":4,"Precision":10,"Scale":0,"IsNullable":false,"IsIdentity":false,"IsComputed":false,"TypeDisplay":"int","HasDefault":false},{"Name":"Name","Ordinal":2,"TypeName":"nvarchar","MaxLength":160,"Precision":0,"Scale":0,"IsNullable":false,"IsIdentity":false,"IsComputed":false,"CollationName":"SQL_Latin1_General_CP1_CI_AS","TypeDisplay":"nvarchar(80)","HasDefault":false},{"Name":"Email","Ordinal":3,"TypeName":"nvarchar","MaxLength":200,"Precision":0,"Scale":0,"IsNullable":true,"IsIdentity":false,"IsComputed":false,"CollationName":"SQL_Latin1_General_CP1_CI_AS","TypeDisplay":"nvarchar(100)","HasDefault":false}],"Indexes":[{"Name":"PK__Customer__3214EC07AA9C672A","IsUnique":true,"IsPrimaryKey":true,"IsUniqueConstraint":false,"TypeDescription":"CLUSTERED","KeyColumns":[{"Name":"Id","Descending":false}],"IncludedColumns":[],"HasFilter":false,"IsDisabled":false,"KeySignature":"Id ASC","IncludedSignature":"","IsConstraintBacked":true}],"ForeignKeys":[],"CheckConstraints":[],"Key":{"Kind":"Table","Schema":"dbo","Name":"Customers","FullName":"dbo.Customers"},"FullName":"dbo.Customers"},{"Schema":"dbo","Name":"NewTable","Columns":[{"Name":"Id","Ordinal":1,"TypeName":"int","MaxLength":4,"Precision":10,"Scale":0,"IsNullable":false,"IsIdentity":false,"IsComputed":false,"TypeDisplay":"int","HasDefault":false},{"Name":"Note","Ordinal":2,"TypeName":"nvarchar","MaxLength":400,"Precision":0,"Scale":0,"IsNullable":true,"IsIdentity":false,"IsComputed":false,"CollationName":"SQL_Latin1_General_CP1_CI_AS","TypeDisplay":"nvarchar(200)","HasDefault":false}],"Indexes":[{"Name":"PK__NewTable__3214EC0735BF35B2","IsUnique":true,"IsPrimaryKey":true,"IsUniqueConstraint":false,"TypeDescription":"CLUSTERED","KeyColumns":[{"Name":"Id","Descending":false}],"IncludedColumns":[],"HasFilter":false,"IsDisabled":false,"KeySignature":"Id ASC","IncludedSignature":"","IsConstraintBacked":true}],"ForeignKeys":[],"CheckConstraints":[],"Key":{"Kind":"Table","Schema":"dbo","Name":"NewTable","FullName":"dbo.NewTable"},"FullName":"dbo.NewTable"},{"Schema":"dbo","Name":"Orders","Columns":[{"Name":"Id","Ordinal":1,"TypeName":"int","MaxLength":4,"Precision":10,"Scale":0,"IsNullable":false,"IsIdentity":false,"IsComputed":false,"TypeDisplay":"int","HasDefault":false},{"Name":"CustomerId","Ordinal":2,"TypeName":"int","MaxLength":4,"Precision":10,"Scale":0,"IsNullable":false,"IsIdentity":false,"IsComputed":false,"TypeDisplay":"int","HasDefault":false}],"Indexes":[{"Name":"PK__Orders__3214EC070B9AF3BE","IsUnique":true,"IsPrimaryKey":true,"IsUniqueConstraint":false,"TypeDescription":"CLUSTERED","KeyColumns":[{"Name":"Id","Descending":false}],"IncludedColumns":[],"HasFilter":false,"IsDisabled":false,"KeySignature":"Id ASC","IncludedSignature":"","IsConstraintBacked":true}],"ForeignKeys":[],"CheckConstraints":[],"Key":{"Kind":"Table","Schema":"dbo","Name":"Orders","FullName":"dbo.Orders"},"FullName":"dbo.Orders"}],"ProgrammableObjects":[],"Sequences":[],"Synonyms":[],"Permissions":[],"SkippedTypes":[],"DisplayName":"runnervm97w80\\LOCALDB#B6298856 / CompareB"},"Differences":[{"ObjectKind":"Table","SchemaName":"dbo","ObjectName":"Customers","ObjectTypeLabel":"Table","Kind":"Modified","Details":[{"Type":"Modify","Scope":"Column","Name":"Name","Property":"Type","SourceValue":"nvarchar(50)","TargetValue":"nvarchar(80)","RequiresManualIntervention":false},{"Type":"Add","Scope":"Column","Name":"City","SourceValue":"nvarchar(30) NULL","RequiresManualIntervention":false,"Note":"column exists only in source"},{"Type":"Remove","Scope":"Column","Name":"Email","TargetValue":"nvarchar(100) NULL","RequiresManualIntervention":false,"Note":"column exists only in target"},{"Type":"Add","Scope":"Index","Name":"PK__Customer__3214EC07A937F633","SourceValue":"CLUSTERED UNIQUE (Id ASC)","RequiresManualIntervention":false,"Note":"constraint missing in target"},{"Type":"Remove","Scope":"Index","Name":"PK__Customer__3214EC07AA9C672A","TargetValue":"CLUSTERED UNIQUE (Id ASC)","RequiresManualIntervention":false,"Note":"constraint exists only in target"}]},{"ObjectKind":"Table","SchemaName":"dbo","ObjectName":"OldTable","ObjectTypeLabel":"Table","Kind":"SourceOnly","Details":[{"Type":"Add","Scope":"Object","Name":"dbo.OldTable","RequiresManualIntervention":false,"Note":"object exists only in source"}]},{"ObjectKind":"Table","SchemaName":"dbo","ObjectName":"Orders","ObjectTypeLabel":"Table","Kind":"Modified","Details":[{"Type":"Add","Scope":"Column","Name":"Total","SourceValue":"money NOT NULL","RequiresManualIntervention":false,"Note":"column exists only in source"},{"Type":"Add","Scope":"Index","Name":"PK__Orders__3214EC077BA18ACE","SourceValue":"CLUSTERED UNIQUE (Id ASC)","RequiresManualIntervention":false,"Note":"constraint missing in target"},{"Type":"Remove","Scope":"Index","Name":"PK__Orders__3214EC070B9AF3BE","TargetValue":"CLUSTERED UNIQUE (Id ASC)","RequiresManualIntervention":false,"Note":"constraint exists only in target"}]},{"ObjectKind":"Table","SchemaName":"dbo","ObjectName":"NewTable","ObjectTypeLabel":"Table","Kind":"TargetOnly","Details":[{"Type":"Remove","Scope":"Object","Name":"dbo.NewTable","RequiresManualIntervention":false,"Note":"object exists only in target"}]}]}
+[08:43:45] ```
+[08:43:45] ### file after the manual pick: projects.json (709 bytes)
+[08:43:45] ```
+[08:43:45] {
   "FormatVersion": 1,
-  "SelectedId": "e64788fdeff94f20839ebdb94847614b",
+  "SelectedId": "41127e5ef9884dbfa2f3260a4379ba42",
   "Projects": [
     {
       "FormatVersion": 1,
-      "Id": "e64788fdeff94f20839ebdb94847614b",
+      "Id": "41127e5ef9884dbfa2f3260a4379ba42",
       "Name": "Project 1",
       "SourceConnectionString": "Data Source=(localdb)\\MSSQLLocalDB;Initial Catalog=CompareA;Integrated Security=True;Connect Timeout=15;Trust Server Certificate=True;Application Name=\u0022ICS SQL COMPARE\u0022",
       "TargetConnectionString": "Data Source=(localdb)\\MSSQLLocalDB;Initial Catalog=CompareB;Integrated Security=True;Connect Timeout=15;Trust Server Certificate=True;Application Name=\u0022ICS SQL COMPARE\u0022",
-      "LastComparedUtc": "2026-12-11T08:37:42.6083479Z"
+      "LastComparedUtc": "2026-12-11T08:43:15.3959958Z"
     }
   ]
 }
-[08:38:11] ```
-[08:38:11] ### file after the manual pick: settings.ini (508 bytes)
-[08:38:11] ```
-[08:38:11] # ICS SQL COMPARE settings
+[08:43:45] ```
+[08:43:45] ### file after the manual pick: settings.ini (508 bytes)
+[08:43:45] ```
+[08:43:45] # ICS SQL COMPARE settings
 theme=light
 accent=#38BDF8
 source=Data Source=(localdb)\\MSSQLLocalDB;Initial Catalog=CompareA;Integrated Security=True;Connect Timeout=15;Trust Server Certificate=True;Application Name="ICS SQL COMPARE"
@@ -238,149 +246,160 @@ windowmaximized=false
 recent=
 rememberpasswords=true
 
-[08:38:11] ```
-[08:38:11] ### settings written by the app after the manual pick
-[08:38:11] ```
-[08:38:11] source=Data Source=(localdb)\\MSSQLLocalDB;Initial Catalog=CompareA;Integrated Security=True;Connect Timeout=15;Trust Server Certificate=True;Application Name="ICS SQL COMPARE"
-[08:38:11] target=Data Source=(localdb)\\MSSQLLocalDB;Initial Catalog=CompareB;Integrated Security=True;Connect Timeout=15;Trust Server Certificate=True;Application Name="ICS SQL COMPARE"
-[08:38:11] ```
-[08:38:11] - **PASS** A: the picked source database is saved in the connection string: saved: source=Data Source=(localdb)\\MSSQLLocalDB;Initial Catalog=CompareA;Integrated Security=True;Connect Timeout=15;Trust Server Certificate=True;Application Name="ICS SQL COMPARE"
-[08:38:11] - **PASS** A: the picked target database is saved in the connection string: saved: target=Data Source=(localdb)\\MSSQLLocalDB;Initial Catalog=CompareB;Integrated Security=True;Connect Timeout=15;Trust Server Certificate=True;Application Name="ICS SQL COMPARE"
-[08:38:11] ## Phase B: preset connections, deep matrix
-[08:38:11] - window appeared: title "ICS SQL COMPARE" 460x190 at 100ms
-[08:38:11] - window appeared: title "ICS SQL COMPARE 3.0.3" 1000x696 at 500ms
-[08:38:15] - **PASS** B: main window opens: title: ICS SQL COMPARE 3.0.3
-[08:38:18] - **PASS** B: the preset databases show on the window: ICS | ICS SQL COMPARE 3.0.3 | CompareA | (localdb)\MSSQLLocalDB · Windows login | ? | ? | CompareB | (localdb)\MSSQLLocalDB · Windows login | ? | ?
-[08:38:19] - **PASS** B: the window is at the fitted size 1000x696: actual: 1000x696
-[08:38:19] #### header geometry at 1000x696: window 1000x696 (screen x 0..1000)
-[08:38:19] | label | id | left | right | width | offscreen |
-[08:38:19] | --- | --- | --- | --- | --- | --- |
-[08:38:19] | Source database | SourcePill | 232 | 472 | 240 | False |
-[08:38:19] | Target database | TargetPill | 522 | 762 | 240 | False |
-[08:38:19] | Swap source and target | SwapSides | 485 | 519 | 34 | False |
-[08:38:19] | Compare | Compare | 779 | 875 | 96 | False |
-[08:38:19] | Switch between the light and dark theme | ToggleTheme | 875 | 926 | 51 | False |
-[08:38:19] | More: recent pairs, snapshots, history | MoreMenu | 934 | 976 | 42 | False |
-[08:38:19] - **PASS** no header control is clipped at 1000x696: outside or offscreen:  (window x 0..1000)
-[08:38:19] - **PASS** no two header controls overlap at 1000x696: 
-[08:38:20] - shot B-main-1000x696.png: 1000x696 colors=212 printwindow=True
-[08:38:20] inline image B-main-1000x696.png 57089 bytes
-[08:38:22] - shot B-source-popover-1000x696.png: 420x288 colors=31 printwindow=True
-[08:38:22] inline image B-source-popover-1000x696.png 9868 bytes
-[08:38:23] - shot B-target-popover-1000x696.png: 420x288 colors=31 printwindow=True
-[08:38:23] inline image B-target-popover-1000x696.png 9770 bytes
-[08:38:25] <details><summary>tree: B: main window (74)</summary>
-[08:38:25] ```
-[08:38:25] ControlType.Window | id="" | name="" | enabled=True | off=False
-[08:38:25] ControlType.ToolTip | id="" | name="The database the script changes. Click to change it." | enabled=True | off=False
-[08:38:25] ControlType.Text | id="" | name="The database the script changes. Click to change it." | enabled=True | off=False
-[08:38:25] ControlType.Text | id="" | name="ICS" | enabled=True | off=False
-[08:38:25] ControlType.Text | id="" | name="ICS SQL COMPARE 3.0.3" | enabled=True | off=False
-[08:38:25] ControlType.Button | id="SourcePill" | name="Source database" | enabled=True | off=False
-[08:38:25] ControlType.Text | id="" | name="CompareA" | enabled=True | off=False
-[08:38:25] ControlType.Text | id="" | name="(localdb)\MSSQLLocalDB · Windows login" | enabled=True | off=False
-[08:38:25] ControlType.Text | id="" | name="?" | enabled=True | off=False
-[08:38:25] ControlType.Text | id="" | name="?" | enabled=True | off=False
-[08:38:25] ControlType.Button | id="TargetPill" | name="Target database" | enabled=True | off=False
-[08:38:25] ControlType.Text | id="" | name="CompareB" | enabled=True | off=False
-[08:38:25] ControlType.Text | id="" | name="(localdb)\MSSQLLocalDB · Windows login" | enabled=True | off=False
-[08:38:25] ControlType.Text | id="" | name="?" | enabled=True | off=False
-[08:38:25] ControlType.Button | id="SwapSides" | name="Swap source and target" | enabled=True | off=False
-[08:38:25] ControlType.Text | id="" | name="?" | enabled=True | off=False
-[08:38:25] ControlType.Button | id="Compare" | name="Compare" | enabled=True | off=False
-[08:38:25] ControlType.Text | id="" | name="Compare" | enabled=True | off=False
-[08:38:25] ControlType.Button | id="ToggleTheme" | name="Switch between the light and dark theme" | enabled=True | off=False
-[08:38:25] ControlType.Button | id="MoreMenu" | name="More: recent pairs, snapshots, history" | enabled=True | off=False
-[08:38:25] ControlType.Text | id="" | name="…" | enabled=True | off=False
-[08:38:25] ControlType.Edit | id="ObjectSearchBox" | name="" | enabled=True | off=False
-[08:38:25] ControlType.Text | id="" | name="Search by name or type" | enabled=True | off=False
-[08:38:25] ControlType.Text | id="" | name="Showing the comparison from 08:37. Nothing was read from either database. Press Compare to refresh it." | enabled=True | off=False
-[08:38:25] ControlType.Text | id="" | name="TYPE" | enabled=True | off=False
-[08:38:25] ControlType.Text | id="" | name="NAME" | enabled=True | off=False
-[08:38:25] ControlType.Text | id="" | name="CHANGE" | enabled=True | off=False
-[08:38:25] ControlType.Text | id="" | name="WHAT" | enabled=True | off=False
-[08:38:25] ControlType.List | id="" | name="" | enabled=True | off=False
-[08:38:25] ControlType.Group | id="" | name="Different" | enabled=True | off=False
-[08:38:25] ControlType.ListItem | id="" | name="dbo.Customers, Update (Table)" | enabled=True | off=False
-[08:38:25] ControlType.CheckBox | id="TickObject" | name="dbo.Customers" | enabled=True | off=False
-[08:38:25] ControlType.Text | id="" | name="Table" | enabled=True | off=False
-[08:38:25] ControlType.Text | id="" | name="dbo.Customers" | enabled=True | off=False
-[08:38:25] ControlType.Text | id="" | name="Update" | enabled=True | off=False
-[08:38:25] ControlType.Text | id="" | name="3 columns · 2 indexs" | enabled=True | off=False
-[08:38:25] ControlType.ListItem | id="" | name="dbo.Orders, Update (Table)" | enabled=True | off=False
-[08:38:25] ControlType.CheckBox | id="TickObject" | name="dbo.Orders" | enabled=True | off=False
-[08:38:25] ControlType.Text | id="" | name="Table" | enabled=True | off=False
-[08:38:25] ControlType.Text | id="" | name="dbo.Orders" | enabled=True | off=False
-[08:38:25] ControlType.Text | id="" | name="Update" | enabled=True | off=False
-[08:38:25] ControlType.Text | id="" | name="1 column · 2 indexs" | enabled=True | off=False
-[08:38:25] ControlType.Group | id="" | name="Only in source" | enabled=True | off=False
-[08:38:25] ControlType.ListItem | id="" | name="dbo.OldTable, Add (Table)" | enabled=True | off=False
-[08:38:25] ControlType.CheckBox | id="TickObject" | name="dbo.OldTable" | enabled=True | off=False
-[08:38:25] ControlType.Text | id="" | name="Table" | enabled=True | off=False
-[08:38:25] ControlType.Text | id="" | name="dbo.OldTable" | enabled=True | off=False
-[08:38:25] ControlType.Text | id="" | name="Add" | enabled=True | off=False
-[08:38:25] ControlType.Text | id="" | name="created on the target" | enabled=True | off=False
-[08:38:25] ControlType.Group | id="" | name="Only in target" | enabled=True | off=False
-[08:38:25] ControlType.ListItem | id="" | name="dbo.NewTable, Remove (Table)" | enabled=True | off=False
-[08:38:25] ControlType.CheckBox | id="TickObject" | name="dbo.NewTable" | enabled=True | off=False
-[08:38:25] ControlType.Text | id="" | name="Table" | enabled=True | off=False
-[08:38:25] ControlType.Text | id="" | name="dbo.NewTable" | enabled=True | off=False
-[08:38:25] ControlType.Text | id="" | name="Remove" | enabled=True | off=False
-[08:38:25] ControlType.Text | id="" | name="dropped from the target" | enabled=True | off=False
-[08:38:25] ControlType.Thumb | id="" | name="" | enabled=True | off=False
-[08:38:25] ControlType.RadioButton | id="DefinitionsTab" | name="Definitions" | enabled=True | off=False
-[08:38:25] ControlType.Text | id="" | name="Definitions" | enabled=True | off=False
-[08:38:25] ControlType.RadioButton | id="ScriptTab" | name="Script" | enabled=True | off=False
-[08:38:25] ControlType.Text | id="" | name="Script" | enabled=True | off=False
-[08:38:25] ControlType.Text | id="" | name="dbo.Customers" | enabled=True | off=False
-[08:38:25] ControlType.Text | id="" | name="SOURCE" | enabled=True | off=False
-[08:38:25] ControlType.Text | id="" | name="runnervmadfh8\LOCALDB#8D7400E8 / CompareA" | enabled=True | off=False
-[08:38:25] ControlType.Document | id="" | name="" | enabled=True | off=False
-[08:38:25] ControlType.Text | id="" | name="TARGET" | enabled=True | off=False
-[08:38:25] ControlType.Text | id="" | name="runnervmadfh8\LOCALDB#8D7400E8 / CompareB" | enabled=True | off=False
-[08:38:25] ControlType.Document | id="" | name="" | enabled=True | off=False
-[08:38:25] ControlType.Text | id="" | name="3 of 4 selected" | enabled=True | off=False
-[08:38:25] ControlType.Text | id="" | name="1 removal from the target starts unticked. Nothing has been run." | enabled=True | off=False
-[08:38:25] ControlType.Button | id="RunOnTarget" | name="Run on target" | enabled=True | off=False
-[08:38:25] ControlType.Text | id="" | name="Run on target…" | enabled=True | off=False
-[08:38:25] ControlType.Button | id="SaveScript" | name="Save script" | enabled=True | off=False
-[08:38:25] ControlType.Text | id="" | name="Save script" | enabled=True | off=False
-[08:38:25] ```
-[08:38:25] </details>
-[08:38:28] - compare dialog: seen=True, closed after 1.4 s
-[08:38:30] - B: object list rows: 4 -> dbo.Customers, Update (Table) / dbo.Orders, Update (Table) / dbo.OldTable, Add (Table) / dbo.NewTable, Remove (Table)
-[08:38:30] - **PASS** B: the object list fills after Compare: rows: 4
-[08:38:30] - **PASS** B: the list carries the expected differences: looking for NewTable and OldTable in: dbo.Customers, Update (Table) dbo.Orders, Update (Table) dbo.OldTable, Add (Table) dbo.NewTable, Remove (Table)
-[08:38:30] - **PASS** B: the list carries the changed table: looking for Customers
-[08:38:31] - B: clicked the first list row at 502,223
-[08:38:32] - **PASS** B: Definitions shows DDL for the selected object: longest definition text: 210 chars, starts: CREATE TABLE [dbo].[Customers] ( [Id] int NOT NULL, [Name] nvarchar(80) NOT NULL, [Email] nvarchar(100) N
-[08:38:32] - shot B-definitions.png: 1000x696 colors=178 printwindow=True
-[08:38:32] inline image B-definitions.png 57140 bytes
-[08:38:33] - **FAIL** B: Script tab produces a script: script text: 0 chars, starts: 
-[08:38:33] - shot B-script-tab.png: 1000x696 colors=159 printwindow=True
-[08:38:33] inline image B-script-tab.png 54798 bytes
-[08:38:34] - **PASS** B: search box is present: 
-[08:38:36] - **PASS** B: search by name filters the list: rows now: 1 of 4 -> dbo.Customers, Update (Table)
-[08:38:38] - **PASS** B: a search with no match empties the list: rows: 0
-[08:38:40] - **PASS** B: search by type filters the list: rows for "table": 4
-[08:38:41] - **PASS** B: the list has group tick boxes: check boxes: 4
-[08:38:42] - **PASS** B: a group tick toggles: before On after Off
-[08:38:42] - **PASS** B: the group tick toggles back: now On
-[08:38:43] - **PASS** B: Ctrl+F focuses the search box: focused id: ObjectSearchBox
-[08:38:45] - **PASS** B: the splitter can be dragged: top before 433 after 383
-[08:38:45] - **PASS** B: Save script is present: 
-[08:38:48] - **PASS** B: Save script opens a save dialog: dialog: Save sync script
-[08:38:48] - shot B-save-dialog.png: 625x480 colors=70 printwindow=True
-[08:38:48] inline image B-save-dialog.png 22707 bytes
-[08:38:53] - **PASS** B: the script is written to disk: file: D:\a\ics-sql-compare\ics-sql-compare\artifacts\saved-script.sql
-[08:38:53] - B: saved script size 1903 bytes
-[08:38:53] <details><summary>B: saved script text</summary>
-[08:38:53] ```sql
-[08:38:53] -- ============================================================
+[08:43:45] ```
+[08:43:45] ### settings written by the app after the manual pick
+[08:43:45] ```
+[08:43:45] source=Data Source=(localdb)\\MSSQLLocalDB;Initial Catalog=CompareA;Integrated Security=True;Connect Timeout=15;Trust Server Certificate=True;Application Name="ICS SQL COMPARE"
+[08:43:45] target=Data Source=(localdb)\\MSSQLLocalDB;Initial Catalog=CompareB;Integrated Security=True;Connect Timeout=15;Trust Server Certificate=True;Application Name="ICS SQL COMPARE"
+[08:43:45] ```
+[08:43:45] - **PASS** A: the picked source database is saved in the connection string: saved: source=Data Source=(localdb)\\MSSQLLocalDB;Initial Catalog=CompareA;Integrated Security=True;Connect Timeout=15;Trust Server Certificate=True;Application Name="ICS SQL COMPARE"
+[08:43:45] - **PASS** A: the picked target database is saved in the connection string: saved: target=Data Source=(localdb)\\MSSQLLocalDB;Initial Catalog=CompareB;Integrated Security=True;Connect Timeout=15;Trust Server Certificate=True;Application Name="ICS SQL COMPARE"
+[08:43:45] ## Phase B: preset connections, deep matrix
+[08:43:45] - window appeared: title "ICS SQL COMPARE" 460x190 at 200ms
+[08:43:45] - window appeared: title "ICS SQL COMPARE 3.0.3" 1000x696 at 500ms
+[08:43:49] - **PASS** B: main window opens: title: ICS SQL COMPARE 3.0.3
+[08:43:52] - **PASS** B: the preset databases show on the window: ICS | ICS SQL COMPARE 3.0.3 | CompareA | (localdb)\MSSQLLocalDB · Windows login | ? | ? | CompareB | (localdb)\MSSQLLocalDB · Windows login | ? | ?
+[08:43:53] - **PASS** B: the window is at the fitted size 1000x696: actual: 1000x696
+[08:43:53] #### header geometry at 1000x696: window 1000x696 (screen x 0..1000)
+[08:43:53] | label | id | left | right | width | offscreen |
+[08:43:53] | --- | --- | --- | --- | --- | --- |
+[08:43:53] | Source database | SourcePill | 232 | 472 | 240 | False |
+[08:43:53] | Target database | TargetPill | 522 | 762 | 240 | False |
+[08:43:53] | Swap source and target | SwapSides | 485 | 519 | 34 | False |
+[08:43:53] | Compare | Compare | 779 | 875 | 96 | False |
+[08:43:53] | Switch between the light and dark theme | ToggleTheme | 875 | 926 | 51 | False |
+[08:43:53] | More: recent pairs, snapshots, history | MoreMenu | 934 | 976 | 42 | False |
+[08:43:53] - **PASS** no header control is clipped at 1000x696: outside or offscreen:  (window x 0..1000)
+[08:43:53] - **PASS** no two header controls overlap at 1000x696: 
+[08:43:54] | left control | right control | gap px |
+[08:43:54] | --- | --- | --- |
+[08:43:54] | Source database (SourcePill) | Swap source and target (SwapSides) | 13 |
+[08:43:54] | Swap source and target (SwapSides) | Target database (TargetPill) | 3 |
+[08:43:54] | Target database (TargetPill) | Compare (Compare) | 17 |
+[08:43:54] | Compare (Compare) | Switch between the light and dark theme (ToggleTheme) | 0 |
+[08:43:54] | Switch between the light and dark theme (ToggleTheme) | More: recent pairs, snapshots, history (MoreMenu) | 8 |
+[08:43:54] - **FAIL** no two adjacent header controls touch or overlap: Compare->ToggleTheme 0px
+[08:43:54] - shot B-main-1000x696.png: 1000x696 colors=211 printwindow=True
+[08:43:54] inline image B-main-1000x696.png 57150 bytes
+[08:43:55] - shot B-source-popover-1000x696.png: 420x288 colors=31 printwindow=True
+[08:43:55] inline image B-source-popover-1000x696.png 9868 bytes
+[08:43:57] - shot B-target-popover-1000x696.png: 420x288 colors=31 printwindow=True
+[08:43:57] inline image B-target-popover-1000x696.png 9770 bytes
+[08:43:59] <details><summary>tree: B: main window (74)</summary>
+[08:43:59] ```
+[08:43:59] ControlType.Window | id="" | name="" | enabled=True | off=False
+[08:43:59] ControlType.ToolTip | id="" | name="The database the script changes. Click to change it." | enabled=True | off=False
+[08:43:59] ControlType.Text | id="" | name="The database the script changes. Click to change it." | enabled=True | off=False
+[08:43:59] ControlType.Text | id="" | name="ICS" | enabled=True | off=False
+[08:43:59] ControlType.Text | id="" | name="ICS SQL COMPARE 3.0.3" | enabled=True | off=False
+[08:43:59] ControlType.Button | id="SourcePill" | name="Source database" | enabled=True | off=False
+[08:43:59] ControlType.Text | id="" | name="CompareA" | enabled=True | off=False
+[08:43:59] ControlType.Text | id="" | name="(localdb)\MSSQLLocalDB · Windows login" | enabled=True | off=False
+[08:43:59] ControlType.Text | id="" | name="?" | enabled=True | off=False
+[08:43:59] ControlType.Text | id="" | name="?" | enabled=True | off=False
+[08:43:59] ControlType.Button | id="TargetPill" | name="Target database" | enabled=True | off=False
+[08:43:59] ControlType.Text | id="" | name="CompareB" | enabled=True | off=False
+[08:43:59] ControlType.Text | id="" | name="(localdb)\MSSQLLocalDB · Windows login" | enabled=True | off=False
+[08:43:59] ControlType.Text | id="" | name="?" | enabled=True | off=False
+[08:43:59] ControlType.Button | id="SwapSides" | name="Swap source and target" | enabled=True | off=False
+[08:43:59] ControlType.Text | id="" | name="?" | enabled=True | off=False
+[08:43:59] ControlType.Button | id="Compare" | name="Compare" | enabled=True | off=False
+[08:43:59] ControlType.Text | id="" | name="Compare" | enabled=True | off=False
+[08:43:59] ControlType.Button | id="ToggleTheme" | name="Switch between the light and dark theme" | enabled=True | off=False
+[08:43:59] ControlType.Button | id="MoreMenu" | name="More: recent pairs, snapshots, history" | enabled=True | off=False
+[08:43:59] ControlType.Text | id="" | name="…" | enabled=True | off=False
+[08:43:59] ControlType.Edit | id="ObjectSearchBox" | name="" | enabled=True | off=False
+[08:43:59] ControlType.Text | id="" | name="Search by name or type" | enabled=True | off=False
+[08:43:59] ControlType.Text | id="" | name="Showing the comparison from 08:43. Nothing was read from either database. Press Compare to refresh it." | enabled=True | off=False
+[08:43:59] ControlType.Text | id="" | name="TYPE" | enabled=True | off=False
+[08:43:59] ControlType.Text | id="" | name="NAME" | enabled=True | off=False
+[08:43:59] ControlType.Text | id="" | name="CHANGE" | enabled=True | off=False
+[08:43:59] ControlType.Text | id="" | name="WHAT" | enabled=True | off=False
+[08:43:59] ControlType.List | id="" | name="" | enabled=True | off=False
+[08:43:59] ControlType.Group | id="" | name="Different" | enabled=True | off=False
+[08:43:59] ControlType.ListItem | id="" | name="dbo.Customers, Update (Table)" | enabled=True | off=False
+[08:43:59] ControlType.CheckBox | id="TickObject" | name="dbo.Customers" | enabled=True | off=False
+[08:43:59] ControlType.Text | id="" | name="Table" | enabled=True | off=False
+[08:43:59] ControlType.Text | id="" | name="dbo.Customers" | enabled=True | off=False
+[08:43:59] ControlType.Text | id="" | name="Update" | enabled=True | off=False
+[08:43:59] ControlType.Text | id="" | name="3 columns · 2 indexs" | enabled=True | off=False
+[08:43:59] ControlType.ListItem | id="" | name="dbo.Orders, Update (Table)" | enabled=True | off=False
+[08:43:59] ControlType.CheckBox | id="TickObject" | name="dbo.Orders" | enabled=True | off=False
+[08:43:59] ControlType.Text | id="" | name="Table" | enabled=True | off=False
+[08:43:59] ControlType.Text | id="" | name="dbo.Orders" | enabled=True | off=False
+[08:43:59] ControlType.Text | id="" | name="Update" | enabled=True | off=False
+[08:43:59] ControlType.Text | id="" | name="1 column · 2 indexs" | enabled=True | off=False
+[08:43:59] ControlType.Group | id="" | name="Only in source" | enabled=True | off=False
+[08:43:59] ControlType.ListItem | id="" | name="dbo.OldTable, Add (Table)" | enabled=True | off=False
+[08:43:59] ControlType.CheckBox | id="TickObject" | name="dbo.OldTable" | enabled=True | off=False
+[08:43:59] ControlType.Text | id="" | name="Table" | enabled=True | off=False
+[08:43:59] ControlType.Text | id="" | name="dbo.OldTable" | enabled=True | off=False
+[08:43:59] ControlType.Text | id="" | name="Add" | enabled=True | off=False
+[08:43:59] ControlType.Text | id="" | name="created on the target" | enabled=True | off=False
+[08:43:59] ControlType.Group | id="" | name="Only in target" | enabled=True | off=False
+[08:43:59] ControlType.ListItem | id="" | name="dbo.NewTable, Remove (Table)" | enabled=True | off=False
+[08:43:59] ControlType.CheckBox | id="TickObject" | name="dbo.NewTable" | enabled=True | off=False
+[08:43:59] ControlType.Text | id="" | name="Table" | enabled=True | off=False
+[08:43:59] ControlType.Text | id="" | name="dbo.NewTable" | enabled=True | off=False
+[08:43:59] ControlType.Text | id="" | name="Remove" | enabled=True | off=False
+[08:43:59] ControlType.Text | id="" | name="dropped from the target" | enabled=True | off=False
+[08:43:59] ControlType.Thumb | id="" | name="" | enabled=True | off=False
+[08:43:59] ControlType.RadioButton | id="DefinitionsTab" | name="Definitions" | enabled=True | off=False
+[08:43:59] ControlType.Text | id="" | name="Definitions" | enabled=True | off=False
+[08:43:59] ControlType.RadioButton | id="ScriptTab" | name="Script" | enabled=True | off=False
+[08:43:59] ControlType.Text | id="" | name="Script" | enabled=True | off=False
+[08:43:59] ControlType.Text | id="" | name="dbo.Customers" | enabled=True | off=False
+[08:43:59] ControlType.Text | id="" | name="SOURCE" | enabled=True | off=False
+[08:43:59] ControlType.Text | id="" | name="runnervm97w80\LOCALDB#B6298856 / CompareA" | enabled=True | off=False
+[08:43:59] ControlType.Document | id="" | name="" | enabled=True | off=False
+[08:43:59] ControlType.Text | id="" | name="TARGET" | enabled=True | off=False
+[08:43:59] ControlType.Text | id="" | name="runnervm97w80\LOCALDB#B6298856 / CompareB" | enabled=True | off=False
+[08:43:59] ControlType.Document | id="" | name="" | enabled=True | off=False
+[08:43:59] ControlType.Text | id="" | name="3 of 4 selected" | enabled=True | off=False
+[08:43:59] ControlType.Text | id="" | name="1 removal from the target starts unticked. Nothing has been run." | enabled=True | off=False
+[08:43:59] ControlType.Button | id="RunOnTarget" | name="Run on target" | enabled=True | off=False
+[08:43:59] ControlType.Text | id="" | name="Run on target…" | enabled=True | off=False
+[08:43:59] ControlType.Button | id="SaveScript" | name="Save script" | enabled=True | off=False
+[08:43:59] ControlType.Text | id="" | name="Save script" | enabled=True | off=False
+[08:43:59] ```
+[08:43:59] </details>
+[08:44:02] - compare dialog: seen=True, closed after 1.9 s
+[08:44:04] - B: object list rows: 4 -> dbo.Customers, Update (Table) / dbo.Orders, Update (Table) / dbo.OldTable, Add (Table) / dbo.NewTable, Remove (Table)
+[08:44:04] - **PASS** B: the object list fills after Compare: rows: 4
+[08:44:04] - **FAIL** B: the compared count matches the number of rows: status says 3, list has 4 rows ("Compared 3 objects · 2.4 s")
+[08:44:04] - **PASS** B: the list carries the expected differences: looking for NewTable and OldTable in: dbo.Customers, Update (Table) dbo.Orders, Update (Table) dbo.OldTable, Add (Table) dbo.NewTable, Remove (Table)
+[08:44:04] - **PASS** B: the list carries the changed table: looking for Customers
+[08:44:05] - B: clicked the first list row at 502,223
+[08:44:06] - **PASS** B: Definitions shows DDL for the selected object: longest definition text: 210 chars, starts: CREATE TABLE [dbo].[Customers] ( [Id] int NOT NULL, [Name] nvarchar(80) NOT NULL, [Email] nvarchar(100) N
+[08:44:06] - shot B-definitions.png: 1000x696 colors=179 printwindow=True
+[08:44:06] inline image B-definitions.png 56949 bytes
+[08:44:07] - **FAIL** B: Script tab produces a script: script text: 0 chars, starts: 
+[08:44:07] - shot B-script-tab.png: 1000x696 colors=159 printwindow=True
+[08:44:07] inline image B-script-tab.png 54550 bytes
+[08:44:08] - **PASS** B: search box is present: 
+[08:44:10] - **PASS** B: search by name filters the list: rows now: 1 of 4 -> dbo.Customers, Update (Table)
+[08:44:12] - **PASS** B: a search with no match empties the list: rows: 0
+[08:44:14] - **PASS** B: search by type filters the list: rows for "table": 4
+[08:44:15] - **PASS** B: the list has group tick boxes: check boxes: 4
+[08:44:16] - **PASS** B: a group tick toggles: before On after Off
+[08:44:17] - **PASS** B: the group tick toggles back: now On
+[08:44:18] - **PASS** B: Ctrl+F focuses the search box: focused id: ObjectSearchBox
+[08:44:19] - **PASS** B: the splitter can be dragged: top before 433 after 383
+[08:44:20] - **PASS** B: Save script is present: 
+[08:44:23] - **PASS** B: Save script opens a save dialog: dialog: Save sync script
+[08:44:23] - shot B-save-dialog.png: 625x480 colors=70 printwindow=True
+[08:44:23] inline image B-save-dialog.png 22728 bytes
+[08:44:27] - **PASS** B: the script is written to disk: file: D:\a\ics-sql-compare\ics-sql-compare\artifacts\saved-script.sql
+[08:44:27] - B: saved script size 1903 bytes
+[08:44:27] - **FAIL** B: the script header version matches the build: header says "1.0", build is 3.0.3
+[08:44:27] - **FAIL** B: the statement numbers are contiguous from 1: header declares 9, numbers found: 1,2,4,5,6,7,8,9,10
+[08:44:27] <details><summary>B: saved script text</summary>
+[08:44:27] ```sql
+[08:44:27] -- ============================================================
 -- ICS SQL COMPARE 1.0 - sync script
--- Source  : runnervmadfh8\LOCALDB#8D7400E8 / CompareA
--- Target  : runnervmadfh8\LOCALDB#8D7400E8 / CompareB
--- Created : 2026-12-11 08:38:05 UTC
+-- Source  : runnervm97w80\LOCALDB#B6298856 / CompareA
+-- Target  : runnervm97w80\LOCALDB#B6298856 / CompareB
+-- Created : 2026-12-11 08:43:39 UTC
 -- Statements: 9 (3 destructive, 0 manual)
 -- Review every line before running. DROP statements destroy data.
 -- ============================================================
@@ -390,18 +409,18 @@ GO
 BEGIN TRANSACTION;
 GO
 
--- [1] drop constraint PK__Customer__3214EC070DC0AD29 on dbo.Customers   (DESTRUCTIVE)
-ALTER TABLE [dbo].[Customers] DROP CONSTRAINT [PK__Customer__3214EC070DC0AD29];
+-- [1] drop constraint PK__Customer__3214EC07AA9C672A on dbo.Customers   (DESTRUCTIVE)
+ALTER TABLE [dbo].[Customers] DROP CONSTRAINT [PK__Customer__3214EC07AA9C672A];
 GO
 
--- [2] drop constraint PK__Orders__3214EC078006872B on dbo.Orders   (DESTRUCTIVE)
-ALTER TABLE [dbo].[Orders] DROP CONSTRAINT [PK__Orders__3214EC078006872B];
+-- [2] drop constraint PK__Orders__3214EC070B9AF3BE on dbo.Orders   (DESTRUCTIVE)
+ALTER TABLE [dbo].[Orders] DROP CONSTRAINT [PK__Orders__3214EC070B9AF3BE];
 GO
 
 -- [4] create table dbo.OldTable
 CREATE TABLE [dbo].[OldTable] (
     [Id] int NOT NULL,
-    CONSTRAINT [PK__OldTable__3214EC07A3EEA9C7] PRIMARY KEY CLUSTERED ([Id] ASC)
+    CONSTRAINT [PK__OldTable__3214EC078F451F4E] PRIMARY KEY CLUSTERED ([Id] ASC)
 );
 GO
 
@@ -421,203 +440,203 @@ GO
 ALTER TABLE [dbo].[Orders] ADD [Total] money NOT NULL;
 GO
 
--- [9] add primary key PK__Customer__3214EC07F730EFD0 on dbo.Customers
-ALTER TABLE [dbo].[Customers] ADD CONSTRAINT [PK__Customer__3214EC07F730EFD0] PRIMARY KEY CLUSTERED ([Id] ASC);
+-- [9] add primary key PK__Customer__3214EC07A937F633 on dbo.Customers
+ALTER TABLE [dbo].[Customers] ADD CONSTRAINT [PK__Customer__3214EC07A937F633] PRIMARY KEY CLUSTERED ([Id] ASC);
 GO
 
--- [10] add primary key PK__Orders__3214EC07106FFB4F on dbo.Orders
-ALTER TABLE [dbo].[Orders] ADD CONSTRAINT [PK__Orders__3214EC07106FFB4F] PRIMARY KEY CLUSTERED ([Id] ASC);
+-- [10] add primary key PK__Orders__3214EC077BA18ACE on dbo.Orders
+ALTER TABLE [dbo].[Orders] ADD CONSTRAINT [PK__Orders__3214EC077BA18ACE] PRIMARY KEY CLUSTERED ([Id] ASC);
 GO
 COMMIT TRANSACTION;
 GO
 
-[08:38:53] ```
-[08:38:53] </details>
-[08:39:21] #### buttons: main window
-[08:39:21] | label | id | type | left | right | w | h | enabled | outside/overlap | click result |
-[08:39:21] | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-[08:39:21] | &Help | HelpButton | Button | 588 | 616 | 28 | 26 | True | False | clicked, nothing appeared |
-[08:39:21] | View Slider | SplitMenuButton | Button | 552 | 570 | 18 | 26 | True | False | opened a window: View Slider Control |
-[08:39:21] | Organize | {7DDC1264-7E4D-4F74-BBC0-D191987C8D0F} | Button | 19 | 110 | 91 | 26 | True | False | opened a window:  |
-[08:39:21] | New folder | {E44616AD-6DF1-4B94-85A4-E465AE8A19DB} | Button | 110 | 198 | 88 | 26 | True | False | clicked, nothing appeared |
-[08:39:21] | Filter dropdown | DropDown | Button | 432 | 447 | 15 | 25 | True | False | opened a window:  |
-[08:39:21] | Filter dropdown | DropDown | Button | 576 | 591 | 15 | 25 | True | False | opened a window:  |
-[08:39:21] | Filter dropdown | DropDown | Button | 696 | 711 | 15 | 25 | True | True | opened a window:  |
-[08:39:21] | Filter dropdown | DropDown | Button | 690 | 705 | 15 | 25 | True | True | opened a window:  |
-[08:39:21] | Search | SearchBoxSearchButton | Button | 579 | 607 | 28 | 36 | True | False | clicked, nothing appeared |
-[08:39:21] | Source database | SourcePill | Button | 232 | 472 | 240 | 45 | True | False | opened a window:  |
-[08:39:21] | Target database | TargetPill | Button | 522 | 762 | 240 | 45 | True | False | opened a window:  |
-[08:39:21] | Swap source and target | SwapSides | Button | 485 | 519 | 34 | 45 | True | False | opened a window:  |
-[08:39:21] | Compare | Compare | Button | 779 | 875 | 96 | 45 | True | False | clicked, nothing appeared |
-[08:39:21] | Switch between the light and dark theme | ToggleTheme | Button | 875 | 926 | 51 | 29 | True | False | clicked, nothing appeared |
-[08:39:21] | More: recent pairs, snapshots, history | MoreMenu | Button | 934 | 976 | 42 | 29 | True | False | opened a window:  |
-[08:39:21] | Definitions | DefinitionsTab | RadioButton | 35 | 112 | 77 | 21 | True | False | clicked, nothing appeared |
-[08:39:21] | Script | ScriptTab | RadioButton | 114 | 163 | 49 | 21 | True | False | clicked, nothing appeared |
-[08:39:21] | Run on target | RunOnTarget | Button | 754 | 873 | 119 | 33 | True | False | opened a window: Apply to target — ICS SQL COMPARE |
-[08:39:21] | Save script | SaveScript | Button | 883 | 976 | 93 | 33 | True | False | opened a window: Save sync script |
-[08:39:21] - **FAIL** every header control in main window has a label and sits inside the window: Filter dropdown/DropDown; Filter dropdown/DropDown
-[08:39:21] - **PASS** every control in main window has an accessible name: 
-[08:39:22] #### buttons: source popover
-[08:39:22] | label | id | type | left | right | w | h | enabled | outside/overlap | click result |
-[08:39:22] | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-[08:39:22] | Windows login |  | RadioButton | 327 | 391 | 64 | 14 | True | False |  |
-[08:39:22] | SQL Server login |  | RadioButton | 405 | 476 | 71 | 14 | True | False |  |
-[08:39:22] | Pick a database | SourceDatabasePicker | Button | 327 | 615 | 288 | 23 | True | False |  |
-[08:39:22] | Done | SourceConnectionDone | Button | 541 | 615 | 74 | 25 | True | False |  |
-[08:39:22] - **PASS** every header control in source popover has a label and sits inside the window: 
-[08:39:22] - **PASS** every control in source popover has an accessible name: 
-[08:39:24] #### buttons: database picker
-[08:39:24] | label | id | type | left | right | w | h | enabled | outside/overlap | click result |
-[08:39:24] | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-[08:39:24] - **PASS** every header control in database picker has a label and sits inside the window: 
-[08:39:24] - **PASS** every control in database picker has an accessible name: 
-[08:39:24] - shot B-database-picker.png: 280x225 colors=26 printwindow=True
-[08:39:24] inline image B-database-picker.png 4661 bytes
-[08:39:26] - shot anim-popover-f0.png: 420x288 colors=31 printwindow=True
-[08:39:26] inline image anim-popover-f0.png 9664 bytes
-[08:39:26] - shot anim-popover-f1.png: 420x288 colors=31 printwindow=True
-[08:39:26] inline image anim-popover-f1.png 9901 bytes
-[08:39:26] - shot anim-popover-f2.png: 420x288 colors=31 printwindow=True
-[08:39:26] inline image anim-popover-f2.png 9901 bytes
-[08:39:26] - shot anim-popover-f3.png: 420x288 colors=31 printwindow=True
-[08:39:26] inline image anim-popover-f3.png 9901 bytes
-[08:39:27] - shot anim-popover-f4.png: 420x288 colors=31 printwindow=True
-[08:39:27] inline image anim-popover-f4.png 9901 bytes
-[08:39:29] - **PASS** theme switch is present: 
-[08:39:29] - shot anim-theme-f0.png: 1000x696 colors=146 printwindow=True
-[08:39:29] inline image anim-theme-f0.png 53643 bytes
-[08:39:29] - shot anim-theme-f1.png: 1000x696 colors=146 printwindow=True
-[08:39:29] inline image anim-theme-f1.png 53643 bytes
-[08:39:30] - shot anim-theme-f2.png: 1000x696 colors=146 printwindow=True
-[08:39:30] inline image anim-theme-f2.png 53643 bytes
-[08:39:30] - shot anim-theme-f3.png: 1000x696 colors=146 printwindow=True
-[08:39:30] inline image anim-theme-f3.png 53643 bytes
-[08:39:30] - shot anim-theme-f4.png: 1000x696 colors=146 printwindow=True
-[08:39:30] inline image anim-theme-f4.png 53643 bytes
-[08:39:31] - shot B-theme-dark.png: 1000x696 colors=146 printwindow=True
-[08:39:31] inline image B-theme-dark.png 53643 bytes
-[08:39:34] - shot B-theme-back.png: 1000x696 colors=121 printwindow=True
-[08:39:34] ## Stability
-[08:39:58] - **PASS** the window answers a UIA call after the hammer: responsive=True in 1ms
-[08:39:58] - **PASS** no exception text on the window after the hammer: found: 
-[08:39:58] - **PASS** the process is still running: exited=False
-[08:39:58] - **PASS** no new crash in the event log: before 0 after 0
-[08:39:58] - shot B-after-hammer.png: 1000x696 colors=124 printwindow=True
-[08:39:58] inline image B-after-hammer.png 49073 bytes
-[08:39:59] <details><summary>tree: B: main window after hammer (136)</summary>
-[08:39:59] ```
-[08:39:59] ControlType.Window | id="" | name="Save sync script" | enabled=False | off=False
-[08:39:59] ControlType.Window | id="" | name="Save sync script" | enabled=True | off=False
-[08:39:59] ControlType.Pane | id="6" | name="Yes" | enabled=True | off=False
-[08:39:59] ControlType.Pane | id="7" | name="No" | enabled=True | off=False
-[08:39:59] ControlType.Pane | id="20" | name="" | enabled=True | off=False
-[08:39:59] ControlType.Pane | id="65535" | name="'D:\a\ics-sql-compare\ics-sql-compare\artifacts\saved-script.sql' already exists.
+[08:44:27] ```
+[08:44:27] </details>
+[08:44:56] #### buttons: main window
+[08:44:56] | label | id | type | left | right | w | h | enabled | outside/overlap | click result |
+[08:44:56] | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+[08:44:56] | &Help | HelpButton | Button | 588 | 616 | 28 | 26 | True | False | clicked, nothing appeared |
+[08:44:56] | View Slider | SplitMenuButton | Button | 552 | 570 | 18 | 26 | True | False | opened a window: View Slider Control |
+[08:44:56] | Organize | {7DDC1264-7E4D-4F74-BBC0-D191987C8D0F} | Button | 19 | 110 | 91 | 26 | True | False | opened a window:  |
+[08:44:56] | New folder | {E44616AD-6DF1-4B94-85A4-E465AE8A19DB} | Button | 110 | 198 | 88 | 26 | True | False | clicked, nothing appeared |
+[08:44:56] | Filter dropdown | DropDown | Button | 432 | 447 | 15 | 25 | True | False | opened a window:  |
+[08:44:56] | Filter dropdown | DropDown | Button | 576 | 591 | 15 | 25 | True | False | opened a window:  |
+[08:44:56] | Filter dropdown | DropDown | Button | 696 | 711 | 15 | 25 | True | True | opened a window:  |
+[08:44:56] | Filter dropdown | DropDown | Button | 690 | 705 | 15 | 25 | True | True | opened a window:  |
+[08:44:56] | Search | SearchBoxSearchButton | Button | 579 | 607 | 28 | 36 | True | False | clicked, nothing appeared |
+[08:44:56] | Source database | SourcePill | Button | 232 | 472 | 240 | 45 | True | False | opened a window:  |
+[08:44:56] | Target database | TargetPill | Button | 522 | 762 | 240 | 45 | True | False | opened a window:  |
+[08:44:56] | Swap source and target | SwapSides | Button | 485 | 519 | 34 | 45 | True | False | opened a window:  |
+[08:44:56] | Compare | Compare | Button | 779 | 875 | 96 | 45 | True | False | clicked, nothing appeared |
+[08:44:56] | Switch between the light and dark theme | ToggleTheme | Button | 875 | 926 | 51 | 29 | True | False | clicked, nothing appeared |
+[08:44:56] | More: recent pairs, snapshots, history | MoreMenu | Button | 934 | 976 | 42 | 29 | True | False | opened a window:  |
+[08:44:56] | Definitions | DefinitionsTab | RadioButton | 35 | 112 | 77 | 21 | True | False | clicked, nothing appeared |
+[08:44:56] | Script | ScriptTab | RadioButton | 114 | 163 | 49 | 21 | True | False | clicked, nothing appeared |
+[08:44:56] | Run on target | RunOnTarget | Button | 754 | 873 | 119 | 33 | True | False | opened a window: Apply to target — ICS SQL COMPARE |
+[08:44:56] | Save script | SaveScript | Button | 883 | 976 | 93 | 33 | True | False | opened a window: Save sync script |
+[08:44:56] - **FAIL** every header control in main window has a label and sits inside the window: Filter dropdown/DropDown; Filter dropdown/DropDown
+[08:44:56] - **PASS** every control in main window has an accessible name: 
+[08:44:57] #### buttons: source popover
+[08:44:57] | label | id | type | left | right | w | h | enabled | outside/overlap | click result |
+[08:44:57] | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+[08:44:57] | Windows login |  | RadioButton | 327 | 391 | 64 | 14 | True | False |  |
+[08:44:57] | SQL Server login |  | RadioButton | 405 | 476 | 71 | 14 | True | False |  |
+[08:44:57] | Pick a database | SourceDatabasePicker | Button | 327 | 615 | 288 | 23 | True | False |  |
+[08:44:57] | Done | SourceConnectionDone | Button | 541 | 615 | 74 | 25 | True | False |  |
+[08:44:57] - **PASS** every header control in source popover has a label and sits inside the window: 
+[08:44:57] - **PASS** every control in source popover has an accessible name: 
+[08:44:59] #### buttons: database picker
+[08:44:59] | label | id | type | left | right | w | h | enabled | outside/overlap | click result |
+[08:44:59] | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+[08:44:59] - **PASS** every header control in database picker has a label and sits inside the window: 
+[08:44:59] - **PASS** every control in database picker has an accessible name: 
+[08:44:59] - shot B-database-picker.png: 280x225 colors=26 printwindow=True
+[08:44:59] inline image B-database-picker.png 4661 bytes
+[08:45:01] - shot anim-popover-f0.png: 420x288 colors=30 printwindow=True
+[08:45:01] inline image anim-popover-f0.png 9457 bytes
+[08:45:01] - shot anim-popover-f1.png: 420x288 colors=31 printwindow=True
+[08:45:01] inline image anim-popover-f1.png 9901 bytes
+[08:45:01] - shot anim-popover-f2.png: 420x288 colors=31 printwindow=True
+[08:45:01] inline image anim-popover-f2.png 9901 bytes
+[08:45:01] - shot anim-popover-f3.png: 420x288 colors=31 printwindow=True
+[08:45:01] inline image anim-popover-f3.png 9901 bytes
+[08:45:01] - shot anim-popover-f4.png: 420x288 colors=31 printwindow=True
+[08:45:01] inline image anim-popover-f4.png 9901 bytes
+[08:45:04] - **PASS** theme switch is present: 
+[08:45:04] - shot anim-theme-f0.png: 1000x696 colors=146 printwindow=True
+[08:45:04] inline image anim-theme-f0.png 53572 bytes
+[08:45:04] - shot anim-theme-f1.png: 1000x696 colors=146 printwindow=True
+[08:45:04] inline image anim-theme-f1.png 53572 bytes
+[08:45:05] - shot anim-theme-f2.png: 1000x696 colors=146 printwindow=True
+[08:45:05] inline image anim-theme-f2.png 53572 bytes
+[08:45:05] - shot anim-theme-f3.png: 1000x696 colors=146 printwindow=True
+[08:45:05] inline image anim-theme-f3.png 53572 bytes
+[08:45:05] - shot anim-theme-f4.png: 1000x696 colors=146 printwindow=True
+[08:45:05] inline image anim-theme-f4.png 53572 bytes
+[08:45:06] - shot B-theme-dark.png: 1000x696 colors=146 printwindow=True
+[08:45:06] inline image B-theme-dark.png 53572 bytes
+[08:45:08] - shot B-theme-back.png: 1000x696 colors=121 printwindow=True
+[08:45:08] ## Stability
+[08:45:33] - **PASS** the window answers a UIA call after the hammer: responsive=True in 2ms
+[08:45:33] - **PASS** no exception text on the window after the hammer: found: 
+[08:45:33] - **PASS** the process is still running: exited=False
+[08:45:33] - **PASS** no new crash in the event log: before 0 after 0
+[08:45:33] - shot B-after-hammer.png: 1000x696 colors=123 printwindow=True
+[08:45:33] inline image B-after-hammer.png 49043 bytes
+[08:45:34] <details><summary>tree: B: main window after hammer (136)</summary>
+[08:45:34] ```
+[08:45:34] ControlType.Window | id="" | name="Save sync script" | enabled=False | off=False
+[08:45:34] ControlType.Window | id="" | name="Save sync script" | enabled=True | off=False
+[08:45:34] ControlType.Pane | id="6" | name="Yes" | enabled=True | off=False
+[08:45:34] ControlType.Pane | id="7" | name="No" | enabled=True | off=False
+[08:45:34] ControlType.Pane | id="20" | name="" | enabled=True | off=False
+[08:45:34] ControlType.Pane | id="65535" | name="'D:\a\ics-sql-compare\ics-sql-compare\artifacts\saved-script.sql' already exists.
 Do you want to replace it?" | enabled=True | off=False
-[08:39:59] ControlType.Pane | id="" | name="" | enabled=False | off=False
-[08:39:59] ControlType.ToolBar | id="FolderBandModuleInner" | name="Command Module" | enabled=True | off=False
-[08:39:59] ControlType.Button | id="HelpButton" | name="&Help" | enabled=True | off=False
-[08:39:59] ControlType.SplitButton | id="ViewControl" | name="Details" | enabled=True | off=False
-[08:39:59] ControlType.Button | id="SplitMenuButton" | name="View Slider" | enabled=True | off=False
-[08:39:59] ControlType.Button | id="{7DDC1264-7E4D-4F74-BBC0-D191987C8D0F}" | name="Organize" | enabled=True | off=False
-[08:39:59] ControlType.Button | id="{E44616AD-6DF1-4B94-85A4-E465AE8A19DB}" | name="New folder" | enabled=True | off=False
-[08:39:59] ControlType.Pane | id="ProperTreeHost" | name="Control Host" | enabled=True | off=False
-[08:39:59] ControlType.Pane | id="100" | name="Navigation Pane" | enabled=False | off=False
-[08:39:59] ControlType.Pane | id="listview" | name="Shell Folder View" | enabled=True | off=False
-[08:39:59] ControlType.List | id="" | name="Items View" | enabled=True | off=False
-[08:39:59] ControlType.Pane | id="HorizontalScrollBar" | name="Horizontal" | enabled=True | off=False
-[08:39:59] ControlType.Header | id="" | name="Header" | enabled=True | off=False
-[08:39:59] ControlType.SplitButton | id="System.ItemNameDisplay" | name="Name" | enabled=True | off=False
-[08:39:59] ControlType.Button | id="DropDown" | name="Filter dropdown" | enabled=True | off=False
-[08:39:59] ControlType.SplitButton | id="System.DateModified" | name="Date modified" | enabled=True | off=False
-[08:39:59] ControlType.Button | id="DropDown" | name="Filter dropdown" | enabled=True | off=False
-[08:39:59] ControlType.SplitButton | id="System.ItemTypeText" | name="Type" | enabled=True | off=False
-[08:39:59] ControlType.Button | id="DropDown" | name="Filter dropdown" | enabled=True | off=False
-[08:39:59] ControlType.SplitButton | id="System.Size" | name="Size" | enabled=True | off=False
-[08:39:59] ControlType.Button | id="DropDown" | name="Filter dropdown" | enabled=True | off=False
-[08:39:59] ControlType.ListItem | id="0" | name="New folder" | enabled=True | off=False
-[08:39:59] ControlType.Edit | id="System.DateModified" | name="Date modified" | enabled=True | off=False
-[08:39:59] ControlType.Edit | id="System.ItemTypeText" | name="Type" | enabled=True | off=False
-[08:39:59] ControlType.Edit | id="System.Size" | name="Size" | enabled=True | off=False
-[08:39:59] ControlType.ListItem | id="1" | name="saved-script.sql" | enabled=True | off=False
-[08:39:59] ControlType.Edit | id="System.ItemNameDisplay" | name="Name" | enabled=True | off=False
-[08:39:59] ControlType.Edit | id="System.DateModified" | name="Date modified" | enabled=True | off=False
-[08:39:59] ControlType.Edit | id="System.ItemTypeText" | name="Type" | enabled=True | off=False
-[08:39:59] ControlType.Edit | id="System.Size" | name="Size" | enabled=True | off=False
-[08:39:59] ControlType.Pane | id="" | name="New folder" | enabled=True | off=True
-[08:39:59] ControlType.Text | id="SaveDialogLabel" | name="File name:" | enabled=True | off=False
-[08:39:59] ControlType.Pane | id="FileNameControlHost" | name="File name:" | enabled=True | off=False
-[08:39:59] ControlType.Pane | id="1001" | name="D:\a\ics-sql-compare\ics-sql-compare\artifacts\saved-script.sql" | enabled=False | off=False
-[08:39:59] ControlType.Text | id="SaveDialogLabel" | name="Save as type:" | enabled=True | off=False
-[08:39:59] ControlType.Pane | id="FileTypeControlHost" | name="Save as type:" | enabled=True | off=False
-[08:39:59] ControlType.Tree | id="SaveDialogPreviewMetadataInner" | name="Save Fields" | enabled=True | off=False
-[08:39:59] ControlType.Tree | id="AppControlsModuleInner" | name="Application Controls" | enabled=True | off=True
-[08:39:59] ControlType.Pane | id="" | name="" | enabled=False | off=False
-[08:39:59] ControlType.Pane | id="1" | name="Open" | enabled=False | off=False
-[08:39:59] ControlType.Pane | id="2" | name="Cancel" | enabled=False | off=False
-[08:39:59] ControlType.Pane | id="" | name="" | enabled=False | off=False
-[08:39:59] ControlType.Pane | id="" | name="" | enabled=False | off=False
-[08:39:59] ControlType.Pane | id="40965" | name="" | enabled=False | off=False
-[08:39:59] ControlType.Pane | id="" | name="" | enabled=False | off=False
-[08:39:59] ControlType.Pane | id="" | name="Navigation buttons" | enabled=False | off=False
-[08:39:59] ControlType.Pane | id="" | name="" | enabled=False | off=False
-[08:39:59] ControlType.Pane | id="" | name="Up band" | enabled=False | off=False
-[08:39:59] ControlType.Pane | id="41477" | name="" | enabled=False | off=False
-[08:39:59] ControlType.Pane | id="" | name="" | enabled=False | off=False
-[08:39:59] ControlType.Pane | id="" | name="" | enabled=False | off=False
-[08:39:59] ControlType.Pane | id="1001" | name="Address: D:\a\ics-sql-compare\ics-sql-compare\artifacts" | enabled=False | off=False
-[08:39:59] ControlType.Pane | id="" | name="Address band" | enabled=False | off=False
-[08:39:59] ControlType.Pane | id="" | name="" | enabled=False | off=False
-[08:39:59] ControlType.Pane | id="" | name="" | enabled=False | off=False
-[08:39:59] ControlType.Pane | id="" | name="" | enabled=False | off=False
-[08:39:59] ControlType.Pane | id="" | name="" | enabled=False | off=False
-[08:39:59] ControlType.Edit | id="SearchEditBox" | name="Search Box" | enabled=True | off=False
-[08:39:59] ControlType.Button | id="SearchBoxSearchButton" | name="Search" | enabled=True | off=False
-[08:39:59] ControlType.Pane | id="" | name="" | enabled=False | off=False
-[08:39:59] ControlType.Text | id="" | name="ICS" | enabled=True | off=False
-[08:39:59] ControlType.Text | id="" | name="ICS SQL COMPARE 3.0.3" | enabled=True | off=False
-[08:39:59] ControlType.Button | id="SourcePill" | name="Source database" | enabled=True | off=False
-[08:39:59] ControlType.Text | id="" | name="CompareB" | enabled=True | off=False
-[08:39:59] ControlType.Text | id="" | name="(localdb)\MSSQLLocalDB · Windows login" | enabled=True | off=False
-[08:39:59] ControlType.Text | id="" | name="?" | enabled=True | off=False
-[08:39:59] ControlType.Text | id="" | name="?" | enabled=True | off=False
-[08:39:59] ControlType.Button | id="TargetPill" | name="Target database" | enabled=True | off=False
-[08:39:59] ControlType.Text | id="" | name="CompareA" | enabled=True | off=False
-[08:39:59] ControlType.Text | id="" | name="(localdb)\MSSQLLocalDB · Windows login" | enabled=True | off=False
-[08:39:59] ControlType.Text | id="" | name="?" | enabled=True | off=False
-[08:39:59] ControlType.Button | id="SwapSides" | name="Swap source and target" | enabled=True | off=False
-[08:39:59] ControlType.Text | id="" | name="?" | enabled=True | off=False
-[08:39:59] ControlType.Button | id="Compare" | name="Compare" | enabled=True | off=False
-[08:39:59] ControlType.Text | id="" | name="Compare" | enabled=True | off=False
-[08:39:59] ControlType.Button | id="ToggleTheme" | name="Switch between the light and dark theme" | enabled=True | off=False
-[08:39:59] ControlType.Button | id="MoreMenu" | name="More: recent pairs, snapshots, history" | enabled=True | off=False
-[08:39:59] ControlType.Text | id="" | name="…" | enabled=True | off=False
-[08:39:59] ControlType.Edit | id="ObjectSearchBox" | name="" | enabled=True | off=False
-[08:39:59] ControlType.Text | id="" | name="Search by name or type" | enabled=True | off=False
-[08:39:59] ControlType.Text | id="" | name="Compared 3 objects · 0.2 s" | enabled=True | off=False
-[08:39:59] ControlType.Text | id="" | name="TYPE" | enabled=True | off=False
-[08:39:59] ControlType.Text | id="" | name="NAME" | enabled=True | off=False
-[08:39:59] ControlType.Text | id="" | name="CHANGE" | enabled=True | off=False
-[08:39:59] ControlType.Text | id="" | name="WHAT" | enabled=True | off=False
-[08:39:59] ControlType.List | id="" | name="" | enabled=True | off=False
-[08:39:59] ControlType.Group | id="" | name="Different" | enabled=True | off=False
-[08:39:59] ControlType.ListItem | id="" | name="dbo.Customers, Update (Table)" | enabled=True | off=False
-[08:39:59] ControlType.CheckBox | id="TickObject" | name="dbo.Customers" | enabled=True | off=False
-[08:39:59] ControlType.Text | id="" | name="Table" | enabled=True | off=False
-[08:39:59] ControlType.Text | id="" | name="dbo.Customers" | enabled=True | off=False
-[08:39:59] ControlType.Text | id="" | name="Update" | enabled=True | off=False
-[08:39:59] ControlType.Text | id="" | name="3 columns · 2 indexs" | enabled=True | off=False
-[08:39:59] ControlType.ListItem | id="" | name="dbo.Orders, Update (Table)" | enabled=True | off=False
-[08:39:59] ControlType.CheckBox | id="TickObject" | name="dbo.Orders" | enabled=True | off=False
-[08:39:59] ControlType.Text | id="" | name="Table" | enabled=True | off=False
-[08:39:59] ControlType.Text | id="" | name="dbo.Orders" | enabled=True | off=False
-[08:39:59] ControlType.Text | id="" | name="Update" | enabled=True | off=False
-[08:39:59] ControlType.Text | id="" | name="1 column · 2 indexs" | enabled=True | off=False
-[08:39:59] ControlType.Group | id="" | name="Only in source" | enabled=True | off=False
-[08:39:59] ControlType.ListItem | id="" | name="dbo.NewTable, Add (Table)" | enabled=True | off=False
-[08:39:59] ControlType.CheckBox | id="TickObject" | name="dbo.NewTable" | enabled=True | off=False
-[08:39:59] ControlType.Text | id="" | name="Table" | enabled=True | off=False
-[08:39:59] ControlType.Text | id="" | name="dbo.NewTable" | enabled=True | off=False
-[08:39:59] ... truncated
-[08:39:59] ```
-[08:39:59] </details>
-[08:40:00] RESULT: 75 checks, 4 failed
+[08:45:34] ControlType.Pane | id="" | name="" | enabled=False | off=False
+[08:45:34] ControlType.ToolBar | id="FolderBandModuleInner" | name="Command Module" | enabled=True | off=False
+[08:45:34] ControlType.Button | id="HelpButton" | name="&Help" | enabled=True | off=False
+[08:45:34] ControlType.SplitButton | id="ViewControl" | name="Details" | enabled=True | off=False
+[08:45:34] ControlType.Button | id="SplitMenuButton" | name="View Slider" | enabled=True | off=False
+[08:45:34] ControlType.Button | id="{7DDC1264-7E4D-4F74-BBC0-D191987C8D0F}" | name="Organize" | enabled=True | off=False
+[08:45:34] ControlType.Button | id="{E44616AD-6DF1-4B94-85A4-E465AE8A19DB}" | name="New folder" | enabled=True | off=False
+[08:45:34] ControlType.Pane | id="ProperTreeHost" | name="Control Host" | enabled=True | off=False
+[08:45:34] ControlType.Pane | id="100" | name="Navigation Pane" | enabled=False | off=False
+[08:45:34] ControlType.Pane | id="listview" | name="Shell Folder View" | enabled=True | off=False
+[08:45:34] ControlType.List | id="" | name="Items View" | enabled=True | off=False
+[08:45:34] ControlType.Pane | id="HorizontalScrollBar" | name="Horizontal" | enabled=True | off=False
+[08:45:34] ControlType.Header | id="" | name="Header" | enabled=True | off=False
+[08:45:34] ControlType.SplitButton | id="System.ItemNameDisplay" | name="Name" | enabled=True | off=False
+[08:45:34] ControlType.Button | id="DropDown" | name="Filter dropdown" | enabled=True | off=False
+[08:45:34] ControlType.SplitButton | id="System.DateModified" | name="Date modified" | enabled=True | off=False
+[08:45:34] ControlType.Button | id="DropDown" | name="Filter dropdown" | enabled=True | off=False
+[08:45:34] ControlType.SplitButton | id="System.ItemTypeText" | name="Type" | enabled=True | off=False
+[08:45:34] ControlType.Button | id="DropDown" | name="Filter dropdown" | enabled=True | off=False
+[08:45:34] ControlType.SplitButton | id="System.Size" | name="Size" | enabled=True | off=False
+[08:45:34] ControlType.Button | id="DropDown" | name="Filter dropdown" | enabled=True | off=False
+[08:45:34] ControlType.ListItem | id="0" | name="New folder" | enabled=True | off=False
+[08:45:34] ControlType.Edit | id="System.DateModified" | name="Date modified" | enabled=True | off=False
+[08:45:34] ControlType.Edit | id="System.ItemTypeText" | name="Type" | enabled=True | off=False
+[08:45:34] ControlType.Edit | id="System.Size" | name="Size" | enabled=True | off=False
+[08:45:34] ControlType.ListItem | id="1" | name="saved-script.sql" | enabled=True | off=False
+[08:45:34] ControlType.Edit | id="System.ItemNameDisplay" | name="Name" | enabled=True | off=False
+[08:45:34] ControlType.Edit | id="System.DateModified" | name="Date modified" | enabled=True | off=False
+[08:45:34] ControlType.Edit | id="System.ItemTypeText" | name="Type" | enabled=True | off=False
+[08:45:34] ControlType.Edit | id="System.Size" | name="Size" | enabled=True | off=False
+[08:45:34] ControlType.Pane | id="" | name="New folder" | enabled=True | off=True
+[08:45:34] ControlType.Text | id="SaveDialogLabel" | name="File name:" | enabled=True | off=False
+[08:45:34] ControlType.Pane | id="FileNameControlHost" | name="File name:" | enabled=True | off=False
+[08:45:34] ControlType.Pane | id="1001" | name="D:\a\ics-sql-compare\ics-sql-compare\artifacts\saved-script.sql" | enabled=False | off=False
+[08:45:34] ControlType.Text | id="SaveDialogLabel" | name="Save as type:" | enabled=True | off=False
+[08:45:34] ControlType.Pane | id="FileTypeControlHost" | name="Save as type:" | enabled=True | off=False
+[08:45:34] ControlType.Tree | id="SaveDialogPreviewMetadataInner" | name="Save Fields" | enabled=True | off=False
+[08:45:34] ControlType.Tree | id="AppControlsModuleInner" | name="Application Controls" | enabled=True | off=True
+[08:45:34] ControlType.Pane | id="" | name="" | enabled=False | off=False
+[08:45:34] ControlType.Pane | id="1" | name="Open" | enabled=False | off=False
+[08:45:34] ControlType.Pane | id="2" | name="Cancel" | enabled=False | off=False
+[08:45:34] ControlType.Pane | id="" | name="" | enabled=False | off=False
+[08:45:34] ControlType.Pane | id="" | name="" | enabled=False | off=False
+[08:45:34] ControlType.Pane | id="40965" | name="" | enabled=False | off=False
+[08:45:34] ControlType.Pane | id="" | name="" | enabled=False | off=False
+[08:45:34] ControlType.Pane | id="" | name="Navigation buttons" | enabled=False | off=False
+[08:45:34] ControlType.Pane | id="" | name="" | enabled=False | off=False
+[08:45:34] ControlType.Pane | id="" | name="Up band" | enabled=False | off=False
+[08:45:34] ControlType.Pane | id="41477" | name="" | enabled=False | off=False
+[08:45:34] ControlType.Pane | id="" | name="" | enabled=False | off=False
+[08:45:34] ControlType.Pane | id="" | name="" | enabled=False | off=False
+[08:45:34] ControlType.Pane | id="1001" | name="Address: D:\a\ics-sql-compare\ics-sql-compare\artifacts" | enabled=False | off=False
+[08:45:34] ControlType.Pane | id="" | name="Address band" | enabled=False | off=False
+[08:45:34] ControlType.Pane | id="" | name="" | enabled=False | off=False
+[08:45:34] ControlType.Pane | id="" | name="" | enabled=False | off=False
+[08:45:34] ControlType.Pane | id="" | name="" | enabled=False | off=False
+[08:45:34] ControlType.Pane | id="" | name="" | enabled=False | off=False
+[08:45:34] ControlType.Edit | id="SearchEditBox" | name="Search Box" | enabled=True | off=False
+[08:45:34] ControlType.Button | id="SearchBoxSearchButton" | name="Search" | enabled=True | off=False
+[08:45:34] ControlType.Pane | id="" | name="" | enabled=False | off=False
+[08:45:34] ControlType.Text | id="" | name="ICS" | enabled=True | off=False
+[08:45:34] ControlType.Text | id="" | name="ICS SQL COMPARE 3.0.3" | enabled=True | off=False
+[08:45:34] ControlType.Button | id="SourcePill" | name="Source database" | enabled=True | off=False
+[08:45:34] ControlType.Text | id="" | name="CompareB" | enabled=True | off=False
+[08:45:34] ControlType.Text | id="" | name="(localdb)\MSSQLLocalDB · Windows login" | enabled=True | off=False
+[08:45:34] ControlType.Text | id="" | name="?" | enabled=True | off=False
+[08:45:34] ControlType.Text | id="" | name="?" | enabled=True | off=False
+[08:45:34] ControlType.Button | id="TargetPill" | name="Target database" | enabled=True | off=False
+[08:45:34] ControlType.Text | id="" | name="CompareA" | enabled=True | off=False
+[08:45:34] ControlType.Text | id="" | name="(localdb)\MSSQLLocalDB · Windows login" | enabled=True | off=False
+[08:45:34] ControlType.Text | id="" | name="?" | enabled=True | off=False
+[08:45:34] ControlType.Button | id="SwapSides" | name="Swap source and target" | enabled=True | off=False
+[08:45:34] ControlType.Text | id="" | name="?" | enabled=True | off=False
+[08:45:34] ControlType.Button | id="Compare" | name="Compare" | enabled=True | off=False
+[08:45:34] ControlType.Text | id="" | name="Compare" | enabled=True | off=False
+[08:45:34] ControlType.Button | id="ToggleTheme" | name="Switch between the light and dark theme" | enabled=True | off=False
+[08:45:34] ControlType.Button | id="MoreMenu" | name="More: recent pairs, snapshots, history" | enabled=True | off=False
+[08:45:34] ControlType.Text | id="" | name="…" | enabled=True | off=False
+[08:45:34] ControlType.Edit | id="ObjectSearchBox" | name="" | enabled=True | off=False
+[08:45:34] ControlType.Text | id="" | name="Search by name or type" | enabled=True | off=False
+[08:45:34] ControlType.Text | id="" | name="Compared 3 objects · 0.3 s" | enabled=True | off=False
+[08:45:34] ControlType.Text | id="" | name="TYPE" | enabled=True | off=False
+[08:45:34] ControlType.Text | id="" | name="NAME" | enabled=True | off=False
+[08:45:34] ControlType.Text | id="" | name="CHANGE" | enabled=True | off=False
+[08:45:34] ControlType.Text | id="" | name="WHAT" | enabled=True | off=False
+[08:45:34] ControlType.List | id="" | name="" | enabled=True | off=False
+[08:45:34] ControlType.Group | id="" | name="Different" | enabled=True | off=False
+[08:45:34] ControlType.ListItem | id="" | name="dbo.Customers, Update (Table)" | enabled=True | off=False
+[08:45:34] ControlType.CheckBox | id="TickObject" | name="dbo.Customers" | enabled=True | off=False
+[08:45:34] ControlType.Text | id="" | name="Table" | enabled=True | off=False
+[08:45:34] ControlType.Text | id="" | name="dbo.Customers" | enabled=True | off=False
+[08:45:34] ControlType.Text | id="" | name="Update" | enabled=True | off=False
+[08:45:34] ControlType.Text | id="" | name="3 columns · 2 indexs" | enabled=True | off=False
+[08:45:34] ControlType.ListItem | id="" | name="dbo.Orders, Update (Table)" | enabled=True | off=False
+[08:45:34] ControlType.CheckBox | id="TickObject" | name="dbo.Orders" | enabled=True | off=False
+[08:45:34] ControlType.Text | id="" | name="Table" | enabled=True | off=False
+[08:45:34] ControlType.Text | id="" | name="dbo.Orders" | enabled=True | off=False
+[08:45:34] ControlType.Text | id="" | name="Update" | enabled=True | off=False
+[08:45:34] ControlType.Text | id="" | name="1 column · 2 indexs" | enabled=True | off=False
+[08:45:34] ControlType.Group | id="" | name="Only in source" | enabled=True | off=False
+[08:45:34] ControlType.ListItem | id="" | name="dbo.NewTable, Add (Table)" | enabled=True | off=False
+[08:45:34] ControlType.CheckBox | id="TickObject" | name="dbo.NewTable" | enabled=True | off=False
+[08:45:34] ControlType.Text | id="" | name="Table" | enabled=True | off=False
+[08:45:34] ControlType.Text | id="" | name="dbo.NewTable" | enabled=True | off=False
+[08:45:34] ... truncated
+[08:45:34] ```
+[08:45:34] </details>
+[08:45:35] RESULT: 86 checks, 13 failed

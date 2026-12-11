@@ -100,6 +100,26 @@
         "detail":  ""
     },
     {
+        "check":  "A: Save script is disabled with no statements",
+        "result":  "PASS",
+        "detail":  "IsEnabled=False"
+    },
+    {
+        "check":  "A: Copy is disabled with no statements",
+        "result":  "FAIL",
+        "detail":  "IsEnabled=True"
+    },
+    {
+        "check":  "A: Cancel is enabled during the read",
+        "result":  "FAIL",
+        "detail":  "IsEnabled=False"
+    },
+    {
+        "check":  "A: Save script is enabled once there are statements",
+        "result":  "PASS",
+        "detail":  "IsEnabled=True"
+    },
+    {
         "check":  "A: Compare fills the object list",
         "result":  "PASS",
         "detail":  "rows: 4"
@@ -113,6 +133,11 @@
         "check":  "A: the object list fills after Compare",
         "result":  "PASS",
         "detail":  "rows: 4"
+    },
+    {
+        "check":  "A: the compared count matches the number of rows",
+        "result":  "FAIL",
+        "detail":  "status says 3, list has 4 rows (\"Compared 3 objects · 3.2 s\")"
     },
     {
         "check":  "A: the list carries the expected differences",
@@ -195,6 +220,16 @@
         "detail":  "file: D:\\a\\ics-sql-compare\\ics-sql-compare\\artifacts\\saved-script.sql"
     },
     {
+        "check":  "A: the script header version matches the build",
+        "result":  "FAIL",
+        "detail":  "header says \"1.0\", build is 3.0.3"
+    },
+    {
+        "check":  "A: the statement numbers are contiguous from 1",
+        "result":  "FAIL",
+        "detail":  "header declares 9, numbers found: 1,2,4,5,6,7,8,9,10"
+    },
+    {
         "check":  "A: the app closes cleanly with Alt+F4",
         "result":  "PASS",
         "detail":  "exited=True"
@@ -235,9 +270,19 @@
         "detail":  ""
     },
     {
+        "check":  "no two adjacent header controls touch or overlap",
+        "result":  "FAIL",
+        "detail":  "Compare-\u003eToggleTheme 0px"
+    },
+    {
         "check":  "B: the object list fills after Compare",
         "result":  "PASS",
         "detail":  "rows: 4"
+    },
+    {
+        "check":  "B: the compared count matches the number of rows",
+        "result":  "FAIL",
+        "detail":  "status says 3, list has 4 rows (\"Compared 3 objects · 2.4 s\")"
     },
     {
         "check":  "B: the list carries the expected differences",
@@ -320,6 +365,16 @@
         "detail":  "file: D:\\a\\ics-sql-compare\\ics-sql-compare\\artifacts\\saved-script.sql"
     },
     {
+        "check":  "B: the script header version matches the build",
+        "result":  "FAIL",
+        "detail":  "header says \"1.0\", build is 3.0.3"
+    },
+    {
+        "check":  "B: the statement numbers are contiguous from 1",
+        "result":  "FAIL",
+        "detail":  "header declares 9, numbers found: 1,2,4,5,6,7,8,9,10"
+    },
+    {
         "check":  "every header control in main window has a label and sits inside the window",
         "result":  "FAIL",
         "detail":  "Filter dropdown/DropDown; Filter dropdown/DropDown"
@@ -357,7 +412,7 @@
     {
         "check":  "the window answers a UIA call after the hammer",
         "result":  "PASS",
-        "detail":  "responsive=True in 1ms"
+        "detail":  "responsive=True in 2ms"
     },
     {
         "check":  "no exception text on the window after the hammer",
