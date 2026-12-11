@@ -1004,10 +1004,36 @@ jobs:
               if ($done) { Invoke-El $done | Out-Null }
               Start-Sleep -Milliseconds 1500
           }
-          Pick-Target $env:UISMOKE_DB_A
-          Header-Pair 'after changing the target through the picker'
+          function Pick-Source([string]$db) {
+              $pill = Find-Id $main 'SourcePill'
+              if (-not $pill) { return }
+              $before = Visible-Windows
+              Invoke-El $pill | Out-Null
+              $pop = [IntPtr]::Zero
+              $deadline = (Get-Date).AddSeconds(15)
+              while ((Get-Date) -lt $deadline) { Start-Sleep -Milliseconds 300; $pop = New-Window $before; if ($pop -ne [IntPtr]::Zero) { break } }
+              if ($pop -eq [IntPtr]::Zero) { return }
+              Start-Sleep -Milliseconds 1000
+              $picker = Find-Id $pop 'SourceDatabasePicker'
+              if (-not $picker) { [System.Windows.Forms.SendKeys]::SendWait('{ESC}'); return }
+              $before2 = Visible-Windows
+              Invoke-El $picker | Out-Null
+              $list = [IntPtr]::Zero
+              $deadline = (Get-Date).AddSeconds(20)
+              while ((Get-Date) -lt $deadline) { Start-Sleep -Milliseconds 300; $list = New-Window $before2; if ($list -ne [IntPtr]::Zero) { break } }
+              if ($list -eq [IntPtr]::Zero) { [System.Windows.Forms.SendKeys]::SendWait('{ESC}'); return }
+              Start-Sleep -Seconds 2
+              $items = Find-Type $list ([System.Windows.Automation.ControlType]::ListItem)
+              if ($items) { foreach ($i in $items) { try { if ($i.Current.Name -eq $db) { $rb = $i.Current.BoundingRectangle; [W]::Click([int]($rb.Left + $rb.Width / 2), [int]($rb.Top + $rb.Height / 2)); break } } catch { } } }
+              Start-Sleep -Milliseconds 1200
+              $done = Find-Name $pop 'Done'
+              if ($done) { Invoke-El $done | Out-Null }
+              Start-Sleep -Milliseconds 1500
+          }
+          Pick-Source $env:UISMOKE_DB_A
+          Header-Pair 'after changing the source through the picker'
           Pick-Target $env:UISMOKE_DB_B
-          Header-Pair 'after setting the target back'
+          Header-Pair 'after changing the target through the picker'
           $cmpD = Find-Name $main 'Compare'
           if ($cmpD) { Invoke-El $cmpD | Out-Null; $null = Wait-Compare 180; Start-Sleep -Seconds 2 }
           Header-Pair 'after Compare'
