@@ -25,23 +25,48 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           New-Item -ItemType Directory -Force -Path app, assets | Out-Null
-          $zip = Get-ChildItem -Path . -Filter '*3.0.15-exe*.zip' -File | Select-Object -First 1
+          $ver = '3.0.16'
+          $expected = 'FD41C6EEE94B46305E5CF01938E9DA07D2879B22F067CEE49A2FC225363F1AFB'
+          $zip = Get-ChildItem -Path . -Filter ('*' + $ver + '-exe*.zip') -File | Select-Object -First 1
+          $single = Get-ChildItem -Path . -Filter ('*' + $ver + '-single-*.exe') -File | Select-Object -First 1
+          $build = $null
           if ($zip) {
-            $expected = 'FA0361A9529843FBE3FF368316F98CBA4945A30FC8475A6F5864CBECAB8D8E4B'
-            Write-Host ('build under test: ' + $zip.Name + ' (committed to the branch)')
+            $build = $zip
+            Write-Host ('build under test: ' + $zip.Name + ' (zip committed to the branch)')
+          } elseif ($single) {
+            $build = $single
+            Write-Host ('build under test: ' + $single.Name + ' (single-file exe committed to the branch)')
           } else {
-            Write-Host 'the 3.0.15 zip is not in the branch, falling back to the published 3.0.1 asset'
-            gh release download v3.0.1 --repo MahmoudRef3t/ics-sql-compare --pattern 'ics-sql-compare-3.0.1-exe.zip' --dir assets
-            $zip = Get-Item 'assets/ics-sql-compare-3.0.1-exe.zip'
-            $expected = '23EBEB314BE62F6AAE77792238C6E925681AEA266DB6BE5EFD993FF7AC670D1F'
+            throw ('no ' + $ver + ' build on the branch: neither a ' + $ver + ' zip nor a ' + $ver + ' single-file exe was found, so there is nothing to test')
           }
-          Get-Item $zip.FullName | Format-List Name, Length
-          $hash = (Get-FileHash -LiteralPath $zip.FullName -Algorithm SHA256).Hash
+          Get-Item $build.FullName | Format-List Name, Length
+          $hash = (Get-FileHash -LiteralPath $build.FullName -Algorithm SHA256).Hash
           Write-Host ('sha256: ' + $hash + ' expected: ' + $expected)
           if ($expected.Length -ne 64) { throw ('the expected sha256 written in this workflow is ' + $expected.Length + ' characters, not 64: ' + $expected) }
           if ($hash -ne $expected) { throw 'sha256 does not match the expected build' }
-          Expand-Archive -LiteralPath $zip.FullName -DestinationPath app -Force
+          if ($build.Extension -eq '.zip') {
+            Expand-Archive -LiteralPath $build.FullName -DestinationPath app -Force
+          } else {
+            Copy-Item -LiteralPath $build.FullName -Destination (Join-Path 'app' 'IcsCompare.exe') -Force
+          }
+          Get-ChildItem app | Format-Table Name, Length
           (Get-Item 'app/IcsCompare.exe').VersionInfo | Format-List FileVersion, ProductVersion
+          Write-Host '--- dotnet runtimes on the runner ---'
+          dotnet --list-runtimes
+          $desktop8 = @(dotnet --list-runtimes | Where-Object { $_ -match 'Microsoft\.WindowsDesktop\.App 8\.' })
+          if ($desktop8.Count -eq 0) {
+            Write-Host 'Microsoft.WindowsDesktop.App 8.x is missing, installing the .NET Desktop Runtime 8 x64'
+            Invoke-WebRequest -Uri 'https://aka.ms/dotnet/8.0/windowsdesktop-runtime-win-x64.exe' -OutFile (Join-Path $env:TEMP 'dotnet-desktop-8.exe')
+            Start-Process -FilePath (Join-Path $env:TEMP 'dotnet-desktop-8.exe') -ArgumentList '/install','/quiet','/norestart' -Wait
+            Write-Host 'after install:'
+            dotnet --list-runtimes
+            $desktop8 = @(dotnet --list-runtimes | Where-Object { $_ -match 'Microsoft\.WindowsDesktop\.App 8\.' })
+            if ($desktop8.Count -eq 0) { throw 'the .NET Desktop Runtime 8 is still missing after the install' }
+            Write-Host 'RUNTIME-INSTALLED: yes'
+          } else {
+            Write-Host ('desktop runtime 8 already on the runner: ' + ($desktop8 -join '; '))
+            Write-Host 'RUNTIME-INSTALLED: no, it was already there'
+          }
 
       - name: Build two local databases that differ
         shell: powershell
@@ -82,7 +107,7 @@ jobs:
           UISMOKE_SERVER: '(localdb)\MSSQLLocalDB'
           UISMOKE_DB_A: 'CompareA'
           UISMOKE_DB_B: 'CompareB'
-          PRODUCT_VERSION: '3.0.15'
+          PRODUCT_VERSION: '3.0.16'
         run: |
           # Full UI matrix for an ICS SQL COMPARE build on a real Windows runner.
           # Phase A: set both sides the way a person would (popovers + database picker), then Compare.
@@ -1412,6 +1437,66 @@ jobs:
               $titleH = [W]::Title($main)
               Check 'I: the main window title carries the new name' ($titleH -match '^ICS COMPARE \d') ('title: ' + $titleH)
               Sum ('- I: report name check: the build under test is ' + $env:PRODUCT_VERSION + ' with exe ' + (Split-Path $exePath -Leaf))
+              [W]::Close($main)
+              Start-Sleep -Seconds 3
+          }
+
+          # ---------------- PHASE K: the Arabic changes tab ----------------
+          Get-Process IcsCompare, IcsSqlCompare -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue
+          Start-Sleep -Milliseconds 900
+          Sum '## Phase K: the Arabic changes tab'
+          $main = Start-App
+          Check 'K: the app starts for the changes tab' ($main -ne [IntPtr]::Zero) ('title: ' + [W]::Title($main))
+          if ($main -ne [IntPtr]::Zero) {
+              Start-Sleep -Seconds 3
+              $tabs = Find-Type $main ([System.Windows.Automation.ControlType]::TabItem)
+              $tabNames = New-Object System.Collections.ArrayList
+              if ($tabs) { foreach ($t in $tabs) { try { [void]$tabNames.Add($t.Current.Name) } catch { } } }
+              Sum ('- K: tabs on the main window: ' + $tabNames.Count + ' -> ' + ($tabNames -join ' / '))
+              $btnsK = Find-Type $main ([System.Windows.Automation.ControlType]::Button)
+              $btnNamesK = New-Object System.Collections.ArrayList
+              if ($btnsK) { foreach ($b in $btnsK) { try { [void]$btnNamesK.Add($b.Current.Name) } catch { } } }
+              Sum ('- K: buttons on the main window: ' + ($btnNamesK -join ' / '))
+              $arabicTab = $null
+              if ($tabs) {
+                  foreach ($t in $tabs) {
+                      $nm = ''
+                      try { $nm = $t.Current.Name } catch { }
+                      if ($nm -match 'تغيير|التغييرات|عربي|العربية|Arabic|Changes') { $arabicTab = $t; break }
+                  }
+              }
+              Check 'K: the Arabic changes tab is on the main window' ($null -ne $arabicTab) ('tab names: ' + ($tabNames -join ' / '))
+              if ($arabicTab) {
+                  Sum ('- K: opening the tab named "' + $arabicTab.Current.Name + '"')
+                  $okSel = Invoke-El $arabicTab
+                  if (-not $okSel) {
+                      try {
+                          $rc = $arabicTab.Current.BoundingRectangle
+                          [void][W]::Click([int]($rc.Left + $rc.Width / 2), [int]($rc.Top + $rc.Height / 2))
+                          $okSel = $true
+                      } catch { }
+                  }
+                  Start-Sleep -Seconds 2
+                  Check 'K: the changes tab opens' $okSel 'clicked or selected the tab'
+                  Shot $main 'K-changes-tab.png' $true
+                  $textsK = Text-Names $main ([System.Windows.Automation.ControlType]::Text)
+                  $allK = ($textsK -join ' | ')
+                  $adds = ([regex]::Matches($allK, 'إضافة|اضافة')).Count
+                  $dels = ([regex]::Matches($allK, 'حذف')).Count
+                  $mods = ([regex]::Matches($allK, 'تعديل')).Count
+                  Sum ('- K: text on the tab: ' + $textsK.Count + ' elements, first 14: ' + (($textsK | Select-Object -First 14) -join ' | '))
+                  Sum ('- K: badge counts in the text: إضافة ' + $adds + ', حذف ' + $dels + ', تعديل ' + $mods)
+                  Check 'K: the changes tab shows the إضافة badge' ($adds -ge 1) ('count ' + $adds)
+                  Check 'K: the changes tab shows the حذف badge' ($dels -ge 1) ('count ' + $dels)
+                  Check 'K: the changes tab shows the تعديل badge' ($mods -ge 1) ('count ' + $mods)
+                  $rowsK = Find-Type $main ([System.Windows.Automation.ControlType]::ListItem)
+                  $rowNamesK = New-Object System.Collections.ArrayList
+                  if ($rowsK) { foreach ($r in $rowsK) { try { [void]$rowNamesK.Add($r.Current.Name) } catch { } } }
+                  Sum ('- K: grouped rows: ' + $rowNamesK.Count + ' -> ' + (($rowNamesK | Select-Object -First 12) -join ' / '))
+                  Check 'K: the changes tab lists grouped changes' ($rowNamesK.Count -ge 1) ('rows ' + $rowNamesK.Count)
+                  $groups = @($rowNamesK | Where-Object { $_ -match 'جداول|Tables|إجراءات|Views|Procedures' })
+                  Sum ('- K: group headings found: ' + $groups.Count + ' -> ' + (($groups | Select-Object -First 8) -join ' / '))
+              }
               [W]::Close($main)
               Start-Sleep -Seconds 3
           }
