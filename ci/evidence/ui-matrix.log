@@ -1,0 +1,182 @@
+[08:32:33] ## UI matrix run
+[08:32:33] - build under test: file version 3.0.3.0, product 3.0.3
+[08:32:33] - screen 1024x768, session 2
+[08:32:33] ## Phase A: connect through the popovers and the picker, then Compare
+[08:32:36] - window appeared: title "ICS SQL COMPARE" 460x190 at 2600ms
+[08:32:38] - **PASS** A: main window opens: title: ICS SQL COMPARE
+[08:32:38] - process DPI awareness: 1 (0=unaware,1=system,2=permonitor)
+[08:32:41] - **FAIL** A source: pill is present: 
+[08:32:41] - **FAIL** A target: pill is present: 
+[08:32:41] - **FAIL** A: Compare is present: 
+[08:32:41] - A: object list rows: 0 -> 
+[08:32:41] - **FAIL** A: Compare fills the object list: rows: 0
+[08:32:41] - **PASS** A: no exception text on the window after Compare: found: 
+[08:32:41] - A: object list rows: 0 -> 
+[08:32:41] - **FAIL** A: the object list fills after Compare: rows: 0
+[08:32:41] - **FAIL** A: the list carries the expected differences: looking for NewTable and OldTable in: 
+[08:32:41] - **FAIL** A: the list carries the changed table: looking for Customers
+[08:32:41] - **FAIL** A: Definitions shows DDL for the selected object: longest definition text: 0 chars, starts: 
+[08:32:41] - **FAIL** A: Script tab produces a script: script text: 0 chars, starts: 
+[08:32:41] - **FAIL** A: search box is present: 
+[08:32:41] - **FAIL** A: the list has group tick boxes: check boxes: 0
+[08:32:43] - **PASS** A: Ctrl+F focuses the search box: focused id: ObjectSearchBox
+[08:32:43] - **FAIL** A: the splitter can be dragged: no Thumb control
+[08:32:43] - **FAIL** A: Save script is present: 
+[08:32:43] tree unavailable: A: main window after compare
+[08:32:44] - **PASS** A: the app closes cleanly with Alt+F4: exited=True
+[08:32:44] ### file after the manual pick: projects.json (219 bytes)
+[08:32:44] ```
+[08:32:44] {
+  "FormatVersion": 1,
+  "SelectedId": "c2fc989fb0684fd4aead2097a677d88a",
+  "Projects": [
+    {
+      "FormatVersion": 1,
+      "Id": "c2fc989fb0684fd4aead2097a677d88a",
+      "Name": "Project 1"
+    }
+  ]
+}
+[08:32:44] ```
+[08:32:44] ### file after the manual pick: settings.ini (170 bytes)
+[08:32:44] ```
+[08:32:44] # ICS SQL COMPARE settings
+theme=light
+accent=#38BDF8
+source=
+target=
+windowwidth=1000
+windowheight=696
+windowmaximized=false
+recent=
+rememberpasswords=true
+
+[08:32:44] ```
+[08:32:44] ### settings written by the app after the manual pick
+[08:32:44] ```
+[08:32:44] source=
+[08:32:44] target=
+[08:32:44] ```
+[08:32:44] - **FAIL** A: the picked source database is saved in the connection string: saved: source=
+[08:32:44] - **FAIL** A: the picked target database is saved in the connection string: saved: target=
+[08:32:44] ## Phase B: preset connections, deep matrix
+[08:32:44] - window appeared: title "ICS SQL COMPARE" 460x190 at 200ms
+[08:32:45] - window appeared: title "ICS SQL COMPARE 3.0.3" 1000x696 at 700ms
+[08:32:49] - **PASS** B: main window opens: title: ICS SQL COMPARE 3.0.3
+[08:32:53] - **PASS** B: the preset databases show on the window: ICS | ICS SQL COMPARE 3.0.3 | CompareA | (localdb)MSSQLLocalDB · Windows login | ? | ? | CompareB | (localdb)MSSQLLocalDB · Windows login | ? | ?
+[08:32:54] - **PASS** B: the window is at the fitted size 1000x696: actual: 1000x696
+[08:32:54] #### header geometry at 1000x696: window 1000x696 (screen x 0..1000)
+[08:32:54] | label | id | left | right | width | offscreen |
+[08:32:54] | --- | --- | --- | --- | --- | --- |
+[08:32:54] | Minimize | Minimize | 853 | 900 | 47 | False |
+[08:32:54] | Maximize | Maximize | 900 | 946 | 46 | False |
+[08:32:54] | Close | Close | 946 | 993 | 47 | False |
+[08:32:54] | Source database | SourcePill | 232 | 472 | 240 | False |
+[08:32:54] | Target database | TargetPill | 522 | 762 | 240 | False |
+[08:32:54] | Swap source and target | SwapSides | 485 | 519 | 34 | False |
+[08:32:54] | Compare | Compare | 779 | 875 | 96 | False |
+[08:32:54] | Switch between the light and dark theme | ToggleTheme | 875 | 926 | 51 | False |
+[08:32:54] | More: recent pairs, snapshots, history | MoreMenu | 934 | 976 | 42 | False |
+[08:32:54] - **PASS** no header control is clipped at 1000x696: outside or offscreen:  (window x 0..1000)
+[08:32:54] - **PASS** no two header controls overlap at 1000x696: 
+[08:32:54] - shot B-main-1000x696.png: 1000x696 colors=141 printwindow=True
+[08:32:54] inline image B-main-1000x696.png 39302 bytes
+[08:32:55] - shot B-source-popover-1000x696.png: 420x288 colors=30 printwindow=True
+[08:32:55] inline image B-source-popover-1000x696.png 9838 bytes
+[08:32:57] - shot B-target-popover-1000x696.png: 420x288 colors=30 printwindow=True
+[08:32:57] inline image B-target-popover-1000x696.png 9740 bytes
+[08:32:59] <details><summary>tree: B: main window (56)</summary>
+[08:32:59] ```
+[08:32:59] ControlType.Window | id="" | name="" | enabled=True | off=False
+[08:32:59] ControlType.ToolTip | id="" | name="The database the script changes. Click to change it." | enabled=True | off=False
+[08:32:59] ControlType.Text | id="" | name="The database the script changes. Click to change it." | enabled=True | off=False
+[08:32:59] ControlType.TitleBar | id="TitleBar" | name="ICS SQL COMPARE 3.0.3" | enabled=True | off=False
+[08:32:59] ControlType.MenuBar | id="SystemMenuBar" | name="System Menu Bar" | enabled=True | off=False
+[08:32:59] ControlType.MenuItem | id="Item 1" | name="System" | enabled=True | off=False
+[08:32:59] ControlType.Button | id="Minimize" | name="Minimize" | enabled=True | off=False
+[08:32:59] ControlType.Button | id="Maximize" | name="Maximize" | enabled=True | off=False
+[08:32:59] ControlType.Button | id="Close" | name="Close" | enabled=True | off=False
+[08:32:59] ControlType.Text | id="" | name="ICS" | enabled=True | off=False
+[08:32:59] ControlType.Text | id="" | name="ICS SQL COMPARE 3.0.3" | enabled=True | off=False
+[08:32:59] ControlType.Button | id="SourcePill" | name="Source database" | enabled=True | off=False
+[08:32:59] ControlType.Text | id="" | name="CompareA" | enabled=True | off=False
+[08:32:59] ControlType.Text | id="" | name="(localdb)MSSQLLocalDB · Windows login" | enabled=True | off=False
+[08:32:59] ControlType.Text | id="" | name="?" | enabled=True | off=False
+[08:32:59] ControlType.Text | id="" | name="?" | enabled=True | off=False
+[08:32:59] ControlType.Button | id="TargetPill" | name="Target database" | enabled=True | off=False
+[08:32:59] ControlType.Text | id="" | name="CompareB" | enabled=True | off=False
+[08:32:59] ControlType.Text | id="" | name="(localdb)MSSQLLocalDB · Windows login" | enabled=True | off=False
+[08:32:59] ControlType.Text | id="" | name="?" | enabled=True | off=False
+[08:32:59] ControlType.Button | id="SwapSides" | name="Swap source and target" | enabled=True | off=False
+[08:32:59] ControlType.Text | id="" | name="?" | enabled=True | off=False
+[08:32:59] ControlType.Button | id="Compare" | name="Compare" | enabled=True | off=False
+[08:32:59] ControlType.Text | id="" | name="Compare" | enabled=True | off=False
+[08:32:59] ControlType.Button | id="ToggleTheme" | name="Switch between the light and dark theme" | enabled=True | off=False
+[08:32:59] ControlType.Button | id="MoreMenu" | name="More: recent pairs, snapshots, history" | enabled=True | off=False
+[08:32:59] ControlType.Text | id="" | name="…" | enabled=True | off=False
+[08:32:59] ControlType.Edit | id="ObjectSearchBox" | name="" | enabled=True | off=False
+[08:32:59] ControlType.Text | id="" | name="Search by name or type" | enabled=True | off=False
+[08:32:59] ControlType.Text | id="" | name="Ready" | enabled=True | off=False
+[08:32:59] ControlType.Text | id="" | name="TYPE" | enabled=True | off=False
+[08:32:59] ControlType.Text | id="" | name="NAME" | enabled=True | off=False
+[08:32:59] ControlType.Text | id="" | name="CHANGE" | enabled=True | off=False
+[08:32:59] ControlType.Text | id="" | name="WHAT" | enabled=True | off=False
+[08:32:59] ControlType.List | id="" | name="" | enabled=True | off=False
+[08:32:59] ControlType.Text | id="" | name="Nothing has been read yet" | enabled=True | off=False
+[08:32:59] ControlType.Text | id="" | name="Press Compare to read both databases. Until then nothing is read and nothing is written." | enabled=True | off=False
+[08:32:59] ControlType.Thumb | id="" | name="" | enabled=True | off=False
+[08:32:59] ControlType.RadioButton | id="DefinitionsTab" | name="Definitions" | enabled=True | off=False
+[08:32:59] ControlType.Text | id="" | name="Definitions" | enabled=True | off=False
+[08:32:59] ControlType.RadioButton | id="ScriptTab" | name="Script" | enabled=True | off=False
+[08:32:59] ControlType.Text | id="" | name="Script" | enabled=True | off=False
+[08:32:59] ControlType.Text | id="" | name="" | enabled=True | off=False
+[08:32:59] ControlType.Text | id="" | name="SOURCE" | enabled=True | off=False
+[08:32:59] ControlType.Text | id="" | name="(localdb)MSSQLLocalDB / CompareA" | enabled=True | off=False
+[08:32:59] ControlType.Document | id="" | name="" | enabled=True | off=False
+[08:32:59] ControlType.Text | id="" | name="TARGET" | enabled=True | off=False
+[08:32:59] ControlType.Text | id="" | name="(localdb)MSSQLLocalDB / CompareB" | enabled=True | off=False
+[08:32:59] ControlType.Document | id="" | name="" | enabled=True | off=False
+[08:32:59] ControlType.Text | id="" | name="Select an object in the list to see its definition on both sides." | enabled=True | off=False
+[08:32:59] ControlType.Text | id="" | name="" | enabled=True | off=False
+[08:32:59] ControlType.Text | id="" | name="" | enabled=True | off=False
+[08:32:59] ControlType.Button | id="RunOnTarget" | name="Run on target" | enabled=False | off=False
+[08:32:59] ControlType.Text | id="" | name="Run on target…" | enabled=False | off=False
+[08:32:59] ControlType.Button | id="SaveScript" | name="Save script" | enabled=False | off=False
+[08:32:59] ControlType.Text | id="" | name="Save script" | enabled=False | off=False
+[08:32:59] ```
+[08:32:59] </details>
+[08:33:08] - B: object list rows: 0 -> 
+[08:33:08] - **FAIL** B: the object list fills after Compare: rows: 0
+[08:33:08] - **FAIL** B: the list carries the expected differences: looking for NewTable and OldTable in: 
+[08:33:08] - **FAIL** B: the list carries the changed table: looking for Customers
+[08:33:10] - **FAIL** B: Definitions shows DDL for the selected object: longest definition text: 0 chars, starts: 
+[08:33:10] - shot B-definitions.png: 1000x696 colors=130 printwindow=True
+[08:33:10] inline image B-definitions.png 40945 bytes
+[08:33:11] - **FAIL** B: Script tab produces a script: script text: 0 chars, starts: 
+[08:33:11] - shot B-script-tab.png: 1000x696 colors=125 printwindow=True
+[08:33:11] inline image B-script-tab.png 37917 bytes
+[08:33:12] - **PASS** B: search box is present: 
+[08:33:14] - **FAIL** B: search by name filters the list: rows now: 0 of 0 -> 
+[08:33:16] - **PASS** B: a search with no match empties the list: rows: 0
+[08:33:18] - **FAIL** B: search by type filters the list: rows for "table": 0
+[08:33:20] - **FAIL** B: the list has group tick boxes: check boxes: 0
+[08:33:21] - **PASS** B: Ctrl+F focuses the search box: focused id: ObjectSearchBox
+[08:33:22] - **FAIL** B: the splitter can be dragged: top before 433 after 433
+[08:33:23] - **PASS** B: Save script is present: 
+[08:33:45] - **FAIL** B: Save script opens a save dialog: dialog: 
+[08:33:48] #### buttons: main window
+[08:33:48] | label | id | type | left | right | w | h | enabled | outside/overlap | click result |
+[08:33:48] | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+[08:33:48] | Minimize | Restore | Button | 853 | 900 | 47 | 30 | True | False | clicked, nothing appeared |
+[08:33:48] | Maximize | Restore | Button | -31940 | -31894 | 46 | 27 | True | True | clicked, nothing appeared |
+[08:33:48] | Close | Close | Button | 938 | 992 | 54 | 22 | False | False | clicked, nothing appeared |
+[08:33:48] - **FAIL** every header control in main window has a label and sits inside the window: Maximize/Restore
+[08:33:48] - **PASS** every control in main window has an accessible name: 
+[08:33:48] - **FAIL** theme switch is present: 
+[08:33:48] ## Stability
+[08:33:58] - **PASS** the window answers a UIA call after the hammer: responsive=True in 2ms
+[08:33:58] - **PASS** no exception text on the window after the hammer: found: 
+[08:33:58] - **FAIL** the process is still running: exited=True
+[08:33:58] - **PASS** no new crash in the event log: before 0 after 0
+[08:33:58] tree unavailable: B: main window after hammer
+[08:33:59] RESULT: 45 checks, 28 failed

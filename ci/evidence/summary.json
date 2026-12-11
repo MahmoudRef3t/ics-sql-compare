@@ -1,0 +1,227 @@
+[
+    {
+        "check":  "A: main window opens",
+        "result":  "PASS",
+        "detail":  "title: ICS SQL COMPARE"
+    },
+    {
+        "check":  "A source: pill is present",
+        "result":  "FAIL",
+        "detail":  ""
+    },
+    {
+        "check":  "A target: pill is present",
+        "result":  "FAIL",
+        "detail":  ""
+    },
+    {
+        "check":  "A: Compare is present",
+        "result":  "FAIL",
+        "detail":  ""
+    },
+    {
+        "check":  "A: Compare fills the object list",
+        "result":  "FAIL",
+        "detail":  "rows: 0"
+    },
+    {
+        "check":  "A: no exception text on the window after Compare",
+        "result":  "PASS",
+        "detail":  "found: "
+    },
+    {
+        "check":  "A: the object list fills after Compare",
+        "result":  "FAIL",
+        "detail":  "rows: 0"
+    },
+    {
+        "check":  "A: the list carries the expected differences",
+        "result":  "FAIL",
+        "detail":  "looking for NewTable and OldTable in: "
+    },
+    {
+        "check":  "A: the list carries the changed table",
+        "result":  "FAIL",
+        "detail":  "looking for Customers"
+    },
+    {
+        "check":  "A: Definitions shows DDL for the selected object",
+        "result":  "FAIL",
+        "detail":  "longest definition text: 0 chars, starts: "
+    },
+    {
+        "check":  "A: Script tab produces a script",
+        "result":  "FAIL",
+        "detail":  "script text: 0 chars, starts: "
+    },
+    {
+        "check":  "A: search box is present",
+        "result":  "FAIL",
+        "detail":  ""
+    },
+    {
+        "check":  "A: the list has group tick boxes",
+        "result":  "FAIL",
+        "detail":  "check boxes: 0"
+    },
+    {
+        "check":  "A: Ctrl+F focuses the search box",
+        "result":  "PASS",
+        "detail":  "focused id: ObjectSearchBox"
+    },
+    {
+        "check":  "A: the splitter can be dragged",
+        "result":  "FAIL",
+        "detail":  "no Thumb control"
+    },
+    {
+        "check":  "A: Save script is present",
+        "result":  "FAIL",
+        "detail":  ""
+    },
+    {
+        "check":  "A: the app closes cleanly with Alt+F4",
+        "result":  "PASS",
+        "detail":  "exited=True"
+    },
+    {
+        "check":  "A: the picked source database is saved in the connection string",
+        "result":  "FAIL",
+        "detail":  "saved: source="
+    },
+    {
+        "check":  "A: the picked target database is saved in the connection string",
+        "result":  "FAIL",
+        "detail":  "saved: target="
+    },
+    {
+        "check":  "B: main window opens",
+        "result":  "PASS",
+        "detail":  "title: ICS SQL COMPARE 3.0.3"
+    },
+    {
+        "check":  "B: the preset databases show on the window",
+        "result":  "PASS",
+        "detail":  "ICS | ICS SQL COMPARE 3.0.3 | CompareA | (localdb)MSSQLLocalDB · Windows login | ? | ? | CompareB | (localdb)MSSQLLocalDB · Windows login | ? | ?"
+    },
+    {
+        "check":  "B: the window is at the fitted size 1000x696",
+        "result":  "PASS",
+        "detail":  "actual: 1000x696"
+    },
+    {
+        "check":  "no header control is clipped at 1000x696",
+        "result":  "PASS",
+        "detail":  "outside or offscreen:  (window x 0..1000)"
+    },
+    {
+        "check":  "no two header controls overlap at 1000x696",
+        "result":  "PASS",
+        "detail":  ""
+    },
+    {
+        "check":  "B: the object list fills after Compare",
+        "result":  "FAIL",
+        "detail":  "rows: 0"
+    },
+    {
+        "check":  "B: the list carries the expected differences",
+        "result":  "FAIL",
+        "detail":  "looking for NewTable and OldTable in: "
+    },
+    {
+        "check":  "B: the list carries the changed table",
+        "result":  "FAIL",
+        "detail":  "looking for Customers"
+    },
+    {
+        "check":  "B: Definitions shows DDL for the selected object",
+        "result":  "FAIL",
+        "detail":  "longest definition text: 0 chars, starts: "
+    },
+    {
+        "check":  "B: Script tab produces a script",
+        "result":  "FAIL",
+        "detail":  "script text: 0 chars, starts: "
+    },
+    {
+        "check":  "B: search box is present",
+        "result":  "PASS",
+        "detail":  ""
+    },
+    {
+        "check":  "B: search by name filters the list",
+        "result":  "FAIL",
+        "detail":  "rows now: 0 of 0 -\u003e "
+    },
+    {
+        "check":  "B: a search with no match empties the list",
+        "result":  "PASS",
+        "detail":  "rows: 0"
+    },
+    {
+        "check":  "B: search by type filters the list",
+        "result":  "FAIL",
+        "detail":  "rows for \"table\": 0"
+    },
+    {
+        "check":  "B: the list has group tick boxes",
+        "result":  "FAIL",
+        "detail":  "check boxes: 0"
+    },
+    {
+        "check":  "B: Ctrl+F focuses the search box",
+        "result":  "PASS",
+        "detail":  "focused id: ObjectSearchBox"
+    },
+    {
+        "check":  "B: the splitter can be dragged",
+        "result":  "FAIL",
+        "detail":  "top before 433 after 433"
+    },
+    {
+        "check":  "B: Save script is present",
+        "result":  "PASS",
+        "detail":  ""
+    },
+    {
+        "check":  "B: Save script opens a save dialog",
+        "result":  "FAIL",
+        "detail":  "dialog: "
+    },
+    {
+        "check":  "every header control in main window has a label and sits inside the window",
+        "result":  "FAIL",
+        "detail":  "Maximize/Restore"
+    },
+    {
+        "check":  "every control in main window has an accessible name",
+        "result":  "PASS",
+        "detail":  ""
+    },
+    {
+        "check":  "theme switch is present",
+        "result":  "FAIL",
+        "detail":  ""
+    },
+    {
+        "check":  "the window answers a UIA call after the hammer",
+        "result":  "PASS",
+        "detail":  "responsive=True in 2ms"
+    },
+    {
+        "check":  "no exception text on the window after the hammer",
+        "result":  "PASS",
+        "detail":  "found: "
+    },
+    {
+        "check":  "the process is still running",
+        "result":  "FAIL",
+        "detail":  "exited=True"
+    },
+    {
+        "check":  "no new crash in the event log",
+        "result":  "PASS",
+        "detail":  "before 0 after 0"
+    }
+]
