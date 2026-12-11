@@ -25,12 +25,12 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           New-Item -ItemType Directory -Force -Path app, assets | Out-Null
-          $zip = Get-ChildItem -Path . -Filter '*3.0.5-exe*.zip' -File | Select-Object -First 1
+          $zip = Get-ChildItem -Path . -Filter '*3.0.6-exe*.zip' -File | Select-Object -First 1
           if ($zip) {
-            $expected = 'F1D5E0BF9DDB5FA990EECD42A7A792FBA2126424AC20EC9572ADAA99F698D2F7'
+            $expected = '5A7D450B1068E2C3DBE4D5C9D5ECBB82D4AA173CE25BCEFD4B5DBFE4480C31A3'
             Write-Host ('build under test: ' + $zip.Name + ' (committed to the branch)')
           } else {
-            Write-Host 'the 3.0.5 zip is not in the branch, falling back to the published 3.0.1 asset'
+            Write-Host 'the 3.0.6 zip is not in the branch, falling back to the published 3.0.1 asset'
             gh release download v3.0.1 --repo MahmoudRef3t/ics-sql-compare --pattern 'ics-sql-compare-3.0.1-exe.zip' --dir assets
             $zip = Get-Item 'assets/ics-sql-compare-3.0.1-exe.zip'
             $expected = '23EBEB314BE62F6AAE77792238C6E925681AEA266DB6BE5EFD993FF7AC670D1F'
@@ -81,7 +81,7 @@ jobs:
           UISMOKE_SERVER: '(localdb)\MSSQLLocalDB'
           UISMOKE_DB_A: 'CompareA'
           UISMOKE_DB_B: 'CompareB'
-          PRODUCT_VERSION: '3.0.5'
+          PRODUCT_VERSION: '3.0.6'
         run: |
           # Full UI matrix for an ICS SQL COMPARE build on a real Windows runner.
           # Phase A: set both sides the way a person would (popovers + database picker), then Compare.
@@ -248,31 +248,49 @@ jobs:
           function Header-Gaps {
               $win = New-Object 'W+RECT'; [void][W]::GetWindowRect($main, [ref]$win)
               $all = All-Of $main
+              $byId = @{}
               $rows = New-Object System.Collections.ArrayList
+              $brand = $null; $brandLeft = 999999
               foreach ($el in $all) {
                   try {
                       $c = $el.Current
-                      if ($c.ControlType.ProgrammaticName -ne 'ControlType.Button') { continue }
                       $r = $c.BoundingRectangle
                       if ($r.Width -le 0 -or $r.Height -le 0) { continue }
-                      if ($r.Top -gt ($win.Top + 120)) { continue }
-                      [void]$rows.Add([pscustomobject]@{ id = $c.AutomationId; name = $c.Name; left = [int]$r.Left; right = [int]$r.Right })
+                      if ($c.ControlType.ProgrammaticName -eq 'ControlType.Button') {
+                          if ($r.Top -gt ($win.Top + 120)) { continue }
+                          [void]$rows.Add([pscustomobject]@{ id = $c.AutomationId; name = $c.Name; left = [int]$r.Left; right = [int]$r.Right })
+                          if ($c.AutomationId) { $byId[$c.AutomationId] = [pscustomobject]@{ left = [int]$r.Left; right = [int]$r.Right } }
+                      } elseif ($c.Name -match 'ICS SQL COMPARE') {
+                          if ([int]$r.Left -lt $brandLeft) { $brandLeft = [int]$r.Left; $brand = [pscustomobject]@{ left = [int]$r.Left; right = [int]$r.Right; name = $c.Name } }
+                      }
                   } catch { }
               }
               $sorted = @($rows | Sort-Object left)
               Sum '| left control | right control | gap px |'; Sum '| --- | --- | --- |'
-              $zero = @()
               for ($i = 0; $i -lt $sorted.Count - 1; $i++) {
                   $gap = $sorted[$i + 1].left - $sorted[$i].right
                   Sum ('| {0} ({1}) | {2} ({3}) | {4} |' -f $sorted[$i].name, $sorted[$i].id, $sorted[$i + 1].name, $sorted[$i + 1].id, $gap)
-                  if ($gap -le 0) { $zero += ($sorted[$i].id + '->' + $sorted[$i + 1].id + ' ' + $gap + 'px') }
               }
-              Check 'no two adjacent header controls touch or overlap' ($zero.Count -eq 0) ($zero -join '; ')
-              $cmp = $sorted | Where-Object { $_.id -eq 'Compare' } | Select-Object -First 1
-              $thm = $sorted | Where-Object { $_.id -eq 'ToggleTheme' } | Select-Object -First 1
-              if ($cmp -and $thm) {
-                  $gap = $thm.left - $cmp.right
-                  Check 'the gap between Compare and the theme button is 14px' ($gap -eq 14) ('measured ' + $gap + 'px')
+              if ($brand) { Sum ('- brand element: "' + $brand.name + '" at ' + $brand.left + '..' + $brand.right) } else { Sum '- brand element: not found' }
+              $pairs = @(
+                  @{ a = 'window left edge'; b = 'brand'; want = 16 },
+                  @{ a = 'brand'; b = 'SourcePill'; want = 28 },
+                  @{ a = 'SourcePill'; b = 'SwapSides'; want = 10 },
+                  @{ a = 'SwapSides'; b = 'TargetPill'; want = 10 },
+                  @{ a = 'TargetPill'; b = 'Compare'; want = 14 },
+                  @{ a = 'Compare'; b = 'ToggleTheme'; want = 14 },
+                  @{ a = 'ToggleTheme'; b = 'MoreMenu'; want = 8 }
+              )
+              foreach ($p in $pairs) {
+                  $ar = $null; $br = $null
+                  if ($p.a -eq 'window left edge') { $ar = [pscustomobject]@{ left = $win.Left; right = $win.Left } } elseif ($p.a -eq 'brand') { $ar = $brand } else { $ar = $byId[$p.a] }
+                  if ($p.b -eq 'brand') { $br = $brand } else { $br = $byId[$p.b] }
+                  if ($null -eq $ar -or $null -eq $br) {
+                      Check ('the gap from ' + $p.a + ' to ' + $p.b + ' is ' + $p.want + 'px') $false ('missing element: ' + $(if ($null -eq $ar) { $p.a } else { $p.b }))
+                      continue
+                  }
+                  $gap = $br.left - $ar.right
+                  Check ('the gap from ' + $p.a + ' to ' + $p.b + ' is ' + $p.want + 'px') ($gap -eq $p.want) ('measured ' + $gap + 'px')
               }
           }
 
