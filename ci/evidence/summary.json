@@ -2,27 +2,107 @@
     {
         "check":  "A: main window opens",
         "result":  "PASS",
-        "detail":  "title: ICS SQL COMPARE"
+        "detail":  "title: ICS SQL COMPARE 3.0.3"
     },
     {
         "check":  "A source: pill is present",
-        "result":  "FAIL",
+        "result":  "PASS",
         "detail":  ""
+    },
+    {
+        "check":  "A source: popover opens",
+        "result":  "PASS",
+        "detail":  ""
+    },
+    {
+        "check":  "A source: database picker is present",
+        "result":  "PASS",
+        "detail":  ""
+    },
+    {
+        "check":  "A source: database list opens",
+        "result":  "PASS",
+        "detail":  ""
+    },
+    {
+        "check":  "A source: database list shows no exception",
+        "result":  "PASS",
+        "detail":  "exception text: "
+    },
+    {
+        "check":  "A source: database list shows CompareA",
+        "result":  "PASS",
+        "detail":  "names: CompareA, CompareB, master, model, msdb, tempdb"
+    },
+    {
+        "check":  "A source: a database row can be clicked",
+        "result":  "PASS",
+        "detail":  ""
+    },
+    {
+        "check":  "A source: the clicked row is selected",
+        "result":  "PASS",
+        "detail":  "selected: CompareA"
+    },
+    {
+        "check":  "A source: the pill shows the chosen database",
+        "result":  "PASS",
+        "detail":  "window texts: ICS | ICS SQL COMPARE 3.0.3 | CompareA | (localdb)\\MSSQLLocalDB · Windows login | ? | ? | (pick a database) | no server yet · Windows login | ? | ? | Compare | …"
     },
     {
         "check":  "A target: pill is present",
-        "result":  "FAIL",
+        "result":  "PASS",
         "detail":  ""
     },
     {
+        "check":  "A target: popover opens",
+        "result":  "PASS",
+        "detail":  ""
+    },
+    {
+        "check":  "A target: database picker is present",
+        "result":  "PASS",
+        "detail":  ""
+    },
+    {
+        "check":  "A target: database list opens",
+        "result":  "PASS",
+        "detail":  ""
+    },
+    {
+        "check":  "A target: database list shows no exception",
+        "result":  "PASS",
+        "detail":  "exception text: "
+    },
+    {
+        "check":  "A target: database list shows CompareB",
+        "result":  "PASS",
+        "detail":  "names: CompareA, CompareB, master, model, msdb, tempdb"
+    },
+    {
+        "check":  "A target: a database row can be clicked",
+        "result":  "PASS",
+        "detail":  ""
+    },
+    {
+        "check":  "A target: the clicked row is selected",
+        "result":  "PASS",
+        "detail":  "selected: CompareB"
+    },
+    {
+        "check":  "A target: the pill shows the chosen database",
+        "result":  "PASS",
+        "detail":  "window texts: ICS | ICS SQL COMPARE 3.0.3 | CompareA | (localdb)\\MSSQLLocalDB · Windows login | ? | ? | CompareB | (localdb)\\MSSQLLocalDB · Windows login | ? | ? | Compare | …"
+    },
+    {
         "check":  "A: Compare is present",
-        "result":  "FAIL",
+        "result":  "PASS",
         "detail":  ""
     },
     {
         "check":  "A: Compare fills the object list",
-        "result":  "FAIL",
-        "detail":  "rows: 0"
+        "result":  "PASS",
+        "detail":  "rows: 4"
     },
     {
         "check":  "A: no exception text on the window after Compare",
@@ -31,17 +111,17 @@
     },
     {
         "check":  "A: the object list fills after Compare",
-        "result":  "FAIL",
-        "detail":  "rows: 0"
+        "result":  "PASS",
+        "detail":  "rows: 4"
     },
     {
         "check":  "A: the list carries the expected differences",
-        "result":  "FAIL",
-        "detail":  "looking for NewTable and OldTable in: "
+        "result":  "PASS",
+        "detail":  "looking for NewTable and OldTable in: dbo.Customers, Update (Table) dbo.Orders, Update (Table) dbo.OldTable, Add (Table) dbo.NewTable, Remove (Table)"
     },
     {
         "check":  "A: the list carries the changed table",
-        "result":  "FAIL",
+        "result":  "PASS",
         "detail":  "looking for Customers"
     },
     {
@@ -56,13 +136,38 @@
     },
     {
         "check":  "A: search box is present",
-        "result":  "FAIL",
+        "result":  "PASS",
         "detail":  ""
     },
     {
+        "check":  "A: search by name filters the list",
+        "result":  "PASS",
+        "detail":  "rows now: 1 of 4 -\u003e dbo.Customers, Update (Table)"
+    },
+    {
+        "check":  "A: a search with no match empties the list",
+        "result":  "PASS",
+        "detail":  "rows: 0"
+    },
+    {
+        "check":  "A: search by type filters the list",
+        "result":  "PASS",
+        "detail":  "rows for \"table\": 4"
+    },
+    {
         "check":  "A: the list has group tick boxes",
-        "result":  "FAIL",
-        "detail":  "check boxes: 0"
+        "result":  "PASS",
+        "detail":  "check boxes: 4"
+    },
+    {
+        "check":  "A: a group tick toggles",
+        "result":  "PASS",
+        "detail":  "before On after Off"
+    },
+    {
+        "check":  "A: the group tick toggles back",
+        "result":  "PASS",
+        "detail":  "now On"
     },
     {
         "check":  "A: Ctrl+F focuses the search box",
@@ -71,13 +176,23 @@
     },
     {
         "check":  "A: the splitter can be dragged",
-        "result":  "FAIL",
-        "detail":  "no Thumb control"
+        "result":  "PASS",
+        "detail":  "top before 445 after 395"
     },
     {
         "check":  "A: Save script is present",
-        "result":  "FAIL",
+        "result":  "PASS",
         "detail":  ""
+    },
+    {
+        "check":  "A: Save script opens a save dialog",
+        "result":  "PASS",
+        "detail":  "dialog: Save sync script"
+    },
+    {
+        "check":  "A: the script is written to disk",
+        "result":  "PASS",
+        "detail":  "file: D:\\a\\ics-sql-compare\\ics-sql-compare\\artifacts\\saved-script.sql"
     },
     {
         "check":  "A: the app closes cleanly with Alt+F4",
@@ -86,13 +201,13 @@
     },
     {
         "check":  "A: the picked source database is saved in the connection string",
-        "result":  "FAIL",
-        "detail":  "saved: source="
+        "result":  "PASS",
+        "detail":  "saved: source=Data Source=(localdb)\\\\MSSQLLocalDB;Initial Catalog=CompareA;Integrated Security=True;Connect Timeout=15;Trust Server Certificate=True;Application Name=\"ICS SQL COMPARE\""
     },
     {
         "check":  "A: the picked target database is saved in the connection string",
-        "result":  "FAIL",
-        "detail":  "saved: target="
+        "result":  "PASS",
+        "detail":  "saved: target=Data Source=(localdb)\\\\MSSQLLocalDB;Initial Catalog=CompareB;Integrated Security=True;Connect Timeout=15;Trust Server Certificate=True;Application Name=\"ICS SQL COMPARE\""
     },
     {
         "check":  "B: main window opens",
@@ -102,7 +217,7 @@
     {
         "check":  "B: the preset databases show on the window",
         "result":  "PASS",
-        "detail":  "ICS | ICS SQL COMPARE 3.0.3 | CompareA | (localdb)MSSQLLocalDB · Windows login | ? | ? | CompareB | (localdb)MSSQLLocalDB · Windows login | ? | ?"
+        "detail":  "ICS | ICS SQL COMPARE 3.0.3 | CompareA | (localdb)\\MSSQLLocalDB · Windows login | ? | ? | CompareB | (localdb)\\MSSQLLocalDB · Windows login | ? | ?"
     },
     {
         "check":  "B: the window is at the fitted size 1000x696",
@@ -121,23 +236,23 @@
     },
     {
         "check":  "B: the object list fills after Compare",
-        "result":  "FAIL",
-        "detail":  "rows: 0"
+        "result":  "PASS",
+        "detail":  "rows: 4"
     },
     {
         "check":  "B: the list carries the expected differences",
-        "result":  "FAIL",
-        "detail":  "looking for NewTable and OldTable in: "
+        "result":  "PASS",
+        "detail":  "looking for NewTable and OldTable in: dbo.Customers, Update (Table) dbo.Orders, Update (Table) dbo.OldTable, Add (Table) dbo.NewTable, Remove (Table)"
     },
     {
         "check":  "B: the list carries the changed table",
-        "result":  "FAIL",
+        "result":  "PASS",
         "detail":  "looking for Customers"
     },
     {
         "check":  "B: Definitions shows DDL for the selected object",
-        "result":  "FAIL",
-        "detail":  "longest definition text: 0 chars, starts: "
+        "result":  "PASS",
+        "detail":  "longest definition text: 210 chars, starts: CREATE TABLE [dbo].[Customers] ( [Id] int NOT NULL, [Name] nvarchar(80) NOT NULL, [Email] nvarchar(100) N"
     },
     {
         "check":  "B: Script tab produces a script",
@@ -151,8 +266,8 @@
     },
     {
         "check":  "B: search by name filters the list",
-        "result":  "FAIL",
-        "detail":  "rows now: 0 of 0 -\u003e "
+        "result":  "PASS",
+        "detail":  "rows now: 1 of 4 -\u003e dbo.Customers, Update (Table)"
     },
     {
         "check":  "B: a search with no match empties the list",
@@ -161,13 +276,23 @@
     },
     {
         "check":  "B: search by type filters the list",
-        "result":  "FAIL",
-        "detail":  "rows for \"table\": 0"
+        "result":  "PASS",
+        "detail":  "rows for \"table\": 4"
     },
     {
         "check":  "B: the list has group tick boxes",
-        "result":  "FAIL",
-        "detail":  "check boxes: 0"
+        "result":  "PASS",
+        "detail":  "check boxes: 4"
+    },
+    {
+        "check":  "B: a group tick toggles",
+        "result":  "PASS",
+        "detail":  "before On after Off"
+    },
+    {
+        "check":  "B: the group tick toggles back",
+        "result":  "PASS",
+        "detail":  "now On"
     },
     {
         "check":  "B: Ctrl+F focuses the search box",
@@ -176,8 +301,8 @@
     },
     {
         "check":  "B: the splitter can be dragged",
-        "result":  "FAIL",
-        "detail":  "top before 433 after 433"
+        "result":  "PASS",
+        "detail":  "top before 433 after 383"
     },
     {
         "check":  "B: Save script is present",
@@ -186,13 +311,18 @@
     },
     {
         "check":  "B: Save script opens a save dialog",
-        "result":  "FAIL",
-        "detail":  "dialog: "
+        "result":  "PASS",
+        "detail":  "dialog: Save sync script"
+    },
+    {
+        "check":  "B: the script is written to disk",
+        "result":  "PASS",
+        "detail":  "file: D:\\a\\ics-sql-compare\\ics-sql-compare\\artifacts\\saved-script.sql"
     },
     {
         "check":  "every header control in main window has a label and sits inside the window",
         "result":  "FAIL",
-        "detail":  "Maximize/Restore"
+        "detail":  "Filter dropdown/DropDown; Filter dropdown/DropDown"
     },
     {
         "check":  "every control in main window has an accessible name",
@@ -200,14 +330,34 @@
         "detail":  ""
     },
     {
+        "check":  "every header control in source popover has a label and sits inside the window",
+        "result":  "PASS",
+        "detail":  ""
+    },
+    {
+        "check":  "every control in source popover has an accessible name",
+        "result":  "PASS",
+        "detail":  ""
+    },
+    {
+        "check":  "every header control in database picker has a label and sits inside the window",
+        "result":  "PASS",
+        "detail":  ""
+    },
+    {
+        "check":  "every control in database picker has an accessible name",
+        "result":  "PASS",
+        "detail":  ""
+    },
+    {
         "check":  "theme switch is present",
-        "result":  "FAIL",
+        "result":  "PASS",
         "detail":  ""
     },
     {
         "check":  "the window answers a UIA call after the hammer",
         "result":  "PASS",
-        "detail":  "responsive=True in 2ms"
+        "detail":  "responsive=True in 1ms"
     },
     {
         "check":  "no exception text on the window after the hammer",
@@ -216,8 +366,8 @@
     },
     {
         "check":  "the process is still running",
-        "result":  "FAIL",
-        "detail":  "exited=True"
+        "result":  "PASS",
+        "detail":  "exited=False"
     },
     {
         "check":  "no new crash in the event log",
