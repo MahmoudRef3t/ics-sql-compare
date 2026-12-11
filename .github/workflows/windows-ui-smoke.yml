@@ -852,11 +852,30 @@ jobs:
                   $namesO = New-Object System.Collections.ArrayList
                   if ($btnsO) { foreach ($b in $btnsO) { try { [void]$namesO.Add($b.Current.Name + '#' + $b.Current.AutomationId) } catch { } } }
                   Sum ('- O ' + $w + 'x' + $h + ': buttons ' + ($namesO -join ' / '))
+                  # every element that could be the mode switcher, whatever its control type
+                  $allO = All-Of $main
+                  $modeCands = @()
                   $screenBtn = $null
-                  if ($btnsO) { foreach ($b in $btnsO) { $nm = ''; try { $nm = $b.Current.Name } catch { }; if ($nm -match 'Screen|الشاشة|شاشة|Screen mode') { $screenBtn = $b; break } } }
-                  Check ('O: there is a way into screen mode at ' + $w + 'x' + $h) ($null -ne $screenBtn) ('buttons seen above')
+                  $screenEl = $null
+                  if ($allO) {
+                      foreach ($el in $allO) {
+                          try {
+                              $cO = $el.Current
+                              $nmO = $cO.Name
+                              if ($nmO -match 'مقارنة|Compare') { $rrO = $cO.BoundingRectangle; $modeCands += ('{0} "{1}" id="{2}" {3}x{4} at {5},{6}' -f $cO.ControlType.ProgrammaticName, $nmO, $cO.AutomationId, [int]$rrO.Width, [int]$rrO.Height, [int]$rrO.Left, [int]$rrO.Top) }
+                              if ($nmO -match 'Screen|الشاشة|شاشة') { $rrO = $cO.BoundingRectangle; $modeCands += ('SCREEN {0} "{1}" id="{2}" {3}x{4} at {5},{6}' -f $cO.ControlType.ProgrammaticName, $nmO, $cO.AutomationId, [int]$rrO.Width, [int]$rrO.Height, [int]$rrO.Left, [int]$rrO.Top); if (-not $screenEl) { $screenEl = $el } }
+                          } catch { }
+                      }
+                  }
+                  Sum ('- O ' + $w + 'x' + $h + ': every element whose name mentions Compare, مقارنة or screen: ' + $modeCands.Count + ' -> ' + (($modeCands | Select-Object -First 25) -join ' | '))
+                  $typeTally = @{}
+                  if ($allO) { foreach ($el in $allO) { try { $tn = $el.Current.ControlType.ProgrammaticName; if ($typeTally.ContainsKey($tn)) { $typeTally[$tn] = $typeTally[$tn] + 1 } else { $typeTally[$tn] = 1 } } catch { } } }
+                  Sum ('- O ' + $w + 'x' + $h + ': control types on the window: ' + (($typeTally.Keys | Sort-Object | ForEach-Object { $_ + '=' + $typeTally[$_] }) -join ', '))
+                  $screenBtn = $screenEl
+                  Check ('O: there is a way into screen mode at ' + $w + 'x' + $h) ($null -ne $screenBtn) ('candidates above; control types: ' + (($typeTally.Keys | Sort-Object) -join ','))
                   if ($screenBtn) {
-                      Invoke-El $screenBtn | Out-Null
+                      $inv = Invoke-El $screenBtn
+                      if (-not $inv) { try { $rbS = $screenBtn.Current.BoundingRectangle; [W]::Click([int]($rbS.Left + $rbS.Width / 2), [int]($rbS.Top + $rbS.Height / 2)) } catch { } }
                       Start-Sleep -Seconds 2
                       O-Shot $main ('O-' + $w + 'x' + $h + '-screen-mode.png')
                       $editsO = Find-Type $main ([System.Windows.Automation.ControlType]::Edit)
