@@ -6,6 +6,8 @@ on:
   push:
     branches:
       - ci/windows-ui-smoke
+    paths-ignore:
+      - 'chunk-*.b64'
   workflow_dispatch:
 
 permissions:
@@ -24,33 +26,40 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          Add-Type -AssemblyName System.IO.Compression | Out-Null
           New-Item -ItemType Directory -Force -Path app, assets | Out-Null
           $ver = '3.0.16'
           $expected = 'FD41C6EEE94B46305E5CF01938E9DA07D2879B22F067CEE49A2FC225363F1AFB'
-          $zip = Get-ChildItem -Path . -Filter ('*' + $ver + '-exe*.zip') -File | Select-Object -First 1
-          $single = Get-ChildItem -Path . -Filter ('*' + $ver + '-single-*.exe') -File | Select-Object -First 1
-          $build = $null
-          if ($zip) {
-            $build = $zip
-            Write-Host ('build under test: ' + $zip.Name + ' (zip committed to the branch)')
-          } elseif ($single) {
-            $build = $single
-            Write-Host ('build under test: ' + $single.Name + ' (single-file exe committed to the branch)')
+          $exePath = 'app/IcsCompare.exe'
+          $chunks = @(Get-ChildItem -Path . -Filter 'chunk-*.b64' -File | Sort-Object Name)
+          if ($chunks.Count -gt 0) {
+            Write-Host ('build under test: assembled from ' + $chunks.Count + ' base64 chunks committed to the branch')
+            $b64 = (($chunks | ForEach-Object { (Get-Content -LiteralPath $_.FullName -Raw) }) -join '') -replace '\s', ''
+            $gz = [Convert]::FromBase64String($b64)
+            $ms = New-Object System.IO.MemoryStream(,$gz)
+            $gzs = New-Object System.IO.Compression.GZipStream($ms, [System.IO.Compression.CompressionMode]::Decompress)
+            $fs = [System.IO.File]::Create((Join-Path $PWD $exePath))
+            $gzs.CopyTo($fs)
+            $fs.Close(); $gzs.Close()
           } else {
-            throw ('no ' + $ver + ' build on the branch: neither a ' + $ver + ' zip nor a ' + $ver + ' single-file exe was found, so there is nothing to test')
+            $zip = Get-ChildItem -Path . -Filter ('*' + $ver + '-exe*.zip') -File | Select-Object -First 1
+            $single = Get-ChildItem -Path . -Filter ('*' + $ver + '-single-*.exe') -File | Select-Object -First 1
+            if ($zip) {
+              Write-Host ('build under test: ' + $zip.Name + ' (zip committed to the branch)')
+              Expand-Archive -LiteralPath $zip.FullName -DestinationPath app -Force
+            } elseif ($single) {
+              Write-Host ('build under test: ' + $single.Name + ' (single-file exe committed to the branch)')
+              Copy-Item -LiteralPath $single.FullName -Destination $exePath -Force
+            } else {
+              throw ('no ' + $ver + ' build on the branch: no zip, no single-file exe and no base64 chunks, so there is nothing to test')
+            }
           }
-          Get-Item $build.FullName | Format-List Name, Length
-          $hash = (Get-FileHash -LiteralPath $build.FullName -Algorithm SHA256).Hash
+          Get-ChildItem app | Format-Table Name, Length
+          $hash = (Get-FileHash -LiteralPath $exePath -Algorithm SHA256).Hash
           Write-Host ('sha256: ' + $hash + ' expected: ' + $expected)
           if ($expected.Length -ne 64) { throw ('the expected sha256 written in this workflow is ' + $expected.Length + ' characters, not 64: ' + $expected) }
           if ($hash -ne $expected) { throw 'sha256 does not match the expected build' }
-          if ($build.Extension -eq '.zip') {
-            Expand-Archive -LiteralPath $build.FullName -DestinationPath app -Force
-          } else {
-            Copy-Item -LiteralPath $build.FullName -Destination (Join-Path 'app' 'IcsCompare.exe') -Force
-          }
-          Get-ChildItem app | Format-Table Name, Length
-          (Get-Item 'app/IcsCompare.exe').VersionInfo | Format-List FileVersion, ProductVersion
+          (Get-Item $exePath).VersionInfo | Format-List FileVersion, ProductVersion
           Write-Host '--- dotnet runtimes on the runner ---'
           dotnet --list-runtimes
           $desktop8 = @(dotnet --list-runtimes | Where-Object { $_ -match 'Microsoft\.WindowsDesktop\.App 8\.' })
@@ -67,6 +76,19 @@ jobs:
             Write-Host ('desktop runtime 8 already on the runner: ' + ($desktop8 -join '; '))
             Write-Host 'RUNTIME-INSTALLED: no, it was already there'
           }
+
+      - name: Publish the build to the branch so it has a download link
+        shell: powershell
+        run: |
+          $target = 'ics-compare-3.0.16-single-7198d4f6.exe'
+          if (Test-Path $target) { Write-Host ('the build is already on the branch: ' + $target); exit 0 }
+          Copy-Item 'app/IcsCompare.exe' $target -Force
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add $target
+          git commit -m ('test asset: ' + $target + ' [skip ci]')
+          git push origin HEAD:ci/windows-ui-smoke
+          Write-Host ('pushed ' + $target + ' to ci/windows-ui-smoke')
 
       - name: Build two local databases that differ
         shell: powershell
