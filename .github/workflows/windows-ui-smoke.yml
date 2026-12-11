@@ -25,12 +25,12 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           New-Item -ItemType Directory -Force -Path app, assets | Out-Null
-          $zip = Get-ChildItem -Path . -Filter '*3.0.8-exe*.zip' -File | Select-Object -First 1
+          $zip = Get-ChildItem -Path . -Filter '*3.0.9-exe*.zip' -File | Select-Object -First 1
           if ($zip) {
-            $expected = '1CFD137DB2167AAEB7D39C3E00F10D0B5448A3C9AE2EB524535B134E0A671651'
+            $expected = '6D60D8F08AA3BAB77360AE65509D5DE6C93F3FC4DDF8D614A5F8BAF401AE32DC'
             Write-Host ('build under test: ' + $zip.Name + ' (committed to the branch)')
           } else {
-            Write-Host 'the 3.0.8 zip is not in the branch, falling back to the published 3.0.1 asset'
+            Write-Host 'the 3.0.9 zip is not in the branch, falling back to the published 3.0.1 asset'
             gh release download v3.0.1 --repo MahmoudRef3t/ics-sql-compare --pattern 'ics-sql-compare-3.0.1-exe.zip' --dir assets
             $zip = Get-Item 'assets/ics-sql-compare-3.0.1-exe.zip'
             $expected = '23EBEB314BE62F6AAE77792238C6E925681AEA266DB6BE5EFD993FF7AC670D1F'
@@ -40,7 +40,7 @@ jobs:
           Write-Host ('sha256: ' + $hash + ' expected: ' + $expected)
           if ($hash -ne $expected) { throw 'sha256 does not match the expected build' }
           Expand-Archive -LiteralPath $zip.FullName -DestinationPath app -Force
-          (Get-Item 'app/IcsSqlCompare.exe').VersionInfo | Format-List FileVersion, ProductVersion
+          (Get-Item 'app/IcsCompare.exe').VersionInfo | Format-List FileVersion, ProductVersion
 
       - name: Build two local databases that differ
         shell: powershell
@@ -81,7 +81,7 @@ jobs:
           UISMOKE_SERVER: '(localdb)\MSSQLLocalDB'
           UISMOKE_DB_A: 'CompareA'
           UISMOKE_DB_B: 'CompareB'
-          PRODUCT_VERSION: '3.0.8'
+          PRODUCT_VERSION: '3.0.9'
         run: |
           # Full UI matrix for an ICS SQL COMPARE build on a real Windows runner.
           # Phase A: set both sides the way a person would (popovers + database picker), then Compare.
@@ -94,7 +94,9 @@ jobs:
           $logPath = Join-Path $art 'ui-matrix.log'
           if (Test-Path $logPath) { Remove-Item -LiteralPath $logPath }
           $summary = $env:GITHUB_STEP_SUMMARY
-          $settingsDir = Join-Path $env:APPDATA 'ICS SQL COMPARE'
+          $settingsDir = Join-Path $env:APPDATA 'ICS COMPARE'
+          $newSettingsDir = $settingsDir
+          $oldSettingsDir = Join-Path $env:APPDATA 'ICS SQL COMPARE'
           $settingsFile = Join-Path $settingsDir 'settings.ini'
 
           function Log([string]$m) { $line = ('[{0:HH:mm:ss}] {1}' -f (Get-Date), $m); Write-Host $line; Add-Content -LiteralPath $logPath -Value $line }
@@ -262,7 +264,7 @@ jobs:
                           if ($c.AutomationId) { $byId[$c.AutomationId] = [pscustomobject]@{ left = [int]$r.Left; right = [int]$r.Right } }
                       } elseif (($c.ControlType.ProgrammaticName -eq 'ControlType.Image' -or $c.Name -eq 'ICS') -and $r.Top -lt ($win.Top + 120) -and $r.Height -lt 60) {
                           if ([int]$r.Left -lt $brandLeft) { $brandLeft = [int]$r.Left; $brand = [pscustomobject]@{ left = [int]$r.Left; right = [int]$r.Right; name = ('logo tile (' + $c.ControlType.ProgrammaticName.Replace('ControlType.', '') + ' "' + $c.Name + '")') } }
-                      } elseif ($c.Name -match 'ICS SQL COMPARE' -and $null -eq $brand) {
+                      } elseif ($c.Name -match 'ICS COMPARE' -and $null -eq $brand) {
                           if ([int]$r.Left -lt $brandLeft) { $brandLeft = [int]$r.Left; $brand = [pscustomobject]@{ left = [int]$r.Left; right = [int]$r.Right; name = ('wordmark text "' + $c.Name + '"') } }
                       }
                   } catch { }
@@ -440,14 +442,14 @@ jobs:
                       $t = [W]::Title($h)
                       $r = New-Object 'W+RECT'; [void][W]::GetWindowRect($h, [ref]$r)
                       Sum ('- window appeared: title "{0}" {1}x{2} at {3}ms' -f $t, ($r.Right - $r.Left), ($r.Bottom - $r.Top), ($i * 100))
-                      if ($t -notmatch 'ICS SQL COMPARE') { Shot $h ('splash-' + $i + '.png') $true }
+                      if ($t -notmatch 'ICS COMPARE \d') { Shot $h ('splash-' + $i + '.png') $true }
                   }
                   Start-Sleep -Milliseconds 100
               }
               $script:main = [IntPtr]::Zero
               $deadline = (Get-Date).AddSeconds(60)
               while ((Get-Date) -lt $deadline) {
-                  foreach ($h in [W]::ForPid($script:procId)) { if ([W]::IsWindowVisible($h) -and ([W]::Title($h)) -match 'ICS SQL COMPARE \d') { $script:main = $h; break } }
+                  foreach ($h in [W]::ForPid($script:procId)) { if ([W]::IsWindowVisible($h) -and ([W]::Title($h)) -match 'ICS COMPARE \d') { $script:main = $h; break } }
                   if ($script:main -ne [IntPtr]::Zero) { break }
                   Start-Sleep -Milliseconds 300
               }
@@ -588,10 +590,11 @@ jobs:
                       if (Test-Path $target) {
                           Sum ('- ' + $tag + ': saved script size ' + (Get-Item $target).Length + ' bytes')
                           $scriptText = Get-Content -LiteralPath $target -Raw
-                          $verMatch = [regex]::Match($scriptText, 'ICS SQL COMPARE ([0-9.]+) - sync script')
+                          $verMatch = [regex]::Match($scriptText, 'ICS COMPARE ([0-9.]+) - sync script')
                           $headerVersion = ''
                           if ($verMatch.Success) { $headerVersion = $verMatch.Groups[1].Value }
                           Check ($tag + ': the script header version matches the build') ($headerVersion -eq $env:PRODUCT_VERSION) ('header says "' + $headerVersion + '", build is ' + $env:PRODUCT_VERSION)
+                          Check ($tag + ': the script header does not carry the old product name') ($scriptText -notmatch 'ICS SQL COMPARE') ('header line: ' + (($scriptText -split "`n" | Where-Object { $_ -match 'sync script' }) -join ' '))
                           $declared = 0
                           $dm = [regex]::Match($scriptText, 'Statements: (\d+)')
                           if ($dm.Success) { $declared = [int]$dm.Groups[1].Value }
@@ -610,7 +613,7 @@ jobs:
               }
           }
 
-          $exePath = (Resolve-Path 'app/IcsSqlCompare.exe').Path
+          $exePath = (Resolve-Path 'app/IcsCompare.exe').Path
           $vi = (Get-Item $exePath).VersionInfo
           Sum '## UI matrix run'
           Sum ('- build under test: file version {0}, product {1}' -f $vi.FileVersion, $vi.ProductVersion)
@@ -640,7 +643,7 @@ jobs:
               return $set.Count
           }
           function Launch-Timed([string]$kind, [int]$n) {
-              Get-Process IcsSqlCompare -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue
+              Get-Process IcsCompare, IcsSqlCompare -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue
               Start-Sleep -Milliseconds 900
               if ($kind -eq 'cold' -and (Test-Path $settingsDir)) {
                   Get-ChildItem -LiteralPath $settingsDir -File -ErrorAction SilentlyContinue | Remove-Item -Force -ErrorAction SilentlyContinue
@@ -654,7 +657,7 @@ jobs:
                   if ($splash -eq [IntPtr]::Zero) {
                       foreach ($h in [W]::ForPid($p2)) {
                           if (-not [W]::IsWindowVisible($h)) { continue }
-                          if ([W]::Title($h) -match '^ICS SQL COMPARE$') { $splash = $h; $splashAt = $sw.ElapsedMilliseconds; break }
+                          if ([W]::Title($h) -notmatch 'ICS COMPARE \d') { $splash = $h; $splashAt = $sw.ElapsedMilliseconds; break }
                       }
                   }
                   if ($splash -ne [IntPtr]::Zero -and $splashPaintAt -lt 0) {
@@ -663,7 +666,7 @@ jobs:
                   if ($m -eq [IntPtr]::Zero) {
                       foreach ($h in [W]::ForPid($p2)) {
                           if (-not [W]::IsWindowVisible($h)) { continue }
-                          if ([W]::Title($h) -match 'ICS SQL COMPARE \d') { $m = $h; $mainAt = $sw.ElapsedMilliseconds; break }
+                          if ([W]::Title($h) -match 'ICS COMPARE \d') { $m = $h; $mainAt = $sw.ElapsedMilliseconds; break }
                       }
                   }
                   if ($m -ne [IntPtr]::Zero -and $mainPaintAt -lt 0) {
@@ -701,7 +704,7 @@ jobs:
               }
           }
           Check 'F: the splash window is painted on every launch' ((@($fResults | Where-Object { $_.splashPaint -lt 0 })).Count -eq 0) ('missed on ' + (@($fResults | Where-Object { $_.splashPaint -lt 0 })).Count + ' runs')
-          Get-Process IcsSqlCompare -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue
+          Get-Process IcsCompare, IcsSqlCompare -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue
           Start-Sleep -Milliseconds 800
 
           # ---------------- PHASE A: set both sides through the UI, no preset ----------------
@@ -872,7 +875,7 @@ jobs:
           Sum '## Phase B: preset connections, deep matrix'
           New-Item -ItemType Directory -Force -Path $settingsDir | Out-Null
           $lines = @(
-          '# ICS SQL COMPARE settings',
+          '# ICS COMPARE settings',
           'theme=light',
           ('source=Data Source=' + $env:UISMOKE_SERVER + ';Initial Catalog=' + $env:UISMOKE_DB_A + ';Integrated Security=True'),
           ('target=Data Source=' + $env:UISMOKE_SERVER + ';Initial Catalog=' + $env:UISMOKE_DB_B + ';Integrated Security=True'),
@@ -1028,7 +1031,7 @@ jobs:
           Start-Sleep -Seconds 2
           Sum '## Phase D: definition pane headers against the pills'
           $dLines = @(
-          '# ICS SQL COMPARE settings',
+          '# ICS COMPARE settings',
           'theme=light',
           ('source=Data Source=' + $env:UISMOKE_SERVER + ';Initial Catalog=' + $env:UISMOKE_DB_A + ';Integrated Security=True'),
           ('target=Data Source=' + $env:UISMOKE_SERVER + ';Initial Catalog=' + $env:UISMOKE_DB_B + ';Integrated Security=True'),
@@ -1142,7 +1145,7 @@ jobs:
           Start-Sleep -Seconds 2
           Sum '## Phase E: the launch status line and the refresh it promises'
           $eLines = @(
-          '# ICS SQL COMPARE settings',
+          '# ICS COMPARE settings',
           'theme=light',
           ('source=Data Source=' + $env:UISMOKE_SERVER + ';Initial Catalog=Alpha;Integrated Security=True'),
           ('target=Data Source=' + $env:UISMOKE_SERVER + ';Initial Catalog=Beta;Integrated Security=True'),
@@ -1184,6 +1187,123 @@ jobs:
               [W]::Close($main)
               Start-Sleep -Seconds 4
               Settings-Pair 'E: settings after a clean close'
+          }
+
+          # ---------------- PHASE G: migration from the old settings folder ----------------
+          Get-Process IcsCompare, IcsSqlCompare -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue
+          Start-Sleep -Milliseconds 900
+          Sum '## Phase G: migration from the old settings folder'
+          if (Test-Path $newSettingsDir) { Remove-Item -Recurse -Force $newSettingsDir }
+          if (Test-Path $oldSettingsDir) { Remove-Item -Recurse -Force $oldSettingsDir }
+          New-Item -ItemType Directory -Force -Path $oldSettingsDir | Out-Null
+          $gLines = @(
+          '# ICS SQL COMPARE settings',
+          'theme=light',
+          ('source=Data Source=' + $env:UISMOKE_SERVER + ';Initial Catalog=' + $env:UISMOKE_DB_A + ';Integrated Security=True'),
+          ('target=Data Source=' + $env:UISMOKE_SERVER + ';Initial Catalog=' + $env:UISMOKE_DB_B + ';Integrated Security=True'),
+          'windowwidth=1000', 'windowheight=696', 'windowmaximized=false', 'takebackup=true', 'rememberpasswords=true'
+          )
+          Set-Content -LiteralPath (Join-Path $oldSettingsDir 'settings.ini') -Value $gLines -Encoding ASCII
+          Set-Content -LiteralPath (Join-Path $oldSettingsDir 'projects.json') -Value '{"projects":[{"name":"MigratedProject","source":"CompareA","target":"CompareB"}]}' -Encoding ASCII
+          $gHash = (Get-FileHash -LiteralPath (Join-Path $oldSettingsDir 'projects.json') -Algorithm SHA256).Hash
+          Sum ('- G: seeded the old folder with settings.ini and projects.json (projects sha ' + $gHash.Substring(0, 12) + ')')
+          $main = Start-App
+          Check 'G: the renamed build starts' ($main -ne [IntPtr]::Zero) ('title: ' + [W]::Title($main))
+          if ($main -ne [IntPtr]::Zero) {
+              Start-Sleep -Seconds 3
+              $tG = Text-Names $main ([System.Windows.Automation.ControlType]::Text)
+              Check 'G: the migrated settings carry the pair into the new build' ((($tG -join ' ') -match [regex]::Escape($env:UISMOKE_DB_A)) -and (($tG -join ' ') -match [regex]::Escape($env:UISMOKE_DB_B))) (($tG | Select-Object -First 8) -join ' | ')
+              Check 'G: the new settings folder exists' (Test-Path $newSettingsDir) $newSettingsDir
+              Check 'G: settings.ini was migrated' (Test-Path (Join-Path $newSettingsDir 'settings.ini')) ''
+              Check 'G: projects.json was migrated' (Test-Path (Join-Path $newSettingsDir 'projects.json')) ''
+              $gHash2 = ''
+              if (Test-Path (Join-Path $newSettingsDir 'projects.json')) { $gHash2 = (Get-FileHash -LiteralPath (Join-Path $newSettingsDir 'projects.json') -Algorithm SHA256).Hash }
+              Check 'G: the migrated projects file is byte for byte the seeded one' ($gHash2 -eq $gHash) ('before ' + $gHash.Substring(0, 12) + ', after ' + $(if ($gHash2) { $gHash2.Substring(0, 12) } else { 'missing' }))
+              Check 'G: the old settings folder is gone' (-not (Test-Path $oldSettingsDir)) ('still there: ' + (Test-Path $oldSettingsDir))
+              Shot $main 'G-after-migration.png' $true
+              $pairBefore = @(Get-Content -LiteralPath (Join-Path $newSettingsDir 'settings.ini') | Where-Object { $_ -match '^(source|target)=' })
+              [W]::Close($main)
+              Start-Sleep -Seconds 4
+              $main2 = Start-App
+              Check 'G: the second launch starts' ($main2 -ne [IntPtr]::Zero) ('title: ' + [W]::Title($main2))
+              if ($main2 -ne [IntPtr]::Zero) {
+                  Start-Sleep -Seconds 3
+                  Check 'G: the old folder is still gone after a second launch' (-not (Test-Path $oldSettingsDir)) ''
+                  $gHash3 = ''
+                  if (Test-Path (Join-Path $newSettingsDir 'projects.json')) { $gHash3 = (Get-FileHash -LiteralPath (Join-Path $newSettingsDir 'projects.json') -Algorithm SHA256).Hash }
+                  Check 'G: the second launch did not overwrite the migrated projects file' ($gHash3 -eq $gHash) ('after ' + $(if ($gHash3) { $gHash3.Substring(0, 12) } else { 'missing' }))
+                  $pairAfter = @(Get-Content -LiteralPath (Join-Path $newSettingsDir 'settings.ini') | Where-Object { $_ -match '^(source|target)=' })
+                  Check 'G: the second launch kept the same pair' (($pairBefore -join '|') -eq ($pairAfter -join '|')) ($pairAfter -join ' ; ')
+                  [W]::Close($main2)
+                  Start-Sleep -Seconds 3
+              }
+          }
+
+          # ---------------- PHASE H: the About window and the product name ----------------
+          Sum '## Phase H: the About window and the product name'
+          $main = Start-App
+          Check 'H: the app starts for the About check' ($main -ne [IntPtr]::Zero) ('title: ' + [W]::Title($main))
+          if ($main -ne [IntPtr]::Zero) {
+              Start-Sleep -Seconds 3
+              $menuH = Find-Id $main 'MoreMenu'
+              Check 'H: the menu button is present' ($null -ne $menuH) ''
+              $about = [IntPtr]::Zero
+              if ($menuH) {
+                  $beforeM = Visible-Windows
+                  Invoke-El $menuH | Out-Null
+                  $menuWin = [IntPtr]::Zero
+                  $deadline = (Get-Date).AddSeconds(10)
+                  while ((Get-Date) -lt $deadline) { Start-Sleep -Milliseconds 300; $menuWin = New-Window $beforeM; if ($menuWin -ne [IntPtr]::Zero) { break } }
+                  Check 'H: the menu opens' ($menuWin -ne [IntPtr]::Zero) ''
+                  if ($menuWin -ne [IntPtr]::Zero) {
+                      Start-Sleep -Milliseconds 700
+                      $ab = Find-Id $menuWin 'About'
+                      if (-not $ab) { $ab = Find-Name $menuWin 'About ICS COMPARE' }
+                      if (-not $ab) { $ab = Find-Name $menuWin 'About' }
+                      Check 'H: the About entry is in the menu' ($null -ne $ab) ''
+                      if ($ab) {
+                          $beforeA = Visible-Windows
+                          Invoke-El $ab | Out-Null
+                          $deadline = (Get-Date).AddSeconds(15)
+                          while ((Get-Date) -lt $deadline) { Start-Sleep -Milliseconds 300; $about = New-Window $beforeA; if ($about -ne [IntPtr]::Zero) { break } }
+                      }
+                  }
+              }
+              Check 'H: the About window opens' ($about -ne [IntPtr]::Zero) ''
+              if ($about -ne [IntPtr]::Zero) {
+                  Start-Sleep -Milliseconds 900
+                  $cls = [W]::Cls($about)
+                  $ttl = [W]::Title($about)
+                  Sum ('- H: About window title "' + $ttl + '", class "' + $cls + '"')
+                  Check 'H: About is the app own window, not a message box' ($cls -ne '#32770') ('class "' + $cls + '"')
+                  Check 'H: the About window belongs to the app process' (([W]::ForPid([uint32]$procId)) -contains $about) ''
+                  $abTexts = Text-Names $about ([System.Windows.Automation.ControlType]::Text)
+                  Sum ('- H: About text: ' + (($abTexts | Select-Object -First 12) -join ' | '))
+                  Check 'H: the About window names the product' ((($abTexts -join ' ') -match 'ICS COMPARE')) (($abTexts | Select-Object -First 6) -join ' | ')
+                  Shot $about 'H-about.png' $true
+                  # the old name must not appear anywhere on screen, About open
+                  $bad = @()
+                  foreach ($h in [W]::ForPid([uint32]$procId)) {
+                      if (-not [W]::IsWindowVisible($h)) { continue }
+                      $wt = [W]::Title($h)
+                      if ($wt -match 'ICS SQL COMPARE') { $bad += ('title: ' + $wt) }
+                      $tx = Text-Names $h ([System.Windows.Automation.ControlType]::Text)
+                      foreach ($x in $tx) { if ($x -match 'ICS SQL COMPARE') { $bad += ('text in "' + $wt + '": ' + $x) } }
+                  }
+                  Check 'I: "ICS SQL COMPARE" appears nowhere on screen' ($bad.Count -eq 0) (($bad | Select-Object -First 6) -join ' ; ')
+                  $closeAb = $null
+                  foreach ($nm in @('Close', 'OK', 'Close About')) { $closeAb = Find-Name $about $nm; if ($closeAb) { break } }
+                  if (-not $closeAb) { $closeAb = Find-Id $about 'Close' }
+                  Check 'H: the About window has a close button' ($null -ne $closeAb) ('name "' + $(if ($closeAb) { $closeAb.Current.Name } else { '' }) + '" id "' + $(if ($closeAb) { $closeAb.Current.AutomationId } else { '' }) + '"')
+                  if ($closeAb) { Invoke-El $closeAb | Out-Null }
+                  Start-Sleep -Milliseconds 1200
+                  Check 'H: the close button closes the About window' (-not [W]::IsWindowVisible($about)) ('still visible: ' + [W]::IsWindowVisible($about))
+              }
+              $titleH = [W]::Title($main)
+              Check 'I: the main window title carries the new name' ($titleH -match '^ICS COMPARE \d') ('title: ' + $titleH)
+              Sum ('- I: report name check: the build under test is ' + $env:PRODUCT_VERSION + ' with exe ' + (Split-Path $exePath -Leaf))
+              [W]::Close($main)
+              Start-Sleep -Seconds 3
           }
 
           # ---------------- PHASE C: timed frame burst for the video ----------------
@@ -1234,7 +1354,7 @@ jobs:
           $deadline = (Get-Date).AddSeconds(60)
           while ((Get-Date) -lt $deadline) {
               Pause 250
-              foreach ($h in [W]::ForPid($script:procId)) { if ([W]::IsWindowVisible($h) -and ([W]::Title($h)) -match 'ICS SQL COMPARE \d') { $main = $h; break } }
+              foreach ($h in [W]::ForPid($script:procId)) { if ([W]::IsWindowVisible($h) -and ([W]::Title($h)) -match 'ICS COMPARE \d') { $main = $h; break } }
               if ($main -ne [IntPtr]::Zero) { break }
           }
           $script:main = $main
