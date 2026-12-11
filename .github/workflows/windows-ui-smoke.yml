@@ -223,6 +223,61 @@ jobs:
               return [Math]::Round($sw.Elapsed.TotalSeconds, 1)
           }
 
+
+          function Header-Gaps {
+              $win = New-Object 'W+RECT'; [void][W]::GetWindowRect($main, [ref]$win)
+              $all = All-Of $main
+              $rows = New-Object System.Collections.ArrayList
+              foreach ($el in $all) {
+                  try {
+                      $c = $el.Current
+                      if ($c.ControlType.ProgrammaticName -ne 'ControlType.Button') { continue }
+                      $r = $c.BoundingRectangle
+                      if ($r.Width -le 0 -or $r.Height -le 0) { continue }
+                      if ($r.Top -gt ($win.Top + 120)) { continue }
+                      [void]$rows.Add([pscustomobject]@{ id = $c.AutomationId; name = $c.Name; left = [int]$r.Left; right = [int]$r.Right })
+                  } catch { }
+              }
+              $sorted = @($rows | Sort-Object left)
+              Sum '| left control | right control | gap px |'; Sum '| --- | --- | --- |'
+              $zero = @()
+              for ($i = 0; $i -lt $sorted.Count - 1; $i++) {
+                  $gap = $sorted[$i + 1].left - $sorted[$i].right
+                  Sum ('| {0} ({1}) | {2} ({3}) | {4} |' -f $sorted[$i].name, $sorted[$i].id, $sorted[$i + 1].name, $sorted[$i + 1].id, $gap)
+                  if ($gap -le 0) { $zero += ($sorted[$i].id + '->' + $sorted[$i + 1].id + ' ' + $gap + 'px') }
+              }
+              Check 'no two adjacent header controls touch or overlap' ($zero.Count -eq 0) ($zero -join '; ')
+          }
+
+          function Compare-Timeline([int]$timeoutSeconds) {
+              $sw = [System.Diagnostics.Stopwatch]::StartNew()
+              $samples = New-Object System.Collections.ArrayList
+              $firstSeen = $null; $cancelEnabled = ''
+              while ($sw.Elapsed.TotalSeconds -lt $timeoutSeconds) {
+                  $card = Find-Name $main 'COMPARING'
+                  if ($card) {
+                      if ($null -eq $firstSeen) {
+                          $firstSeen = [Math]::Round($sw.Elapsed.TotalSeconds, 1)
+                          $cancel = Find-Name $main 'Cancel'
+                          if ($cancel) { $cancelEnabled = [string]$cancel.Current.IsEnabled }
+                      }
+                      if ($samples.Count -lt 6) {
+                          $texts = Text-Names $main ([System.Windows.Automation.ControlType]::Text)
+                          $prog = ($texts | Where-Object { $_ -match '^\d+%$|of \d+ steps|Starting|Reading|Writing|Planning' }) -join ' '
+                          [void]$samples.Add(('{0}s: {1}' -f [Math]::Round($sw.Elapsed.TotalSeconds, 1), $prog))
+                      }
+                  } else {
+                      if ($null -ne $firstSeen) { break }
+                      if ($sw.Elapsed.TotalSeconds -gt 8) { break }
+                  }
+                  Start-Sleep -Milliseconds 250
+              }
+              $sw.Stop()
+              Sum ('- progress card: first seen at ' + $firstSeen + ' s, gone at ' + [Math]::Round($sw.Elapsed.TotalSeconds, 1) + ' s, Cancel enabled during read: ' + $cancelEnabled)
+              Sum ('- progress samples: ' + ($samples -join ' | '))
+              return [Math]::Round($sw.Elapsed.TotalSeconds, 1)
+          }
+
           function Header-Check([string]$tag) {
               $win = New-Object 'W+RECT'; [void][W]::GetWindowRect($main, [ref]$win)
               $all = All-Of $main
@@ -523,7 +578,26 @@ jobs:
 
           $compare = Find-Name $main 'Compare'
           Check 'A: Compare is present' ($null -ne $compare) ''
-          if ($compare) { Invoke-El $compare | Out-Null; Start-Sleep -Milliseconds 800; $null = Wait-Compare 180; Start-Sleep -Seconds 2 }
+          $saveBefore = Find-Id $main 'SaveScript'
+          if (-not $saveBefore) { $saveBefore = Find-Name $main 'Save script' }
+          Check 'A: Save script is disabled with no statements' ($null -ne $saveBefore -and -not $saveBefore.Current.IsEnabled) ('IsEnabled=' + $(if ($saveBefore) { $saveBefore.Current.IsEnabled } else { 'missing' }))
+          $stTab = Find-Id $main 'ScriptTab'
+          if ($stTab) { Invoke-El $stTab | Out-Null; Start-Sleep -Milliseconds 700 }
+          $copy0 = Find-Name $main 'Copy'
+          Check 'A: Copy is disabled with no statements' ($null -ne $copy0 -and -not $copy0.Current.IsEnabled) ('IsEnabled=' + $(if ($copy0) { $copy0.Current.IsEnabled } else { 'missing' }))
+          $dtTab = Find-Id $main 'DefinitionsTab'
+          if ($dtTab) { Invoke-El $dtTab | Out-Null; Start-Sleep -Milliseconds 500 }
+          if ($compare) {
+              Invoke-El $compare | Out-Null
+              Start-Sleep -Milliseconds 200
+              $cancelBtn = Find-Name $main 'Cancel'
+              Check 'A: Cancel is enabled during the read' ($null -ne $cancelBtn -and $cancelBtn.Current.IsEnabled) ('IsEnabled=' + $(if ($cancelBtn) { $cancelBtn.Current.IsEnabled } else { 'missing' }))
+              $null = Compare-Timeline 180
+              Start-Sleep -Seconds 2
+          }
+          $saveAfter = Find-Id $main 'SaveScript'
+          if (-not $saveAfter) { $saveAfter = Find-Name $main 'Save script' }
+          Check 'A: Save script is enabled once there are statements' ($null -ne $saveAfter -and $saveAfter.Current.IsEnabled) ('IsEnabled=' + $(if ($saveAfter) { $saveAfter.Current.IsEnabled } else { 'missing' }))
           $items = Find-Type $main ([System.Windows.Automation.ControlType]::ListItem)
           $names = New-Object System.Collections.ArrayList
           if ($items) { foreach ($i in $items) { try { [void]$names.Add($i.Current.Name) } catch { } } }
@@ -586,6 +660,7 @@ jobs:
           $actual = Resize $main 1000 696
           Check 'B: the window is at the fitted size 1000x696' ($actual[0] -eq 1000 -and $actual[1] -eq 696) ('actual: ' + $actual[0] + 'x' + $actual[1])
           Header-Check '1000x696'
+          Header-Gaps
           Shot $main 'B-main-1000x696.png' $true
           $p = Find-Id $main 'SourcePill'
           if ($p) {
