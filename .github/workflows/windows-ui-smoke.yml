@@ -29,8 +29,8 @@ jobs:
         run: |
           Add-Type -AssemblyName System.IO.Compression | Out-Null
           New-Item -ItemType Directory -Force -Path app, assets | Out-Null
-          $ver = '3.0.19'
-          $expected = 'E002C1B29C1192A934E34840A5F0E15AD0F2B04170900E0E6C9B456E411F5560'
+          $ver = '3.0.21'
+          $expected = '9E20BEE80CE136B9FE6AA117E840EFFF77DBB811ACAC0EA22F8B159CAA851A654'
           $exePath = 'app/IcsCompare.exe'
           $chunks = @(Get-ChildItem -Path . -Filter 'chunk-*.b64' -File | Sort-Object Name)
           if ($chunks.Count -gt 0) {
@@ -56,7 +56,7 @@ jobs:
             }
           }
           $pairChunks = @(Get-ChildItem -Path . -Filter 'pairchunk-*.b64' -File | Sort-Object Name)
-          if ($pairChunks.Count -gt 0) {
+          if ($pairChunks.Count -gt 0 -and $ver -eq '3.0.19') {
             Write-Host ('pair build: assembling from ' + $pairChunks.Count + ' base64 chunks')
             $pb64 = (($pairChunks | ForEach-Object { (Get-Content -LiteralPath $_.FullName -Raw) }) -join '') -replace '\s', ''
             [IO.File]::WriteAllBytes((Join-Path $PWD 'app_pair.zip'), [Convert]::FromBase64String($pb64))
@@ -91,7 +91,7 @@ jobs:
       - name: Publish the build to the branch so it has a download link
         shell: powershell
         run: |
-          $target = 'ics-compare-3.0.19-single-a3de8aa2.exe'
+          $target = 'ics-compare-3.0.21-single-e5f215a9.exe'
           if (Test-Path $target) { Write-Host ('the build is already on the branch: ' + $target); exit 0 }
           Copy-Item 'app/IcsCompare.exe' $target -Force
           git config user.name 'github-actions[bot]'
@@ -140,7 +140,7 @@ jobs:
           UISMOKE_SERVER: '(localdb)\MSSQLLocalDB'
           UISMOKE_DB_A: 'CompareA'
           UISMOKE_DB_B: 'CompareB'
-          PRODUCT_VERSION: '3.0.19'
+          PRODUCT_VERSION: '3.0.21'
         run: |
           # Full UI matrix for an ICS SQL COMPARE build on a real Windows runner.
           # Phase A: set both sides the way a person would (popovers + database picker), then Compare.
@@ -708,6 +708,63 @@ jobs:
               $ping = & sqlcmd -S '(localdb)\MSSQLLocalDB' -b -Q "SELECT name FROM sys.databases" -h -1 2>&1
               Sum ('- sqlcmd against (localdb)\MSSQLLocalDB at matrix start: ' + (($ping | Out-String).Trim()))
           } catch { Sum ('- sqlcmd failed: ' + $_.Exception.Message) }
+
+          # ---------------- PHASE O: window sizes and the two modes ----------------
+          Sum '## Phase O: window sizes and the two modes'
+          $scr = [System.Windows.Forms.Screen]::PrimaryScreen.Bounds
+          Sum ('- O: the desktop is ' + $scr.Width + 'x' + $scr.Height)
+          try {
+              $modes = @(Get-CimInstance -ClassName CIM_VideoControllerResolution -ErrorAction Stop | Select-Object -ExpandProperty Caption -Unique)
+              Sum ('- O: display modes the adapter reports: ' + (($modes | Select-Object -First 20) -join ' / '))
+          } catch { Sum ('- O: could not list the display modes: ' + $_.Exception.Message) }
+          function O-Set-Size([int]$w, [int]$h) {
+              $l = @(
+                  '# ICS COMPARE settings',
+                  'theme=light',
+                  ('source=Data Source=' + $env:UISMOKE_SERVER + ';Initial Catalog=' + $env:UISMOKE_DB_A + ';Integrated Security=True'),
+                  ('target=Data Source=' + $env:UISMOKE_SERVER + ';Initial Catalog=' + $env:UISMOKE_DB_B + ';Integrated Security=True'),
+                  ('windowwidth=' + $w), ('windowheight=' + $h), 'windowmaximized=false', 'takebackup=true', 'rememberpasswords=true'
+              )
+              Set-Content -LiteralPath $settingsFile -Value $l -Encoding ASCII
+          }
+          function O-Shot([IntPtr]$hwnd, [string]$name) {
+              Shot $hwnd $name $true
+              $r = New-Object 'W+RECT'; [void][W]::GetWindowRect($hwnd, [ref]$r)
+              Sum ('- O ' + $name + ': window rect ' + ($r.Right - $r.Left) + 'x' + ($r.Bottom - $r.Top) + ' at ' + $r.Left + ',' + $r.Top)
+          }
+          foreach ($size in @(@(1280, 720), @(1920, 1080))) {
+              $w = $size[0]; $h = $size[1]
+              O-Set-Size $w $h
+              $main = Start-App
+              Check ('O: the window opens at ' + $w + 'x' + $h) ($main -ne [IntPtr]::Zero) ('title: ' + [W]::Title($main))
+              if ($main -ne [IntPtr]::Zero) {
+                  Start-Sleep -Seconds 3
+                  O-Shot $main ('O-' + $w + 'x' + $h + '-database-mode.png')
+                  $btnsO = Find-Type $main ([System.Windows.Automation.ControlType]::Button)
+                  $namesO = New-Object System.Collections.ArrayList
+                  if ($btnsO) { foreach ($b in $btnsO) { try { [void]$namesO.Add($b.Current.Name + '#' + $b.Current.AutomationId) } catch { } } }
+                  Sum ('- O ' + $w + 'x' + $h + ': buttons ' + ($namesO -join ' / '))
+                  $screenBtn = $null
+                  if ($btnsO) { foreach ($b in $btnsO) { $nm = ''; try { $nm = $b.Current.Name } catch { }; if ($nm -match 'Screen|الشاشة|شاشة|Screen mode') { $screenBtn = $b; break } } }
+                  Check ('O: there is a way into screen mode at ' + $w + 'x' + $h) ($null -ne $screenBtn) ('buttons seen above')
+                  if ($screenBtn) {
+                      Invoke-El $screenBtn | Out-Null
+                      Start-Sleep -Seconds 2
+                      O-Shot $main ('O-' + $w + 'x' + $h + '-screen-mode.png')
+                      $editsO = Find-Type $main ([System.Windows.Automation.ControlType]::Edit)
+                      Sum ('- O ' + $w + 'x' + $h + ': edit fields in screen mode: ' + $(if ($editsO) { $editsO.Count } else { 0 }))
+                      $listsO = Find-Type $main ([System.Windows.Automation.ControlType]::List)
+                      $panesO = Find-Type $main ([System.Windows.Automation.ControlType]::Pane)
+                      $imgsO = Find-Type $main ([System.Windows.Automation.ControlType]::Image)
+                      Sum ('- O ' + $w + 'x' + $h + ': lists ' + $(if ($listsO) { $listsO.Count } else { 0 }) + ', panes ' + $(if ($panesO) { $panesO.Count } else { 0 }) + ', images ' + $(if ($imgsO) { $imgsO.Count } else { 0 }))
+                      if ($imgsO) { foreach ($im in $imgsO) { try { $rr = $im.Current.BoundingRectangle; Sum ('    image ' + $im.Current.Name + ' at ' + [int]$rr.Width + 'x' + [int]$rr.Height + ' ' + [int]$rr.Left + ',' + [int]$rr.Top) } catch { } } }
+                      if ($listsO) { foreach ($ls in $listsO) { try { $rr = $ls.Current.BoundingRectangle; Sum ('    list ' + $ls.Current.AutomationId + ' at ' + [int]$rr.Width + 'x' + [int]$rr.Height + ' ' + [int]$rr.Left + ',' + [int]$rr.Top) } catch { } } }
+                  }
+                  [W]::Close($main)
+                  Start-Sleep -Seconds 3
+              }
+          }
+          O-Set-Size 1280 720
 
           # ---------------- PHASE N: which packaging can connect ----------------
           Sum '## Phase N: the pair build against the single file, same saved pair, connection test'
