@@ -1,310 +1,313 @@
-[13:39:05] ## UI matrix run
-[13:39:05] - build under test: file version 3.0.11.0, product 3.0.11
-[13:39:06] - screen 1024x768, session 2
-[13:39:06] ## Phase F: startup timing
-[13:39:06] - t0 is the moment Start-Process returns; polling granularity is about 5ms plus one PrintWindow per sample; cold means the app state folder is emptied first, warm means the files the previous run left are kept. The OS file cache cannot be dropped on a hosted runner, so cold here is a fresh app profile, not a cold disk.
-[13:39:37] - F cold 1: splash exists -1ms, splash painted -1ms, splash closed -1ms, main window exists -1ms, main painted -1ms, responsive -1ms
-[13:39:37] - **FAIL** F: cold 1 reaches a painted, responsive main window: main painted -1ms, responsive -1ms
-[13:39:37] - F cold 1 splash.log says: 2026-12-11 13:39:12.307  splash skipped: EntryPointNotFoundException: Unable to find an entry point named 'MulDiv' in DLL 'user32.dll'.
-[13:39:37] - F cold 1 window timeline:
-[13:39:37]     t=11335ms hwnd=0x401AC class="HwndWrapper[IcsCompare.exe;;2bb4de87-920c-4806-8218-dcfeba49033e]" title="" style=0x4C00000 ex=0x100 owner=0x0 rect=136x39@0,0 visible=False
-[13:39:37]     t=11361ms hwnd=0x4016E class="IME" title="Default IME" style=0x8C000000 ex=0x0 owner=0x401AC rect=0x0@0,0 visible=False
-[13:39:37]     t=24593ms hwnd=0x301F2 class="HwndWrapper[IcsCompare.exe;;b6dcba30-9443-4ac9-9580-489fe1176c77]" title="MediaContextNotificationWindow" style=0x84000000 ex=0x0 owner=0x0 rect=0x0@0,0 visible=False
-[13:39:37]     t=25354ms hwnd=0x90092 class="HwndWrapper[IcsCompare.exe;;e89c450b-ca31-4ee8-ad9e-e0d9cd8f27db]" title="SystemResourceNotifyWindow" style=0x8C000000 ex=0x0 owner=0x0 rect=0x0@0,0 visible=False
-[13:39:37]     t=29714ms hwnd=0x20170 class="HwndWrapper[IcsCompare.exe;;dc6911a8-e49e-4f5b-8015-e88d90389939]" title="" style=0x6CF0000 ex=0x40100 owner=0x0 rect=768x519@104,104 visible=False
-[13:39:37]     t=29777ms hwnd=0x4014E class="HwndWrapper[IcsCompare.exe;;75d0c738-fd51-437b-95dc-1d2eb772bded]" title="" style=0x4C00000 ex=0x100 owner=0x0 rect=136x39@0,0 visible=False
-[13:40:08] - F cold 2: splash exists -1ms, splash painted -1ms, splash closed -1ms, main window exists 3110ms, main painted 3656ms, responsive 5909ms
-[13:40:08] - **PASS** F: cold 2 reaches a painted, responsive main window: main painted 3656ms, responsive 5909ms
-[13:40:08] - F cold 2 splash.log says: 2026-12-11 13:39:38.112  splash skipped: EntryPointNotFoundException: Unable to find an entry point named 'MulDiv' in DLL 'user32.dll'.
-[13:40:08] - F cold 2 window timeline:
-[13:40:08]     t=161ms hwnd=0x700BC class="HwndWrapper[IcsCompare.exe;;985a8f97-7039-4f58-a83e-0e9edded3f61]" title="" style=0x4C00000 ex=0x100 owner=0x0 rect=136x39@0,0 visible=False
-[13:40:08]     t=162ms hwnd=0x5014E class="IME" title="Default IME" style=0x8C000000 ex=0x0 owner=0x700BC rect=0x0@0,0 visible=False
-[13:40:08]     t=438ms hwnd=0x501AC class="HwndWrapper[IcsCompare.exe;;fb60ca83-21b3-4e37-ac48-70e3d8fcd5ca]" title="SystemResourceNotifyWindow" style=0x8C000000 ex=0x0 owner=0x0 rect=0x0@0,0 visible=False
-[13:40:08]     t=438ms hwnd=0x30170 class="HwndWrapper[IcsCompare.exe;;64bd179c-43e4-439e-bb70-d4196ff85315]" title="MediaContextNotificationWindow" style=0x84000000 ex=0x0 owner=0x0 rect=0x0@0,0 visible=False
-[13:40:08]     t=509ms hwnd=0x401F2 class="HwndWrapper[IcsCompare.exe;;1c57e977-5bb3-4808-bf4a-bbcd414803e8]" title="" style=0x4C00000 ex=0x100 owner=0x0 rect=136x39@0,0 visible=False
-[13:40:08]     t=524ms hwnd=0x5016E class="HwndWrapper[IcsCompare.exe;;6fe70090-3b16-407c-ab3f-118ffbfd3755]" title="" style=0x6CF0000 ex=0x40100 owner=0x0 rect=1000x696@12,12 visible=False
-[13:40:08]     t=3108ms hwnd=0x5016E class="HwndWrapper[IcsCompare.exe;;6fe70090-3b16-407c-ab3f-118ffbfd3755]" title="ICS COMPARE 3.0.11" style=0x16CF0000 ex=0x40100 owner=0x0 rect=1000x696@12,12 visible=True
-[13:40:08]     t=5905ms hwnd=0x10202 class="CiceroUIWndFrame" title="CiceroUIWndFrame" style=0x8C000000 ex=0x8080088 owner=0x20200 rect=200x200@200,200 visible=False
-[13:40:08]     t=5906ms hwnd=0x20200 class="CiceroUIWndFrame" title="CiceroUIWndFrame" style=0x8C000000 ex=0x80 owner=0x0 rect=0x0@0,0 visible=False
-[13:40:08]     t=5906ms hwnd=0x401F8 class="MSCTFIME UI" title="MSCTFIME UI" style=0x8C000000 ex=0x0 owner=0x5014E rect=0x0@0,0 visible=False
-[13:40:39] - F cold 3: splash exists -1ms, splash painted -1ms, splash closed -1ms, main window exists 433ms, main painted 479ms, responsive 485ms
-[13:40:39] - **PASS** F: cold 3 reaches a painted, responsive main window: main painted 479ms, responsive 485ms
-[13:40:39] - F cold 3 splash.log says: 2026-12-11 13:40:09.070  splash skipped: EntryPointNotFoundException: Unable to find an entry point named 'MulDiv' in DLL 'user32.dll'.
-[13:40:39] - F cold 3 window timeline:
-[13:40:39]     t=140ms hwnd=0x800BC class="HwndWrapper[IcsCompare.exe;;8b820a1e-9b9e-40b9-899d-d71f241ceb1b]" title="" style=0x4C00000 ex=0x100 owner=0x0 rect=136x39@0,0 visible=False
-[13:40:39]     t=141ms hwnd=0x6016E class="IME" title="Default IME" style=0x8C000000 ex=0x0 owner=0x800BC rect=0x0@0,0 visible=False
-[13:40:39]     t=347ms hwnd=0x501F2 class="HwndWrapper[IcsCompare.exe;;96afad84-5d6e-43f5-ab25-e56fd170bac7]" title="" style=0x4C00000 ex=0x100 owner=0x0 rect=136x39@0,0 visible=False
-[13:40:39]     t=348ms hwnd=0x601AC class="HwndWrapper[IcsCompare.exe;;dcc42a64-4b96-4fd6-b70f-ce961f7a56d6]" title="" style=0x6CF0000 ex=0x40100 owner=0x0 rect=768x519@156,156 visible=False
-[13:40:39]     t=348ms hwnd=0x40170 class="HwndWrapper[IcsCompare.exe;;e3948735-7c92-44de-9610-bc9f6b9287e3]" title="SystemResourceNotifyWindow" style=0x8C000000 ex=0x0 owner=0x0 rect=0x0@0,0 visible=False
-[13:40:39]     t=349ms hwnd=0x6014E class="HwndWrapper[IcsCompare.exe;;a80dc393-5393-4abf-9e1a-1a5f7e2c834e]" title="MediaContextNotificationWindow" style=0x84000000 ex=0x0 owner=0x0 rect=0x0@0,0 visible=False
-[13:40:39]     t=433ms hwnd=0x601AC class="HwndWrapper[IcsCompare.exe;;dcc42a64-4b96-4fd6-b70f-ce961f7a56d6]" title="ICS COMPARE 3.0.11" style=0x16CF0000 ex=0x40100 owner=0x0 rect=1000x696@12,12 visible=True
-[13:40:39]     t=556ms hwnd=0x20204 class="CiceroUIWndFrame" title="CiceroUIWndFrame" style=0x8C000000 ex=0x8080088 owner=0x20202 rect=200x200@200,200 visible=False
-[13:40:39]     t=556ms hwnd=0x20202 class="CiceroUIWndFrame" title="CiceroUIWndFrame" style=0x8C000000 ex=0x80 owner=0x0 rect=0x0@0,0 visible=False
-[13:40:39]     t=556ms hwnd=0x30200 class="MSCTFIME UI" title="MSCTFIME UI" style=0x8C000000 ex=0x0 owner=0x6016E rect=0x0@0,0 visible=False
-[13:41:10] - F cold 4: splash exists -1ms, splash painted -1ms, splash closed -1ms, main window exists 452ms, main painted 500ms, responsive 512ms
-[13:41:10] - **PASS** F: cold 4 reaches a painted, responsive main window: main painted 500ms, responsive 512ms
-[13:41:10] - F cold 4 splash.log says: 2026-12-11 13:40:40.073  splash skipped: EntryPointNotFoundException: Unable to find an entry point named 'MulDiv' in DLL 'user32.dll'.
-[13:41:10] - F cold 4 window timeline:
-[13:41:10]     t=138ms hwnd=0x7014E class="HwndWrapper[IcsCompare.exe;;940c9789-6650-4b32-960e-8122e04b18fa]" title="" style=0x4C00000 ex=0x100 owner=0x0 rect=136x39@0,0 visible=False
-[13:41:10]     t=139ms hwnd=0x50170 class="IME" title="Default IME" style=0x8C000000 ex=0x0 owner=0x7014E rect=0x0@0,0 visible=False
-[13:41:10]     t=316ms hwnd=0x7016E class="HwndWrapper[IcsCompare.exe;;fd6c4eb6-cecf-4840-bb44-17aeba35949d]" title="SystemResourceNotifyWindow" style=0x8C000000 ex=0x0 owner=0x0 rect=0x0@0,0 visible=False
-[13:41:10]     t=316ms hwnd=0x701AC class="HwndWrapper[IcsCompare.exe;;c0811479-e813-46f9-a71f-561df291d7c3]" title="MediaContextNotificationWindow" style=0x84000000 ex=0x0 owner=0x0 rect=0x0@0,0 visible=False
-[13:41:10]     t=375ms hwnd=0x801F4 class="HwndWrapper[IcsCompare.exe;;9eaf43b4-57c3-4772-a0ec-063f68262874]" title="" style=0x4C00000 ex=0x100 owner=0x0 rect=136x39@0,0 visible=False
-[13:41:10]     t=376ms hwnd=0x601F2 class="HwndWrapper[IcsCompare.exe;;7f0fdf21-7682-458f-bdfe-c3fee29557c5]" title="" style=0x6CF0000 ex=0x40100 owner=0x0 rect=1000x696@12,12 visible=False
-[13:41:10]     t=452ms hwnd=0x601F2 class="HwndWrapper[IcsCompare.exe;;7f0fdf21-7682-458f-bdfe-c3fee29557c5]" title="ICS COMPARE 3.0.11" style=0x16CF0000 ex=0x40100 owner=0x0 rect=1000x696@12,12 visible=True
-[13:41:10]     t=453ms hwnd=0x30206 class="CiceroUIWndFrame" title="CiceroUIWndFrame" style=0x8C000000 ex=0x8080088 owner=0x30204 rect=200x200@200,200 visible=False
-[13:41:10]     t=453ms hwnd=0x30204 class="CiceroUIWndFrame" title="CiceroUIWndFrame" style=0x8C000000 ex=0x80 owner=0x0 rect=0x0@0,0 visible=False
-[13:41:10]     t=453ms hwnd=0x30202 class="MSCTFIME UI" title="MSCTFIME UI" style=0x8C000000 ex=0x0 owner=0x50170 rect=0x0@0,0 visible=False
-[13:41:41] - F cold 5: splash exists -1ms, splash painted -1ms, splash closed -1ms, main window exists 472ms, main painted 518ms, responsive 591ms
-[13:41:41] - **PASS** F: cold 5 reaches a painted, responsive main window: main painted 518ms, responsive 591ms
-[13:41:41] - F cold 5 splash.log says: 2026-12-11 13:41:11.074  splash skipped: EntryPointNotFoundException: Unable to find an entry point named 'MulDiv' in DLL 'user32.dll'.
-[13:41:41] - F cold 5 window timeline:
-[13:41:41]     t=125ms hwnd=0x8016E class="HwndWrapper[IcsCompare.exe;;53f40d76-b88c-4207-b2dd-d7969c619646]" title="" style=0x4C00000 ex=0x100 owner=0x0 rect=136x39@0,0 visible=False
-[13:41:41]     t=125ms hwnd=0x801AC class="IME" title="Default IME" style=0x8C000000 ex=0x0 owner=0x8016E rect=0x0@0,0 visible=False
-[13:41:41]     t=331ms hwnd=0x60170 class="HwndWrapper[IcsCompare.exe;;7f30b120-85c7-4c00-96ce-bf94ac57abc5]" title="SystemResourceNotifyWindow" style=0x8C000000 ex=0x0 owner=0x0 rect=0x0@0,0 visible=False
-[13:41:41]     t=332ms hwnd=0x701F2 class="HwndWrapper[IcsCompare.exe;;89f31ea9-3843-4cd8-bb71-ae012c706953]" title="MediaContextNotificationWindow" style=0x84000000 ex=0x0 owner=0x0 rect=0x0@0,0 visible=False
-[13:41:41]     t=394ms hwnd=0x801F8 class="HwndWrapper[IcsCompare.exe;;7186ed61-9312-477b-8452-8e3bce739219]" title="" style=0x4C00000 ex=0x100 owner=0x0 rect=136x39@0,0 visible=False
-[13:41:41]     t=395ms hwnd=0x901F4 class="HwndWrapper[IcsCompare.exe;;b6621b14-2b22-47de-8fa9-342b6365a1a5]" title="ICS COMPARE 3.0.11" style=0x6CF0000 ex=0x40100 owner=0x0 rect=1000x696@12,12 visible=False
-[13:41:41]     t=471ms hwnd=0x901F4 class="HwndWrapper[IcsCompare.exe;;b6621b14-2b22-47de-8fa9-342b6365a1a5]" title="ICS COMPARE 3.0.11" style=0x16CF0000 ex=0x40100 owner=0x0 rect=1000x696@12,12 visible=True
-[13:41:41]     t=474ms hwnd=0x40206 class="CiceroUIWndFrame" title="CiceroUIWndFrame" style=0x8C000000 ex=0x8080088 owner=0xB0028 rect=200x200@200,200 visible=False
-[13:41:41]     t=475ms hwnd=0xB0028 class="CiceroUIWndFrame" title="CiceroUIWndFrame" style=0x8C000000 ex=0x80 owner=0x0 rect=0x0@0,0 visible=False
-[13:41:41]     t=475ms hwnd=0x40204 class="MSCTFIME UI" title="MSCTFIME UI" style=0x8C000000 ex=0x0 owner=0x801AC rect=0x0@0,0 visible=False
-[13:42:12] - F warm 1: splash exists -1ms, splash painted -1ms, splash closed -1ms, main window exists 528ms, main painted 566ms, responsive 573ms
-[13:42:12] - **PASS** F: warm 1 reaches a painted, responsive main window: main painted 566ms, responsive 573ms
-[13:42:12] - F warm 1 splash.log says: 2026-12-11 13:41:42.029  splash skipped: EntryPointNotFoundException: Unable to find an entry point named 'MulDiv' in DLL 'user32.dll'.
-[13:42:12] - F warm 1 window timeline:
-[13:42:12]     t=125ms hwnd=0x9014E class="HwndWrapper[IcsCompare.exe;;2b43015e-1283-4532-871d-2a7e111fd987]" title="" style=0x4C00000 ex=0x100 owner=0x0 rect=136x39@0,0 visible=False
-[13:42:12]     t=125ms hwnd=0x9016E class="IME" title="Default IME" style=0x8C000000 ex=0x0 owner=0x9014E rect=0x0@0,0 visible=False
-[13:42:12]     t=394ms hwnd=0x801F2 class="HwndWrapper[IcsCompare.exe;;ff4d5efa-23e1-49f9-94bb-49b1248d9b37]" title="SystemResourceNotifyWindow" style=0x8C000000 ex=0x0 owner=0x0 rect=0x0@0,0 visible=False
-[13:42:12]     t=395ms hwnd=0x70170 class="HwndWrapper[IcsCompare.exe;;382fe86b-c149-4bce-9106-2504a90b0b5c]" title="MediaContextNotificationWindow" style=0x84000000 ex=0x0 owner=0x0 rect=0x0@0,0 visible=False
-[13:42:12]     t=458ms hwnd=0x901AC class="HwndWrapper[IcsCompare.exe;;7d401ee8-90f3-4c8f-90e8-9a094d7d1751]" title="" style=0x4C00000 ex=0x100 owner=0x0 rect=136x39@0,0 visible=False
-[13:42:12]     t=458ms hwnd=0xA01F4 class="HwndWrapper[IcsCompare.exe;;3d041cb1-bca9-4b5c-808e-b553b2ca2054]" title="" style=0x6CF0000 ex=0x40100 owner=0x0 rect=1000x696@12,12 visible=False
-[13:42:12]     t=527ms hwnd=0xA01F4 class="HwndWrapper[IcsCompare.exe;;3d041cb1-bca9-4b5c-808e-b553b2ca2054]" title="ICS COMPARE 3.0.11" style=0x16CF0000 ex=0x40100 owner=0x0 rect=1000x696@12,12 visible=True
-[13:42:12]     t=528ms hwnd=0x50206 class="CiceroUIWndFrame" title="CiceroUIWndFrame" style=0x8C000000 ex=0x8080088 owner=0x50204 rect=200x200@200,200 visible=False
-[13:42:12]     t=528ms hwnd=0x50204 class="CiceroUIWndFrame" title="CiceroUIWndFrame" style=0x8C000000 ex=0x80 owner=0x0 rect=0x0@0,0 visible=False
-[13:42:12]     t=528ms hwnd=0x50202 class="MSCTFIME UI" title="MSCTFIME UI" style=0x8C000000 ex=0x0 owner=0x9016E rect=0x0@0,0 visible=False
-[13:42:43] - F warm 2: splash exists -1ms, splash painted -1ms, splash closed -1ms, main window exists 499ms, main painted 536ms, responsive 545ms
-[13:42:43] - **PASS** F: warm 2 reaches a painted, responsive main window: main painted 536ms, responsive 545ms
-[13:42:43] - F warm 2 splash.log says: 2026-12-11 13:42:13.066  splash skipped: EntryPointNotFoundException: Unable to find an entry point named 'MulDiv' in DLL 'user32.dll'.
-[13:42:43] - F warm 2 window timeline:
-[13:42:43]     t=143ms hwnd=0x80170 class="HwndWrapper[IcsCompare.exe;;c710650b-bc67-4142-829a-2cc0181028aa]" title="" style=0x4C00000 ex=0x100 owner=0x0 rect=136x39@0,0 visible=False
-[13:42:43]     t=143ms hwnd=0xA01AC class="IME" title="Default IME" style=0x8C000000 ex=0x0 owner=0x80170 rect=0x0@0,0 visible=False
-[13:42:43]     t=413ms hwnd=0xB01F8 class="HwndWrapper[IcsCompare.exe;;eb1885dc-b25f-44dd-beb8-31ddf01dfe51]" title="" style=0x4C00000 ex=0x100 owner=0x0 rect=136x39@0,0 visible=False
-[13:42:43]     t=414ms hwnd=0xA016E class="HwndWrapper[IcsCompare.exe;;9ea1eef9-3835-49ba-88b0-c832383b4cc4]" title="" style=0x6CF0000 ex=0x40100 owner=0x0 rect=768x519@104,104 visible=False
-[13:42:43]     t=414ms hwnd=0xB01F4 class="HwndWrapper[IcsCompare.exe;;941d4c1c-5334-4239-ae45-5cbdeb4bef8b]" title="SystemResourceNotifyWindow" style=0x8C000000 ex=0x0 owner=0x0 rect=0x0@0,0 visible=False
-[13:42:43]     t=414ms hwnd=0x901F2 class="HwndWrapper[IcsCompare.exe;;dc1a3d17-89d0-4bfe-b4e2-b68e2ef7d06b]" title="MediaContextNotificationWindow" style=0x84000000 ex=0x0 owner=0x0 rect=0x0@0,0 visible=False
-[13:42:43]     t=499ms hwnd=0xA016E class="HwndWrapper[IcsCompare.exe;;9ea1eef9-3835-49ba-88b0-c832383b4cc4]" title="ICS COMPARE 3.0.11" style=0x16CF0000 ex=0x40100 owner=0x0 rect=1000x696@12,12 visible=True
-[13:42:43]     t=604ms hwnd=0x60206 class="CiceroUIWndFrame" title="CiceroUIWndFrame" style=0x8C000000 ex=0x8080088 owner=0x1000AA rect=200x200@200,200 visible=False
-[13:42:43]     t=605ms hwnd=0x1000AA class="CiceroUIWndFrame" title="CiceroUIWndFrame" style=0x8C000000 ex=0x80 owner=0x0 rect=0x0@0,0 visible=False
-[13:42:43]     t=605ms hwnd=0x60204 class="MSCTFIME UI" title="MSCTFIME UI" style=0x8C000000 ex=0x0 owner=0xA01AC rect=0x0@0,0 visible=False
-[13:43:13] - F warm 3: splash exists -1ms, splash painted -1ms, splash closed -1ms, main window exists 547ms, main painted 583ms, responsive 645ms
-[13:43:14] - **PASS** F: warm 3 reaches a painted, responsive main window: main painted 583ms, responsive 645ms
-[13:43:14] - F warm 3 splash.log says: 2026-12-11 13:42:44.022  splash skipped: EntryPointNotFoundException: Unable to find an entry point named 'MulDiv' in DLL 'user32.dll'.
-[13:43:14] - F warm 3 window timeline:
-[13:43:14]     t=79ms hwnd=0xB014E class="HwndWrapper[IcsCompare.exe;;56e466c3-edf2-4856-87a7-837288ee6361]" title="" style=0x4C00000 ex=0x100 owner=0x0 rect=136x39@0,0 visible=False
-[13:43:14]     t=80ms hwnd=0xB016E class="IME" title="Default IME" style=0x8C000000 ex=0x0 owner=0xB014E rect=0x0@0,0 visible=False
-[13:43:14]     t=413ms hwnd=0xA01F2 class="HwndWrapper[IcsCompare.exe;;8a51c1c1-654c-40b4-8f39-ff0382aaaa0e]" title="" style=0x6CF0000 ex=0x40100 owner=0x0 rect=768x519@130,130 visible=False
-[13:43:14]     t=413ms hwnd=0xB01AC class="HwndWrapper[IcsCompare.exe;;2f281c97-ad6f-4dbc-8df8-1f7918f7782f]" title="SystemResourceNotifyWindow" style=0x8C000000 ex=0x0 owner=0x0 rect=0x0@0,0 visible=False
-[13:43:14]     t=414ms hwnd=0x90170 class="HwndWrapper[IcsCompare.exe;;6181adb7-1270-4773-b135-558fbeaa11c0]" title="MediaContextNotificationWindow" style=0x84000000 ex=0x0 owner=0x0 rect=0x0@0,0 visible=False
-[13:43:14]     t=475ms hwnd=0xC01F4 class="HwndWrapper[IcsCompare.exe;;e38f78c7-b488-4b72-a99b-994832ceb22e]" title="" style=0x4C00000 ex=0x100 owner=0x0 rect=136x39@0,0 visible=False
-[13:43:14]     t=547ms hwnd=0xA01F2 class="HwndWrapper[IcsCompare.exe;;8a51c1c1-654c-40b4-8f39-ff0382aaaa0e]" title="ICS COMPARE 3.0.11" style=0x16CF0000 ex=0x40100 owner=0x0 rect=1000x696@12,12 visible=True
-[13:43:14]     t=548ms hwnd=0x70206 class="CiceroUIWndFrame" title="CiceroUIWndFrame" style=0x8C000000 ex=0x8080088 owner=0x70204 rect=200x200@200,200 visible=False
-[13:43:14]     t=548ms hwnd=0x70204 class="CiceroUIWndFrame" title="CiceroUIWndFrame" style=0x8C000000 ex=0x80 owner=0x0 rect=0x0@0,0 visible=False
-[13:43:14]     t=548ms hwnd=0x70202 class="MSCTFIME UI" title="MSCTFIME UI" style=0x8C000000 ex=0x0 owner=0xB016E rect=0x0@0,0 visible=False
-[13:43:44] - F warm 4: splash exists -1ms, splash painted -1ms, splash closed -1ms, main window exists 564ms, main painted 600ms, responsive 644ms
-[13:43:44] - **PASS** F: warm 4 reaches a painted, responsive main window: main painted 600ms, responsive 644ms
-[13:43:44] - F warm 4 splash.log says: 2026-12-11 13:43:14.998  splash skipped: EntryPointNotFoundException: Unable to find an entry point named 'MulDiv' in DLL 'user32.dll'.
-[13:43:44] - F warm 4 window timeline:
-[13:43:44]     t=126ms hwnd=0xA0170 class="HwndWrapper[IcsCompare.exe;;cb189053-fd57-40c3-ab4a-bdc0cb3a90ff]" title="" style=0x4C00000 ex=0x100 owner=0x0 rect=136x39@0,0 visible=False
-[13:43:44]     t=127ms hwnd=0xC01AC class="IME" title="Default IME" style=0x8C000000 ex=0x0 owner=0xA0170 rect=0x0@0,0 visible=False
-[13:43:45]     t=409ms hwnd=0xC016E class="HwndWrapper[IcsCompare.exe;;2cd08099-2af2-43f1-bd32-3ba7eca0f2d3]" title="SystemResourceNotifyWindow" style=0x8C000000 ex=0x0 owner=0x0 rect=0x0@0,0 visible=False
-[13:43:45]     t=410ms hwnd=0xB01F2 class="HwndWrapper[IcsCompare.exe;;278c21fe-a18b-49df-ae7f-c1a89f9bcb8d]" title="MediaContextNotificationWindow" style=0x84000000 ex=0x0 owner=0x0 rect=0x0@0,0 visible=False
-[13:43:45]     t=476ms hwnd=0xE01F8 class="HwndWrapper[IcsCompare.exe;;70b6c882-652a-4683-b3c0-a86d181bd775]" title="" style=0x4C00000 ex=0x100 owner=0x0 rect=136x39@0,0 visible=False
-[13:43:45]     t=476ms hwnd=0xD01F4 class="HwndWrapper[IcsCompare.exe;;978ba24d-abc7-4cc1-93b5-faa9f3356d8c]" title="" style=0x6CF0000 ex=0x40100 owner=0x0 rect=1000x696@12,12 visible=False
-[13:43:45]     t=564ms hwnd=0xD01F4 class="HwndWrapper[IcsCompare.exe;;978ba24d-abc7-4cc1-93b5-faa9f3356d8c]" title="ICS COMPARE 3.0.11" style=0x16CF0000 ex=0x40100 owner=0x0 rect=1000x696@12,12 visible=True
-[13:43:45]     t=564ms hwnd=0x80206 class="CiceroUIWndFrame" title="CiceroUIWndFrame" style=0x8C000000 ex=0x8080088 owner=0x110092 rect=200x200@200,200 visible=False
-[13:43:45]     t=565ms hwnd=0x110092 class="CiceroUIWndFrame" title="CiceroUIWndFrame" style=0x8C000000 ex=0x80 owner=0x0 rect=0x0@0,0 visible=False
-[13:43:45]     t=565ms hwnd=0x80204 class="MSCTFIME UI" title="MSCTFIME UI" style=0x8C000000 ex=0x0 owner=0xC01AC rect=0x0@0,0 visible=False
-[13:44:15] - F warm 5: splash exists -1ms, splash painted -1ms, splash closed -1ms, main window exists 1600ms, main painted 1639ms, responsive 1691ms
-[13:44:15] - **PASS** F: warm 5 reaches a painted, responsive main window: main painted 1639ms, responsive 1691ms
-[13:44:15] - F warm 5 splash.log says: 2026-12-11 13:43:45.982  splash skipped: EntryPointNotFoundException: Unable to find an entry point named 'MulDiv' in DLL 'user32.dll'.
-[13:44:15] - F warm 5 window timeline:
-[13:44:15]     t=1198ms hwnd=0xD014E class="HwndWrapper[IcsCompare.exe;;3250a4f3-50cb-4b66-9e5e-0faaa0630392]" title="" style=0x4C00000 ex=0x100 owner=0x0 rect=136x39@0,0 visible=False
-[13:44:15]     t=1199ms hwnd=0xD016E class="IME" title="Default IME" style=0x8C000000 ex=0x0 owner=0xD014E rect=0x0@0,0 visible=False
-[13:44:15]     t=1452ms hwnd=0xC01F2 class="HwndWrapper[IcsCompare.exe;;682f823d-f0c7-451b-89ce-5a202fc6672a]" title="SystemResourceNotifyWindow" style=0x8C000000 ex=0x0 owner=0x0 rect=0x0@0,0 visible=False
-[13:44:15]     t=1452ms hwnd=0xB0170 class="HwndWrapper[IcsCompare.exe;;af752319-6ed1-47ff-854d-eed8bb1e74a7]" title="MediaContextNotificationWindow" style=0x84000000 ex=0x0 owner=0x0 rect=0x0@0,0 visible=False
-[13:44:15]     t=1516ms hwnd=0xD01AC class="HwndWrapper[IcsCompare.exe;;763453c9-a985-47e4-8626-a96959653a2f]" title="" style=0x4C00000 ex=0x100 owner=0x0 rect=136x39@0,0 visible=False
-[13:44:15]     t=1516ms hwnd=0xE01F4 class="HwndWrapper[IcsCompare.exe;;4272d0f2-9277-4bfb-8b13-f378c45b0af3]" title="ICS COMPARE 3.0.11" style=0x6CF0000 ex=0x40100 owner=0x0 rect=1000x696@12,12 visible=False
-[13:44:15]     t=1599ms hwnd=0xE01F4 class="HwndWrapper[IcsCompare.exe;;4272d0f2-9277-4bfb-8b13-f378c45b0af3]" title="ICS COMPARE 3.0.11" style=0x16CF0000 ex=0x40100 owner=0x0 rect=1000x696@12,12 visible=True
-[13:44:15]     t=1600ms hwnd=0x90206 class="CiceroUIWndFrame" title="CiceroUIWndFrame" style=0x8C000000 ex=0x8080088 owner=0x90204 rect=200x200@200,200 visible=False
-[13:44:15]     t=1601ms hwnd=0x90204 class="CiceroUIWndFrame" title="CiceroUIWndFrame" style=0x8C000000 ex=0x80 owner=0x0 rect=0x0@0,0 visible=False
-[13:44:15]     t=1601ms hwnd=0x90202 class="MSCTFIME UI" title="MSCTFIME UI" style=0x8C000000 ex=0x0 owner=0xD016E rect=0x0@0,0 visible=False
-[13:44:15] | run | splash exists | splash painted | main exists | main painted | responsive |
-[13:44:16] | --- | --- | --- | --- | --- | --- |
-[13:44:16] | cold | -1 | -1 | -1 | -1 | -1 |
-[13:44:16] | cold | -1 | -1 | 3110 | 3656 | 5909 |
-[13:44:16] | cold | -1 | -1 | 433 | 479 | 485 |
-[13:44:16] | cold | -1 | -1 | 452 | 500 | 512 |
-[13:44:16] | cold | -1 | -1 | 472 | 518 | 591 |
-[13:44:16] | warm | -1 | -1 | 528 | 566 | 573 |
-[13:44:16] | warm | -1 | -1 | 499 | 536 | 545 |
-[13:44:16] | warm | -1 | -1 | 547 | 583 | 645 |
-[13:44:16] | warm | -1 | -1 | 564 | 600 | 644 |
-[13:44:16] | warm | -1 | -1 | 1600 | 1639 | 1691 |
-[13:44:17] - F cold splash: never observed
-[13:44:17] - F cold splashPaint: never observed
-[13:44:18] - F cold main: min 433ms, median 472ms, max 3110ms over 4 runs
-[13:44:18] - F cold mainPaint: min 479ms, median 518ms, max 3656ms over 4 runs
-[13:44:18] - F cold resp: min 485ms, median 591ms, max 5909ms over 4 runs
-[13:44:18] - F warm splash: never observed
-[13:44:18] - F warm splashPaint: never observed
-[13:44:18] - F warm main: min 499ms, median 547ms, max 1600ms over 5 runs
-[13:44:18] - F warm mainPaint: min 536ms, median 583ms, max 1639ms over 5 runs
-[13:44:18] - F warm resp: min 545ms, median 644ms, max 1691ms over 5 runs
-[13:44:18] - **FAIL** F: the splash window is painted on every launch: missed on 10 runs
-[13:44:19] ## Phase A: connect through the popovers and the picker, then Compare
-[13:44:19] - window appeared: title "ICS COMPARE 3.0.11" 1000x696 at 500ms
-[13:44:23] - **PASS** A: main window opens: title: ICS COMPARE 3.0.11
-[13:44:23] - process DPI awareness: 1 (0=unaware,1=system,2=permonitor)
-[13:44:35] - **PASS** A source: pill is present: 
-[13:44:53] - **PASS** A source: popover opens: 
-[13:44:55] - **PASS** A source: popover has a close button: id="CloseSourcePopover" name="Close"
-[13:45:16] - **PASS** A source: database picker is present: 
-[13:45:20] - **PASS** A source: database list opens: 
-[13:45:24] - A source: database list text: Databases on this server
-[13:45:24] - **PASS** A source: database list shows no exception: exception text: 
-[13:45:31] - shot A source-database-list.png: 280x45 colors=17 printwindow=True
-[13:45:31] inline image A source-database-list.png 1972 bytes
-[13:45:31] - **FAIL** A source: database list shows CompareA: names: 
-[13:45:31] - **FAIL** A source: a database row can be clicked: 
-[13:45:32] - **FAIL** A source: the clicked row is selected: selected: 
-[13:45:40] - **FAIL** A source: the pill shows the chosen database: window texts: ICS | ICS COMPARE 3.0.11 | (pick a database) | (localdb)\MSSQLLocalDB · Windows login | ? | ? | (pick a database) | no server yet · Windows login | ? | ? | Compare | …
-[13:45:40] - **PASS** A target: pill is present: 
-[13:45:40] - **PASS** A target: popover opens: 
-[13:45:41] - **PASS** A target: popover has a close button: id="CloseTargetPopover" name="Close"
-[13:45:42] - **PASS** A target: database picker is present: 
-[13:45:42] - **PASS** A target: database list opens: 
-[13:45:45] - A target: database list text: Databases on this server
-[13:45:45] - **PASS** A target: database list shows no exception: exception text: 
-[13:45:45] - shot A target-database-list.png: 280x45 colors=17 printwindow=True
-[13:45:45] inline image A target-database-list.png 1972 bytes
-[13:45:45] - **FAIL** A target: database list shows CompareB: names: 
-[13:45:45] - **FAIL** A target: a database row can be clicked: 
-[13:45:46] - **FAIL** A target: the clicked row is selected: selected: 
-[13:45:48] - **FAIL** A target: the pill shows the chosen database: window texts: ICS | ICS COMPARE 3.0.11 | (pick a database) | (localdb)\MSSQLLocalDB · Windows login | ? | ? | (pick a database) | (localdb)\MSSQLLocalDB · Windows login | ? | ? | Compare | …
-[13:45:48] - **PASS** A: Compare is present: 
-[13:45:48] - **PASS** A: Save script is disabled with no statements: IsEnabled=False
-[13:45:49] - **PASS** A: Copy is disabled with no statements: IsEnabled=False
-[13:45:51] - **FAIL** A: Cancel is enabled during the read: IsEnabled=missing id=""
-[13:45:51] - the comparing card had already finished, so Cancel could not be pressed on this pass
-[13:46:00] - progress card: first seen at  s, gone at 8.1 s, Cancel enabled during read: 
-[13:46:00] - progress samples: 
-[13:46:00] - the comparing card was never sampled, so its Cancel id could not be read on this pass
-[13:46:03] - **FAIL** A: Save script is enabled once there are statements: IsEnabled=False
-[13:46:03] - A: object list rows: 0 -> 
-[13:46:03] - **FAIL** A: Compare fills the object list: rows: 0
-[13:46:03] - shot A-after-compare.png: 1000x696 colors=142 printwindow=True
-[13:46:03] inline image A-after-compare.png 39194 bytes
-[13:46:03] - **PASS** A: no exception text on the window after Compare: found: 
-[13:46:03] - A: object list rows: 0 -> 
-[13:46:03] - **FAIL** A: the object list fills after Compare: rows: 0
-[13:46:03] - **FAIL** A: the compared count matches the number of rows: no "Compared N objects" status line; texts: ICS | ICS COMPARE 3.0.11 | (pick a database) | (localdb)\MSSQLLocalDB · Windows login | ? | ? | (pick a database) | (localdb)\MSSQLLocalDB · Windows login
-[13:46:03] - **FAIL** A: the list carries the expected differences: looking for NewTable and OldTable in: 
-[13:46:03] - **FAIL** A: the list carries the changed table: looking for Customers
-[13:46:04] - A: definition pane elements: id="SourceDefinition" name="Source definition" ; id="TargetDefinition" name="Target definition"
-[13:46:04] - **PASS** A: both definition panes have an accessible name and id: id="SourceDefinition" name="Source definition" ; id="TargetDefinition" name="Target definition"
-[13:46:09] - A: definition read took 7 attempt(s)
-[13:46:09] - **FAIL** A: Definitions shows DDL for the selected object: longest definition text: 0 chars, starts: 
-[13:46:09] - shot A-definitions.png: 1000x696 colors=142 printwindow=True
-[13:46:09] inline image A-definitions.png 39194 bytes
-[13:46:14] - A: script read took 7 attempt(s)
-[13:46:14] - **FAIL** A: Script tab produces a script: script text: 0 chars, starts: 
-[13:46:14] - shot A-script-tab.png: 1000x696 colors=138 printwindow=True
-[13:46:14] inline image A-script-tab.png 35303 bytes
-[13:46:15] - **PASS** A: search box is present: 
-[13:46:17] - **FAIL** A: search by name filters the list: rows now: 0 of 0 -> 
-[13:46:19] - **PASS** A: a search with no match empties the list: rows: 0
-[13:46:21] - **FAIL** A: search by type filters the list: rows for "table": 0
-[13:46:22] - **FAIL** A: the list has group tick boxes: check boxes: 0
-[13:46:24] - **PASS** A: Ctrl+F focuses the search box: focused id: ObjectSearchBox
-[13:46:25] - **PASS** A: the splitter can be dragged: top before 445 after 395
-[13:46:25] - **PASS** A: Save script is present: 
-[13:46:43] - **FAIL** A: Save script opens a save dialog: dialog: 
-[13:46:43] <details><summary>tree: A: main window after compare (51)</summary>
-[13:46:43] ```
-[13:46:44] ControlType.Text | id="" | name="ICS" | enabled=True | off=False
-[13:46:44] ControlType.Text | id="" | name="ICS COMPARE 3.0.11" | enabled=True | off=False
-[13:46:44] ControlType.Button | id="SourcePill" | name="Source database" | enabled=True | off=False
-[13:46:44] ControlType.Text | id="" | name="(pick a database)" | enabled=True | off=False
-[13:46:44] ControlType.Text | id="" | name="(localdb)\MSSQLLocalDB · Windows login" | enabled=True | off=False
-[13:46:44] ControlType.Text | id="" | name="?" | enabled=True | off=False
-[13:46:44] ControlType.Text | id="" | name="?" | enabled=True | off=False
-[13:46:44] ControlType.Button | id="TargetPill" | name="Target database" | enabled=True | off=False
-[13:46:44] ControlType.Text | id="" | name="(pick a database)" | enabled=True | off=False
-[13:46:44] ControlType.Text | id="" | name="(localdb)\MSSQLLocalDB · Windows login" | enabled=True | off=False
-[13:46:44] ControlType.Text | id="" | name="?" | enabled=True | off=False
-[13:46:44] ControlType.Button | id="SwapSides" | name="Swap source and target" | enabled=True | off=False
-[13:46:44] ControlType.Text | id="" | name="?" | enabled=True | off=False
-[13:46:44] ControlType.Button | id="Compare" | name="Compare" | enabled=False | off=False
-[13:46:44] ControlType.Text | id="" | name="Compare" | enabled=False | off=False
-[13:46:44] ControlType.Button | id="ToggleTheme" | name="Switch between the light and dark theme" | enabled=True | off=False
-[13:46:44] ControlType.Button | id="MoreMenu" | name="More: recent pairs, snapshots, history" | enabled=True | off=False
-[13:46:44] ControlType.Text | id="" | name="…" | enabled=True | off=False
-[13:46:44] ControlType.Edit | id="ObjectSearchBox" | name="" | enabled=True | off=False
-[13:46:44] ControlType.Text | id="" | name="Search by name or type" | enabled=True | off=False
-[13:46:44] ControlType.Text | id="" | name="Ready" | enabled=True | off=False
-[13:46:44] ControlType.Text | id="" | name="TYPE" | enabled=True | off=False
-[13:46:44] ControlType.Text | id="" | name="NAME" | enabled=True | off=False
-[13:46:44] ControlType.Text | id="" | name="CHANGE" | enabled=True | off=False
-[13:46:44] ControlType.Text | id="" | name="WHAT" | enabled=True | off=False
-[13:46:44] ControlType.List | id="" | name="" | enabled=True | off=False
-[13:46:44] ControlType.Text | id="" | name="Nothing has been read yet" | enabled=True | off=False
-[13:46:44] ControlType.Text | id="" | name="Press Compare to read both databases. Until then nothing is read and nothing is written." | enabled=True | off=False
-[13:46:44] ControlType.Thumb | id="" | name="" | enabled=True | off=False
-[13:46:44] ControlType.RadioButton | id="DefinitionsTab" | name="Definitions" | enabled=True | off=False
-[13:46:44] ControlType.Text | id="" | name="Definitions" | enabled=True | off=False
-[13:46:44] ControlType.RadioButton | id="ScriptTab" | name="Script" | enabled=True | off=False
-[13:46:44] ControlType.Text | id="" | name="Script" | enabled=True | off=False
-[13:46:44] ControlType.Text | id="" | name="" | enabled=True | off=False
-[13:46:44] ControlType.Text | id="" | name="SOURCE" | enabled=True | off=False
-[13:46:44] ControlType.Text | id="" | name="(localdb)\MSSQLLocalDB" | enabled=True | off=False
-[13:46:44] ControlType.Document | id="SourceDefinition" | name="Source definition" | enabled=True | off=False
-[13:46:44] ControlType.ScrollBar | id="HorizontalScrollBar" | name="" | enabled=True | off=False
-[13:46:44] ControlType.Thumb | id="" | name="" | enabled=True | off=False
-[13:46:44] ControlType.Text | id="" | name="TARGET" | enabled=True | off=False
-[13:46:44] ControlType.Text | id="" | name="(localdb)\MSSQLLocalDB" | enabled=True | off=False
-[13:46:44] ControlType.Document | id="TargetDefinition" | name="Target definition" | enabled=True | off=False
-[13:46:44] ControlType.ScrollBar | id="HorizontalScrollBar" | name="" | enabled=True | off=False
-[13:46:44] ControlType.Thumb | id="" | name="" | enabled=True | off=False
-[13:46:44] ControlType.Text | id="" | name="Select an object in the list to see its definition on both sides." | enabled=True | off=False
-[13:46:44] ControlType.Text | id="" | name="" | enabled=True | off=False
-[13:46:44] ControlType.Text | id="" | name="" | enabled=True | off=False
-[13:46:44] ControlType.Button | id="RunOnTarget" | name="Run on target" | enabled=False | off=False
-[13:46:44] ControlType.Text | id="" | name="Run on target…" | enabled=False | off=False
-[13:46:44] ControlType.Button | id="SaveScript" | name="Save script" | enabled=False | off=False
-[13:46:44] ControlType.Text | id="" | name="Save script" | enabled=False | off=False
-[13:46:44] ```
-[13:46:44] </details>
-[13:46:46] - **PASS** A: the app closes cleanly with Alt+F4: exited=True
-[13:46:46] ### file after the manual pick: projects.json (627 bytes)
-[13:46:46] ```
-[13:46:46] {
+[14:15:23] ## UI matrix run
+[14:15:23] - build under test: file version 3.0.12.0, product 3.0.12
+[14:15:23] - screen 1024x768, session 2
+[14:15:23] ## Phase F: startup timing
+[14:15:23] - t0 is the moment Start-Process returns; polling granularity is about 5ms plus one PrintWindow per sample; cold means the app state folder is emptied first, warm means the files the previous run left are kept. The OS file cache cannot be dropped on a hosted runner, so cold here is a fresh app profile, not a cold disk.
+[14:15:54] - F cold 1: splash exists -1ms, splash painted -1ms, splash closed -1ms, splash stayed up -1ms, main window exists 19379ms, main painted 19932ms, responsive 21543ms
+[14:15:54] - **PASS** F: cold 1 reaches a painted, responsive main window: main painted 19932ms, responsive 21543ms
+[14:15:54] - F cold 1 splash.log says: 2026-12-11 14:15:28.473  splash skipped: CreateWindowEx failed, last error 1407
+[14:15:55] - F cold 1 window timeline:
+[14:15:55]     t=7492ms hwnd=0x2017E class="HwndWrapper[IcsCompare.exe;;33bc59e3-73a1-4bda-83e6-338e66207e3a]" title="" style=0x4C00000 ex=0x100 owner=0x0 rect=136x39@0,0 visible=False
+[14:15:55]     t=7512ms hwnd=0x20184 class="IME" title="Default IME" style=0x8C000000 ex=0x0 owner=0x2017E rect=0x0@0,0 visible=False
+[14:15:55]     t=11145ms hwnd=0x30018 class="HwndWrapper[IcsCompare.exe;;7e32277e-9ce8-4e5f-99ee-d99d022acb66]" title="MediaContextNotificationWindow" style=0x84000000 ex=0x0 owner=0x0 rect=0x0@0,0 visible=False
+[14:15:55]     t=11829ms hwnd=0x300B4 class="HwndWrapper[IcsCompare.exe;;3d870b5c-00e4-43d2-b30e-2f705689a8dd]" title="SystemResourceNotifyWindow" style=0x8C000000 ex=0x0 owner=0x0 rect=0x0@0,0 visible=False
+[14:15:55]     t=16289ms hwnd=0x2017A class="HwndWrapper[IcsCompare.exe;;63233910-a603-4581-8683-2d959e9a77d0]" title="" style=0x4C00000 ex=0x100 owner=0x0 rect=136x39@0,0 visible=False
+[14:15:55]     t=16289ms hwnd=0x2018A class="HwndWrapper[IcsCompare.exe;;108c47ed-2c39-40a1-845d-cad9d1cfde79]" title="" style=0x6CF0000 ex=0x40100 owner=0x0 rect=768x519@104,104 visible=False
+[14:15:55]     t=19377ms hwnd=0x2018A class="HwndWrapper[IcsCompare.exe;;108c47ed-2c39-40a1-845d-cad9d1cfde79]" title="ICS COMPARE 3.0.12" style=0x16CF0000 ex=0x40100 owner=0x0 rect=1000x696@12,12 visible=True
+[14:15:55]     t=19379ms hwnd=0x2012C class="MSCTFIME UI" title="MSCTFIME UI" style=0x8C000000 ex=0x0 owner=0x20184 rect=0x0@0,0 visible=False
+[14:15:55]     t=21540ms hwnd=0x301FA class="CiceroUIWndFrame" title="CiceroUIWndFrame" style=0x8C000000 ex=0x8080088 owner=0x4007E rect=200x200@200,200 visible=False
+[14:15:55]     t=21540ms hwnd=0x4007E class="CiceroUIWndFrame" title="CiceroUIWndFrame" style=0x8C000000 ex=0x80 owner=0x0 rect=0x0@0,0 visible=False
+[14:16:26] - F cold 2: splash exists -1ms, splash painted -1ms, splash closed -1ms, splash stayed up -1ms, main window exists 393ms, main painted 442ms, responsive 447ms
+[14:16:26] - **PASS** F: cold 2 reaches a painted, responsive main window: main painted 442ms, responsive 447ms
+[14:16:26] - F cold 2 splash.log says: 2026-12-11 14:15:56.006  splash skipped: CreateWindowEx failed, last error 1407
+[14:16:26] - F cold 2 window timeline:
+[14:16:26]     t=129ms hwnd=0x4008E class="HwndWrapper[IcsCompare.exe;;a92c6192-42ad-46ca-836c-02e197424a6e]" title="" style=0x4C00000 ex=0x100 owner=0x0 rect=136x39@0,0 visible=False
+[14:16:26]     t=129ms hwnd=0x400B4 class="IME" title="Default IME" style=0x8C000000 ex=0x0 owner=0x4008E rect=0x0@0,0 visible=False
+[14:16:26]     t=320ms hwnd=0x3018A class="HwndWrapper[IcsCompare.exe;;39a74598-625b-431a-828d-1ab9ffbd984d]" title="" style=0x4C00000 ex=0x100 owner=0x0 rect=136x39@0,0 visible=False
+[14:16:26]     t=321ms hwnd=0x3017E class="HwndWrapper[IcsCompare.exe;;7877630b-5d90-4ebc-a31c-d2057ec6b527]" title="" style=0x6CF0000 ex=0x40100 owner=0x0 rect=768x519@130,130 visible=False
+[14:16:26]     t=321ms hwnd=0x3017A class="HwndWrapper[IcsCompare.exe;;26a0519c-ee31-4581-94c8-3cf14ed07053]" title="SystemResourceNotifyWindow" style=0x8C000000 ex=0x0 owner=0x0 rect=0x0@0,0 visible=False
+[14:16:26]     t=322ms hwnd=0x60176 class="HwndWrapper[IcsCompare.exe;;55c1edb9-1f89-4b0f-80bb-f38ce487a815]" title="MediaContextNotificationWindow" style=0x84000000 ex=0x0 owner=0x0 rect=0x0@0,0 visible=False
+[14:16:26]     t=392ms hwnd=0x3017E class="HwndWrapper[IcsCompare.exe;;7877630b-5d90-4ebc-a31c-d2057ec6b527]" title="ICS COMPARE 3.0.12" style=0x16CF0000 ex=0x40100 owner=0x0 rect=1000x696@12,12 visible=True
+[14:16:26]     t=510ms hwnd=0x60212 class="CiceroUIWndFrame" title="CiceroUIWndFrame" style=0x8C000000 ex=0x8080088 owner=0x401FA rect=200x200@200,200 visible=False
+[14:16:26]     t=510ms hwnd=0x401FA class="CiceroUIWndFrame" title="CiceroUIWndFrame" style=0x8C000000 ex=0x80 owner=0x0 rect=0x0@0,0 visible=False
+[14:16:26]     t=511ms hwnd=0x3018C class="MSCTFIME UI" title="MSCTFIME UI" style=0x8C000000 ex=0x0 owner=0x400B4 rect=0x0@0,0 visible=False
+[14:16:56] - F cold 3: splash exists -1ms, splash painted -1ms, splash closed -1ms, splash stayed up -1ms, main window exists 450ms, main painted 495ms, responsive 558ms
+[14:16:56] - **PASS** F: cold 3 reaches a painted, responsive main window: main painted 495ms, responsive 558ms
+[14:16:56] - F cold 3 splash.log says: 2026-12-11 14:16:27.021  splash skipped: CreateWindowEx failed, last error 1407
+[14:16:56] - F cold 3 window timeline:
+[14:16:56]     t=135ms hwnd=0x4012C class="HwndWrapper[IcsCompare.exe;;ae342a18-5738-4223-9dce-308a48ba93bf]" title="" style=0x4C00000 ex=0x100 owner=0x0 rect=136x39@0,0 visible=False
+[14:16:56]     t=135ms hwnd=0x70176 class="IME" title="Default IME" style=0x8C000000 ex=0x0 owner=0x4012C rect=0x0@0,0 visible=False
+[14:16:56]     t=325ms hwnd=0x4017E class="HwndWrapper[IcsCompare.exe;;f55ddef9-a435-4414-bc32-f3db808fda53]" title="SystemResourceNotifyWindow" style=0x8C000000 ex=0x0 owner=0x0 rect=0x0@0,0 visible=False
+[14:16:56]     t=326ms hwnd=0x4017A class="HwndWrapper[IcsCompare.exe;;39ad87c5-1aac-4d1c-92d2-6debc1710c4c]" title="MediaContextNotificationWindow" style=0x84000000 ex=0x0 owner=0x0 rect=0x0@0,0 visible=False
+[14:16:56]     t=378ms hwnd=0x50184 class="HwndWrapper[IcsCompare.exe;;6883af94-9e72-45e1-8407-f6d2c7ae55b5]" title="" style=0x4C00000 ex=0x100 owner=0x0 rect=136x39@0,0 visible=False
+[14:16:56]     t=379ms hwnd=0x500B4 class="HwndWrapper[IcsCompare.exe;;65aa63d5-a6b3-41a5-811d-f6c5747cebff]" title="ICS COMPARE 3.0.12" style=0x6CF0000 ex=0x40100 owner=0x0 rect=1000x696@12,12 visible=False
+[14:16:56]     t=450ms hwnd=0x500B4 class="HwndWrapper[IcsCompare.exe;;65aa63d5-a6b3-41a5-811d-f6c5747cebff]" title="ICS COMPARE 3.0.12" style=0x16CF0000 ex=0x40100 owner=0x0 rect=1000x696@12,12 visible=True
+[14:16:56]     t=451ms hwnd=0x70212 class="CiceroUIWndFrame" title="CiceroUIWndFrame" style=0x8C000000 ex=0x8080088 owner=0x50206 rect=200x200@200,200 visible=False
+[14:16:56]     t=451ms hwnd=0x50206 class="CiceroUIWndFrame" title="CiceroUIWndFrame" style=0x8C000000 ex=0x80 owner=0x0 rect=0x0@0,0 visible=False
+[14:16:57]     t=451ms hwnd=0x501FA class="MSCTFIME UI" title="MSCTFIME UI" style=0x8C000000 ex=0x0 owner=0x70176 rect=0x0@0,0 visible=False
+[14:17:27] - F cold 4: splash exists -1ms, splash painted -1ms, splash closed -1ms, splash stayed up -1ms, main window exists 454ms, main painted 488ms, responsive 568ms
+[14:17:27] - **PASS** F: cold 4 reaches a painted, responsive main window: main painted 488ms, responsive 568ms
+[14:17:27] - F cold 4 splash.log says: 2026-12-11 14:16:57.975  splash skipped: CreateWindowEx failed, last error 1407
+[14:17:27] - F cold 4 window timeline:
+[14:17:27]     t=142ms hwnd=0x5012C class="HwndWrapper[IcsCompare.exe;;961e16e4-c75e-4b4b-b909-8e3eeb850bb7]" title="" style=0x4C00000 ex=0x100 owner=0x0 rect=136x39@0,0 visible=False
+[14:17:27]     t=143ms hwnd=0x80176 class="IME" title="Default IME" style=0x8C000000 ex=0x0 owner=0x5012C rect=0x0@0,0 visible=False
+[14:17:27]     t=317ms hwnd=0x5017E class="HwndWrapper[IcsCompare.exe;;577a798b-3754-4c37-9716-29f703f5f37b]" title="SystemResourceNotifyWindow" style=0x8C000000 ex=0x0 owner=0x0 rect=0x0@0,0 visible=False
+[14:17:27]     t=318ms hwnd=0x5017A class="HwndWrapper[IcsCompare.exe;;343c56f8-258a-4c25-93ab-51b1c7409d7e]" title="MediaContextNotificationWindow" style=0x84000000 ex=0x0 owner=0x0 rect=0x0@0,0 visible=False
+[14:17:27]     t=381ms hwnd=0x6018A class="HwndWrapper[IcsCompare.exe;;2e5918e4-248a-4879-9e32-a7ba31e4406a]" title="" style=0x4C00000 ex=0x100 owner=0x0 rect=136x39@0,0 visible=False
+[14:17:27]     t=382ms hwnd=0x60184 class="HwndWrapper[IcsCompare.exe;;dc62e5d8-269b-47f3-9c13-b9778209c24d]" title="ICS COMPARE 3.0.12" style=0x6CF0000 ex=0x40100 owner=0x0 rect=1000x696@12,12 visible=False
+[14:17:27]     t=453ms hwnd=0x60184 class="HwndWrapper[IcsCompare.exe;;dc62e5d8-269b-47f3-9c13-b9778209c24d]" title="ICS COMPARE 3.0.12" style=0x16CF0000 ex=0x40100 owner=0x0 rect=1000x696@12,12 visible=True
+[14:17:28]     t=454ms hwnd=0x80212 class="CiceroUIWndFrame" title="CiceroUIWndFrame" style=0x8C000000 ex=0x8080088 owner=0x30164 rect=200x200@200,200 visible=False
+[14:17:28]     t=454ms hwnd=0x30164 class="CiceroUIWndFrame" title="CiceroUIWndFrame" style=0x8C000000 ex=0x80 owner=0x0 rect=0x0@0,0 visible=False
+[14:17:28]     t=455ms hwnd=0x60206 class="MSCTFIME UI" title="MSCTFIME UI" style=0x8C000000 ex=0x0 owner=0x80176 rect=0x0@0,0 visible=False
+[14:17:58] - F cold 5: splash exists -1ms, splash painted -1ms, splash closed -1ms, splash stayed up -1ms, main window exists 399ms, main painted 441ms, responsive 449ms
+[14:17:58] - **PASS** F: cold 5 reaches a painted, responsive main window: main painted 441ms, responsive 449ms
+[14:17:58] - F cold 5 splash.log says: 2026-12-11 14:17:28.974  splash skipped: CreateWindowEx failed, last error 1407
+[14:17:58] - F cold 5 window timeline:
+[14:17:58]     t=141ms hwnd=0x40164 class="HwndWrapper[IcsCompare.exe;;dcae2c06-573b-4b73-afc1-50b3efa0e483]" title="" style=0x4C00000 ex=0x100 owner=0x0 rect=136x39@0,0 visible=False
+[14:17:58]     t=141ms hwnd=0x70018 class="IME" title="Default IME" style=0x8C000000 ex=0x0 owner=0x40164 rect=0x0@0,0 visible=False
+[14:17:58]     t=316ms hwnd=0x6017E class="HwndWrapper[IcsCompare.exe;;789ef615-9e4a-4d04-8b03-b65a479a79df]" title="SystemResourceNotifyWindow" style=0x8C000000 ex=0x0 owner=0x0 rect=0x0@0,0 visible=False
+[14:17:58]     t=316ms hwnd=0x6017A class="HwndWrapper[IcsCompare.exe;;88e06867-3a94-46d0-9fe5-5a7d5f61efe3]" title="MediaContextNotificationWindow" style=0x84000000 ex=0x0 owner=0x0 rect=0x0@0,0 visible=False
+[14:17:58]     t=399ms hwnd=0x70184 class="HwndWrapper[IcsCompare.exe;;94b7b4fd-fbbd-4e5a-bd41-a31d926fa619]" title="ICS COMPARE 3.0.12" style=0x16CF0000 ex=0x40100 owner=0x0 rect=1000x696@12,12 visible=True
+[14:17:58]     t=399ms hwnd=0x90176 class="HwndWrapper[IcsCompare.exe;;e487f52b-c9b1-445f-b431-46dbed580c4d]" title="" style=0x4C00000 ex=0x100 owner=0x0 rect=136x39@0,0 visible=False
+[14:17:58]     t=521ms hwnd=0x90212 class="CiceroUIWndFrame" title="CiceroUIWndFrame" style=0x8C000000 ex=0x8080088 owner=0x70206 rect=200x200@200,200 visible=False
+[14:17:58]     t=521ms hwnd=0x70206 class="CiceroUIWndFrame" title="CiceroUIWndFrame" style=0x8C000000 ex=0x80 owner=0x0 rect=0x0@0,0 visible=False
+[14:17:58]     t=521ms hwnd=0x701FA class="MSCTFIME UI" title="MSCTFIME UI" style=0x8C000000 ex=0x0 owner=0x70018 rect=0x0@0,0 visible=False
+[14:18:29] - F warm 1: splash exists -1ms, splash painted -1ms, splash closed -1ms, splash stayed up -1ms, main window exists 452ms, main painted 489ms, responsive 497ms
+[14:18:29] - **PASS** F: warm 1 reaches a painted, responsive main window: main painted 489ms, responsive 497ms
+[14:18:29] - F warm 1 splash.log says: 2026-12-11 14:17:59.956  splash skipped: CreateWindowEx failed, last error 1407
+[14:18:29] - F warm 1 window timeline:
+[14:18:29]     t=127ms hwnd=0xA0176 class="HwndWrapper[IcsCompare.exe;;9ec724a7-3b25-43a4-b6d4-7fe232715007]" title="" style=0x4C00000 ex=0x100 owner=0x0 rect=136x39@0,0 visible=False
+[14:18:29]     t=127ms hwnd=0x7017A class="IME" title="Default IME" style=0x8C000000 ex=0x0 owner=0xA0176 rect=0x0@0,0 visible=False
+[14:18:29]     t=382ms hwnd=0x9018A class="HwndWrapper[IcsCompare.exe;;c6dfdf9c-81f9-462b-b1d3-f7687b1e08a6]" title="" style=0x4C00000 ex=0x100 owner=0x0 rect=136x39@0,0 visible=False
+[14:18:29]     t=383ms hwnd=0x80018 class="HwndWrapper[IcsCompare.exe;;cd1144dc-c14c-40e0-83df-afb4cd70d253]" title="" style=0x6CF0000 ex=0x40100 owner=0x0 rect=1000x696@12,12 visible=False
+[14:18:29]     t=383ms hwnd=0x80184 class="HwndWrapper[IcsCompare.exe;;fce95d6d-8cc0-41ad-8929-228eaeb0e19e]" title="SystemResourceNotifyWindow" style=0x8C000000 ex=0x0 owner=0x0 rect=0x0@0,0 visible=False
+[14:18:29]     t=383ms hwnd=0x7017E class="HwndWrapper[IcsCompare.exe;;c903f869-6332-4af9-be16-2ccb71594299]" title="MediaContextNotificationWindow" style=0x84000000 ex=0x0 owner=0x0 rect=0x0@0,0 visible=False
+[14:18:29]     t=451ms hwnd=0x80018 class="HwndWrapper[IcsCompare.exe;;cd1144dc-c14c-40e0-83df-afb4cd70d253]" title="ICS COMPARE 3.0.12" style=0x16CF0000 ex=0x40100 owner=0x0 rect=1000x696@12,12 visible=True
+[14:18:29]     t=452ms hwnd=0x80206 class="MSCTFIME UI" title="MSCTFIME UI" style=0x8C000000 ex=0x0 owner=0x7017A rect=0x0@0,0 visible=False
+[14:18:29]     t=555ms hwnd=0xA0212 class="CiceroUIWndFrame" title="CiceroUIWndFrame" style=0x8C000000 ex=0x8080088 owner=0x300B2 rect=200x200@200,200 visible=False
+[14:18:29]     t=556ms hwnd=0x300B2 class="CiceroUIWndFrame" title="CiceroUIWndFrame" style=0x8C000000 ex=0x80 owner=0x0 rect=0x0@0,0 visible=False
+[14:19:00] - F warm 2: splash exists -1ms, splash painted -1ms, splash closed -1ms, splash stayed up -1ms, main window exists 475ms, main painted 504ms, responsive 581ms
+[14:19:00] - **PASS** F: warm 2 reaches a painted, responsive main window: main painted 504ms, responsive 581ms
+[14:19:00] - F warm 2 splash.log says: 2026-12-11 14:18:30.907  splash skipped: CreateWindowEx failed, last error 1407
+[14:19:00] - F warm 2 window timeline:
+[14:19:00]     t=126ms hwnd=0x8012C class="HwndWrapper[IcsCompare.exe;;2d785620-b188-48e5-ad75-44004159aaba]" title="" style=0x4C00000 ex=0x100 owner=0x0 rect=136x39@0,0 visible=False
+[14:19:00]     t=127ms hwnd=0x60164 class="IME" title="Default IME" style=0x8C000000 ex=0x0 owner=0x8012C rect=0x0@0,0 visible=False
+[14:19:00]     t=334ms hwnd=0x8017A class="HwndWrapper[IcsCompare.exe;;cda09217-f738-4a6c-9206-dba24b54a6ec]" title="SystemResourceNotifyWindow" style=0x8C000000 ex=0x0 owner=0x0 rect=0x0@0,0 visible=False
+[14:19:00]     t=334ms hwnd=0xB0176 class="HwndWrapper[IcsCompare.exe;;a4d6d7d7-3abe-4e36-83ff-fc7f3593d530]" title="MediaContextNotificationWindow" style=0x84000000 ex=0x0 owner=0x0 rect=0x0@0,0 visible=False
+[14:19:00]     t=397ms hwnd=0x90184 class="HwndWrapper[IcsCompare.exe;;6899142e-6969-46f1-95fa-8729ade5efe4]" title="" style=0x4C00000 ex=0x100 owner=0x0 rect=136x39@0,0 visible=False
+[14:19:00]     t=397ms hwnd=0x8017E class="HwndWrapper[IcsCompare.exe;;b9fbe614-2f6b-4073-acf1-58761d148f2c]" title="" style=0x6CF0000 ex=0x40100 owner=0x0 rect=1000x696@12,12 visible=False
+[14:19:00]     t=475ms hwnd=0x8017E class="HwndWrapper[IcsCompare.exe;;b9fbe614-2f6b-4073-acf1-58761d148f2c]" title="ICS COMPARE 3.0.12" style=0x16CF0000 ex=0x40100 owner=0x0 rect=1000x696@12,12 visible=True
+[14:19:00]     t=478ms hwnd=0xB0212 class="CiceroUIWndFrame" title="CiceroUIWndFrame" style=0x8C000000 ex=0x8080088 owner=0x90206 rect=200x200@200,200 visible=False
+[14:19:00]     t=478ms hwnd=0x90206 class="CiceroUIWndFrame" title="CiceroUIWndFrame" style=0x8C000000 ex=0x80 owner=0x0 rect=0x0@0,0 visible=False
+[14:19:00]     t=478ms hwnd=0x901FA class="MSCTFIME UI" title="MSCTFIME UI" style=0x8C000000 ex=0x0 owner=0x60164 rect=0x0@0,0 visible=False
+[14:19:31] - F warm 3: splash exists -1ms, splash painted -1ms, splash closed -1ms, splash stayed up -1ms, main window exists 469ms, main painted 509ms, responsive 515ms
+[14:19:31] - **PASS** F: warm 3 reaches a painted, responsive main window: main painted 509ms, responsive 515ms
+[14:19:31] - F warm 3 splash.log says: 2026-12-11 14:19:01.879  splash skipped: CreateWindowEx failed, last error 1407
+[14:19:31] - F warm 3 window timeline:
+[14:19:31]     t=130ms hwnd=0xC0176 class="HwndWrapper[IcsCompare.exe;;82c5c04b-ea2c-4bb6-96f5-789cfa4ad266]" title="" style=0x4C00000 ex=0x100 owner=0x0 rect=136x39@0,0 visible=False
+[14:19:31]     t=131ms hwnd=0x9017A class="IME" title="Default IME" style=0x8C000000 ex=0x0 owner=0xC0176 rect=0x0@0,0 visible=False
+[14:19:31]     t=385ms hwnd=0x70164 class="HwndWrapper[IcsCompare.exe;;3457be64-cbae-4e74-8798-6685057b8853]" title="SystemResourceNotifyWindow" style=0x8C000000 ex=0x0 owner=0x0 rect=0x0@0,0 visible=False
+[14:19:31]     t=385ms hwnd=0x9017E class="HwndWrapper[IcsCompare.exe;;de7b3ab2-11d2-4154-8409-9de759863474]" title="MediaContextNotificationWindow" style=0x84000000 ex=0x0 owner=0x0 rect=0x0@0,0 visible=False
+[14:19:31]     t=469ms hwnd=0xA0184 class="HwndWrapper[IcsCompare.exe;;9d669275-5bcb-401f-bfaa-b76d4ac3701a]" title="ICS COMPARE 3.0.12" style=0x16CF0000 ex=0x40100 owner=0x0 rect=1000x696@12,12 visible=True
+[14:19:31]     t=469ms hwnd=0xC018A class="HwndWrapper[IcsCompare.exe;;eab30a81-a797-4cf4-8fd8-1fff292ef455]" title="" style=0x4C00000 ex=0x100 owner=0x0 rect=136x39@0,0 visible=False
+[14:19:31]     t=591ms hwnd=0xC0212 class="CiceroUIWndFrame" title="CiceroUIWndFrame" style=0x8C000000 ex=0x8080088 owner=0xA00B4 rect=200x200@200,200 visible=False
+[14:19:31]     t=591ms hwnd=0xA00B4 class="CiceroUIWndFrame" title="CiceroUIWndFrame" style=0x8C000000 ex=0x80 owner=0x0 rect=0x0@0,0 visible=False
+[14:19:31]     t=591ms hwnd=0xA0206 class="MSCTFIME UI" title="MSCTFIME UI" style=0x8C000000 ex=0x0 owner=0x9017A rect=0x0@0,0 visible=False
+[14:20:02] - F warm 4: splash exists -1ms, splash painted -1ms, splash closed -1ms, splash stayed up -1ms, main window exists 521ms, main painted 549ms, responsive 555ms
+[14:20:02] - **PASS** F: warm 4 reaches a painted, responsive main window: main painted 549ms, responsive 555ms
+[14:20:02] - F warm 4 splash.log says: 2026-12-11 14:19:32.839  splash skipped: CreateWindowEx failed, last error 1407
+[14:20:02] - F warm 4 window timeline:
+[14:20:02]     t=117ms hwnd=0xA012C class="HwndWrapper[IcsCompare.exe;;7354a8a4-a252-45d4-8b7a-1c4cceba45c7]" title="" style=0x4C00000 ex=0x100 owner=0x0 rect=136x39@0,0 visible=False
+[14:20:02]     t=117ms hwnd=0x80164 class="IME" title="Default IME" style=0x8C000000 ex=0x0 owner=0xA012C rect=0x0@0,0 visible=False
+[14:20:02]     t=368ms hwnd=0xA017E class="HwndWrapper[IcsCompare.exe;;2e3962e0-9425-4381-b115-d5f6abdcfda7]" title="SystemResourceNotifyWindow" style=0x8C000000 ex=0x0 owner=0x0 rect=0x0@0,0 visible=False
+[14:20:02]     t=369ms hwnd=0xD0176 class="HwndWrapper[IcsCompare.exe;;24ac7376-3bc0-482d-8f5b-6bc341b66d1a]" title="MediaContextNotificationWindow" style=0x84000000 ex=0x0 owner=0x0 rect=0x0@0,0 visible=False
+[14:20:02]     t=432ms hwnd=0xA017A class="HwndWrapper[IcsCompare.exe;;c1c98112-43e1-4845-8672-9c0df3a20339]" title="" style=0x4C00000 ex=0x100 owner=0x0 rect=136x39@0,0 visible=False
+[14:20:02]     t=433ms hwnd=0xB0184 class="HwndWrapper[IcsCompare.exe;;6064439c-f7a3-4591-abb8-8d109bb38631]" title="ICS COMPARE 3.0.12" style=0x6CF0000 ex=0x40100 owner=0x0 rect=1000x696@12,12 visible=False
+[14:20:02]     t=520ms hwnd=0xB0184 class="HwndWrapper[IcsCompare.exe;;6064439c-f7a3-4591-abb8-8d109bb38631]" title="ICS COMPARE 3.0.12" style=0x16CF0000 ex=0x40100 owner=0x0 rect=1000x696@12,12 visible=True
+[14:20:02]     t=521ms hwnd=0xD0212 class="CiceroUIWndFrame" title="CiceroUIWndFrame" style=0x8C000000 ex=0x8080088 owner=0xB0206 rect=200x200@200,200 visible=False
+[14:20:02]     t=521ms hwnd=0xB0206 class="CiceroUIWndFrame" title="CiceroUIWndFrame" style=0x8C000000 ex=0x80 owner=0x0 rect=0x0@0,0 visible=False
+[14:20:02]     t=522ms hwnd=0xB01FA class="MSCTFIME UI" title="MSCTFIME UI" style=0x8C000000 ex=0x0 owner=0x80164 rect=0x0@0,0 visible=False
+[14:20:33] - F warm 5: splash exists -1ms, splash painted -1ms, splash closed -1ms, splash stayed up -1ms, main window exists 589ms, main painted 615ms, responsive 633ms
+[14:20:33] - **PASS** F: warm 5 reaches a painted, responsive main window: main painted 615ms, responsive 633ms
+[14:20:33] - F warm 5 splash.log says: 2026-12-11 14:20:03.877  splash skipped: CreateWindowEx failed, last error 1407
+[14:20:33] - F warm 5 window timeline:
+[14:20:33]     t=162ms hwnd=0xE0176 class="HwndWrapper[IcsCompare.exe;;cd8527bc-13d3-4fb7-88fa-96c75c054846]" title="" style=0x4C00000 ex=0x100 owner=0x0 rect=136x39@0,0 visible=False
+[14:20:33]     t=163ms hwnd=0xB017A class="IME" title="Default IME" style=0x8C000000 ex=0x0 owner=0xE0176 rect=0x0@0,0 visible=False
+[14:20:33]     t=412ms hwnd=0xB017E class="HwndWrapper[IcsCompare.exe;;76dd7d06-48b8-4572-a9f9-7ea4f8805d08]" title="MediaContextNotificationWindow" style=0x84000000 ex=0x0 owner=0x0 rect=0x0@0,0 visible=False
+[14:20:33]     t=477ms hwnd=0xF018A class="HwndWrapper[IcsCompare.exe;;48070ddf-d0f5-42d5-944d-f21d0eaa0fb2]" title="" style=0x4C00000 ex=0x100 owner=0x0 rect=136x39@0,0 visible=False
+[14:20:33]     t=477ms hwnd=0x90164 class="HwndWrapper[IcsCompare.exe;;9680e110-2684-4275-8205-ddad6c09ae2f]" title="" style=0x6CF0000 ex=0x40100 owner=0x0 rect=1000x696@12,12 visible=False
+[14:20:33]     t=478ms hwnd=0xC0184 class="HwndWrapper[IcsCompare.exe;;00becbde-3866-4c7c-9ed5-e25e1967fc47]" title="SystemResourceNotifyWindow" style=0x8C000000 ex=0x0 owner=0x0 rect=0x0@0,0 visible=False
+[14:20:33]     t=589ms hwnd=0x90164 class="HwndWrapper[IcsCompare.exe;;9680e110-2684-4275-8205-ddad6c09ae2f]" title="ICS COMPARE 3.0.12" style=0x16CF0000 ex=0x40100 owner=0x0 rect=1000x696@12,12 visible=True
+[14:20:33]     t=590ms hwnd=0xE0212 class="CiceroUIWndFrame" title="CiceroUIWndFrame" style=0x8C000000 ex=0x8080088 owner=0xC0018 rect=200x200@200,200 visible=False
+[14:20:33]     t=590ms hwnd=0xC0018 class="CiceroUIWndFrame" title="CiceroUIWndFrame" style=0x8C000000 ex=0x80 owner=0x0 rect=0x0@0,0 visible=False
+[14:20:33]     t=590ms hwnd=0xC0206 class="MSCTFIME UI" title="MSCTFIME UI" style=0x8C000000 ex=0x0 owner=0xB017A rect=0x0@0,0 visible=False
+[14:20:33] | run | splash exists | splash painted | main exists | main painted | responsive |
+[14:20:33] | --- | --- | --- | --- | --- | --- |
+[14:20:33] | cold | -1 | -1 | 19379 | 19932 | 21543 |
+[14:20:33] | cold | -1 | -1 | 393 | 442 | 447 |
+[14:20:33] | cold | -1 | -1 | 450 | 495 | 558 |
+[14:20:33] | cold | -1 | -1 | 454 | 488 | 568 |
+[14:20:33] | cold | -1 | -1 | 399 | 441 | 449 |
+[14:20:33] | warm | -1 | -1 | 452 | 489 | 497 |
+[14:20:33] | warm | -1 | -1 | 475 | 504 | 581 |
+[14:20:33] | warm | -1 | -1 | 469 | 509 | 515 |
+[14:20:33] | warm | -1 | -1 | 521 | 549 | 555 |
+[14:20:33] | warm | -1 | -1 | 589 | 615 | 633 |
+[14:20:33] - F cold splash: never observed
+[14:20:33] - F cold splashPaint: never observed
+[14:20:33] - F cold main: min 393ms, median 450ms, max 19379ms over 5 runs
+[14:20:33] - F cold mainPaint: min 441ms, median 488ms, max 19932ms over 5 runs
+[14:20:33] - F cold resp: min 447ms, median 558ms, max 21543ms over 5 runs
+[14:20:33] - F warm splash: never observed
+[14:20:33] - F warm splashPaint: never observed
+[14:20:33] - F warm main: min 452ms, median 475ms, max 589ms over 5 runs
+[14:20:33] - F warm mainPaint: min 489ms, median 509ms, max 615ms over 5 runs
+[14:20:33] - F warm resp: min 497ms, median 555ms, max 633ms over 5 runs
+[14:20:33] - **FAIL** F: the splash window is painted on every launch: missed on 10 runs
+[14:20:34] ## Phase A: connect through the popovers and the picker, then Compare
+[14:20:35] - window appeared: title "ICS COMPARE 3.0.12" 1000x696 at 400ms
+[14:20:39] - **PASS** A: main window opens: title: ICS COMPARE 3.0.12
+[14:20:39] - process DPI awareness: 1 (0=unaware,1=system,2=permonitor)
+[14:20:42] - **PASS** A source: pill is present: 
+[14:20:43] - **PASS** A source: popover opens: 
+[14:20:44] - **PASS** A source: popover has a close button: id="CloseSourcePopover" name="Close"
+[14:20:46] - **PASS** A source: database picker is present: 
+[14:20:46] - **PASS** A source: database list opens: 
+[14:20:49] - A source: database list text: Databases on this server
+[14:20:49] - **PASS** A source: database list shows no exception: exception text: 
+[14:20:50] - shot A source-database-list.png: 280x45 colors=17 printwindow=True
+[14:20:50] inline image A source-database-list.png 1972 bytes
+[14:20:50] - **FAIL** A source: database list shows CompareA: names: 
+[14:20:50] - **FAIL** A source: a database row can be clicked: 
+[14:20:51] - **FAIL** A source: the clicked row is selected: selected: 
+[14:20:52] - **FAIL** A source: the pill shows the chosen database: window texts: ICS | ICS COMPARE 3.0.12 | (pick a database) | (localdb)\MSSQLLocalDB · Windows login | ? | ? | (pick a database) | no server yet · Windows login | ? | ? | Compare | …
+[14:20:52] - **PASS** A target: pill is present: 
+[14:20:52] - **PASS** A target: popover opens: 
+[14:20:54] - **PASS** A target: popover has a close button: id="CloseTargetPopover" name="Close"
+[14:20:54] - **PASS** A target: database picker is present: 
+[14:20:54] - **PASS** A target: database list opens: 
+[14:20:57] - A target: database list text: Databases on this server | CompareA | CompareB | master | model | msdb | tempdb
+[14:20:57] - **PASS** A target: database list shows no exception: exception text: 
+[14:20:58] - shot A target-database-list.png: 280x225 colors=20 printwindow=True
+[14:20:58] inline image A target-database-list.png 3971 bytes
+[14:20:58] - **PASS** A target: database list shows CompareB: names: CompareA, CompareB, master, model, msdb, tempdb
+[14:20:58] - A target: clicked the row "CompareB" at 753,345
+[14:20:58] - **PASS** A target: a database row can be clicked: 
+[14:20:59] - **PASS** A target: the clicked row is selected: selected: CompareB
+[14:21:00] - **PASS** A target: the pill shows the chosen database: window texts: ICS | ICS COMPARE 3.0.12 | (pick a database) | (localdb)\MSSQLLocalDB · Windows login | ? | ? | CompareB | (localdb)\MSSQLLocalDB · Windows login | ? | ? | Compare | …
+[14:21:00] - **PASS** A: Compare is present: 
+[14:21:01] - **PASS** A: Save script is disabled with no statements: IsEnabled=False
+[14:21:01] - **PASS** A: Copy is disabled with no statements: IsEnabled=False
+[14:21:03] - **FAIL** A: Cancel is enabled during the read: IsEnabled=missing id=""
+[14:21:03] - the comparing card had already finished, so Cancel could not be pressed on this pass
+[14:21:12] - progress card: first seen at  s, gone at 8 s, Cancel enabled during read: 
+[14:21:12] - progress samples: 
+[14:21:12] - the comparing card was never sampled, so its Cancel id could not be read on this pass
+[14:21:14] - **FAIL** A: Save script is enabled once there are statements: IsEnabled=False
+[14:21:14] - A: object list rows: 0 -> 
+[14:21:14] - **FAIL** A: Compare fills the object list: rows: 0
+[14:21:14] - shot A-after-compare.png: 1000x696 colors=145 printwindow=True
+[14:21:14] inline image A-after-compare.png 40515 bytes
+[14:21:14] - **PASS** A: no exception text on the window after Compare: found: 
+[14:21:14] - A: object list rows: 0 -> 
+[14:21:14] - **FAIL** A: the object list fills after Compare: rows: 0
+[14:21:15] - **FAIL** A: the compared count matches the number of rows: no "Compared N objects" status line; texts: ICS | ICS COMPARE 3.0.12 | (pick a database) | (localdb)\MSSQLLocalDB · Windows login | ? | ? | CompareB | (localdb)\MSSQLLocalDB · Windows login
+[14:21:15] - **FAIL** A: the list carries the expected differences: looking for NewTable and OldTable in: 
+[14:21:15] - **FAIL** A: the list carries the changed table: looking for Customers
+[14:21:15] - A: definition pane elements: id="SourceDefinition" name="Source definition" ; id="TargetDefinition" name="Target definition"
+[14:21:15] - **PASS** A: both definition panes have an accessible name and id: id="SourceDefinition" name="Source definition" ; id="TargetDefinition" name="Target definition"
+[14:21:20] - A: definition read took 7 attempt(s)
+[14:21:20] - **FAIL** A: Definitions shows DDL for the selected object: longest definition text: 0 chars, starts: 
+[14:21:20] - shot A-definitions.png: 1000x696 colors=145 printwindow=True
+[14:21:20] inline image A-definitions.png 40515 bytes
+[14:21:25] - A: script read took 7 attempt(s)
+[14:21:25] - **FAIL** A: Script tab produces a script: script text: 0 chars, starts: 
+[14:21:26] - shot A-script-tab.png: 1000x696 colors=141 printwindow=True
+[14:21:26] inline image A-script-tab.png 35759 bytes
+[14:21:26] - **PASS** A: search box is present: 
+[14:21:28] - **FAIL** A: search by name filters the list: rows now: 0 of 0 -> 
+[14:21:30] - **PASS** A: a search with no match empties the list: rows: 0
+[14:21:32] - **FAIL** A: search by type filters the list: rows for "table": 0
+[14:21:33] - **FAIL** A: the list has group tick boxes: check boxes: 0
+[14:21:35] - **PASS** A: Ctrl+F focuses the search box: focused id: ObjectSearchBox
+[14:21:37] - **PASS** A: the splitter can be dragged: top before 445 after 395
+[14:21:37] - **PASS** A: Save script is present: 
+[14:21:55] - **FAIL** A: Save script opens a save dialog: dialog: 
+[14:21:55] <details><summary>tree: A: main window after compare (51)</summary>
+[14:21:55] ```
+[14:21:55] ControlType.Text | id="" | name="ICS" | enabled=True | off=False
+[14:21:55] ControlType.Text | id="" | name="ICS COMPARE 3.0.12" | enabled=True | off=False
+[14:21:55] ControlType.Button | id="SourcePill" | name="Source database" | enabled=True | off=False
+[14:21:55] ControlType.Text | id="" | name="(pick a database)" | enabled=True | off=False
+[14:21:55] ControlType.Text | id="" | name="(localdb)\MSSQLLocalDB · Windows login" | enabled=True | off=False
+[14:21:55] ControlType.Text | id="" | name="?" | enabled=True | off=False
+[14:21:55] ControlType.Text | id="" | name="?" | enabled=True | off=False
+[14:21:55] ControlType.Button | id="TargetPill" | name="Target database" | enabled=True | off=False
+[14:21:55] ControlType.Text | id="" | name="CompareB" | enabled=True | off=False
+[14:21:55] ControlType.Text | id="" | name="(localdb)\MSSQLLocalDB · Windows login" | enabled=True | off=False
+[14:21:55] ControlType.Text | id="" | name="?" | enabled=True | off=False
+[14:21:55] ControlType.Button | id="SwapSides" | name="Swap source and target" | enabled=True | off=False
+[14:21:55] ControlType.Text | id="" | name="?" | enabled=True | off=False
+[14:21:55] ControlType.Button | id="Compare" | name="Compare" | enabled=False | off=False
+[14:21:55] ControlType.Text | id="" | name="Compare" | enabled=False | off=False
+[14:21:55] ControlType.Button | id="ToggleTheme" | name="Switch between the light and dark theme" | enabled=True | off=False
+[14:21:55] ControlType.Button | id="MoreMenu" | name="More: recent pairs, snapshots, history" | enabled=True | off=False
+[14:21:55] ControlType.Text | id="" | name="…" | enabled=True | off=False
+[14:21:55] ControlType.Edit | id="ObjectSearchBox" | name="" | enabled=True | off=False
+[14:21:55] ControlType.Text | id="" | name="Search by name or type" | enabled=True | off=False
+[14:21:55] ControlType.Text | id="" | name="Ready" | enabled=True | off=False
+[14:21:55] ControlType.Text | id="" | name="TYPE" | enabled=True | off=False
+[14:21:55] ControlType.Text | id="" | name="NAME" | enabled=True | off=False
+[14:21:55] ControlType.Text | id="" | name="CHANGE" | enabled=True | off=False
+[14:21:55] ControlType.Text | id="" | name="WHAT" | enabled=True | off=False
+[14:21:55] ControlType.List | id="" | name="" | enabled=True | off=False
+[14:21:55] ControlType.Text | id="" | name="Nothing has been read yet" | enabled=True | off=False
+[14:21:55] ControlType.Text | id="" | name="Press Compare to read both databases. Until then nothing is read and nothing is written." | enabled=True | off=False
+[14:21:55] ControlType.Thumb | id="" | name="" | enabled=True | off=False
+[14:21:55] ControlType.RadioButton | id="DefinitionsTab" | name="Definitions" | enabled=True | off=False
+[14:21:55] ControlType.Text | id="" | name="Definitions" | enabled=True | off=False
+[14:21:55] ControlType.RadioButton | id="ScriptTab" | name="Script" | enabled=True | off=False
+[14:21:55] ControlType.Text | id="" | name="Script" | enabled=True | off=False
+[14:21:55] ControlType.Text | id="" | name="" | enabled=True | off=False
+[14:21:55] ControlType.Text | id="" | name="SOURCE" | enabled=True | off=False
+[14:21:55] ControlType.Text | id="" | name="(localdb)\MSSQLLocalDB" | enabled=True | off=False
+[14:21:55] ControlType.Document | id="SourceDefinition" | name="Source definition" | enabled=True | off=False
+[14:21:55] ControlType.ScrollBar | id="HorizontalScrollBar" | name="" | enabled=True | off=False
+[14:21:55] ControlType.Thumb | id="" | name="" | enabled=True | off=False
+[14:21:55] ControlType.Text | id="" | name="TARGET" | enabled=True | off=False
+[14:21:55] ControlType.Text | id="" | name="(localdb)\MSSQLLocalDB / CompareB" | enabled=True | off=False
+[14:21:55] ControlType.Document | id="TargetDefinition" | name="Target definition" | enabled=True | off=False
+[14:21:55] ControlType.ScrollBar | id="HorizontalScrollBar" | name="" | enabled=True | off=False
+[14:21:55] ControlType.Thumb | id="" | name="" | enabled=True | off=False
+[14:21:55] ControlType.Text | id="" | name="Select an object in the list to see its definition on both sides." | enabled=True | off=False
+[14:21:55] ControlType.Text | id="" | name="" | enabled=True | off=False
+[14:21:55] ControlType.Text | id="" | name="" | enabled=True | off=False
+[14:21:55] ControlType.Button | id="RunOnTarget" | name="Run on target" | enabled=False | off=False
+[14:21:55] ControlType.Text | id="" | name="Run on target…" | enabled=False | off=False
+[14:21:55] ControlType.Button | id="SaveScript" | name="Save script" | enabled=False | off=False
+[14:21:55] ControlType.Text | id="" | name="Save script" | enabled=False | off=False
+[14:21:55] ```
+[14:21:55] </details>
+[14:21:58] - **PASS** A: the app closes cleanly with Alt+F4: exited=True
+[14:21:58] ### file after the manual pick: projects.json (635 bytes)
+[14:21:58] ```
+[14:21:58] {
   "FormatVersion": 1,
-  "SelectedId": "6079e842c5594fb8a926c445052d47d8",
+  "SelectedId": "f917c932bfdf4e119550d61e75d0fb48",
   "Projects": [
     {
       "FormatVersion": 1,
-      "Id": "6079e842c5594fb8a926c445052d47d8",
+      "Id": "f917c932bfdf4e119550d61e75d0fb48",
       "Name": "Project 1",
       "SourceConnectionString": "Data Source=(localdb)\\MSSQLLocalDB;Initial Catalog=;Integrated Security=True;Connect Timeout=15;Trust Server Certificate=True;Application Name=\u0022ICS COMPARE\u0022",
-      "TargetConnectionString": "Data Source=(localdb)\\MSSQLLocalDB;Initial Catalog=;Integrated Security=True;Connect Timeout=15;Trust Server Certificate=True;Application Name=\u0022ICS COMPARE\u0022"
+      "TargetConnectionString": "Data Source=(localdb)\\MSSQLLocalDB;Initial Catalog=CompareB;Integrated Security=True;Connect Timeout=15;Trust Server Certificate=True;Application Name=\u0022ICS COMPARE\u0022"
     }
   ]
 }
-[13:46:46] ```
-[13:46:46] ### file after the manual pick: settings.ini (166 bytes)
-[13:46:46] ```
-[13:46:46] # ICS COMPARE settings
+[14:21:58] ```
+[14:21:58] ### file after the manual pick: settings.ini (166 bytes)
+[14:21:58] ```
+[14:21:58] # ICS COMPARE settings
 theme=light
 accent=#38BDF8
 source=
@@ -315,191 +318,215 @@ windowmaximized=false
 recent=
 rememberpasswords=true
 
-[13:46:46] ```
-[13:46:46] ### file after the manual pick: splash.log (959 bytes)
-[13:46:46] ```
-[13:46:46] 2026-12-11 13:41:11.074  splash skipped: EntryPointNotFoundException: Unable to find an entry point named 'MulDiv' in DLL 'user32.dll'.
-2026-12-11 13:41:42.029  splash skipped: EntryPointNotFoundException: Unable to find an entry point named 'MulDiv' in DLL 'user32.dll'.
-2026-12-11 13:42:13.066  splash skipped: EntryPointNotFoundException: Unable to find an entry point named 'MulDiv' in DLL 'user32.dll'.
-2026-12-11 13:42:44.022  splash skipped: EntryPointNotFoundException: Unable to find an entry point named 'MulDiv' in DLL 'user32.dll'.
-2026-12-11 13:43:14.998  splash skipped: EntryPointNotFoundException: Unable to find an entry point named 'MulDiv' in DLL 'user32.dll'.
-2026-12-11 13:43:45.982  splash skipped: EntryPointNotFoundException: Unable to find an entry point named 'MulDiv' in DLL 'user32.dll'.
-2026-12-11 13:44:19.105  splash skipped: EntryPointNotFoundException: Unable to find an entry point named 'MulDiv' in DLL 'user32.dll'.
+[14:21:58] ```
+[14:21:58] ### file after the manual pick: splash.log (567 bytes)
+[14:21:58] ```
+[14:21:58] 2026-12-11 14:17:28.974  splash skipped: CreateWindowEx failed, last error 1407
+2026-12-11 14:17:59.956  splash skipped: CreateWindowEx failed, last error 1407
+2026-12-11 14:18:30.907  splash skipped: CreateWindowEx failed, last error 1407
+2026-12-11 14:19:01.879  splash skipped: CreateWindowEx failed, last error 1407
+2026-12-11 14:19:32.839  splash skipped: CreateWindowEx failed, last error 1407
+2026-12-11 14:20:03.877  splash skipped: CreateWindowEx failed, last error 1407
+2026-12-11 14:20:34.760  splash skipped: CreateWindowEx failed, last error 1407
 
-[13:46:47] ```
-[13:46:47] ### settings written by the app after the manual pick
-[13:46:47] ```
-[13:46:47] source=
-[13:46:47] target=
-[13:46:47] ```
-[13:46:47] - **FAIL** A: the picked source database is saved in the connection string: saved: source=
-[13:46:47] - **FAIL** A: the picked target database is saved in the connection string: saved: target=
-[13:46:47] ## Phase B: preset connections, deep matrix
-[13:46:47] - window appeared: title "ICS COMPARE 3.0.11" 1000x696 at 500ms
-[13:46:51] - **PASS** B: main window opens: title: ICS COMPARE 3.0.11
-[13:46:54] - B: the app came up with: ICS | ICS COMPARE 3.0.11 | (pick a database) | (localdb)\MSSQLLocalDB · Windows login | ? | ? | (pick a database) | (localdb)\MSSQLLocalDB · Windows login | ? | ?
-[13:46:54] - B: the source= and target= lines in settings.ini are not what the app restores; the pair it shows comes from the last comparison, so both sides are set through the picker below
-[13:46:54] - **PASS** B source: pill is present: 
-[13:46:54] - **PASS** B source: popover opens: 
-[13:46:55] - **PASS** B source: popover has a close button: id="CloseSourcePopover" name="Close"
-[13:46:56] - **PASS** B source: database picker is present: 
-[13:46:56] - **PASS** B source: database list opens: 
-[13:46:59] - B source: database list text: Databases on this server | CompareA | CompareB | master | model | msdb | tempdb
-[13:46:59] - **PASS** B source: database list shows no exception: exception text: 
-[13:46:59] - shot B source-database-list.png: 280x225 colors=22 printwindow=True
-[13:46:59] inline image B source-database-list.png 4247 bytes
-[13:46:59] - **PASS** B source: database list shows CompareA: names: CompareA, CompareB, master, model, msdb, tempdb
-[13:47:00] - B source: clicked the row "CompareA" at 452,315
-[13:47:00] - **PASS** B source: a database row can be clicked: 
-[13:47:01] - **PASS** B source: the clicked row is selected: selected: CompareA
-[13:47:02] - **PASS** B source: the pill shows the chosen database: window texts: ICS | ICS COMPARE 3.0.11 | CompareA | (localdb)\MSSQLLocalDB · Windows login | ? | ? | (pick a database) | (localdb)\MSSQLLocalDB · Windows login | ? | ? | Compare | …
-[13:47:02] - **PASS** B target: pill is present: 
-[13:47:02] - **PASS** B target: popover opens: 
-[13:47:04] - **PASS** B target: popover has a close button: id="CloseTargetPopover" name="Close"
-[13:47:04] - **PASS** B target: database picker is present: 
-[13:47:04] - **PASS** B target: database list opens: 
-[13:47:07] - B target: database list text: Databases on this server | CompareA | CompareB | master | model | msdb | tempdb
-[13:47:07] - **PASS** B target: database list shows no exception: exception text: 
-[13:47:07] - shot B target-database-list.png: 280x225 colors=20 printwindow=True
-[13:47:07] inline image B target-database-list.png 3971 bytes
-[13:47:08] - **PASS** B target: database list shows CompareB: names: CompareA, CompareB, master, model, msdb, tempdb
-[13:47:08] - B target: clicked the row "CompareB" at 752,345
-[13:47:08] - **PASS** B target: a database row can be clicked: 
-[13:47:09] - **PASS** B target: the clicked row is selected: selected: CompareB
-[13:47:10] - **PASS** B target: the pill shows the chosen database: window texts: ICS | ICS COMPARE 3.0.11 | CompareA | (localdb)\MSSQLLocalDB · Windows login | ? | ? | CompareB | (localdb)\MSSQLLocalDB · Windows login | ? | ? | Compare | …
-[13:47:11] - **PASS** B: the window is at the fitted size 1000x696: actual: 1000x696
-[13:47:12] #### header geometry at 1000x696: window 1000x696 (screen x 0..1000)
-[13:47:12] | label | id | left | right | width | offscreen |
-[13:47:12] | --- | --- | --- | --- | --- | --- |
-[13:47:12] | Source database | SourcePill | 205 | 451 | 246 | False |
-[13:47:12] | Target database | TargetPill | 505 | 751 | 246 | False |
-[13:47:12] | Swap source and target | SwapSides | 461 | 495 | 34 | False |
-[13:47:12] | Compare | Compare | 765 | 861 | 96 | False |
-[13:47:12] | Switch between the light and dark theme | ToggleTheme | 875 | 926 | 51 | False |
-[13:47:12] | More: recent pairs, snapshots, history | MoreMenu | 934 | 976 | 42 | False |
-[13:47:12] - **PASS** no header control is clipped at 1000x696: outside or offscreen:  (window x 0..1000)
-[13:47:12] - **PASS** no two header controls overlap at 1000x696: 
-[13:47:12] | left control | right control | gap px |
-[13:47:12] | --- | --- | --- |
-[13:47:12] | Source database (SourcePill) | Swap source and target (SwapSides) | 10 |
-[13:47:12] | Swap source and target (SwapSides) | Target database (TargetPill) | 10 |
-[13:47:12] | Target database (TargetPill) | Compare (Compare) | 14 |
-[13:47:12] | Compare (Compare) | Switch between the light and dark theme (ToggleTheme) | 14 |
-[13:47:12] | Switch between the light and dark theme (ToggleTheme) | More: recent pairs, snapshots, history (MoreMenu) | 8 |
-[13:47:12] - brand element: "logo tile (Text "ICS")" at 30..43
-[13:47:12] - informational: window left edge to brand block measures 30px (design 16, not asserted: UIA exposes a 13px tile, not the block)
-[13:47:12] - informational: brand tile right edge to SourcePill measures 162px (design 28, not asserted for the same reason)
-[13:47:12] - **PASS** the gap from SourcePill to SwapSides is 10px: measured 10px
-[13:47:12] - **PASS** the gap from SwapSides to TargetPill is 10px: measured 10px
-[13:47:12] - **PASS** the gap from TargetPill to Compare is 14px: measured 14px
-[13:47:12] - **PASS** the gap from Compare to ToggleTheme is 14px: measured 14px
-[13:47:12] - **PASS** the gap from ToggleTheme to MoreMenu is 8px: measured 8px
-[13:47:12] - shot B-main-1000x696.png: 1000x696 colors=140 printwindow=True
-[13:47:12] inline image B-main-1000x696.png 39278 bytes
-[13:47:13] - shot B-source-popover-1000x696.png: 420x288 colors=26 printwindow=True
-[13:47:13] inline image B-source-popover-1000x696.png 10244 bytes
-[13:47:15] - shot B-target-popover-1000x696.png: 420x288 colors=26 printwindow=True
-[13:47:15] inline image B-target-popover-1000x696.png 10145 bytes
-[13:47:17] <details><summary>tree: B: main window (54)</summary>
-[13:47:17] ```
-[13:47:17] ControlType.Window | id="" | name="" | enabled=True | off=False
-[13:47:17] ControlType.ToolTip | id="" | name="The database the script changes. Click to change it." | enabled=True | off=False
-[13:47:17] ControlType.Text | id="" | name="The database the script changes. Click to change it." | enabled=True | off=False
-[13:47:17] ControlType.Text | id="" | name="ICS" | enabled=True | off=False
-[13:47:17] ControlType.Text | id="" | name="ICS COMPARE 3.0.11" | enabled=True | off=False
-[13:47:17] ControlType.Button | id="SourcePill" | name="Source database" | enabled=True | off=False
-[13:47:17] ControlType.Text | id="" | name="CompareA" | enabled=True | off=False
-[13:47:17] ControlType.Text | id="" | name="(localdb)\MSSQLLocalDB · Windows login" | enabled=True | off=False
-[13:47:17] ControlType.Text | id="" | name="?" | enabled=True | off=False
-[13:47:17] ControlType.Text | id="" | name="?" | enabled=True | off=False
-[13:47:17] ControlType.Button | id="TargetPill" | name="Target database" | enabled=True | off=False
-[13:47:17] ControlType.Text | id="" | name="CompareB" | enabled=True | off=False
-[13:47:17] ControlType.Text | id="" | name="(localdb)\MSSQLLocalDB · Windows login" | enabled=True | off=False
-[13:47:17] ControlType.Text | id="" | name="?" | enabled=True | off=False
-[13:47:17] ControlType.Button | id="SwapSides" | name="Swap source and target" | enabled=True | off=False
-[13:47:17] ControlType.Text | id="" | name="?" | enabled=True | off=False
-[13:47:17] ControlType.Button | id="Compare" | name="Compare" | enabled=True | off=False
-[13:47:17] ControlType.Text | id="" | name="Compare" | enabled=True | off=False
-[13:47:17] ControlType.Button | id="ToggleTheme" | name="Switch between the light and dark theme" | enabled=True | off=False
-[13:47:17] ControlType.Button | id="MoreMenu" | name="More: recent pairs, snapshots, history" | enabled=True | off=False
-[13:47:17] ControlType.Text | id="" | name="…" | enabled=True | off=False
-[13:47:17] ControlType.Edit | id="ObjectSearchBox" | name="" | enabled=True | off=False
-[13:47:17] ControlType.Text | id="" | name="Search by name or type" | enabled=True | off=False
-[13:47:17] ControlType.Text | id="" | name="Ready" | enabled=True | off=False
-[13:47:17] ControlType.Text | id="" | name="TYPE" | enabled=True | off=False
-[13:47:17] ControlType.Text | id="" | name="NAME" | enabled=True | off=False
-[13:47:17] ControlType.Text | id="" | name="CHANGE" | enabled=True | off=False
-[13:47:17] ControlType.Text | id="" | name="WHAT" | enabled=True | off=False
-[13:47:17] ControlType.List | id="" | name="" | enabled=True | off=False
-[13:47:17] ControlType.Text | id="" | name="Nothing has been read yet" | enabled=True | off=False
-[13:47:17] ControlType.Text | id="" | name="Press Compare to read both databases. Until then nothing is read and nothing is written." | enabled=True | off=False
-[13:47:17] ControlType.Thumb | id="" | name="" | enabled=True | off=False
-[13:47:17] ControlType.RadioButton | id="DefinitionsTab" | name="Definitions" | enabled=True | off=False
-[13:47:17] ControlType.Text | id="" | name="Definitions" | enabled=True | off=False
-[13:47:17] ControlType.RadioButton | id="ScriptTab" | name="Script" | enabled=True | off=False
-[13:47:17] ControlType.Text | id="" | name="Script" | enabled=True | off=False
-[13:47:17] ControlType.Text | id="" | name="" | enabled=True | off=False
-[13:47:17] ControlType.Text | id="" | name="SOURCE" | enabled=True | off=False
-[13:47:17] ControlType.Text | id="" | name="(localdb)\MSSQLLocalDB / CompareA" | enabled=True | off=False
-[13:47:17] ControlType.Document | id="SourceDefinition" | name="Source definition" | enabled=True | off=False
-[13:47:17] ControlType.ScrollBar | id="HorizontalScrollBar" | name="" | enabled=True | off=False
-[13:47:17] ControlType.Thumb | id="" | name="" | enabled=True | off=False
-[13:47:17] ControlType.Text | id="" | name="TARGET" | enabled=True | off=False
-[13:47:17] ControlType.Text | id="" | name="(localdb)\MSSQLLocalDB / CompareB" | enabled=True | off=False
-[13:47:17] ControlType.Document | id="TargetDefinition" | name="Target definition" | enabled=True | off=False
-[13:47:17] ControlType.ScrollBar | id="HorizontalScrollBar" | name="" | enabled=True | off=False
-[13:47:17] ControlType.Thumb | id="" | name="" | enabled=True | off=False
-[13:47:17] ControlType.Text | id="" | name="Select an object in the list to see its definition on both sides." | enabled=True | off=False
-[13:47:17] ControlType.Text | id="" | name="" | enabled=True | off=False
-[13:47:17] ControlType.Text | id="" | name="" | enabled=True | off=False
-[13:47:17] ControlType.Button | id="RunOnTarget" | name="Run on target" | enabled=False | off=False
-[13:47:17] ControlType.Text | id="" | name="Run on target…" | enabled=False | off=False
-[13:47:17] ControlType.Button | id="SaveScript" | name="Save script" | enabled=False | off=False
-[13:47:17] ControlType.Text | id="" | name="Save script" | enabled=False | off=False
-[13:47:17] ```
-[13:47:17] </details>
-[13:47:21] - compare dialog: seen=True, closed after 3.2 s
-[13:47:23] - B: object list rows: 4 -> dbo.Customers, Update (Table) / dbo.Orders, Update (Table) / dbo.OldTable, Add (Table) / dbo.NewTable, Remove (Table)
-[13:47:23] - **PASS** B: the object list fills after Compare: rows: 4
-[13:47:23] - **PASS** B: the compared count matches the number of rows: status says 4, list has 4 rows ("Compared 4 objects · 3.5 s")
-[13:47:23] - **PASS** B: the list carries the expected differences: looking for NewTable and OldTable in: dbo.Customers, Update (Table) dbo.Orders, Update (Table) dbo.OldTable, Add (Table) dbo.NewTable, Remove (Table)
-[13:47:23] - **PASS** B: the list carries the changed table: looking for Customers
-[13:47:25] - B: clicked the first list row at 502,223
-[13:47:26] - B: definition pane elements: id="SourceDefinition" name="Source definition" ; id="TargetDefinition" name="Target definition"
-[13:47:26] - **PASS** B: both definition panes have an accessible name and id: id="SourceDefinition" name="Source definition" ; id="TargetDefinition" name="Target definition"
-[13:47:26] - B: definition read took 1 attempt(s)
-[13:47:26] - **PASS** B: Definitions shows DDL for the selected object: longest definition text: 205 chars, starts: CREATE TABLE [dbo].[Customers] ( [Id] int NOT NULL, [Name] nvarchar(80) NOT NULL, [Email] nvarchar(100) NULL
-[13:47:26] - shot B-definitions.png: 1000x696 colors=183 printwindow=True
-[13:47:26] inline image B-definitions.png 55098 bytes
-[13:47:28] - B: script read took 1 attempt(s)
-[13:47:28] - **PASS** B: Script tab produces a script: script text: 1901 chars, starts: -- ============================================================ -- ICS COMPARE 3.0.11 - sync script -- Source : runnervm97w80\LOCALDB#C78613F1 / CompareA --
-[13:47:28] - shot B-script-tab.png: 1000x696 colors=151 printwindow=True
-[13:47:28] inline image B-script-tab.png 52742 bytes
-[13:47:29] - **PASS** B: search box is present: 
-[13:47:31] - **PASS** B: search by name filters the list: rows now: 1 of 4 -> dbo.Customers, Update (Table)
-[13:47:33] - **PASS** B: a search with no match empties the list: rows: 0
-[13:47:36] - **PASS** B: search by type filters the list: rows for "table": 4
-[13:47:37] - **PASS** B: the list has group tick boxes: check boxes: 4
-[13:47:37] - **PASS** B: a group tick toggles: before On after Off
-[13:47:38] - **PASS** B: the group tick toggles back: now On
-[13:47:39] - **PASS** B: Ctrl+F focuses the search box: focused id: ObjectSearchBox
-[13:47:41] - **PASS** B: the splitter can be dragged: top before 433 after 383
-[13:47:41] - **PASS** B: Save script is present: 
-[13:47:44] - **PASS** B: Save script opens a save dialog: dialog: Save sync script
-[13:47:44] - shot B-save-dialog.png: 625x480 colors=69 printwindow=True
-[13:47:44] inline image B-save-dialog.png 23415 bytes
-[13:47:49] - **PASS** B: the script is written to disk: file: D:\a\ics-sql-compare\ics-sql-compare\artifacts\saved-script.sql
-[13:47:49] - B: saved script size 1901 bytes
-[13:47:49] - **PASS** B: the script header version matches the build: header says "3.0.11", build is 3.0.11
-[13:47:49] - **PASS** B: the script header does not carry the old product name: header line: -- ICS COMPARE 3.0.11 - sync script
-[13:47:49] - **PASS** B: the statement numbers are contiguous from 1: header declares 9, numbers found: 1,2,3,4,5,6,7,8,9
-[13:47:49] <details><summary>B: saved script text</summary>
-[13:47:49] ```sql
-[13:47:49] -- ============================================================
--- ICS COMPARE 3.0.11 - sync script
--- Source  : runnervm97w80\LOCALDB#C78613F1 / CompareA
--- Target  : runnervm97w80\LOCALDB#C78613F1 / CompareB
--- Created : 2026-12-11 13:47:47 UTC
+[14:21:58] ```
+[14:21:58] ### settings written by the app after the manual pick
+[14:21:58] ```
+[14:21:58] source=
+[14:21:58] target=
+[14:21:58] ```
+[14:21:58] - **FAIL** A: the picked source database is saved in the connection string: saved: source=
+[14:21:58] - **FAIL** A: the picked target database is saved in the connection string: saved: target=
+[14:21:58] ## Phase B: preset connections, deep matrix
+[14:21:58] - window appeared: title "ICS COMPARE 3.0.12" 1000x696 at 500ms
+[14:22:02] - **PASS** B: main window opens: title: ICS COMPARE 3.0.12
+[14:22:05] - B: the app came up with: ICS | ICS COMPARE 3.0.12 | (pick a database) | (localdb)\MSSQLLocalDB · Windows login | ? | ? | CompareB | (localdb)\MSSQLLocalDB · Windows login | ? | ?
+[14:22:05] - B: the source= and target= lines in settings.ini are not what the app restores; the pair it shows comes from the last comparison, so both sides are set through the picker below
+[14:22:05] - **PASS** B source: pill is present: 
+[14:22:05] - **PASS** B source: popover opens: 
+[14:22:07] - **PASS** B source: popover has a close button: id="CloseSourcePopover" name="Close"
+[14:22:07] - **PASS** B source: database picker is present: 
+[14:22:07] - **PASS** B source: database list opens: 
+[14:22:11] - B source: database list text: Databases on this server | CompareA | CompareB | master | model | msdb | tempdb
+[14:22:11] - **PASS** B source: database list shows no exception: exception text: 
+[14:22:11] - shot B source-database-list.png: 280x225 colors=22 printwindow=True
+[14:22:11] inline image B source-database-list.png 4247 bytes
+[14:22:11] - **PASS** B source: database list shows CompareA: names: CompareA, CompareB, master, model, msdb, tempdb
+[14:22:12] - B source: clicked the row "CompareA" at 454,315
+[14:22:12] - **PASS** B source: a database row can be clicked: 
+[14:22:13] - **PASS** B source: the clicked row is selected: selected: CompareA
+[14:22:14] - **PASS** B source: the pill shows the chosen database: window texts: ICS | ICS COMPARE 3.0.12 | CompareA | (localdb)\MSSQLLocalDB · Windows login | ? | ? | CompareB | (localdb)\MSSQLLocalDB · Windows login | ? | ? | Compare | …
+[14:22:14] - **PASS** B target: pill is present: 
+[14:22:14] - **PASS** B target: popover opens: 
+[14:22:15] - **PASS** B target: popover has a close button: id="CloseTargetPopover" name="Close"
+[14:22:16] - **PASS** B target: database picker is present: 
+[14:22:16] - **PASS** B target: database list opens: 
+[14:22:19] - B target: database list text: Databases on this server | CompareA | CompareB | master | model | msdb | tempdb
+[14:22:19] - **PASS** B target: database list shows no exception: exception text: 
+[14:22:19] - shot B target-database-list.png: 280x225 colors=24 printwindow=True
+[14:22:19] inline image B target-database-list.png 4445 bytes
+[14:22:19] - **PASS** B target: database list shows CompareB: names: CompareA, CompareB, master, model, msdb, tempdb
+[14:22:20] - B target: clicked the row "CompareB" at 753,345
+[14:22:20] - **PASS** B target: a database row can be clicked: 
+[14:22:21] - **PASS** B target: the clicked row is selected: selected: CompareB
+[14:22:22] - **PASS** B target: the pill shows the chosen database: window texts: ICS | ICS COMPARE 3.0.12 | CompareA | (localdb)\MSSQLLocalDB · Windows login | ? | ? | CompareB | (localdb)\MSSQLLocalDB · Windows login | ? | ? | Compare | …
+[14:22:23] - **PASS** B: the window is at the fitted size 1000x696: actual: 1000x696
+[14:22:24] #### header geometry at 1000x696: window 1000x696 (screen x 0..1000)
+[14:22:24] | label | id | left | right | width | offscreen |
+[14:22:24] | --- | --- | --- | --- | --- | --- |
+[14:22:24] | Source database | SourcePill | 207 | 452 | 245 | False |
+[14:22:24] | Target database | TargetPill | 506 | 751 | 245 | False |
+[14:22:24] | Swap source and target | SwapSides | 462 | 496 | 34 | False |
+[14:22:24] | Compare | Compare | 765 | 861 | 96 | False |
+[14:22:24] | Switch between the light and dark theme | ToggleTheme | 875 | 926 | 51 | False |
+[14:22:24] | More: recent pairs, snapshots, history | MoreMenu | 934 | 976 | 42 | False |
+[14:22:24] - **PASS** no header control is clipped at 1000x696: outside or offscreen:  (window x 0..1000)
+[14:22:24] - **PASS** no two header controls overlap at 1000x696: 
+[14:22:24] | left control | right control | gap px |
+[14:22:24] | --- | --- | --- |
+[14:22:24] | Source database (SourcePill) | Swap source and target (SwapSides) | 10 |
+[14:22:24] | Swap source and target (SwapSides) | Target database (TargetPill) | 10 |
+[14:22:24] | Target database (TargetPill) | Compare (Compare) | 14 |
+[14:22:24] | Compare (Compare) | Switch between the light and dark theme (ToggleTheme) | 14 |
+[14:22:24] | Switch between the light and dark theme (ToggleTheme) | More: recent pairs, snapshots, history (MoreMenu) | 8 |
+[14:22:24] - brand element: "logo tile (Text "ICS")" at 30..43
+[14:22:24] - informational: window left edge to brand block measures 30px (design 16, not asserted: UIA exposes a 13px tile, not the block)
+[14:22:24] - informational: brand tile right edge to SourcePill measures 164px (design 28, not asserted for the same reason)
+[14:22:24] - **PASS** the gap from SourcePill to SwapSides is 10px: measured 10px
+[14:22:24] - **PASS** the gap from SwapSides to TargetPill is 10px: measured 10px
+[14:22:24] - **PASS** the gap from TargetPill to Compare is 14px: measured 14px
+[14:22:24] - **PASS** the gap from Compare to ToggleTheme is 14px: measured 14px
+[14:22:24] - **PASS** the gap from ToggleTheme to MoreMenu is 8px: measured 8px
+[14:22:24] - shot B-main-1000x696.png: 1000x696 colors=146 printwindow=True
+[14:22:24] inline image B-main-1000x696.png 39959 bytes
+[14:22:26] - shot B-source-popover-1000x696.png: 420x288 colors=31 printwindow=True
+[14:22:26] inline image B-source-popover-1000x696.png 10229 bytes
+[14:22:28] - shot B-target-popover-1000x696.png: 420x288 colors=31 printwindow=True
+[14:22:28] inline image B-target-popover-1000x696.png 10130 bytes
+[14:22:30] <details><summary>tree: B: main window (78)</summary>
+[14:22:30] ```
+[14:22:30] ControlType.Window | id="" | name="" | enabled=True | off=False
+[14:22:30] ControlType.ToolTip | id="" | name="The database the script changes. Click to change it." | enabled=True | off=False
+[14:22:30] ControlType.Text | id="" | name="The database the script changes. Click to change it." | enabled=True | off=False
+[14:22:30] ControlType.Window | id="" | name="" | enabled=True | off=False
+[14:22:30] ControlType.Text | id="" | name="TARGET" | enabled=True | off=False
+[14:22:30] ControlType.Button | id="CloseTargetPopover" | name="Close" | enabled=True | off=False
+[14:22:30] ControlType.Text | id="" | name="?" | enabled=True | off=False
+[14:22:30] ControlType.Text | id="" | name="Server type" | enabled=True | off=False
+[14:22:30] ControlType.Text | id="" | name="SQL Server" | enabled=True | off=False
+[14:22:30] ControlType.Text | id="" | name="Server" | enabled=True | off=False
+[14:22:30] ControlType.Edit | id="" | name="" | enabled=True | off=False
+[14:22:30] ControlType.Text | id="" | name="Authentication" | enabled=True | off=False
+[14:22:30] ControlType.RadioButton | id="" | name="Windows login" | enabled=True | off=False
+[14:22:30] ControlType.Text | id="" | name="Windows" | enabled=True | off=False
+[14:22:30] ControlType.RadioButton | id="" | name="SQL Server login" | enabled=True | off=False
+[14:22:30] ControlType.Text | id="" | name="SQL Server" | enabled=True | off=False
+[14:22:30] ControlType.Text | id="" | name="User name" | enabled=True | off=False
+[14:22:30] ControlType.Edit | id="" | name="" | enabled=True | off=False
+[14:22:30] ControlType.Text | id="" | name="Password" | enabled=True | off=False
+[14:22:30] ControlType.Edit | id="TargetPasswordBox" | name="" | enabled=True | off=False
+[14:22:30] ControlType.Text | id="" | name="Database" | enabled=True | off=False
+[14:22:30] ControlType.Button | id="TargetDatabasePicker" | name="Pick a database" | enabled=True | off=False
+[14:22:30] ControlType.Text | id="" | name="CompareB" | enabled=True | off=False
+[14:22:30] ControlType.Text | id="" | name="?" | enabled=True | off=False
+[14:22:30] ControlType.Text | id="" | name="Opening the database list connects to this server to read the database names. Nothing is compared until you press Compare." | enabled=True | off=False
+[14:22:30] ControlType.Button | id="TargetConnectionDone" | name="Done" | enabled=True | off=False
+[14:22:30] ControlType.Text | id="" | name="Done" | enabled=True | off=False
+[14:22:30] ControlType.Text | id="" | name="ICS" | enabled=True | off=False
+[14:22:30] ControlType.Text | id="" | name="ICS COMPARE 3.0.12" | enabled=True | off=False
+[14:22:30] ControlType.Button | id="SourcePill" | name="Source database" | enabled=True | off=False
+[14:22:30] ControlType.Text | id="" | name="CompareA" | enabled=True | off=False
+[14:22:30] ControlType.Text | id="" | name="(localdb)\MSSQLLocalDB · Windows login" | enabled=True | off=False
+[14:22:30] ControlType.Text | id="" | name="?" | enabled=True | off=False
+[14:22:30] ControlType.Text | id="" | name="?" | enabled=True | off=False
+[14:22:30] ControlType.Button | id="TargetPill" | name="Target database" | enabled=True | off=False
+[14:22:30] ControlType.Text | id="" | name="CompareB" | enabled=True | off=False
+[14:22:30] ControlType.Text | id="" | name="(localdb)\MSSQLLocalDB · Windows login" | enabled=True | off=False
+[14:22:30] ControlType.Text | id="" | name="?" | enabled=True | off=False
+[14:22:30] ControlType.Button | id="SwapSides" | name="Swap source and target" | enabled=True | off=False
+[14:22:30] ControlType.Text | id="" | name="?" | enabled=True | off=False
+[14:22:30] ControlType.Button | id="Compare" | name="Compare" | enabled=True | off=False
+[14:22:30] ControlType.Text | id="" | name="Compare" | enabled=True | off=False
+[14:22:30] ControlType.Button | id="ToggleTheme" | name="Switch between the light and dark theme" | enabled=True | off=False
+[14:22:30] ControlType.Button | id="MoreMenu" | name="More: recent pairs, snapshots, history" | enabled=True | off=False
+[14:22:30] ControlType.Text | id="" | name="…" | enabled=True | off=False
+[14:22:30] ControlType.Edit | id="ObjectSearchBox" | name="" | enabled=True | off=False
+[14:22:30] ControlType.Text | id="" | name="Search by name or type" | enabled=True | off=False
+[14:22:30] ControlType.Text | id="" | name="Ready" | enabled=True | off=False
+[14:22:30] ControlType.Text | id="" | name="TYPE" | enabled=True | off=False
+[14:22:30] ControlType.Text | id="" | name="NAME" | enabled=True | off=False
+[14:22:30] ControlType.Text | id="" | name="CHANGE" | enabled=True | off=False
+[14:22:30] ControlType.Text | id="" | name="WHAT" | enabled=True | off=False
+[14:22:30] ControlType.List | id="" | name="" | enabled=True | off=False
+[14:22:30] ControlType.Text | id="" | name="Nothing has been read yet" | enabled=True | off=False
+[14:22:30] ControlType.Text | id="" | name="Press Compare to read both databases. Until then nothing is read and nothing is written." | enabled=True | off=False
+[14:22:30] ControlType.Thumb | id="" | name="" | enabled=True | off=False
+[14:22:30] ControlType.RadioButton | id="DefinitionsTab" | name="Definitions" | enabled=True | off=False
+[14:22:30] ControlType.Text | id="" | name="Definitions" | enabled=True | off=False
+[14:22:30] ControlType.RadioButton | id="ScriptTab" | name="Script" | enabled=True | off=False
+[14:22:30] ControlType.Text | id="" | name="Script" | enabled=True | off=False
+[14:22:30] ControlType.Text | id="" | name="" | enabled=True | off=False
+[14:22:30] ControlType.Text | id="" | name="SOURCE" | enabled=True | off=False
+[14:22:30] ControlType.Text | id="" | name="(localdb)\MSSQLLocalDB / CompareA" | enabled=True | off=False
+[14:22:30] ControlType.Document | id="SourceDefinition" | name="Source definition" | enabled=True | off=False
+[14:22:30] ControlType.ScrollBar | id="HorizontalScrollBar" | name="" | enabled=True | off=False
+[14:22:30] ControlType.Thumb | id="" | name="" | enabled=True | off=False
+[14:22:30] ControlType.Text | id="" | name="TARGET" | enabled=True | off=False
+[14:22:30] ControlType.Text | id="" | name="(localdb)\MSSQLLocalDB / CompareB" | enabled=True | off=False
+[14:22:30] ControlType.Document | id="TargetDefinition" | name="Target definition" | enabled=True | off=False
+[14:22:30] ControlType.ScrollBar | id="HorizontalScrollBar" | name="" | enabled=True | off=False
+[14:22:30] ControlType.Thumb | id="" | name="" | enabled=True | off=False
+[14:22:30] ControlType.Text | id="" | name="Select an object in the list to see its definition on both sides." | enabled=True | off=False
+[14:22:30] ControlType.Text | id="" | name="" | enabled=True | off=False
+[14:22:30] ControlType.Text | id="" | name="" | enabled=True | off=False
+[14:22:30] ControlType.Button | id="RunOnTarget" | name="Run on target" | enabled=False | off=False
+[14:22:30] ControlType.Text | id="" | name="Run on target…" | enabled=False | off=False
+[14:22:30] ControlType.Button | id="SaveScript" | name="Save script" | enabled=False | off=False
+[14:22:30] ControlType.Text | id="" | name="Save script" | enabled=False | off=False
+[14:22:30] ```
+[14:22:30] </details>
+[14:22:34] - compare dialog: seen=True, closed after 3 s
+[14:22:36] - B: object list rows: 4 -> dbo.Customers, Update (Table) / dbo.Orders, Update (Table) / dbo.OldTable, Add (Table) / dbo.NewTable, Remove (Table)
+[14:22:36] - **PASS** B: the object list fills after Compare: rows: 4
+[14:22:36] - **PASS** B: the compared count matches the number of rows: status says 4, list has 4 rows ("Compared 4 objects · 3.2 s")
+[14:22:36] - **PASS** B: the list carries the expected differences: looking for NewTable and OldTable in: dbo.Customers, Update (Table) dbo.Orders, Update (Table) dbo.OldTable, Add (Table) dbo.NewTable, Remove (Table)
+[14:22:36] - **PASS** B: the list carries the changed table: looking for Customers
+[14:22:38] - B: clicked the first list row at 502,223
+[14:22:38] - B: definition pane elements: id="SourceDefinition" name="Source definition" ; id="TargetDefinition" name="Target definition"
+[14:22:38] - **PASS** B: both definition panes have an accessible name and id: id="SourceDefinition" name="Source definition" ; id="TargetDefinition" name="Target definition"
+[14:22:38] - B: definition read took 1 attempt(s)
+[14:22:38] - **PASS** B: Definitions shows DDL for the selected object: longest definition text: 205 chars, starts: CREATE TABLE [dbo].[Customers] ( [Id] int NOT NULL, [Name] nvarchar(80) NOT NULL, [Email] nvarchar(100) NULL
+[14:22:39] - shot B-definitions.png: 1000x696 colors=188 printwindow=True
+[14:22:39] inline image B-definitions.png 55065 bytes
+[14:22:40] - B: script read took 1 attempt(s)
+[14:22:40] - **PASS** B: Script tab produces a script: script text: 1901 chars, starts: -- ============================================================ -- ICS COMPARE 3.0.12 - sync script -- Source : runnervm97w80\LOCALDB#05064A34 / CompareA --
+[14:22:40] - shot B-script-tab.png: 1000x696 colors=154 printwindow=True
+[14:22:40] inline image B-script-tab.png 52907 bytes
+[14:22:40] - **PASS** B: search box is present: 
+[14:22:42] - **PASS** B: search by name filters the list: rows now: 1 of 4 -> dbo.Customers, Update (Table)
+[14:22:44] - **PASS** B: a search with no match empties the list: rows: 0
+[14:22:46] - **PASS** B: search by type filters the list: rows for "table": 4
+[14:22:47] - **PASS** B: the list has group tick boxes: check boxes: 4
+[14:22:48] - **PASS** B: a group tick toggles: before On after Off
+[14:22:49] - **PASS** B: the group tick toggles back: now On
+[14:22:50] - **PASS** B: Ctrl+F focuses the search box: focused id: ObjectSearchBox
+[14:22:52] - **PASS** B: the splitter can be dragged: top before 433 after 383
+[14:22:52] - **PASS** B: Save script is present: 
+[14:22:55] - **PASS** B: Save script opens a save dialog: dialog: Save sync script
+[14:22:55] - shot B-save-dialog.png: 625x480 colors=69 printwindow=True
+[14:22:55] inline image B-save-dialog.png 23415 bytes
+[14:22:59] - **PASS** B: the script is written to disk: file: D:\a\ics-sql-compare\ics-sql-compare\artifacts\saved-script.sql
+[14:22:59] - B: saved script size 1901 bytes
+[14:22:59] - **PASS** B: the script header version matches the build: header says "3.0.12", build is 3.0.12
+[14:22:59] - **PASS** B: the script header does not carry the old product name: header line: -- ICS COMPARE 3.0.12 - sync script
+[14:22:59] - **PASS** B: the statement numbers are contiguous from 1: header declares 9, numbers found: 1,2,3,4,5,6,7,8,9
+[14:22:59] <details><summary>B: saved script text</summary>
+[14:22:59] ```sql
+[14:22:59] -- ============================================================
+-- ICS COMPARE 3.0.12 - sync script
+-- Source  : runnervm97w80\LOCALDB#05064A34 / CompareA
+-- Target  : runnervm97w80\LOCALDB#05064A34 / CompareB
+-- Created : 2026-12-11 14:22:57 UTC
 -- Statements: 9 (3 destructive, 0 manual)
 -- Review every line before running. DROP statements destroy data.
 -- ============================================================
@@ -509,18 +536,18 @@ GO
 BEGIN TRANSACTION;
 GO
 
--- [1] drop constraint PK__Customer__3214EC07A31763AA on dbo.Customers   (DESTRUCTIVE)
-ALTER TABLE [dbo].[Customers] DROP CONSTRAINT [PK__Customer__3214EC07A31763AA];
+-- [1] drop constraint PK__Customer__3214EC07297BEA5B on dbo.Customers   (DESTRUCTIVE)
+ALTER TABLE [dbo].[Customers] DROP CONSTRAINT [PK__Customer__3214EC07297BEA5B];
 GO
 
--- [2] drop constraint PK__Orders__3214EC07F28DE8CC on dbo.Orders   (DESTRUCTIVE)
-ALTER TABLE [dbo].[Orders] DROP CONSTRAINT [PK__Orders__3214EC07F28DE8CC];
+-- [2] drop constraint PK__Orders__3214EC0730E66A09 on dbo.Orders   (DESTRUCTIVE)
+ALTER TABLE [dbo].[Orders] DROP CONSTRAINT [PK__Orders__3214EC0730E66A09];
 GO
 
 -- [3] create table dbo.OldTable
 CREATE TABLE [dbo].[OldTable] (
     [Id] int NOT NULL,
-    CONSTRAINT [PK__OldTable__3214EC07ECDAB6C4] PRIMARY KEY CLUSTERED ([Id] ASC)
+    CONSTRAINT [PK__OldTable__3214EC0722DA511B] PRIMARY KEY CLUSTERED ([Id] ASC)
 );
 GO
 
@@ -540,246 +567,247 @@ GO
 ALTER TABLE [dbo].[Orders] ADD [Total] money NOT NULL;
 GO
 
--- [8] add primary key PK__Customer__3214EC07F6A6718D on dbo.Customers
-ALTER TABLE [dbo].[Customers] ADD CONSTRAINT [PK__Customer__3214EC07F6A6718D] PRIMARY KEY CLUSTERED ([Id] ASC);
+-- [8] add primary key PK__Customer__3214EC0709874211 on dbo.Customers
+ALTER TABLE [dbo].[Customers] ADD CONSTRAINT [PK__Customer__3214EC0709874211] PRIMARY KEY CLUSTERED ([Id] ASC);
 GO
 
--- [9] add primary key PK__Orders__3214EC07D96C03B1 on dbo.Orders
-ALTER TABLE [dbo].[Orders] ADD CONSTRAINT [PK__Orders__3214EC07D96C03B1] PRIMARY KEY CLUSTERED ([Id] ASC);
+-- [9] add primary key PK__Orders__3214EC075D809AB9 on dbo.Orders
+ALTER TABLE [dbo].[Orders] ADD CONSTRAINT [PK__Orders__3214EC075D809AB9] PRIMARY KEY CLUSTERED ([Id] ASC);
 GO
 COMMIT TRANSACTION;
 GO
 
-[13:47:49] ```
-[13:47:49] </details>
-[13:48:09] #### buttons: main window
-[13:48:09] | label | id | type | left | right | w | h | enabled | outside/overlap | click result |
-[13:48:09] | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-[13:48:09] | Source database | SourcePill | Button | 205 | 451 | 246 | 45 | True | False | opened a window:  |
-[13:48:09] | Target database | TargetPill | Button | 505 | 751 | 246 | 45 | True | False | opened a window:  |
-[13:48:09] | Swap source and target | SwapSides | Button | 461 | 495 | 34 | 45 | True | False | clicked, nothing appeared |
-[13:48:09] | Compare | Compare | Button | 765 | 861 | 96 | 45 | True | False | clicked, nothing appeared |
-[13:48:09] | Switch between the light and dark theme | ToggleTheme | Button | 875 | 926 | 51 | 29 | True | False | clicked, nothing appeared |
-[13:48:09] | More: recent pairs, snapshots, history | MoreMenu | Button | 934 | 976 | 42 | 29 | True | False | opened a window:  |
-[13:48:09] | Definitions | DefinitionsTab | RadioButton | 35 | 112 | 77 | 21 | True | False | clicked, nothing appeared |
-[13:48:09] | Script | ScriptTab | RadioButton | 114 | 163 | 49 | 21 | True | False | clicked, nothing appeared |
-[13:48:09] | Run on target | RunOnTarget | Button | 754 | 873 | 119 | 33 | True | False | opened a window: Apply to target — ICS COMPARE |
-[13:48:09] | Save script | SaveScript | Button | 883 | 976 | 93 | 33 | True | False | opened a window: Save sync script |
-[13:48:09] - **PASS** every header control in main window has a label and sits inside the window: 
-[13:48:09] - **PASS** every control in main window has an accessible name: 
-[13:48:10] #### buttons: source popover
-[13:48:10] | label | id | type | left | right | w | h | enabled | outside/overlap | click result |
-[13:48:10] | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-[13:48:10] | Close | CloseSourcePopover | Button | 567 | 588 | 21 | 14 | True | False |  |
-[13:48:10] | Windows login |  | RadioButton | 300 | 364 | 64 | 14 | True | False |  |
-[13:48:10] | SQL Server login |  | RadioButton | 378 | 449 | 71 | 14 | True | False |  |
-[13:48:10] | Pick a database | SourceDatabasePicker | Button | 300 | 588 | 288 | 23 | True | False |  |
-[13:48:10] | Done | SourceConnectionDone | Button | 514 | 588 | 74 | 25 | True | False |  |
-[13:48:10] - **PASS** every header control in source popover has a label and sits inside the window: 
-[13:48:10] - **PASS** every control in source popover has an accessible name: 
-[13:48:12] #### buttons: database picker
-[13:48:12] | label | id | type | left | right | w | h | enabled | outside/overlap | click result |
-[13:48:12] | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-[13:48:12] - **PASS** every header control in database picker has a label and sits inside the window: 
-[13:48:12] - **PASS** every control in database picker has an accessible name: 
-[13:48:12] - shot B-database-picker.png: 280x225 colors=26 printwindow=True
-[13:48:12] inline image B-database-picker.png 4661 bytes
-[13:48:14] #### buttons: menu
-[13:48:14] | label | id | type | left | right | w | h | enabled | outside/overlap | click result |
-[13:48:14] | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-[13:48:14] | CompareB  ?  CompareA | RecentPair | Button | 751 | 1007 | 256 | 27 | True | False |  |
-[13:48:14] | Snapshots | Snapshots | Button | 751 | 1007 | 256 | 28 | True | False |  |
-[13:48:14] | History | History | Button | 751 | 1007 | 256 | 28 | True | False |  |
-[13:48:14] | About ICS COMPARE | About | Button | 751 | 1007 | 256 | 28 | True | False |  |
-[13:48:14] - **PASS** every header control in menu has a label and sits inside the window: 
-[13:48:14] - **PASS** every control in menu has an accessible name: 
-[13:48:14] - shot B-menu.png: 290x183 colors=12 printwindow=True
-[13:48:14] inline image B-menu.png 3985 bytes
-[13:48:15] - shot anim-popover-f0.png: 420x288 colors=27 printwindow=True
-[13:48:15] inline image anim-popover-f0.png 9954 bytes
-[13:48:15] - shot anim-popover-f0.png: 291x26 colors=16 printwindow=True
-[13:48:15] inline image anim-popover-f0.png 1783 bytes
-[13:48:16] - shot anim-popover-f1.png: 420x288 colors=27 printwindow=True
-[13:48:16] inline image anim-popover-f1.png 10309 bytes
-[13:48:16] - shot anim-popover-f1.png: 291x26 colors=16 printwindow=True
-[13:48:16] inline image anim-popover-f1.png 1783 bytes
-[13:48:16] - shot anim-popover-f2.png: 420x288 colors=27 printwindow=True
-[13:48:16] inline image anim-popover-f2.png 10309 bytes
-[13:48:16] - shot anim-popover-f2.png: 291x26 colors=16 printwindow=True
-[13:48:16] inline image anim-popover-f2.png 1783 bytes
-[13:48:16] - shot anim-popover-f3.png: 420x288 colors=27 printwindow=True
-[13:48:16] inline image anim-popover-f3.png 10309 bytes
-[13:48:16] - shot anim-popover-f3.png: 291x26 colors=16 printwindow=True
-[13:48:16] inline image anim-popover-f3.png 1783 bytes
-[13:48:16] - shot anim-popover-f4.png: 420x288 colors=27 printwindow=True
-[13:48:16] inline image anim-popover-f4.png 10309 bytes
-[13:48:16] - shot anim-popover-f4.png: 291x26 colors=16 printwindow=True
-[13:48:16] inline image anim-popover-f4.png 1783 bytes
-[13:48:18] - **PASS** theme switch is present: 
-[13:48:18] - shot anim-theme-f0.png: 1000x696 colors=120 printwindow=True
-[13:48:18] inline image anim-theme-f0.png 47935 bytes
-[13:48:19] - shot anim-theme-f1.png: 1000x696 colors=143 printwindow=True
-[13:48:19] inline image anim-theme-f1.png 52863 bytes
-[13:48:19] - shot anim-theme-f2.png: 1000x696 colors=143 printwindow=True
-[13:48:19] inline image anim-theme-f2.png 52863 bytes
-[13:48:19] - shot anim-theme-f3.png: 1000x696 colors=143 printwindow=True
-[13:48:19] inline image anim-theme-f3.png 52863 bytes
-[13:48:19] - shot anim-theme-f4.png: 1000x696 colors=143 printwindow=True
-[13:48:19] inline image anim-theme-f4.png 52863 bytes
-[13:48:20] - shot B-theme-dark.png: 1000x696 colors=143 printwindow=True
-[13:48:20] inline image B-theme-dark.png 52863 bytes
-[13:48:22] - shot B-theme-back.png: 1000x696 colors=120 printwindow=True
-[13:48:22] ## Stability
-[13:48:46] - **PASS** the window answers a UIA call after the hammer: responsive=True in 1ms
-[13:48:47] - **PASS** no exception text on the window after the hammer: found: 
-[13:48:47] - **PASS** the process is still running: exited=False
-[13:48:47] - **PASS** no new crash in the event log: before 0 after 0
-[13:48:47] - shot B-after-hammer.png: 1000x696 colors=120 printwindow=True
-[13:48:47] inline image B-after-hammer.png 48304 bytes
-[13:48:49] <details><summary>tree: B: main window after hammer (73)</summary>
-[13:48:49] ```
-[13:48:49] ControlType.Window | id="" | name="" | enabled=True | off=False
-[13:48:49] ControlType.ToolTip | id="" | name="Drag to give the list or the lower pane more room" | enabled=True | off=False
-[13:48:49] ControlType.Text | id="" | name="Drag to give the list or the lower pane more room" | enabled=True | off=False
-[13:48:49] ControlType.Text | id="" | name="ICS" | enabled=True | off=False
-[13:48:49] ControlType.Text | id="" | name="ICS COMPARE 3.0.11" | enabled=True | off=False
-[13:48:49] ControlType.Button | id="SourcePill" | name="Source database" | enabled=True | off=False
-[13:48:49] ControlType.Text | id="" | name="CompareB" | enabled=True | off=False
-[13:48:49] ControlType.Text | id="" | name="(localdb)\MSSQLLocalDB · Windows login" | enabled=True | off=False
-[13:48:49] ControlType.Text | id="" | name="?" | enabled=True | off=False
-[13:48:49] ControlType.Text | id="" | name="?" | enabled=True | off=False
-[13:48:49] ControlType.Button | id="TargetPill" | name="Target database" | enabled=True | off=False
-[13:48:49] ControlType.Text | id="" | name="CompareA" | enabled=True | off=False
-[13:48:49] ControlType.Text | id="" | name="(localdb)\MSSQLLocalDB · Windows login" | enabled=True | off=False
-[13:48:49] ControlType.Text | id="" | name="?" | enabled=True | off=False
-[13:48:49] ControlType.Button | id="SwapSides" | name="Swap source and target" | enabled=True | off=False
-[13:48:49] ControlType.Text | id="" | name="?" | enabled=True | off=False
-[13:48:49] ControlType.Button | id="Compare" | name="Compare" | enabled=True | off=False
-[13:48:49] ControlType.Text | id="" | name="Compare" | enabled=True | off=False
-[13:48:49] ControlType.Button | id="ToggleTheme" | name="Switch between the light and dark theme" | enabled=True | off=False
-[13:48:49] ControlType.Button | id="MoreMenu" | name="More: recent pairs, snapshots, history" | enabled=True | off=False
-[13:48:49] ControlType.Text | id="" | name="…" | enabled=True | off=False
-[13:48:49] ControlType.Edit | id="ObjectSearchBox" | name="" | enabled=True | off=False
-[13:48:49] ControlType.Text | id="" | name="Search by name or type" | enabled=True | off=False
-[13:48:49] ControlType.Text | id="" | name="Compared 4 objects · 0.2 s" | enabled=True | off=False
-[13:48:49] ControlType.Text | id="" | name="TYPE" | enabled=True | off=False
-[13:48:49] ControlType.Text | id="" | name="NAME" | enabled=True | off=False
-[13:48:49] ControlType.Text | id="" | name="CHANGE" | enabled=True | off=False
-[13:48:49] ControlType.Text | id="" | name="WHAT" | enabled=True | off=False
-[13:48:49] ControlType.List | id="" | name="" | enabled=True | off=False
-[13:48:49] ControlType.Group | id="" | name="Different" | enabled=True | off=False
-[13:48:49] ControlType.ListItem | id="" | name="dbo.Customers, Update (Table)" | enabled=True | off=False
-[13:48:49] ControlType.CheckBox | id="TickObject" | name="dbo.Customers" | enabled=True | off=False
-[13:48:49] ControlType.Text | id="" | name="Table" | enabled=True | off=False
-[13:48:49] ControlType.Text | id="" | name="dbo.Customers" | enabled=True | off=False
-[13:48:49] ControlType.Text | id="" | name="Update" | enabled=True | off=False
-[13:48:49] ControlType.Text | id="" | name="3 columns · 2 indexs" | enabled=True | off=False
-[13:48:49] ControlType.ListItem | id="" | name="dbo.Orders, Update (Table)" | enabled=True | off=False
-[13:48:49] ControlType.CheckBox | id="TickObject" | name="dbo.Orders" | enabled=True | off=False
-[13:48:49] ControlType.Text | id="" | name="Table" | enabled=True | off=False
-[13:48:49] ControlType.Text | id="" | name="dbo.Orders" | enabled=True | off=False
-[13:48:49] ControlType.Text | id="" | name="Update" | enabled=True | off=False
-[13:48:49] ControlType.Text | id="" | name="1 column · 2 indexs" | enabled=True | off=False
-[13:48:49] ControlType.Group | id="" | name="Only in source" | enabled=True | off=False
-[13:48:49] ControlType.ListItem | id="" | name="dbo.NewTable, Add (Table)" | enabled=True | off=False
-[13:48:49] ControlType.CheckBox | id="TickObject" | name="dbo.NewTable" | enabled=True | off=False
-[13:48:50] ControlType.Text | id="" | name="Table" | enabled=True | off=False
-[13:48:50] ControlType.Text | id="" | name="dbo.NewTable" | enabled=True | off=False
-[13:48:50] ControlType.Text | id="" | name="Add" | enabled=True | off=False
-[13:48:50] ControlType.Text | id="" | name="created on the target" | enabled=True | off=False
-[13:48:50] ControlType.Group | id="" | name="Only in target" | enabled=True | off=False
-[13:48:50] ControlType.ListItem | id="" | name="dbo.OldTable, Remove (Table)" | enabled=True | off=False
-[13:48:50] ControlType.CheckBox | id="TickObject" | name="dbo.OldTable" | enabled=True | off=False
-[13:48:50] ControlType.Text | id="" | name="Table" | enabled=True | off=False
-[13:48:50] ControlType.Text | id="" | name="dbo.OldTable" | enabled=True | off=False
-[13:48:50] ControlType.Text | id="" | name="Remove" | enabled=True | off=False
-[13:48:50] ControlType.Text | id="" | name="dropped from the target" | enabled=True | off=False
-[13:48:50] ControlType.Thumb | id="" | name="" | enabled=True | off=False
-[13:48:50] ControlType.RadioButton | id="DefinitionsTab" | name="Definitions" | enabled=True | off=False
-[13:48:50] ControlType.Text | id="" | name="Definitions" | enabled=True | off=False
-[13:48:50] ControlType.RadioButton | id="ScriptTab" | name="Script" | enabled=True | off=False
-[13:48:50] ControlType.Text | id="" | name="Script" | enabled=True | off=False
-[13:48:50] ControlType.Text | id="" | name="9 statements for the 3 ticked objects · nothing has been run" | enabled=True | off=False
-[13:48:50] ControlType.Button | id="CopyScript" | name="Copy the script" | enabled=True | off=False
-[13:48:50] ControlType.Text | id="" | name="Copy" | enabled=True | off=False
-[13:48:50] ControlType.Document | id="ScriptText" | name="The script of the ticked objects" | enabled=True | off=False
-[13:48:50] ControlType.ScrollBar | id="VerticalScrollBar" | name="" | enabled=True | off=False
-[13:48:50] ControlType.Thumb | id="" | name="" | enabled=True | off=False
-[13:48:50] ControlType.Text | id="" | name="3 of 4 selected" | enabled=True | off=False
-[13:48:50] ControlType.Text | id="" | name="1 removal from the target starts unticked. Nothing has been run." | enabled=True | off=False
-[13:48:50] ControlType.Button | id="RunOnTarget" | name="Run on target" | enabled=True | off=False
-[13:48:50] ControlType.Text | id="" | name="Run on target…" | enabled=True | off=False
-[13:48:50] ControlType.Button | id="SaveScript" | name="Save script" | enabled=True | off=False
-[13:48:50] ControlType.Text | id="" | name="Save script" | enabled=True | off=False
-[13:48:50] ```
-[13:48:50] </details>
-[13:48:52] ## Phase D: definition pane headers against the pills
-[13:48:52] - window appeared: title "ICS COMPARE 3.0.11" 1000x696 at 500ms
-[13:48:56] - **PASS** D: the app starts for the header pass: title: ICS COMPARE 3.0.11
-[13:48:59] - at launch with the restored pair: pills = source "CompareB", target "CompareA"; pane headers = source "(localdb)\MSSQLLocalDB / CompareB", target "(localdb)\MSSQLLocalDB / CompareA"
-[13:48:59] - **PASS** D: the pane headers match the pills at launch with the restored pair: source pane says "(localdb)\MSSQLLocalDB / CompareB" for pill "CompareB"; target pane says "(localdb)\MSSQLLocalDB / CompareA" for pill "CompareA"
-[13:49:06] - after changing the source through the picker: pills = source "CompareA", target "CompareA"; pane headers = source "(localdb)\MSSQLLocalDB / CompareA", target "(localdb)\MSSQLLocalDB / CompareA"
-[13:49:06] - **PASS** D: the pane headers match the pills after changing the source through the picker: source pane says "(localdb)\MSSQLLocalDB / CompareA" for pill "CompareA"; target pane says "(localdb)\MSSQLLocalDB / CompareA" for pill "CompareA"
-[13:49:13] - after changing the target through the picker: pills = source "CompareA", target "CompareB"; pane headers = source "(localdb)\MSSQLLocalDB / CompareA", target "(localdb)\MSSQLLocalDB / CompareB"
-[13:49:13] - **PASS** D: the pane headers match the pills after changing the target through the picker: source pane says "(localdb)\MSSQLLocalDB / CompareA" for pill "CompareA"; target pane says "(localdb)\MSSQLLocalDB / CompareB" for pill "CompareB"
-[13:49:16] - compare dialog: seen=True, closed after 2.5 s
-[13:49:18] - after Compare: pills = source "CompareA", target "CompareB"; pane headers = source "runnervm97w80\LOCALDB#C78613F1 / CompareA", target "runnervm97w80\LOCALDB#C78613F1 / CompareB"
-[13:49:18] - **PASS** D: the pane headers match the pills after Compare: source pane says "runnervm97w80\LOCALDB#C78613F1 / CompareA" for pill "CompareA"; target pane says "runnervm97w80\LOCALDB#C78613F1 / CompareB" for pill "CompareB"
-[13:49:19] - after opening the Definitions tab: pills = source "CompareA", target "CompareB"; pane headers = source "runnervm97w80\LOCALDB#C78613F1 / CompareA", target "runnervm97w80\LOCALDB#C78613F1 / CompareB"
-[13:49:19] - **PASS** D: the pane headers match the pills after opening the Definitions tab: source pane says "runnervm97w80\LOCALDB#C78613F1 / CompareA" for pill "CompareA"; target pane says "runnervm97w80\LOCALDB#C78613F1 / CompareB" for pill "CompareB"
-[13:49:19] - shot D-headers-after-compare.png: 1000x696 colors=191 printwindow=True
-[13:49:19] inline image D-headers-after-compare.png 55257 bytes
-[13:49:22] ## Phase E: the launch status line and the refresh it promises
-[13:49:22] - E: settings written with Alpha as source and Beta as target: source=Data Source=(localdb)\MSSQLLocalDB;Initial Catalog=Alpha;Integrated Security=True ; target=Data Source=(localdb)\MSSQLLocalDB;Initial Catalog=Beta;Integrated Security=True
-[13:49:22] - window appeared: title "ICS COMPARE 3.0.11" 1000x696 at 500ms
-[13:49:26] - **PASS** E: the app starts: title: ICS COMPARE 3.0.11
-[13:49:29] - E: status line at launch: "Showing the comparison from 13:49. Nothing was read from either database. Press Compare to refresh it."
-[13:49:29] - **PASS** E: the launch status line says a previous comparison is shown and nothing was read: status: "Showing the comparison from 13:49. Nothing was read from either database. Press Compare to refresh it."
-[13:49:29] - shot E-launch-status.png: 1000x696 colors=205 printwindow=True
-[13:49:29] inline image E-launch-status.png 57017 bytes
-[13:49:29] - E: settings after launch, app still running: source=Data Source=(localdb)\MSSQLLocalDB;Initial Catalog=Alpha;Integrated Security=True ; target=Data Source=(localdb)\MSSQLLocalDB;Initial Catalog=Beta;Integrated Security=True
-[13:49:29] - **PASS** E source: pill is present: 
-[13:49:29] - **PASS** E source: popover opens: 
-[13:49:30] - **PASS** E source: popover has a close button: id="CloseSourcePopover" name="Close"
-[13:49:31] - **PASS** E source: database picker is present: 
-[13:49:31] - **PASS** E source: database list opens: 
-[13:49:34] - E source: database list text: Databases on this server | CompareA | CompareB | master | model | msdb | tempdb
-[13:49:34] - **PASS** E source: database list shows no exception: exception text: 
-[13:49:34] - shot E source-database-list.png: 280x225 colors=21 printwindow=True
-[13:49:34] inline image E source-database-list.png 4438 bytes
-[13:49:34] - **PASS** E source: database list shows CompareA: names: CompareA, CompareB, master, model, msdb, tempdb
-[13:49:35] - E source: clicked the row "CompareA" at 452,315
-[13:49:35] - **PASS** E source: a database row can be clicked: 
-[13:49:36] - **PASS** E source: the clicked row is selected: selected: CompareA
-[13:49:37] - **PASS** E source: the pill shows the chosen database: window texts: ICS | ICS COMPARE 3.0.11 | CompareA | (localdb)\MSSQLLocalDB · Windows login | ? | ? | CompareB | (localdb)\MSSQLLocalDB · Windows login | ? | ? | Compare | …
-[13:49:37] - **PASS** E target: pill is present: 
-[13:49:37] - **PASS** E target: popover opens: 
-[13:49:39] - **PASS** E target: popover has a close button: id="CloseTargetPopover" name="Close"
-[13:49:39] - **PASS** E target: database picker is present: 
-[13:49:39] - **PASS** E target: database list opens: 
-[13:49:43] - E target: database list text: Databases on this server | CompareA | CompareB | master | model | msdb | tempdb
-[13:49:43] - **PASS** E target: database list shows no exception: exception text: 
-[13:49:43] - shot E target-database-list.png: 280x225 colors=24 printwindow=True
-[13:49:43] inline image E target-database-list.png 4445 bytes
-[13:49:43] - **PASS** E target: database list shows CompareB: names: CompareA, CompareB, master, model, msdb, tempdb
-[13:49:43] - E target: clicked the row "CompareB" at 752,345
-[13:49:43] - **PASS** E target: a database row can be clicked: 
-[13:49:44] - **PASS** E target: the clicked row is selected: selected: CompareB
-[13:49:46] - **PASS** E target: the pill shows the chosen database: window texts: ICS | ICS COMPARE 3.0.11 | CompareA | (localdb)\MSSQLLocalDB · Windows login | ? | ? | CompareB | (localdb)\MSSQLLocalDB · Windows login | ? | ? | Compare | …
-[13:49:48] - compare dialog: seen=True, closed after 2.5 s
-[13:49:50] - E: status line after Compare: "Compared 4 objects · 2.3 s"
-[13:49:50] - **PASS** E: Compare replaces the stale line with a real result: status: "Compared 4 objects · 2.3 s"
-[13:49:50] - **PASS** E: the stale-comparison line is gone after Compare: 
-[13:49:52] - E: pane headers after Compare: runnervm97w80\LOCALDB#C78613F1 / CompareA | runnervm97w80\LOCALDB#C78613F1 / CompareB
-[13:49:52] - **PASS** E: both pane headers name a database after Compare: runnervm97w80\LOCALDB#C78613F1 / CompareA | runnervm97w80\LOCALDB#C78613F1 / CompareB
-[13:49:52] - shot E-after-refresh.png: 1000x696 colors=179 printwindow=True
-[13:49:52] inline image E-after-refresh.png 55272 bytes
-[13:49:56] - E: settings after a clean close: source=Data Source=(localdb)\\MSSQLLocalDB;Initial Catalog=CompareA;Integrated Security=True;Connect Timeout=15;Trust Server Certificate=True;Application Name="ICS COMPARE" ; target=Data Source=(localdb)\\MSSQLLocalDB;Initial Catalog=CompareB;Integrated Security=True;Connect Timeout=15;Trust Server Certificate=True;Application Name="ICS COMPARE"
-[13:49:57] ## Phase G: migration from the old settings folder
-[13:49:57] - G: seeded the old folder with settings.ini and projects.json (projects sha DF8DE77E9E3F)
-[13:49:57] - window appeared: title "ICS COMPARE 3.0.11" 1000x696 at 400ms
-[13:50:01] - **PASS** G: the renamed build starts: title: ICS COMPARE 3.0.11
-[13:50:04] - **PASS** G: the migrated settings carry the pair into the new build: ICS | ICS COMPARE 3.0.11 | CompareA | (localdb)MSSQLLocalDB · Windows login | ? | ? | CompareB | (localdb)MSSQLLocalDB · Windows login
-[13:50:04] - **PASS** G: the new settings folder exists: C:\Users\runneradmin\AppData\Roaming\ICS COMPARE
-[13:50:04] - **PASS** G: settings.ini was migrated: 
-[13:50:04] - **PASS** G: projects.json was migrated: 
+[14:22:59] ```
+[14:22:59] </details>
+[14:23:23] #### buttons: main window
+[14:23:23] | label | id | type | left | right | w | h | enabled | outside/overlap | click result |
+[14:23:23] | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+[14:23:23] | Source database | SourcePill | Button | 207 | 452 | 245 | 45 | True | False | opened a window:  |
+[14:23:23] | Target database | TargetPill | Button | 506 | 751 | 245 | 45 | True | False | opened a window:  |
+[14:23:23] | Swap source and target | SwapSides | Button | 462 | 496 | 34 | 45 | True | False | clicked, nothing appeared |
+[14:23:23] | Compare | Compare | Button | 765 | 861 | 96 | 45 | True | False | clicked, nothing appeared |
+[14:23:23] | Switch between the light and dark theme | ToggleTheme | Button | 875 | 926 | 51 | 29 | True | False | clicked, nothing appeared |
+[14:23:23] | More: recent pairs, snapshots, history | MoreMenu | Button | 934 | 976 | 42 | 29 | True | False | opened a window:  |
+[14:23:23] | Definitions | DefinitionsTab | RadioButton | 35 | 112 | 77 | 21 | True | False | clicked, nothing appeared |
+[14:23:23] | Script | ScriptTab | RadioButton | 114 | 163 | 49 | 21 | True | False | clicked, nothing appeared |
+[14:23:23] | Run on target | RunOnTarget | Button | 754 | 873 | 119 | 33 | True | False | clicked, nothing appeared |
+[14:23:23] | Save script | SaveScript | Button | 883 | 976 | 93 | 33 | True | False | opened a window: Save sync script |
+[14:23:23] - **PASS** every header control in main window has a label and sits inside the window: 
+[14:23:23] - **PASS** every control in main window has an accessible name: 
+[14:23:23] - closed a stray window: Apply to target — ICS COMPARE
+[14:23:25] #### buttons: source popover
+[14:23:25] | label | id | type | left | right | w | h | enabled | outside/overlap | click result |
+[14:23:25] | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+[14:23:25] | Close | CloseSourcePopover | Button | 569 | 590 | 21 | 14 | True | False |  |
+[14:23:25] | Windows login |  | RadioButton | 302 | 366 | 64 | 14 | True | False |  |
+[14:23:25] | SQL Server login |  | RadioButton | 380 | 451 | 71 | 14 | True | False |  |
+[14:23:25] | Pick a database | SourceDatabasePicker | Button | 302 | 590 | 288 | 23 | True | False |  |
+[14:23:25] | Done | SourceConnectionDone | Button | 516 | 590 | 74 | 25 | True | False |  |
+[14:23:25] - **PASS** every header control in source popover has a label and sits inside the window: 
+[14:23:25] - **PASS** every control in source popover has an accessible name: 
+[14:23:28] #### buttons: database picker
+[14:23:28] | label | id | type | left | right | w | h | enabled | outside/overlap | click result |
+[14:23:28] | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+[14:23:28] - **PASS** every header control in database picker has a label and sits inside the window: 
+[14:23:28] - **PASS** every control in database picker has an accessible name: 
+[14:23:28] - shot B-database-picker.png: 280x225 colors=26 printwindow=True
+[14:23:28] inline image B-database-picker.png 4661 bytes
+[14:23:30] #### buttons: menu
+[14:23:30] | label | id | type | left | right | w | h | enabled | outside/overlap | click result |
+[14:23:30] | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+[14:23:30] | CompareB  ?  CompareA | RecentPair | Button | 751 | 1007 | 256 | 27 | True | False |  |
+[14:23:30] | Snapshots | Snapshots | Button | 751 | 1007 | 256 | 28 | True | False |  |
+[14:23:30] | History | History | Button | 751 | 1007 | 256 | 28 | True | False |  |
+[14:23:30] | About ICS COMPARE | About | Button | 751 | 1007 | 256 | 28 | True | False |  |
+[14:23:30] - **PASS** every header control in menu has a label and sits inside the window: 
+[14:23:30] - **PASS** every control in menu has an accessible name: 
+[14:23:30] - shot B-menu.png: 290x183 colors=12 printwindow=True
+[14:23:30] inline image B-menu.png 3985 bytes
+[14:23:31] - shot anim-popover-f0.png: 420x288 colors=27 printwindow=True
+[14:23:31] inline image anim-popover-f0.png 9886 bytes
+[14:23:31] - shot anim-popover-f0.png: 291x26 colors=16 printwindow=True
+[14:23:31] inline image anim-popover-f0.png 1783 bytes
+[14:23:31] - shot anim-popover-f1.png: 420x288 colors=27 printwindow=True
+[14:23:31] inline image anim-popover-f1.png 10309 bytes
+[14:23:31] - shot anim-popover-f1.png: 291x26 colors=16 printwindow=True
+[14:23:31] inline image anim-popover-f1.png 1783 bytes
+[14:23:31] - shot anim-popover-f2.png: 420x288 colors=27 printwindow=True
+[14:23:31] inline image anim-popover-f2.png 10309 bytes
+[14:23:31] - shot anim-popover-f2.png: 291x26 colors=16 printwindow=True
+[14:23:31] inline image anim-popover-f2.png 1783 bytes
+[14:23:31] - shot anim-popover-f3.png: 420x288 colors=27 printwindow=True
+[14:23:31] inline image anim-popover-f3.png 10309 bytes
+[14:23:31] - shot anim-popover-f3.png: 291x26 colors=16 printwindow=True
+[14:23:31] inline image anim-popover-f3.png 1783 bytes
+[14:23:32] - shot anim-popover-f4.png: 420x288 colors=27 printwindow=True
+[14:23:32] inline image anim-popover-f4.png 10309 bytes
+[14:23:32] - shot anim-popover-f4.png: 291x26 colors=16 printwindow=True
+[14:23:32] inline image anim-popover-f4.png 1783 bytes
+[14:23:36] - **PASS** theme switch is present: 
+[14:23:36] - shot anim-theme-f0.png: 1000x696 colors=123 printwindow=True
+[14:23:36] inline image anim-theme-f0.png 48183 bytes
+[14:23:37] - shot anim-theme-f1.png: 1000x696 colors=146 printwindow=True
+[14:23:37] inline image anim-theme-f1.png 53041 bytes
+[14:23:37] - shot anim-theme-f2.png: 1000x696 colors=146 printwindow=True
+[14:23:37] inline image anim-theme-f2.png 53041 bytes
+[14:23:37] - shot anim-theme-f3.png: 1000x696 colors=146 printwindow=True
+[14:23:37] inline image anim-theme-f3.png 53041 bytes
+[14:23:38] - shot anim-theme-f4.png: 1000x696 colors=146 printwindow=True
+[14:23:38] inline image anim-theme-f4.png 53041 bytes
+[14:23:39] - shot B-theme-dark.png: 1000x696 colors=146 printwindow=True
+[14:23:39] inline image B-theme-dark.png 53041 bytes
+[14:23:41] - shot B-theme-back.png: 1000x696 colors=122 printwindow=True
+[14:23:41] ## Stability
+[14:24:08] - **PASS** the window answers a UIA call after the hammer: responsive=True in 1ms
+[14:24:08] - **PASS** no exception text on the window after the hammer: found: 
+[14:24:08] - **PASS** the process is still running: exited=False
+[14:24:08] - **PASS** no new crash in the event log: before 0 after 0
+[14:24:08] - shot B-after-hammer.png: 1000x696 colors=124 printwindow=True
+[14:24:08] inline image B-after-hammer.png 48443 bytes
+[14:24:08] <details><summary>tree: B: main window after hammer (73)</summary>
+[14:24:08] ```
+[14:24:08] ControlType.Window | id="" | name="" | enabled=True | off=False
+[14:24:08] ControlType.ToolTip | id="" | name="Drag to give the list or the lower pane more room" | enabled=True | off=False
+[14:24:08] ControlType.Text | id="" | name="Drag to give the list or the lower pane more room" | enabled=True | off=False
+[14:24:08] ControlType.Text | id="" | name="ICS" | enabled=True | off=False
+[14:24:08] ControlType.Text | id="" | name="ICS COMPARE 3.0.12" | enabled=True | off=False
+[14:24:08] ControlType.Button | id="SourcePill" | name="Source database" | enabled=True | off=False
+[14:24:08] ControlType.Text | id="" | name="CompareB" | enabled=True | off=False
+[14:24:08] ControlType.Text | id="" | name="(localdb)\MSSQLLocalDB · Windows login" | enabled=True | off=False
+[14:24:08] ControlType.Text | id="" | name="?" | enabled=True | off=False
+[14:24:08] ControlType.Text | id="" | name="?" | enabled=True | off=False
+[14:24:08] ControlType.Button | id="TargetPill" | name="Target database" | enabled=True | off=False
+[14:24:08] ControlType.Text | id="" | name="CompareA" | enabled=True | off=False
+[14:24:08] ControlType.Text | id="" | name="(localdb)\MSSQLLocalDB · Windows login" | enabled=True | off=False
+[14:24:08] ControlType.Text | id="" | name="?" | enabled=True | off=False
+[14:24:08] ControlType.Button | id="SwapSides" | name="Swap source and target" | enabled=True | off=False
+[14:24:08] ControlType.Text | id="" | name="?" | enabled=True | off=False
+[14:24:08] ControlType.Button | id="Compare" | name="Compare" | enabled=True | off=False
+[14:24:08] ControlType.Text | id="" | name="Compare" | enabled=True | off=False
+[14:24:08] ControlType.Button | id="ToggleTheme" | name="Switch between the light and dark theme" | enabled=True | off=False
+[14:24:08] ControlType.Button | id="MoreMenu" | name="More: recent pairs, snapshots, history" | enabled=True | off=False
+[14:24:08] ControlType.Text | id="" | name="…" | enabled=True | off=False
+[14:24:08] ControlType.Edit | id="ObjectSearchBox" | name="" | enabled=True | off=False
+[14:24:08] ControlType.Text | id="" | name="Search by name or type" | enabled=True | off=False
+[14:24:08] ControlType.Text | id="" | name="Compared 4 objects · 0.4 s" | enabled=True | off=False
+[14:24:08] ControlType.Text | id="" | name="TYPE" | enabled=True | off=False
+[14:24:08] ControlType.Text | id="" | name="NAME" | enabled=True | off=False
+[14:24:08] ControlType.Text | id="" | name="CHANGE" | enabled=True | off=False
+[14:24:08] ControlType.Text | id="" | name="WHAT" | enabled=True | off=False
+[14:24:08] ControlType.List | id="" | name="" | enabled=True | off=False
+[14:24:08] ControlType.Group | id="" | name="Different" | enabled=True | off=False
+[14:24:08] ControlType.ListItem | id="" | name="dbo.Customers, Update (Table)" | enabled=True | off=False
+[14:24:08] ControlType.CheckBox | id="TickObject" | name="dbo.Customers" | enabled=True | off=False
+[14:24:08] ControlType.Text | id="" | name="Table" | enabled=True | off=False
+[14:24:08] ControlType.Text | id="" | name="dbo.Customers" | enabled=True | off=False
+[14:24:08] ControlType.Text | id="" | name="Update" | enabled=True | off=False
+[14:24:08] ControlType.Text | id="" | name="3 columns · 2 indexs" | enabled=True | off=False
+[14:24:08] ControlType.ListItem | id="" | name="dbo.Orders, Update (Table)" | enabled=True | off=False
+[14:24:08] ControlType.CheckBox | id="TickObject" | name="dbo.Orders" | enabled=True | off=False
+[14:24:08] ControlType.Text | id="" | name="Table" | enabled=True | off=False
+[14:24:08] ControlType.Text | id="" | name="dbo.Orders" | enabled=True | off=False
+[14:24:08] ControlType.Text | id="" | name="Update" | enabled=True | off=False
+[14:24:08] ControlType.Text | id="" | name="1 column · 2 indexs" | enabled=True | off=False
+[14:24:08] ControlType.Group | id="" | name="Only in source" | enabled=True | off=False
+[14:24:08] ControlType.ListItem | id="" | name="dbo.NewTable, Add (Table)" | enabled=True | off=False
+[14:24:08] ControlType.CheckBox | id="TickObject" | name="dbo.NewTable" | enabled=True | off=False
+[14:24:08] ControlType.Text | id="" | name="Table" | enabled=True | off=False
+[14:24:08] ControlType.Text | id="" | name="dbo.NewTable" | enabled=True | off=False
+[14:24:08] ControlType.Text | id="" | name="Add" | enabled=True | off=False
+[14:24:08] ControlType.Text | id="" | name="created on the target" | enabled=True | off=False
+[14:24:08] ControlType.Group | id="" | name="Only in target" | enabled=True | off=False
+[14:24:08] ControlType.ListItem | id="" | name="dbo.OldTable, Remove (Table)" | enabled=True | off=False
+[14:24:08] ControlType.CheckBox | id="TickObject" | name="dbo.OldTable" | enabled=True | off=False
+[14:24:08] ControlType.Text | id="" | name="Table" | enabled=True | off=False
+[14:24:08] ControlType.Text | id="" | name="dbo.OldTable" | enabled=True | off=False
+[14:24:08] ControlType.Text | id="" | name="Remove" | enabled=True | off=False
+[14:24:08] ControlType.Text | id="" | name="dropped from the target" | enabled=True | off=False
+[14:24:08] ControlType.Thumb | id="" | name="" | enabled=True | off=False
+[14:24:08] ControlType.RadioButton | id="DefinitionsTab" | name="Definitions" | enabled=True | off=False
+[14:24:08] ControlType.Text | id="" | name="Definitions" | enabled=True | off=False
+[14:24:08] ControlType.RadioButton | id="ScriptTab" | name="Script" | enabled=True | off=False
+[14:24:08] ControlType.Text | id="" | name="Script" | enabled=True | off=False
+[14:24:08] ControlType.Text | id="" | name="9 statements for the 3 ticked objects · nothing has been run" | enabled=True | off=False
+[14:24:08] ControlType.Button | id="CopyScript" | name="Copy the script" | enabled=True | off=False
+[14:24:08] ControlType.Text | id="" | name="Copy" | enabled=True | off=False
+[14:24:08] ControlType.Document | id="ScriptText" | name="The script of the ticked objects" | enabled=True | off=False
+[14:24:08] ControlType.ScrollBar | id="VerticalScrollBar" | name="" | enabled=True | off=False
+[14:24:08] ControlType.Thumb | id="" | name="" | enabled=True | off=False
+[14:24:08] ControlType.Text | id="" | name="3 of 4 selected" | enabled=True | off=False
+[14:24:09] ControlType.Text | id="" | name="1 removal from the target starts unticked. Nothing has been run." | enabled=True | off=False
+[14:24:09] ControlType.Button | id="RunOnTarget" | name="Run on target" | enabled=True | off=False
+[14:24:09] ControlType.Text | id="" | name="Run on target…" | enabled=True | off=False
+[14:24:09] ControlType.Button | id="SaveScript" | name="Save script" | enabled=True | off=False
+[14:24:09] ControlType.Text | id="" | name="Save script" | enabled=True | off=False
+[14:24:09] ```
+[14:24:09] </details>
+[14:24:11] ## Phase D: definition pane headers against the pills
+[14:24:11] - window appeared: title "ICS COMPARE 3.0.12" 1000x696 at 500ms
+[14:24:15] - **PASS** D: the app starts for the header pass: title: ICS COMPARE 3.0.12
+[14:24:18] - at launch with the restored pair: pills = source "CompareB", target "CompareA"; pane headers = source "(localdb)\MSSQLLocalDB / CompareB", target "(localdb)\MSSQLLocalDB / CompareA"
+[14:24:18] - **PASS** D: the pane headers match the pills at launch with the restored pair: source pane says "(localdb)\MSSQLLocalDB / CompareB" for pill "CompareB"; target pane says "(localdb)\MSSQLLocalDB / CompareA" for pill "CompareA"
+[14:24:25] - after changing the source through the picker: pills = source "CompareA", target "CompareA"; pane headers = source "(localdb)\MSSQLLocalDB / CompareA", target "(localdb)\MSSQLLocalDB / CompareA"
+[14:24:25] - **PASS** D: the pane headers match the pills after changing the source through the picker: source pane says "(localdb)\MSSQLLocalDB / CompareA" for pill "CompareA"; target pane says "(localdb)\MSSQLLocalDB / CompareA" for pill "CompareA"
+[14:24:32] - after changing the target through the picker: pills = source "CompareA", target "CompareB"; pane headers = source "(localdb)\MSSQLLocalDB / CompareA", target "(localdb)\MSSQLLocalDB / CompareB"
+[14:24:32] - **PASS** D: the pane headers match the pills after changing the target through the picker: source pane says "(localdb)\MSSQLLocalDB / CompareA" for pill "CompareA"; target pane says "(localdb)\MSSQLLocalDB / CompareB" for pill "CompareB"
+[14:24:34] - compare dialog: seen=True, closed after 2.4 s
+[14:24:36] - after Compare: pills = source "CompareA", target "CompareB"; pane headers = source "runnervm97w80\LOCALDB#05064A34 / CompareA", target "runnervm97w80\LOCALDB#05064A34 / CompareB"
+[14:24:36] - **PASS** D: the pane headers match the pills after Compare: source pane says "runnervm97w80\LOCALDB#05064A34 / CompareA" for pill "CompareA"; target pane says "runnervm97w80\LOCALDB#05064A34 / CompareB" for pill "CompareB"
+[14:24:38] - after opening the Definitions tab: pills = source "CompareA", target "CompareB"; pane headers = source "runnervm97w80\LOCALDB#05064A34 / CompareA", target "runnervm97w80\LOCALDB#05064A34 / CompareB"
+[14:24:38] - **PASS** D: the pane headers match the pills after opening the Definitions tab: source pane says "runnervm97w80\LOCALDB#05064A34 / CompareA" for pill "CompareA"; target pane says "runnervm97w80\LOCALDB#05064A34 / CompareB" for pill "CompareB"
+[14:24:38] - shot D-headers-after-compare.png: 1000x696 colors=200 printwindow=True
+[14:24:38] inline image D-headers-after-compare.png 56154 bytes
+[14:24:40] ## Phase E: the launch status line and the refresh it promises
+[14:24:40] - E: settings written with Alpha as source and Beta as target: source=Data Source=(localdb)\MSSQLLocalDB;Initial Catalog=Alpha;Integrated Security=True ; target=Data Source=(localdb)\MSSQLLocalDB;Initial Catalog=Beta;Integrated Security=True
+[14:24:41] - window appeared: title "ICS COMPARE 3.0.12" 1000x696 at 500ms
+[14:24:45] - **PASS** E: the app starts: title: ICS COMPARE 3.0.12
+[14:24:48] - E: status line at launch: "Showing the comparison from 14:24. Nothing was read from either database. Press Compare to refresh it."
+[14:24:48] - **PASS** E: the launch status line says a previous comparison is shown and nothing was read: status: "Showing the comparison from 14:24. Nothing was read from either database. Press Compare to refresh it."
+[14:24:48] - shot E-launch-status.png: 1000x696 colors=217 printwindow=True
+[14:24:48] inline image E-launch-status.png 58455 bytes
+[14:24:48] - E: settings after launch, app still running: source=Data Source=(localdb)\MSSQLLocalDB;Initial Catalog=Alpha;Integrated Security=True ; target=Data Source=(localdb)\MSSQLLocalDB;Initial Catalog=Beta;Integrated Security=True
+[14:24:48] - **PASS** E source: pill is present: 
+[14:24:48] - **PASS** E source: popover opens: 
+[14:24:49] - **PASS** E source: popover has a close button: id="CloseSourcePopover" name="Close"
+[14:24:50] - **PASS** E source: database picker is present: 
+[14:24:50] - **PASS** E source: database list opens: 
+[14:24:53] - E source: database list text: Databases on this server | CompareA | CompareB | master | model | msdb | tempdb
+[14:24:53] - **PASS** E source: database list shows no exception: exception text: 
+[14:24:53] - shot E source-database-list.png: 280x225 colors=21 printwindow=True
+[14:24:53] inline image E source-database-list.png 4438 bytes
+[14:24:53] - **PASS** E source: database list shows CompareA: names: CompareA, CompareB, master, model, msdb, tempdb
+[14:24:53] - E source: clicked the row "CompareA" at 454,315
+[14:24:53] - **PASS** E source: a database row can be clicked: 
+[14:24:55] - **PASS** E source: the clicked row is selected: selected: CompareA
+[14:24:56] - **PASS** E source: the pill shows the chosen database: window texts: ICS | ICS COMPARE 3.0.12 | CompareA | (localdb)\MSSQLLocalDB · Windows login | ? | ? | CompareB | (localdb)\MSSQLLocalDB · Windows login | ? | ? | Compare | …
+[14:24:56] - **PASS** E target: pill is present: 
+[14:24:56] - **PASS** E target: popover opens: 
+[14:24:57] - **PASS** E target: popover has a close button: id="CloseTargetPopover" name="Close"
+[14:24:58] - **PASS** E target: database picker is present: 
+[14:24:58] - **PASS** E target: database list opens: 
+[14:25:01] - E target: database list text: Databases on this server | CompareA | CompareB | master | model | msdb | tempdb
+[14:25:01] - **PASS** E target: database list shows no exception: exception text: 
+[14:25:01] - shot E target-database-list.png: 280x225 colors=24 printwindow=True
+[14:25:01] inline image E target-database-list.png 4445 bytes
+[14:25:01] - **PASS** E target: database list shows CompareB: names: CompareA, CompareB, master, model, msdb, tempdb
+[14:25:02] - E target: clicked the row "CompareB" at 753,345
+[14:25:02] - **PASS** E target: a database row can be clicked: 
+[14:25:03] - **PASS** E target: the clicked row is selected: selected: CompareB
+[14:25:04] - **PASS** E target: the pill shows the chosen database: window texts: ICS | ICS COMPARE 3.0.12 | CompareA | (localdb)\MSSQLLocalDB · Windows login | ? | ? | CompareB | (localdb)\MSSQLLocalDB · Windows login | ? | ? | Compare | …
+[14:25:07] - compare dialog: seen=True, closed after 2.6 s
+[14:25:09] - E: status line after Compare: "Compared 4 objects · 2.3 s"
+[14:25:09] - **PASS** E: Compare replaces the stale line with a real result: status: "Compared 4 objects · 2.3 s"
+[14:25:09] - **PASS** E: the stale-comparison line is gone after Compare: 
+[14:25:10] - E: pane headers after Compare: runnervm97w80\LOCALDB#05064A34 / CompareA | runnervm97w80\LOCALDB#05064A34 / CompareB
+[14:25:10] - **PASS** E: both pane headers name a database after Compare: runnervm97w80\LOCALDB#05064A34 / CompareA | runnervm97w80\LOCALDB#05064A34 / CompareB
+[14:25:11] - shot E-after-refresh.png: 1000x696 colors=185 printwindow=True
+[14:25:11] inline image E-after-refresh.png 56658 bytes
+[14:25:16] - E: settings after a clean close: source=Data Source=(localdb)\\MSSQLLocalDB;Initial Catalog=CompareA;Integrated Security=True;Connect Timeout=15;Trust Server Certificate=True;Application Name="ICS COMPARE" ; target=Data Source=(localdb)\\MSSQLLocalDB;Initial Catalog=CompareB;Integrated Security=True;Connect Timeout=15;Trust Server Certificate=True;Application Name="ICS COMPARE"
+[14:25:16] ## Phase G: migration from the old settings folder
+[14:25:17] - G: seeded the old folder with settings.ini and projects.json (projects sha DF8DE77E9E3F)
+[14:25:17] - window appeared: title "ICS COMPARE 3.0.12" 1000x696 at 500ms
+[14:25:21] - **PASS** G: the renamed build starts: title: ICS COMPARE 3.0.12
+[14:25:24] - **PASS** G: the migrated settings carry the pair into the new build: ICS | ICS COMPARE 3.0.12 | CompareA | (localdb)MSSQLLocalDB · Windows login | ? | ? | CompareB | (localdb)MSSQLLocalDB · Windows login
+[14:25:24] - **PASS** G: the new settings folder exists: C:\Users\runneradmin\AppData\Roaming\ICS COMPARE
+[14:25:24] - **PASS** G: settings.ini was migrated: 
+[14:25:24] - **PASS** G: projects.json was migrated: 
