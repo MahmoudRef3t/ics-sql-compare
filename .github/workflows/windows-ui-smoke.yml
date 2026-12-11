@@ -25,12 +25,12 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           New-Item -ItemType Directory -Force -Path app, assets | Out-Null
-          $zip = Get-ChildItem -Path . -Filter '*3.0.9-exe*.zip' -File | Select-Object -First 1
+          $zip = Get-ChildItem -Path . -Filter '*3.0.10-exe*.zip' -File | Select-Object -First 1
           if ($zip) {
-            $expected = '6D60D8F08AA3BAB77360AE65509D5DE6C93F3FC4DDF8D614A5F8BAF401AE32DC'
+            $expected = '1DEC0DBB6F05B75BC08A25CA79C9B0F8F1FCF24C665FB5421924D3A97A4CC428'
             Write-Host ('build under test: ' + $zip.Name + ' (committed to the branch)')
           } else {
-            Write-Host 'the 3.0.9 zip is not in the branch, falling back to the published 3.0.1 asset'
+            Write-Host 'the 3.0.10 zip is not in the branch, falling back to the published 3.0.1 asset'
             gh release download v3.0.1 --repo MahmoudRef3t/ics-sql-compare --pattern 'ics-sql-compare-3.0.1-exe.zip' --dir assets
             $zip = Get-Item 'assets/ics-sql-compare-3.0.1-exe.zip'
             $expected = '23EBEB314BE62F6AAE77792238C6E925681AEA266DB6BE5EFD993FF7AC670D1F'
@@ -81,7 +81,7 @@ jobs:
           UISMOKE_SERVER: '(localdb)\MSSQLLocalDB'
           UISMOKE_DB_A: 'CompareA'
           UISMOKE_DB_B: 'CompareB'
-          PRODUCT_VERSION: '3.0.9'
+          PRODUCT_VERSION: '3.0.10'
         run: |
           # Full UI matrix for an ICS SQL COMPARE build on a real Windows runner.
           # Phase A: set both sides the way a person would (popovers + database picker), then Compare.
@@ -1378,45 +1378,49 @@ jobs:
                       $pill = Find-Id $main $pillId
                       if (-not $pill) { $counts += -1; Sum ('- J ' + $side + ' attempt ' + $i + ': the pill was not found'); continue }
                       $before = Visible-Windows
-                      $sw = [System.Diagnostics.Stopwatch]::StartNew()
-                      Invoke-El $pill | Out-Null
                       $pop = [IntPtr]::Zero
-                      $deadline = (Get-Date).AddSeconds(15)
-                      while ((Get-Date) -lt $deadline) { Start-Sleep -Milliseconds 200; $pop = New-Window $before; if ($pop -ne [IntPtr]::Zero) { break } }
-                      if ($pop -eq [IntPtr]::Zero) { $counts += -2; Sum ('- J ' + $side + ' attempt ' + $i + ': the popover did not open'); continue }
-                      Start-Sleep -Milliseconds 800
-                      $picker = Find-Id $pop $pickerId
-                      if (-not $picker) { $counts += -3; Sum ('- J ' + $side + ' attempt ' + $i + ': the picker button was not found'); [W]::Close($pop); Start-Sleep -Milliseconds 500; continue }
-                      $before2 = Visible-Windows
-                      Invoke-El $picker | Out-Null
-                      $list = [IntPtr]::Zero
-                      $deadline = (Get-Date).AddSeconds(25)
-                      while ((Get-Date) -lt $deadline) { Start-Sleep -Milliseconds 200; $list = New-Window $before2; if ($list -ne [IntPtr]::Zero) { break } }
-                      if ($list -eq [IntPtr]::Zero) { $counts += -4; Sum ('- J ' + $side + ' attempt ' + $i + ': the list window did not open'); [W]::Close($pop); continue }
-                      $t0 = $sw.ElapsedMilliseconds
-                      $fill = -1; $n = 0
-                      $deadline = (Get-Date).AddSeconds(12)
-                      while ((Get-Date) -lt $deadline) {
-                          $items = Find-Type $list ([System.Windows.Automation.ControlType]::ListItem)
-                          $n = 0; if ($items) { $n = $items.Count }
-                          if ($n -gt 0) { $fill = $sw.ElapsedMilliseconds - $t0; break }
-                          Start-Sleep -Milliseconds 250
+                      $sw = [System.Diagnostics.Stopwatch]::StartNew()
+                      try {
+                          Invoke-El $pill | Out-Null
+                          $deadline = (Get-Date).AddSeconds(10)
+                          while ((Get-Date) -lt $deadline) { Start-Sleep -Milliseconds 150; $pop = New-Window $before; if ($pop -ne [IntPtr]::Zero) { break } }
+                          if ($pop -eq [IntPtr]::Zero) { $counts += -2; Sum ('- J ' + $side + ' attempt ' + $i + ': the popover did not open'); continue }
+                          Start-Sleep -Milliseconds 700
+                          $picker = Find-Id $pop $pickerId
+                          if (-not $picker) { $counts += -3; Sum ('- J ' + $side + ' attempt ' + $i + ': the picker button was not found'); continue }
+                          $before2 = Visible-Windows
+                          Invoke-El $picker | Out-Null
+                          $list = [IntPtr]::Zero
+                          $deadline = (Get-Date).AddSeconds(15)
+                          while ((Get-Date) -lt $deadline) { Start-Sleep -Milliseconds 150; $list = New-Window $before2; if ($list -ne [IntPtr]::Zero) { break } }
+                          if ($list -eq [IntPtr]::Zero) { $counts += -4; Sum ('- J ' + $side + ' attempt ' + $i + ': the list window did not open'); continue }
+                          $t0 = $sw.ElapsedMilliseconds
+                          $fill = -1; $n = 0
+                          $deadline = (Get-Date).AddSeconds(12)
+                          while ((Get-Date) -lt $deadline) {
+                              $items = Find-Type $list ([System.Windows.Automation.ControlType]::ListItem)
+                              $n = 0; if ($items) { $n = $items.Count }
+                              if ($n -gt 0) { $fill = $sw.ElapsedMilliseconds - $t0; break }
+                              Start-Sleep -Milliseconds 250
+                          }
+                          $counts += $n
+                          Sum ('- J ' + $side + ' attempt ' + $i + ': ' + $n + ' items, filled ' + $fill + 'ms after the list opened, ' + $sw.ElapsedMilliseconds + 'ms from the click')
+                          if ($n -eq 0) {
+                              Shot $list ('J-' + $side + '-empty-' + $i + '.png') $true
+                              $dump = @()
+                              foreach ($el in (All-Of $list)) { try { $c = $el.Current; $dump += ($c.ControlType.ProgrammaticName.Replace('ControlType.', '') + ' id="' + $c.AutomationId + '" name="' + $c.Name + '"') } catch { } }
+                              Sum ('- J ' + $side + ' attempt ' + $i + ' UIA tree of the list: ' + (($dump | Select-Object -First 25) -join ' ; '))
+                              Shot $main ('J-' + $side + '-empty-main-' + $i + '.png') $true
+                              $errJ = Exception-Text $list
+                              Sum ('- J ' + $side + ' attempt ' + $i + ' exception text in the list: ' + $errJ)
+                          }
+                      } finally {
+                          foreach ($h in (Visible-Windows | Where-Object { $before -notcontains $_ })) { [W]::Close($h); Start-Sleep -Milliseconds 200 }
+                          if ($pop -ne [IntPtr]::Zero -and [W]::IsWindowVisible($pop)) { [W]::Close($pop) }
+                          Start-Sleep -Milliseconds 500
+                          $left = @(Visible-Windows | Where-Object { $before -notcontains $_ })
+                          if ($left.Count -gt 0) { Sum ('- J ' + $side + ' attempt ' + $i + ': ' + $left.Count + ' window(s) still open after the cleanup') }
                       }
-                      $counts += $n
-                      Sum ('- J ' + $side + ' attempt ' + $i + ': ' + $n + ' items, filled ' + $fill + 'ms after the list opened, ' + $sw.ElapsedMilliseconds + 'ms from the click')
-                      if ($n -eq 0) {
-                          Shot $list ('J-' + $side + '-empty-' + $i + '.png') $true
-                          $dump = @()
-                          foreach ($el in (All-Of $list)) { try { $c = $el.Current; $dump += ($c.ControlType.ProgrammaticName.Replace('ControlType.', '') + ' id="' + $c.AutomationId + '" name="' + $c.Name + '"') } catch { } }
-                          Sum ('- J ' + $side + ' attempt ' + $i + ' UIA tree of the list: ' + (($dump | Select-Object -First 25) -join ' ; '))
-                          Shot $main ('J-' + $side + '-empty-main-' + $i + '.png') $true
-                          $errJ = Exception-Text $list
-                          Sum ('- J ' + $side + ' attempt ' + $i + ' exception text in the list: ' + $errJ)
-                      }
-                      [W]::Close($list)
-                      Start-Sleep -Milliseconds 400
-                      [W]::Close($pop)
-                      Start-Sleep -Milliseconds 600
                   }
                   $bad = @($counts | Where-Object { $_ -le 0 })
                   Check ('J: the ' + $side + ' picker lists databases on all five attempts') ($bad.Count -eq 0) ('item counts: ' + ($counts -join ', '))
