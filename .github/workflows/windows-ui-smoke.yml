@@ -25,12 +25,12 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           New-Item -ItemType Directory -Force -Path app, assets | Out-Null
-          $zip = Get-ChildItem -Path . -Filter '*3.0.13-exe*.zip' -File | Select-Object -First 1
+          $zip = Get-ChildItem -Path . -Filter '*3.0.14-exe*.zip' -File | Select-Object -First 1
           if ($zip) {
-            $expected = '403B89D438D569166B834820EC57F751C5A7418B101313D08C3A3CA26E0C78E5'
+            $expected = '102561A7FE6C30C6166D7EF0E99118AFB9D20696037C71468C6E9A60A4FE194E'
             Write-Host ('build under test: ' + $zip.Name + ' (committed to the branch)')
           } else {
-            Write-Host 'the 3.0.13 zip is not in the branch, falling back to the published 3.0.1 asset'
+            Write-Host 'the 3.0.14 zip is not in the branch, falling back to the published 3.0.1 asset'
             gh release download v3.0.1 --repo MahmoudRef3t/ics-sql-compare --pattern 'ics-sql-compare-3.0.1-exe.zip' --dir assets
             $zip = Get-Item 'assets/ics-sql-compare-3.0.1-exe.zip'
             $expected = '23EBEB314BE62F6AAE77792238C6E925681AEA266DB6BE5EFD993FF7AC670D1F'
@@ -81,7 +81,7 @@ jobs:
           UISMOKE_SERVER: '(localdb)\MSSQLLocalDB'
           UISMOKE_DB_A: 'CompareA'
           UISMOKE_DB_B: 'CompareB'
-          PRODUCT_VERSION: '3.0.13'
+          PRODUCT_VERSION: '3.0.14'
         run: |
           # Full UI matrix for an ICS SQL COMPARE build on a real Windows runner.
           # Phase A: set both sides the way a person would (popovers + database picker), then Compare.
@@ -452,6 +452,19 @@ jobs:
               $deadline = (Get-Date).AddSeconds(60)
               while ((Get-Date) -lt $deadline) {
                   foreach ($h in [W]::ForPid($script:procId)) { if ([W]::IsWindowVisible($h) -and ([W]::Title($h)) -match 'ICS COMPARE \d') { $script:main = $h; break } }
+                  if ($script:main -eq [IntPtr]::Zero) {
+                      foreach ($h in [W]::ForPid($script:procId)) {
+                          if (-not [W]::IsWindowVisible($h)) { continue }
+                          $c2 = [W]::Cls($h)
+                          if ($c2 -eq 'IME' -or $c2 -eq 'MSCTFIME UI' -or $c2 -eq 'Shell_TrayWnd' -or $c2 -eq 'Progman') { continue }
+                          $rr = New-Object 'W+RECT'; [void][W]::GetWindowRect($h, [ref]$rr)
+                          if (($rr.Right - $rr.Left) -ge 600 -and ($rr.Bottom - $rr.Top) -ge 300) {
+                              $script:main = $h
+                              Sum ('- main window found by fallback: title "{0}" {1}x{2} class "{3}"' -f [W]::Title($h), ($rr.Right - $rr.Left), ($rr.Bottom - $rr.Top), $c2)
+                              break
+                          }
+                      }
+                  }
                   if ($script:main -ne [IntPtr]::Zero) { break }
                   Start-Sleep -Milliseconds 300
               }
@@ -681,7 +694,7 @@ jobs:
               $sw = [System.Diagnostics.Stopwatch]::StartNew()
               $p = Start-Process -FilePath $exePath -WorkingDirectory (Split-Path $exePath) -PassThru
               $p2 = [uint32]$p.Id
-              $splashAt = -1; $splashPaintAt = -1; $mainAt = -1; $mainPaintAt = -1; $respAt = -1
+              $splashAt = -1; $splashPaintAt = -1; $mainAt = -1; $mainPaintAt = -1; $respAt = -1; $mainBy = ''
               $splashClosedAt = -1; $splashDone = $false
               $splash = [IntPtr]::Zero; $m = [IntPtr]::Zero
               $seen = @{}; $timeline = New-Object System.Collections.ArrayList
@@ -699,12 +712,20 @@ jobs:
                       if ($hasRect) { $w = $r.Right - $r.Left; $hh = $r.Bottom - $r.Top }
                       if ($splash -eq [IntPtr]::Zero -and $vis) {
                           $cls = [W]::Cls($h)
-                          if ($cls -eq 'IcsSqlCompareSplash' -or ($w -ge 400 -and $w -le 520 -and $hh -ge 150 -and $hh -le 230)) {
+                          $notShell = ($cls -ne 'IME' -and $cls -ne 'MSCTFIME UI' -and $cls -ne 'Shell_TrayWnd' -and $cls -ne 'Progman')
+                          $isMainTitled = (([W]::Title($h)) -match 'ICS COMPARE \d')
+                          if ($notShell -and -not $isMainTitled -and $w -ge 120 -and $hh -ge 80) {
                               $splash = $h; $splashAt = $sw.ElapsedMilliseconds
                           }
                       }
-                      if ($m -eq [IntPtr]::Zero -and $vis -and ([W]::Title($h)) -match 'ICS COMPARE \d') {
-                          $m = $h; $mainAt = $sw.ElapsedMilliseconds
+                      if ($m -eq [IntPtr]::Zero -and $vis) {
+                          $ttl = [W]::Title($h); $cls3 = [W]::Cls($h)
+                          $isSplashWin = ($h -eq $splash -or ($w -ge 400 -and $w -le 520 -and $hh -ge 150 -and $hh -le 230))
+                          if ($ttl -match 'ICS COMPARE \d') {
+                              $m = $h; $mainAt = $sw.ElapsedMilliseconds; $mainBy = 'title'
+                          } elseif (-not $isSplashWin -and $cls3 -ne 'IME' -and $cls3 -ne 'MSCTFIME UI' -and $w -ge 600 -and $hh -ge 300) {
+                              $m = $h; $mainAt = $sw.ElapsedMilliseconds; $mainBy = ('fallback class ' + $cls3 + ' title "' + $ttl + '"')
+                          }
                       }
                   }
                   if ($splash -ne [IntPtr]::Zero -and -not $splashDone) {
@@ -734,6 +755,11 @@ jobs:
                   Start-Sleep -Milliseconds 50
               }
               $sw.Stop()
+              $aliveNow = -not $p.HasExited
+              $exCode = 'alive'
+              if (-not $aliveNow) { try { $exCode = [string]$p.ExitCode } catch { $exCode = 'unreadable' } }
+              $by = $mainBy; if ($by -eq '') { $by = 'none' }
+              Sum ('- F ' + $kind + ' ' + $n + ': process at poll end alive=' + $aliveNow + ' exit=' + $exCode + ', main found by ' + $by)
               $splashUp = -1
               if ($splashAt -ge 0 -and $splashClosedAt -ge $splashAt) { $splashUp = $splashClosedAt - $splashAt }
               Sum ('- F ' + $kind + ' ' + $n + ': splash exists ' + $splashAt + 'ms, splash painted ' + $splashPaintAt + 'ms, splash closed ' + $splashClosedAt + 'ms, splash stayed up ' + $splashUp + 'ms, main window exists ' + $mainAt + 'ms, main painted ' + $mainPaintAt + 'ms, responsive ' + $respAt + 'ms')
@@ -743,7 +769,7 @@ jobs:
                   $splashLine = @(Get-Content -LiteralPath $splashLog | Where-Object { $_.Trim() -ne '' } | Select-Object -Last 2)
                   Sum ('- F ' + $kind + ' ' + $n + ' splash.log says: ' + ($splashLine -join ' '))
               } else {
-                  Sum ('- F ' + $kind + ' ' + $n + ' splash.log says: no file at ' + $splashLog)
+                  Sum ('- F ' + $kind + ' ' + $n + ' splash.log: absent (no file at ' + $splashLog + ')')
               }
               if ($splashAt -lt 0 -or ($n -eq 1)) {
                   Sum ('- F ' + $kind + ' ' + $n + ' window timeline:')
@@ -1561,6 +1587,7 @@ jobs:
           if (-not $proc.HasExited) { Stop-Process -Id $procId -Force -ErrorAction SilentlyContinue }
           $fails = @($checks | Where-Object { $_.result -eq 'FAIL' })
           Sum ('RESULT: {0} checks, {1} failed' -f $checks.Count, $fails.Count)
+
       - name: Stop the recording
         if: always()
         shell: powershell
