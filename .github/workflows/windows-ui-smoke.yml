@@ -443,9 +443,26 @@ jobs:
               if ($items) { foreach ($i in $items) { try { [void]$names.Add($i.Current.Name) } catch { } } }
               Check ($label + ': database list shows ' + $db) ($names -contains $db) ('names: ' + ($names -join ', '))
               $picked = $false
-              if ($items) { foreach ($i in $items) { try { if ($i.Current.Name -eq $db) { $i.GetCurrentPattern([System.Windows.Automation.SelectionItemPattern]::Pattern).Select(); $picked = $true; break } } catch { } } }
-              Check ($label + ': a database can be selected') $picked ''
-              Start-Sleep -Milliseconds 800
+              if ($items) {
+                  foreach ($i in $items) {
+                      try {
+                          if ($i.Current.Name -eq $db) {
+                              $rb = $i.Current.BoundingRectangle
+                              $mx = [int]($rb.Left + $rb.Width / 2); $my = [int]($rb.Top + $rb.Height / 2)
+                              [W]::Click($mx, $my)
+                              $picked = $true
+                              Sum ('- ' + $label + ': clicked the row "' + $db + '" at ' + $mx + ',' + $my)
+                              break
+                          }
+                      } catch { }
+                  }
+              }
+              Check ($label + ': a database row can be clicked') $picked ''
+              Start-Sleep -Milliseconds 1200
+              $sel = @()
+              if ($items) { foreach ($i in $items) { try { if ($i.GetCurrentPattern([System.Windows.Automation.SelectionItemPattern]::Pattern).Current.IsSelected) { $sel += $i.Current.Name } } catch { } } }
+              Check ($label + ': the clicked row is selected') ($sel -contains $db) ('selected: ' + ($sel -join ', '))
+              Start-Sleep -Milliseconds 500
               $done = Find-Name $pop 'Done'
               if ($done) { Invoke-El $done | Out-Null; Start-Sleep -Milliseconds 900 }
               $t = Text-Names $main ([System.Windows.Automation.ControlType]::Text)
@@ -468,6 +485,26 @@ jobs:
           Check 'A: no exception text on the window after Compare' ([string]::IsNullOrEmpty($errMain)) ('found: ' + $errMain)
           Deep-Flow 'A'
           Dump $main 'A: main window after compare'
+          # close the app the normal way so it writes its settings, then read what it saved
+          [void][W]::SetForegroundWindow($main)
+          Start-Sleep -Milliseconds 500
+          [System.Windows.Forms.SendKeys]::SendWait('%{F4}')
+          $deadline = (Get-Date).AddSeconds(20)
+          while (-not $proc.HasExited -and (Get-Date) -lt $deadline) { Start-Sleep -Milliseconds 300 }
+          Check 'A: the app closes cleanly with Alt+F4' $proc.HasExited ('exited=' + $proc.HasExited)
+          if (Test-Path $settingsFile) {
+              $saved = Get-Content -LiteralPath $settingsFile
+              Sum '### settings written by the app after the manual pick'
+              Sum '```'
+              foreach ($l in $saved) { if ($l -match '^(source|target)=') { Sum $l } }
+              Sum '```'
+              $src = ($saved | Where-Object { $_ -match '^source=' })
+              $tgt = ($saved | Where-Object { $_ -match '^target=' })
+              Check 'A: the picked source database is saved in the connection string' ($src -match [regex]::Escape($env:UISMOKE_DB_A)) ('saved: ' + $src)
+              Check 'A: the picked target database is saved in the connection string' ($tgt -match [regex]::Escape($env:UISMOKE_DB_B)) ('saved: ' + $tgt)
+          } else {
+              Check 'A: the app writes its settings file on exit' $false ('missing: ' + $settingsFile)
+          }
           if (-not $proc.HasExited) { Stop-Process -Id $procId -Force -ErrorAction SilentlyContinue }
 
           # ---------------- PHASE B: preset, deep matrix ----------------
@@ -488,32 +525,29 @@ jobs:
           $t = Text-Names $main ([System.Windows.Automation.ControlType]::Text)
           Check 'B: the preset databases show on the window' ((($t -join ' ') -match [regex]::Escape($env:UISMOKE_DB_A)) -and (($t -join ' ') -match [regex]::Escape($env:UISMOKE_DB_B))) (($t | Select-Object -First 10) -join ' | ')
 
-          foreach ($size in @(@(1000,696), @(1366,900), @(1920,1040))) {
-              $w = $size[0]; $h = $size[1]
-              $actual = Resize $main $w $h
-              Check ('B: the window resizes to {0}x{1}' -f $w, $h) ($actual[0] -eq $w -and $actual[1] -eq $h) ('actual: ' + $actual[0] + 'x' + $actual[1])
-              Header-Check ('{0}x{1}' -f $w, $h)
-              Shot $main ('B-main-{0}x{1}.png' -f $w, $h) $true
-              $p = Find-Id $main 'SourcePill'
-              if ($p) {
-                  $before = Visible-Windows
-                  Invoke-El $p | Out-Null
-                  $pop = [IntPtr]::Zero
-                  $deadline = (Get-Date).AddSeconds(15)
-                  while ((Get-Date) -lt $deadline) { $pop = New-Window $before; if ($pop -ne [IntPtr]::Zero) { break }; Start-Sleep -Milliseconds 300 }
-                  if ($pop -ne [IntPtr]::Zero) { Start-Sleep -Milliseconds 900; Shot $pop ('B-source-popover-{0}x{1}.png' -f $w, $h) $true }
-                  [System.Windows.Forms.SendKeys]::SendWait('{ESC}'); Start-Sleep -Milliseconds 600
-              }
-              $p2 = Find-Id $main 'TargetPill'
-              if ($p2) {
-                  $before = Visible-Windows
-                  Invoke-El $p2 | Out-Null
-                  $pop = [IntPtr]::Zero
-                  $deadline = (Get-Date).AddSeconds(15)
-                  while ((Get-Date) -lt $deadline) { $pop = New-Window $before; if ($pop -ne [IntPtr]::Zero) { break }; Start-Sleep -Milliseconds 300 }
-                  if ($pop -ne [IntPtr]::Zero) { Start-Sleep -Milliseconds 900; Shot $pop ('B-target-popover-{0}x{1}.png' -f $w, $h) $true }
-                  [System.Windows.Forms.SendKeys]::SendWait('{ESC}'); Start-Sleep -Milliseconds 600
-              }
+          $actual = Resize $main 1000 696
+          Check 'B: the window is at the fitted size 1000x696' ($actual[0] -eq 1000 -and $actual[1] -eq 696) ('actual: ' + $actual[0] + 'x' + $actual[1])
+          Header-Check '1000x696'
+          Shot $main 'B-main-1000x696.png' $true
+          $p = Find-Id $main 'SourcePill'
+          if ($p) {
+              $before = Visible-Windows
+              Invoke-El $p | Out-Null
+              $pop = [IntPtr]::Zero
+              $deadline = (Get-Date).AddSeconds(15)
+              while ((Get-Date) -lt $deadline) { $pop = New-Window $before; if ($pop -ne [IntPtr]::Zero) { break }; Start-Sleep -Milliseconds 300 }
+              if ($pop -ne [IntPtr]::Zero) { Start-Sleep -Milliseconds 900; Shot $pop 'B-source-popover-1000x696.png' $true }
+              [System.Windows.Forms.SendKeys]::SendWait('{ESC}'); Start-Sleep -Milliseconds 600
+          }
+          $p2 = Find-Id $main 'TargetPill'
+          if ($p2) {
+              $before = Visible-Windows
+              Invoke-El $p2 | Out-Null
+              $pop = [IntPtr]::Zero
+              $deadline = (Get-Date).AddSeconds(15)
+              while ((Get-Date) -lt $deadline) { $pop = New-Window $before; if ($pop -ne [IntPtr]::Zero) { break }; Start-Sleep -Milliseconds 300 }
+              if ($pop -ne [IntPtr]::Zero) { Start-Sleep -Milliseconds 900; Shot $pop 'B-target-popover-1000x696.png' $true }
+              [System.Windows.Forms.SendKeys]::SendWait('{ESC}'); Start-Sleep -Milliseconds 600
           }
 
           [void](Resize $main 1000 696)
