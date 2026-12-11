@@ -1343,6 +1343,69 @@ jobs:
               Start-Sleep -Seconds 3
           }
 
+          # ---------------- PHASE J: the database picker, five attempts per side ----------------
+          Sum '## Phase J: the database picker, five attempts per side'
+          $main = Start-App
+          Check 'J: the app starts for the picker check' ($main -ne [IntPtr]::Zero) ('title: ' + [W]::Title($main))
+          if ($main -ne [IntPtr]::Zero) {
+              Start-Sleep -Seconds 3
+              function Picker-Attempts([string]$pillId, [string]$pickerId, [string]$side) {
+                  $counts = @()
+                  for ($i = 1; $i -le 5; $i++) {
+                      $pill = Find-Id $main $pillId
+                      if (-not $pill) { $counts += -1; Sum ('- J ' + $side + ' attempt ' + $i + ': the pill was not found'); continue }
+                      $before = Visible-Windows
+                      $sw = [System.Diagnostics.Stopwatch]::StartNew()
+                      Invoke-El $pill | Out-Null
+                      $pop = [IntPtr]::Zero
+                      $deadline = (Get-Date).AddSeconds(15)
+                      while ((Get-Date) -lt $deadline) { Start-Sleep -Milliseconds 200; $pop = New-Window $before; if ($pop -ne [IntPtr]::Zero) { break } }
+                      if ($pop -eq [IntPtr]::Zero) { $counts += -2; Sum ('- J ' + $side + ' attempt ' + $i + ': the popover did not open'); continue }
+                      Start-Sleep -Milliseconds 800
+                      $picker = Find-Id $pop $pickerId
+                      if (-not $picker) { $counts += -3; Sum ('- J ' + $side + ' attempt ' + $i + ': the picker button was not found'); [W]::Close($pop); Start-Sleep -Milliseconds 500; continue }
+                      $before2 = Visible-Windows
+                      Invoke-El $picker | Out-Null
+                      $list = [IntPtr]::Zero
+                      $deadline = (Get-Date).AddSeconds(25)
+                      while ((Get-Date) -lt $deadline) { Start-Sleep -Milliseconds 200; $list = New-Window $before2; if ($list -ne [IntPtr]::Zero) { break } }
+                      if ($list -eq [IntPtr]::Zero) { $counts += -4; Sum ('- J ' + $side + ' attempt ' + $i + ': the list window did not open'); [W]::Close($pop); continue }
+                      $t0 = $sw.ElapsedMilliseconds
+                      $fill = -1; $n = 0
+                      $deadline = (Get-Date).AddSeconds(12)
+                      while ((Get-Date) -lt $deadline) {
+                          $items = Find-Type $list ([System.Windows.Automation.ControlType]::ListItem)
+                          $n = 0; if ($items) { $n = $items.Count }
+                          if ($n -gt 0) { $fill = $sw.ElapsedMilliseconds - $t0; break }
+                          Start-Sleep -Milliseconds 250
+                      }
+                      $counts += $n
+                      Sum ('- J ' + $side + ' attempt ' + $i + ': ' + $n + ' items, filled ' + $fill + 'ms after the list opened, ' + $sw.ElapsedMilliseconds + 'ms from the click')
+                      if ($n -eq 0) {
+                          Shot $list ('J-' + $side + '-empty-' + $i + '.png') $true
+                          $dump = @()
+                          foreach ($el in (All-Of $list)) { try { $c = $el.Current; $dump += ($c.ControlType.ProgrammaticName.Replace('ControlType.', '') + ' id="' + $c.AutomationId + '" name="' + $c.Name + '"') } catch { } }
+                          Sum ('- J ' + $side + ' attempt ' + $i + ' UIA tree of the list: ' + (($dump | Select-Object -First 25) -join ' ; '))
+                          Shot $main ('J-' + $side + '-empty-main-' + $i + '.png') $true
+                          $errJ = Exception-Text $list
+                          Sum ('- J ' + $side + ' attempt ' + $i + ' exception text in the list: ' + $errJ)
+                      }
+                      [W]::Close($list)
+                      Start-Sleep -Milliseconds 400
+                      [W]::Close($pop)
+                      Start-Sleep -Milliseconds 600
+                  }
+                  $bad = @($counts | Where-Object { $_ -le 0 })
+                  Check ('J: the ' + $side + ' picker lists databases on all five attempts') ($bad.Count -eq 0) ('item counts: ' + ($counts -join ', '))
+                  return $counts
+              }
+              $jSrc = Picker-Attempts 'SourcePill' 'SourceDatabasePicker' 'source'
+              $jTgt = Picker-Attempts 'TargetPill' 'TargetDatabasePicker' 'target'
+              Sum ('- J: source counts ' + ($jSrc -join ', ') + '; target counts ' + ($jTgt -join ', '))
+              [W]::Close($main)
+              Start-Sleep -Seconds 3
+          }
+
           # ---------------- PHASE C: timed frame burst for the video ----------------
           Close-Strays
           if ($proc -and -not $proc.HasExited) { Stop-Process -Id $procId -Force -ErrorAction SilentlyContinue }
