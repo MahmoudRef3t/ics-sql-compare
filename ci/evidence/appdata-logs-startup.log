@@ -1,7 +1,30 @@
-splash shown at 201 ms from process start (360 ms from the process being created)
-splash shown at 202 ms from process start (352 ms from the process being created)
-splash shown at 213 ms from process start (362 ms from the process being created)
-splash shown at 192 ms from process start (332 ms from the process being created)
-splash shown at 206 ms from process start (351 ms from the process being created)
-splash shown at 198 ms from process start (341 ms from the process being created)
-splash shown at 187 ms from process start (334 ms from the process being created)
+splash shown at 221 ms from process start (376 ms from the process being created)
+main window shown at 477 ms from process start (629 ms from the process being created)
+splash shown at 214 ms from process start (366 ms from the process being created)
+main window shown at 475 ms from process start (624 ms from the process being created)
+splash shown at 221 ms from process start (378 ms from the process being created)
+main window shown at 499 ms from process start (652 ms from the process being created)
+splash shown at 211 ms from process start (363 ms from the process being created)
+main window shown at 469 ms from process start (617 ms from the process being created)
+splash shown at 379 ms from process start (585 ms from the process being created)
+main window shown at 755 ms from process start (957 ms from the process being created)
+read databases: source server='(localdb)MSSQLLocalDB' database='CompareA' login='Windows login'
+read databases: source failed: The server "A network-related or instance-specific error occurred while establishing a connection to SQL Server. The server was not found or was not accessible. Verify that the instance name is correct and that SQL Server is configured to allow remote connections. (provider: Named Pipes Provider, error: 40 - Could not open a connection to SQL Server)" was not found. Check the server name, the instance name and that the SQL Server service is running.
+read databases: source server='(localdb)MSSQLLocalDB' database='CompareA' login='Windows login'
+read databases: source failed: The server "A network-related or instance-specific error occurred while establishing a connection to SQL Server. The server was not found or was not accessible. Verify that the instance name is correct and that SQL Server is configured to allow remote connections. (provider: Named Pipes Provider, error: 40 - Could not open a connection to SQL Server)" was not found. Check the server name, the instance name and that the SQL Server service is running.
+read databases: source server='(localdb)MSSQLLocalDB' database='CompareA' login='Windows login'
+read databases: target server='(localdb)MSSQLLocalDB' database='CompareB' login='Windows login'
+read databases: source failed: The server "A network-related or instance-specific error occurred while establishing a connection to SQL Server. The server was not found or was not accessible. Verify that the instance name is correct and that SQL Server is configured to allow remote connections. (provider: Named Pipes Provider, error: 40 - Could not open a connection to SQL Server)" was not found. Check the server name, the instance name and that the SQL Server service is running.
+read databases: target server='(localdb)MSSQLLocalDB' database='CompareB' login='Windows login'
+read databases: target failed: The server "A network-related or instance-specific error occurred while establishing a connection to SQL Server. The server was not found or was not accessible. Verify that the instance name is correct and that SQL Server is configured to allow remote connections. (provider: Named Pipes Provider, error: 40 - Could not open a connection to SQL Server)" was not found. Check the server name, the instance name and that the SQL Server service is running.
+read databases: target server='(localdb)MSSQLLocalDB' database='CompareB' login='Windows login'
+read databases: target failed: The server "A network-related or instance-specific error occurred while establishing a connection to SQL Server. The server was not found or was not accessible. Verify that the instance name is correct and that SQL Server is configured to allow remote connections. (provider: Named Pipes Provider, error: 40 - Could not open a connection to SQL Server)" was not found. Check the server name, the instance name and that the SQL Server service is running.
+splash shown at 230 ms from process start (400 ms from the process being created)
+main window shown at 478 ms from process start (644 ms from the process being created)
+read databases: source server='(localdb)MSSQLLocalDB' database='CompareA' login='Windows login'
+read databases: source failed: The server "A network-related or instance-specific error occurred while establishing a connection to SQL Server. The server was not found or was not accessible. Verify that the instance name is correct and that SQL Server is configured to allow remote connections. (provider: Named Pipes Provider, error: 40 - Could not open a connection to SQL Server)" was not found. Check the server name, the instance name and that the SQL Server service is running.
+splash shown at 193 ms from process start (340 ms from the process being created)
+main window shown at 452 ms from process start (596 ms from the process being created)
+read databases: source server='(localdb)MSSQLLocalDB' database='CompareA' login='Windows login'
+read databases: target server='(localdb)MSSQLLocalDB' database='CompareB' login='Windows login'
+read databases: source failed: The server "A network-related or instance-specific error occurred while establishing a connection to SQL Server. The server was not found or was not accessible. Verify that the instance name is correct and that SQL Server is configured to allow remote connections. (provider: Named Pipes Provider, error: 40 - Could not open a connection to SQL Server)" was not found. Check the server name, the instance name and that the SQL Server service is running.

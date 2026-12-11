@@ -1,11 +1,11 @@
-[20:27:56] ## UI matrix run
-[20:27:56] - build under test: file version 3.0.23.0, product 3.0.23
-[20:27:56] - screen 1024x768, session 2
-[20:27:56] ## The LocalDB instance at the start of the matrix
-[20:27:56] ```
-[20:27:56] MSSQLLocalDB
-[20:27:56] ---
-[20:27:56] Name:               MSSQLLocalDB
+[20:36:45] ## UI matrix run
+[20:36:45] - build under test: file version 3.0.24.0, product 3.0.24
+[20:36:45] - screen 1024x768, session 2
+[20:36:45] ## The LocalDB instance at the start of the matrix
+[20:36:45] ```
+[20:36:45] MSSQLLocalDB
+[20:36:45] ---
+[20:36:45] Name:               MSSQLLocalDB
 
 Version:            17.0.4025.3
 
@@ -15,14 +15,14 @@ Owner:              runnervm97w80\runneradmin
 
 Auto-create:        Yes
 
-State:              Running
+State:              Stopped
 
-Last start time:    12/11/2026 8:27:52 PM
+Last start time:    12/11/2026 8:36:33 PM
 
-Instance pipe name: np:\\.\pipe\LOCALDB#DBE00DDF\tsql\query
+Instance pipe name: 
 
-[20:27:56] ---
-[20:27:56] Name:               MSSQLLocalDB
+[20:36:45] ---
+[20:36:45] Name:               MSSQLLocalDB
 
 Version:            17.0.4025.3
 
@@ -32,336 +32,1274 @@ Owner:              runnervm97w80\runneradmin
 
 Auto-create:        Yes
 
-State:              Running
+State:              Stopped
 
-Last start time:    12/11/2026 8:27:52 PM
+Last start time:    12/11/2026 8:36:33 PM
 
-Instance pipe name: np:\\.\pipe\LOCALDB#DBE00DDF\tsql\query
+Instance pipe name: 
 
 
-[20:27:56] ```
-[20:27:56] - sqlcmd against (localdb)\MSSQLLocalDB at matrix start: master                                                                                                                          
-tempdb                                                                                                                          
-model                                                                                                                           
-msdb                                                                                                                            
-CompareA                                                                                                                        
-CompareB                                                                                                                        
+[20:36:45] ```
+[20:36:45] - the instance is not contacted here on purpose: the first launch of the app has to start it, and a sqlcmd here would start it first
+[20:36:45] - LocalDB state just before the first app launch: Stopped
+[20:36:45] ## Phase O: window sizes and the two modes
+[20:36:45] - O: the desktop is 1024x768
+[20:36:46] - O: display modes the adapter reports: 640 x 480 x 4294967296 colors @ 64 Hertz / 800 x 600 x 4294967296 colors @ 64 Hertz / 1024 x 768 x 4294967296 colors @ 64 Hertz / 1152 x 864 x 4294967296 colors @ 64 Hertz / 1280 x 720 x 4294967296 colors @ 64 Hertz / 1280 x 800 x 4294967296 colors @ 64 Hertz / 1280 x 1024 x 4294967296 colors @ 64 Hertz / 1366 x 768 x 4294967296 colors @ 64 Hertz / 1440 x 900 x 4294967296 colors @ 64 Hertz / 1600 x 900 x 4294967296 colors @ 64 Hertz / 1600 x 1200 x 4294967296 colors @ 64 Hertz / 1680 x 1050 x 4294967296 colors @ 64 Hertz / 1920 x 1080 x 4294967296 colors @ 64 Hertz
+[20:36:46] - O: the desktop before the size loop is 1024x768
+[20:36:47] - O: asked the display for 1280x720: applied (code 0), desktop now 1024x768
+[20:36:49] - O: asked the display for 1024x768: applied (code 0), desktop now 1024x768
+[20:36:50] ## Phase N: the pair build against the single file, same saved pair, connection test
+[20:36:50] - N: seeded the same saved pair into settings.ini for both builds
+[20:36:50] - N: no pair build on the branch
+[20:37:38] - N single file: picker items -1, the popover did not open
+[20:37:39] - **FAIL** N: the pair build lists databases: items -1
+[20:37:39] - **FAIL** N: the single file lists databases: items -1
+[20:37:39] - N: neither build lists databases with the same saved pair
+[20:37:39] ## Phase M: first-launch cost, the pair build against the single file
+[20:37:39] - M: no pair build on the branch, so measurements 1 and 2 are skipped
+[20:37:39] - M: deleted %TEMP%\.net before the single-file measurement
+[20:37:42] - M 3 single file, after deleting %TEMP%\.net: main window at 851ms by my poll; startup.log says: splash shown at 207 ms from process start (371 ms from the process being created) | main window shown at 670 ms from process start (831 ms from the process being created)
+[20:37:48] - M 4 single file, second launch: main window at 623ms by my poll; startup.log says: splash shown at 195 ms from process start (357 ms from the process being created) | main window shown at 481 ms from process start (640 ms from the process being created)
+[20:37:52] - **PASS** M: the single file starts after its extraction folder was deleted: after deleting %TEMP%\.net: splash shown at 207 ms from process start (371 ms from the process being created) | main window shown at 670 ms from process start (831 ms from the process being created)
+[20:37:52] ## Phase F: startup timing
+[20:37:52] - t0 is the moment Start-Process returns; polling granularity is about 5ms plus one PrintWindow per sample; cold means the app state folder is emptied first, warm means the files the previous run left are kept. The OS file cache cannot be dropped on a hosted runner, so cold here is a fresh app profile, not a cold disk.
+[20:37:54] - F cold 1: process at poll end alive=True exit=alive, main found by title
+[20:37:54] - F cold 1: splash exists 348ms, splash painted 540ms, splash closed 748ms, splash stayed up 400ms, main window exists 606ms, main painted 675ms, responsive 693ms
+[20:37:54] - **PASS** F: cold 1 reaches a painted, responsive main window: main painted 675ms, responsive 693ms
+[20:37:54] - F cold 1 splash.log: absent (no file at C:\Users\runneradmin\AppData\Roaming\ICS COMPARE\splash.log)
+[20:37:54] - F cold 1 startup.log says: splash shown at 202 ms from process start (348 ms from the process being created) | main window shown at 478 ms from process start (620 ms from the process being created)
+[20:37:54] - F cold 1 window timeline:
+[20:37:54]     t=194ms hwnd=0x5017E class="HwndWrapper[IcsCompare;;c8252769-6281-45eb-bbf9-ae585b7244a5]" title="" style=0x4C00000 ex=0x100 owner=0x0 rect=136x39@0,0 visible=False
+[20:37:54]     t=216ms hwnd=0x701E4 class="IME" title="Default IME" style=0x8C000000 ex=0x0 owner=0x5017E rect=0x0@0,0 visible=False
+[20:37:54]     t=280ms hwnd=0x500A8 class="HwndWrapper[IcsCompare;;33260fb5-1b8a-407e-84c8-e56dbcf2294b]" title="" style=0x4C00000 ex=0x100 owner=0x0 rect=136x39@0,0 visible=False
+[20:37:54]     t=281ms hwnd=0x50196 class="HwndWrapper[IcsCompare;;9c063d93-d6ab-47ec-bbe4-d8560bc3ef6e]" title="" style=0x6080000 ex=0x80000 owner=0x5015C rect=460x190@282,265 visible=False
+[20:37:54]     t=281ms hwnd=0x5015C class="HwndWrapper[IcsCompare;;25769438-58f6-4859-af58-e29f599badc5]" title="Hidden Window" style=0x4CF0000 ex=0x100 owner=0x0 rect=768x519@26,26 visible=False
+[20:37:54]     t=281ms hwnd=0x50194 class="HwndWrapper[IcsCompare;;a1d73105-4708-4544-9a31-c8bb9a9a88f5]" title="SystemResourceNotifyWindow" style=0x8C000000 ex=0x0 owner=0x0 rect=0x0@0,0 visible=False
+[20:37:54]     t=282ms hwnd=0x60164 class="HwndWrapper[IcsCompare;;3d71c698-6841-4fa1-a7e9-1549929ad5c8]" title="MediaContextNotificationWindow" style=0x84000000 ex=0x0 owner=0x0 rect=0x0@0,0 visible=False
+[20:37:54]     t=346ms hwnd=0x50196 class="HwndWrapper[IcsCompare;;9c063d93-d6ab-47ec-bbe4-d8560bc3ef6e]" title="ICS COMPARE" style=0x16080000 ex=0x80000 owner=0x5015C rect=460x190@282,265 visible=True
+[20:37:54]     t=368ms hwnd=0x80204 class="MSCTFIME UI" title="MSCTFIME UI" style=0x8C000000 ex=0x0 owner=0x701E4 rect=0x0@0,0 visible=False
+[20:37:54]     t=605ms hwnd=0x8009E class="HwndWrapper[IcsCompare;;039f91ed-ba8e-49b2-beaa-288e59bad1cf]" title="ICS COMPARE 3.0.24" style=0x16CF0000 ex=0x40100 owner=0x0 rect=1000x696@12,12 visible=True
+[20:37:54]     t=747ms hwnd=0x50182 class="CiceroUIWndFrame" title="CiceroUIWndFrame" style=0x8C000000 ex=0x8080088 owner=0x500A4 rect=200x200@200,200 visible=False
+[20:37:54]     t=747ms hwnd=0x500A4 class="CiceroUIWndFrame" title="CiceroUIWndFrame" style=0x8C000000 ex=0x80 owner=0x0 rect=0x0@0,0 visible=False
+[20:37:56] - F cold 2: process at poll end alive=True exit=alive, main found by title
+[20:37:56] - F cold 2: splash exists 379ms, splash painted 421ms, splash closed 728ms, splash stayed up 349ms, main window exists 607ms, main painted 667ms, responsive 676ms
+[20:37:56] - **PASS** F: cold 2 reaches a painted, responsive main window: main painted 667ms, responsive 676ms
+[20:37:56] - F cold 2 splash.log: absent (no file at C:\Users\runneradmin\AppData\Roaming\ICS COMPARE\splash.log)
+[20:37:56] - F cold 2 startup.log says: splash shown at 222 ms from process start (381 ms from the process being created) | main window shown at 458 ms from process start (614 ms from the process being created)
+[20:37:58] - F cold 3: process at poll end alive=True exit=alive, main found by title
+[20:37:58] - F cold 3: splash exists 376ms, splash painted 414ms, splash closed 712ms, splash stayed up 336ms, main window exists 598ms, main painted 628ms, responsive 651ms
+[20:37:58] - **PASS** F: cold 3 reaches a painted, responsive main window: main painted 628ms, responsive 651ms
+[20:37:58] - F cold 3 splash.log: absent (no file at C:\Users\runneradmin\AppData\Roaming\ICS COMPARE\splash.log)
+[20:37:58] - F cold 3 startup.log says: splash shown at 223 ms from process start (373 ms from the process being created) | main window shown at 464 ms from process start (611 ms from the process being created)
+[20:38:00] - F cold 4: process at poll end alive=True exit=alive, main found by title
+[20:38:00] - F cold 4: splash exists 317ms, splash painted 366ms, splash closed 731ms, splash stayed up 414ms, main window exists 608ms, main painted 660ms, responsive 669ms
+[20:38:00] - **PASS** F: cold 4 reaches a painted, responsive main window: main painted 660ms, responsive 669ms
+[20:38:00] - F cold 4 splash.log: absent (no file at C:\Users\runneradmin\AppData\Roaming\ICS COMPARE\splash.log)
+[20:38:00] - F cold 4 startup.log says: splash shown at 225 ms from process start (370 ms from the process being created) | main window shown at 472 ms from process start (614 ms from the process being created)
+[20:38:01] - F cold 5: process at poll end alive=True exit=alive, main found by title
+[20:38:01] - F cold 5: splash exists 388ms, splash painted 415ms, splash closed 778ms, splash stayed up 390ms, main window exists 607ms, main painted 661ms, responsive 726ms
+[20:38:01] - **PASS** F: cold 5 reaches a painted, responsive main window: main painted 661ms, responsive 726ms
+[20:38:01] - F cold 5 splash.log: absent (no file at C:\Users\runneradmin\AppData\Roaming\ICS COMPARE\splash.log)
+[20:38:01] - F cold 5 startup.log says: splash shown at 221 ms from process start (374 ms from the process being created) | main window shown at 459 ms from process start (608 ms from the process being created)
+[20:38:03] - F warm 1: process at poll end alive=True exit=alive, main found by title
+[20:38:03] - F warm 1: splash exists 321ms, splash painted 367ms, splash closed 616ms, splash stayed up 295ms, main window exists 612ms, main painted 677ms, responsive 712ms
+[20:38:03] - **PASS** F: warm 1 reaches a painted, responsive main window: main painted 677ms, responsive 712ms
+[20:38:03] - F warm 1 splash.log: absent (no file at C:\Users\runneradmin\AppData\Roaming\ICS COMPARE\splash.log)
+[20:38:03] - F warm 1 startup.log says: splash shown at 227 ms from process start (372 ms from the process being created) | main window shown at 467 ms from process start (610 ms from the process being created)
+[20:38:03] - F warm 1 window timeline:
+[20:38:03]     t=188ms hwnd=0x900B8 class="HwndWrapper[IcsCompare;;bab6b7c2-3fdd-4e7c-a722-c9d91d941d47]" title="" style=0x4C00000 ex=0x100 owner=0x0 rect=136x39@0,0 visible=False
+[20:38:03]     t=189ms hwnd=0xA015C class="IME" title="Default IME" style=0x8C000000 ex=0x0 owner=0x900B8 rect=0x0@0,0 visible=False
+[20:38:03]     t=252ms hwnd=0xA0194 class="HwndWrapper[IcsCompare;;a400d590-31b7-4f1f-bb74-94c8490a350b]" title="" style=0x4C00000 ex=0x100 owner=0x0 rect=136x39@0,0 visible=False
+[20:38:03]     t=253ms hwnd=0xC0180 class="HwndWrapper[IcsCompare;;bcd6adfb-a1b9-42bd-9aad-ccb2c607c203]" title="" style=0x6C80000 ex=0x80100 owner=0xB0182 rect=768x519@130,130 visible=False
+[20:38:03]     t=254ms hwnd=0xB0182 class="HwndWrapper[IcsCompare;;612a06c3-0083-41cb-8cfe-109ae7ec72c9]" title="Hidden Window" style=0x4CF0000 ex=0x100 owner=0x0 rect=768x519@104,104 visible=False
+[20:38:03]     t=254ms hwnd=0x3017A class="HwndWrapper[IcsCompare;;29e04697-1eb0-4fab-a9d6-d822c6151a17]" title="SystemResourceNotifyWindow" style=0x8C000000 ex=0x0 owner=0x0 rect=0x0@0,0 visible=False
+[20:38:03]     t=254ms hwnd=0x30172 class="HwndWrapper[IcsCompare;;f17eb0f3-1764-454f-a44b-e2104886ab1b]" title="MediaContextNotificationWindow" style=0x84000000 ex=0x0 owner=0x0 rect=0x0@0,0 visible=False
+[20:38:03]     t=321ms hwnd=0xC0180 class="HwndWrapper[IcsCompare;;bcd6adfb-a1b9-42bd-9aad-ccb2c607c203]" title="ICS COMPARE" style=0x16080000 ex=0x80000 owner=0xB0182 rect=460x190@282,265 visible=True
+[20:38:03]     t=424ms hwnd=0xD0204 class="MSCTFIME UI" title="MSCTFIME UI" style=0x8C000000 ex=0x0 owner=0xA015C rect=0x0@0,0 visible=False
+[20:38:03]     t=548ms hwnd=0xA00A4 class="HwndWrapper[IcsCompare;;7f7f94a7-d6c0-4665-aa77-f28aa2c3aeaf]" title="" style=0x6CF0000 ex=0x40100 owner=0x0 rect=1000x696@12,12 visible=False
+[20:38:03]     t=611ms hwnd=0xA00A4 class="HwndWrapper[IcsCompare;;7f7f94a7-d6c0-4665-aa77-f28aa2c3aeaf]" title="ICS COMPARE 3.0.24" style=0x16CF0000 ex=0x40100 owner=0x0 rect=1000x696@12,12 visible=True
+[20:38:03]     t=614ms hwnd=0xA017E class="CiceroUIWndFrame" title="CiceroUIWndFrame" style=0x8C000000 ex=0x8080088 owner=0xC01E4 rect=200x200@200,200 visible=False
+[20:38:03]     t=615ms hwnd=0xC01E4 class="CiceroUIWndFrame" title="CiceroUIWndFrame" style=0x8C000000 ex=0x80 owner=0x0 rect=0x0@0,0 visible=False
+[20:38:05] - F warm 2: process at poll end alive=True exit=alive, main found by title
+[20:38:05] - F warm 2: splash exists 345ms, splash painted 388ms, splash closed 628ms, splash stayed up 283ms, main window exists 627ms, main painted 676ms, responsive 746ms
+[20:38:05] - **PASS** F: warm 2 reaches a painted, responsive main window: main painted 676ms, responsive 746ms
+[20:38:05] - F warm 2 splash.log: absent (no file at C:\Users\runneradmin\AppData\Roaming\ICS COMPARE\splash.log)
+[20:38:05] - F warm 2 startup.log says: splash shown at 226 ms from process start (374 ms from the process being created) | main window shown at 463 ms from process start (608 ms from the process being created)
+[20:38:06] - F warm 3: process at poll end alive=True exit=alive, main found by title
+[20:38:06] - F warm 3: splash exists 319ms, splash painted 368ms, splash closed 734ms, splash stayed up 415ms, main window exists 609ms, main painted 662ms, responsive 674ms
+[20:38:06] - **PASS** F: warm 3 reaches a painted, responsive main window: main painted 662ms, responsive 674ms
+[20:38:06] - F warm 3 splash.log: absent (no file at C:\Users\runneradmin\AppData\Roaming\ICS COMPARE\splash.log)
+[20:38:06] - F warm 3 startup.log says: splash shown at 223 ms from process start (369 ms from the process being created) | main window shown at 469 ms from process start (612 ms from the process being created)
+[20:38:08] - F warm 4: process at poll end alive=True exit=alive, main found by title
+[20:38:08] - F warm 4: splash exists 347ms, splash painted 372ms, splash closed 630ms, splash stayed up 283ms, main window exists 629ms, main painted 682ms, responsive 753ms
+[20:38:08] - **PASS** F: warm 4 reaches a painted, responsive main window: main painted 682ms, responsive 753ms
+[20:38:08] - F warm 4 splash.log: absent (no file at C:\Users\runneradmin\AppData\Roaming\ICS COMPARE\splash.log)
+[20:38:08] - F warm 4 startup.log says: splash shown at 227 ms from process start (374 ms from the process being created) | main window shown at 468 ms from process start (612 ms from the process being created)
+[20:38:10] - F warm 5: process at poll end alive=True exit=alive, main found by title
+[20:38:10] - F warm 5: splash exists 380ms, splash painted 416ms, splash closed 664ms, splash stayed up 284ms, main window exists 663ms, main painted 709ms, responsive 775ms
+[20:38:10] - **PASS** F: warm 5 reaches a painted, responsive main window: main painted 709ms, responsive 775ms
+[20:38:10] - F warm 5 splash.log: absent (no file at C:\Users\runneradmin\AppData\Roaming\ICS COMPARE\splash.log)
+[20:38:10] - F warm 5 startup.log says: splash shown at 234 ms from process start (387 ms from the process being created) | main window shown at 482 ms from process start (632 ms from the process being created)
+[20:38:10] | run | splash exists | splash painted | main exists | main painted | responsive |
+[20:38:10] | --- | --- | --- | --- | --- | --- |
+[20:38:10] | cold | 348 | 540 | 606 | 675 | 693 |
+[20:38:10] | cold | 379 | 421 | 607 | 667 | 676 |
+[20:38:10] | cold | 376 | 414 | 598 | 628 | 651 |
+[20:38:10] | cold | 317 | 366 | 608 | 660 | 669 |
+[20:38:10] | cold | 388 | 415 | 607 | 661 | 726 |
+[20:38:10] | warm | 321 | 367 | 612 | 677 | 712 |
+[20:38:10] | warm | 345 | 388 | 627 | 676 | 746 |
+[20:38:10] | warm | 319 | 368 | 609 | 662 | 674 |
+[20:38:10] | warm | 347 | 372 | 629 | 682 | 753 |
+[20:38:10] | warm | 380 | 416 | 663 | 709 | 775 |
+[20:38:10] - F cold splash: min 317ms, median 376ms, max 388ms over 5 runs
+[20:38:10] - F cold splashPaint: min 366ms, median 415ms, max 540ms over 5 runs
+[20:38:10] - F cold main: min 598ms, median 607ms, max 608ms over 5 runs
+[20:38:10] - F cold mainPaint: min 628ms, median 661ms, max 675ms over 5 runs
+[20:38:10] - F cold resp: min 651ms, median 676ms, max 726ms over 5 runs
+[20:38:10] - F warm splash: min 319ms, median 345ms, max 380ms over 5 runs
+[20:38:10] - F warm splashPaint: min 367ms, median 372ms, max 416ms over 5 runs
+[20:38:10] - F warm main: min 609ms, median 627ms, max 663ms over 5 runs
+[20:38:10] - F warm mainPaint: min 662ms, median 677ms, max 709ms over 5 runs
+[20:38:10] - F warm resp: min 674ms, median 746ms, max 775ms over 5 runs
+[20:38:10] - **PASS** F: the splash window is painted on every launch: missed on 0 runs
+[20:38:11] ## Phase A: connect through the popovers and the picker, then Compare
+[20:38:11] - window appeared: title "ICS COMPARE" 460x190 at 300ms
+[20:38:11] - shot splash-3.png: 460x190 colors=1 printwindow=True
+[20:38:11] inline image splash-3.png 892 bytes
+[20:38:12] - window appeared: title "ICS COMPARE 3.0.24" 1000x696 at 500ms
+[20:38:15] - **PASS** A: main window opens: title: ICS COMPARE 3.0.24
+[20:38:15] - process DPI awareness: 1 (0=unaware,1=system,2=permonitor)
+[20:38:18] - **PASS** A source: pill is present: 
+[20:38:19] - **PASS** A source: popover opens: 
+[20:38:20] - **PASS** A source: popover has a close button: id="CloseSourcePopover" name="Close"
+[20:38:21] - **PASS** A source: database picker is present: 
+[20:38:21] - **PASS** A source: database list opens: 
+[20:38:24] - A source: database list text: Databases on this server | CompareA | CompareB | master | model | msdb | tempdb
+[20:38:24] - **PASS** A source: database list shows no exception: exception text: 
+[20:38:24] - shot A source-database-list.png: 280x225 colors=20 printwindow=True
+[20:38:24] inline image A source-database-list.png 3971 bytes
+[20:38:24] - **PASS** A source: database list shows CompareA: names: CompareA, CompareB, master, model, msdb, tempdb
+[20:38:24] - A source: clicked the row "CompareA" at 698,372
+[20:38:24] - **PASS** A source: a database row can be clicked: 
+[20:38:25] - **PASS** A source: the clicked row is selected: selected: CompareA
+[20:38:27] - **PASS** A source: the pill shows the chosen database: window texts: ICS | ICS COMPARE 3.0.24 | ?????? ????? ???????? | ?????? ??????? | CompareA | (localdb)\MSSQLLocalDB · Windows login | ? | ? | (pick a database) | no server yet · Windows login | ? | ?
+[20:38:27] - **PASS** A target: pill is present: 
+[20:38:27] - **PASS** A target: popover opens: 
+[20:38:28] - **PASS** A target: popover has a close button: id="CloseTargetPopover" name="Close"
+[20:38:29] - **PASS** A target: database picker is present: 
+[20:38:29] - **PASS** A target: database list opens: 
+[20:38:32] - A target: database list text: Databases on this server | CompareA | CompareB | master | model | msdb | tempdb
+[20:38:32] - **PASS** A target: database list shows no exception: exception text: 
+[20:38:32] - shot A target-database-list.png: 280x225 colors=20 printwindow=True
+[20:38:32] inline image A target-database-list.png 3971 bytes
+[20:38:32] - **PASS** A target: database list shows CompareB: names: CompareA, CompareB, master, model, msdb, tempdb
+[20:38:32] - A target: clicked the row "CompareB" at 849,402
+[20:38:32] - **PASS** A target: a database row can be clicked: 
+[20:38:34] - **PASS** A target: the clicked row is selected: selected: CompareB
+[20:38:35] - **PASS** A target: the pill shows the chosen database: window texts: ICS | ICS COMPARE 3.0.24 | ?????? ????? ???????? | ?????? ??????? | CompareA | (localdb)\MSSQLLocalDB · Windows login | ? | ? | CompareB | (localdb)\MSSQLLocalDB · Windows login | ? | ?
+[20:38:35] - **PASS** A: Compare is present: 
+[20:38:35] - **PASS** A: Save script is disabled with no statements: IsEnabled=False
+[20:38:36] - **PASS** A: Copy is disabled with no statements: IsEnabled=False
+[20:38:37] - **PASS** A: Cancel is enabled during the read: IsEnabled=True id="CancelRead"
+[20:38:40] - **PASS** A: pressing Cancel stops the read: card still up: False
+[20:38:40] - **PASS** A: the window is clean after Cancel: rows: 0
+[20:38:40] - shot A-after-cancel.png: 1000x696 colors=137 printwindow=True
+[20:38:40] inline image A-after-cancel.png 39468 bytes
+[20:38:46] - progress card: first seen at 0.1 s, gone at 4.2 s, Cancel enabled during read: True
+[20:38:46] - progress samples: 0.2s: Reading both databases… 6% Reading target: tables and columns… 1 of 17 steps | 0.7s: Reading both databases… 6% Reading target: tables and columns… 1 of 17 steps | 1.1s: Reading both databases… 12% Reading target: indexes… 2 of 17 steps | 1.5s: Reading both databases… 18% Reading source: indexes… 3 of 17 steps | 1.9s: Reading both databases… 18% Reading source: indexes… 3 of 17 steps | 2.3s: Reading both databases… 29% Reading target: keys and constraints… 5 of 17 steps
+[20:38:46] - **PASS** A: the comparing card Cancel carries the id CancelRead: id="CancelRead" name="Cancel the read"
+[20:38:48] - **PASS** A: Save script is enabled once there are statements: IsEnabled=True
+[20:38:48] - A: object list rows: 4 -> dbo.Customers, Update (Table) / dbo.Orders, Update (Table) / dbo.OldTable, Add (Table) / dbo.NewTable, Remove (Table)
+[20:38:48] - **PASS** A: Compare fills the object list: rows: 4
+[20:38:48] - shot A-after-compare.png: 1000x696 colors=158 printwindow=True
+[20:38:48] inline image A-after-compare.png 47398 bytes
+[20:38:48] - **PASS** A: no exception text on the window after Compare: found: 
+[20:38:48] - A: object list rows: 4 -> dbo.Customers, Update (Table) / dbo.Orders, Update (Table) / dbo.OldTable, Add (Table) / dbo.NewTable, Remove (Table)
+[20:38:48] - **PASS** A: the object list fills after Compare: rows: 4
+[20:38:49] - **PASS** A: the compared count matches the number of rows: status says 4, list has 4 rows ("Compared 4 objects · 4.0 s")
+[20:38:49] - **PASS** A: the list carries the expected differences: looking for NewTable and OldTable in: dbo.Customers, Update (Table) dbo.Orders, Update (Table) dbo.OldTable, Add (Table) dbo.NewTable, Remove (Table)
+[20:38:49] - **PASS** A: the list carries the changed table: looking for Customers
+[20:38:50] - A: clicked the first list row at 514,235
+[20:38:51] - A: definition pane elements: id="SourceDefinition" name="Source definition" ; id="TargetDefinition" name="Target definition"
+[20:38:51] - **PASS** A: both definition panes have an accessible name and id: id="SourceDefinition" name="Source definition" ; id="TargetDefinition" name="Target definition"
+[20:38:51] - A: definition read took 1 attempt(s)
+[20:38:51] - **PASS** A: Definitions shows DDL for the selected object: longest definition text: 205 chars, starts: CREATE TABLE [dbo].[Customers] ( [Id] int NOT NULL, [Name] nvarchar(80) NOT NULL, [Email] nvarchar(100) NULL
+[20:38:51] - shot A-definitions.png: 1000x696 colors=179 printwindow=True
+[20:38:51] inline image A-definitions.png 55656 bytes
+[20:38:52] - A: script read took 1 attempt(s)
+[20:38:52] - **PASS** A: Script tab produces a script: script text: 1901 chars, starts: -- ============================================================ -- ICS COMPARE 3.0.24 - sync script -- Source : runnervm97w80\LOCALDB#2E036098 / CompareA --
+[20:38:52] - shot A-script-tab.png: 1000x696 colors=153 printwindow=True
+[20:38:52] inline image A-script-tab.png 53390 bytes
+[20:38:53] - **PASS** A: search box is present: 
+[20:38:55] - **PASS** A: search by name filters the list: rows now: 1 of 4 -> dbo.Customers, Update (Table)
+[20:38:57] - **PASS** A: a search with no match empties the list: rows: 0
+[20:38:59] - **PASS** A: search by type filters the list: rows for "table": 4
+[20:39:00] - **PASS** A: the list has group tick boxes: check boxes: 4
+[20:39:01] - **PASS** A: a group tick toggles: before On after Off
+[20:39:02] - **PASS** A: the group tick toggles back: now On
+[20:39:03] - **PASS** A: Ctrl+F focuses the search box: focused id: ObjectSearchBox
+[20:39:05] - **PASS** A: the splitter can be dragged: top before 445 after 395
+[20:39:05] - **PASS** A: Save script is present: 
+[20:39:08] - **PASS** A: Save script opens a save dialog: dialog: Save sync script
+[20:39:08] - shot A-save-dialog.png: 625x480 colors=70 printwindow=True
+[20:39:08] inline image A-save-dialog.png 23434 bytes
+[20:39:13] - **PASS** A: the script is written to disk: file: D:\a\ics-sql-compare\ics-sql-compare\artifacts\saved-script.sql
+[20:39:13] - A: saved script size 1901 bytes
+[20:39:13] - **PASS** A: the script header version matches the build: header says "3.0.24", build is 3.0.24
+[20:39:13] - **PASS** A: the script header does not carry the old product name: header line: -- ICS COMPARE 3.0.24 - sync script
+[20:39:13] - **PASS** A: the statement numbers are contiguous from 1: header declares 9, numbers found: 1,2,3,4,5,6,7,8,9
+[20:39:13] <details><summary>A: saved script text</summary>
+[20:39:13] ```sql
+[20:39:13] -- ============================================================
+-- ICS COMPARE 3.0.24 - sync script
+-- Source  : runnervm97w80\LOCALDB#2E036098 / CompareA
+-- Target  : runnervm97w80\LOCALDB#2E036098 / CompareB
+-- Created : 2026-12-11 20:39:11 UTC
+-- Statements: 9 (3 destructive, 0 manual)
+-- Review every line before running. DROP statements destroy data.
+-- ============================================================
+SET NOCOUNT ON;
+SET XACT_ABORT ON;
+GO
+BEGIN TRANSACTION;
+GO
 
-(6 rows affected)
-[20:27:56] ## Phase O: window sizes and the two modes
-[20:27:56] - O: the desktop is 1024x768
-[20:27:56] - O: display modes the adapter reports: 640 x 480 x 4294967296 colors @ 64 Hertz / 800 x 600 x 4294967296 colors @ 64 Hertz / 1024 x 768 x 4294967296 colors @ 64 Hertz / 1152 x 864 x 4294967296 colors @ 64 Hertz / 1280 x 720 x 4294967296 colors @ 64 Hertz / 1280 x 800 x 4294967296 colors @ 64 Hertz / 1280 x 1024 x 4294967296 colors @ 64 Hertz / 1366 x 768 x 4294967296 colors @ 64 Hertz / 1440 x 900 x 4294967296 colors @ 64 Hertz / 1600 x 900 x 4294967296 colors @ 64 Hertz / 1600 x 1200 x 4294967296 colors @ 64 Hertz / 1680 x 1050 x 4294967296 colors @ 64 Hertz / 1920 x 1080 x 4294967296 colors @ 64 Hertz
-[20:27:56] ## Phase N: the pair build against the single file, same saved pair, connection test
-[20:27:56] - N: seeded the same saved pair into settings.ini for both builds
-[20:27:56] - N: no pair build on the branch
-[20:28:11] - N single file: picker items -1, the pill was not found
-[20:28:11] - **FAIL** N: the pair build lists databases: items -1
-[20:28:11] - **FAIL** N: the single file lists databases: items -1
-[20:28:11] - N: neither build lists databases with the same saved pair
-[20:28:11] ## Phase M: first-launch cost, the pair build against the single file
-[20:28:11] - M: no pair build on the branch, so measurements 1 and 2 are skipped
-[20:28:11] - M: deleted %TEMP%\.net before the single-file measurement
-[20:28:14] - M 3 single file, after deleting %TEMP%\.net: main window at 535ms by my poll; startup.log says: splash shown at 189 ms from process start (329 ms from the process being created)
-[20:28:20] - M 4 single file, second launch: main window at 530ms by my poll; startup.log says: splash shown at 181 ms from process start (331 ms from the process being created)
-[20:28:24] - **PASS** M: the single file starts after its extraction folder was deleted: after deleting %TEMP%\.net: splash shown at 189 ms from process start (329 ms from the process being created)
-[20:28:24] ## Phase F: startup timing
-[20:28:24] - t0 is the moment Start-Process returns; polling granularity is about 5ms plus one PrintWindow per sample; cold means the app state folder is emptied first, warm means the files the previous run left are kept. The OS file cache cannot be dropped on a hosted runner, so cold here is a fresh app profile, not a cold disk.
-[20:28:26] - F cold 1: process at poll end alive=True exit=alive, main found by title
-[20:28:26] - F cold 1: splash exists 318ms, splash painted 427ms, splash closed 485ms, splash stayed up 167ms, main window exists 608ms, main painted 646ms, responsive 651ms
-[20:28:26] - **PASS** F: cold 1 reaches a painted, responsive main window: main painted 646ms, responsive 651ms
-[20:28:26] - F cold 1 splash.log: absent (no file at C:\Users\runneradmin\AppData\Roaming\ICS COMPARE\splash.log)
-[20:28:26] - F cold 1 startup.log says: splash shown at 212 ms from process start (355 ms from the process being created)
-[20:28:26] - F cold 1 window timeline:
-[20:28:26]     t=209ms hwnd=0x70160 class="HwndWrapper[IcsCompare;;7de70fed-1fcc-4f8c-bee9-6b1ab379787f]" title="MediaContextNotificationWindow" style=0x84000000 ex=0x0 owner=0x0 rect=0x0@0,0 visible=False
-[20:28:26]     t=231ms hwnd=0x7021E class="HwndWrapper[IcsCompare;;03c8c868-f76c-4839-88ff-d1e03ef87e12]" title="" style=0x4C00000 ex=0x100 owner=0x0 rect=136x39@0,0 visible=False
-[20:28:26]     t=232ms hwnd=0x40216 class="IME" title="Default IME" style=0x8C000000 ex=0x0 owner=0x7021E rect=0x0@0,0 visible=False
-[20:28:26]     t=315ms hwnd=0x60072 class="HwndWrapper[IcsCompare;;022ee048-df38-437e-9b52-57d1281fcc52]" title="ICS COMPARE" style=0x16080000 ex=0x80000 owner=0x4022E rect=460x190@282,265 visible=True
-[20:28:26]     t=319ms hwnd=0x4022E class="HwndWrapper[IcsCompare;;c0915b8c-47d6-49a5-8294-65ed6babe221]" title="Hidden Window" style=0x4CF0000 ex=0x100 owner=0x0 rect=768x519@78,78 visible=False
-[20:28:26]     t=320ms hwnd=0x600EC class="HwndWrapper[IcsCompare;;867e0294-2a59-4ca1-ac53-aac1e07e2c13]" title="" style=0x4C00000 ex=0x100 owner=0x0 rect=136x39@0,0 visible=False
-[20:28:26]     t=320ms hwnd=0x6020A class="HwndWrapper[IcsCompare;;cb141c72-2ee4-4408-b403-251e85273651]" title="SystemResourceNotifyWindow" style=0x8C000000 ex=0x0 owner=0x0 rect=0x0@0,0 visible=False
-[20:28:26]     t=484ms hwnd=0x6021A class="MSCTFIME UI" title="MSCTFIME UI" style=0x8C000000 ex=0x0 owner=0x40216 rect=0x0@0,0 visible=False
-[20:28:26]     t=607ms hwnd=0x70072 class="#32770" title="ICS COMPARE 3.0.23" style=0x94C801C5 ex=0x10101 owner=0x0 rect=427x673@329,43 visible=True
-[20:28:27] - F cold 2: process at poll end alive=True exit=alive, main found by title
-[20:28:27] - F cold 2: splash exists 362ms, splash painted 398ms, splash closed 467ms, splash stayed up 105ms, main window exists 524ms, main painted 559ms, responsive 559ms
-[20:28:27] - **PASS** F: cold 2 reaches a painted, responsive main window: main painted 559ms, responsive 559ms
-[20:28:27] - F cold 2 splash.log: absent (no file at C:\Users\runneradmin\AppData\Roaming\ICS COMPARE\splash.log)
-[20:28:27] - F cold 2 startup.log says: splash shown at 222 ms from process start (364 ms from the process being created)
-[20:28:29] - F cold 3: process at poll end alive=True exit=alive, main found by title
-[20:28:29] - F cold 3: splash exists 396ms, splash painted 439ms, splash closed 497ms, splash stayed up 101ms, main window exists 557ms, main painted 592ms, responsive 593ms
-[20:28:29] - **PASS** F: cold 3 reaches a painted, responsive main window: main painted 592ms, responsive 593ms
-[20:28:29] - F cold 3 splash.log: absent (no file at C:\Users\runneradmin\AppData\Roaming\ICS COMPARE\splash.log)
-[20:28:29] - F cold 3 startup.log says: splash shown at 207 ms from process start (398 ms from the process being created)
-[20:28:30] - F cold 4: process at poll end alive=True exit=alive, main found by title
-[20:28:30] - F cold 4: splash exists 336ms, splash painted 381ms, splash closed 494ms, splash stayed up 158ms, main window exists 556ms, main painted 573ms, responsive 574ms
-[20:28:30] - **PASS** F: cold 4 reaches a painted, responsive main window: main painted 573ms, responsive 574ms
-[20:28:30] - F cold 4 splash.log: absent (no file at C:\Users\runneradmin\AppData\Roaming\ICS COMPARE\splash.log)
-[20:28:30] - F cold 4 startup.log says: splash shown at 221 ms from process start (366 ms from the process being created)
-[20:28:32] - F cold 5: process at poll end alive=True exit=alive, main found by title
-[20:28:32] - F cold 5: splash exists 313ms, splash painted 347ms, splash closed 459ms, splash stayed up 146ms, main window exists 524ms, main painted 556ms, responsive 557ms
-[20:28:32] - **PASS** F: cold 5 reaches a painted, responsive main window: main painted 556ms, responsive 557ms
-[20:28:32] - F cold 5 splash.log: absent (no file at C:\Users\runneradmin\AppData\Roaming\ICS COMPARE\splash.log)
-[20:28:32] - F cold 5 startup.log says: splash shown at 213 ms from process start (354 ms from the process being created)
-[20:28:33] - F warm 1: process at poll end alive=True exit=alive, main found by title
-[20:28:33] - F warm 1: splash exists 330ms, splash painted 374ms, splash closed 510ms, splash stayed up 180ms, main window exists 509ms, main painted 551ms, responsive 552ms
-[20:28:33] - **PASS** F: warm 1 reaches a painted, responsive main window: main painted 551ms, responsive 552ms
-[20:28:33] - F warm 1 splash.log: absent (no file at C:\Users\runneradmin\AppData\Roaming\ICS COMPARE\splash.log)
-[20:28:33] - F warm 1 startup.log says: splash shown at 212 ms from process start (354 ms from the process being created)
-[20:28:33] - F warm 1 window timeline:
-[20:28:33]     t=195ms hwnd=0xC0216 class="HwndWrapper[IcsCompare;;80e96da8-e0fe-471f-b61e-a867af500a3b]" title="SystemResourceNotifyWindow" style=0x8C000000 ex=0x0 owner=0x0 rect=0x0@0,0 visible=False
-[20:28:33]     t=196ms hwnd=0xD0214 class="HwndWrapper[IcsCompare;;72ca0928-b05f-4185-aa74-44e637ab1507]" title="MediaContextNotificationWindow" style=0x84000000 ex=0x0 owner=0x0 rect=0x0@0,0 visible=False
-[20:28:33]     t=196ms hwnd=0xB015C class="HwndWrapper[IcsCompare;;ad56ab39-29cf-4e44-9f97-e7989142790c]" title="" style=0x4C00000 ex=0x100 owner=0x0 rect=136x39@0,0 visible=False
-[20:28:33]     t=196ms hwnd=0xC020A class="IME" title="Default IME" style=0x8C000000 ex=0x0 owner=0xB015C rect=0x0@0,0 visible=False
-[20:28:33]     t=259ms hwnd=0xF021A class="HwndWrapper[IcsCompare;;619cd601-9557-430c-8bce-1d81f18a520d]" title="" style=0x4C00000 ex=0x100 owner=0x0 rect=136x39@0,0 visible=False
-[20:28:33]     t=260ms hwnd=0xC0160 class="HwndWrapper[IcsCompare;;01d918b6-e874-41d9-a3f7-320b6567b744]" title="" style=0x6080000 ex=0x80000 owner=0xB017A rect=460x190@282,265 visible=False
-[20:28:33]     t=260ms hwnd=0xB017A class="HwndWrapper[IcsCompare;;3329998b-e4aa-4d39-b028-39d7ade0814f]" title="Hidden Window" style=0x4CF0000 ex=0x100 owner=0x0 rect=768x519@26,26 visible=False
-[20:28:33]     t=330ms hwnd=0xC0160 class="HwndWrapper[IcsCompare;;01d918b6-e874-41d9-a3f7-320b6567b744]" title="ICS COMPARE" style=0x16080000 ex=0x80000 owner=0xB017A rect=460x190@282,265 visible=True
-[20:28:33]     t=330ms hwnd=0xB0222 class="MSCTFIME UI" title="MSCTFIME UI" style=0x8C000000 ex=0x0 owner=0xC020A rect=0x0@0,0 visible=False
-[20:28:33]     t=508ms hwnd=0xD0160 class="#32770" title="ICS COMPARE 3.0.23" style=0x94C801C5 ex=0x10101 owner=0x0 rect=427x673@329,43 visible=True
-[20:28:35] - F warm 2: process at poll end alive=True exit=alive, main found by title
-[20:28:35] - F warm 2: splash exists 331ms, splash painted 362ms, splash closed 484ms, splash stayed up 153ms, main window exists 543ms, main painted 571ms, responsive 571ms
-[20:28:35] - **PASS** F: warm 2 reaches a painted, responsive main window: main painted 571ms, responsive 571ms
-[20:28:35] - F warm 2 splash.log: absent (no file at C:\Users\runneradmin\AppData\Roaming\ICS COMPARE\splash.log)
-[20:28:35] - F warm 2 startup.log says: splash shown at 216 ms from process start (358 ms from the process being created)
-[20:28:36] - F warm 3: process at poll end alive=True exit=alive, main found by title
-[20:28:36] - F warm 3: splash exists 348ms, splash painted 377ms, splash closed 512ms, splash stayed up 164ms, main window exists 512ms, main painted 556ms, responsive 557ms
-[20:28:36] - **PASS** F: warm 3 reaches a painted, responsive main window: main painted 556ms, responsive 557ms
-[20:28:36] - F warm 3 splash.log: absent (no file at C:\Users\runneradmin\AppData\Roaming\ICS COMPARE\splash.log)
-[20:28:36] - F warm 3 startup.log says: splash shown at 212 ms from process start (351 ms from the process being created)
-[20:28:38] - F warm 4: process at poll end alive=True exit=alive, main found by title
-[20:28:38] - F warm 4: splash exists 307ms, splash painted 351ms, splash closed 475ms, splash stayed up 168ms, main window exists 540ms, main painted 562ms, responsive 564ms
-[20:28:38] - **PASS** F: warm 4 reaches a painted, responsive main window: main painted 562ms, responsive 564ms
-[20:28:38] - F warm 4 splash.log: absent (no file at C:\Users\runneradmin\AppData\Roaming\ICS COMPARE\splash.log)
-[20:28:38] - F warm 4 startup.log says: splash shown at 218 ms from process start (358 ms from the process being created)
-[20:28:39] - F warm 5: process at poll end alive=True exit=alive, main found by title
-[20:28:39] - F warm 5: splash exists 324ms, splash painted 351ms, splash closed 478ms, splash stayed up 154ms, main window exists 540ms, main painted 577ms, responsive 578ms
-[20:28:39] - **PASS** F: warm 5 reaches a painted, responsive main window: main painted 577ms, responsive 578ms
-[20:28:39] - F warm 5 splash.log: absent (no file at C:\Users\runneradmin\AppData\Roaming\ICS COMPARE\splash.log)
-[20:28:39] - F warm 5 startup.log says: splash shown at 226 ms from process start (368 ms from the process being created)
-[20:28:39] | run | splash exists | splash painted | main exists | main painted | responsive |
-[20:28:39] | --- | --- | --- | --- | --- | --- |
-[20:28:39] | cold | 318 | 427 | 608 | 646 | 651 |
-[20:28:39] | cold | 362 | 398 | 524 | 559 | 559 |
-[20:28:39] | cold | 396 | 439 | 557 | 592 | 593 |
-[20:28:39] | cold | 336 | 381 | 556 | 573 | 574 |
-[20:28:39] | cold | 313 | 347 | 524 | 556 | 557 |
-[20:28:39] | warm | 330 | 374 | 509 | 551 | 552 |
-[20:28:39] | warm | 331 | 362 | 543 | 571 | 571 |
-[20:28:39] | warm | 348 | 377 | 512 | 556 | 557 |
-[20:28:39] | warm | 307 | 351 | 540 | 562 | 564 |
-[20:28:39] | warm | 324 | 351 | 540 | 577 | 578 |
-[20:28:39] - F cold splash: min 313ms, median 336ms, max 396ms over 5 runs
-[20:28:39] - F cold splashPaint: min 347ms, median 398ms, max 439ms over 5 runs
-[20:28:39] - F cold main: min 524ms, median 556ms, max 608ms over 5 runs
-[20:28:39] - F cold mainPaint: min 556ms, median 573ms, max 646ms over 5 runs
-[20:28:39] - F cold resp: min 557ms, median 574ms, max 651ms over 5 runs
-[20:28:39] - F warm splash: min 307ms, median 330ms, max 348ms over 5 runs
-[20:28:39] - F warm splashPaint: min 351ms, median 362ms, max 377ms over 5 runs
-[20:28:39] - F warm main: min 509ms, median 540ms, max 543ms over 5 runs
-[20:28:39] - F warm mainPaint: min 551ms, median 562ms, max 577ms over 5 runs
-[20:28:39] - F warm resp: min 552ms, median 564ms, max 578ms over 5 runs
-[20:28:39] - **PASS** F: the splash window is painted on every launch: missed on 0 runs
-[20:28:40] ## Phase A: connect through the popovers and the picker, then Compare
-[20:28:41] - window appeared: title "ICS COMPARE" 460x190 at 300ms
-[20:28:41] - shot splash-3.png: 460x190 colors=1 printwindow=True
-[20:28:41] inline image splash-3.png 892 bytes
-[20:28:41] - window appeared: title "ICS COMPARE 3.0.23" 427x673 at 400ms
-[20:28:45] - **PASS** A: main window opens: title: ICS COMPARE 3.0.23
-[20:28:45] - process DPI awareness: 1 (0=unaware,1=system,2=permonitor)
-[20:28:48] - **FAIL** A source: pill is present: 
-[20:28:48] - **FAIL** A target: pill is present: 
-[20:28:48] - **FAIL** A: Compare is present: 
-[20:28:48] - **FAIL** A: Save script is disabled with no statements: IsEnabled=missing
-[20:28:48] - **FAIL** A: Copy is disabled with no statements: IsEnabled=missing
-[20:28:48] - **FAIL** A: Save script is enabled once there are statements: IsEnabled=missing
-[20:28:48] - A: object list rows: 0 -> 
-[20:28:48] - **FAIL** A: Compare fills the object list: rows: 0
-[20:28:48] - shot A-after-compare.png: 427x673 colors=44 printwindow=True
-[20:28:48] inline image A-after-compare.png 38032 bytes
-[20:28:48] - **PASS** A: no exception text on the window after Compare: found: 
-[20:28:48] - A: object list rows: 0 -> 
-[20:28:48] - **FAIL** A: the object list fills after Compare: rows: 0
-[20:28:48] - **FAIL** A: the compared count matches the number of rows: no "Compared N objects" status line; texts: 
-[20:28:48] - **FAIL** A: the list carries the expected differences: looking for NewTable and OldTable in: 
-[20:28:48] - **FAIL** A: the list carries the changed table: looking for Customers
-[20:28:48] - A: definition pane elements: 
-[20:28:48] - **FAIL** A: both definition panes have an accessible name and id: 
-[20:28:52] - A: definition read took 7 attempt(s)
-[20:28:52] - **FAIL** A: Definitions shows DDL for the selected object: longest definition text: 0 chars, starts: 
-[20:28:52] - shot A-definitions.png: 427x673 colors=44 printwindow=True
-[20:28:52] inline image A-definitions.png 38032 bytes
-[20:28:58] - A: script read took 7 attempt(s)
-[20:28:58] - **FAIL** A: Script tab produces a script: script text: 0 chars, starts: 
-[20:28:58] - shot A-script-tab.png: 427x673 colors=44 printwindow=True
-[20:28:58] inline image A-script-tab.png 38032 bytes
-[20:28:58] - **FAIL** A: search box is present: 
-[20:28:58] - **FAIL** A: the list has group tick boxes: check boxes: 0
-[20:28:59] - **FAIL** A: Ctrl+F focuses the search box: focused id: 2
-[20:28:59] - **FAIL** A: the splitter can be dragged: no Thumb control
-[20:28:59] - **FAIL** A: Save script is present: 
-[20:28:59] <details><summary>tree: A: main window after compare (3)</summary>
-[20:28:59] ```
-[20:28:59] ControlType.Pane | id="2" | name="OK" | enabled=True | off=False
-[20:28:59] ControlType.Pane | id="20" | name="" | enabled=True | off=False
-[20:28:59] ControlType.Pane | id="65535" | name="The window could not be opened.
+-- [1] drop constraint PK__Customer__3214EC07C2B7EC61 on dbo.Customers   (DESTRUCTIVE)
+ALTER TABLE [dbo].[Customers] DROP CONSTRAINT [PK__Customer__3214EC07C2B7EC61];
+GO
 
-System.Windows.Markup.XamlParseException: Set property 'System.Windows.Controls.Grid.Row' threw an exception.
- ---> System.ArgumentException: '-1' is not a valid value for property 'Row'.
-   at System.Windows.DependencyObject.SetValueCommon(DependencyProperty dp, Object value, PropertyMetadata metadata, Boolean coerceWithDeferredReference, Boolean coerceWithCurrentValue, OperationType operationType, Boolean isInternal)
-   at System.Windows.DependencyObject.SetValue(DependencyProperty dp, Object value)
-   at MS.Internal.Xaml.Runtime.ClrObjectRuntime.SetValue(Object inst, XamlMember property, Object value)
-   --- End of inner exception stack trace ---
-   at System.Windows.Markup.XamlReader.RewrapException(Exception e, IXamlLineInfo lineInfo, Uri baseUri)
-   at System.Windows.Markup.WpfXamlLoader.Load(XamlReader xamlReader, IXamlObjectWriterFactory writerFactory, Boolean skipJournaledProperties, Object rootObject, XamlObjectWriterSettings settings, Uri baseUri)
-   at System.Windows.Markup.WpfXamlLoader.LoadBaml(XamlReader xamlReader, Boolean skipJournaledProperties, Object rootObject, XamlAccessLevel accessLevel, Uri baseUri)
-   at System.Windows.Markup.XamlReader.LoadBaml(Stream stream, ParserContext parserContext, Object parent, Boolean closeStream)
-   at System.Windows.Application.LoadComponent(Object component, Uri resourceLocator)
-   at SchemaCompare.App.MainWindow.InitializeComponent()
-   at SchemaCompare.App.MainWindow..ctor(MainViewModel viewModel, SettingsService settings)
-   at SchemaCompare.App.App.OpenMainWindow(ThemeService themes, AccentService accents)" | enabled=True | off=False
-[20:28:59] ```
-[20:28:59] </details>
-[20:29:00] - **PASS** A: the app closes cleanly with Alt+F4: exited=True
-[20:29:00] ### file after the manual pick: projects.json (219 bytes)
-[20:29:00] ```
-[20:29:00] {
+-- [2] drop constraint PK__Orders__3214EC07A3B4868E on dbo.Orders   (DESTRUCTIVE)
+ALTER TABLE [dbo].[Orders] DROP CONSTRAINT [PK__Orders__3214EC07A3B4868E];
+GO
+
+-- [3] create table dbo.OldTable
+CREATE TABLE [dbo].[OldTable] (
+    [Id] int NOT NULL,
+    CONSTRAINT [PK__OldTable__3214EC0779BF90AA] PRIMARY KEY CLUSTERED ([Id] ASC)
+);
+GO
+
+-- [4] add column City to dbo.Customers
+ALTER TABLE [dbo].[Customers] ADD [City] nvarchar(30) NULL;
+GO
+
+-- [5] drop column Email from dbo.Customers   (DESTRUCTIVE)
+ALTER TABLE [dbo].[Customers] DROP COLUMN [Email];
+GO
+
+-- [6] alter column Name to nvarchar(50)
+ALTER TABLE [dbo].[Customers] ALTER COLUMN [Name] nvarchar(50) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL;
+GO
+
+-- [7] add column Total to dbo.Orders
+ALTER TABLE [dbo].[Orders] ADD [Total] money NOT NULL;
+GO
+
+-- [8] add primary key PK__Customer__3214EC0709DBDE06 on dbo.Customers
+ALTER TABLE [dbo].[Customers] ADD CONSTRAINT [PK__Customer__3214EC0709DBDE06] PRIMARY KEY CLUSTERED ([Id] ASC);
+GO
+
+-- [9] add primary key PK__Orders__3214EC0736C34038 on dbo.Orders
+ALTER TABLE [dbo].[Orders] ADD CONSTRAINT [PK__Orders__3214EC0736C34038] PRIMARY KEY CLUSTERED ([Id] ASC);
+GO
+COMMIT TRANSACTION;
+GO
+
+[20:39:13] ```
+[20:39:13] </details>
+[20:39:13] <details><summary>tree: A: main window after compare (123)</summary>
+[20:39:13] ```
+[20:39:13] ControlType.Window | id="" | name="" | enabled=True | off=False
+[20:39:13] ControlType.ToolTip | id="" | name="Drag to give the list or the lower pane more room" | enabled=True | off=False
+[20:39:13] ControlType.Text | id="" | name="Drag to give the list or the lower pane more room" | enabled=True | off=False
+[20:39:13] ControlType.Text | id="" | name="ICS" | enabled=True | off=False
+[20:39:13] ControlType.Text | id="" | name="ICS COMPARE 3.0.24" | enabled=True | off=False
+[20:39:13] ControlType.RadioButton | id="ModeDatabase" | name="Mode: database compare" | enabled=True | off=False
+[20:39:13] ControlType.Text | id="" | name="?????? ????? ????????" | enabled=True | off=False
+[20:39:13] ControlType.RadioButton | id="ModeScreen" | name="Mode: screen compare" | enabled=True | off=False
+[20:39:13] ControlType.Text | id="" | name="?????? ???????" | enabled=True | off=False
+[20:39:13] ControlType.Button | id="SourcePill" | name="Source database" | enabled=True | off=False
+[20:39:13] ControlType.Text | id="" | name="CompareA" | enabled=True | off=False
+[20:39:13] ControlType.Text | id="" | name="(localdb)\MSSQLLocalDB · Windows login" | enabled=True | off=False
+[20:39:13] ControlType.Text | id="" | name="?" | enabled=True | off=False
+[20:39:13] ControlType.Text | id="" | name="?" | enabled=True | off=False
+[20:39:13] ControlType.Button | id="TargetPill" | name="Target database" | enabled=True | off=False
+[20:39:13] ControlType.Text | id="" | name="CompareB" | enabled=True | off=False
+[20:39:13] ControlType.Text | id="" | name="(localdb)\MSSQLLocalDB · Windows login" | enabled=True | off=False
+[20:39:13] ControlType.Text | id="" | name="?" | enabled=True | off=False
+[20:39:13] ControlType.Button | id="SwapSides" | name="Swap source and target" | enabled=True | off=False
+[20:39:13] ControlType.Text | id="" | name="?" | enabled=True | off=False
+[20:39:13] ControlType.Button | id="Compare" | name="Compare" | enabled=True | off=False
+[20:39:13] ControlType.Text | id="" | name="Compare" | enabled=True | off=False
+[20:39:13] ControlType.Button | id="ToggleTheme" | name="Switch between the light and dark theme" | enabled=True | off=False
+[20:39:13] ControlType.Button | id="MoreMenu" | name="More: recent pairs, snapshots, history" | enabled=True | off=False
+[20:39:13] ControlType.Text | id="" | name="…" | enabled=True | off=False
+[20:39:13] ControlType.Edit | id="ObjectSearchBox" | name="" | enabled=True | off=False
+[20:39:13] ControlType.Text | id="" | name="Search by name or type" | enabled=True | off=False
+[20:39:13] ControlType.Button | id="TypeFilter" | name="Filter by object type" | enabled=True | off=False
+[20:39:13] ControlType.Text | id="" | name="?? ??????? 8" | enabled=True | off=False
+[20:39:13] ControlType.Text | id="" | name="?" | enabled=True | off=False
+[20:39:13] ControlType.Text | id="" | name="Script saved to D:\a\ics-sql-compare\ics-sql-compare\artifacts\saved-script.sql" | enabled=True | off=False
+[20:39:13] ControlType.Text | id="" | name="TYPE" | enabled=True | off=False
+[20:39:13] ControlType.Text | id="" | name="NAME" | enabled=True | off=False
+[20:39:13] ControlType.Text | id="" | name="CHANGE" | enabled=True | off=False
+[20:39:13] ControlType.Text | id="" | name="WHAT" | enabled=True | off=False
+[20:39:13] ControlType.List | id="" | name="" | enabled=True | off=False
+[20:39:13] ControlType.Group | id="" | name="Different" | enabled=True | off=False
+[20:39:13] ControlType.ListItem | id="" | name="dbo.Customers, Update (Table)" | enabled=True | off=False
+[20:39:13] ControlType.CheckBox | id="TickObject" | name="dbo.Customers" | enabled=True | off=False
+[20:39:13] ControlType.Text | id="" | name="Table" | enabled=True | off=False
+[20:39:13] ControlType.Text | id="" | name="dbo.Customers" | enabled=True | off=False
+[20:39:13] ControlType.Text | id="" | name="Update" | enabled=True | off=False
+[20:39:13] ControlType.Text | id="" | name="3 columns · 2 indexs" | enabled=True | off=False
+[20:39:13] ControlType.ListItem | id="" | name="dbo.Orders, Update (Table)" | enabled=True | off=False
+[20:39:13] ControlType.CheckBox | id="TickObject" | name="dbo.Orders" | enabled=True | off=False
+[20:39:13] ControlType.Text | id="" | name="Table" | enabled=True | off=False
+[20:39:13] ControlType.Text | id="" | name="dbo.Orders" | enabled=True | off=False
+[20:39:13] ControlType.Text | id="" | name="Update" | enabled=True | off=False
+[20:39:13] ControlType.Text | id="" | name="1 column · 2 indexs" | enabled=True | off=False
+[20:39:13] ControlType.Group | id="" | name="Only in source" | enabled=True | off=False
+[20:39:13] ControlType.ListItem | id="" | name="dbo.OldTable, Add (Table)" | enabled=True | off=False
+[20:39:13] ControlType.CheckBox | id="TickObject" | name="dbo.OldTable" | enabled=True | off=False
+[20:39:13] ControlType.Text | id="" | name="Table" | enabled=True | off=False
+[20:39:13] ControlType.Text | id="" | name="dbo.OldTable" | enabled=True | off=False
+[20:39:13] ControlType.Text | id="" | name="Add" | enabled=True | off=False
+[20:39:13] ControlType.Text | id="" | name="created on the target" | enabled=True | off=False
+[20:39:13] ControlType.Group | id="" | name="Only in target" | enabled=True | off=False
+[20:39:13] ControlType.ListItem | id="" | name="dbo.NewTable, Remove (Table)" | enabled=True | off=False
+[20:39:13] ControlType.CheckBox | id="TickObject" | name="dbo.NewTable" | enabled=True | off=False
+[20:39:13] ControlType.Text | id="" | name="Table" | enabled=True | off=False
+[20:39:13] ControlType.Text | id="" | name="dbo.NewTable" | enabled=True | off=False
+[20:39:13] ControlType.Text | id="" | name="Remove" | enabled=True | off=False
+[20:39:13] ControlType.Text | id="" | name="dropped from the target" | enabled=True | off=False
+[20:39:13] ControlType.Thumb | id="" | name="" | enabled=True | off=False
+[20:39:13] ControlType.RadioButton | id="ChangesTab" | name="?????????" | enabled=True | off=False
+[20:39:13] ControlType.Text | id="" | name="?????????" | enabled=True | off=False
+[20:39:13] ControlType.RadioButton | id="DefinitionsTab" | name="Definitions" | enabled=True | off=False
+[20:39:13] ControlType.Text | id="" | name="Definitions" | enabled=True | off=False
+[20:39:13] ControlType.RadioButton | id="ScriptTab" | name="Script" | enabled=True | off=False
+[20:39:13] ControlType.Text | id="" | name="Script" | enabled=True | off=False
+[20:39:13] ControlType.Text | id="" | name="?? ????? ??? ?????? ???? ??? ?????" | enabled=True | off=False
+[20:39:13] ControlType.Pane | id="" | name="" | enabled=True | off=False
+[20:39:13] ControlType.List | id="ChangesList" | name="?????????" | enabled=True | off=False
+[20:39:13] ControlType.DataItem | id="" | name="SchemaCompare.Core.Reporting.ChangeGroup" | enabled=True | off=False
+[20:39:13] ControlType.Text | id="" | name="5 ??????? ???? dbo.Customers" | enabled=True | off=False
+[20:39:13] ControlType.List | id="" | name="" | enabled=True | off=False
+[20:39:13] ControlType.DataItem | id="" | name="SchemaCompare.Core.Reporting.ChangeLine" | enabled=True | off=False
+[20:39:13] ControlType.Text | id="" | name="?????" | enabled=True | off=False
+[20:39:13] ControlType.Text | id="" | name="?????? ??? [Name] ?? ?? 50 ??? ?? 80" | enabled=True | off=False
+[20:39:14] ControlType.DataItem | id="" | name="SchemaCompare.Core.Reporting.ChangeLine" | enabled=True | off=False
+[20:39:14] ControlType.Text | id="" | name="?????" | enabled=True | off=False
+[20:39:14] ControlType.Text | id="" | name="????? ???? [City]" | enabled=True | off=False
+[20:39:14] ControlType.DataItem | id="" | name="SchemaCompare.Core.Reporting.ChangeLine" | enabled=True | off=False
+[20:39:14] ControlType.Text | id="" | name="???" | enabled=True | off=False
+[20:39:14] ControlType.Text | id="" | name="?????? ???? [Email]" | enabled=True | off=False
+[20:39:14] ControlType.DataItem | id="" | name="SchemaCompare.Core.Reporting.ChangeLine" | enabled=True | off=False
+[20:39:14] ControlType.Text | id="" | name="?????" | enabled=True | off=False
+[20:39:14] ControlType.Text | id="" | name="????? ???? [PK__Customer__3214EC0709DBDE06]" | enabled=True | off=False
+[20:39:14] ControlType.DataItem | id="" | name="SchemaCompare.Core.Reporting.ChangeLine" | enabled=True | off=False
+[20:39:14] ControlType.Text | id="" | name="???" | enabled=True | off=False
+[20:39:14] ControlType.Text | id="" | name="?????? ???? [PK__Customer__3214EC07C2B7EC61]" | enabled=True | off=False
+[20:39:14] ControlType.DataItem | id="" | name="SchemaCompare.Core.Reporting.ChangeGroup" | enabled=True | off=False
+[20:39:14] ControlType.Text | id="" | name="????? ???? ???? dbo.OldTable" | enabled=True | off=False
+[20:39:14] ControlType.List | id="" | name="" | enabled=True | off=False
+[20:39:14] ControlType.DataItem | id="" | name="SchemaCompare.Core.Reporting.ChangeLine" | enabled=True | off=False
+[20:39:14] ControlType.Text | id="" | name="?????" | enabled=True | off=False
+[20:39:14] ControlType.Text | id="" | name="?????? ?????? ???? [dbo].[OldTable]" | enabled=True | off=False
+[20:39:14] ControlType.DataItem | id="" | name="SchemaCompare.Core.Reporting.ChangeGroup" | enabled=True | off=False
+[20:39:14] ControlType.Text | id="" | name="3 ??????? ???? dbo.Orders" | enabled=True | off=False
+[20:39:14] ControlType.List | id="" | name="" | enabled=True | off=False
+[20:39:14] ControlType.DataItem | id="" | name="SchemaCompare.Core.Reporting.ChangeLine" | enabled=True | off=False
+[20:39:14] ControlType.Text | id="" | name="?????" | enabled=True | off=False
+[20:39:14] ControlType.Text | id="" | name="????? ???? [Total]" | enabled=True | off=False
+[20:39:14] ControlType.DataItem | id="" | name="SchemaCompare.Core.Reporting.ChangeLine" | enabled=True | off=False
+[20:39:14] ControlType.Text | id="" | name="?????" | enabled=True | off=False
+[20:39:14] ControlType.Text | id="" | name="????? ???? [PK__Orders__3214EC0736C34038]" | enabled=True | off=False
+[20:39:14] ControlType.DataItem | id="" | name="SchemaCompare.Core.Reporting.ChangeLine" | enabled=True | off=False
+[20:39:14] ControlType.Text | id="" | name="???" | enabled=True | off=False
+[20:39:14] ControlType.Text | id="" | name="?????? ???? [PK__Orders__3214EC07A3B4868E]" | enabled=True | off=False
+[20:39:14] ControlType.DataItem | id="" | name="SchemaCompare.Core.Reporting.ChangeGroup" | enabled=True | off=False
+[20:39:14] ... truncated
+[20:39:14] ```
+[20:39:14] </details>
+[20:39:15] - **PASS** A: the app closes cleanly with Alt+F4: exited=True
+[20:39:15] ### file after the manual pick: last-comparison.json (9624 bytes)
+[20:39:15] ```
+[20:39:15] {"FormatVersion":1,"ProductVersion":"3.0.24","ComparedAtUtc":"2026-12-11T20:38:45.7787999Z","SourceLabel":"runnervm97w80\\LOCALDB#2E036098 / CompareA","TargetLabel":"runnervm97w80\\LOCALDB#2E036098 / CompareB","Scope":{"Tables":true,"Views":true,"Procedures":true,"Functions":true,"Indexes":true,"Sequences":true,"Synonyms":true,"Permissions":true,"IsEmpty":false,"NeedsTableStructure":true,"NeedsProgrammableObjects":true},"Options":{"Scope":{"Tables":true,"Views":true,"Procedures":true,"Functions":true,"Indexes":true,"Sequences":true,"Synonyms":true,"Permissions":true,"IsEmpty":false,"NeedsTableStructure":true,"NeedsProgrammableObjects":true},"IgnoreWhitespace":true,"IgnoreCaseInDefinitions":true,"IgnoreColumnOrder":true,"IgnoreCollation":true,"DetectRenames":true,"CompareIndexes":true,"CompareForeignKeys":true,"CompareCheckConstraints":true,"CompareDefaults":true,"IncludeIdentical":true},"Source":{"ServerName":"runnervm97w80\\LOCALDB#2E036098","DatabaseName":"CompareA","ProductVersion":"17.0.4025.3","CapturedAtUtc":"2026-12-11T20:38:41.7934721Z","Tables":[{"Schema":"dbo","Name":"Customers","Columns":[{"Name":"Id","Ordinal":1,"TypeName":"int","MaxLength":4,"Precision":10,"Scale":0,"IsNullable":false,"IsIdentity":false,"IsComputed":false,"TypeDisplay":"int","HasDefault":false},{"Name":"Name","Ordinal":2,"TypeName":"nvarchar","MaxLength":100,"Precision":0,"Scale":0,"IsNullable":false,"IsIdentity":false,"IsComputed":false,"CollationName":"SQL_Latin1_General_CP1_CI_AS","TypeDisplay":"nvarchar(50)","HasDefault":false},{"Name":"City","Ordinal":3,"TypeName":"nvarchar","MaxLength":60,"Precision":0,"Scale":0,"IsNullable":true,"IsIdentity":false,"IsComputed":false,"CollationName":"SQL_Latin1_General_CP1_CI_AS","TypeDisplay":"nvarchar(30)","HasDefault":false}],"Indexes":[{"Name":"PK__Customer__3214EC0709DBDE06","IsUnique":true,"IsPrimaryKey":true,"IsUniqueConstraint":false,"TypeDescription":"CLUSTERED","KeyColumns":[{"Name":"Id","Descending":false}],"IncludedColumns":[],"HasFilter":false,"IsDisabled":false,"KeySignature":"Id ASC","IncludedSignature":"","IsConstraintBacked":true}],"ForeignKeys":[],"CheckConstraints":[],"Key":{"Kind":"Table","Schema":"dbo","Name":"Customers","FullName":"dbo.Customers"},"FullName":"dbo.Customers"},{"Schema":"dbo","Name":"OldTable","Columns":[{"Name":"Id","Ordinal":1,"TypeName":"int","MaxLength":4,"Precision":10,"Scale":0,"IsNullable":false,"IsIdentity":false,"IsComputed":false,"TypeDisplay":"int","HasDefault":false}],"Indexes":[{"Name":"PK__OldTable__3214EC0779BF90AA","IsUnique":true,"IsPrimaryKey":true,"IsUniqueConstraint":false,"TypeDescription":"CLUSTERED","KeyColumns":[{"Name":"Id","Descending":false}],"IncludedColumns":[],"HasFilter":false,"IsDisabled":false,"KeySignature":"Id ASC","IncludedSignature":"","IsConstraintBacked":true}],"ForeignKeys":[],"CheckConstraints":[],"Key":{"Kind":"Table","Schema":"dbo","Name":"OldTable","FullName":"dbo.OldTable"},"FullName":"dbo.OldTable"},{"Schema":"dbo","Name":"Orders","Columns":[{"Name":"Id","Ordinal":1,"TypeName":"int","MaxLength":4,"Precision":10,"Scale":0,"IsNullable":false,"IsIdentity":false,"IsComputed":false,"TypeDisplay":"int","HasDefault":false},{"Name":"CustomerId","Ordinal":2,"TypeName":"int","MaxLength":4,"Precision":10,"Scale":0,"IsNullable":false,"IsIdentity":false,"IsComputed":false,"TypeDisplay":"int","HasDefault":false},{"Name":"Total","Ordinal":3,"TypeName":"money","MaxLength":8,"Precision":19,"Scale":4,"IsNullable":false,"IsIdentity":false,"IsComputed":false,"TypeDisplay":"money","HasDefault":false}],"Indexes":[{"Name":"PK__Orders__3214EC0736C34038","IsUnique":true,"IsPrimaryKey":true,"IsUniqueConstraint":false,"TypeDescription":"CLUSTERED","KeyColumns":[{"Name":"Id","Descending":false}],"IncludedColumns":[],"HasFilter":false,"IsDisabled":false,"KeySignature":"Id ASC","IncludedSignature":"","IsConstraintBacked":true}],"ForeignKeys":[],"CheckConstraints":[],"Key":{"Kind":"Table","Schema":"dbo","Name":"Orders","FullName":"dbo.Orders"},"FullName":"dbo.Orders"}],"ProgrammableObjects":[],"Sequences":[],"Synonyms":[],"Permissions":[],"SkippedTypes":[],"DisplayName":"runnervm97w80\\LOCALDB#2E036098 / CompareA"},"Target":{"ServerName":"runnervm97w80\\LOCALDB#2E036098","DatabaseName":"CompareB","ProductVersion":"17.0.4025.3","CapturedAtUtc":"2026-12-11T20:38:41.7937038Z","Tables":[{"Schema":"dbo","Name":"Customers","Columns":[{"Name":"Id","Ordinal":1,"TypeName":"int","MaxLength":4,"Precision":10,"Scale":0,"IsNullable":false,"IsIdentity":false,"IsComputed":false,"TypeDisplay":"int","HasDefault":false},{"Name":"Name","Ordinal":2,"TypeName":"nvarchar","MaxLength":160,"Precision":0,"Scale":0,"IsNullable":false,"IsIdentity":false,"IsComputed":false,"CollationName":"SQL_Latin1_General_CP1_CI_AS","TypeDisplay":"nvarchar(80)","HasDefault":false},{"Name":"Email","Ordinal":3,"TypeName":"nvarchar","MaxLength":200,"Precision":0,"Scale":0,"IsNullable":true,"IsIdentity":false,"IsComputed":false,"CollationName":"SQL_Latin1_General_CP1_CI_AS","TypeDisplay":"nvarchar(100)","HasDefault":false}],"Indexes":[{"Name":"PK__Customer__3214EC07C2B7EC61","IsUnique":true,"IsPrimaryKey":true,"IsUniqueConstraint":false,"TypeDescription":"CLUSTERED","KeyColumns":[{"Name":"Id","Descending":false}],"IncludedColumns":[],"HasFilter":false,"IsDisabled":false,"KeySignature":"Id ASC","IncludedSignature":"","IsConstraintBacked":true}],"ForeignKeys":[],"CheckConstraints":[],"Key":{"Kind":"Table","Schema":"dbo","Name":"Customers","FullName":"dbo.Customers"},"FullName":"dbo.Customers"},{"Schema":"dbo","Name":"NewTable","Columns":[{"Name":"Id","Ordinal":1,"TypeName":"int","MaxLength":4,"Precision":10,"Scale":0,"IsNullable":false,"IsIdentity":false,"IsComputed":false,"TypeDisplay":"int","HasDefault":false},{"Name":"Note","Ordinal":2,"TypeName":"nvarchar","MaxLength":400,"Precision":0,"Scale":0,"IsNullable":true,"IsIdentity":false,"IsComputed":false,"CollationName":"SQL_Latin1_General_CP1_CI_AS","TypeDisplay":"nvarchar(200)","HasDefault":false}],"Indexes":[{"Name":"PK__NewTable__3214EC071A2D3BA2","IsUnique":true,"IsPrimaryKey":true,"IsUniqueConstraint":false,"TypeDescription":"CLUSTERED","KeyColumns":[{"Name":"Id","Descending":false}],"IncludedColumns":[],"HasFilter":false,"IsDisabled":false,"KeySignature":"Id ASC","IncludedSignature":"","IsConstraintBacked":true}],"ForeignKeys":[],"CheckConstraints":[],"Key":{"Kind":"Table","Schema":"dbo","Name":"NewTable","FullName":"dbo.NewTable"},"FullName":"dbo.NewTable"},{"Schema":"dbo","Name":"Orders","Columns":[{"Name":"Id","Ordinal":1,"TypeName":"int","MaxLength":4,"Precision":10,"Scale":0,"IsNullable":false,"IsIdentity":false,"IsComputed":false,"TypeDisplay":"int","HasDefault":false},{"Name":"CustomerId","Ordinal":2,"TypeName":"int","MaxLength":4,"Precision":10,"Scale":0,"IsNullable":false,"IsIdentity":false,"IsComputed":false,"TypeDisplay":"int","HasDefault":false}],"Indexes":[{"Name":"PK__Orders__3214EC07A3B4868E","IsUnique":true,"IsPrimaryKey":true,"IsUniqueConstraint":false,"TypeDescription":"CLUSTERED","KeyColumns":[{"Name":"Id","Descending":false}],"IncludedColumns":[],"HasFilter":false,"IsDisabled":false,"KeySignature":"Id ASC","IncludedSignature":"","IsConstraintBacked":true}],"ForeignKeys":[],"CheckConstraints":[],"Key":{"Kind":"Table","Schema":"dbo","Name":"Orders","FullName":"dbo.Orders"},"FullName":"dbo.Orders"}],"ProgrammableObjects":[],"Sequences":[],"Synonyms":[],"Permissions":[],"SkippedTypes":[],"DisplayName":"runnervm97w80\\LOCALDB#2E036098 / CompareB"},"Differences":[{"ObjectKind":"Table","SchemaName":"dbo","ObjectName":"Customers","ObjectTypeLabel":"Table","Kind":"Modified","Details":[{"Type":"Modify","Scope":"Column","Name":"Name","Property":"Type","SourceValue":"nvarchar(50)","TargetValue":"nvarchar(80)","RequiresManualIntervention":false},{"Type":"Add","Scope":"Column","Name":"City","SourceValue":"nvarchar(30) NULL","RequiresManualIntervention":false,"Note":"column exists only in source"},{"Type":"Remove","Scope":"Column","Name":"Email","TargetValue":"nvarchar(100) NULL","RequiresManualIntervention":false,"Note":"column exists only in target"},{"Type":"Add","Scope":"Index","Name":"PK__Customer__3214EC0709DBDE06","SourceValue":"CLUSTERED UNIQUE (Id ASC)","RequiresManualIntervention":false,"Note":"constraint missing in target"},{"Type":"Remove","Scope":"Index","Name":"PK__Customer__3214EC07C2B7EC61","TargetValue":"CLUSTERED UNIQUE (Id ASC)","RequiresManualIntervention":false,"Note":"constraint exists only in target"}]},{"ObjectKind":"Table","SchemaName":"dbo","ObjectName":"OldTable","ObjectTypeLabel":"Table","Kind":"SourceOnly","Details":[{"Type":"Add","Scope":"Object","Name":"dbo.OldTable","RequiresManualIntervention":false,"Note":"object exists only in source"}]},{"ObjectKind":"Table","SchemaName":"dbo","ObjectName":"Orders","ObjectTypeLabel":"Table","Kind":"Modified","Details":[{"Type":"Add","Scope":"Column","Name":"Total","SourceValue":"money NOT NULL","RequiresManualIntervention":false,"Note":"column exists only in source"},{"Type":"Add","Scope":"Index","Name":"PK__Orders__3214EC0736C34038","SourceValue":"CLUSTERED UNIQUE (Id ASC)","RequiresManualIntervention":false,"Note":"constraint missing in target"},{"Type":"Remove","Scope":"Index","Name":"PK__Orders__3214EC07A3B4868E","TargetValue":"CLUSTERED UNIQUE (Id ASC)","RequiresManualIntervention":false,"Note":"constraint exists only in target"}]},{"ObjectKind":"Table","SchemaName":"dbo","ObjectName":"NewTable","ObjectTypeLabel":"Table","Kind":"TargetOnly","Details":[{"Type":"Remove","Scope":"Object","Name":"dbo.NewTable","RequiresManualIntervention":false,"Note":"object exists only in target"}]}]}
+[20:39:15] ```
+[20:39:15] ### file after the manual pick: projects.json (701 bytes)
+[20:39:15] ```
+[20:39:15] {
   "FormatVersion": 1,
-  "SelectedId": "8ca203d2f14949f482323f368b388502",
+  "SelectedId": "d19d7176a6b14125a8f987def856bfd8",
   "Projects": [
     {
       "FormatVersion": 1,
-      "Id": "8ca203d2f14949f482323f368b388502",
-      "Name": "Project 1"
+      "Id": "d19d7176a6b14125a8f987def856bfd8",
+      "Name": "Project 1",
+      "SourceConnectionString": "Data Source=(localdb)\\MSSQLLocalDB;Initial Catalog=CompareA;Integrated Security=True;Connect Timeout=15;Trust Server Certificate=True;Application Name=\u0022ICS COMPARE\u0022",
+      "TargetConnectionString": "Data Source=(localdb)\\MSSQLLocalDB;Initial Catalog=CompareB;Integrated Security=True;Connect Timeout=15;Trust Server Certificate=True;Application Name=\u0022ICS COMPARE\u0022",
+      "LastComparedUtc": "2026-12-11T20:38:45.8155666Z"
     }
   ]
 }
-[20:29:00] ```
-[20:29:00] ### file after the manual pick: settings.ini (166 bytes)
-[20:29:00] ```
-[20:29:00] # ICS COMPARE settings
+[20:39:15] ```
+[20:39:15] ### file after the manual pick: settings.ini (527 bytes)
+[20:39:15] ```
+[20:39:15] # ICS COMPARE settings
 theme=light
 accent=#38BDF8
-source=
-target=
-windowwidth=1280
-windowheight=820
+source=Data Source=(localdb)\\MSSQLLocalDB;Initial Catalog=CompareA;Integrated Security=True;Connect Timeout=15;Trust Server Certificate=True;Application Name="ICS COMPARE"
+target=Data Source=(localdb)\\MSSQLLocalDB;Initial Catalog=CompareB;Integrated Security=True;Connect Timeout=15;Trust Server Certificate=True;Application Name="ICS COMPARE"
+windowwidth=1000
+windowheight=696
+window.left=12
+window.top=12
 windowmaximized=false
 recent=
 rememberpasswords=true
 
-[20:29:00] ```
-[20:29:00] ### settings written by the app after the manual pick
-[20:29:00] ```
-[20:29:00] source=
-[20:29:00] target=
-[20:29:00] ```
-[20:29:00] - **FAIL** A: the picked source database is saved in the connection string: saved: source=
-[20:29:00] - **FAIL** A: the picked target database is saved in the connection string: saved: target=
-[20:29:00] ## Phase B: preset connections, deep matrix
-[20:29:01] - window appeared: title "ICS COMPARE" 460x190 at 300ms
-[20:29:01] - shot splash-3.png: 460x190 colors=1 printwindow=True
-[20:29:01] inline image splash-3.png 892 bytes
-[20:29:01] - window appeared: title "ICS COMPARE 3.0.23" 427x673 at 400ms
-[20:29:05] - **PASS** B: main window opens: title: ICS COMPARE 3.0.23
-[20:29:08] - B: the app came up with: 
-[20:29:08] - B: the source= and target= lines in settings.ini are not what the app restores; the pair it shows comes from the last comparison, so both sides are set through the picker below
-[20:29:08] - **FAIL** B source: pill is present: 
-[20:29:08] - **FAIL** B target: pill is present: 
-[20:29:09] - **PASS** B: the window is at the fitted size 1000x696: actual: 1000x696
-[20:29:09] #### header geometry at 1000x696: window 1000x696 (screen x 0..1000)
-[20:29:09] | label | id | left | right | width | offscreen |
-[20:29:09] | --- | --- | --- | --- | --- | --- |
-[20:29:09] - **PASS** no header control is clipped at 1000x696: outside or offscreen:  (window x 0..1000)
-[20:29:09] - **PASS** no two header controls overlap at 1000x696: 
-[20:29:09] | left control | right control | gap px |
-[20:29:09] | --- | --- | --- |
-[20:29:09] - brand element: not found
-[20:29:09] - **FAIL** the gap from SourcePill to SwapSides is 10px: missing element: SourcePill
-[20:29:09] - **FAIL** the gap from SwapSides to TargetPill is 10px: missing element: SwapSides
-[20:29:09] - **FAIL** the gap from TargetPill to Compare is 14px: missing element: TargetPill
-[20:29:09] - **FAIL** the gap from Compare to ToggleTheme is 14px: missing element: Compare
-[20:29:09] - **FAIL** the gap from ToggleTheme to MoreMenu is 8px: missing element: ToggleTheme
-[20:29:09] - shot B-main-1000x696.png: 1000x696 colors=44 printwindow=True
-[20:29:09] inline image B-main-1000x696.png 44261 bytes
-[20:29:10] <details><summary>tree: B: main window (3)</summary>
-[20:29:10] ```
-[20:29:10] ControlType.Pane | id="2" | name="OK" | enabled=True | off=False
-[20:29:10] ControlType.Pane | id="20" | name="" | enabled=True | off=False
-[20:29:10] ControlType.Pane | id="65535" | name="The window could not be opened.
+[20:39:15] ```
+[20:39:15] ### settings written by the app after the manual pick
+[20:39:15] ```
+[20:39:15] source=Data Source=(localdb)\\MSSQLLocalDB;Initial Catalog=CompareA;Integrated Security=True;Connect Timeout=15;Trust Server Certificate=True;Application Name="ICS COMPARE"
+[20:39:15] target=Data Source=(localdb)\\MSSQLLocalDB;Initial Catalog=CompareB;Integrated Security=True;Connect Timeout=15;Trust Server Certificate=True;Application Name="ICS COMPARE"
+[20:39:15] ```
+[20:39:15] - **PASS** A: the picked source database is saved in the connection string: saved: source=Data Source=(localdb)\\MSSQLLocalDB;Initial Catalog=CompareA;Integrated Security=True;Connect Timeout=15;Trust Server Certificate=True;Application Name="ICS COMPARE"
+[20:39:15] - **PASS** A: the picked target database is saved in the connection string: saved: target=Data Source=(localdb)\\MSSQLLocalDB;Initial Catalog=CompareB;Integrated Security=True;Connect Timeout=15;Trust Server Certificate=True;Application Name="ICS COMPARE"
+[20:39:15] ## Phase B: preset connections, deep matrix
+[20:39:15] - window appeared: title "ICS COMPARE" 460x190 at 300ms
+[20:39:15] - shot splash-3.png: 460x190 colors=1 printwindow=True
+[20:39:15] inline image splash-3.png 892 bytes
+[20:39:15] - window appeared: title "ICS COMPARE 3.0.24" 1000x696 at 500ms
+[20:39:19] - **PASS** B: main window opens: title: ICS COMPARE 3.0.24
+[20:39:22] - B: the app came up with: ICS | ICS COMPARE 3.0.24 | ?????? ????? ???????? | ?????? ??????? | CompareA | (localdb)\MSSQLLocalDB · Windows login | ? | ? | CompareB | (localdb)\MSSQLLocalDB · Windows login
+[20:39:22] - B: the source= and target= lines in settings.ini are not what the app restores; the pair it shows comes from the last comparison, so both sides are set through the picker below
+[20:39:22] - **PASS** B source: pill is present: 
+[20:39:22] - **PASS** B source: popover opens: 
+[20:39:24] - **PASS** B source: popover has a close button: id="CloseSourcePopover" name="Close"
+[20:39:24] - **PASS** B source: database picker is present: 
+[20:39:24] - **PASS** B source: database list opens: 
+[20:39:27] - B source: database list text: Databases on this server | CompareA | CompareB | master | model | msdb | tempdb
+[20:39:27] - **PASS** B source: database list shows no exception: exception text: 
+[20:39:27] - shot B source-database-list.png: 280x225 colors=21 printwindow=True
+[20:39:28] inline image B source-database-list.png 4438 bytes
+[20:39:28] - **PASS** B source: database list shows CompareA: names: CompareA, CompareB, master, model, msdb, tempdb
+[20:39:28] - B source: clicked the row "CompareA" at 698,372
+[20:39:28] - **PASS** B source: a database row can be clicked: 
+[20:39:29] - **PASS** B source: the clicked row is selected: selected: CompareA
+[20:39:31] - **PASS** B source: the pill shows the chosen database: window texts: ICS | ICS COMPARE 3.0.24 | ?????? ????? ???????? | ?????? ??????? | CompareA | (localdb)\MSSQLLocalDB · Windows login | ? | ? | CompareB | (localdb)\MSSQLLocalDB · Windows login | ? | ?
+[20:39:31] - **PASS** B target: pill is present: 
+[20:39:31] - **PASS** B target: popover opens: 
+[20:39:32] - **PASS** B target: popover has a close button: id="CloseTargetPopover" name="Close"
+[20:39:33] - **PASS** B target: database picker is present: 
+[20:39:33] - **PASS** B target: database list opens: 
+[20:39:36] - B target: database list text: Databases on this server | CompareA | CompareB | master | model | msdb | tempdb
+[20:39:36] - **PASS** B target: database list shows no exception: exception text: 
+[20:39:36] - shot B target-database-list.png: 280x225 colors=24 printwindow=True
+[20:39:36] inline image B target-database-list.png 4445 bytes
+[20:39:36] - **PASS** B target: database list shows CompareB: names: CompareA, CompareB, master, model, msdb, tempdb
+[20:39:36] - B target: clicked the row "CompareB" at 849,402
+[20:39:36] - **PASS** B target: a database row can be clicked: 
+[20:39:37] - **PASS** B target: the clicked row is selected: selected: CompareB
+[20:39:39] - **PASS** B target: the pill shows the chosen database: window texts: ICS | ICS COMPARE 3.0.24 | ?????? ????? ???????? | ?????? ??????? | CompareA | (localdb)\MSSQLLocalDB · Windows login | ? | ? | CompareB | (localdb)\MSSQLLocalDB · Windows login | ? | ?
+[20:39:40] - **PASS** B: the window is at the fitted size 1000x696: actual: 1000x696
+[20:39:40] #### header geometry at 1000x696: window 1000x696 (screen x 0..1000)
+[20:39:40] | label | id | left | right | width | offscreen |
+[20:39:40] | --- | --- | --- | --- | --- | --- |
+[20:39:40] | Source database | SourcePill | 451 | 574 | 123 | False |
+[20:39:40] | Target database | TargetPill | 628 | 751 | 123 | False |
+[20:39:40] | Swap source and target | SwapSides | 584 | 618 | 34 | False |
+[20:39:40] | Compare | Compare | 765 | 861 | 96 | False |
+[20:39:40] | Switch between the light and dark theme | ToggleTheme | 875 | 926 | 51 | False |
+[20:39:40] | More: recent pairs, snapshots, history | MoreMenu | 934 | 976 | 42 | False |
+[20:39:40] | Filter by object type | TypeFilter | 354 | 474 | 120 | False |
+[20:39:40] - **PASS** no header control is clipped at 1000x696: outside or offscreen:  (window x 0..1000)
+[20:39:40] - **FAIL** no two header controls overlap at 1000x696: SourcePill/Source database x TypeFilter/Filter by object type by 23px
+[20:39:40] | left control | right control | gap px |
+[20:39:40] | --- | --- | --- |
+[20:39:40] | Filter by object type (TypeFilter) | Source database (SourcePill) | -23 |
+[20:39:40] | Source database (SourcePill) | Swap source and target (SwapSides) | 10 |
+[20:39:40] | Swap source and target (SwapSides) | Target database (TargetPill) | 10 |
+[20:39:40] | Target database (TargetPill) | Compare (Compare) | 14 |
+[20:39:40] | Compare (Compare) | Switch between the light and dark theme (ToggleTheme) | 14 |
+[20:39:40] | Switch between the light and dark theme (ToggleTheme) | More: recent pairs, snapshots, history (MoreMenu) | 8 |
+[20:39:40] - brand element: "logo tile (Text "ICS")" at 30..43
+[20:39:40] - informational: window left edge to brand block measures 30px (design 16, not asserted: UIA exposes a 13px tile, not the block)
+[20:39:40] - informational: brand tile right edge to SourcePill measures 408px (design 28, not asserted for the same reason)
+[20:39:40] - **PASS** the gap from SourcePill to SwapSides is 10px: measured 10px
+[20:39:40] - **PASS** the gap from SwapSides to TargetPill is 10px: measured 10px
+[20:39:40] - **PASS** the gap from TargetPill to Compare is 14px: measured 14px
+[20:39:40] - **PASS** the gap from Compare to ToggleTheme is 14px: measured 14px
+[20:39:40] - **PASS** the gap from ToggleTheme to MoreMenu is 8px: measured 8px
+[20:39:40] - shot B-main-1000x696.png: 1000x696 colors=167 printwindow=True
+[20:39:40] inline image B-main-1000x696.png 52161 bytes
+[20:39:41] - shot B-source-popover-1000x696.png: 420x288 colors=26 printwindow=True
+[20:39:41] inline image B-source-popover-1000x696.png 10244 bytes
+[20:39:43] - shot B-target-popover-1000x696.png: 420x288 colors=26 printwindow=True
+[20:39:43] inline image B-target-popover-1000x696.png 10145 bytes
+[20:39:45] <details><summary>tree: B: main window (123)</summary>
+[20:39:45] ```
+[20:39:45] ControlType.Window | id="" | name="" | enabled=True | off=False
+[20:39:45] ControlType.ToolTip | id="" | name="The database the script changes. Click to change it." | enabled=True | off=False
+[20:39:45] ControlType.Text | id="" | name="The database the script changes. Click to change it." | enabled=True | off=False
+[20:39:45] ControlType.Text | id="" | name="ICS" | enabled=True | off=False
+[20:39:45] ControlType.Text | id="" | name="ICS COMPARE 3.0.24" | enabled=True | off=False
+[20:39:45] ControlType.RadioButton | id="ModeDatabase" | name="Mode: database compare" | enabled=True | off=False
+[20:39:45] ControlType.Text | id="" | name="?????? ????? ????????" | enabled=True | off=False
+[20:39:45] ControlType.RadioButton | id="ModeScreen" | name="Mode: screen compare" | enabled=True | off=False
+[20:39:45] ControlType.Text | id="" | name="?????? ???????" | enabled=True | off=False
+[20:39:45] ControlType.Button | id="SourcePill" | name="Source database" | enabled=True | off=False
+[20:39:45] ControlType.Text | id="" | name="CompareA" | enabled=True | off=False
+[20:39:45] ControlType.Text | id="" | name="(localdb)\MSSQLLocalDB · Windows login" | enabled=True | off=False
+[20:39:45] ControlType.Text | id="" | name="?" | enabled=True | off=False
+[20:39:45] ControlType.Text | id="" | name="?" | enabled=True | off=False
+[20:39:45] ControlType.Button | id="TargetPill" | name="Target database" | enabled=True | off=False
+[20:39:45] ControlType.Text | id="" | name="CompareB" | enabled=True | off=False
+[20:39:45] ControlType.Text | id="" | name="(localdb)\MSSQLLocalDB · Windows login" | enabled=True | off=False
+[20:39:45] ControlType.Text | id="" | name="?" | enabled=True | off=False
+[20:39:45] ControlType.Button | id="SwapSides" | name="Swap source and target" | enabled=True | off=False
+[20:39:45] ControlType.Text | id="" | name="?" | enabled=True | off=False
+[20:39:45] ControlType.Button | id="Compare" | name="Compare" | enabled=True | off=False
+[20:39:45] ControlType.Text | id="" | name="Compare" | enabled=True | off=False
+[20:39:45] ControlType.Button | id="ToggleTheme" | name="Switch between the light and dark theme" | enabled=True | off=False
+[20:39:45] ControlType.Button | id="MoreMenu" | name="More: recent pairs, snapshots, history" | enabled=True | off=False
+[20:39:45] ControlType.Text | id="" | name="…" | enabled=True | off=False
+[20:39:45] ControlType.Edit | id="ObjectSearchBox" | name="" | enabled=True | off=False
+[20:39:45] ControlType.Text | id="" | name="Search by name or type" | enabled=True | off=False
+[20:39:45] ControlType.Button | id="TypeFilter" | name="Filter by object type" | enabled=True | off=False
+[20:39:45] ControlType.Text | id="" | name="?? ??????? 8" | enabled=True | off=False
+[20:39:45] ControlType.Text | id="" | name="?" | enabled=True | off=False
+[20:39:45] ControlType.Text | id="" | name="Showing the comparison from 20:38. Nothing was read from either database. Press Compare to refresh it." | enabled=True | off=False
+[20:39:45] ControlType.Text | id="" | name="TYPE" | enabled=True | off=False
+[20:39:45] ControlType.Text | id="" | name="NAME" | enabled=True | off=False
+[20:39:45] ControlType.Text | id="" | name="CHANGE" | enabled=True | off=False
+[20:39:45] ControlType.Text | id="" | name="WHAT" | enabled=True | off=False
+[20:39:45] ControlType.List | id="" | name="" | enabled=True | off=False
+[20:39:45] ControlType.Group | id="" | name="Different" | enabled=True | off=False
+[20:39:45] ControlType.ListItem | id="" | name="dbo.Customers, Update (Table)" | enabled=True | off=False
+[20:39:45] ControlType.CheckBox | id="TickObject" | name="dbo.Customers" | enabled=True | off=False
+[20:39:45] ControlType.Text | id="" | name="Table" | enabled=True | off=False
+[20:39:45] ControlType.Text | id="" | name="dbo.Customers" | enabled=True | off=False
+[20:39:45] ControlType.Text | id="" | name="Update" | enabled=True | off=False
+[20:39:45] ControlType.Text | id="" | name="3 columns · 2 indexs" | enabled=True | off=False
+[20:39:45] ControlType.ListItem | id="" | name="dbo.Orders, Update (Table)" | enabled=True | off=False
+[20:39:45] ControlType.CheckBox | id="TickObject" | name="dbo.Orders" | enabled=True | off=False
+[20:39:45] ControlType.Text | id="" | name="Table" | enabled=True | off=False
+[20:39:45] ControlType.Text | id="" | name="dbo.Orders" | enabled=True | off=False
+[20:39:45] ControlType.Text | id="" | name="Update" | enabled=True | off=False
+[20:39:45] ControlType.Text | id="" | name="1 column · 2 indexs" | enabled=True | off=False
+[20:39:45] ControlType.Group | id="" | name="Only in source" | enabled=True | off=False
+[20:39:45] ControlType.ListItem | id="" | name="dbo.OldTable, Add (Table)" | enabled=True | off=False
+[20:39:45] ControlType.CheckBox | id="TickObject" | name="dbo.OldTable" | enabled=True | off=False
+[20:39:45] ControlType.Text | id="" | name="Table" | enabled=True | off=False
+[20:39:45] ControlType.Text | id="" | name="dbo.OldTable" | enabled=True | off=False
+[20:39:45] ControlType.Text | id="" | name="Add" | enabled=True | off=False
+[20:39:45] ControlType.Text | id="" | name="created on the target" | enabled=True | off=False
+[20:39:45] ControlType.Group | id="" | name="Only in target" | enabled=True | off=False
+[20:39:45] ControlType.ListItem | id="" | name="dbo.NewTable, Remove (Table)" | enabled=True | off=False
+[20:39:45] ControlType.CheckBox | id="TickObject" | name="dbo.NewTable" | enabled=True | off=False
+[20:39:45] ControlType.Text | id="" | name="Table" | enabled=True | off=False
+[20:39:45] ControlType.Text | id="" | name="dbo.NewTable" | enabled=True | off=False
+[20:39:45] ControlType.Text | id="" | name="Remove" | enabled=True | off=False
+[20:39:45] ControlType.Text | id="" | name="dropped from the target" | enabled=True | off=False
+[20:39:45] ControlType.Thumb | id="" | name="" | enabled=True | off=False
+[20:39:45] ControlType.RadioButton | id="ChangesTab" | name="?????????" | enabled=True | off=False
+[20:39:45] ControlType.Text | id="" | name="?????????" | enabled=True | off=False
+[20:39:45] ControlType.RadioButton | id="DefinitionsTab" | name="Definitions" | enabled=True | off=False
+[20:39:45] ControlType.Text | id="" | name="Definitions" | enabled=True | off=False
+[20:39:45] ControlType.RadioButton | id="ScriptTab" | name="Script" | enabled=True | off=False
+[20:39:45] ControlType.Text | id="" | name="Script" | enabled=True | off=False
+[20:39:45] ControlType.Text | id="" | name="?? ????? ??? ?????? ???? ??? ?????" | enabled=True | off=False
+[20:39:45] ControlType.Pane | id="" | name="" | enabled=True | off=False
+[20:39:45] ControlType.List | id="ChangesList" | name="?????????" | enabled=True | off=False
+[20:39:45] ControlType.DataItem | id="" | name="SchemaCompare.Core.Reporting.ChangeGroup" | enabled=True | off=False
+[20:39:45] ControlType.Text | id="" | name="5 ??????? ???? dbo.Customers" | enabled=True | off=False
+[20:39:45] ControlType.List | id="" | name="" | enabled=True | off=False
+[20:39:45] ControlType.DataItem | id="" | name="SchemaCompare.Core.Reporting.ChangeLine" | enabled=True | off=False
+[20:39:45] ControlType.Text | id="" | name="?????" | enabled=True | off=False
+[20:39:45] ControlType.Text | id="" | name="?????? ??? [Name] ?? ?? 50 ??? ?? 80" | enabled=True | off=False
+[20:39:45] ControlType.DataItem | id="" | name="SchemaCompare.Core.Reporting.ChangeLine" | enabled=True | off=False
+[20:39:45] ControlType.Text | id="" | name="?????" | enabled=True | off=False
+[20:39:45] ControlType.Text | id="" | name="????? ???? [City]" | enabled=True | off=False
+[20:39:45] ControlType.DataItem | id="" | name="SchemaCompare.Core.Reporting.ChangeLine" | enabled=True | off=False
+[20:39:45] ControlType.Text | id="" | name="???" | enabled=True | off=False
+[20:39:45] ControlType.Text | id="" | name="?????? ???? [Email]" | enabled=True | off=False
+[20:39:45] ControlType.DataItem | id="" | name="SchemaCompare.Core.Reporting.ChangeLine" | enabled=True | off=False
+[20:39:45] ControlType.Text | id="" | name="?????" | enabled=True | off=False
+[20:39:45] ControlType.Text | id="" | name="????? ???? [PK__Customer__3214EC0709DBDE06]" | enabled=True | off=False
+[20:39:45] ControlType.DataItem | id="" | name="SchemaCompare.Core.Reporting.ChangeLine" | enabled=True | off=False
+[20:39:45] ControlType.Text | id="" | name="???" | enabled=True | off=False
+[20:39:45] ControlType.Text | id="" | name="?????? ???? [PK__Customer__3214EC07C2B7EC61]" | enabled=True | off=False
+[20:39:45] ControlType.DataItem | id="" | name="SchemaCompare.Core.Reporting.ChangeGroup" | enabled=True | off=False
+[20:39:45] ControlType.Text | id="" | name="????? ???? ???? dbo.OldTable" | enabled=True | off=False
+[20:39:45] ControlType.List | id="" | name="" | enabled=True | off=False
+[20:39:45] ControlType.DataItem | id="" | name="SchemaCompare.Core.Reporting.ChangeLine" | enabled=True | off=False
+[20:39:45] ControlType.Text | id="" | name="?????" | enabled=True | off=False
+[20:39:45] ControlType.Text | id="" | name="?????? ?????? ???? [dbo].[OldTable]" | enabled=True | off=False
+[20:39:45] ControlType.DataItem | id="" | name="SchemaCompare.Core.Reporting.ChangeGroup" | enabled=True | off=False
+[20:39:45] ControlType.Text | id="" | name="3 ??????? ???? dbo.Orders" | enabled=True | off=False
+[20:39:45] ControlType.List | id="" | name="" | enabled=True | off=False
+[20:39:45] ControlType.DataItem | id="" | name="SchemaCompare.Core.Reporting.ChangeLine" | enabled=True | off=False
+[20:39:45] ControlType.Text | id="" | name="?????" | enabled=True | off=False
+[20:39:45] ControlType.Text | id="" | name="????? ???? [Total]" | enabled=True | off=False
+[20:39:45] ControlType.DataItem | id="" | name="SchemaCompare.Core.Reporting.ChangeLine" | enabled=True | off=False
+[20:39:45] ControlType.Text | id="" | name="?????" | enabled=True | off=False
+[20:39:45] ControlType.Text | id="" | name="????? ???? [PK__Orders__3214EC0736C34038]" | enabled=True | off=False
+[20:39:45] ControlType.DataItem | id="" | name="SchemaCompare.Core.Reporting.ChangeLine" | enabled=True | off=False
+[20:39:45] ControlType.Text | id="" | name="???" | enabled=True | off=False
+[20:39:45] ControlType.Text | id="" | name="?????? ???? [PK__Orders__3214EC07A3B4868E]" | enabled=True | off=False
+[20:39:45] ControlType.DataItem | id="" | name="SchemaCompare.Core.Reporting.ChangeGroup" | enabled=True | off=False
+[20:39:45] ... truncated
+[20:39:45] ```
+[20:39:45] </details>
+[20:39:48] - compare dialog: seen=True, closed after 1.6 s
+[20:39:50] - B: object list rows: 4 -> dbo.Customers, Update (Table) / dbo.Orders, Update (Table) / dbo.OldTable, Add (Table) / dbo.NewTable, Remove (Table)
+[20:39:50] - **PASS** B: the object list fills after Compare: rows: 4
+[20:39:50] - **PASS** B: the compared count matches the number of rows: status says 4, list has 4 rows ("Compared 4 objects · 2.1 s")
+[20:39:50] - **PASS** B: the list carries the expected differences: looking for NewTable and OldTable in: dbo.Customers, Update (Table) dbo.Orders, Update (Table) dbo.OldTable, Add (Table) dbo.NewTable, Remove (Table)
+[20:39:50] - **PASS** B: the list carries the changed table: looking for Customers
+[20:39:51] - B: clicked the first list row at 502,223
+[20:39:52] - B: definition pane elements: id="SourceDefinition" name="Source definition" ; id="TargetDefinition" name="Target definition"
+[20:39:52] - **PASS** B: both definition panes have an accessible name and id: id="SourceDefinition" name="Source definition" ; id="TargetDefinition" name="Target definition"
+[20:39:52] - B: definition read took 1 attempt(s)
+[20:39:52] - **PASS** B: Definitions shows DDL for the selected object: longest definition text: 205 chars, starts: CREATE TABLE [dbo].[Customers] ( [Id] int NOT NULL, [Name] nvarchar(80) NOT NULL, [Email] nvarchar(100) NULL
+[20:39:52] - shot B-definitions.png: 1000x696 colors=173 printwindow=True
+[20:39:52] inline image B-definitions.png 54037 bytes
+[20:39:53] - B: script read took 1 attempt(s)
+[20:39:53] - **PASS** B: Script tab produces a script: script text: 1901 chars, starts: -- ============================================================ -- ICS COMPARE 3.0.24 - sync script -- Source : runnervm97w80\LOCALDB#2E036098 / CompareA --
+[20:39:53] - shot B-script-tab.png: 1000x696 colors=147 printwindow=True
+[20:39:53] inline image B-script-tab.png 51831 bytes
+[20:39:54] - **PASS** B: search box is present: 
+[20:39:56] - **PASS** B: search by name filters the list: rows now: 1 of 4 -> dbo.Customers, Update (Table)
+[20:39:58] - **PASS** B: a search with no match empties the list: rows: 0
+[20:40:00] - **PASS** B: search by type filters the list: rows for "table": 4
+[20:40:02] - **PASS** B: the list has group tick boxes: check boxes: 4
+[20:40:02] - **PASS** B: a group tick toggles: before On after Off
+[20:40:03] - **PASS** B: the group tick toggles back: now On
+[20:40:04] - **PASS** B: Ctrl+F focuses the search box: focused id: ObjectSearchBox
+[20:40:06] - **PASS** B: the splitter can be dragged: top before 433 after 383
+[20:40:06] - **PASS** B: Save script is present: 
+[20:40:09] - **PASS** B: Save script opens a save dialog: dialog: Save sync script
+[20:40:09] - shot B-save-dialog.png: 625x480 colors=70 printwindow=True
+[20:40:09] inline image B-save-dialog.png 22702 bytes
+[20:40:14] - **PASS** B: the script is written to disk: file: D:\a\ics-sql-compare\ics-sql-compare\artifacts\saved-script.sql
+[20:40:14] - B: saved script size 1901 bytes
+[20:40:14] - **PASS** B: the script header version matches the build: header says "3.0.24", build is 3.0.24
+[20:40:14] - **PASS** B: the script header does not carry the old product name: header line: -- ICS COMPARE 3.0.24 - sync script
+[20:40:14] - **PASS** B: the statement numbers are contiguous from 1: header declares 9, numbers found: 1,2,3,4,5,6,7,8,9
+[20:40:14] <details><summary>B: saved script text</summary>
+[20:40:14] ```sql
+[20:40:14] -- ============================================================
+-- ICS COMPARE 3.0.24 - sync script
+-- Source  : runnervm97w80\LOCALDB#2E036098 / CompareA
+-- Target  : runnervm97w80\LOCALDB#2E036098 / CompareB
+-- Created : 2026-12-11 20:40:12 UTC
+-- Statements: 9 (3 destructive, 0 manual)
+-- Review every line before running. DROP statements destroy data.
+-- ============================================================
+SET NOCOUNT ON;
+SET XACT_ABORT ON;
+GO
+BEGIN TRANSACTION;
+GO
 
-System.Windows.Markup.XamlParseException: Set property 'System.Windows.Controls.Grid.Row' threw an exception.
- ---> System.ArgumentException: '-1' is not a valid value for property 'Row'.
-   at System.Windows.DependencyObject.SetValueCommon(DependencyProperty dp, Object value, PropertyMetadata metadata, Boolean coerceWithDeferredReference, Boolean coerceWithCurrentValue, OperationType operationType, Boolean isInternal)
-   at System.Windows.DependencyObject.SetValue(DependencyProperty dp, Object value)
-   at MS.Internal.Xaml.Runtime.ClrObjectRuntime.SetValue(Object inst, XamlMember property, Object value)
-   --- End of inner exception stack trace ---
-   at System.Windows.Markup.XamlReader.RewrapException(Exception e, IXamlLineInfo lineInfo, Uri baseUri)
-   at System.Windows.Markup.WpfXamlLoader.Load(XamlReader xamlReader, IXamlObjectWriterFactory writerFactory, Boolean skipJournaledProperties, Object rootObject, XamlObjectWriterSettings settings, Uri baseUri)
-   at System.Windows.Markup.WpfXamlLoader.LoadBaml(XamlReader xamlReader, Boolean skipJournaledProperties, Object rootObject, XamlAccessLevel accessLevel, Uri baseUri)
-   at System.Windows.Markup.XamlReader.LoadBaml(Stream stream, ParserContext parserContext, Object parent, Boolean closeStream)
-   at System.Windows.Application.LoadComponent(Object component, Uri resourceLocator)
-   at SchemaCompare.App.MainWindow.InitializeComponent()
-   at SchemaCompare.App.MainWindow..ctor(MainViewModel viewModel, SettingsService settings)
-   at SchemaCompare.App.App.OpenMainWindow(ThemeService themes, AccentService accents)" | enabled=True | off=False
-[20:29:10] ```
-[20:29:10] </details>
-[20:29:10] - B: object list rows: 0 -> 
-[20:29:10] - **FAIL** B: the object list fills after Compare: rows: 0
-[20:29:10] - **FAIL** B: the compared count matches the number of rows: no "Compared N objects" status line; texts: 
-[20:29:10] - **FAIL** B: the list carries the expected differences: looking for NewTable and OldTable in: 
-[20:29:10] - **FAIL** B: the list carries the changed table: looking for Customers
-[20:29:10] - B: definition pane elements: 
-[20:29:10] - **FAIL** B: both definition panes have an accessible name and id: 
-[20:29:14] - B: definition read took 7 attempt(s)
-[20:29:14] - **FAIL** B: Definitions shows DDL for the selected object: longest definition text: 0 chars, starts: 
-[20:29:14] - shot B-definitions.png: 1000x696 colors=44 printwindow=True
-[20:29:14] inline image B-definitions.png 44261 bytes
-[20:29:18] - B: script read took 7 attempt(s)
-[20:29:18] - **FAIL** B: Script tab produces a script: script text: 0 chars, starts: 
-[20:29:18] - shot B-script-tab.png: 1000x696 colors=44 printwindow=True
-[20:29:18] inline image B-script-tab.png 44261 bytes
-[20:29:18] - **FAIL** B: search box is present: 
-[20:29:18] - **FAIL** B: the list has group tick boxes: check boxes: 0
-[20:29:20] - **FAIL** B: Ctrl+F focuses the search box: focused id: 2
-[20:29:20] - **FAIL** B: the splitter can be dragged: no Thumb control
-[20:29:20] - **FAIL** B: Save script is present: 
-[20:29:20] #### buttons: main window
-[20:29:20] | label | id | type | left | right | w | h | enabled | outside/overlap | click result |
-[20:29:20] | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-[20:29:20] - **PASS** every header control in main window has a label and sits inside the window: 
-[20:29:20] - **PASS** every control in main window has an accessible name: 
-[20:29:20] - the menu button was not found by id (MenuToggle / MoreMenu)
-[20:29:20] - **FAIL** theme switch is present: 
-[20:29:20] ## Stability
-[20:29:30] - **PASS** the window answers a UIA call after the hammer: responsive=True in 0ms
-[20:29:30] - **PASS** no exception text on the window after the hammer: found: 
-[20:29:30] - **PASS** the process is still running: exited=False
-[20:29:30] - **PASS** no new crash in the event log: before 0 after 0
-[20:29:30] - shot B-after-hammer.png: 1000x696 colors=44 printwindow=True
-[20:29:30] inline image B-after-hammer.png 44261 bytes
-[20:29:30] <details><summary>tree: B: main window after hammer (3)</summary>
-[20:29:30] ```
-[20:29:30] ControlType.Pane | id="2" | name="OK" | enabled=True | off=False
-[20:29:30] ControlType.Pane | id="20" | name="" | enabled=True | off=False
-[20:29:30] ControlType.Pane | id="65535" | name="The window could not be opened.
+-- [1] drop constraint PK__Customer__3214EC07C2B7EC61 on dbo.Customers   (DESTRUCTIVE)
+ALTER TABLE [dbo].[Customers] DROP CONSTRAINT [PK__Customer__3214EC07C2B7EC61];
+GO
 
-System.Windows.Markup.XamlParseException: Set property 'System.Windows.Controls.Grid.Row' threw an exception.
- ---> System.ArgumentException: '-1' is not a valid value for property 'Row'.
-   at System.Windows.DependencyObject.SetValueCommon(DependencyProperty dp, Object value, PropertyMetadata metadata, Boolean coerceWithDeferredReference, Boolean coerceWithCurrentValue, OperationType operationType, Boolean isInternal)
-   at System.Windows.DependencyObject.SetValue(DependencyProperty dp, Object value)
-   at MS.Internal.Xaml.Runtime.ClrObjectRuntime.SetValue(Object inst, XamlMember property, Object value)
-   --- End of inner exception stack trace ---
-   at System.Windows.Markup.XamlReader.RewrapException(Exception e, IXamlLineInfo lineInfo, Uri baseUri)
-   at System.Windows.Markup.WpfXamlLoader.Load(XamlReader xamlReader, IXamlObjectWriterFactory writerFactory, Boolean skipJournaledProperties, Object rootObject, XamlObjectWriterSettings settings, Uri baseUri)
-   at System.Windows.Markup.WpfXamlLoader.LoadBaml(XamlReader xamlReader, Boolean skipJournaledProperties, Object rootObject, XamlAccessLevel accessLevel, Uri baseUri)
-   at System.Windows.Markup.XamlReader.LoadBaml(Stream stream, ParserContext parserContext, Object parent, Boolean closeStream)
-   at System.Windows.Application.LoadComponent(Object component, Uri resourceLocator)
-   at SchemaCompare.App.MainWindow.InitializeComponent()
-   at SchemaCompare.App.MainWindow..ctor(MainViewModel viewModel, SettingsService settings)
-   at SchemaCompare.App.App.OpenMainWindow(ThemeService themes, AccentService accents)" | enabled=True | off=False
-[20:29:30] ```
-[20:29:30] </details>
-[20:29:32] ## Phase D: definition pane headers against the pills
-[20:29:33] - window appeared: title "ICS COMPARE" 460x190 at 300ms
-[20:29:33] - shot splash-3.png: 460x190 colors=1 printwindow=True
-[20:29:33] inline image splash-3.png 892 bytes
-[20:29:33] - window appeared: title "ICS COMPARE 3.0.23" 427x673 at 400ms
+-- [2] drop constraint PK__Orders__3214EC07A3B4868E on dbo.Orders   (DESTRUCTIVE)
+ALTER TABLE [dbo].[Orders] DROP CONSTRAINT [PK__Orders__3214EC07A3B4868E];
+GO
+
+-- [3] create table dbo.OldTable
+CREATE TABLE [dbo].[OldTable] (
+    [Id] int NOT NULL,
+    CONSTRAINT [PK__OldTable__3214EC0779BF90AA] PRIMARY KEY CLUSTERED ([Id] ASC)
+);
+GO
+
+-- [4] add column City to dbo.Customers
+ALTER TABLE [dbo].[Customers] ADD [City] nvarchar(30) NULL;
+GO
+
+-- [5] drop column Email from dbo.Customers   (DESTRUCTIVE)
+ALTER TABLE [dbo].[Customers] DROP COLUMN [Email];
+GO
+
+-- [6] alter column Name to nvarchar(50)
+ALTER TABLE [dbo].[Customers] ALTER COLUMN [Name] nvarchar(50) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL;
+GO
+
+-- [7] add column Total to dbo.Orders
+ALTER TABLE [dbo].[Orders] ADD [Total] money NOT NULL;
+GO
+
+-- [8] add primary key PK__Customer__3214EC0709DBDE06 on dbo.Customers
+ALTER TABLE [dbo].[Customers] ADD CONSTRAINT [PK__Customer__3214EC0709DBDE06] PRIMARY KEY CLUSTERED ([Id] ASC);
+GO
+
+-- [9] add primary key PK__Orders__3214EC0736C34038 on dbo.Orders
+ALTER TABLE [dbo].[Orders] ADD CONSTRAINT [PK__Orders__3214EC0736C34038] PRIMARY KEY CLUSTERED ([Id] ASC);
+GO
+COMMIT TRANSACTION;
+GO
+
+[20:40:14] ```
+[20:40:14] </details>
+[20:40:42] #### buttons: main window
+[20:40:42] | label | id | type | left | right | w | h | enabled | outside/overlap | click result |
+[20:40:42] | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+[20:40:42] | Mode: database compare | ModeDatabase | RadioButton | 203 | 322 | 119 | 23 | True | False | clicked, nothing appeared |
+[20:40:42] | Mode: screen compare | ModeScreen | RadioButton | 324 | 420 | 96 | 23 | True | False | clicked, nothing appeared |
+[20:40:42] | Source database | SourcePill | Button | 451 | 574 | 123 | 45 | True | False | opened a window:  |
+[20:40:42] | Target database | TargetPill | Button | 628 | 751 | 123 | 45 | True | False | opened a window:  |
+[20:40:42] | Swap source and target | SwapSides | Button | 584 | 618 | 34 | 45 | True | False | opened a window:  |
+[20:40:42] | Compare | Compare | Button | 765 | 861 | 96 | 45 | True | False | opened a window:  |
+[20:40:42] | Switch between the light and dark theme | ToggleTheme | Button | 875 | 926 | 51 | 29 | True | False | clicked, nothing appeared |
+[20:40:42] | More: recent pairs, snapshots, history | MoreMenu | Button | 934 | 976 | 42 | 29 | True | False | opened a window:  |
+[20:40:42] | Filter by object type | TypeFilter | Button | 354 | 474 | 120 | 30 | True | False | opened a window:  |
+[20:40:42] | ????????? | ChangesTab | RadioButton | 35 | 97 | 62 | 21 | True | False | clicked, nothing appeared |
+[20:40:42] | Definitions | DefinitionsTab | RadioButton | 99 | 174 | 75 | 21 | True | False | clicked, nothing appeared |
+[20:40:42] | Script | ScriptTab | RadioButton | 178 | 227 | 49 | 21 | True | False | clicked, nothing appeared |
+[20:40:42] | Run on target | RunOnTarget | Button | 754 | 873 | 119 | 33 | True | False | opened a window: Apply to target — ICS COMPARE |
+[20:40:42] | Save script | SaveScript | Button | 883 | 976 | 93 | 33 | True | False | opened a window: Save sync script |
+[20:40:42] - **PASS** every header control in main window has a label and sits inside the window: 
+[20:40:42] - **PASS** every control in main window has an accessible name: 
+[20:40:43] #### buttons: source popover
+[20:40:43] | label | id | type | left | right | w | h | enabled | outside/overlap | click result |
+[20:40:43] | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+[20:40:43] | Close | CloseSourcePopover | Button | 813 | 834 | 21 | 14 | True | False |  |
+[20:40:43] | Windows login |  | RadioButton | 546 | 610 | 64 | 14 | True | False |  |
+[20:40:43] | SQL Server login |  | RadioButton | 624 | 695 | 71 | 14 | True | False |  |
+[20:40:43] | Pick a database | SourceDatabasePicker | Button | 546 | 834 | 288 | 23 | True | False |  |
+[20:40:43] | Done | SourceConnectionDone | Button | 760 | 834 | 74 | 25 | True | False |  |
+[20:40:43] - **PASS** every header control in source popover has a label and sits inside the window: 
+[20:40:43] - **PASS** every control in source popover has an accessible name: 
+[20:40:45] #### buttons: database picker
+[20:40:45] | label | id | type | left | right | w | h | enabled | outside/overlap | click result |
+[20:40:45] | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+[20:40:45] - **PASS** every header control in database picker has a label and sits inside the window: 
+[20:40:45] - **PASS** every control in database picker has an accessible name: 
+[20:40:45] - shot B-database-picker.png: 280x225 colors=24 printwindow=True
+[20:40:45] inline image B-database-picker.png 4378 bytes
+[20:40:47] #### buttons: menu
+[20:40:47] | label | id | type | left | right | w | h | enabled | outside/overlap | click result |
+[20:40:47] | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+[20:40:48] | CompareB  ?  CompareA | RecentPair | Button | 751 | 1007 | 256 | 27 | True | False |  |
+[20:40:48] | Snapshots | Snapshots | Button | 751 | 1007 | 256 | 28 | True | False |  |
+[20:40:48] | History | History | Button | 751 | 1007 | 256 | 28 | True | False |  |
+[20:40:48] | About ICS COMPARE | About | Button | 751 | 1007 | 256 | 28 | True | False |  |
+[20:40:48] - **PASS** every header control in menu has a label and sits inside the window: 
+[20:40:48] - **PASS** every control in menu has an accessible name: 
+[20:40:48] - shot B-menu.png: 290x183 colors=12 printwindow=True
+[20:40:48] inline image B-menu.png 3985 bytes
+[20:40:48] - shot anim-popover-f0.png: 420x288 colors=29 printwindow=True
+[20:40:48] inline image anim-popover-f0.png 9589 bytes
+[20:40:48] - shot anim-popover-f0.png: 291x26 colors=16 printwindow=True
+[20:40:48] inline image anim-popover-f0.png 1783 bytes
+[20:40:49] - shot anim-popover-f1.png: 420x288 colors=32 printwindow=True
+[20:40:49] inline image anim-popover-f1.png 10283 bytes
+[20:40:49] - shot anim-popover-f1.png: 291x26 colors=16 printwindow=True
+[20:40:49] inline image anim-popover-f1.png 1783 bytes
+[20:40:49] - shot anim-popover-f2.png: 420x288 colors=32 printwindow=True
+[20:40:49] inline image anim-popover-f2.png 10283 bytes
+[20:40:49] - shot anim-popover-f2.png: 291x26 colors=16 printwindow=True
+[20:40:49] inline image anim-popover-f2.png 1783 bytes
+[20:40:49] - shot anim-popover-f3.png: 420x288 colors=32 printwindow=True
+[20:40:49] inline image anim-popover-f3.png 10283 bytes
+[20:40:49] - shot anim-popover-f3.png: 291x26 colors=16 printwindow=True
+[20:40:49] inline image anim-popover-f3.png 1783 bytes
+[20:40:49] - shot anim-popover-f4.png: 420x288 colors=32 printwindow=True
+[20:40:49] inline image anim-popover-f4.png 10283 bytes
+[20:40:49] - shot anim-popover-f4.png: 291x26 colors=16 printwindow=True
+[20:40:49] inline image anim-popover-f4.png 1783 bytes
+[20:40:51] - **PASS** theme switch is present: 
+[20:40:52] - shot anim-theme-f0.png: 1000x696 colors=117 printwindow=True
+[20:40:52] inline image anim-theme-f0.png 46962 bytes
+[20:40:52] - shot anim-theme-f1.png: 1000x696 colors=137 printwindow=True
+[20:40:52] inline image anim-theme-f1.png 51738 bytes
+[20:40:52] - shot anim-theme-f2.png: 1000x696 colors=137 printwindow=True
+[20:40:52] inline image anim-theme-f2.png 51738 bytes
+[20:40:52] - shot anim-theme-f3.png: 1000x696 colors=137 printwindow=True
+[20:40:52] inline image anim-theme-f3.png 51738 bytes
+[20:40:53] - shot anim-theme-f4.png: 1000x696 colors=137 printwindow=True
+[20:40:53] inline image anim-theme-f4.png 51738 bytes
+[20:40:54] - shot B-theme-dark.png: 1000x696 colors=137 printwindow=True
+[20:40:54] inline image B-theme-dark.png 51738 bytes
+[20:40:56] - shot B-theme-back.png: 1000x696 colors=117 printwindow=True
+[20:40:56] ## Stability
+[20:41:20] - **PASS** the window answers a UIA call after the hammer: responsive=True in 2ms
+[20:41:20] - **PASS** no exception text on the window after the hammer: found: 
+[20:41:20] - **PASS** the process is still running: exited=False
+[20:41:20] - **PASS** no new crash in the event log: before 0 after 0
+[20:41:20] - shot B-after-hammer.png: 1000x696 colors=128 printwindow=True
+[20:41:20] inline image B-after-hammer.png 45409 bytes
+[20:41:20] <details><summary>tree: B: main window after hammer (123)</summary>
+[20:41:20] ```
+[20:41:20] ControlType.Window | id="" | name="" | enabled=True | off=False
+[20:41:20] ControlType.ToolTip | id="" | name="Drag to give the list or the lower pane more room" | enabled=True | off=False
+[20:41:20] ControlType.Text | id="" | name="Drag to give the list or the lower pane more room" | enabled=True | off=False
+[20:41:20] ControlType.Text | id="" | name="ICS" | enabled=True | off=False
+[20:41:20] ControlType.Text | id="" | name="ICS COMPARE 3.0.24" | enabled=True | off=False
+[20:41:20] ControlType.RadioButton | id="ModeDatabase" | name="Mode: database compare" | enabled=True | off=False
+[20:41:20] ControlType.Text | id="" | name="?????? ????? ????????" | enabled=True | off=False
+[20:41:20] ControlType.RadioButton | id="ModeScreen" | name="Mode: screen compare" | enabled=True | off=False
+[20:41:20] ControlType.Text | id="" | name="?????? ???????" | enabled=True | off=False
+[20:41:20] ControlType.Button | id="SourcePill" | name="Source database" | enabled=True | off=False
+[20:41:20] ControlType.Text | id="" | name="CompareB" | enabled=True | off=False
+[20:41:20] ControlType.Text | id="" | name="(localdb)\MSSQLLocalDB · Windows login" | enabled=True | off=False
+[20:41:20] ControlType.Text | id="" | name="?" | enabled=True | off=False
+[20:41:20] ControlType.Text | id="" | name="?" | enabled=True | off=False
+[20:41:20] ControlType.Button | id="TargetPill" | name="Target database" | enabled=True | off=False
+[20:41:20] ControlType.Text | id="" | name="CompareA" | enabled=True | off=False
+[20:41:20] ControlType.Text | id="" | name="(localdb)\MSSQLLocalDB · Windows login" | enabled=True | off=False
+[20:41:20] ControlType.Text | id="" | name="?" | enabled=True | off=False
+[20:41:20] ControlType.Button | id="SwapSides" | name="Swap source and target" | enabled=True | off=False
+[20:41:20] ControlType.Text | id="" | name="?" | enabled=True | off=False
+[20:41:20] ControlType.Button | id="Compare" | name="Compare" | enabled=True | off=False
+[20:41:21] ControlType.Text | id="" | name="Compare" | enabled=True | off=False
+[20:41:21] ControlType.Button | id="ToggleTheme" | name="Switch between the light and dark theme" | enabled=True | off=False
+[20:41:21] ControlType.Button | id="MoreMenu" | name="More: recent pairs, snapshots, history" | enabled=True | off=False
+[20:41:21] ControlType.Text | id="" | name="…" | enabled=True | off=False
+[20:41:21] ControlType.Edit | id="ObjectSearchBox" | name="" | enabled=True | off=False
+[20:41:21] ControlType.Text | id="" | name="Search by name or type" | enabled=True | off=False
+[20:41:21] ControlType.Button | id="TypeFilter" | name="Filter by object type" | enabled=True | off=False
+[20:41:21] ControlType.Text | id="" | name="?? ??????? 8" | enabled=True | off=False
+[20:41:21] ControlType.Text | id="" | name="?" | enabled=True | off=False
+[20:41:21] ControlType.Text | id="" | name="Compared 4 objects · 0.1 s" | enabled=True | off=False
+[20:41:21] ControlType.Text | id="" | name="TYPE" | enabled=True | off=False
+[20:41:21] ControlType.Text | id="" | name="NAME" | enabled=True | off=False
+[20:41:21] ControlType.Text | id="" | name="CHANGE" | enabled=True | off=False
+[20:41:21] ControlType.Text | id="" | name="WHAT" | enabled=True | off=False
+[20:41:21] ControlType.List | id="" | name="" | enabled=True | off=False
+[20:41:21] ControlType.Group | id="" | name="Different" | enabled=True | off=False
+[20:41:21] ControlType.ListItem | id="" | name="dbo.Customers, Update (Table)" | enabled=True | off=False
+[20:41:21] ControlType.CheckBox | id="TickObject" | name="dbo.Customers" | enabled=True | off=False
+[20:41:21] ControlType.Text | id="" | name="Table" | enabled=True | off=False
+[20:41:21] ControlType.Text | id="" | name="dbo.Customers" | enabled=True | off=False
+[20:41:21] ControlType.Text | id="" | name="Update" | enabled=True | off=False
+[20:41:21] ControlType.Text | id="" | name="3 columns · 2 indexs" | enabled=True | off=False
+[20:41:21] ControlType.ListItem | id="" | name="dbo.Orders, Update (Table)" | enabled=True | off=False
+[20:41:21] ControlType.CheckBox | id="TickObject" | name="dbo.Orders" | enabled=True | off=False
+[20:41:21] ControlType.Text | id="" | name="Table" | enabled=True | off=False
+[20:41:21] ControlType.Text | id="" | name="dbo.Orders" | enabled=True | off=False
+[20:41:21] ControlType.Text | id="" | name="Update" | enabled=True | off=False
+[20:41:21] ControlType.Text | id="" | name="1 column · 2 indexs" | enabled=True | off=False
+[20:41:21] ControlType.Group | id="" | name="Only in source" | enabled=True | off=False
+[20:41:21] ControlType.ListItem | id="" | name="dbo.NewTable, Add (Table)" | enabled=True | off=False
+[20:41:21] ControlType.CheckBox | id="TickObject" | name="dbo.NewTable" | enabled=True | off=False
+[20:41:21] ControlType.Text | id="" | name="Table" | enabled=True | off=False
+[20:41:21] ControlType.Text | id="" | name="dbo.NewTable" | enabled=True | off=False
+[20:41:21] ControlType.Text | id="" | name="Add" | enabled=True | off=False
+[20:41:21] ControlType.Text | id="" | name="created on the target" | enabled=True | off=False
+[20:41:21] ControlType.Group | id="" | name="Only in target" | enabled=True | off=False
+[20:41:21] ControlType.ListItem | id="" | name="dbo.OldTable, Remove (Table)" | enabled=True | off=False
+[20:41:21] ControlType.CheckBox | id="TickObject" | name="dbo.OldTable" | enabled=True | off=False
+[20:41:21] ControlType.Text | id="" | name="Table" | enabled=True | off=False
+[20:41:21] ControlType.Text | id="" | name="dbo.OldTable" | enabled=True | off=False
+[20:41:21] ControlType.Text | id="" | name="Remove" | enabled=True | off=False
+[20:41:21] ControlType.Text | id="" | name="dropped from the target" | enabled=True | off=False
+[20:41:21] ControlType.Thumb | id="" | name="" | enabled=True | off=False
+[20:41:21] ControlType.RadioButton | id="ChangesTab" | name="?????????" | enabled=True | off=False
+[20:41:21] ControlType.Text | id="" | name="?????????" | enabled=True | off=False
+[20:41:21] ControlType.RadioButton | id="DefinitionsTab" | name="Definitions" | enabled=True | off=False
+[20:41:21] ControlType.Text | id="" | name="Definitions" | enabled=True | off=False
+[20:41:21] ControlType.RadioButton | id="ScriptTab" | name="Script" | enabled=True | off=False
+[20:41:21] ControlType.Text | id="" | name="Script" | enabled=True | off=False
+[20:41:21] ControlType.Text | id="" | name="?? ????? ??? ?????? ???? ??? ?????" | enabled=True | off=False
+[20:41:21] ControlType.Pane | id="" | name="" | enabled=True | off=False
+[20:41:21] ControlType.List | id="ChangesList" | name="?????????" | enabled=True | off=False
+[20:41:21] ControlType.DataItem | id="" | name="SchemaCompare.Core.Reporting.ChangeGroup" | enabled=True | off=False
+[20:41:21] ControlType.Text | id="" | name="5 ??????? ???? dbo.Customers" | enabled=True | off=False
+[20:41:21] ControlType.List | id="" | name="" | enabled=True | off=False
+[20:41:21] ControlType.DataItem | id="" | name="SchemaCompare.Core.Reporting.ChangeLine" | enabled=True | off=False
+[20:41:21] ControlType.Text | id="" | name="?????" | enabled=True | off=False
+[20:41:21] ControlType.Text | id="" | name="?????? ??? [Name] ?? ?? 80 ??? ?? 50" | enabled=True | off=False
+[20:41:21] ControlType.DataItem | id="" | name="SchemaCompare.Core.Reporting.ChangeLine" | enabled=True | off=False
+[20:41:21] ControlType.Text | id="" | name="?????" | enabled=True | off=False
+[20:41:21] ControlType.Text | id="" | name="????? ???? [Email]" | enabled=True | off=False
+[20:41:21] ControlType.DataItem | id="" | name="SchemaCompare.Core.Reporting.ChangeLine" | enabled=True | off=False
+[20:41:21] ControlType.Text | id="" | name="???" | enabled=True | off=False
+[20:41:21] ControlType.Text | id="" | name="?????? ???? [City]" | enabled=True | off=False
+[20:41:21] ControlType.DataItem | id="" | name="SchemaCompare.Core.Reporting.ChangeLine" | enabled=True | off=False
+[20:41:21] ControlType.Text | id="" | name="?????" | enabled=True | off=False
+[20:41:21] ControlType.Text | id="" | name="????? ???? [PK__Customer__3214EC07C2B7EC61]" | enabled=True | off=False
+[20:41:21] ControlType.DataItem | id="" | name="SchemaCompare.Core.Reporting.ChangeLine" | enabled=True | off=False
+[20:41:21] ControlType.Text | id="" | name="???" | enabled=True | off=False
+[20:41:21] ControlType.Text | id="" | name="?????? ???? [PK__Customer__3214EC0709DBDE06]" | enabled=True | off=False
+[20:41:21] ControlType.DataItem | id="" | name="SchemaCompare.Core.Reporting.ChangeGroup" | enabled=True | off=False
+[20:41:21] ControlType.Text | id="" | name="????? ???? ???? dbo.NewTable" | enabled=True | off=False
+[20:41:21] ControlType.List | id="" | name="" | enabled=True | off=False
+[20:41:21] ControlType.DataItem | id="" | name="SchemaCompare.Core.Reporting.ChangeLine" | enabled=True | off=False
+[20:41:21] ControlType.Text | id="" | name="?????" | enabled=True | off=False
+[20:41:21] ControlType.Text | id="" | name="?????? ?????? ???? [dbo].[NewTable]" | enabled=True | off=False
+[20:41:21] ControlType.DataItem | id="" | name="SchemaCompare.Core.Reporting.ChangeGroup" | enabled=True | off=False
+[20:41:21] ControlType.Text | id="" | name="3 ??????? ???? dbo.Orders" | enabled=True | off=False
+[20:41:21] ControlType.List | id="" | name="" | enabled=True | off=False
+[20:41:21] ControlType.DataItem | id="" | name="SchemaCompare.Core.Reporting.ChangeLine" | enabled=True | off=False
+[20:41:21] ControlType.Text | id="" | name="???" | enabled=True | off=False
+[20:41:21] ControlType.Text | id="" | name="?????? ???? [Total]" | enabled=True | off=False
+[20:41:21] ControlType.DataItem | id="" | name="SchemaCompare.Core.Reporting.ChangeLine" | enabled=True | off=False
+[20:41:21] ControlType.Text | id="" | name="?????" | enabled=True | off=False
+[20:41:21] ControlType.Text | id="" | name="????? ???? [PK__Orders__3214EC07A3B4868E]" | enabled=True | off=False
+[20:41:21] ControlType.DataItem | id="" | name="SchemaCompare.Core.Reporting.ChangeLine" | enabled=True | off=False
+[20:41:21] ControlType.Text | id="" | name="???" | enabled=True | off=False
+[20:41:21] ControlType.Text | id="" | name="?????? ???? [PK__Orders__3214EC0736C34038]" | enabled=True | off=False
+[20:41:21] ControlType.DataItem | id="" | name="SchemaCompare.Core.Reporting.ChangeGroup" | enabled=True | off=False
+[20:41:21] ... truncated
+[20:41:21] ```
+[20:41:21] </details>
+[20:41:23] ## Phase D: definition pane headers against the pills
+[20:41:23] - window appeared: title "ICS COMPARE" 460x190 at 300ms
+[20:41:23] - shot splash-3.png: 460x190 colors=1 printwindow=True
+[20:41:23] inline image splash-3.png 892 bytes
+[20:41:23] - window appeared: title "ICS COMPARE 3.0.24" 1000x696 at 500ms
+[20:41:27] - **PASS** D: the app starts for the header pass: title: ICS COMPARE 3.0.24
+[20:41:31] - at launch with the restored pair: pills = source "CompareB", target "CompareA"; pane headers = source "", target ""
+[20:41:31] - **FAIL** D: the pane headers match the pills at launch with the restored pair: source pane says "" for pill "CompareB"; target pane says "" for pill "CompareA"
+[20:41:38] - after changing the source through the picker: pills = source "CompareB", target "CompareA"; pane headers = source "", target ""
+[20:41:38] - **FAIL** D: the pane headers match the pills after changing the source through the picker: source pane says "" for pill "CompareB"; target pane says "" for pill "CompareA"
+[20:41:45] - after changing the target through the picker: pills = source "CompareB", target "CompareB"; pane headers = source "", target ""
+[20:41:45] - **FAIL** D: the pane headers match the pills after changing the target through the picker: source pane says "" for pill "CompareB"; target pane says "" for pill "CompareB"
+[20:41:50] - compare dialog: seen=False, closed after 5.2 s
+[20:41:52] - after Compare: pills = source "CompareB", target "CompareB"; pane headers = source "", target ""
+[20:41:52] - **FAIL** D: the pane headers match the pills after Compare: source pane says "" for pill "CompareB"; target pane says "" for pill "CompareB"
+[20:41:53] - after opening the Definitions tab: pills = source "CompareB", target "CompareB"; pane headers = source "(localdb)\MSSQLLocalDB / CompareB", target "(localdb)\MSSQLLocalDB / CompareB"
+[20:41:53] - **PASS** D: the pane headers match the pills after opening the Definitions tab: source pane says "(localdb)\MSSQLLocalDB / CompareB" for pill "CompareB"; target pane says "(localdb)\MSSQLLocalDB / CompareB" for pill "CompareB"
+[20:41:53] - shot D-headers-after-compare.png: 1000x696 colors=146 printwindow=True
+[20:41:53] inline image D-headers-after-compare.png 40263 bytes
+[20:41:55] ## Phase E: the launch status line and the refresh it promises
+[20:41:55] - E: settings written with Alpha as source and Beta as target: source=Data Source=(localdb)\MSSQLLocalDB;Initial Catalog=Alpha;Integrated Security=True ; target=Data Source=(localdb)\MSSQLLocalDB;Initial Catalog=Beta;Integrated Security=True
+[20:41:56] - window appeared: title "ICS COMPARE" 460x190 at 400ms
+[20:41:56] - shot splash-4.png: 460x190 colors=1 printwindow=True
+[20:41:56] inline image splash-4.png 728 bytes
+[20:41:56] - window appeared: title "ICS COMPARE 3.0.24" 1000x696 at 500ms
+[20:42:00] - **PASS** E: the app starts: title: ICS COMPARE 3.0.24
+[20:42:03] - E: status line at launch: "Showing the comparison from 20:41. Nothing was read from either database. Press Compare to refresh it."
+[20:42:03] - **PASS** E: the launch status line says a previous comparison is shown and nothing was read: status: "Showing the comparison from 20:41. Nothing was read from either database. Press Compare to refresh it."
+[20:42:04] - shot E-launch-status.png: 1000x696 colors=166 printwindow=True
+[20:42:04] inline image E-launch-status.png 49041 bytes
+[20:42:04] - E: settings after launch, app still running: source=Data Source=(localdb)\MSSQLLocalDB;Initial Catalog=Alpha;Integrated Security=True ; target=Data Source=(localdb)\MSSQLLocalDB;Initial Catalog=Beta;Integrated Security=True
+[20:42:04] - **PASS** E source: pill is present: 
+[20:42:04] - **PASS** E source: popover opens: 
+[20:42:05] - **PASS** E source: popover has a close button: id="CloseSourcePopover" name="Close"
+[20:42:06] - **PASS** E source: database picker is present: 
+[20:42:06] - **PASS** E source: database list opens: 
+[20:42:09] - E source: database list text: Databases on this server | CompareA | CompareB | master | model | msdb | tempdb
+[20:42:09] - **PASS** E source: database list shows no exception: exception text: 
+[20:42:09] - shot E source-database-list.png: 280x225 colors=24 printwindow=True
+[20:42:09] inline image E source-database-list.png 4445 bytes
+[20:42:09] - **PASS** E source: database list shows CompareA: names: CompareA, CompareB, master, model, msdb, tempdb
+[20:42:09] - E source: clicked the row "CompareA" at 698,372
+[20:42:09] - **PASS** E source: a database row can be clicked: 
+[20:42:10] - **PASS** E source: the clicked row is selected: selected: CompareA
+[20:42:12] - **PASS** E source: the pill shows the chosen database: window texts: ICS | ICS COMPARE 3.0.24 | ?????? ????? ???????? | ?????? ??????? | CompareA | (localdb)\MSSQLLocalDB · Windows login | ? | ? | CompareB | (localdb)\MSSQLLocalDB · Windows login | ? | ?
+[20:42:12] - **PASS** E target: pill is present: 
+[20:42:12] - **PASS** E target: popover opens: 
+[20:42:13] - **PASS** E target: popover has a close button: id="CloseTargetPopover" name="Close"
+[20:42:14] - **PASS** E target: database picker is present: 
+[20:42:14] - **PASS** E target: database list opens: 
+[20:42:17] - E target: database list text: Databases on this server | CompareA | CompareB | master | model | msdb | tempdb
+[20:42:17] - **PASS** E target: database list shows no exception: exception text: 
+[20:42:17] - shot E target-database-list.png: 280x225 colors=24 printwindow=True
+[20:42:17] inline image E target-database-list.png 4445 bytes
+[20:42:17] - **PASS** E target: database list shows CompareB: names: CompareA, CompareB, master, model, msdb, tempdb
+[20:42:17] - E target: clicked the row "CompareB" at 849,402
+[20:42:17] - **PASS** E target: a database row can be clicked: 
+[20:42:18] - **PASS** E target: the clicked row is selected: selected: CompareB
+[20:42:20] - **PASS** E target: the pill shows the chosen database: window texts: ICS | ICS COMPARE 3.0.24 | ?????? ????? ???????? | ?????? ??????? | CompareA | (localdb)\MSSQLLocalDB · Windows login | ? | ? | CompareB | (localdb)\MSSQLLocalDB · Windows login | ? | ?
+[20:42:22] - compare dialog: seen=True, closed after 2.5 s
+[20:42:25] - E: status line after Compare: "Compared 4 objects · 2.2 s"
+[20:42:25] - **PASS** E: Compare replaces the stale line with a real result: status: "Compared 4 objects · 2.2 s"
+[20:42:25] - **PASS** E: the stale-comparison line is gone after Compare: 
+[20:42:26] - E: pane headers after Compare: runnervm97w80\LOCALDB#2E036098 / CompareA | runnervm97w80\LOCALDB#2E036098 / CompareB
+[20:42:26] - **PASS** E: both pane headers name a database after Compare: runnervm97w80\LOCALDB#2E036098 / CompareA | runnervm97w80\LOCALDB#2E036098 / CompareB
+[20:42:26] - shot E-after-refresh.png: 1000x696 colors=184 printwindow=True
+[20:42:26] inline image E-after-refresh.png 53957 bytes
+[20:42:30] - E: settings after a clean close: source=Data Source=(localdb)\\MSSQLLocalDB;Initial Catalog=CompareA;Integrated Security=True;Connect Timeout=15;Trust Server Certificate=True;Application Name="ICS COMPARE" ; target=Data Source=(localdb)\\MSSQLLocalDB;Initial Catalog=CompareB;Integrated Security=True;Connect Timeout=15;Trust Server Certificate=True;Application Name="ICS COMPARE"
+[20:42:31] ## Phase G: migration from the old settings folder
+[20:42:31] - G: seeded the old folder with settings.ini and projects.json (projects sha DF8DE77E9E3F)
+[20:42:31] - window appeared: title "ICS COMPARE" 460x190 at 300ms
+[20:42:32] - shot splash-3.png: 460x190 colors=1 printwindow=True
+[20:42:32] inline image splash-3.png 892 bytes
+[20:42:32] - window appeared: title "ICS COMPARE 3.0.24" 1000x696 at 500ms
+[20:42:36] - **PASS** G: the renamed build starts: title: ICS COMPARE 3.0.24
+[20:42:39] - **PASS** G: the migrated settings carry the pair into the new build: ICS | ICS COMPARE 3.0.24 | ?????? ????? ???????? | ?????? ??????? | CompareA | (localdb)MSSQLLocalDB · Windows login | ? | ?
+[20:42:39] - **PASS** G: the new settings folder exists: C:\Users\runneradmin\AppData\Roaming\ICS COMPARE
+[20:42:39] - **PASS** G: settings.ini was migrated: 
+[20:42:39] - **PASS** G: projects.json was migrated: 
+[20:42:39] - **PASS** G: the migrated projects file is present and non-empty: sha DA29B3D0A514, seeded DF8DE77E9E3F
+[20:42:39] - G: note: the app rewrote projects.json during the migration (seeded 
+[20:42:39] - **PASS** G: the old settings folder is gone: still there: False
+[20:42:39] - shot G-after-migration.png: 1000x696 colors=122 printwindow=True
+[20:42:39] inline image G-after-migration.png 33689 bytes
+[20:42:43] - window appeared: title "ICS COMPARE" 460x190 at 300ms
+[20:42:43] - shot splash-3.png: 460x190 colors=1 printwindow=True
+[20:42:43] inline image splash-3.png 892 bytes
+[20:42:43] - window appeared: title "ICS COMPARE 3.0.24" 1000x696 at 500ms
+[20:42:47] - **PASS** G: the second launch starts: title: ICS COMPARE 3.0.24
+[20:42:50] - **PASS** G: the old folder is still gone after a second launch: 
+[20:42:50] - **PASS** G: the second launch did not touch the projects file it found: after the first launch DA29B3D0A514, after the second DA29B3D0A514
+[20:42:50] - **PASS** G: the second launch kept the same pair: before CompareA|CompareB, after CompareA|CompareB
+[20:42:53] ## Phase H: the About window and the product name
+[20:42:54] - window appeared: title "ICS COMPARE" 460x190 at 300ms
+[20:42:54] - shot splash-3.png: 460x190 colors=1 printwindow=True
+[20:42:54] inline image splash-3.png 892 bytes
+[20:42:54] - window appeared: title "ICS COMPARE 3.0.24" 1000x696 at 500ms
+[20:42:58] - **PASS** H: the app starts for the About check: title: ICS COMPARE 3.0.24
+[20:43:01] - **PASS** H: the menu button is present: 
+[20:43:01] - **PASS** H: the menu opens: 
+[20:43:02] - **PASS** H: the About entry is in the menu: 
+[20:43:02] - **PASS** H: the About window opens: 
+[20:43:03] - H: About window title "About", class "HwndWrapper[IcsCompare;;035b0913-1e30-4345-b4c7-43ad3e48b690]"
+[20:43:03] - **PASS** H: About is the app own window, not a message box: class "HwndWrapper[IcsCompare;;035b0913-1e30-4345-b4c7-43ad3e48b690]"
+[20:43:03] - **PASS** H: the About window belongs to the app process: 
+[20:43:03] - H: About text: ICS | ICS COMPARE | Version 3.0.24 | Compares the schemas of two SQL Server databases and writes the script that makes the target match the source.
+
+Nothing is read until you press Compare, and nothing is written to a database unless you choose Run on target and confirm. | Close
+[20:43:03] - **PASS** H: the About window names the product: ICS | ICS COMPARE | Version 3.0.24 | Compares the schemas of two SQL Server databases and writes the script that makes the target match the source.
+
+Nothing is read until you press Compare, and nothing is written to a database unless you choose Run on target and confirm. | Close
+[20:43:03] - H: version on the About window "3.0.24", exe FileVersion "3.0.24.0", exe ProductVersion "3.0.24", build name 3.0.24
+[20:43:03] - **PASS** H: the About window shows the same version as the exe file properties: About "3.0.24", FileVersion "3.0.24.0", ProductVersion "3.0.24"
+[20:43:03] - shot H-about.png: 420x258 colors=20 printwindow=True
+[20:43:03] inline image H-about.png 9639 bytes
+[20:43:03] - **PASS** I: "ICS SQL COMPARE" appears nowhere on screen: 
+[20:43:03] - **PASS** H: the About window has a close button: name "Close" id "CloseAbout"
+[20:43:05] - **PASS** H: the close button closes the About window: still visible: False
+[20:43:05] - **PASS** I: the main window title carries the new name: title: ICS COMPARE 3.0.24
+[20:43:05] - I: report name check: the build under test is 3.0.24 with exe IcsCompare.exe
+[20:43:09] ## Phase K: the Arabic changes tab
+[20:43:09] - window appeared: title "ICS COMPARE" 460x190 at 300ms
+[20:43:09] - shot splash-3.png: 460x190 colors=1 printwindow=True
+[20:43:09] inline image splash-3.png 892 bytes
+[20:43:09] - window appeared: title "ICS COMPARE 3.0.24" 1000x696 at 500ms
+[20:43:13] - **PASS** K: the app starts for the changes tab: title: ICS COMPARE 3.0.24
+[20:43:16] - K: tabs at launch: 0 -> 
+[20:43:16] - K: at launch the window shows Ø§Ù„ØªØºÙŠÙŠØ±Ø§Øª 0 times, badges Ø¥Ø¶Ø§ÙØ© 0, Ø­Ø°Ù 0, ØªØ¹Ø¯ÙŠÙ„ 0
+[20:43:16] - K: pressing Compare so the changes tab has something to show
+[20:44:18] - K: tabs after Compare: 0 -> 
+[20:44:18] - K: buttons on the main window: Source database / Target database / Swap source and target / Compare / Switch between the light and dark theme / More: recent pairs, snapshots, history / Filter by object type / Run on target / Save script
+[20:44:18] - K: text elements on the window: 34, first 16: ICS | ICS COMPARE 3.0.24 | ?????? ????? ???????? | ?????? ??????? | CompareA | (localdb)MSSQLLocalDB · Windows login | ? | ? | CompareB | (localdb)MSSQLLocalDB · Windows login | ? | ? | Compare | … | Search by name or type | ?? ??????? 8
+[20:44:18] - K: the Arabic tab word appears 0 times; badge counts Ø¥Ø¶Ø§ÙØ© 0, Ø­Ø°Ù 0, ØªØ¹Ø¯ÙŠÙ„ 0
+[20:44:18] - shot K-changes-tab.png: 1000x696 colors=191 printwindow=True
+[20:44:18] inline image K-changes-tab.png 51694 bytes
+[20:44:18] - **FAIL** K: the Arabic changes tab is on the main window: tabs: ; Ø§Ù„ØªØºÙŠÙŠØ±Ø§Øª seen 0 times
+[20:44:18] - **FAIL** K: the changes tab shows the Ø¥Ø¶Ø§ÙØ© badge: count 0
+[20:44:18] - **FAIL** K: the changes tab shows the Ø­Ø°Ù badge: count 0
+[20:44:18] - **FAIL** K: the changes tab shows the ØªØ¹Ø¯ÙŠÙ„ badge: count 0
+[20:44:18] - K: rows on the window: 0 -> 
+[20:44:18] - **FAIL** K: the changes tab lists grouped changes: rows 0
+[20:44:21] ## Phase J: the database picker, five attempts per side
+[20:44:22] - window appeared: title "ICS COMPARE" 460x190 at 400ms
+[20:44:22] - shot splash-4.png: 460x190 colors=1 printwindow=True
+[20:44:22] inline image splash-4.png 892 bytes
+[20:44:22] - window appeared: title "ICS COMPARE 3.0.24" 1000x696 at 700ms
+[20:44:26] - **PASS** J: the app starts for the picker check: title: ICS COMPARE 3.0.24
+[20:44:43] - J source attempt 1: 0 items, filled -1ms after the list opened, 13365ms from the click
+[20:44:43] - shot J-source-empty-1.png: 280x45 colors=17 printwindow=True
+[20:44:43] inline image J-source-empty-1.png 1972 bytes
+[20:44:43] - J source attempt 1 UIA tree of the list: Text id="" name="Databases on this server" ; List id="SourceDatabaseList" name=""
+[20:44:43] - shot J-source-empty-main-1.png: 1000x696 colors=126 printwindow=True
+[20:44:43] inline image J-source-empty-main-1.png 35263 bytes
+[20:44:43] - J source attempt 1 exception text in the list: 
+[20:44:54] - J source attempt 2: the popover did not open
+[20:45:07] - J source attempt 3: 0 items, filled -1ms after the list opened, 13200ms from the click
+[20:45:07] - shot J-source-empty-3.png: 280x45 colors=17 printwindow=True
+[20:45:07] inline image J-source-empty-3.png 1972 bytes
+[20:45:07] - J source attempt 3 UIA tree of the list: Text id="" name="Databases on this server" ; List id="SourceDatabaseList" name=""
+[20:45:07] - shot J-source-empty-main-3.png: 1000x696 colors=126 printwindow=True
+[20:45:07] inline image J-source-empty-main-3.png 35263 bytes
+[20:45:08] - J source attempt 3 exception text in the list: 
+[20:45:19] - J source attempt 4: the popover did not open
+[20:45:33] - J source attempt 5: 0 items, filled -1ms after the list opened, 13259ms from the click
+[20:45:33] - shot J-source-empty-5.png: 280x45 colors=17 printwindow=True
+[20:45:33] inline image J-source-empty-5.png 1972 bytes
+[20:45:33] - J source attempt 5 UIA tree of the list: Text id="" name="Databases on this server" ; List id="SourceDatabaseList" name=""
+[20:45:33] - shot J-source-empty-main-5.png: 1000x696 colors=126 printwindow=True
+[20:45:33] inline image J-source-empty-main-5.png 35263 bytes
+[20:45:33] - J source attempt 5 exception text in the list: 
+[20:45:34] - **FAIL** J: the source picker lists databases on all five attempts: item counts: 0, -2, 0, -2, 0
+[20:45:47] - J target attempt 1: 0 items, filled -1ms after the list opened, 13339ms from the click
+[20:45:48] - shot J-target-empty-1.png: 1022x91 colors=57 printwindow=True
+[20:45:48] inline image J-target-empty-1.png 11457 bytes
+[20:45:48] - J target attempt 1 UIA tree of the list: Text id="" name="Databases on this server" ; Text id="" name="Could not reach (localdb)MSSQLLocalDB: The server "A network-related or instance-specific error occurred while establishing a connection to SQL Server. The server was not found or was not accessible. Verify that the instance name is correct and that SQL Server is configured to allow remote connections. (provider: Named Pipes Provider, error: 40 - Could not open a connection to SQL Server)" was not found. Check the server name, the instance name and that the SQL Server service is running." ; List id="TargetDatabaseList" name=""
+[20:45:48] - shot J-target-empty-main-1.png: 1000x696 colors=125 printwindow=True
+[20:45:48] inline image J-target-empty-main-1.png 35184 bytes
+[20:45:48] - J target attempt 1 exception text in the list: 
+[20:45:59] - J target attempt 2: the popover did not open
+[20:46:12] - J target attempt 3: 0 items, filled -1ms after the list opened, 13231ms from the click
+[20:46:12] - shot J-target-empty-3.png: 280x45 colors=17 printwindow=True
+[20:46:12] inline image J-target-empty-3.png 1972 bytes
+[20:46:12] - J target attempt 3 UIA tree of the list: Text id="" name="Databases on this server" ; List id="TargetDatabaseList" name=""
+[20:46:12] - shot J-target-empty-main-3.png: 1000x696 colors=125 printwindow=True
+[20:46:13] inline image J-target-empty-main-3.png 35184 bytes
+[20:46:14] - J target attempt 3 exception text in the list: 
+[20:46:25] - J target attempt 4: the popover did not open
+[20:46:39] - J target attempt 5: 0 items, filled -1ms after the list opened, 13245ms from the click
+[20:46:39] - shot J-target-empty-5.png: 1022x91 colors=57 printwindow=True
+[20:46:39] inline image J-target-empty-5.png 11457 bytes
+[20:46:39] - J target attempt 5 UIA tree of the list: Text id="" name="Databases on this server" ; Text id="" name="Could not reach (localdb)MSSQLLocalDB: The server "A network-related or instance-specific error occurred while establishing a connection to SQL Server. The server was not found or was not accessible. Verify that the instance name is correct and that SQL Server is configured to allow remote connections. (provider: Named Pipes Provider, error: 40 - Could not open a connection to SQL Server)" was not found. Check the server name, the instance name and that the SQL Server service is running." ; List id="TargetDatabaseList" name=""
+[20:46:39] - shot J-target-empty-main-5.png: 1000x696 colors=125 printwindow=True
+[20:46:39] inline image J-target-empty-main-5.png 35184 bytes
+[20:46:39] - J target attempt 5 exception text in the list: 
+[20:46:40] - **FAIL** J: the target picker lists databases on all five attempts: item counts: 0, -2, 0, -2, 0
+[20:46:40] - J: source counts 0, -2, 0, -2, 0; target counts 0, -2, 0, -2, 0
+[20:46:44] ## Phase L: the picker during the first read, and the type dropdown
+[20:46:44] - **PASS** L: the app starts for the startup picker check: main window at 661ms
+[20:46:44] - L: the source pill was there at 689ms
+[20:46:45] - **PASS** L: the source popover opens while the first read is still running: at 983ms
+[20:47:01] - L: the startup picker gave 0 items at 16729ms from the launch, filled in -1ms
+[20:47:01] - shot L-startup-picker-empty.png: 1022x91 colors=57 printwindow=True
+[20:47:01] inline image L-startup-picker-empty.png 11457 bytes
+[20:47:01] - L: UIA tree of the empty startup picker: Text id="" name="Databases on this server" ; Text id="" name="Could not reach (localdb)MSSQLLocalDB: The server "A network-related or instance-specific error occurred while establishing a connection to SQL Server. The server was not found or was not accessible. Verify that the instance name is correct and that SQL Server is configured to allow remote connections. (provider: Named Pipes Provider, error: 40 - Could not open a connection to SQL Server)" was not found. Check the server name, the instance name and that the SQL Server service is running." ; List id="SourceDatabaseList" name=""
+[20:47:01] - L: exception text in the empty startup picker: 
+[20:47:01] - **FAIL** L: the picker fills even when it is opened during the first read: items 0
+[20:47:05] - L: combo boxes on the main window: 0 -> 
+[20:47:05] - **FAIL** L: the type dropdown is beside the search box: no combo box was found on the main window
+[20:47:05] - shot L-type-dropdown.png: 1000x696 colors=126 printwindow=True
+[20:47:05] inline image L-type-dropdown.png 35263 bytes
+[20:47:10] ## Phase C: timed frame burst for the video
+[20:47:11] - C: main window for the burst pass: ICS COMPARE 3.0.24
+[20:47:13] - **PASS** C source: pill is present: 
+[20:47:14] - **PASS** C source: popover opens: 
+[20:47:15] - **PASS** C source: database picker is present: 
+[20:47:15] - **PASS** C source: database list opens: 
+[20:47:18] - **FAIL** C source: the row CompareA can be clicked: 
+[20:47:19] - **PASS** C source: Done is present: 
+[20:47:21] - **PASS** C target: pill is present: 
+[20:47:21] - **PASS** C target: popover opens: 
+[20:47:23] - **PASS** C target: database picker is present: 
+[20:47:23] - **PASS** C target: database list opens: 
+[20:47:26] - **FAIL** C target: the row CompareB can be clicked: 
+[20:47:27] - **PASS** C target: Done is present: 
+[20:48:02] - **PASS** C: the frame burst produced at least 100 frames: frames: 205
+[20:48:03] - C: frames 205, total 7.9 MB
+[20:48:03] ## The app own logs
+[20:48:03] ### log error-20261211-204331.log (4649 bytes)
+[20:48:03] ```
+[20:48:03] ICS COMPARE 3.0.24.0
+When:    2026-12-11 20:43:31
+What:    Compare failed
+Source:  (localdb)MSSQLLocalDB / CompareA
+Target:  (localdb)MSSQLLocalDB / CompareB
+
+Microsoft.Data.SqlClient.SqlException (0x80131904): A network-related or instance-specific error occurred while establishing a connection to SQL Server. The server was not found or was not accessible. Verify that the instance name is correct and that SQL Server is configured to allow remote connections. (provider: Named Pipes Provider, error: 40 - Could not open a connection to SQL Server)
+ ---> System.ComponentModel.Win32Exception (53): The network path was not found.
+   at Microsoft.Data.ProviderBase.DbConnectionPool.TryGetConnection(DbConnection owningObject, UInt32 waitForMultipleObjectsTimeout, Boolean allowCreate, Boolean onlyOneCheckConnection, DbConnectionOptions userOptions, DbConnectionInternal& connection)
+   at Microsoft.Data.ProviderBase.DbConnectionPool.TryGetConnection(DbConnection owningObject, TaskCompletionSource`1 retry, DbConnectionOptions userOptions, DbConnectionInternal& connection)
+   at Microsoft.Data.ProviderBase.DbConnectionFactory.TryGetConnection(DbConnection owningConnection, TaskCompletionSource`1 retry, DbConnectionOptions userOptions, DbConnectionInternal oldConnection, DbConnectionInternal& connection)
+   at Microsoft.Data.ProviderBase.DbConnectionInternal.TryOpenConnectionInternal(DbConnection outerConnection, DbConnectionFactory connectionFactory, TaskCompletionSource`1 retry, DbConnectionOptions userOptions)
+   at Microsoft.Data.ProviderBase.DbConnectionClosed.TryOpenConnection(DbConnection outerConnection, DbConnectionFactory connectionFactory, TaskCompletionSource`1 retry, DbConnectionOptions userOptions)
+   at Microsoft.Data.SqlClient.SqlConnection.TryOpen(TaskCompletionSource`1 retry, SqlConnectionOverrides overrides)
+   at Microsoft.Data.SqlClient.SqlConnection.Open(SqlConnectionOverrides overrides)
+   at Microsoft.Data.SqlClient.SqlConnection.Open()
+   at SchemaCompare.Data.SqlServer.SqlConnectionQueryProvider.GetConnection()
+   at SchemaCompare.Data.SqlServer.SqlConnectionQueryProvider.Query(String sql, CancellationToken token)
+   at SchemaCompare.Core.Sql.SqlServerSchemaReader.Query(String sql, CancellationToken token)
+   at SchemaCompare.Core.Sql.SqlServerSchemaReader.ReadDigests(SchemaScope scope, Action`1 onPhase, CancellationToken token)
+   at SchemaCompare.Core.Sql.PairedSchemaReader.<>c__DisplayClass3_0.<Read>b__0()
+   at System.Threading.Tasks.Task`1.InnerInvoke()
+   at System.Threading.ExecutionContext.RunFromThreadPoolDispatchLoop(Thread threadPoolThread, ExecutionContext executionContext, ContextCallback callback, Object state)
+--- End of stack trace from previous location ---
+   at System.Threading.ExecutionContext.RunFromThreadPoolDispatchLoop(Thread threadPoolThread, ExecutionContext executionContext, ContextCallback callback, Object state)
+   at System.Threading.Tasks.Task.ExecuteWithThreadLocal(Task& currentTaskSlot, Thread threadPoolThread)
+--- End of stack trace from previous location ---
+   at SchemaCompare.Core.Sql.PairedSchemaReader.Read(SchemaScope scope, Action`2 onPhase, CancellationToken token)
+   at SchemaCompare.Data.SqlServer.SqlServerSchemaSource.ReadPair(String sourceConnectionString, String targetConnectionString, SchemaScope scope, Action`2 onPhase, CancellationToken token)
+   at SchemaCompare.Desktop.Schema.SqlSchemaProvider.ReadPair(String sourceConnectionString, String targetConnectionString, SchemaScope scope, Action`2 onPhase, CancellationToken token)
+   at SchemaCompare.Desktop.ViewModels.MainViewModel.<>c__DisplayClass212_0.<ReadPairWithOneRetry>b__2()
+   at System.Threading.Tasks.Task`1.InnerInvoke()
+   at System.Threading.ExecutionContext.RunFromThreadPoolDispatchLoop(Thread threadPoolThread, ExecutionContext executionContext, ContextCallback callback, Object state)
+--- End of stack trace from previous location ---
+   at System.Threading.ExecutionContext.RunFromThreadPoolDispatchLoop(Thread threadPoolThread, ExecutionContext executionContext, ContextCallback callback, Object state)
+   at System.Threading.Tasks.Task.ExecuteWithThreadLocal(Task& currentTaskSlot, Thread threadPoolThread)
+--- End of stack trace from previous location ---
+   at SchemaCompare.Desktop.ViewModels.MainViewModel.ReadPairWithOneRetry(IPairedSchemaReader paired, String sourceConnection, String targetConnection, SchemaScope scope, CancellationToken token)
+   at SchemaCompare.Desktop.ViewModels.MainViewModel.CompareAsync()
+ClientConnectionId:00000000-0000-0000-0000-000000000000
+Error Number:53,State:0,Class:20
+
+[20:48:03] ```
+[20:48:03] ### log error-20261211-204744.log (4649 bytes)
+[20:48:03] ```
+[20:48:03] ICS COMPARE 3.0.24.0
+When:    2026-12-11 20:47:44
+What:    Compare failed
+Source:  (localdb)MSSQLLocalDB / CompareA
+Target:  (localdb)MSSQLLocalDB / CompareB
+
+Microsoft.Data.SqlClient.SqlException (0x80131904): A network-related or instance-specific error occurred while establishing a connection to SQL Server. The server was not found or was not accessible. Verify that the instance name is correct and that SQL Server is configured to allow remote connections. (provider: Named Pipes Provider, error: 40 - Could not open a connection to SQL Server)
+ ---> System.ComponentModel.Win32Exception (53): The network path was not found.
+   at Microsoft.Data.ProviderBase.DbConnectionPool.TryGetConnection(DbConnection owningObject, UInt32 waitForMultipleObjectsTimeout, Boolean allowCreate, Boolean onlyOneCheckConnection, DbConnectionOptions userOptions, DbConnectionInternal& connection)
+   at Microsoft.Data.ProviderBase.DbConnectionPool.TryGetConnection(DbConnection owningObject, TaskCompletionSource`1 retry, DbConnectionOptions userOptions, DbConnectionInternal& connection)
+   at Microsoft.Data.ProviderBase.DbConnectionFactory.TryGetConnection(DbConnection owningConnection, TaskCompletionSource`1 retry, DbConnectionOptions userOptions, DbConnectionInternal oldConnection, DbConnectionInternal& connection)
+   at Microsoft.Data.ProviderBase.DbConnectionInternal.TryOpenConnectionInternal(DbConnection outerConnection, DbConnectionFactory connectionFactory, TaskCompletionSource`1 retry, DbConnectionOptions userOptions)
+   at Microsoft.Data.ProviderBase.DbConnectionClosed.TryOpenConnection(DbConnection outerConnection, DbConnectionFactory connectionFactory, TaskCompletionSource`1 retry, DbConnectionOptions userOptions)
+   at Microsoft.Data.SqlClient.SqlConnection.TryOpen(TaskCompletionSource`1 retry, SqlConnectionOverrides overrides)
+   at Microsoft.Data.SqlClient.SqlConnection.Open(SqlConnectionOverrides overrides)
+   at Microsoft.Data.SqlClient.SqlConnection.Open()
+   at SchemaCompare.Data.SqlServer.SqlConnectionQueryProvider.GetConnection()
+   at SchemaCompare.Data.SqlServer.SqlConnectionQueryProvider.Query(String sql, CancellationToken token)
+   at SchemaCompare.Core.Sql.SqlServerSchemaReader.Query(String sql, CancellationToken token)
+   at SchemaCompare.Core.Sql.SqlServerSchemaReader.ReadDigests(SchemaScope scope, Action`1 onPhase, CancellationToken token)
+   at SchemaCompare.Core.Sql.PairedSchemaReader.<>c__DisplayClass3_0.<Read>b__0()
+   at System.Threading.Tasks.Task`1.InnerInvoke()
+   at System.Threading.ExecutionContext.RunFromThreadPoolDispatchLoop(Thread threadPoolThread, ExecutionContext executionContext, ContextCallback callback, Object state)
+--- End of stack trace from previous location ---
+   at System.Threading.ExecutionContext.RunFromThreadPoolDispatchLoop(Thread threadPoolThread, ExecutionContext executionContext, ContextCallback callback, Object state)
+   at System.Threading.Tasks.Task.ExecuteWithThreadLocal(Task& currentTaskSlot, Thread threadPoolThread)
+--- End of stack trace from previous location ---
+   at SchemaCompare.Core.Sql.PairedSchemaReader.Read(SchemaScope scope, Action`2 onPhase, CancellationToken token)
+   at SchemaCompare.Data.SqlServer.SqlServerSchemaSource.ReadPair(String sourceConnectionString, String targetConnectionString, SchemaScope scope, Action`2 onPhase, CancellationToken token)
+   at SchemaCompare.Desktop.Schema.SqlSchemaProvider.ReadPair(String sourceConnectionString, String targetConnectionString, SchemaScope scope, Action`2 onPhase, CancellationToken token)
+   at SchemaCompare.Desktop.ViewModels.MainViewModel.<>c__DisplayClass212_0.<ReadPairWithOneRetry>b__2()
+   at System.Threading.Tasks.Task`1.InnerInvoke()
+   at System.Threading.ExecutionContext.RunFromThreadPoolDispatchLoop(Thread threadPoolThread, ExecutionContext executionContext, ContextCallback callback, Object state)
+--- End of stack trace from previous location ---
+   at System.Threading.ExecutionContext.RunFromThreadPoolDispatchLoop(Thread threadPoolThread, ExecutionContext executionContext, ContextCallback callback, Object state)
+   at System.Threading.Tasks.Task.ExecuteWithThreadLocal(Task& currentTaskSlot, Thread threadPoolThread)
+--- End of stack trace from previous location ---
+   at SchemaCompare.Desktop.ViewModels.MainViewModel.ReadPairWithOneRetry(IPairedSchemaReader paired, String sourceConnection, String targetConnection, SchemaScope scope, CancellationToken token)
+   at SchemaCompare.Desktop.ViewModels.MainViewModel.CompareAsync()
+ClientConnectionId:00000000-0000-0000-0000-000000000000
+Error Number:53,State:0,Class:20
+
+[20:48:03] ```
+[20:48:03] ### log startup.log (5472 bytes)
+[20:48:03] ```
+[20:48:03] splash shown at 221 ms from process start (376 ms from the process being created)
+main window shown at 477 ms from process start (629 ms from the process being created)
+splash shown at 214 ms from process start (366 ms from the process being created)
+main window shown at 475 ms from process start (624 ms from the process being created)
+splash shown at 221 ms from process start (378 ms from the process being created)
+main window shown at 499 ms from process start (652 ms from the process being created)
+splash shown at 211 ms from process start (363 ms from the process being created)
+main window shown at 469 ms from process start (617 ms from the process being created)
+splash shown at 379 ms from process start (585 ms from the process being created)
+main window shown at 755 ms from process start (957 ms from the process being created)
+read databases: source server='(localdb)MSSQLLocalDB' database='CompareA' login='Windows login'
+read databases: source failed: The server "A network-related or instance-specific error occurred while establishing a connection to SQL Server. The server was not found or was not accessible. Verify that the instance name is correct and that SQL Server is configured to allow remote connections. (provider: Named Pipes Provider, error: 40 - Could not open a connection to SQL Server)" was not found. Check the server name, the instance name and that the SQL Server service is running.
+read databases: source server='(localdb)MSSQLLocalDB' database='CompareA' login='Windows login'
+read databases: source failed: The server "A network-related or instance-specific error occurred while establishing a connection to SQL Server. The server was not found or was not accessible. Verify that the instance name is correct and that SQL Server is configured to allow remote connections. (provider: Named Pipes Provider, error: 40 - Could not open a connection to SQL Server)" was not found. Check the server name, the instance name and that the SQL Server service is running.
+read databases: source server='(localdb)MSSQLLocalDB' database='CompareA' login='Windows login'
+read databases: target server='(localdb)MSSQLLocalDB' database='CompareB' login='Windows login'
+read databases: source failed: The server "A network-related or instance-specific error occurred while establishing a connection to SQL Server. The server was not found or was not accessible. Verify that the instance name is correct and that SQL Server is configured to allow remote connections. (provider: Named Pipes Provider, error: 40 - Could not open a connection to SQL Server)" was not found. Check the server name, the instance name and that the SQL Server service is running.
+read databases: target server='(localdb)MSSQLLocalDB' database='CompareB' login='Windows login'
+read databases: target failed: The server "A network-related or instance-specific error occurred while establishing a connection to SQL Server. The server was not found or was not accessible. Verify that the instance name is correct and that SQL Server is configured to allow remote connections. (provider: Named Pipes Provider, error: 40 - Could not open a connection to SQL Server)" was not found. Check the server name, the instance name and that the SQL Server service is running.
+read databases: target server='(localdb)MSSQLLocalDB' database='CompareB' login='Windows login'
+read databases: target failed: The server "A network-related or instance-specific error occurred while establishing a connection to SQL Server. The server was not found or was not accessible. Verify that the instance name is correct and that SQL Server is configured to allow remote connections. (provider: Named Pipes Provider, error: 40 - Could not open a connection to SQL Server)" was not found. Check the server name, the instance name and that the SQL Server service is running.
+splash shown at 230 ms from process start (400 ms from the process being created)
+main window shown at 478 ms from process start (644 ms from the process being created)
+read databases: source server='(localdb)MSSQLLocalDB' database='CompareA' login='Windows login'
+read databases: source failed: The server "A network-related or instance-specific error occurred while establishing a connection to SQL Server. The server was not found or was not accessible. Verify that the instance name is correct and that SQL Server is configured to allow remote connections. (provider: Named Pipes Provider, error: 40 - Could not open a connection to SQL Server)" was not found. Check the server name, the instance name and that the SQL Server service is running.
+splash shown at 193 ms from process start (340 ms from the process being created)
+main window shown at 452 ms from process start (596 ms from the process being created)
+read databases: source server='(localdb)MSSQLLocalDB' database='CompareA' login='Windows login'
+read databases: target server='(localdb)MSSQLLocalDB' database='CompareB' login='Windows login'
+read databases: source failed: The server "A network-related or instance-specific error occurred while establishing a connection to SQL Server. The server was not found or was not accessible. Verify that the instance name is correct and that SQL Server is configured to allow remote connections. (provider: Named Pipes Provider, error: 40 - Could not open a connection to SQL Server)" was not found. Check the server name, the instance name and that the SQL Server service is running.
+
+[20:48:03] ```
+[20:48:03] RESULT: 215 checks, 18 failed
