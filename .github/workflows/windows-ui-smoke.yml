@@ -147,6 +147,8 @@ jobs:
           '  [DllImport("user32.dll")] public static extern bool SetCursorPos(int x, int y);'
           '  [DllImport("user32.dll")] public static extern void mouse_event(uint f, uint x, uint y, uint d, IntPtr e);'
           '  [DllImport("user32.dll")] public static extern IntPtr GetForegroundWindow();'
+          '  [DllImport("user32.dll")] public static extern bool PostMessage(IntPtr h, uint m, IntPtr w, IntPtr l);'
+          '  public static void Close(IntPtr h) { PostMessage(h, 0x0010, IntPtr.Zero, IntPtr.Zero); }'
           '  [DllImport("shcore.dll")] public static extern int GetProcessDpiAwareness(IntPtr proc, out int awareness);'
           '  [DllImport("kernel32.dll")] public static extern IntPtr OpenProcess(uint access, bool inherit, uint pid);'
           '  [StructLayout(LayoutKind.Sequential)] public struct RECT { public int Left; public int Top; public int Right; public int Bottom; }'
@@ -344,7 +346,14 @@ jobs:
                               $after = Visible-Windows
                               $new = @($after | Where-Object { $before -notcontains $_ })
                               if (-not $inv) { $note = 'no invoke/toggle pattern' }
-                              elseif ($new.Count -gt 0) { $note = ('opened a window: ' + [W]::Title($new[0])) ; [System.Windows.Forms.SendKeys]::SendWait('{ESC}'); Start-Sleep -Milliseconds 500 }
+                              elseif ($new.Count -gt 0) {
+                                  $note = ('opened a window: ' + [W]::Title($new[0]))
+                                  [System.Windows.Forms.SendKeys]::SendWait('{ESC}'); Start-Sleep -Milliseconds 700
+                                  foreach ($w2 in $new) { if ([W]::IsWindowVisible($w2)) { [W]::Close($w2) } }
+                                  Start-Sleep -Milliseconds 700
+                                  $still = @($new | Where-Object { [W]::IsWindowVisible($_) })
+                                  if ($still.Count -gt 0) { $note += ('; left open: ' + [W]::Title($still[0])) }
+                              }
                               else { $note = 'clicked, nothing appeared' }
                           }
                       }
@@ -360,6 +369,26 @@ jobs:
               $noLabel = @($rows | Where-Object { $_.label -eq '(no label)' })
               Check ('every control in ' + $where + ' has an accessible name') ($noLabel.Count -eq 0) (($noLabel | ForEach-Object { $_.type + '/' + $_.id }) -join '; ')
               return $rows
+          }
+
+          function Close-Strays {
+              for ($k = 0; $k -lt 3; $k++) {
+                  $open = @()
+                  foreach ($h in [W]::ForPid($script:procId)) {
+                      if (-not [W]::IsWindowVisible($h)) { continue }
+                      if ($h -eq $script:main) { continue }
+                      $t = [W]::Title($h)
+                      if ([string]::IsNullOrWhiteSpace($t)) { continue }
+                      $open += $h
+                  }
+                  if ($open.Count -eq 0) { return }
+                  foreach ($h in $open) {
+                      Sum ('- closed a stray window: ' + [W]::Title($h))
+                      [System.Windows.Forms.SendKeys]::SendWait('{ESC}'); Start-Sleep -Milliseconds 250
+                      [W]::Close($h); Start-Sleep -Milliseconds 400
+                  }
+                  Start-Sleep -Milliseconds 500
+              }
           }
 
           function Start-App {
@@ -426,7 +455,13 @@ jobs:
               Sum ('- ' + $tag + ': definition pane elements: ' + ($paneInfo -join ' ; '))
               Check ($tag + ': both definition panes have an accessible name and id') ((($paneInfo -join ' ') -match 'SOURCE') -and (($paneInfo -join ' ') -match 'TARGET') -and (($paneInfo -join ' ') -notmatch 'id="" name=""')) ($paneInfo -join ' ; ')
               $maxLen = 0; $sample = ''
-              if ($docs) { foreach ($d in $docs) { $tx = Doc-Text $d; if ($tx.Length -gt $maxLen) { $maxLen = $tx.Length; $sample = $tx.Substring(0, [Math]::Min(120, $tx.Length)) } } }
+              for ($try = 0; $try -lt 6; $try++) {
+                  $docs = Find-Type $main ([System.Windows.Automation.ControlType]::Document)
+                  if ($docs) { foreach ($d in $docs) { $tx = Doc-Text $d; if ($tx.Length -gt $maxLen) { $maxLen = $tx.Length; $sample = $tx.Substring(0, [Math]::Min(120, $tx.Length)) } } }
+                  if ($maxLen -gt 0) { break }
+                  Start-Sleep -Milliseconds 700
+              }
+              Sum ('- ' + $tag + ': definition read took ' + ($try + 1) + ' attempt(s)')
               Check ($tag + ': Definitions shows DDL for the selected object') ($maxLen -gt 0) ('longest definition text: ' + $maxLen + ' chars, starts: ' + ($sample -replace '\s+', ' '))
               Shot $main ($tag + '-definitions.png') $true
 
@@ -434,7 +469,13 @@ jobs:
               if ($st) { Invoke-El $st | Out-Null; Start-Sleep -Milliseconds 800 }
               $docs2 = Find-Type $main ([System.Windows.Automation.ControlType]::Document)
               $scriptLen = 0; $sample2 = ''
-              if ($docs2) { foreach ($d in $docs2) { $tx = Doc-Text $d; if ($tx.Length -gt $scriptLen) { $scriptLen = $tx.Length; $sample2 = $tx.Substring(0, [Math]::Min(160, $tx.Length)) } } }
+              for ($try = 0; $try -lt 6; $try++) {
+                  $docs2 = Find-Type $main ([System.Windows.Automation.ControlType]::Document)
+                  if ($docs2) { foreach ($d in $docs2) { $tx = Doc-Text $d; if ($tx.Length -gt $scriptLen) { $scriptLen = $tx.Length; $sample2 = $tx.Substring(0, [Math]::Min(160, $tx.Length)) } } }
+                  if ($scriptLen -gt 0) { break }
+                  Start-Sleep -Milliseconds 700
+              }
+              Sum ('- ' + $tag + ': script read took ' + ($try + 1) + ' attempt(s)')
               Check ($tag + ': Script tab produces a script') ($scriptLen -gt 0) ('script text: ' + $scriptLen + ' chars, starts: ' + ($sample2 -replace '\s+', ' '))
               Shot $main ($tag + '-script-tab.png') $true
               if ($defs) { Invoke-El $defs | Out-Null; Start-Sleep -Milliseconds 500 }
@@ -504,6 +545,7 @@ jobs:
                   if ($dlg -ne [IntPtr]::Zero) {
                       Shot $dlg ($tag + '-save-dialog.png') $true
                       $target = Join-Path $art 'saved-script.sql'
+                      if (Test-Path $target) { Remove-Item -LiteralPath $target -Force -ErrorAction SilentlyContinue }
                       [System.Windows.Forms.SendKeys]::SendWait($target); Start-Sleep -Milliseconds 600
                       [System.Windows.Forms.SendKeys]::SendWait('{ENTER}'); Start-Sleep -Seconds 2
                       Check ($tag + ': the script is written to disk') (Test-Path $target) ('file: ' + $target)
@@ -745,7 +787,9 @@ jobs:
           Deep-Flow 'B'
 
           # button audit, main window
+          Close-Strays
           [void](Button-Audit $main 'main window' $true)
+          Close-Strays
           # button audit, popover + nested picker
           $p = Find-Id $main 'SourcePill'
           if ($p) {
@@ -770,6 +814,7 @@ jobs:
               }
           }
           # menu audit
+          Close-Strays
           $menu = Find-Id $main 'MenuToggle'
           if ($menu) {
               $before = Visible-Windows
@@ -782,6 +827,7 @@ jobs:
           }
 
           # animation frames: popover open and theme switch
+          Close-Strays
           $p = Find-Id $main 'SourcePill'
           if ($p) {
               $before = Visible-Windows
@@ -811,6 +857,7 @@ jobs:
           }
 
           # stability hammer
+          Close-Strays
           Sum '## Stability'
           $crashesBefore = @(Get-WinEvent -FilterHashtable @{ LogName = 'Application'; StartTime = (Get-Date).AddMinutes(-30) } -ErrorAction SilentlyContinue | Where-Object { $_.ProviderName -eq '.NET Runtime' -or $_.ProviderName -eq 'Application Error' }).Count
           for ($i = 0; $i -lt 6; $i++) {
@@ -844,7 +891,6 @@ jobs:
           if (-not $proc.HasExited) { Stop-Process -Id $procId -Force -ErrorAction SilentlyContinue }
           $fails = @($checks | Where-Object { $_.result -eq 'FAIL' })
           Sum ('RESULT: {0} checks, {1} failed' -f $checks.Count, $fails.Count)
-
       - name: Stop the recording
         if: always()
         shell: powershell
