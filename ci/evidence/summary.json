@@ -2,7 +2,7 @@
     {
         "check":  "A: main window opens",
         "result":  "PASS",
-        "detail":  "title: ICS SQL COMPARE 3.0.6"
+        "detail":  "title: ICS SQL COMPARE 3.0.7"
     },
     {
         "check":  "A source: pill is present",
@@ -52,7 +52,7 @@
     {
         "check":  "A source: the pill shows the chosen database",
         "result":  "PASS",
-        "detail":  "window texts: ICS | ICS SQL COMPARE 3.0.6 | CompareA | (localdb)\\MSSQLLocalDB · Windows login | ? | ? | (pick a database) | no server yet · Windows login | ? | ? | Compare | …"
+        "detail":  "window texts: ICS | ICS SQL COMPARE 3.0.7 | CompareA | (localdb)\\MSSQLLocalDB · Windows login | ? | ? | (pick a database) | no server yet · Windows login | ? | ? | Compare | …"
     },
     {
         "check":  "A target: pill is present",
@@ -102,7 +102,7 @@
     {
         "check":  "A target: the pill shows the chosen database",
         "result":  "PASS",
-        "detail":  "window texts: ICS | ICS SQL COMPARE 3.0.6 | CompareA | (localdb)\\MSSQLLocalDB · Windows login | ? | ? | CompareB | (localdb)\\MSSQLLocalDB · Windows login | ? | ? | Compare | …"
+        "detail":  "window texts: ICS | ICS SQL COMPARE 3.0.7 | CompareA | (localdb)\\MSSQLLocalDB · Windows login | ? | ? | CompareB | (localdb)\\MSSQLLocalDB · Windows login | ? | ? | Compare | …"
     },
     {
         "check":  "A: Compare is present",
@@ -162,7 +162,7 @@
     {
         "check":  "A: the compared count matches the number of rows",
         "result":  "PASS",
-        "detail":  "status says 4, list has 4 rows (\"Compared 4 objects · 4.1 s\")"
+        "detail":  "status says 4, list has 4 rows (\"Compared 4 objects · 2.9 s\")"
     },
     {
         "check":  "A: the list carries the expected differences",
@@ -187,7 +187,7 @@
     {
         "check":  "A: Script tab produces a script",
         "result":  "PASS",
-        "detail":  "script text: 1904 chars, starts: -- ============================================================ -- ICS SQL COMPARE 3.0.6 - sync script -- Source : runnervmadfh8\\LOCALDB#2805CC87 / CompareA "
+        "detail":  "script text: 1904 chars, starts: -- ============================================================ -- ICS SQL COMPARE 3.0.7 - sync script -- Source : runnervmadfh8\\LOCALDB#5405B5E7 / CompareA "
     },
     {
         "check":  "A: search box is present",
@@ -252,7 +252,7 @@
     {
         "check":  "A: the script header version matches the build",
         "result":  "PASS",
-        "detail":  "header says \"3.0.6\", build is 3.0.6"
+        "detail":  "header says \"3.0.7\", build is 3.0.7"
     },
     {
         "check":  "A: the statement numbers are contiguous from 1",
@@ -277,7 +277,7 @@
     {
         "check":  "B: main window opens",
         "result":  "PASS",
-        "detail":  "title: ICS SQL COMPARE 3.0.6"
+        "detail":  "title: ICS SQL COMPARE 3.0.7"
     },
     {
         "check":  "B source: pill is present",
@@ -327,7 +327,7 @@
     {
         "check":  "B source: the pill shows the chosen database",
         "result":  "PASS",
-        "detail":  "window texts: ICS | ICS SQL COMPARE 3.0.6 | CompareA | (localdb)\\MSSQLLocalDB · Windows login | ? | ? | CompareB | (localdb)\\MSSQLLocalDB · Windows login | ? | ? | Compare | …"
+        "detail":  "window texts: ICS | ICS SQL COMPARE 3.0.7 | CompareA | (localdb)\\MSSQLLocalDB · Windows login | ? | ? | CompareB | (localdb)\\MSSQLLocalDB · Windows login | ? | ? | Compare | …"
     },
     {
         "check":  "B target: pill is present",
@@ -377,7 +377,7 @@
     {
         "check":  "B target: the pill shows the chosen database",
         "result":  "PASS",
-        "detail":  "window texts: ICS | ICS SQL COMPARE 3.0.6 | CompareA | (localdb)\\MSSQLLocalDB · Windows login | ? | ? | CompareB | (localdb)\\MSSQLLocalDB · Windows login | ? | ? | Compare | …"
+        "detail":  "window texts: ICS | ICS SQL COMPARE 3.0.7 | CompareA | (localdb)\\MSSQLLocalDB · Windows login | ? | ? | CompareB | (localdb)\\MSSQLLocalDB · Windows login | ? | ? | Compare | …"
     },
     {
         "check":  "B: the window is at the fitted size 1000x696",
@@ -427,7 +427,7 @@
     {
         "check":  "B: the compared count matches the number of rows",
         "result":  "PASS",
-        "detail":  "status says 4, list has 4 rows (\"Compared 4 objects · 2.8 s\")"
+        "detail":  "status says 4, list has 4 rows (\"Compared 4 objects · 2.6 s\")"
     },
     {
         "check":  "B: the list carries the expected differences",
@@ -452,7 +452,7 @@
     {
         "check":  "B: Script tab produces a script",
         "result":  "PASS",
-        "detail":  "script text: 1904 chars, starts: -- ============================================================ -- ICS SQL COMPARE 3.0.6 - sync script -- Source : runnervmadfh8\\LOCALDB#2805CC87 / CompareA "
+        "detail":  "script text: 1904 chars, starts: -- ============================================================ -- ICS SQL COMPARE 3.0.7 - sync script -- Source : runnervmadfh8\\LOCALDB#5405B5E7 / CompareA "
     },
     {
         "check":  "B: search box is present",
@@ -517,7 +517,7 @@
     {
         "check":  "B: the script header version matches the build",
         "result":  "PASS",
-        "detail":  "header says \"3.0.6\", build is 3.0.6"
+        "detail":  "header says \"3.0.7\", build is 3.0.7"
     },
     {
         "check":  "B: the statement numbers are contiguous from 1",
@@ -592,12 +592,12 @@
     {
         "check":  "D: the app starts for the header pass",
         "result":  "PASS",
-        "detail":  "title: ICS SQL COMPARE 3.0.6"
+        "detail":  "title: ICS SQL COMPARE 3.0.7"
     },
     {
         "check":  "D: the pane headers match the pills at launch with the restored pair",
         "result":  "PASS",
-        "detail":  "source pane says \"runnervmadfh8\\LOCALDB#2805CC87 / CompareB\" for pill \"CompareB\"; target pane says \"runnervmadfh8\\LOCALDB#2805CC87 / CompareA\" for pill \"CompareA\""
+        "detail":  "source pane says \"(localdb)\\MSSQLLocalDB / CompareB\" for pill \"CompareB\"; target pane says \"(localdb)\\MSSQLLocalDB / CompareA\" for pill \"CompareA\""
     },
     {
         "check":  "D: the pane headers match the pills after changing the source through the picker",
@@ -606,28 +606,28 @@
     },
     {
         "check":  "D: the pane headers match the pills after changing the target through the picker",
-        "result":  "FAIL",
-        "detail":  "source pane says \"(localdb)\\MSSQLLocalDB / CompareA\" for pill \"CompareA\"; target pane says \"(localdb)\\MSSQLLocalDB / CompareA\" for pill \"CompareB\""
+        "result":  "PASS",
+        "detail":  "source pane says \"(localdb)\\MSSQLLocalDB / CompareA\" for pill \"CompareA\"; target pane says \"(localdb)\\MSSQLLocalDB / CompareB\" for pill \"CompareB\""
     },
     {
         "check":  "D: the pane headers match the pills after Compare",
         "result":  "PASS",
-        "detail":  "source pane says \"runnervmadfh8\\LOCALDB#2805CC87 / CompareA\" for pill \"CompareA\"; target pane says \"runnervmadfh8\\LOCALDB#2805CC87 / CompareB\" for pill \"CompareB\""
+        "detail":  "source pane says \"runnervmadfh8\\LOCALDB#5405B5E7 / CompareA\" for pill \"CompareA\"; target pane says \"runnervmadfh8\\LOCALDB#5405B5E7 / CompareB\" for pill \"CompareB\""
     },
     {
         "check":  "D: the pane headers match the pills after opening the Definitions tab",
         "result":  "PASS",
-        "detail":  "source pane says \"runnervmadfh8\\LOCALDB#2805CC87 / CompareA\" for pill \"CompareA\"; target pane says \"runnervmadfh8\\LOCALDB#2805CC87 / CompareB\" for pill \"CompareB\""
+        "detail":  "source pane says \"runnervmadfh8\\LOCALDB#5405B5E7 / CompareA\" for pill \"CompareA\"; target pane says \"runnervmadfh8\\LOCALDB#5405B5E7 / CompareB\" for pill \"CompareB\""
     },
     {
         "check":  "E: the app starts",
         "result":  "PASS",
-        "detail":  "title: ICS SQL COMPARE 3.0.6"
+        "detail":  "title: ICS SQL COMPARE 3.0.7"
     },
     {
         "check":  "E: the launch status line says a previous comparison is shown and nothing was read",
         "result":  "PASS",
-        "detail":  "status: \"Showing the comparison from 10:24. Nothing was read from either database. Press Compare to refresh it.\""
+        "detail":  "status: \"Showing the comparison from 10:44. Nothing was read from either database. Press Compare to refresh it.\""
     },
     {
         "check":  "E source: pill is present",
@@ -677,7 +677,7 @@
     {
         "check":  "E source: the pill shows the chosen database",
         "result":  "PASS",
-        "detail":  "window texts: ICS | ICS SQL COMPARE 3.0.6 | CompareA | (localdb)\\MSSQLLocalDB · Windows login | ? | ? | CompareB | (localdb)\\MSSQLLocalDB · Windows login | ? | ? | Compare | …"
+        "detail":  "window texts: ICS | ICS SQL COMPARE 3.0.7 | CompareA | (localdb)\\MSSQLLocalDB · Windows login | ? | ? | CompareB | (localdb)\\MSSQLLocalDB · Windows login | ? | ? | Compare | …"
     },
     {
         "check":  "E target: pill is present",
@@ -727,12 +727,12 @@
     {
         "check":  "E target: the pill shows the chosen database",
         "result":  "PASS",
-        "detail":  "window texts: ICS | ICS SQL COMPARE 3.0.6 | CompareA | (localdb)\\MSSQLLocalDB · Windows login | ? | ? | CompareB | (localdb)\\MSSQLLocalDB · Windows login | ? | ? | Compare | …"
+        "detail":  "window texts: ICS | ICS SQL COMPARE 3.0.7 | CompareA | (localdb)\\MSSQLLocalDB · Windows login | ? | ? | CompareB | (localdb)\\MSSQLLocalDB · Windows login | ? | ? | Compare | …"
     },
     {
         "check":  "E: Compare replaces the stale line with a real result",
         "result":  "PASS",
-        "detail":  "status: \"Compared 4 objects · 3.0 s\""
+        "detail":  "status: \"Compared 4 objects · 2.6 s\""
     },
     {
         "check":  "E: the stale-comparison line is gone after Compare",
@@ -742,7 +742,7 @@
     {
         "check":  "E: both pane headers name a database after Compare",
         "result":  "PASS",
-        "detail":  "runnervmadfh8\\LOCALDB#2805CC87 / CompareA | runnervmadfh8\\LOCALDB#2805CC87 / CompareB"
+        "detail":  "runnervmadfh8\\LOCALDB#5405B5E7 / CompareA | runnervmadfh8\\LOCALDB#5405B5E7 / CompareB"
     },
     {
         "check":  "C source: pill is present",
@@ -807,6 +807,6 @@
     {
         "check":  "C: the frame burst produced at least 100 frames",
         "result":  "PASS",
-        "detail":  "frames: 159"
+        "detail":  "frames: 149"
     }
 ]

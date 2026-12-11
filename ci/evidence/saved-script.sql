@@ -1,8 +1,8 @@
 -- ============================================================
--- ICS SQL COMPARE 3.0.6 - sync script
--- Source  : runnervmadfh8\LOCALDB#2805CC87 / CompareA
--- Target  : runnervmadfh8\LOCALDB#2805CC87 / CompareB
--- Created : 2026-12-11 10:23:13 UTC
+-- ICS SQL COMPARE 3.0.7 - sync script
+-- Source  : runnervmadfh8\LOCALDB#5405B5E7 / CompareA
+-- Target  : runnervmadfh8\LOCALDB#5405B5E7 / CompareB
+-- Created : 2026-12-11 10:43:17 UTC
 -- Statements: 9 (3 destructive, 0 manual)
 -- Review every line before running. DROP statements destroy data.
 -- ============================================================
@@ -12,18 +12,18 @@ GO
 BEGIN TRANSACTION;
 GO
 
--- [1] drop constraint PK__Customer__3214EC073AFBA008 on dbo.Customers   (DESTRUCTIVE)
-ALTER TABLE [dbo].[Customers] DROP CONSTRAINT [PK__Customer__3214EC073AFBA008];
+-- [1] drop constraint PK__Customer__3214EC0790267964 on dbo.Customers   (DESTRUCTIVE)
+ALTER TABLE [dbo].[Customers] DROP CONSTRAINT [PK__Customer__3214EC0790267964];
 GO
 
--- [2] drop constraint PK__Orders__3214EC0767C6487B on dbo.Orders   (DESTRUCTIVE)
-ALTER TABLE [dbo].[Orders] DROP CONSTRAINT [PK__Orders__3214EC0767C6487B];
+-- [2] drop constraint PK__Orders__3214EC07CD4EF058 on dbo.Orders   (DESTRUCTIVE)
+ALTER TABLE [dbo].[Orders] DROP CONSTRAINT [PK__Orders__3214EC07CD4EF058];
 GO
 
 -- [3] create table dbo.OldTable
 CREATE TABLE [dbo].[OldTable] (
     [Id] int NOT NULL,
-    CONSTRAINT [PK__OldTable__3214EC07E426EB81] PRIMARY KEY CLUSTERED ([Id] ASC)
+    CONSTRAINT [PK__OldTable__3214EC0744EB41D7] PRIMARY KEY CLUSTERED ([Id] ASC)
 );
 GO
 
@@ -43,12 +43,12 @@ GO
 ALTER TABLE [dbo].[Orders] ADD [Total] money NOT NULL;
 GO
 
--- [8] add primary key PK__Customer__3214EC07B759B068 on dbo.Customers
-ALTER TABLE [dbo].[Customers] ADD CONSTRAINT [PK__Customer__3214EC07B759B068] PRIMARY KEY CLUSTERED ([Id] ASC);
+-- [8] add primary key PK__Customer__3214EC0710C0704C on dbo.Customers
+ALTER TABLE [dbo].[Customers] ADD CONSTRAINT [PK__Customer__3214EC0710C0704C] PRIMARY KEY CLUSTERED ([Id] ASC);
 GO
 
--- [9] add primary key PK__Orders__3214EC0752D4C99E on dbo.Orders
-ALTER TABLE [dbo].[Orders] ADD CONSTRAINT [PK__Orders__3214EC0752D4C99E] PRIMARY KEY CLUSTERED ([Id] ASC);
+-- [9] add primary key PK__Orders__3214EC078449D85C on dbo.Orders
+ALTER TABLE [dbo].[Orders] ADD CONSTRAINT [PK__Orders__3214EC078449D85C] PRIMARY KEY CLUSTERED ([Id] ASC);
 GO
 COMMIT TRANSACTION;
 GO
