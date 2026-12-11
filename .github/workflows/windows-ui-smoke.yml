@@ -25,12 +25,12 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           New-Item -ItemType Directory -Force -Path app, assets | Out-Null
-          $zip = Get-ChildItem -Path . -Filter '*3.0.3-exe*.zip' -File | Select-Object -First 1
+          $zip = Get-ChildItem -Path . -Filter '*3.0.4-exe*.zip' -File | Select-Object -First 1
           if ($zip) {
-            $expected = 'E78024E38DFFA837558FEDA10D3CB3D0E936540C3AE5D643786BD3AF6E3CC44A'
+            $expected = '53BAAAEF1A566A002DAD5638019D54797EAF6A60C7277D2172FFC8C9731C0CD1'
             Write-Host ('build under test: ' + $zip.Name + ' (committed to the branch)')
           } else {
-            Write-Host 'the 3.0.3 zip is not in the branch, falling back to the published 3.0.1 asset'
+            Write-Host 'the 3.0.4 zip is not in the branch, falling back to the published 3.0.1 asset'
             gh release download v3.0.1 --repo MahmoudRef3t/ics-sql-compare --pattern 'ics-sql-compare-3.0.1-exe.zip' --dir assets
             $zip = Get-Item 'assets/ics-sql-compare-3.0.1-exe.zip'
             $expected = '23EBEB314BE62F6AAE77792238C6E925681AEA266DB6BE5EFD993FF7AC670D1F'
@@ -81,7 +81,7 @@ jobs:
           UISMOKE_SERVER: '(localdb)\MSSQLLocalDB'
           UISMOKE_DB_A: 'CompareA'
           UISMOKE_DB_B: 'CompareB'
-          PRODUCT_VERSION: '3.0.3'
+          PRODUCT_VERSION: '3.0.4'
         run: |
           # Full UI matrix for an ICS SQL COMPARE build on a real Windows runner.
           # Phase A: set both sides the way a person would (popovers + database picker), then Compare.
@@ -248,6 +248,12 @@ jobs:
                   if ($gap -le 0) { $zero += ($sorted[$i].id + '->' + $sorted[$i + 1].id + ' ' + $gap + 'px') }
               }
               Check 'no two adjacent header controls touch or overlap' ($zero.Count -eq 0) ($zero -join '; ')
+              $cmp = $sorted | Where-Object { $_.id -eq 'Compare' } | Select-Object -First 1
+              $thm = $sorted | Where-Object { $_.id -eq 'ToggleTheme' } | Select-Object -First 1
+              if ($cmp -and $thm) {
+                  $gap = $thm.left - $cmp.right
+                  Check 'the gap between Compare and the theme button is 14px' ($gap -eq 14) ('measured ' + $gap + 'px')
+              }
           }
 
           function Compare-Timeline([int]$timeoutSeconds) {
@@ -409,6 +415,10 @@ jobs:
               $defs = Find-Id $main 'DefinitionsTab'
               if ($defs) { Invoke-El $defs | Out-Null; Start-Sleep -Milliseconds 700 }
               $docs = Find-Type $main ([System.Windows.Automation.ControlType]::Document)
+              $paneInfo = @()
+              if ($docs) { foreach ($d in $docs) { try { $c = $d.Current; $paneInfo += ('id="' + $c.AutomationId + '" name="' + $c.Name + '"') } catch { } } }
+              Sum ('- ' + $tag + ': definition pane elements: ' + ($paneInfo -join ' ; '))
+              Check ($tag + ': both definition panes have an accessible name and id') ((($paneInfo -join ' ') -match 'SOURCE') -and (($paneInfo -join ' ') -match 'TARGET') -and (($paneInfo -join ' ') -notmatch 'id="" name=""')) ($paneInfo -join ' ; ')
               $maxLen = 0; $sample = ''
               if ($docs) { foreach ($d in $docs) { $tx = Doc-Text $d; if ($tx.Length -gt $maxLen) { $maxLen = $tx.Length; $sample = $tx.Substring(0, [Math]::Min(120, $tx.Length)) } } }
               Check ($tag + ': Definitions shows DDL for the selected object') ($maxLen -gt 0) ('longest definition text: ' + $maxLen + ' chars, starts: ' + ($sample -replace '\s+', ' '))
@@ -543,6 +553,9 @@ jobs:
               Check ($label + ': popover opens') ($pop -ne [IntPtr]::Zero) ''
               if ($pop -eq [IntPtr]::Zero) { return }
               Start-Sleep -Milliseconds 1200
+              $closeBtn = $null
+              foreach ($nm in @('Close', 'Close this popover', 'X')) { $closeBtn = Find-Name $pop $nm; if ($closeBtn) { break } }
+              Check ($label + ': popover has a close button') ($null -ne $closeBtn) ('id="' + $(if ($closeBtn) { $closeBtn.Current.AutomationId } else { '' }) + '" name="' + $(if ($closeBtn) { $closeBtn.Current.Name } else { '' }) + '"')
               $edits = Find-Type $pop ([System.Windows.Automation.ControlType]::Edit)
               if ($edits -and $edits.Count -gt 0) {
                   try { $edits[0].GetCurrentPattern([System.Windows.Automation.ValuePattern]::Pattern).SetValue($env:UISMOKE_SERVER); Start-Sleep -Milliseconds 700 } catch { }
@@ -610,9 +623,22 @@ jobs:
           if ($dtTab) { Invoke-El $dtTab | Out-Null; Start-Sleep -Milliseconds 500 }
           if ($compare) {
               Invoke-El $compare | Out-Null
-              Start-Sleep -Milliseconds 200
+              Start-Sleep -Milliseconds 250
               $cancelBtn = Find-Name $main 'Cancel'
-              Check 'A: Cancel is enabled during the read' ($null -ne $cancelBtn -and $cancelBtn.Current.IsEnabled) ('IsEnabled=' + $(if ($cancelBtn) { $cancelBtn.Current.IsEnabled } else { 'missing' }))
+              Check 'A: Cancel is enabled during the read' ($null -ne $cancelBtn -and $cancelBtn.Current.IsEnabled) ('IsEnabled=' + $(if ($cancelBtn) { $cancelBtn.Current.IsEnabled } else { 'missing' }) + ' id="' + $(if ($cancelBtn) { $cancelBtn.Current.AutomationId } else { '' }) + '"')
+              if ($cancelBtn -and $cancelBtn.Current.IsEnabled) {
+                  Invoke-El $cancelBtn | Out-Null
+                  Start-Sleep -Seconds 3
+                  $stillBusy = $null -ne (Find-Name $main 'COMPARING')
+                  Check 'A: pressing Cancel stops the read' (-not $stillBusy) ('card still up: ' + $stillBusy)
+                  $rowsAfterCancel = Find-Type $main ([System.Windows.Automation.ControlType]::ListItem)
+                  $n = 0; if ($rowsAfterCancel) { $n = $rowsAfterCancel.Count }
+                  Check 'A: the window is clean after Cancel' (($n -eq 0) -and [string]::IsNullOrEmpty((Exception-Text $main))) ('rows: ' + $n)
+                  Shot $main 'A-after-cancel.png' $true
+              }
+              Start-Sleep -Seconds 1
+              Invoke-El $compare | Out-Null
+              Start-Sleep -Milliseconds 250
               $null = Compare-Timeline 180
               Start-Sleep -Seconds 2
           }
