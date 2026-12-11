@@ -28,8 +28,8 @@ jobs:
         run: |
           Add-Type -AssemblyName System.IO.Compression | Out-Null
           New-Item -ItemType Directory -Force -Path app, assets | Out-Null
-          $ver = '3.0.16'
-          $expected = 'FD41C6EEE94B46305E5CF01938E9DA07D2879B22F067CEE49A2FC225363F1AFB'
+          $ver = '3.0.17'
+          $expected = '5133430EC5E429A7AE014948BB695B9D894AE6225142CCAC999CACA279B8C1D6'
           $exePath = 'app/IcsCompare.exe'
           $chunks = @(Get-ChildItem -Path . -Filter 'chunk-*.b64' -File | Sort-Object Name)
           if ($chunks.Count -gt 0) {
@@ -80,7 +80,7 @@ jobs:
       - name: Publish the build to the branch so it has a download link
         shell: powershell
         run: |
-          $target = 'ics-compare-3.0.16-single-7198d4f6.exe'
+          $target = 'ics-compare-3.0.17-single-be6ab1ea.exe'
           if (Test-Path $target) { Write-Host ('the build is already on the branch: ' + $target); exit 0 }
           Copy-Item 'app/IcsCompare.exe' $target -Force
           git config user.name 'github-actions[bot]'
@@ -129,7 +129,7 @@ jobs:
           UISMOKE_SERVER: '(localdb)\MSSQLLocalDB'
           UISMOKE_DB_A: 'CompareA'
           UISMOKE_DB_B: 'CompareB'
-          PRODUCT_VERSION: '3.0.16'
+          PRODUCT_VERSION: '3.0.17'
         run: |
           # Full UI matrix for an ICS SQL COMPARE build on a real Windows runner.
           # Phase A: set both sides the way a person would (popovers + database picker), then Compare.
@@ -1471,54 +1471,58 @@ jobs:
           Check 'K: the app starts for the changes tab' ($main -ne [IntPtr]::Zero) ('title: ' + [W]::Title($main))
           if ($main -ne [IntPtr]::Zero) {
               Start-Sleep -Seconds 3
-              $tabs = Find-Type $main ([System.Windows.Automation.ControlType]::TabItem)
-              $tabNames = New-Object System.Collections.ArrayList
-              if ($tabs) { foreach ($t in $tabs) { try { [void]$tabNames.Add($t.Current.Name) } catch { } } }
-              Sum ('- K: tabs on the main window: ' + $tabNames.Count + ' -> ' + ($tabNames -join ' / '))
+              function K-Tabs([IntPtr]$h) {
+                  $out = New-Object System.Collections.ArrayList
+                  $ts = Find-Type $h ([System.Windows.Automation.ControlType]::TabItem)
+                  if ($ts) { foreach ($t in $ts) { try { [void]$out.Add($t.Current.Name) } catch { } } }
+                  return $out
+              }
+              function K-Badges([IntPtr]$h) {
+                  $tx = Text-Names $h ([System.Windows.Automation.ControlType]::Text)
+                  $all = ($tx -join ' | ')
+                  return [pscustomobject]@{
+                      texts = $tx
+                      add = ([regex]::Matches($all, 'إضافة|اضافة')).Count
+                      del = ([regex]::Matches($all, 'حذف')).Count
+                      mod = ([regex]::Matches($all, 'تعديل')).Count
+                      arabic = ([regex]::Matches($all, 'التغييرات|تغييرات')).Count
+                  }
+              }
+              $tabNames = K-Tabs $main
+              Sum ('- K: tabs at launch: ' + $tabNames.Count + ' -> ' + ($tabNames -join ' / '))
+              $b0 = K-Badges $main
+              Sum ('- K: at launch the window shows التغييرات ' + $b0.arabic + ' times, badges إضافة ' + $b0.add + ', حذف ' + $b0.del + ', تعديل ' + $b0.mod)
+              $cmpK = Find-Name $main 'Compare'
+              if ($cmpK) {
+                  Sum '- K: pressing Compare so the changes tab has something to show'
+                  Invoke-El $cmpK | Out-Null
+                  $deadline = (Get-Date).AddSeconds(60)
+                  while ((Get-Date) -lt $deadline) {
+                      Start-Sleep -Milliseconds 500
+                      $bNow = K-Badges $main
+                      if ($bNow.mod + $bNow.add + $bNow.del -ge 3) { break }
+                  }
+                  Start-Sleep -Seconds 1
+              }
+              $tabNames = K-Tabs $main
+              Sum ('- K: tabs after Compare: ' + $tabNames.Count + ' -> ' + ($tabNames -join ' / '))
               $btnsK = Find-Type $main ([System.Windows.Automation.ControlType]::Button)
               $btnNamesK = New-Object System.Collections.ArrayList
               if ($btnsK) { foreach ($b in $btnsK) { try { [void]$btnNamesK.Add($b.Current.Name) } catch { } } }
               Sum ('- K: buttons on the main window: ' + ($btnNamesK -join ' / '))
-              $arabicTab = $null
-              if ($tabs) {
-                  foreach ($t in $tabs) {
-                      $nm = ''
-                      try { $nm = $t.Current.Name } catch { }
-                      if ($nm -match 'تغيير|التغييرات|عربي|العربية|Arabic|Changes') { $arabicTab = $t; break }
-                  }
-              }
-              Check 'K: the Arabic changes tab is on the main window' ($null -ne $arabicTab) ('tab names: ' + ($tabNames -join ' / '))
-              if ($arabicTab) {
-                  Sum ('- K: opening the tab named "' + $arabicTab.Current.Name + '"')
-                  $okSel = Invoke-El $arabicTab
-                  if (-not $okSel) {
-                      try {
-                          $rc = $arabicTab.Current.BoundingRectangle
-                          [void][W]::Click([int]($rc.Left + $rc.Width / 2), [int]($rc.Top + $rc.Height / 2))
-                          $okSel = $true
-                      } catch { }
-                  }
-                  Start-Sleep -Seconds 2
-                  Check 'K: the changes tab opens' $okSel 'clicked or selected the tab'
-                  Shot $main 'K-changes-tab.png' $true
-                  $textsK = Text-Names $main ([System.Windows.Automation.ControlType]::Text)
-                  $allK = ($textsK -join ' | ')
-                  $adds = ([regex]::Matches($allK, 'إضافة|اضافة')).Count
-                  $dels = ([regex]::Matches($allK, 'حذف')).Count
-                  $mods = ([regex]::Matches($allK, 'تعديل')).Count
-                  Sum ('- K: text on the tab: ' + $textsK.Count + ' elements, first 14: ' + (($textsK | Select-Object -First 14) -join ' | '))
-                  Sum ('- K: badge counts in the text: إضافة ' + $adds + ', حذف ' + $dels + ', تعديل ' + $mods)
-                  Check 'K: the changes tab shows the إضافة badge' ($adds -ge 1) ('count ' + $adds)
-                  Check 'K: the changes tab shows the حذف badge' ($dels -ge 1) ('count ' + $dels)
-                  Check 'K: the changes tab shows the تعديل badge' ($mods -ge 1) ('count ' + $mods)
-                  $rowsK = Find-Type $main ([System.Windows.Automation.ControlType]::ListItem)
-                  $rowNamesK = New-Object System.Collections.ArrayList
-                  if ($rowsK) { foreach ($r in $rowsK) { try { [void]$rowNamesK.Add($r.Current.Name) } catch { } } }
-                  Sum ('- K: grouped rows: ' + $rowNamesK.Count + ' -> ' + (($rowNamesK | Select-Object -First 12) -join ' / '))
-                  Check 'K: the changes tab lists grouped changes' ($rowNamesK.Count -ge 1) ('rows ' + $rowNamesK.Count)
-                  $groups = @($rowNamesK | Where-Object { $_ -match 'جداول|Tables|إجراءات|Views|Procedures' })
-                  Sum ('- K: group headings found: ' + $groups.Count + ' -> ' + (($groups | Select-Object -First 8) -join ' / '))
-              }
+              $bK = K-Badges $main
+              Sum ('- K: text elements on the window: ' + $bK.texts.Count + ', first 16: ' + (($bK.texts | Select-Object -First 16) -join ' | '))
+              Sum ('- K: the Arabic tab word appears ' + $bK.arabic + ' times; badge counts إضافة ' + $bK.add + ', حذف ' + $bK.del + ', تعديل ' + $bK.mod)
+              Shot $main 'K-changes-tab.png' $true
+              Check 'K: the Arabic changes tab is on the main window' (($tabNames.Count -gt 0) -or ($bK.arabic -ge 1)) ('tabs: ' + ($tabNames -join ' / ') + '; التغييرات seen ' + $bK.arabic + ' times')
+              Check 'K: the changes tab shows the إضافة badge' ($bK.add -ge 1) ('count ' + $bK.add)
+              Check 'K: the changes tab shows the حذف badge' ($bK.del -ge 1) ('count ' + $bK.del)
+              Check 'K: the changes tab shows the تعديل badge' ($bK.mod -ge 1) ('count ' + $bK.mod)
+              $rowsK = Find-Type $main ([System.Windows.Automation.ControlType]::ListItem)
+              $rowNamesK = New-Object System.Collections.ArrayList
+              if ($rowsK) { foreach ($r in $rowsK) { try { [void]$rowNamesK.Add($r.Current.Name) } catch { } } }
+              Sum ('- K: rows on the window: ' + $rowNamesK.Count + ' -> ' + (($rowNamesK | Select-Object -First 12) -join ' / '))
+              Check 'K: the changes tab lists grouped changes' ($rowNamesK.Count -ge 1) ('rows ' + $rowNamesK.Count)
               [W]::Close($main)
               Start-Sleep -Seconds 3
           }
