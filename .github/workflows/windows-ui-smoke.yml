@@ -81,6 +81,7 @@ jobs:
           UISMOKE_SERVER: '(localdb)\MSSQLLocalDB'
           UISMOKE_DB_A: 'CompareA'
           UISMOKE_DB_B: 'CompareB'
+          PRODUCT_VERSION: '3.0.3'
         run: |
           # Full UI matrix for an ICS SQL COMPARE build on a real Windows runner.
           # Phase A: set both sides the way a person would (popovers + database picker), then Compare.
@@ -384,6 +385,14 @@ jobs:
               if ($items) { foreach ($i in $items) { try { [void]$names.Add($i.Current.Name) } catch { } } }
               Sum ('- ' + $tag + ': object list rows: ' + $names.Count + ' -> ' + (($names | Select-Object -First 14) -join ' / '))
               Check ($tag + ': the object list fills after Compare') ($names.Count -gt 0) ('rows: ' + $names.Count)
+              $statusTexts = Text-Names $main ([System.Windows.Automation.ControlType]::Text)
+              $statusLine = ($statusTexts | Where-Object { $_ -match '^Compared \d+ objects' } | Select-Object -First 1)
+              if ($statusLine) {
+                  $compared = [int]([regex]::Match($statusLine, 'Compared (\d+) objects').Groups[1].Value)
+                  Check ($tag + ': the compared count matches the number of rows') ($compared -eq $names.Count) ('status says ' + $compared + ', list has ' + $names.Count + ' rows ("' + $statusLine + '")')
+              } else {
+                  Check ($tag + ': the compared count matches the number of rows') $false ('no "Compared N objects" status line; texts: ' + (($statusTexts | Select-Object -First 8) -join ' | '))
+              }
               $joined = ($names -join ' ')
               Check ($tag + ': the list carries the expected differences') (($joined -match 'NewTable') -and ($joined -match 'OldTable')) ('looking for NewTable and OldTable in: ' + $joined)
               Check ($tag + ': the list carries the changed table') ($joined -match 'Customers') ('looking for Customers')
@@ -484,6 +493,18 @@ jobs:
                       Check ($tag + ': the script is written to disk') (Test-Path $target) ('file: ' + $target)
                       if (Test-Path $target) {
                           Sum ('- ' + $tag + ': saved script size ' + (Get-Item $target).Length + ' bytes')
+                          $scriptText = Get-Content -LiteralPath $target -Raw
+                          $verMatch = [regex]::Match($scriptText, 'ICS SQL COMPARE ([0-9.]+) - sync script')
+                          $headerVersion = ''
+                          if ($verMatch.Success) { $headerVersion = $verMatch.Groups[1].Value }
+                          Check ($tag + ': the script header version matches the build') ($headerVersion -eq $env:PRODUCT_VERSION) ('header says "' + $headerVersion + '", build is ' + $env:PRODUCT_VERSION)
+                          $declared = 0
+                          $dm = [regex]::Match($scriptText, 'Statements: (\d+)')
+                          if ($dm.Success) { $declared = [int]$dm.Groups[1].Value }
+                          $nums = @([regex]::Matches($scriptText, '-- \[(\d+)\]') | ForEach-Object { [int]$_.Groups[1].Value })
+                          $contiguous = $true
+                          for ($k = 0; $k -lt $nums.Count; $k++) { if ($nums[$k] -ne ($k + 1)) { $contiguous = $false } }
+                          Check ($tag + ': the statement numbers are contiguous from 1') ($contiguous -and ($nums.Count -eq $declared)) ('header declares ' + $declared + ', numbers found: ' + ($nums -join ','))
                           Sum ('<details><summary>' + $tag + ': saved script text</summary>')
                           Sum '```sql'
                           Sum (Get-Content -LiteralPath $target -Raw)
