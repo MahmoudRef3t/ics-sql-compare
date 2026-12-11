@@ -8,6 +8,7 @@ on:
       - ci/windows-ui-smoke
     paths-ignore:
       - 'chunk-*.b64'
+      - 'pairchunk-*.b64'
   workflow_dispatch:
 
 permissions:
@@ -28,8 +29,8 @@ jobs:
         run: |
           Add-Type -AssemblyName System.IO.Compression | Out-Null
           New-Item -ItemType Directory -Force -Path app, assets | Out-Null
-          $ver = '3.0.17'
-          $expected = '5133430EC5E429A7AE014948BB695B9D894AE6225142CCAC999CACA279B8C1D6'
+          $ver = '3.0.19'
+          $expected = 'E002C1B29C1192A934E34840A5F0E15AD0F2B04170900E0E6C9B456E411F5560'
           $exePath = 'app/IcsCompare.exe'
           $chunks = @(Get-ChildItem -Path . -Filter 'chunk-*.b64' -File | Sort-Object Name)
           if ($chunks.Count -gt 0) {
@@ -53,6 +54,16 @@ jobs:
             } else {
               throw ('no ' + $ver + ' build on the branch: no zip, no single-file exe and no base64 chunks, so there is nothing to test')
             }
+          }
+          $pairChunks = @(Get-ChildItem -Path . -Filter 'pairchunk-*.b64' -File | Sort-Object Name)
+          if ($pairChunks.Count -gt 0) {
+            Write-Host ('pair build: assembling from ' + $pairChunks.Count + ' base64 chunks')
+            $pb64 = (($pairChunks | ForEach-Object { (Get-Content -LiteralPath $_.FullName -Raw) }) -join '') -replace '\s', ''
+            [IO.File]::WriteAllBytes((Join-Path $PWD 'app_pair.zip'), [Convert]::FromBase64String($pb64))
+            $ph = (Get-FileHash -LiteralPath 'app_pair.zip' -Algorithm SHA256).Hash
+            Write-Host ('pair zip sha256: ' + $ph)
+            Expand-Archive -LiteralPath 'app_pair.zip' -DestinationPath 'app_pair' -Force
+            Get-ChildItem app_pair | Format-Table Name, Length
           }
           Get-ChildItem app | Format-Table Name, Length
           $hash = (Get-FileHash -LiteralPath $exePath -Algorithm SHA256).Hash
@@ -80,7 +91,7 @@ jobs:
       - name: Publish the build to the branch so it has a download link
         shell: powershell
         run: |
-          $target = 'ics-compare-3.0.17-single-be6ab1ea.exe'
+          $target = 'ics-compare-3.0.19-single-a3de8aa2.exe'
           if (Test-Path $target) { Write-Host ('the build is already on the branch: ' + $target); exit 0 }
           Copy-Item 'app/IcsCompare.exe' $target -Force
           git config user.name 'github-actions[bot]'
@@ -129,7 +140,7 @@ jobs:
           UISMOKE_SERVER: '(localdb)\MSSQLLocalDB'
           UISMOKE_DB_A: 'CompareA'
           UISMOKE_DB_B: 'CompareB'
-          PRODUCT_VERSION: '3.0.17'
+          PRODUCT_VERSION: '3.0.19'
         run: |
           # Full UI matrix for an ICS SQL COMPARE build on a real Windows runner.
           # Phase A: set both sides the way a person would (popovers + database picker), then Compare.
@@ -681,6 +692,48 @@ jobs:
           Sum '## UI matrix run'
           Sum ('- build under test: file version {0}, product {1}' -f $vi.FileVersion, $vi.ProductVersion)
           Sum ('- screen {0}x{1}, session {2}' -f $screen.Width, $screen.Height, (Get-Process -Id $PID).SessionId)
+
+          # ---------------- PHASE M: the four cold-path measurements ----------------
+          Sum '## Phase M: first-launch cost, the pair build against the single file'
+          function M-Launch([string]$exe, [string]$label) {
+              $log = Join-Path $settingsDir 'logs\startup.log'
+              if (Test-Path $log) { Remove-Item -LiteralPath $log -Force -ErrorAction SilentlyContinue }
+              $sw = [System.Diagnostics.Stopwatch]::StartNew()
+              $p = Start-Process -FilePath $exe -WorkingDirectory (Split-Path $exe) -PassThru
+              $pid2 = [uint32]$p.Id
+              $main = [IntPtr]::Zero
+              $deadline = (Get-Date).AddSeconds(90)
+              while ((Get-Date) -lt $deadline) {
+                  foreach ($h in [W]::ForPid($pid2)) { if ([W]::IsWindowVisible($h) -and (([W]::Title($h)) -match 'ICS COMPARE \d')) { $main = $h; break } }
+                  if ($main -ne [IntPtr]::Zero) { break }
+                  Start-Sleep -Milliseconds 50
+              }
+              $seen = $sw.ElapsedMilliseconds
+              Start-Sleep -Seconds 2
+              $lines = @()
+              if (Test-Path $log) { $lines = @(Get-Content -LiteralPath $log | Where-Object { $_.Trim() -ne '' }) }
+              Sum ('- M ' + $label + ': main window at ' + $seen + 'ms by my poll; startup.log says: ' + ($lines -join ' | '))
+              if ($main -ne [IntPtr]::Zero) { [W]::Close($main) }
+              Start-Sleep -Seconds 3
+              if (-not $p.HasExited) { Stop-Process -Id $pid2 -Force -ErrorAction SilentlyContinue }
+              Start-Sleep -Milliseconds 800
+              return ($lines -join ' | ')
+          }
+          $pairDir = Join-Path $PWD 'app_pair'
+          if (Test-Path (Join-Path $pairDir 'IcsCompare.exe')) {
+              if (Test-Path $settingsDir) { Remove-Item -Recurse -Force $settingsDir -ErrorAction SilentlyContinue }
+              Sum '- M: the app profile was deleted before the first pair launch, so this is a machine that has never run it'
+              $m1 = M-Launch (Join-Path $pairDir 'IcsCompare.exe') '1 pair build, first launch ever'
+              $m2 = M-Launch (Join-Path $pairDir 'IcsCompare.exe') '2 pair build, second launch'
+              Check 'M: the pair build starts and writes its startup log' ($m1 -ne '') ('first launch: ' + $m1)
+          } else {
+              Sum '- M: no pair build on the branch, so measurements 1 and 2 are skipped'
+          }
+          $netDir = Join-Path $env:TEMP '.net'
+          if (Test-Path $netDir) { Remove-Item -Recurse -Force $netDir -ErrorAction SilentlyContinue; Sum '- M: deleted %TEMP%\.net before the single-file measurement' }
+          $m3 = M-Launch $exePath '3 single file, after deleting %TEMP%\.net'
+          $m4 = M-Launch $exePath '4 single file, second launch'
+          Check 'M: the single file starts after its extraction folder was deleted' ($m3 -ne '') ('after deleting %TEMP%\.net: ' + $m3)
 
           # ---------------- PHASE F: startup timing, cold and warm ----------------
           Sum '## Phase F: startup timing'
@@ -1590,6 +1643,99 @@ jobs:
               $jSrc = Picker-Attempts 'SourcePill' 'SourceDatabasePicker' 'source'
               $jTgt = Picker-Attempts 'TargetPill' 'TargetDatabasePicker' 'target'
               Sum ('- J: source counts ' + ($jSrc -join ', ') + '; target counts ' + ($jTgt -join ', '))
+              [W]::Close($main)
+              Start-Sleep -Seconds 3
+          }
+
+          # ---------------- PHASE L: picker during the first read, and the type dropdown ----------------
+          Get-Process IcsCompare, IcsSqlCompare -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue
+          Start-Sleep -Milliseconds 900
+          Sum '## Phase L: the picker during the first read, and the type dropdown'
+          $swL = [System.Diagnostics.Stopwatch]::StartNew()
+          $pL = Start-Process -FilePath $exePath -WorkingDirectory (Split-Path $exePath) -PassThru
+          $procId = [uint32]$pL.Id
+          $main = [IntPtr]::Zero
+          $deadline = (Get-Date).AddSeconds(40)
+          while ((Get-Date) -lt $deadline) {
+              foreach ($h in [W]::ForPid($procId)) {
+                  if (-not [W]::IsWindowVisible($h)) { continue }
+                  if (([W]::Title($h)) -match 'ICS COMPARE \d') { $main = $h; break }
+              }
+              if ($main -ne [IntPtr]::Zero) { break }
+              Start-Sleep -Milliseconds 50
+          }
+          Check 'L: the app starts for the startup picker check' ($main -ne [IntPtr]::Zero) ('main window at ' + $swL.ElapsedMilliseconds + 'ms')
+          if ($main -ne [IntPtr]::Zero) {
+              $pillL = $null
+              $deadline = (Get-Date).AddSeconds(6)
+              while ((Get-Date) -lt $deadline) { $pillL = Find-Id $main 'SourcePill'; if ($pillL) { break }; Start-Sleep -Milliseconds 50 }
+              Sum ('- L: the source pill was there at ' + $swL.ElapsedMilliseconds + 'ms')
+              $beforeL = Visible-Windows
+              $popL = [IntPtr]::Zero
+              if ($pillL) { Invoke-El $pillL | Out-Null }
+              $deadline = (Get-Date).AddSeconds(10)
+              while ((Get-Date) -lt $deadline) { Start-Sleep -Milliseconds 100; $popL = New-Window $beforeL; if ($popL -ne [IntPtr]::Zero) { break } }
+              Check 'L: the source popover opens while the first read is still running' ($popL -ne [IntPtr]::Zero) ('at ' + $swL.ElapsedMilliseconds + 'ms')
+              if ($popL -ne [IntPtr]::Zero) {
+                  Start-Sleep -Milliseconds 400
+                  $pickerL = Find-Id $popL 'SourceDatabasePicker'
+                  $listL = [IntPtr]::Zero
+                  if ($pickerL) {
+                      $beforeL2 = Visible-Windows
+                      Invoke-El $pickerL | Out-Null
+                      $deadline = (Get-Date).AddSeconds(15)
+                      while ((Get-Date) -lt $deadline) { Start-Sleep -Milliseconds 100; $listL = New-Window $beforeL2; if ($listL -ne [IntPtr]::Zero) { break } }
+                  }
+                  $nL = 0; $fillL = -1
+                  if ($listL -ne [IntPtr]::Zero) {
+                      $t0L = $swL.ElapsedMilliseconds
+                      $deadline = (Get-Date).AddSeconds(15)
+                      while ((Get-Date) -lt $deadline) {
+                          $itemsL = Find-Type $listL ([System.Windows.Automation.ControlType]::ListItem)
+                          $nL = 0; if ($itemsL) { $nL = $itemsL.Count }
+                          if ($nL -gt 0) { $fillL = $swL.ElapsedMilliseconds - $t0L; break }
+                          Start-Sleep -Milliseconds 200
+                      }
+                      Sum ('- L: the startup picker gave ' + $nL + ' items at ' + $swL.ElapsedMilliseconds + 'ms from the launch, filled in ' + $fillL + 'ms')
+                      if ($nL -eq 0) {
+                          Shot $listL 'L-startup-picker-empty.png' $true
+                          $dumpL = @()
+                          foreach ($el in (All-Of $listL)) { try { $c = $el.Current; $dumpL += ($c.ControlType.ProgrammaticName.Replace('ControlType.', '') + ' id="' + $c.AutomationId + '" name="' + $c.Name + '"') } catch { } }
+                          Sum ('- L: UIA tree of the empty startup picker: ' + (($dumpL | Select-Object -First 25) -join ' ; '))
+                          Sum ('- L: exception text in the empty startup picker: ' + (Exception-Text $listL))
+                      }
+                  }
+                  Check 'L: the picker fills even when it is opened during the first read' ($nL -gt 0) ('items ' + $nL)
+              }
+              foreach ($h in (Visible-Windows | Where-Object { $beforeL -notcontains $_ })) { [W]::Close($h); Start-Sleep -Milliseconds 200 }
+              Start-Sleep -Seconds 4
+              $combos = Find-Type $main ([System.Windows.Automation.ControlType]::ComboBox)
+              $comboNames = New-Object System.Collections.ArrayList
+              if ($combos) { foreach ($cb in $combos) { try { [void]$comboNames.Add($cb.Current.Name + '#' + $cb.Current.AutomationId) } catch { } } }
+              Sum ('- L: combo boxes on the main window: ' + $comboNames.Count + ' -> ' + ($comboNames -join ' / '))
+              if ($combos -and $combos.Count -ge 1) {
+                  $typeCb = $combos[0]
+                  $okType = Invoke-El $typeCb
+                  Start-Sleep -Seconds 1
+                  $opts = @()
+                  try {
+                      $kids = $typeCb.FindAll([System.Windows.Automation.TreeScope]::Descendants, [System.Windows.Automation.Condition]::TrueCondition)
+                      foreach ($k in $kids) { try { if ($k.Current.ControlType.ProgrammaticName -match 'ListItem|Text') { $opts += $k.Current.Name } } catch { } }
+                  } catch { }
+                  if ($opts.Count -eq 0) {
+                      $newW = New-Window $beforeL
+                      if ($newW -ne [IntPtr]::Zero) {
+                          foreach ($k in (All-Of $newW)) { try { $opts += $k.Current.Name } catch { } }
+                          [W]::Close($newW)
+                      }
+                  }
+                  Sum ('- L: the type dropdown opened: ' + $okType + '; entries: ' + (($opts | Where-Object { $_ -ne '' } | Select-Object -First 20) -join ' / '))
+                  $withCounts = @($opts | Where-Object { $_ -match '\d' })
+                  Check 'L: the type dropdown lists entries with counts' ($withCounts.Count -ge 2) ('entries with a number: ' + $withCounts.Count)
+              } else {
+                  Check 'L: the type dropdown is beside the search box' $false 'no combo box was found on the main window'
+              }
+              Shot $main 'L-type-dropdown.png' $true
               [W]::Close($main)
               Start-Sleep -Seconds 3
           }
