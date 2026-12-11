@@ -92,57 +92,57 @@
     {
         "check":  "M: the single file starts after its extraction folder was deleted",
         "result":  "PASS",
-        "detail":  "after deleting %TEMP%\\.net: splash shown at 167 ms from process start (304 ms from the process being created) | main window shown at 380 ms from process start (515 ms from the process being created)"
+        "detail":  "after deleting %TEMP%\\.net: splash shown at 201 ms from process start (349 ms from the process being created) | main window shown at 437 ms from process start (582 ms from the process being created)"
     },
     {
         "check":  "F: cold 1 reaches a painted, responsive main window",
         "result":  "PASS",
-        "detail":  "main painted 592ms, responsive 661ms"
+        "detail":  "main painted 642ms, responsive 705ms"
     },
     {
         "check":  "F: cold 2 reaches a painted, responsive main window",
         "result":  "PASS",
-        "detail":  "main painted 581ms, responsive 645ms"
+        "detail":  "main painted 593ms, responsive 620ms"
     },
     {
         "check":  "F: cold 3 reaches a painted, responsive main window",
         "result":  "PASS",
-        "detail":  "main painted 566ms, responsive 624ms"
+        "detail":  "main painted 638ms, responsive 688ms"
     },
     {
         "check":  "F: cold 4 reaches a painted, responsive main window",
         "result":  "PASS",
-        "detail":  "main painted 575ms, responsive 606ms"
+        "detail":  "main painted 658ms, responsive 698ms"
     },
     {
         "check":  "F: cold 5 reaches a painted, responsive main window",
         "result":  "PASS",
-        "detail":  "main painted 551ms, responsive 559ms"
+        "detail":  "main painted 627ms, responsive 639ms"
     },
     {
         "check":  "F: warm 1 reaches a painted, responsive main window",
         "result":  "PASS",
-        "detail":  "main painted 629ms, responsive 666ms"
+        "detail":  "main painted 584ms, responsive 596ms"
     },
     {
         "check":  "F: warm 2 reaches a painted, responsive main window",
         "result":  "PASS",
-        "detail":  "main painted 566ms, responsive 618ms"
+        "detail":  "main painted 585ms, responsive 643ms"
     },
     {
         "check":  "F: warm 3 reaches a painted, responsive main window",
         "result":  "PASS",
-        "detail":  "main painted 561ms, responsive 611ms"
+        "detail":  "main painted 581ms, responsive 607ms"
     },
     {
         "check":  "F: warm 4 reaches a painted, responsive main window",
         "result":  "PASS",
-        "detail":  "main painted 580ms, responsive 621ms"
+        "detail":  "main painted 598ms, responsive 643ms"
     },
     {
         "check":  "F: warm 5 reaches a painted, responsive main window",
         "result":  "PASS",
-        "detail":  "main painted 577ms, responsive 638ms"
+        "detail":  "main painted 581ms, responsive 612ms"
     },
     {
         "check":  "F: the splash window is painted on every launch",
@@ -312,7 +312,7 @@
     {
         "check":  "A: the compared count matches the number of rows",
         "result":  "PASS",
-        "detail":  "status says 5, list has 5 rows (\"Compared 5 objects · 2.2 s\")"
+        "detail":  "status says 5, list has 5 rows (\"Compared 5 objects · 4.0 s\")"
     },
     {
         "check":  "A: the list carries the expected differences",
@@ -337,7 +337,7 @@
     {
         "check":  "A: Script tab produces a script",
         "result":  "PASS",
-        "detail":  "script text: 7383 chars, starts: -- ============================================================ -- ICS COMPARE 3.0.29 - sync script -- Source : runnervm97w80\\LOCALDB#951F29FB / CompareA --"
+        "detail":  "script text: 7383 chars, starts: -- ============================================================ -- ICS COMPARE 3.0.29 - sync script -- Source : runnervm97w80\\LOCALDB#42AAE1BB / CompareA --"
     },
     {
         "check":  "A: search box is present",
@@ -466,18 +466,18 @@
     },
     {
         "check":  "B source: database list shows CompareA",
-        "result":  "PASS",
-        "detail":  "names: CompareA, CompareB, master, model, msdb, tempdb"
+        "result":  "FAIL",
+        "detail":  "names: "
     },
     {
         "check":  "B source: a database row can be clicked",
-        "result":  "PASS",
+        "result":  "FAIL",
         "detail":  ""
     },
     {
         "check":  "B source: the clicked row is selected",
-        "result":  "PASS",
-        "detail":  "selected: CompareA"
+        "result":  "FAIL",
+        "detail":  "selected: "
     },
     {
         "check":  "B source: the pill shows the chosen database",
@@ -582,7 +582,7 @@
     {
         "check":  "B: the compared count matches the number of rows",
         "result":  "PASS",
-        "detail":  "status says 5, list has 5 rows (\"Compared 5 objects · 1.8 s\")"
+        "detail":  "status says 5, list has 5 rows (\"Compared 5 objects · 13.6 s\")"
     },
     {
         "check":  "B: the list carries the expected differences",
@@ -607,7 +607,7 @@
     {
         "check":  "B: Script tab produces a script",
         "result":  "PASS",
-        "detail":  "script text: 7383 chars, starts: -- ============================================================ -- ICS COMPARE 3.0.29 - sync script -- Source : runnervm97w80\\LOCALDB#951F29FB / CompareA --"
+        "detail":  "script text: 7383 chars, starts: -- ============================================================ -- ICS COMPARE 3.0.29 - sync script -- Source : runnervm97w80\\LOCALDB#42AAE1BB / CompareA --"
     },
     {
         "check":  "B: search box is present",
@@ -757,7 +757,7 @@
     {
         "check":  "D: the pane headers match the pills after opening the Definitions tab",
         "result":  "PASS",
-        "detail":  "source pane says \"runnervm97w80\\LOCALDB#951F29FB / CompareB\" for pill \"CompareB\"; target pane says \"runnervm97w80\\LOCALDB#951F29FB / CompareA\" for pill \"CompareA\""
+        "detail":  "source pane says \"runnervm97w80\\LOCALDB#42AAE1BB / CompareB\" for pill \"CompareB\"; target pane says \"runnervm97w80\\LOCALDB#42AAE1BB / CompareA\" for pill \"CompareA\""
     },
     {
         "check":  "E: the app starts",
@@ -767,7 +767,7 @@
     {
         "check":  "E: the launch status line says a previous comparison is shown and nothing was read",
         "result":  "PASS",
-        "detail":  "status: \"Showing the comparison from 23:37. Nothing was read from either database. Press Compare to refresh it.\""
+        "detail":  "status: \"Showing the comparison from 23:52. Nothing was read from either database. Press Compare to refresh it.\""
     },
     {
         "check":  "E source: pill is present",
@@ -851,18 +851,18 @@
     },
     {
         "check":  "E target: database list shows CompareB",
-        "result":  "FAIL",
-        "detail":  "names: "
+        "result":  "PASS",
+        "detail":  "names: CompareA, CompareB, master, model, msdb, tempdb"
     },
     {
         "check":  "E target: a database row can be clicked",
-        "result":  "FAIL",
+        "result":  "PASS",
         "detail":  ""
     },
     {
         "check":  "E target: the clicked row is selected",
-        "result":  "FAIL",
-        "detail":  "selected: "
+        "result":  "PASS",
+        "detail":  "selected: CompareB"
     },
     {
         "check":  "E target: the pill shows the chosen database",
@@ -872,7 +872,7 @@
     {
         "check":  "E: Compare replaces the stale line with a real result",
         "result":  "PASS",
-        "detail":  "status: \"Compared 5 objects · 6.4 s\""
+        "detail":  "status: \"Compared 5 objects · 2.0 s\""
     },
     {
         "check":  "E: the stale-comparison line is gone after Compare",
@@ -882,7 +882,7 @@
     {
         "check":  "E: both pane headers name a database after Compare",
         "result":  "PASS",
-        "detail":  "runnervm97w80\\LOCALDB#951F29FB / CompareA | runnervm97w80\\LOCALDB#951F29FB / CompareB"
+        "detail":  "runnervm97w80\\LOCALDB#42AAE1BB / CompareA | runnervm97w80\\LOCALDB#42AAE1BB / CompareB"
     },
     {
         "check":  "G: the renamed build starts",
@@ -912,7 +912,7 @@
     {
         "check":  "G: the migrated projects file is present and non-empty",
         "result":  "PASS",
-        "detail":  "sha 940C74348054, seeded DF8DE77E9E3F"
+        "detail":  "sha 3A53CB37AF73, seeded DF8DE77E9E3F"
     },
     {
         "check":  "G: the old settings folder is gone",
@@ -932,7 +932,7 @@
     {
         "check":  "G: the second launch did not touch the projects file it found",
         "result":  "PASS",
-        "detail":  "after the first launch 940C74348054, after the second 940C74348054"
+        "detail":  "after the first launch 3A53CB37AF73, after the second 3A53CB37AF73"
     },
     {
         "check":  "G: the second launch kept the same pair",
@@ -967,7 +967,7 @@
     {
         "check":  "H: About is the app own window, not a message box",
         "result":  "PASS",
-        "detail":  "class \"HwndWrapper[IcsCompare;;9331c633-372c-4768-b3b1-df122bce1a4e]\""
+        "detail":  "class \"HwndWrapper[IcsCompare;;41be74e8-011f-48a8-aac6-1d3246983bf3]\""
     },
     {
         "check":  "H: the About window belongs to the app process",
@@ -1082,12 +1082,12 @@
     {
         "check":  "L: the app starts for the startup picker check",
         "result":  "PASS",
-        "detail":  "main window at 530ms"
+        "detail":  "main window at 588ms"
     },
     {
         "check":  "L: the source popover opens while the first read is still running",
         "result":  "PASS",
-        "detail":  "at 867ms"
+        "detail":  "at 889ms"
     },
     {
         "check":  "L: the picker fills even when it is opened during the first read",
@@ -1162,6 +1162,6 @@
     {
         "check":  "C: the frame burst produced at least 100 frames",
         "result":  "PASS",
-        "detail":  "frames: 211"
+        "detail":  "frames: 199"
     }
 ]
