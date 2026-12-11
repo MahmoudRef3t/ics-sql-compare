@@ -25,12 +25,12 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           New-Item -ItemType Directory -Force -Path app, assets | Out-Null
-          $zip = Get-ChildItem -Path . -Filter '*3.0.2-exe*.zip' -File | Select-Object -First 1
+          $zip = Get-ChildItem -Path . -Filter '*3.0.3-exe*.zip' -File | Select-Object -First 1
           if ($zip) {
-            $expected = '787B08FD79837DB084105DA371EB2F0BC17701518E7443C9128DD84858597F75'
+            $expected = 'E78024E38DFFA837558FEDA10D3CB3D0E936540C3AE5D643786BD3AF6E3CC44A'
             Write-Host ('build under test: ' + $zip.Name + ' (committed to the branch)')
           } else {
-            Write-Host 'the 3.0.2 zip is not in the branch, falling back to the published 3.0.1 asset'
+            Write-Host 'the 3.0.3 zip is not in the branch, falling back to the published 3.0.1 asset'
             gh release download v3.0.1 --repo MahmoudRef3t/ics-sql-compare --pattern 'ics-sql-compare-3.0.1-exe.zip' --dir assets
             $zip = Get-Item 'assets/ics-sql-compare-3.0.1-exe.zip'
             $expected = '23EBEB314BE62F6AAE77792238C6E925681AEA266DB6BE5EFD993FF7AC670D1F'
@@ -188,6 +188,14 @@ jobs:
               return ''
           }
 
+
+          function Doc-Text($el) {
+              if (-not $el) { return '' }
+              try { $tp = $el.GetCurrentPattern([System.Windows.Automation.TextPattern]::Pattern); $t = $tp.DocumentRange.GetText(-1); if ($t) { return $t } } catch { }
+              try { $v = $el.GetCurrentPattern([System.Windows.Automation.ValuePattern]::Pattern).Current.Value; if ($v) { return $v } } catch { }
+              return ''
+          }
+
           function Header-Check([string]$tag) {
               $win = New-Object 'W+RECT'; [void][W]::GetWindowRect($main, [ref]$win)
               $all = All-Of $main
@@ -298,22 +306,27 @@ jobs:
 
               # select a row and read the definitions
               if ($items -and $items.Count -gt 0) {
-                  try { $items[0].GetCurrentPattern([System.Windows.Automation.SelectionItemPattern]::Pattern).Select(); Start-Sleep -Milliseconds 900 } catch { }
+                  try {
+                      $rb = $items[0].Current.BoundingRectangle
+                      [W]::Click([int]($rb.Left + $rb.Width / 2), [int]($rb.Top + $rb.Height / 2))
+                      Start-Sleep -Milliseconds 1200
+                      Sum ('- ' + $tag + ': clicked the first list row at ' + [int]($rb.Left + $rb.Width / 2) + ',' + [int]($rb.Top + $rb.Height / 2))
+                  } catch { }
               }
               $defs = Find-Id $main 'DefinitionsTab'
               if ($defs) { Invoke-El $defs | Out-Null; Start-Sleep -Milliseconds 700 }
               $docs = Find-Type $main ([System.Windows.Automation.ControlType]::Document)
-              $maxLen = 0
-              if ($docs) { foreach ($d in $docs) { try { $v = $d.GetCurrentPattern([System.Windows.Automation.ValuePattern]::Pattern).Current.Value; if ($v) { $maxLen = [Math]::Max($maxLen, $v.Length) } } catch { } } }
-              Check ($tag + ': Definitions shows DDL for the selected object') ($maxLen -gt 0) ('longest definition text: ' + $maxLen + ' chars')
+              $maxLen = 0; $sample = ''
+              if ($docs) { foreach ($d in $docs) { $tx = Doc-Text $d; if ($tx.Length -gt $maxLen) { $maxLen = $tx.Length; $sample = $tx.Substring(0, [Math]::Min(120, $tx.Length)) } } }
+              Check ($tag + ': Definitions shows DDL for the selected object') ($maxLen -gt 0) ('longest definition text: ' + $maxLen + ' chars, starts: ' + ($sample -replace '\s+', ' '))
               Shot $main ($tag + '-definitions.png') $true
 
               $st = Find-Id $main 'ScriptTab'
               if ($st) { Invoke-El $st | Out-Null; Start-Sleep -Milliseconds 800 }
               $docs2 = Find-Type $main ([System.Windows.Automation.ControlType]::Document)
-              $scriptLen = 0
-              if ($docs2) { foreach ($d in $docs2) { try { $v = $d.GetCurrentPattern([System.Windows.Automation.ValuePattern]::Pattern).Current.Value; if ($v) { $scriptLen = [Math]::Max($scriptLen, $v.Length) } } catch { } } }
-              Check ($tag + ': Script tab produces a script') ($scriptLen -gt 0) ('script text: ' + $scriptLen + ' chars')
+              $scriptLen = 0; $sample2 = ''
+              if ($docs2) { foreach ($d in $docs2) { $tx = Doc-Text $d; if ($tx.Length -gt $scriptLen) { $scriptLen = $tx.Length; $sample2 = $tx.Substring(0, [Math]::Min(160, $tx.Length)) } } }
+              Check ($tag + ': Script tab produces a script') ($scriptLen -gt 0) ('script text: ' + $scriptLen + ' chars, starts: ' + ($sample2 -replace '\s+', ' '))
               Shot $main ($tag + '-script-tab.png') $true
               if ($defs) { Invoke-El $defs | Out-Null; Start-Sleep -Milliseconds 500 }
 
@@ -492,6 +505,15 @@ jobs:
           $deadline = (Get-Date).AddSeconds(20)
           while (-not $proc.HasExited -and (Get-Date) -lt $deadline) { Start-Sleep -Milliseconds 300 }
           Check 'A: the app closes cleanly with Alt+F4' $proc.HasExited ('exited=' + $proc.HasExited)
+          if (Test-Path $settingsDir) {
+              foreach ($f in Get-ChildItem -LiteralPath $settingsDir -File) {
+                  Sum ('### file after the manual pick: ' + $f.Name + ' (' + $f.Length + ' bytes)')
+                  Sum '```'
+                  Sum (Get-Content -LiteralPath $f.FullName -Raw)
+                  Sum '```'
+                  Copy-Item -LiteralPath $f.FullName -Destination (Join-Path $art ('appdata-' + $f.Name)) -Force
+              }
+          }
           if (Test-Path $settingsFile) {
               $saved = Get-Content -LiteralPath $settingsFile
               Sum '### settings written by the app after the manual pick'
