@@ -2,7 +2,7 @@
     {
         "check":  "A: main window opens",
         "result":  "PASS",
-        "detail":  "title: ICS SQL COMPARE 3.0.3"
+        "detail":  "title: ICS SQL COMPARE 3.0.4"
     },
     {
         "check":  "A source: pill is present",
@@ -13,6 +13,11 @@
         "check":  "A source: popover opens",
         "result":  "PASS",
         "detail":  ""
+    },
+    {
+        "check":  "A source: popover has a close button",
+        "result":  "PASS",
+        "detail":  "id=\"CloseSourcePopover\" name=\"Close\""
     },
     {
         "check":  "A source: database picker is present",
@@ -47,7 +52,7 @@
     {
         "check":  "A source: the pill shows the chosen database",
         "result":  "PASS",
-        "detail":  "window texts: ICS | ICS SQL COMPARE 3.0.3 | CompareA | (localdb)\\MSSQLLocalDB · Windows login | ? | ? | (pick a database) | no server yet · Windows login | ? | ? | Compare | …"
+        "detail":  "window texts: ICS | ICS SQL COMPARE 3.0.4 | CompareA | (localdb)\\MSSQLLocalDB · Windows login | ? | ? | (pick a database) | no server yet · Windows login | ? | ? | Compare | …"
     },
     {
         "check":  "A target: pill is present",
@@ -58,6 +63,11 @@
         "check":  "A target: popover opens",
         "result":  "PASS",
         "detail":  ""
+    },
+    {
+        "check":  "A target: popover has a close button",
+        "result":  "PASS",
+        "detail":  "id=\"CloseTargetPopover\" name=\"Close\""
     },
     {
         "check":  "A target: database picker is present",
@@ -92,7 +102,7 @@
     {
         "check":  "A target: the pill shows the chosen database",
         "result":  "PASS",
-        "detail":  "window texts: ICS | ICS SQL COMPARE 3.0.3 | CompareA | (localdb)\\MSSQLLocalDB · Windows login | ? | ? | CompareB | (localdb)\\MSSQLLocalDB · Windows login | ? | ? | Compare | …"
+        "detail":  "window texts: ICS | ICS SQL COMPARE 3.0.4 | CompareA | (localdb)\\MSSQLLocalDB · Windows login | ? | ? | CompareB | (localdb)\\MSSQLLocalDB · Windows login | ? | ? | Compare | …"
     },
     {
         "check":  "A: Compare is present",
@@ -106,13 +116,23 @@
     },
     {
         "check":  "A: Copy is disabled with no statements",
-        "result":  "FAIL",
-        "detail":  "IsEnabled=True"
+        "result":  "PASS",
+        "detail":  "IsEnabled=False"
     },
     {
         "check":  "A: Cancel is enabled during the read",
-        "result":  "FAIL",
-        "detail":  "IsEnabled=False"
+        "result":  "PASS",
+        "detail":  "IsEnabled=True id=\"\""
+    },
+    {
+        "check":  "A: pressing Cancel stops the read",
+        "result":  "PASS",
+        "detail":  "card still up: False"
+    },
+    {
+        "check":  "A: the window is clean after Cancel",
+        "result":  "PASS",
+        "detail":  "rows: 0"
     },
     {
         "check":  "A: Save script is enabled once there are statements",
@@ -136,8 +156,8 @@
     },
     {
         "check":  "A: the compared count matches the number of rows",
-        "result":  "FAIL",
-        "detail":  "status says 3, list has 4 rows (\"Compared 3 objects · 3.2 s\")"
+        "result":  "PASS",
+        "detail":  "status says 4, list has 4 rows (\"Compared 4 objects · 3.0 s\")"
     },
     {
         "check":  "A: the list carries the expected differences",
@@ -148,6 +168,11 @@
         "check":  "A: the list carries the changed table",
         "result":  "PASS",
         "detail":  "looking for Customers"
+    },
+    {
+        "check":  "A: both definition panes have an accessible name and id",
+        "result":  "PASS",
+        "detail":  "id=\"SourceDefinition\" name=\"Source definition\" ; id=\"TargetDefinition\" name=\"Target definition\""
     },
     {
         "check":  "A: Definitions shows DDL for the selected object",
@@ -221,13 +246,13 @@
     },
     {
         "check":  "A: the script header version matches the build",
-        "result":  "FAIL",
-        "detail":  "header says \"1.0\", build is 3.0.3"
+        "result":  "PASS",
+        "detail":  "header says \"3.0.4\", build is 3.0.4"
     },
     {
         "check":  "A: the statement numbers are contiguous from 1",
-        "result":  "FAIL",
-        "detail":  "header declares 9, numbers found: 1,2,4,5,6,7,8,9,10"
+        "result":  "PASS",
+        "detail":  "header declares 9, numbers found: 1,2,3,4,5,6,7,8,9"
     },
     {
         "check":  "A: the app closes cleanly with Alt+F4",
@@ -247,12 +272,12 @@
     {
         "check":  "B: main window opens",
         "result":  "PASS",
-        "detail":  "title: ICS SQL COMPARE 3.0.3"
+        "detail":  "title: ICS SQL COMPARE 3.0.4"
     },
     {
         "check":  "B: the preset databases show on the window",
         "result":  "PASS",
-        "detail":  "ICS | ICS SQL COMPARE 3.0.3 | CompareA | (localdb)\\MSSQLLocalDB · Windows login | ? | ? | CompareB | (localdb)\\MSSQLLocalDB · Windows login | ? | ?"
+        "detail":  "ICS | ICS SQL COMPARE 3.0.4 | CompareA | (localdb)\\MSSQLLocalDB · Windows login | ? | ? | CompareB | (localdb)\\MSSQLLocalDB · Windows login | ? | ?"
     },
     {
         "check":  "B: the window is at the fitted size 1000x696",
@@ -272,7 +297,12 @@
     {
         "check":  "no two adjacent header controls touch or overlap",
         "result":  "FAIL",
-        "detail":  "Compare-\u003eToggleTheme 0px"
+        "detail":  "SwapSides-\u003eTargetPill 0px"
+    },
+    {
+        "check":  "the gap between Compare and the theme button is 14px",
+        "result":  "PASS",
+        "detail":  "measured 14px"
     },
     {
         "check":  "B: the object list fills after Compare",
@@ -281,8 +311,8 @@
     },
     {
         "check":  "B: the compared count matches the number of rows",
-        "result":  "FAIL",
-        "detail":  "status says 3, list has 4 rows (\"Compared 3 objects · 2.4 s\")"
+        "result":  "PASS",
+        "detail":  "status says 4, list has 4 rows (\"Compared 4 objects · 2.5 s\")"
     },
     {
         "check":  "B: the list carries the expected differences",
@@ -293,6 +323,11 @@
         "check":  "B: the list carries the changed table",
         "result":  "PASS",
         "detail":  "looking for Customers"
+    },
+    {
+        "check":  "B: both definition panes have an accessible name and id",
+        "result":  "PASS",
+        "detail":  "id=\"SourceDefinition\" name=\"Source definition\" ; id=\"TargetDefinition\" name=\"Target definition\""
     },
     {
         "check":  "B: Definitions shows DDL for the selected object",
@@ -366,13 +401,13 @@
     },
     {
         "check":  "B: the script header version matches the build",
-        "result":  "FAIL",
-        "detail":  "header says \"1.0\", build is 3.0.3"
+        "result":  "PASS",
+        "detail":  "header says \"3.0.4\", build is 3.0.4"
     },
     {
         "check":  "B: the statement numbers are contiguous from 1",
-        "result":  "FAIL",
-        "detail":  "header declares 9, numbers found: 1,2,4,5,6,7,8,9,10"
+        "result":  "PASS",
+        "detail":  "header declares 9, numbers found: 1,2,3,4,5,6,7,8,9"
     },
     {
         "check":  "every header control in main window has a label and sits inside the window",
@@ -412,7 +447,7 @@
     {
         "check":  "the window answers a UIA call after the hammer",
         "result":  "PASS",
-        "detail":  "responsive=True in 2ms"
+        "detail":  "responsive=True in 1ms"
     },
     {
         "check":  "no exception text on the window after the hammer",
