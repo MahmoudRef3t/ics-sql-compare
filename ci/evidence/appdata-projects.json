@@ -1,14 +1,14 @@
 {
   "FormatVersion": 1,
-  "SelectedId": "d6be448b866745f5a916b050c3b527ae",
+  "SelectedId": "c0df715e89e64460b217650e5c945bc7",
   "Projects": [
     {
       "FormatVersion": 1,
-      "Id": "d6be448b866745f5a916b050c3b527ae",
+      "Id": "c0df715e89e64460b217650e5c945bc7",
       "Name": "Project 1",
       "SourceConnectionString": "Data Source=(localdb)\\MSSQLLocalDB;Initial Catalog=CompareA;Integrated Security=True;Connect Timeout=15;Trust Server Certificate=True;Application Name=\u0022ICS SQL COMPARE\u0022",
       "TargetConnectionString": "Data Source=(localdb)\\MSSQLLocalDB;Initial Catalog=CompareB;Integrated Security=True;Connect Timeout=15;Trust Server Certificate=True;Application Name=\u0022ICS SQL COMPARE\u0022",
-      "LastComparedUtc": "2026-12-11T09:30:14.7789175Z"
+      "LastComparedUtc": "2026-12-11T09:49:08.1224064Z"
     }
   ]
 }
