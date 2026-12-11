@@ -274,9 +274,12 @@ jobs:
                   Sum ('| {0} ({1}) | {2} ({3}) | {4} |' -f $sorted[$i].name, $sorted[$i].id, $sorted[$i + 1].name, $sorted[$i + 1].id, $gap)
               }
               if ($brand) { Sum ('- brand element: "' + $brand.name + '" at ' + $brand.left + '..' + $brand.right) } else { Sum '- brand element: not found' }
+              if ($brand) {
+                  Sum ('- informational: window left edge to brand block measures ' + ($brand.left - $win.Left) + 'px (design 16, not asserted: UIA exposes a ' + ($brand.right - $brand.left) + 'px tile, not the block)')
+                  $srcPillRect = $byId['SourcePill']
+                  if ($srcPillRect) { Sum ('- informational: brand tile right edge to SourcePill measures ' + ($srcPillRect.left - $brand.right) + 'px (design 28, not asserted for the same reason)') }
+              }
               $pairs = @(
-                  @{ a = 'window left edge'; b = 'brand'; want = 16 },
-                  @{ a = 'brand'; b = 'SourcePill'; want = 28 },
                   @{ a = 'SourcePill'; b = 'SwapSides'; want = 10 },
                   @{ a = 'SwapSides'; b = 'TargetPill'; want = 10 },
                   @{ a = 'TargetPill'; b = 'Compare'; want = 14 },
@@ -1040,6 +1043,55 @@ jobs:
           $dtD = Find-Id $main 'DefinitionsTab'; if ($dtD) { Invoke-El $dtD | Out-Null; Start-Sleep -Milliseconds 1200 }
           Header-Pair 'after opening the Definitions tab'
           Shot $main 'D-headers-after-compare.png' $true
+          }
+
+          # ---------------- PHASE E: restore order ----------------
+          Close-Strays
+          if ($proc -and -not $proc.HasExited) { Stop-Process -Id $procId -Force -ErrorAction SilentlyContinue }
+          Start-Sleep -Seconds 2
+          Sum '## Phase E: restore order, source and target'
+          $eLines = @(
+          '# ICS SQL COMPARE settings',
+          'theme=light',
+          ('source=Data Source=' + $env:UISMOKE_SERVER + ';Initial Catalog=Alpha;Integrated Security=True'),
+          ('target=Data Source=' + $env:UISMOKE_SERVER + ';Initial Catalog=Beta;Integrated Security=True'),
+          'windowwidth=1000', 'windowheight=696', 'windowmaximized=false', 'takebackup=true', 'rememberpasswords=true'
+          )
+          New-Item -ItemType Directory -Force -Path $settingsDir | Out-Null
+          Set-Content -LiteralPath $settingsFile -Value $eLines -Encoding ASCII
+          function Settings-Pair([string]$when) {
+              if (-not (Test-Path $settingsFile)) { Sum ('- ' + $when + ': no settings file'); return }
+              $raw = @(Get-Content -LiteralPath $settingsFile | Where-Object { $_ -match '^(source|target)=' })
+              Sum ('- ' + $when + ': ' + ($raw -join ' ; '))
+          }
+          Settings-Pair 'E: settings written'
+          $main = Start-App
+          Check 'E: the app starts with the Alpha and Beta pair' ($main -ne [IntPtr]::Zero) ('title: ' + [W]::Title($main))
+          if ($main -ne [IntPtr]::Zero) {
+              Start-Sleep -Seconds 3
+              $win = New-Object 'W+RECT'; [void][W]::GetWindowRect($main, [ref]$win)
+              $pillDbs = @()
+              foreach ($el in (All-Of $main)) {
+                  try {
+                      $c = $el.Current
+                      if ($c.ControlType.ProgrammaticName -ne 'ControlType.Text') { continue }
+                      $r = $c.BoundingRectangle
+                      if ($r.Width -le 0 -or [string]::IsNullOrWhiteSpace($c.Name)) { continue }
+                      if ($r.Top -lt ($win.Top + 120) -and $c.Name -match '^(Alpha|Beta)$') { $pillDbs += [pscustomobject]@{ name = $c.Name; left = [int]$r.Left } }
+                  } catch { }
+              }
+              $ps = @($pillDbs | Sort-Object left)
+              $leftPill = ''; $rightPill = ''
+              if ($ps.Count -ge 1) { $leftPill = $ps[0].name }
+              if ($ps.Count -ge 2) { $rightPill = $ps[1].name }
+              Sum ('- E: pills after launch: left "' + $leftPill + '", right "' + $rightPill + '"')
+              Check 'E: the left pill restores the source database (Alpha)' ($leftPill -eq 'Alpha') ('left pill: "' + $leftPill + '"')
+              Check 'E: the right pill restores the target database (Beta)' ($rightPill -eq 'Beta') ('right pill: "' + $rightPill + '"')
+              Shot $main 'E-restore-order.png' $true
+              Settings-Pair 'E: settings after launch, app still running'
+              [W]::Close($main)
+              Start-Sleep -Seconds 4
+              Settings-Pair 'E: settings after a clean close'
           }
 
           # ---------------- PHASE C: timed frame burst for the video ----------------
