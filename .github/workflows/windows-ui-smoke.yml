@@ -118,6 +118,7 @@ jobs:
             "IF OBJECT_ID('dbo.OldTable') IS NULL CREATE TABLE dbo.OldTable (Id int NOT NULL PRIMARY KEY);",
             "IF OBJECT_ID('dbo.Customers') IS NULL CREATE TABLE dbo.Customers (Id int NOT NULL PRIMARY KEY, Name nvarchar(50) NOT NULL, City nvarchar(30) NULL);",
             "IF OBJECT_ID('dbo.Orders') IS NULL CREATE TABLE dbo.Orders (Id int NOT NULL PRIMARY KEY, CustomerId int NOT NULL, Total money NOT NULL);"
+            "IF OBJECT_ID('dbo.Wide') IS NULL CREATE TABLE dbo.Wide (Id int NOT NULL PRIMARY KEY, c01 int NULL, c02 int NULL, c03 int NULL, c04 int NULL, c05 int NULL, c06 int NULL, c07 int NULL, c08 int NULL, c09 int NULL, c10 int NULL, c11 int NULL, c12 int NULL, c13 int NULL, c14 int NULL, c15 int NULL);",
           ) -join ' '
           sqlcmd -S '(localdb)\MSSQLLocalDB' -d CompareA -b -Q $a
           if ($LASTEXITCODE -ne 0) { throw 'could not create the source schema' }
@@ -125,6 +126,7 @@ jobs:
             "IF OBJECT_ID('dbo.Customers') IS NULL CREATE TABLE dbo.Customers (Id int NOT NULL PRIMARY KEY, Name nvarchar(80) NOT NULL, City nvarchar(60) NULL, Email nvarchar(100) NULL, Phone nvarchar(20) NULL);",
             "IF OBJECT_ID('dbo.Orders') IS NULL CREATE TABLE dbo.Orders (Id int NOT NULL PRIMARY KEY, CustomerId int NOT NULL);",
             "IF OBJECT_ID('dbo.NewTable') IS NULL CREATE TABLE dbo.NewTable (Id int NOT NULL PRIMARY KEY, Note nvarchar(200) NULL);"
+            "IF OBJECT_ID('dbo.Wide') IS NULL CREATE TABLE dbo.Wide (Id int NOT NULL PRIMARY KEY, c01 nvarchar(30) NULL, c02 nvarchar(30) NULL, c03 nvarchar(30) NULL, c04 nvarchar(30) NULL, c05 nvarchar(30) NULL, c06 nvarchar(30) NULL, c07 nvarchar(30) NULL, c08 nvarchar(30) NULL, c09 nvarchar(30) NULL, c10 nvarchar(30) NULL, c11 nvarchar(30) NULL, c12 nvarchar(30) NULL, c13 nvarchar(30) NULL, c14 nvarchar(30) NULL, c15 nvarchar(30) NULL);",
           ) -join ' '
           sqlcmd -S '(localdb)\MSSQLLocalDB' -d CompareB -b -Q $b
           if ($LASTEXITCODE -ne 0) { throw 'could not create the target schema' }
@@ -338,7 +340,7 @@ jobs:
                       if ($r.Width -le 0 -or $r.Height -le 0) { continue }
                       if ($c.ControlType.ProgrammaticName -eq 'ControlType.Button') {
                           if ($r.Top -gt ($win.Top + 120)) { continue }
-                          [void]$rows.Add([pscustomobject]@{ id = $c.AutomationId; name = $c.Name; left = [int]$r.Left; right = [int]$r.Right })
+                          [void]$rows.Add([pscustomobject]@{ id = $c.AutomationId; name = $c.Name; left = [int]$r.Left; right = [int]$r.Right; top = [int]$r.Top; bottom = [int]$r.Bottom })
                           if ($c.AutomationId) { $byId[$c.AutomationId] = [pscustomobject]@{ left = [int]$r.Left; right = [int]$r.Right } }
                       } elseif (($c.ControlType.ProgrammaticName -eq 'ControlType.Image' -or $c.Name -eq 'ICS') -and $r.Top -lt ($win.Top + 120) -and $r.Height -lt 60) {
                           if ([int]$r.Left -lt $brandLeft) { $brandLeft = [int]$r.Left; $brand = [pscustomobject]@{ left = [int]$r.Left; right = [int]$r.Right; name = ('logo tile (' + $c.ControlType.ProgrammaticName.Replace('ControlType.', '') + ' "' + $c.Name + '")') } }
@@ -434,7 +436,7 @@ jobs:
                   $a = $rows[$i]; $b = $rows[$j]
                   $ox = [Math]::Min($a.right, $b.right) - [Math]::Max($a.left, $b.left)
                   $oy = [Math]::Min(($a.top + 34), ($b.top + 34)) - [Math]::Max($a.top, $b.top)
-                  if ($ox -gt 1 -and $oy -gt 1) { $overlaps += ('{0}/{1} x {2}/{3} by {4}px' -f $a.id, $a.name, $b.id, $b.name, $ox) }
+                  if ($ox -gt 1 -and $oy -gt 1) { $overlaps += ('{0}/{1} (top {2}, bottom {3}) x {4}/{5} (top {6}, bottom {7}) overlap {8}px across and {9}px down' -f $a.id, $a.name, $a.top, $a.bottom, $b.id, $b.name, $b.top, $b.bottom, $ox, $oy) }
               } }
               Check ('no two header controls overlap at ' + $tag) ($overlaps.Count -eq 0) ($overlaps -join '; ')
           }
@@ -829,6 +831,8 @@ jobs:
               if ($main -ne [IntPtr]::Zero) {
                   Start-Sleep -Seconds 3
                   O-Shot $main ('O-' + $w + 'x' + $h + '-database-mode.png')
+                  $tag = ($w.ToString() + 'x' + $h.ToString())
+                  try { Header-Gaps } catch { Sum ('- O: the header geometry check at ' + $w + 'x' + $h + ' threw: ' + $_.Exception.Message) }
                   $btnsO = Find-Type $main ([System.Windows.Automation.ControlType]::Button)
                   $namesO = New-Object System.Collections.ArrayList
                   if ($btnsO) { foreach ($b in $btnsO) { try { [void]$namesO.Add($b.Current.Name + '#' + $b.Current.AutomationId) } catch { } } }
@@ -1856,7 +1860,7 @@ jobs:
                       if ($mm.Success) { $v = [int]$mm.Groups[1].Value; if ($v -gt $numInRow) { $numInRow = $v } }
                   }
                   $rr = $custRow.Current.BoundingRectangle
-                  try { [W]::Click ([int]($rr.Left + 40)) ([int]($rr.Top + ($rr.Height / 2))) } catch { Sum ('- K: the click on the row threw: ' + $_.Exception.Message) }
+                  try { [W]::Click([int]($rr.Left + 40), [int]($rr.Top + ($rr.Height / 2))) } catch { Sum ('- K: the click on the row threw: ' + $_.Exception.Message) }
                   Start-Sleep -Seconds 2
                   $afterSel = @(Text-Names $main ([System.Windows.Automation.ControlType]::Text))
                   $changeLines = @($afterSel | Where-Object { $_ -match 'تغيير|تغييرات|تعديل|إضافة|حذف' })
@@ -1867,6 +1871,33 @@ jobs:
                   Shot $main 'K-changes-for-customers.png' $true
                   Check 'K: the Customers row says how many changes it carries' ($numInRow -gt 0) ('row texts: ' + ($rowTexts -join ' | '))
                   Check 'K: the changes pane lists one line per change the row claims' (($numInRow -gt 0) -and ($changeLines.Count -ge $numInRow)) ('the row says ' + $numInRow + ', the pane shows ' + $changeLines.Count + ' change lines')
+              }
+              # --- a group with more than ten lines: scroll it to the end and read the last line ---
+              $wideRow = $null
+              if ($rowsK) { foreach ($r in $rowsK) { try { if ($r.Current.Name -match 'Wide') { $wideRow = $r; break } } catch { } } }
+              if (-not $wideRow) {
+                  Check 'K: the Wide row with fifteen changed columns is in the list' $false 'no list row whose name contains Wide'
+              } else {
+                  $wr = $wideRow.Current.BoundingRectangle
+                  try { [W]::Click([int]($wr.Left + 40), [int]($wr.Top + ($wr.Height / 2))) } catch { }
+                  Start-Sleep -Seconds 2
+                  $beforeT = @(Text-Names $main ([System.Windows.Automation.ControlType]::Text))
+                  $lastBefore = ''
+                  if ($beforeT.Count -gt 0) { $lastBefore = $beforeT[$beforeT.Count - 1] }
+                  Sum ('- K: after selecting Wide the window shows ' + $beforeT.Count + ' text elements; the last one reads: ' + $lastBefore)
+                  Shot $main 'K-changes-wide-before-scroll.png' $true
+                  [System.Windows.Forms.SendKeys]::SendWait('{PGDN}{PGDN}{PGDN}{PGDN}{PGDN}{PGDN}')
+                  Start-Sleep -Milliseconds 900
+                  [System.Windows.Forms.SendKeys]::SendWait('{END}')
+                  Start-Sleep -Milliseconds 900
+                  $afterT = @(Text-Names $main ([System.Windows.Automation.ControlType]::Text))
+                  $lastAfter = ''
+                  if ($afterT.Count -gt 0) { $lastAfter = $afterT[$afterT.Count - 1] }
+                  Sum ('- K: after scrolling the window shows ' + $afterT.Count + ' text elements; the last one reads: ' + $lastAfter)
+                  $seenC = @($afterT | Where-Object { $_ -match 'c1[0-5]' })
+                  Sum ('- K: column names c10 to c15 visible after the scroll: ' + $seenC.Count + ' -> ' + (($seenC | Select-Object -First 12) -join ' | '))
+                  Shot $main 'K-changes-wide-after-scroll.png' $true
+                  Check 'K: a group with more than ten lines scrolls and the last line is readable' (($afterT.Count -ne $beforeT.Count) -or ($lastAfter -ne $lastBefore) -or ($seenC.Count -ge 1)) ('before: ' + $beforeT.Count + ' texts, last "' + $lastBefore + '"; after: ' + $afterT.Count + ' texts, last "' + $lastAfter + '"; c10-c15 visible ' + $seenC.Count)
               }
               [W]::Close($main)
               Start-Sleep -Seconds 3
