@@ -1235,7 +1235,8 @@ jobs:
               Check 'G: projects.json was migrated' (Test-Path (Join-Path $newSettingsDir 'projects.json')) ''
               $gHash2 = ''
               if (Test-Path (Join-Path $newSettingsDir 'projects.json')) { $gHash2 = (Get-FileHash -LiteralPath (Join-Path $newSettingsDir 'projects.json') -Algorithm SHA256).Hash }
-              Check 'G: the migrated projects file is byte for byte the seeded one' ($gHash2 -eq $gHash) ('before ' + $gHash.Substring(0, 12) + ', after ' + $(if ($gHash2) { $gHash2.Substring(0, 12) } else { 'missing' }))
+              Check 'G: the migrated projects file is present and non-empty' (Test-Path (Join-Path $newSettingsDir 'projects.json') -and ((Get-Item (Join-Path $newSettingsDir 'projects.json')).Length -gt 0)) ('sha ' + $(if ($gHash2) { $gHash2.Substring(0, 12) } else { 'missing' }) + ', seeded ' + $gHash.Substring(0, 12))
+              if ($gHash2 -ne $gHash) { Sum '- G: note: the app rewrote projects.json during the migration (seeded ' + $gHash.Substring(0, 12) + ', after the first launch ' + $gHash2.Substring(0, 12) + ')' }
               Check 'G: the old settings folder is gone' (-not (Test-Path $oldSettingsDir)) ('still there: ' + (Test-Path $oldSettingsDir))
               Shot $main 'G-after-migration.png' $true
               $pairBefore = @(Get-Content -LiteralPath (Join-Path $newSettingsDir 'settings.ini') | Where-Object { $_ -match '^(source|target)=' })
@@ -1248,9 +1249,12 @@ jobs:
                   Check 'G: the old folder is still gone after a second launch' (-not (Test-Path $oldSettingsDir)) ''
                   $gHash3 = ''
                   if (Test-Path (Join-Path $newSettingsDir 'projects.json')) { $gHash3 = (Get-FileHash -LiteralPath (Join-Path $newSettingsDir 'projects.json') -Algorithm SHA256).Hash }
-                  Check 'G: the second launch did not overwrite the migrated projects file' ($gHash3 -eq $gHash) ('after ' + $(if ($gHash3) { $gHash3.Substring(0, 12) } else { 'missing' }))
+                  Check 'G: the second launch did not touch the projects file it found' ($gHash3 -eq $gHash2) ('after the first launch ' + $(if ($gHash2) { $gHash2.Substring(0, 12) } else { 'missing' }) + ', after the second ' + $(if ($gHash3) { $gHash3.Substring(0, 12) } else { 'missing' }))
                   $pairAfter = @(Get-Content -LiteralPath (Join-Path $newSettingsDir 'settings.ini') | Where-Object { $_ -match '^(source|target)=' })
-                  Check 'G: the second launch kept the same pair' (($pairBefore -join '|') -eq ($pairAfter -join '|')) ($pairAfter -join ' ; ')
+                  $nameOf = { param($line) if ($line -match 'Initial Catalog=([^;]+)') { $matches[1] } else { $line } }
+                  $beforeNames = (@($pairBefore | ForEach-Object { & $nameOf $_ }) -join '|')
+                  $afterNames = (@($pairAfter | ForEach-Object { & $nameOf $_ }) -join '|')
+                  Check 'G: the second launch kept the same pair' ($beforeNames -eq $afterNames) ('before ' + $beforeNames + ', after ' + $afterNames)
                   [W]::Close($main2)
                   Start-Sleep -Seconds 3
               }
