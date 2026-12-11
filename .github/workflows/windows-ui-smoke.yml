@@ -118,7 +118,7 @@ jobs:
             "IF OBJECT_ID('dbo.OldTable') IS NULL CREATE TABLE dbo.OldTable (Id int NOT NULL PRIMARY KEY);",
             "IF OBJECT_ID('dbo.Customers') IS NULL CREATE TABLE dbo.Customers (Id int NOT NULL PRIMARY KEY, Name nvarchar(50) NOT NULL, City nvarchar(30) NULL);",
             "IF OBJECT_ID('dbo.Orders') IS NULL CREATE TABLE dbo.Orders (Id int NOT NULL PRIMARY KEY, CustomerId int NOT NULL, Total money NOT NULL);"
-            "IF OBJECT_ID('dbo.Wide') IS NULL CREATE TABLE dbo.Wide (Id int NOT NULL PRIMARY KEY, c01 int NULL, c02 int NULL, c03 int NULL, c04 int NULL, c05 int NULL, c06 int NULL, c07 int NULL, c08 int NULL, c09 int NULL, c10 int NULL, c11 int NULL, c12 int NULL, c13 int NULL, c14 int NULL, c15 int NULL);",
+            "IF OBJECT_ID('dbo.Wide') IS NULL CREATE TABLE dbo.Wide (Id int NOT NULL PRIMARY KEY, c01 int NULL, c02 int NULL, c03 int NULL, c04 int NULL, c05 int NULL, c06 int NULL, c07 int NULL, c08 int NULL, c09 int NULL, c10 int NULL, c11 int NULL, c12 int NULL, c13 int NULL, c14 int NULL, c15 int NULL);"
           ) -join ' '
           sqlcmd -S '(localdb)\MSSQLLocalDB' -d CompareA -b -Q $a
           if ($LASTEXITCODE -ne 0) { throw 'could not create the source schema' }
@@ -126,7 +126,7 @@ jobs:
             "IF OBJECT_ID('dbo.Customers') IS NULL CREATE TABLE dbo.Customers (Id int NOT NULL PRIMARY KEY, Name nvarchar(80) NOT NULL, City nvarchar(60) NULL, Email nvarchar(100) NULL, Phone nvarchar(20) NULL);",
             "IF OBJECT_ID('dbo.Orders') IS NULL CREATE TABLE dbo.Orders (Id int NOT NULL PRIMARY KEY, CustomerId int NOT NULL);",
             "IF OBJECT_ID('dbo.NewTable') IS NULL CREATE TABLE dbo.NewTable (Id int NOT NULL PRIMARY KEY, Note nvarchar(200) NULL);"
-            "IF OBJECT_ID('dbo.Wide') IS NULL CREATE TABLE dbo.Wide (Id int NOT NULL PRIMARY KEY, c01 nvarchar(30) NULL, c02 nvarchar(30) NULL, c03 nvarchar(30) NULL, c04 nvarchar(30) NULL, c05 nvarchar(30) NULL, c06 nvarchar(30) NULL, c07 nvarchar(30) NULL, c08 nvarchar(30) NULL, c09 nvarchar(30) NULL, c10 nvarchar(30) NULL, c11 nvarchar(30) NULL, c12 nvarchar(30) NULL, c13 nvarchar(30) NULL, c14 nvarchar(30) NULL, c15 nvarchar(30) NULL);",
+            "IF OBJECT_ID('dbo.Wide') IS NULL CREATE TABLE dbo.Wide (Id int NOT NULL PRIMARY KEY, c01 nvarchar(30) NULL, c02 nvarchar(30) NULL, c03 nvarchar(30) NULL, c04 nvarchar(30) NULL, c05 nvarchar(30) NULL, c06 nvarchar(30) NULL, c07 nvarchar(30) NULL, c08 nvarchar(30) NULL, c09 nvarchar(30) NULL, c10 nvarchar(30) NULL, c11 nvarchar(30) NULL, c12 nvarchar(30) NULL, c13 nvarchar(30) NULL, c14 nvarchar(30) NULL, c15 nvarchar(30) NULL);"
           ) -join ' '
           sqlcmd -S '(localdb)\MSSQLLocalDB' -d CompareB -b -Q $b
           if ($LASTEXITCODE -ne 0) { throw 'could not create the target schema' }
