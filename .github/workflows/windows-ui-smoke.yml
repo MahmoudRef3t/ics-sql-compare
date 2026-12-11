@@ -633,6 +633,17 @@ jobs:
               }
               return $set.Count
           }
+          function Screen-Count($rect) {
+              $w = $rect.Right - $rect.Left; $hh = $rect.Bottom - $rect.Top
+              if ($w -le 0 -or $hh -le 0) { return 0 }
+              $bmp = New-Object System.Drawing.Bitmap($w, $hh)
+              $g = [System.Drawing.Graphics]::FromImage($bmp)
+              try { $g.CopyFromScreen($rect.Left, $rect.Top, 0, 0, (New-Object System.Drawing.Size($w, $hh))) } catch { $g.Dispose(); $bmp.Dispose(); return 0 }
+              $g.Dispose()
+              $c = Count-Colors $bmp
+              $bmp.Dispose()
+              return $c
+          }
           function Paint-Count([IntPtr]$hwnd) {
               $r = New-Object 'W+RECT'
               if (-not [W]::GetWindowRect($hwnd, [ref]$r)) { return 0 }
@@ -674,10 +685,12 @@ jobs:
                   if ($splash -ne [IntPtr]::Zero -and -not $splashDone) {
                       if (-not [W]::IsWindowVisible($splash)) {
                           $splashClosedAt = $sw.ElapsedMilliseconds; $splashDone = $true
-                      } elseif ((Paint-Count $splash) -gt 2) {
-                          $splashPaintAt = $sw.ElapsedMilliseconds; $splashDone = $true
-                      } elseif ($splashAt -ge 0 -and ($sw.ElapsedMilliseconds - $splashAt) -gt 3000) {
-                          $splashDone = $true
+                      } else {
+                          $sr = New-Object 'W+RECT'
+                          if ([W]::GetWindowRect($splash, [ref]$sr)) {
+                              if ((Screen-Count $sr) -gt 2) { $splashPaintAt = $sw.ElapsedMilliseconds; $splashDone = $true }
+                          }
+                          if (-not $splashDone -and $splashAt -ge 0 -and ($sw.ElapsedMilliseconds - $splashAt) -gt 3000) { $splashDone = $true }
                       }
                   }
                   if ($m -eq [IntPtr]::Zero) {
@@ -687,7 +700,10 @@ jobs:
                       }
                   }
                   if ($m -ne [IntPtr]::Zero -and $mainPaintAt -lt 0) {
-                      if ((Paint-Count $m) -gt 20) { $mainPaintAt = $sw.ElapsedMilliseconds }
+                      $mr = New-Object 'W+RECT'
+                      if ([W]::GetWindowRect($m, [ref]$mr)) {
+                          if ((Screen-Count $mr) -gt 20) { $mainPaintAt = $sw.ElapsedMilliseconds }
+                      }
                   }
                   if ($mainPaintAt -ge 0 -and $respAt -lt 0) {
                       $sw2 = [System.Diagnostics.Stopwatch]::StartNew()
