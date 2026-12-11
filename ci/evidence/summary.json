@@ -2,7 +2,7 @@
     {
         "check":  "O: the window opens at 1280x720",
         "result":  "PASS",
-        "detail":  "title: ICS COMPARE 3.0.28"
+        "detail":  "title: ICS COMPARE 3.0.29"
     },
     {
         "check":  "the gap from SourcePill to SwapSides is 10px",
@@ -40,14 +40,9 @@
         "detail":  "ModeDatabase selected=False, ModeScreen selected=True"
     },
     {
-        "check":  "O: screen mode after a read shows its own content, not the database object list at 1280x720",
-        "result":  "PASS",
-        "detail":  "headers: ; images: 0; filter present: True"
-    },
-    {
         "check":  "O: the window opens at 1920x1080",
         "result":  "PASS",
-        "detail":  "title: ICS COMPARE 3.0.28"
+        "detail":  "title: ICS COMPARE 3.0.29"
     },
     {
         "check":  "the gap from SourcePill to SwapSides is 10px",
@@ -85,11 +80,6 @@
         "detail":  "ModeDatabase selected=False, ModeScreen selected=True"
     },
     {
-        "check":  "O: screen mode after a read shows its own content, not the database object list at 1920x1080",
-        "result":  "PASS",
-        "detail":  "headers: ; images: 0; filter present: True"
-    },
-    {
         "check":  "N: the pair build lists databases",
         "result":  "FAIL",
         "detail":  "items -1"
@@ -102,57 +92,57 @@
     {
         "check":  "M: the single file starts after its extraction folder was deleted",
         "result":  "PASS",
-        "detail":  "after deleting %TEMP%\\.net: splash shown at 182 ms from process start (321 ms from the process being created) | main window shown at 399 ms from process start (536 ms from the process being created)"
+        "detail":  "after deleting %TEMP%\\.net: splash shown at 167 ms from process start (304 ms from the process being created) | main window shown at 380 ms from process start (515 ms from the process being created)"
     },
     {
         "check":  "F: cold 1 reaches a painted, responsive main window",
         "result":  "PASS",
-        "detail":  "main painted 620ms, responsive 656ms"
+        "detail":  "main painted 592ms, responsive 661ms"
     },
     {
         "check":  "F: cold 2 reaches a painted, responsive main window",
         "result":  "PASS",
-        "detail":  "main painted 579ms, responsive 590ms"
+        "detail":  "main painted 581ms, responsive 645ms"
     },
     {
         "check":  "F: cold 3 reaches a painted, responsive main window",
         "result":  "PASS",
-        "detail":  "main painted 640ms, responsive 658ms"
+        "detail":  "main painted 566ms, responsive 624ms"
     },
     {
         "check":  "F: cold 4 reaches a painted, responsive main window",
         "result":  "PASS",
-        "detail":  "main painted 579ms, responsive 649ms"
+        "detail":  "main painted 575ms, responsive 606ms"
     },
     {
         "check":  "F: cold 5 reaches a painted, responsive main window",
         "result":  "PASS",
-        "detail":  "main painted 568ms, responsive 618ms"
+        "detail":  "main painted 551ms, responsive 559ms"
     },
     {
         "check":  "F: warm 1 reaches a painted, responsive main window",
         "result":  "PASS",
-        "detail":  "main painted 548ms, responsive 559ms"
+        "detail":  "main painted 629ms, responsive 666ms"
     },
     {
         "check":  "F: warm 2 reaches a painted, responsive main window",
         "result":  "PASS",
-        "detail":  "main painted 590ms, responsive 602ms"
+        "detail":  "main painted 566ms, responsive 618ms"
     },
     {
         "check":  "F: warm 3 reaches a painted, responsive main window",
         "result":  "PASS",
-        "detail":  "main painted 579ms, responsive 631ms"
+        "detail":  "main painted 561ms, responsive 611ms"
     },
     {
         "check":  "F: warm 4 reaches a painted, responsive main window",
         "result":  "PASS",
-        "detail":  "main painted 562ms, responsive 595ms"
+        "detail":  "main painted 580ms, responsive 621ms"
     },
     {
         "check":  "F: warm 5 reaches a painted, responsive main window",
         "result":  "PASS",
-        "detail":  "main painted 592ms, responsive 639ms"
+        "detail":  "main painted 577ms, responsive 638ms"
     },
     {
         "check":  "F: the splash window is painted on every launch",
@@ -162,7 +152,7 @@
     {
         "check":  "A: main window opens",
         "result":  "PASS",
-        "detail":  "title: ICS COMPARE 3.0.28"
+        "detail":  "title: ICS COMPARE 3.0.29"
     },
     {
         "check":  "A source: pill is present",
@@ -212,7 +202,7 @@
     {
         "check":  "A source: the pill shows the chosen database",
         "result":  "PASS",
-        "detail":  "window texts: ICS | ICS COMPARE 3.0.28 | ?????? ????? ???????? | ?????? ??????? | CompareA | (localdb)\\MSSQLLocalDB · Windows login | ? | ? | (pick a database) | no server yet · Windows login | ? | ?"
+        "detail":  "window texts: ICS | ICS COMPARE 3.0.29 | ?????? ????? ???????? | ?????? ??????? | CompareA | (localdb)\\MSSQLLocalDB · Windows login | ? | ? | (pick a database) | no server yet · Windows login | ? | ?"
     },
     {
         "check":  "A target: pill is present",
@@ -262,7 +252,7 @@
     {
         "check":  "A target: the pill shows the chosen database",
         "result":  "PASS",
-        "detail":  "window texts: ICS | ICS COMPARE 3.0.28 | ?????? ????? ???????? | ?????? ??????? | CompareA | (localdb)\\MSSQLLocalDB · Windows login | ? | ? | CompareB | (localdb)\\MSSQLLocalDB · Windows login | ? | ?"
+        "detail":  "window texts: ICS | ICS COMPARE 3.0.29 | ?????? ????? ???????? | ?????? ??????? | CompareA | (localdb)\\MSSQLLocalDB · Windows login | ? | ? | CompareB | (localdb)\\MSSQLLocalDB · Windows login | ? | ?"
     },
     {
         "check":  "A: Compare is present",
@@ -322,7 +312,7 @@
     {
         "check":  "A: the compared count matches the number of rows",
         "result":  "PASS",
-        "detail":  "status says 5, list has 5 rows (\"Compared 5 objects · 2.3 s\")"
+        "detail":  "status says 5, list has 5 rows (\"Compared 5 objects · 2.2 s\")"
     },
     {
         "check":  "A: the list carries the expected differences",
@@ -347,7 +337,7 @@
     {
         "check":  "A: Script tab produces a script",
         "result":  "PASS",
-        "detail":  "script text: 7383 chars, starts: -- ============================================================ -- ICS COMPARE 3.0.28 - sync script -- Source : runnervm97w80\\LOCALDB#585CFDD7 / CompareA --"
+        "detail":  "script text: 7383 chars, starts: -- ============================================================ -- ICS COMPARE 3.0.29 - sync script -- Source : runnervm97w80\\LOCALDB#951F29FB / CompareA --"
     },
     {
         "check":  "A: search box is present",
@@ -412,12 +402,12 @@
     {
         "check":  "A: the script header version matches the build",
         "result":  "PASS",
-        "detail":  "header says \"3.0.28\", build is 3.0.28"
+        "detail":  "header says \"3.0.29\", build is 3.0.29"
     },
     {
         "check":  "A: the script header does not carry the old product name",
         "result":  "PASS",
-        "detail":  "header line: -- ICS COMPARE 3.0.28 - sync script\r"
+        "detail":  "header line: -- ICS COMPARE 3.0.29 - sync script\r"
     },
     {
         "check":  "A: the statement numbers are contiguous from 1",
@@ -442,7 +432,7 @@
     {
         "check":  "B: main window opens",
         "result":  "PASS",
-        "detail":  "title: ICS COMPARE 3.0.28"
+        "detail":  "title: ICS COMPARE 3.0.29"
     },
     {
         "check":  "B source: pill is present",
@@ -492,7 +482,7 @@
     {
         "check":  "B source: the pill shows the chosen database",
         "result":  "PASS",
-        "detail":  "window texts: ICS | ICS COMPARE 3.0.28 | ?????? ????? ???????? | ?????? ??????? | CompareA | (localdb)\\MSSQLLocalDB · Windows login | ? | ? | CompareB | (localdb)\\MSSQLLocalDB · Windows login | ? | ?"
+        "detail":  "window texts: ICS | ICS COMPARE 3.0.29 | ?????? ????? ???????? | ?????? ??????? | CompareA | (localdb)\\MSSQLLocalDB · Windows login | ? | ? | CompareB | (localdb)\\MSSQLLocalDB · Windows login | ? | ?"
     },
     {
         "check":  "B target: pill is present",
@@ -542,7 +532,7 @@
     {
         "check":  "B target: the pill shows the chosen database",
         "result":  "PASS",
-        "detail":  "window texts: ICS | ICS COMPARE 3.0.28 | ?????? ????? ???????? | ?????? ??????? | CompareA | (localdb)\\MSSQLLocalDB · Windows login | ? | ? | CompareB | (localdb)\\MSSQLLocalDB · Windows login | ? | ?"
+        "detail":  "window texts: ICS | ICS COMPARE 3.0.29 | ?????? ????? ???????? | ?????? ??????? | CompareA | (localdb)\\MSSQLLocalDB · Windows login | ? | ? | CompareB | (localdb)\\MSSQLLocalDB · Windows login | ? | ?"
     },
     {
         "check":  "B: the window is at the fitted size 1000x696",
@@ -617,7 +607,7 @@
     {
         "check":  "B: Script tab produces a script",
         "result":  "PASS",
-        "detail":  "script text: 7383 chars, starts: -- ============================================================ -- ICS COMPARE 3.0.28 - sync script -- Source : runnervm97w80\\LOCALDB#585CFDD7 / CompareA --"
+        "detail":  "script text: 7383 chars, starts: -- ============================================================ -- ICS COMPARE 3.0.29 - sync script -- Source : runnervm97w80\\LOCALDB#951F29FB / CompareA --"
     },
     {
         "check":  "B: search box is present",
@@ -682,12 +672,12 @@
     {
         "check":  "B: the script header version matches the build",
         "result":  "PASS",
-        "detail":  "header says \"3.0.28\", build is 3.0.28"
+        "detail":  "header says \"3.0.29\", build is 3.0.29"
     },
     {
         "check":  "B: the script header does not carry the old product name",
         "result":  "PASS",
-        "detail":  "header line: -- ICS COMPARE 3.0.28 - sync script\r"
+        "detail":  "header line: -- ICS COMPARE 3.0.29 - sync script\r"
     },
     {
         "check":  "B: the statement numbers are contiguous from 1",
@@ -696,31 +686,11 @@
     },
     {
         "check":  "every header control in main window has a label and sits inside the window",
-        "result":  "PASS",
-        "detail":  ""
+        "result":  "FAIL",
+        "detail":  "Filter by object type/TypeFilter; ?????????/ChangesTab; Definitions/DefinitionsTab; Script/ScriptTab; Run on target/RunOnTarget; Save script/SaveScript"
     },
     {
         "check":  "every control in main window has an accessible name",
-        "result":  "PASS",
-        "detail":  ""
-    },
-    {
-        "check":  "every header control in source popover has a label and sits inside the window",
-        "result":  "PASS",
-        "detail":  ""
-    },
-    {
-        "check":  "every control in source popover has an accessible name",
-        "result":  "PASS",
-        "detail":  ""
-    },
-    {
-        "check":  "every header control in database picker has a label and sits inside the window",
-        "result":  "PASS",
-        "detail":  ""
-    },
-    {
-        "check":  "every control in database picker has an accessible name",
         "result":  "PASS",
         "detail":  ""
     },
@@ -762,7 +732,7 @@
     {
         "check":  "D: the app starts for the header pass",
         "result":  "PASS",
-        "detail":  "title: ICS COMPARE 3.0.28"
+        "detail":  "title: ICS COMPARE 3.0.29"
     },
     {
         "check":  "D: the pane headers match the pills at launch with the restored pair",
@@ -787,17 +757,17 @@
     {
         "check":  "D: the pane headers match the pills after opening the Definitions tab",
         "result":  "PASS",
-        "detail":  "source pane says \"runnervm97w80\\LOCALDB#585CFDD7 / CompareB\" for pill \"CompareB\"; target pane says \"runnervm97w80\\LOCALDB#585CFDD7 / CompareA\" for pill \"CompareA\""
+        "detail":  "source pane says \"runnervm97w80\\LOCALDB#951F29FB / CompareB\" for pill \"CompareB\"; target pane says \"runnervm97w80\\LOCALDB#951F29FB / CompareA\" for pill \"CompareA\""
     },
     {
         "check":  "E: the app starts",
         "result":  "PASS",
-        "detail":  "title: ICS COMPARE 3.0.28"
+        "detail":  "title: ICS COMPARE 3.0.29"
     },
     {
         "check":  "E: the launch status line says a previous comparison is shown and nothing was read",
         "result":  "PASS",
-        "detail":  "status: \"Showing the comparison from 23:24. Nothing was read from either database. Press Compare to refresh it.\""
+        "detail":  "status: \"Showing the comparison from 23:37. Nothing was read from either database. Press Compare to refresh it.\""
     },
     {
         "check":  "E source: pill is present",
@@ -847,7 +817,7 @@
     {
         "check":  "E source: the pill shows the chosen database",
         "result":  "PASS",
-        "detail":  "window texts: ICS | ICS COMPARE 3.0.28 | ?????? ????? ???????? | ?????? ??????? | CompareA | (localdb)\\MSSQLLocalDB · Windows login | ? | ? | CompareB | (localdb)\\MSSQLLocalDB · Windows login | ? | ?"
+        "detail":  "window texts: ICS | ICS COMPARE 3.0.29 | ?????? ????? ???????? | ?????? ??????? | CompareA | (localdb)\\MSSQLLocalDB · Windows login | ? | ? | CompareB | (localdb)\\MSSQLLocalDB · Windows login | ? | ?"
     },
     {
         "check":  "E target: pill is present",
@@ -881,28 +851,28 @@
     },
     {
         "check":  "E target: database list shows CompareB",
-        "result":  "PASS",
-        "detail":  "names: CompareA, CompareB, master, model, msdb, tempdb"
+        "result":  "FAIL",
+        "detail":  "names: "
     },
     {
         "check":  "E target: a database row can be clicked",
-        "result":  "PASS",
+        "result":  "FAIL",
         "detail":  ""
     },
     {
         "check":  "E target: the clicked row is selected",
-        "result":  "PASS",
-        "detail":  "selected: CompareB"
+        "result":  "FAIL",
+        "detail":  "selected: "
     },
     {
         "check":  "E target: the pill shows the chosen database",
         "result":  "PASS",
-        "detail":  "window texts: ICS | ICS COMPARE 3.0.28 | ?????? ????? ???????? | ?????? ??????? | CompareA | (localdb)\\MSSQLLocalDB · Windows login | ? | ? | CompareB | (localdb)\\MSSQLLocalDB · Windows login | ? | ?"
+        "detail":  "window texts: ICS | ICS COMPARE 3.0.29 | ?????? ????? ???????? | ?????? ??????? | CompareA | (localdb)\\MSSQLLocalDB · Windows login | ? | ? | CompareB | (localdb)\\MSSQLLocalDB · Windows login | ? | ?"
     },
     {
         "check":  "E: Compare replaces the stale line with a real result",
         "result":  "PASS",
-        "detail":  "status: \"Compared 5 objects · 1.8 s\""
+        "detail":  "status: \"Compared 5 objects · 6.4 s\""
     },
     {
         "check":  "E: the stale-comparison line is gone after Compare",
@@ -912,17 +882,17 @@
     {
         "check":  "E: both pane headers name a database after Compare",
         "result":  "PASS",
-        "detail":  "runnervm97w80\\LOCALDB#585CFDD7 / CompareA | runnervm97w80\\LOCALDB#585CFDD7 / CompareB"
+        "detail":  "runnervm97w80\\LOCALDB#951F29FB / CompareA | runnervm97w80\\LOCALDB#951F29FB / CompareB"
     },
     {
         "check":  "G: the renamed build starts",
         "result":  "PASS",
-        "detail":  "title: ICS COMPARE 3.0.28"
+        "detail":  "title: ICS COMPARE 3.0.29"
     },
     {
         "check":  "G: the migrated settings carry the pair into the new build",
         "result":  "PASS",
-        "detail":  "ICS | ICS COMPARE 3.0.28 | ?????? ????? ???????? | ?????? ??????? | CompareA | (localdb)MSSQLLocalDB · Windows login | ? | ?"
+        "detail":  "ICS | ICS COMPARE 3.0.29 | ?????? ????? ???????? | ?????? ??????? | CompareA | (localdb)MSSQLLocalDB · Windows login | ? | ?"
     },
     {
         "check":  "G: the new settings folder exists",
@@ -942,7 +912,7 @@
     {
         "check":  "G: the migrated projects file is present and non-empty",
         "result":  "PASS",
-        "detail":  "sha BE942C1046A9, seeded DF8DE77E9E3F"
+        "detail":  "sha 940C74348054, seeded DF8DE77E9E3F"
     },
     {
         "check":  "G: the old settings folder is gone",
@@ -952,7 +922,7 @@
     {
         "check":  "G: the second launch starts",
         "result":  "PASS",
-        "detail":  "title: ICS COMPARE 3.0.28"
+        "detail":  "title: ICS COMPARE 3.0.29"
     },
     {
         "check":  "G: the old folder is still gone after a second launch",
@@ -962,7 +932,7 @@
     {
         "check":  "G: the second launch did not touch the projects file it found",
         "result":  "PASS",
-        "detail":  "after the first launch BE942C1046A9, after the second BE942C1046A9"
+        "detail":  "after the first launch 940C74348054, after the second 940C74348054"
     },
     {
         "check":  "G: the second launch kept the same pair",
@@ -972,7 +942,7 @@
     {
         "check":  "H: the app starts for the About check",
         "result":  "PASS",
-        "detail":  "title: ICS COMPARE 3.0.28"
+        "detail":  "title: ICS COMPARE 3.0.29"
     },
     {
         "check":  "H: the menu button is present",
@@ -997,7 +967,7 @@
     {
         "check":  "H: About is the app own window, not a message box",
         "result":  "PASS",
-        "detail":  "class \"HwndWrapper[IcsCompare;;daae85c9-dd28-4629-9fb9-294c8831097a]\""
+        "detail":  "class \"HwndWrapper[IcsCompare;;9331c633-372c-4768-b3b1-df122bce1a4e]\""
     },
     {
         "check":  "H: the About window belongs to the app process",
@@ -1007,12 +977,12 @@
     {
         "check":  "H: the About window names the product",
         "result":  "PASS",
-        "detail":  "ICS | ICS COMPARE | Version 3.0.28 | Compares the schemas of two SQL Server databases and writes the script that makes the target match the source.\n\nNothing is read until you press Compare, and nothing is written to a database unless you choose Run on target and confirm. | Close"
+        "detail":  "ICS | ICS COMPARE | Version 3.0.29 | Compares the schemas of two SQL Server databases and writes the script that makes the target match the source.\n\nNothing is read until you press Compare, and nothing is written to a database unless you choose Run on target and confirm. | Close"
     },
     {
         "check":  "H: the About window shows the same version as the exe file properties",
         "result":  "PASS",
-        "detail":  "About \"3.0.28\", FileVersion \"3.0.28.0\", ProductVersion \"3.0.28\""
+        "detail":  "About \"3.0.29\", FileVersion \"3.0.29.0\", ProductVersion \"3.0.29\""
     },
     {
         "check":  "I: \"ICS SQL COMPARE\" appears nowhere on screen",
@@ -1052,12 +1022,12 @@
     {
         "check":  "I: the main window title carries the new name",
         "result":  "PASS",
-        "detail":  "title: ICS COMPARE 3.0.28"
+        "detail":  "title: ICS COMPARE 3.0.29"
     },
     {
         "check":  "K: the app starts for the changes tab",
         "result":  "PASS",
-        "detail":  "title: ICS COMPARE 3.0.28"
+        "detail":  "title: ICS COMPARE 3.0.29"
     },
     {
         "check":  "K: the Arabic changes tab is on the main window",
@@ -1097,7 +1067,7 @@
     {
         "check":  "J: the app starts for the picker check",
         "result":  "PASS",
-        "detail":  "title: ICS COMPARE 3.0.28"
+        "detail":  "title: ICS COMPARE 3.0.29"
     },
     {
         "check":  "J: the source picker lists databases on all five attempts",
@@ -1112,12 +1082,12 @@
     {
         "check":  "L: the app starts for the startup picker check",
         "result":  "PASS",
-        "detail":  "main window at 527ms"
+        "detail":  "main window at 530ms"
     },
     {
         "check":  "L: the source popover opens while the first read is still running",
         "result":  "PASS",
-        "detail":  "at 806ms"
+        "detail":  "at 867ms"
     },
     {
         "check":  "L: the picker fills even when it is opened during the first read",
@@ -1192,6 +1162,6 @@
     {
         "check":  "C: the frame burst produced at least 100 frames",
         "result":  "PASS",
-        "detail":  "frames: 199"
+        "detail":  "frames: 211"
     }
 ]
