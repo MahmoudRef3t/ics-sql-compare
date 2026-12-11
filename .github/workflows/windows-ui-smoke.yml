@@ -1,6 +1,6 @@
 # Runs the published v3.0.1 build on a real Windows runner and drives its window with UI Automation.
-# Downloads the release asset, checks its sha256, launches the exe, and records every window it creates
-# with a full UI Automation tree and screenshots. Nothing is published; this workflow only downloads and runs.
+# Downloads the release asset, checks its sha256, creates a local SQL Server database, launches the exe,
+# opens both connection popovers and reads the database list. Nothing is published.
 name: windows-ui-smoke
 
 on:
@@ -21,17 +21,13 @@ jobs:
         shell: powershell
         run: |
           Write-Host ('OS: ' + [System.Environment]::OSVersion.VersionString)
-          Write-Host (Get-CimInstance Win32_OperatingSystem | Select-Object Caption, Version | Format-List | Out-String)
           Add-Type -AssemblyName System.Windows.Forms
           $b = [System.Windows.Forms.Screen]::PrimaryScreen.Bounds
           Write-Host ('Primary screen: ' + $b.Width + 'x' + $b.Height)
           Write-Host ('UserInteractive: ' + [Environment]::UserInteractive)
           Write-Host ('Session id: ' + (Get-Process -Id $PID).SessionId)
           Write-Host ('net48 release: ' + (Get-ItemProperty 'HKLM:\SOFTWARE\Microsoft\NET Framework Setup\NDP\v4\Full' -ErrorAction SilentlyContinue).Version)
-          $l = Get-Command sqllocaldb -ErrorAction SilentlyContinue
-          if ($l) { Write-Host ('sqllocaldb: ' + $l.Source); sqllocaldb info } else { Write-Host 'sqllocaldb: not installed' }
-          $s = Get-Command sqlcmd -ErrorAction SilentlyContinue
-          if ($s) { Write-Host ('sqlcmd: ' + $s.Source) } else { Write-Host 'sqlcmd: not installed' }
+          sqllocaldb info
 
       - name: Download the published v3.0.1 exe
         shell: powershell
@@ -41,19 +37,32 @@ jobs:
           New-Item -ItemType Directory -Force -Path assets, app | Out-Null
           gh release download v3.0.1 --repo MahmoudRef3t/ics-sql-compare --pattern 'ics-sql-compare-3.0.1-exe.zip' --dir assets
           $zip = 'assets/ics-sql-compare-3.0.1-exe.zip'
-          Get-Item $zip | Format-List Name, Length
           $hash = (Get-FileHash -LiteralPath $zip -Algorithm SHA256).Hash
           Write-Host ('sha256: ' + $hash)
           if ($hash -ne '23EBEB314BE62F6AAE77792238C6E925681AEA266DB6BE5EFD993FF7AC670D1F') { throw 'asset sha256 does not match the published one' }
           Expand-Archive -LiteralPath $zip -DestinationPath app -Force
           Get-ChildItem app | Select-Object Name, Length | Format-Table -AutoSize
 
-      - name: Launch the window and drive it with UI Automation
+      - name: Create a local database for the app to list
         shell: powershell
         run: |
-          # Runs the shipped v3.0.1 build on a real Windows runner and drives its window with UI Automation.
-          # Evidence: every top-level window the process creates, the full UI Automation tree of each one,
-          # PNG screenshots (also printed as base64 in the log so they can be pulled out), and a check summary.
+          sqllocaldb start MSSQLLocalDB
+          if ($LASTEXITCODE -ne 0) { throw 'LocalDB did not start' }
+          sqlcmd -S '(localdb)\MSSQLLocalDB' -b -Q "IF DB_ID('UISmokeDb') IS NULL CREATE DATABASE UISmokeDb;"
+          if ($LASTEXITCODE -ne 0) { throw 'could not create the database' }
+          Write-Host 'databases on the instance:'
+          sqlcmd -S '(localdb)\MSSQLLocalDB' -h -1 -W -Q "SET NOCOUNT ON; SELECT name FROM sys.databases ORDER BY name;"
+
+      - name: Launch the window and drive it with UI Automation
+        shell: powershell
+        env:
+          UISMOKE_SERVER: '(localdb)\MSSQLLocalDB'
+          UISMOKE_DB: 'UISmokeDb'
+        run: |
+          # Runs the published v3.0.1 build on a real Windows runner and drives its window with UI Automation.
+          # Checks: the window opens, the source and target pills open their popover, each popover carries a
+          # database list, and the source list loads a real database from a local SQL Server (LocalDB).
+          # Evidence: UI Automation trees, PNG screenshots (also inlined as base64), and a check summary.
           $ErrorActionPreference = 'Stop'
 
           $art = Join-Path $PWD 'artifacts'
@@ -86,10 +95,6 @@ jobs:
               [void]$checks.Add([pscustomobject]@{ check = $name; result = $r; detail = $detail })
               Log ('CHECK {0}: {1} - {2}' -f $r, $name, $detail)
           }
-          function Note([string]$name, [string]$detail) {
-              [void]$checks.Add([pscustomobject]@{ check = $name; result = 'INFO'; detail = $detail })
-              Log ('INFO {0}: {1}' -f $name, $detail)
-          }
 
           Add-Type -AssemblyName UIAutomationClient
           Add-Type -AssemblyName UIAutomationTypes
@@ -113,6 +118,7 @@ jobs:
           '  [DllImport("user32.dll")] public static extern bool SetProcessDPIAware();'
           '  [DllImport("user32.dll")] public static extern bool SetCursorPos(int x, int y);'
           '  [DllImport("user32.dll")] public static extern void mouse_event(uint f, uint x, uint y, uint d, IntPtr e);'
+          '  [DllImport("user32.dll")] public static extern bool SetForegroundWindow(IntPtr h);'
           '  [StructLayout(LayoutKind.Sequential)] public struct RECT { public int Left; public int Top; public int Right; public int Bottom; }'
           '  public static List<IntPtr> ForPid(uint pid) {'
           '    var list = new List<IntPtr>();'
@@ -134,7 +140,7 @@ jobs:
 
           [void][W]::SetProcessDPIAware()
           $screen = [System.Windows.Forms.Screen]::PrimaryScreen.Bounds
-          Log ('screen {0}x{1}; interactive={2}; session={3}; ps={4}' -f $screen.Width, $screen.Height, [Environment]::UserInteractive, (Get-Process -Id $PID).SessionId, $PSVersionTable.PSVersion)
+          Log ('screen {0}x{1}; interactive={2}; session={3}' -f $screen.Width, $screen.Height, [Environment]::UserInteractive, (Get-Process -Id $PID).SessionId)
 
           function Shot([IntPtr]$hwnd, [string]$file) {
               $r = New-Object 'W+RECT'
@@ -159,21 +165,57 @@ jobs:
               Emit-Base64 $path
           }
 
-          function Dump-Tree([IntPtr]$hwnd, [string]$label) {
+          function Get-Tree([IntPtr]$hwnd) {
               $e = $null
-              try { $e = [System.Windows.Automation.AutomationElement]::FromHandle($hwnd) } catch { Log ('FromHandle failed for ' + $label + ': ' + $_.Exception.Message); return }
-              if (-not $e) { return }
-              $all = $e.FindAll([System.Windows.Automation.TreeScope]::Descendants, [System.Windows.Automation.Condition]::TrueCondition)
-              Log ('--- uia tree: ' + $label + ' (' + $all.Count + ' elements) ---')
+              try { $e = [System.Windows.Automation.AutomationElement]::FromHandle($hwnd) } catch { return $null }
+              if (-not $e) { return $null }
+              return $e.FindAll([System.Windows.Automation.TreeScope]::Descendants, [System.Windows.Automation.Condition]::TrueCondition)
+          }
+
+          function Dump-Tree([IntPtr]$hwnd, [string]$label) {
+              $all = Get-Tree $hwnd
+              if (-not $all) { Log ('tree unavailable: ' + $label); return }
+              Log ('--- tree: ' + $label + ' (' + $all.Count + ' elements) ---')
               $i = 0
               foreach ($el in $all) {
-                  if ($i -ge 250) { Log '  ... truncated at 250'; break }
+                  if ($i -ge 120) { Log '  ... truncated'; break }
                   try {
                       $c = $el.Current
                       Log ('  ' + $c.ControlType.ProgrammaticName + ' | id="' + $c.AutomationId + '" | name="' + $c.Name + '" | class="' + $c.ClassName + '"')
                   } catch { }
                   $i++
               }
+          }
+
+          function Find-Id([IntPtr]$hwnd, [string]$id) {
+              $e = $null
+              try { $e = [System.Windows.Automation.AutomationElement]::FromHandle($hwnd) } catch { return $null }
+              if (-not $e) { return $null }
+              $cond = [System.Windows.Automation.PropertyCondition]::new([System.Windows.Automation.AutomationElement]::AutomationIdProperty, $id)
+              return $e.FindFirst([System.Windows.Automation.TreeScope]::Descendants, $cond)
+          }
+
+          function Find-Type([IntPtr]$hwnd, $controlType) {
+              $e = $null
+              try { $e = [System.Windows.Automation.AutomationElement]::FromHandle($hwnd) } catch { return $null }
+              if (-not $e) { return $null }
+              $cond = [System.Windows.Automation.PropertyCondition]::new([System.Windows.Automation.AutomationElement]::ControlTypeProperty, $controlType)
+              return $e.FindAll([System.Windows.Automation.TreeScope]::Descendants, $cond)
+          }
+
+          function New-Window([object[]]$before) {
+              foreach ($h in [W]::ForPid($procId)) {
+                  if (-not [W]::IsWindowVisible($h)) { continue }
+                  if ($before -contains $h) { continue }
+                  return $h
+              }
+              return [IntPtr]::Zero
+          }
+
+          function Invoke-Element($el) {
+              try { $el.GetCurrentPattern([System.Windows.Automation.InvokePattern]::Pattern).Invoke(); return $true } catch { }
+              try { $el.GetCurrentPattern([System.Windows.Automation.TogglePattern]::Pattern).Toggle(); return $true } catch { }
+              return $false
           }
 
           $exePath = (Resolve-Path 'app/IcsSqlCompare.exe').Path
@@ -197,45 +239,105 @@ jobs:
           }
 
           if ($main -eq [IntPtr]::Zero) {
-              Check 'a visible window opens' $false 'no visible top-level window with a title within 120s'
+              Check 'the window opens' $false 'no visible titled window within 120s'
               try {
                   Get-WinEvent -FilterHashtable @{ LogName = 'Application'; StartTime = (Get-Date).AddMinutes(-5) } -ErrorAction Stop |
                       Where-Object { $_.ProviderName -eq '.NET Runtime' -or $_.ProviderName -eq 'Application Error' } |
                       Select-Object -First 5 |
                       ForEach-Object { '=== ' + $_.ProviderName + ' ' + $_.TimeCreated + [Environment]::NewLine + $_.Message } |
                       Set-Content -LiteralPath (Join-Path $art 'crash-events.txt')
-                  Log 'crash events written'
-              } catch { Log ('event log read failed: ' + $_.Exception.Message) }
-              if (-not $proc.HasExited) { Stop-Process -Id $procId -Force -ErrorAction SilentlyContinue }
+              } catch { }
               $checks | Format-List | Out-String -Width 240 | Set-Content -LiteralPath (Join-Path $art 'summary.txt')
               exit 1
           }
 
-          $title = [W]::Title($main)
-          Check 'a visible window opens' $true ('title: ' + $title)
+          Check 'the window opens' $true ('title: ' + [W]::Title($main))
           Start-Sleep -Seconds 4
+          Dump-Tree $main 'main window'
+          Shot $main '01-main-window.png'
 
-          $n = 0
-          foreach ($h in [W]::ForPid($procId)) {
-              if (-not [W]::IsWindowVisible($h)) { continue }
-              $n++
-              Log ('window ' + $n + ': hwnd=' + $h + ' class="' + [W]::Cls($h) + '" title="' + [W]::Title($h) + '"')
-              Dump-Tree $h ('window ' + $n)
-          }
-          Shot $main '01-first-window.png'
+          function Open-Pill([string]$id, [string]$label, [string]$shotName) {
+              $pill = Find-Id $main $id
+              if (-not $pill) {
+                  Check ($label + ' pill is in the window') $false ('no element with AutomationId ' + $id)
+                  return $null
+              }
+              Check ($label + ' pill is in the window') $true ('AutomationId ' + $id)
+              $before = @([W]::ForPid($procId) | Where-Object { [W]::IsWindowVisible($_) })
+              $invoked = Invoke-Element $pill
+              Check ($label + ' pill can be clicked') $invoked ''
 
-          $root = [System.Windows.Automation.AutomationElement]::FromHandle($main)
-          $ids = @('SourceDatabasePicker', 'TargetDatabasePicker')
-          foreach ($id in $ids) {
-              $cond = [System.Windows.Automation.PropertyCondition]::new([System.Windows.Automation.AutomationElement]::AutomationIdProperty, $id)
-              $el = $root.FindFirst([System.Windows.Automation.TreeScope]::Descendants, $cond)
-              Note ('picker ' + $id + ' found') ([string]($null -ne $el))
+              $popup = [IntPtr]::Zero
+              $deadline = (Get-Date).AddSeconds(20)
+              while ((Get-Date) -lt $deadline) {
+                  $popup = New-Window $before
+                  if ($popup -ne [IntPtr]::Zero) { break }
+                  Start-Sleep -Milliseconds 400
+              }
+              if ($popup -eq [IntPtr]::Zero) {
+                  Check ($label + ' popover opens') $false ('no new window appeared; windows before=' + $before.Count + ' now=' + @([W]::ForPid($procId) | Where-Object { [W]::IsWindowVisible($_) }).Count)
+                  return $null
+              }
+              Start-Sleep -Milliseconds 900
+              Check ($label + ' popover opens') $true ('new window hwnd=' + $popup + ' class="' + [W]::Cls($popup) + '"')
+              Dump-Tree $popup ($label + ' popover')
+              Shot $popup ($shotName + '-popover.png')
+              $lists = Find-Type $popup ([System.Windows.Automation.ControlType]::List)
+              Check ($label + ' popover has a database list') ($null -ne $lists -and $lists.Count -gt 0) ('lists found: ' + $(if ($lists) { $lists.Count } else { 0 }))
+              return @{ popup = $popup; pill = $pill }
           }
+
+          function Close-Popup($popup, $pill) {
+              try { Invoke-Element $pill | Out-Null } catch { }
+              Start-Sleep -Milliseconds 700
+              if ($popup -ne [IntPtr]::Zero -and [W]::IsWindowVisible($popup)) {
+                  $r = New-Object 'W+RECT'
+                  [void][W]::GetWindowRect($main, [ref]$r)
+                  [W]::Click(($r.Left + 30), ($r.Top + [int](($r.Bottom - $r.Top) * 0.94)))
+                  Start-Sleep -Milliseconds 700
+              }
+          }
+
+          $source = Open-Pill 'SourcePill' 'source' '02-source'
+
+          if ($source) {
+              $edits = Find-Type $source.popup ([System.Windows.Automation.ControlType]::Edit)
+              Log ('source popover edit fields: ' + $(if ($edits) { $edits.Count } else { 0 }))
+              if ($edits -and $edits.Count -gt 0) {
+                  $first = $edits[0]
+                  Log ('first edit: id="' + $first.Current.AutomationId + '" name="' + $first.Current.Name + '"')
+                  try {
+                      $first.GetCurrentPattern([System.Windows.Automation.ValuePattern]::Pattern).SetValue($env:UISMOKE_SERVER)
+                      Log ('typed server into first edit: ' + $env:UISMOKE_SERVER)
+                  } catch { Log ('typing failed: ' + $_.Exception.Message) }
+              }
+              Close-Popup $source.popup $source.pill
+              Log 'reopening the source popover so it reads the databases of the typed server'
+              $source = Open-Pill 'SourcePill' 'source (after server)' '03-source-with-server'
+              if ($source) {
+                  $names = New-Object System.Collections.ArrayList
+                  $items = Find-Type $source.popup ([System.Windows.Automation.ControlType]::ListItem)
+                  if ($items) { foreach ($it in $items) { [void]$names.Add($it.Current.Name) } }
+                  Log ('database list items: ' + ($names -join ', '))
+                  Check 'the database list loads a real database from the server' ($names -contains $env:UISMOKE_DB) ('expected "' + $env:UISMOKE_DB + '", list shows: ' + ($names -join ', '))
+                  Dump-Tree $source.popup 'source popover after load'
+                  Shot $source.popup '04-source-popover-loaded.png'
+                  Close-Popup $source.popup $source.pill
+              }
+          }
+
+          $target = Open-Pill 'TargetPill' 'target' '05-target'
+          if ($target) { Close-Popup $target.popup $target.pill }
+
+          Shot $main '06-main-window-after.png'
 
           $checks | Format-Table -AutoSize | Out-String -Width 240 | Set-Content -LiteralPath (Join-Path $art 'summary.txt')
           $checks | ConvertTo-Json -Depth 4 | Set-Content -LiteralPath (Join-Path $art 'summary.json')
           if (-not $proc.HasExited) { Stop-Process -Id $procId -Force -ErrorAction SilentlyContinue }
-          Log 'DISCOVERY RUN COMPLETE'
+
+          $fails = @($checks | Where-Object { $_.result -eq 'FAIL' })
+          if ($fails.Count -gt 0) { Log ('RESULT: FAILED, ' + $fails.Count + ' check(s)'); exit 1 }
+          Log 'RESULT: PASSED'
 
       - name: Upload evidence
         if: always()
