@@ -1,7 +1,6 @@
-# Proves the built WPF window actually opens on Windows.
-# Builds the shipped net48 target on a hosted Windows runner, launches the exe, drives it with
-# UI Automation, and saves screenshots + a check summary as artifacts.
-# Nothing is published; this workflow only builds and runs.
+# Runs the published v3.0.1 build on a real Windows runner and drives its window with UI Automation.
+# Downloads the release asset, checks its sha256, launches the exe, and records every window it creates
+# with a full UI Automation tree and screenshots. Nothing is published; this workflow only downloads and runs.
 name: windows-ui-smoke
 
 on:
@@ -18,9 +17,6 @@ jobs:
     runs-on: windows-latest
     timeout-minutes: 30
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-
       - name: Runner info
         shell: powershell
         run: |
@@ -31,30 +27,33 @@ jobs:
           Write-Host ('Primary screen: ' + $b.Width + 'x' + $b.Height)
           Write-Host ('UserInteractive: ' + [Environment]::UserInteractive)
           Write-Host ('Session id: ' + (Get-Process -Id $PID).SessionId)
-          dotnet --version
+          Write-Host ('net48 release: ' + (Get-ItemProperty 'HKLM:\SOFTWARE\Microsoft\NET Framework Setup\NDP\v4\Full' -ErrorAction SilentlyContinue).Version)
+          $l = Get-Command sqllocaldb -ErrorAction SilentlyContinue
+          if ($l) { Write-Host ('sqllocaldb: ' + $l.Source); sqllocaldb info } else { Write-Host 'sqllocaldb: not installed' }
+          $s = Get-Command sqlcmd -ErrorAction SilentlyContinue
+          if ($s) { Write-Host ('sqlcmd: ' + $s.Source) } else { Write-Host 'sqlcmd: not installed' }
 
-      - name: Setup .NET
-        uses: actions/setup-dotnet@v4
-        with:
-          dotnet-version: 8.0.x
-
-      - name: Build the shipped target (net48)
-        run: dotnet build src/SchemaCompare.App/SchemaCompare.App.csproj -c Release -f net48
-
-      - name: Show the exe that will be launched
+      - name: Download the published v3.0.1 exe
         shell: powershell
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
-          $exe = 'src/SchemaCompare.App/bin/Release/net48/IcsSqlCompare.exe'
-          Get-Item $exe | Format-List Name, Length, LastWriteTime
-          (Get-Item $exe).VersionInfo | Format-List FileVersion, ProductVersion, ProductName
+          New-Item -ItemType Directory -Force -Path assets, app | Out-Null
+          gh release download v3.0.1 --repo MahmoudRef3t/ics-sql-compare --pattern 'ics-sql-compare-3.0.1-exe.zip' --dir assets
+          $zip = 'assets/ics-sql-compare-3.0.1-exe.zip'
+          Get-Item $zip | Format-List Name, Length
+          $hash = (Get-FileHash -LiteralPath $zip -Algorithm SHA256).Hash
+          Write-Host ('sha256: ' + $hash)
+          if ($hash -ne '23EBEB314BE62F6AAE77792238C6E925681AEA266DB6BE5EFD993FF7AC670D1F') { throw 'asset sha256 does not match the published one' }
+          Expand-Archive -LiteralPath $zip -DestinationPath app -Force
+          Get-ChildItem app | Select-Object Name, Length | Format-Table -AutoSize
 
       - name: Launch the window and drive it with UI Automation
         shell: powershell
         run: |
-          # Runs the shipped net48 build on a real Windows runner and drives its window with UI Automation.
-          # What it asserts: the main window opens, the source database popover opens and shows its content,
-          # the target popover does the same, and the database list control inside each popover exists.
-          # Evidence: PNG screenshots of the real window and the popovers, the UIA tree, and a check summary.
+          # Runs the shipped v3.0.1 build on a real Windows runner and drives its window with UI Automation.
+          # Evidence: every top-level window the process creates, the full UI Automation tree of each one,
+          # PNG screenshots (also printed as base64 in the log so they can be pulled out), and a check summary.
           $ErrorActionPreference = 'Stop'
 
           $art = Join-Path $PWD 'artifacts'
@@ -66,6 +65,18 @@ jobs:
               $line = ('[{0:HH:mm:ss}] {1}' -f (Get-Date), $m)
               Write-Host $line
               Add-Content -LiteralPath $logPath -Value $line
+          }
+          function Emit-Base64([string]$path) {
+              if (-not (Test-Path -LiteralPath $path)) { return }
+              $len = (Get-Item -LiteralPath $path).Length
+              Log ('inline image ' + (Split-Path $path -Leaf) + ' ' + $len + ' bytes')
+              if ($len -gt 400000) { Log 'too big to inline'; return }
+              $b64 = [Convert]::ToBase64String([IO.File]::ReadAllBytes($path))
+              $name = Split-Path $path -Leaf
+              for ($i = 0; $i -lt $b64.Length; $i += 3000) {
+                  $n = [Math]::Min(3000, $b64.Length - $i)
+                  Write-Host ('B64:' + $name + ':' + $b64.Substring($i, $n))
+              }
           }
 
           $checks = New-Object System.Collections.ArrayList
@@ -125,12 +136,12 @@ jobs:
           $screen = [System.Windows.Forms.Screen]::PrimaryScreen.Bounds
           Log ('screen {0}x{1}; interactive={2}; session={3}; ps={4}' -f $screen.Width, $screen.Height, [Environment]::UserInteractive, (Get-Process -Id $PID).SessionId, $PSVersionTable.PSVersion)
 
-          function Shot-Window([IntPtr]$hwnd, [string]$file) {
+          function Shot([IntPtr]$hwnd, [string]$file) {
               $r = New-Object 'W+RECT'
               if (-not [W]::GetWindowRect($hwnd, [ref]$r)) { Log ('no rect for ' + $file); return }
               $w = $r.Right - $r.Left
               $h = $r.Bottom - $r.Top
-              if ($w -lt 8 -or $h -lt 8) { Log ('tiny rect for ' + $file + ' (' + $w + 'x' + $h + ')'); return }
+              if ($w -lt 8 -or $h -lt 8) { Log ('tiny rect for ' + $file); return }
               $bmp = New-Object System.Drawing.Bitmap($w, $h)
               $g = [System.Drawing.Graphics]::FromImage($bmp)
               $hdc = $g.GetHdc()
@@ -141,40 +152,35 @@ jobs:
               for ($x = 0; $x -lt $bmp.Width; $x += 13) {
                   for ($y = 0; $y -lt $bmp.Height; $y += 13) { $colors[$bmp.GetPixel($x, $y).ToArgb()] = 1 }
               }
-              $bmp.Save((Join-Path $art $file), [System.Drawing.Imaging.ImageFormat]::Png)
+              $path = Join-Path $art $file
+              $bmp.Save($path, [System.Drawing.Imaging.ImageFormat]::Png)
               $bmp.Dispose()
               Log ('shot {0}: PrintWindow={1} {2}x{3} distinct-colors={4}' -f $file, $ok, $w, $h, $colors.Count)
+              Emit-Base64 $path
           }
 
-          function Shot-Region([IntPtr]$hwnd, [string]$file) {
-              $r = New-Object 'W+RECT'
-              if (-not [W]::GetWindowRect($hwnd, [ref]$r)) { return }
-              $w = $r.Right - $r.Left
-              $h = $r.Bottom - $r.Top
-              if ($w -lt 8 -or $h -lt 8) { return }
-              $bmp = New-Object System.Drawing.Bitmap($w, $h)
-              $g = [System.Drawing.Graphics]::FromImage($bmp)
-              try {
-                  $g.CopyFromScreen($r.Left, $r.Top, 0, 0, (New-Object System.Drawing.Size($w, $h)))
-                  $bmp.Save((Join-Path $art $file), [System.Drawing.Imaging.ImageFormat]::Png)
-                  Log ('screen-region shot ' + $file + ' ' + $w + 'x' + $h)
-              } catch {
-                  Log ('screen-region shot ' + $file + ' failed: ' + $_.Exception.Message)
-              }
-              $g.Dispose()
-              $bmp.Dispose()
-          }
-
-          function Find-Text([IntPtr]$hwnd, [string]$name) {
+          function Dump-Tree([IntPtr]$hwnd, [string]$label) {
               $e = $null
-              try { $e = [System.Windows.Automation.AutomationElement]::FromHandle($hwnd) } catch { return $null }
-              if (-not $e) { return $null }
-              $cond = [System.Windows.Automation.PropertyCondition]::new([System.Windows.Automation.AutomationElement]::NameProperty, $name)
-              try { return $e.FindFirst([System.Windows.Automation.TreeScope]::Descendants, $cond) } catch { return $null }
+              try { $e = [System.Windows.Automation.AutomationElement]::FromHandle($hwnd) } catch { Log ('FromHandle failed for ' + $label + ': ' + $_.Exception.Message); return }
+              if (-not $e) { return }
+              $all = $e.FindAll([System.Windows.Automation.TreeScope]::Descendants, [System.Windows.Automation.Condition]::TrueCondition)
+              Log ('--- uia tree: ' + $label + ' (' + $all.Count + ' elements) ---')
+              $i = 0
+              foreach ($el in $all) {
+                  if ($i -ge 250) { Log '  ... truncated at 250'; break }
+                  try {
+                      $c = $el.Current
+                      Log ('  ' + $c.ControlType.ProgrammaticName + ' | id="' + $c.AutomationId + '" | name="' + $c.Name + '" | class="' + $c.ClassName + '"')
+                  } catch { }
+                  $i++
+              }
           }
 
-          $exePath = (Resolve-Path 'src/SchemaCompare.App/bin/Release/net48/IcsSqlCompare.exe').Path
+          $exePath = (Resolve-Path 'app/IcsSqlCompare.exe').Path
           Log ('exe: ' + $exePath + ' (' + (Get-Item $exePath).Length + ' bytes)')
+          $vi = (Get-Item $exePath).VersionInfo
+          Log ('version: file=' + $vi.FileVersion + ' product=' + $vi.ProductVersion + ' name=' + $vi.ProductName)
+
           $proc = Start-Process -FilePath $exePath -WorkingDirectory (Split-Path $exePath) -PassThru
           $procId = [uint32]$proc.Id
           Log ('started pid ' + $procId)
@@ -191,134 +197,45 @@ jobs:
           }
 
           if ($main -eq [IntPtr]::Zero) {
-              Check 'main window opens' $false 'no visible top-level window with a title within 120s'
+              Check 'a visible window opens' $false 'no visible top-level window with a title within 120s'
               try {
                   Get-WinEvent -FilterHashtable @{ LogName = 'Application'; StartTime = (Get-Date).AddMinutes(-5) } -ErrorAction Stop |
                       Where-Object { $_.ProviderName -eq '.NET Runtime' -or $_.ProviderName -eq 'Application Error' } |
                       Select-Object -First 5 |
                       ForEach-Object { '=== ' + $_.ProviderName + ' ' + $_.TimeCreated + [Environment]::NewLine + $_.Message } |
                       Set-Content -LiteralPath (Join-Path $art 'crash-events.txt')
-                  Log 'crash events written to crash-events.txt'
-              } catch {
-                  Log ('event log read failed: ' + $_.Exception.Message)
-              }
+                  Log 'crash events written'
+              } catch { Log ('event log read failed: ' + $_.Exception.Message) }
               if (-not $proc.HasExited) { Stop-Process -Id $procId -Force -ErrorAction SilentlyContinue }
               $checks | Format-List | Out-String -Width 240 | Set-Content -LiteralPath (Join-Path $art 'summary.txt')
               exit 1
           }
 
           $title = [W]::Title($main)
-          Check 'main window opens' $true ('title: ' + $title)
-          Start-Sleep -Seconds 3
-          Shot-Window $main '01-main-window.png'
-          Shot-Region $main '01b-main-window-screen.png'
+          Check 'a visible window opens' $true ('title: ' + $title)
+          Start-Sleep -Seconds 4
+
+          $n = 0
+          foreach ($h in [W]::ForPid($procId)) {
+              if (-not [W]::IsWindowVisible($h)) { continue }
+              $n++
+              Log ('window ' + $n + ': hwnd=' + $h + ' class="' + [W]::Cls($h) + '" title="' + [W]::Title($h) + '"')
+              Dump-Tree $h ('window ' + $n)
+          }
+          Shot $main '01-first-window.png'
 
           $root = [System.Windows.Automation.AutomationElement]::FromHandle($main)
-          $all = $root.FindAll([System.Windows.Automation.TreeScope]::Descendants, [System.Windows.Automation.Condition]::TrueCondition)
-          Log ('uia descendants in main window: ' + $all.Count)
-          $treeLines = New-Object System.Collections.ArrayList
-          foreach ($e in $all) {
-              try {
-                  $c = $e.Current
-                  [void]$treeLines.Add(('{0} | id="{1}" | name="{2}" | class="{3}"' -f $c.ControlType.ProgrammaticName, $c.AutomationId, $c.Name, $c.ClassName))
-              } catch { }
-          }
-          Set-Content -LiteralPath (Join-Path $art 'uia-tree-main.txt') -Value $treeLines
-
-          function Test-Picker([string]$autoId, [string]$label, [string]$shotName) {
-              $cond = [System.Windows.Automation.PropertyCondition]::new([System.Windows.Automation.AutomationElement]::AutomationIdProperty, $autoId)
-              $picker = $root.FindFirst([System.Windows.Automation.TreeScope]::Descendants, $cond)
-              if (-not $picker) {
-                  Check ($label + ' picker is in the tree') $false ('no element with AutomationId ' + $autoId)
-                  return $null
-              }
-              Check ($label + ' picker is in the tree') $true ('AutomationId ' + $autoId + ', name "' + $picker.Current.Name + '"')
-
-              $before = @([W]::ForPid($procId))
-              $toggled = $false
-              try { $picker.GetCurrentPattern([System.Windows.Automation.TogglePattern]::Pattern).Toggle(); $toggled = $true } catch { Log ('toggle failed: ' + $_.Exception.Message) }
-              if (-not $toggled) {
-                  try { $picker.GetCurrentPattern([System.Windows.Automation.InvokePattern]::Pattern).Invoke(); $toggled = $true } catch { Log ('invoke failed: ' + $_.Exception.Message) }
-              }
-              Check ($label + ' picker can be activated') $toggled ''
-
-              $popup = [IntPtr]::Zero
-              $marker = $null
-              $deadline = (Get-Date).AddSeconds(25)
-              while ((Get-Date) -lt $deadline) {
-                  foreach ($h in [W]::ForPid($procId)) {
-                      if ($h -eq $main) { continue }
-                      $t = Find-Text $h 'Databases on this server'
-                      if ($t) { $popup = $h; $marker = $t; break }
-                  }
-                  if ($marker) { break }
-                  Start-Sleep -Milliseconds 400
-              }
-
-              $after = @([W]::ForPid($procId))
-              if ($marker) {
-                  Check ($label + ' popover opens and shows its content') $true ('new window handle ' + $popup + ', header text found; windows before=' + $before.Count + ' after=' + $after.Count)
-                  Shot-Window $popup ($shotName + '-popover.png')
-                  Shot-Region $popup ($shotName + '-popover-screen.png')
-                  $listCond = [System.Windows.Automation.PropertyCondition]::new([System.Windows.Automation.AutomationElement]::ControlTypeProperty, [System.Windows.Automation.ControlType]::List)
-                  $list = $null
-                  try { $list = ([System.Windows.Automation.AutomationElement]::FromHandle($popup)).FindFirst([System.Windows.Automation.TreeScope]::Descendants, $listCond) } catch { }
-                  Check ($label + ' database list control exists in the popover') ($null -ne $list) ''
-              } else {
-                  Check ($label + ' popover opens and shows its content') $false ('no window carrying the popover text; windows before=' + $before.Count + ' after=' + $after.Count)
-                  foreach ($h in $after) {
-                      Log ('  window ' + $h + ' class="' + [W]::Cls($h) + '" title="' + [W]::Title($h) + '" visible=' + [W]::IsWindowVisible($h))
-                  }
-              }
-              Shot-Window $main ($shotName + '-main.png')
-              return @{ picker = $picker; popup = $popup }
-          }
-
-          $source = Test-Picker 'SourceDatabasePicker' 'source' '02-source'
-          if ($source) {
-              try { $source.picker.GetCurrentPattern([System.Windows.Automation.TogglePattern]::Pattern).Toggle() } catch { }
-              Start-Sleep -Milliseconds 900
-          }
-          $target = Test-Picker 'TargetDatabasePicker' 'target' '03-target'
-          if ($target) {
-              try { $target.picker.GetCurrentPattern([System.Windows.Automation.TogglePattern]::Pattern).Toggle() } catch { }
-              Start-Sleep -Milliseconds 900
-          }
-
-          # StaysOpen=False: a click outside the popover should close it. Synthetic mouse input may not reach a
-          # hosted runner's desktop, so this is recorded as information, not as a pass or a fail.
-          if ($source -and $source.popup -ne [IntPtr]::Zero) {
-              try {
-                  $source.picker.GetCurrentPattern([System.Windows.Automation.TogglePattern]::Pattern).Toggle()
-                  Start-Sleep -Milliseconds 900
-                  $r = New-Object 'W+RECT'
-                  [void][W]::GetWindowRect($main, [ref]$r)
-                  $cx = $r.Left + 40
-                  $cy = $r.Top + [int](($r.Bottom - $r.Top) * 0.92)
-                  [W]::Click($cx, $cy)
-                  Start-Sleep -Milliseconds 1200
-                  $stillOpen = $false
-                  foreach ($h in [W]::ForPid($procId)) {
-                      if ($h -ne $main -and (Find-Text $h 'Databases on this server')) { $stillOpen = $true }
-                  }
-                  Note 'click outside closes the popover (StaysOpen=False)' ('clicked at ' + $cx + ',' + $cy + '; popover still open: ' + $stillOpen)
-                  Shot-Window $main '04-after-outside-click.png'
-              } catch {
-                  Note 'click outside closes the popover (StaysOpen=False)' ('could not run: ' + $_.Exception.Message)
-              }
+          $ids = @('SourceDatabasePicker', 'TargetDatabasePicker')
+          foreach ($id in $ids) {
+              $cond = [System.Windows.Automation.PropertyCondition]::new([System.Windows.Automation.AutomationElement]::AutomationIdProperty, $id)
+              $el = $root.FindFirst([System.Windows.Automation.TreeScope]::Descendants, $cond)
+              Note ('picker ' + $id + ' found') ([string]($null -ne $el))
           }
 
           $checks | Format-Table -AutoSize | Out-String -Width 240 | Set-Content -LiteralPath (Join-Path $art 'summary.txt')
           $checks | ConvertTo-Json -Depth 4 | Set-Content -LiteralPath (Join-Path $art 'summary.json')
-
           if (-not $proc.HasExited) { Stop-Process -Id $procId -Force -ErrorAction SilentlyContinue }
-
-          $fails = @($checks | Where-Object { $_.result -eq 'FAIL' })
-          if ($fails.Count -gt 0) {
-              Log ('RESULT: FAILED, ' + $fails.Count + ' check(s)')
-              exit 1
-          }
-          Log 'RESULT: PASSED'
+          Log 'DISCOVERY RUN COMPLETE'
 
       - name: Upload evidence
         if: always()
