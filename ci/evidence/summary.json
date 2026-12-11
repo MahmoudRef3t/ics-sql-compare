@@ -162,7 +162,7 @@
     {
         "check":  "A: the compared count matches the number of rows",
         "result":  "PASS",
-        "detail":  "status says 4, list has 4 rows (\"Compared 4 objects · 3.5 s\")"
+        "detail":  "status says 4, list has 4 rows (\"Compared 4 objects · 4.1 s\")"
     },
     {
         "check":  "A: the list carries the expected differences",
@@ -187,7 +187,7 @@
     {
         "check":  "A: Script tab produces a script",
         "result":  "PASS",
-        "detail":  "script text: 1904 chars, starts: -- ============================================================ -- ICS SQL COMPARE 3.0.6 - sync script -- Source : runnervm97w80\\LOCALDB#0829A502 / CompareA "
+        "detail":  "script text: 1904 chars, starts: -- ============================================================ -- ICS SQL COMPARE 3.0.6 - sync script -- Source : runnervmadfh8\\LOCALDB#2805CC87 / CompareA "
     },
     {
         "check":  "A: search box is present",
@@ -280,9 +280,104 @@
         "detail":  "title: ICS SQL COMPARE 3.0.6"
     },
     {
-        "check":  "B: the preset databases show on the window",
+        "check":  "B source: pill is present",
         "result":  "PASS",
-        "detail":  "ICS | ICS SQL COMPARE 3.0.6 | CompareA | (localdb)\\MSSQLLocalDB · Windows login | ? | ? | CompareB | (localdb)\\MSSQLLocalDB · Windows login | ? | ?"
+        "detail":  ""
+    },
+    {
+        "check":  "B source: popover opens",
+        "result":  "PASS",
+        "detail":  ""
+    },
+    {
+        "check":  "B source: popover has a close button",
+        "result":  "PASS",
+        "detail":  "id=\"CloseSourcePopover\" name=\"Close\""
+    },
+    {
+        "check":  "B source: database picker is present",
+        "result":  "PASS",
+        "detail":  ""
+    },
+    {
+        "check":  "B source: database list opens",
+        "result":  "PASS",
+        "detail":  ""
+    },
+    {
+        "check":  "B source: database list shows no exception",
+        "result":  "PASS",
+        "detail":  "exception text: "
+    },
+    {
+        "check":  "B source: database list shows CompareA",
+        "result":  "PASS",
+        "detail":  "names: CompareA, CompareB, master, model, msdb, tempdb"
+    },
+    {
+        "check":  "B source: a database row can be clicked",
+        "result":  "PASS",
+        "detail":  ""
+    },
+    {
+        "check":  "B source: the clicked row is selected",
+        "result":  "PASS",
+        "detail":  "selected: CompareA"
+    },
+    {
+        "check":  "B source: the pill shows the chosen database",
+        "result":  "PASS",
+        "detail":  "window texts: ICS | ICS SQL COMPARE 3.0.6 | CompareA | (localdb)\\MSSQLLocalDB · Windows login | ? | ? | CompareB | (localdb)\\MSSQLLocalDB · Windows login | ? | ? | Compare | …"
+    },
+    {
+        "check":  "B target: pill is present",
+        "result":  "PASS",
+        "detail":  ""
+    },
+    {
+        "check":  "B target: popover opens",
+        "result":  "PASS",
+        "detail":  ""
+    },
+    {
+        "check":  "B target: popover has a close button",
+        "result":  "PASS",
+        "detail":  "id=\"CloseTargetPopover\" name=\"Close\""
+    },
+    {
+        "check":  "B target: database picker is present",
+        "result":  "PASS",
+        "detail":  ""
+    },
+    {
+        "check":  "B target: database list opens",
+        "result":  "PASS",
+        "detail":  ""
+    },
+    {
+        "check":  "B target: database list shows no exception",
+        "result":  "PASS",
+        "detail":  "exception text: "
+    },
+    {
+        "check":  "B target: database list shows CompareB",
+        "result":  "PASS",
+        "detail":  "names: CompareA, CompareB, master, model, msdb, tempdb"
+    },
+    {
+        "check":  "B target: a database row can be clicked",
+        "result":  "PASS",
+        "detail":  ""
+    },
+    {
+        "check":  "B target: the clicked row is selected",
+        "result":  "PASS",
+        "detail":  "selected: CompareB"
+    },
+    {
+        "check":  "B target: the pill shows the chosen database",
+        "result":  "PASS",
+        "detail":  "window texts: ICS | ICS SQL COMPARE 3.0.6 | CompareA | (localdb)\\MSSQLLocalDB · Windows login | ? | ? | CompareB | (localdb)\\MSSQLLocalDB · Windows login | ? | ? | Compare | …"
     },
     {
         "check":  "B: the window is at the fitted size 1000x696",
@@ -332,7 +427,7 @@
     {
         "check":  "B: the compared count matches the number of rows",
         "result":  "PASS",
-        "detail":  "status says 4, list has 4 rows (\"Compared 4 objects · 3.1 s\")"
+        "detail":  "status says 4, list has 4 rows (\"Compared 4 objects · 2.8 s\")"
     },
     {
         "check":  "B: the list carries the expected differences",
@@ -357,7 +452,7 @@
     {
         "check":  "B: Script tab produces a script",
         "result":  "PASS",
-        "detail":  "script text: 1904 chars, starts: -- ============================================================ -- ICS SQL COMPARE 3.0.6 - sync script -- Source : runnervm97w80\\LOCALDB#0829A502 / CompareA "
+        "detail":  "script text: 1904 chars, starts: -- ============================================================ -- ICS SQL COMPARE 3.0.6 - sync script -- Source : runnervmadfh8\\LOCALDB#2805CC87 / CompareA "
     },
     {
         "check":  "B: search box is present",
@@ -477,7 +572,7 @@
     {
         "check":  "the window answers a UIA call after the hammer",
         "result":  "PASS",
-        "detail":  "responsive=True in 3ms"
+        "detail":  "responsive=True in 6ms"
     },
     {
         "check":  "no exception text on the window after the hammer",
@@ -502,7 +597,7 @@
     {
         "check":  "D: the pane headers match the pills at launch with the restored pair",
         "result":  "PASS",
-        "detail":  "source pane says \"runnervm97w80\\LOCALDB#0829A502 / CompareB\" for pill \"CompareB\"; target pane says \"runnervm97w80\\LOCALDB#0829A502 / CompareA\" for pill \"CompareA\""
+        "detail":  "source pane says \"runnervmadfh8\\LOCALDB#2805CC87 / CompareB\" for pill \"CompareB\"; target pane says \"runnervmadfh8\\LOCALDB#2805CC87 / CompareA\" for pill \"CompareA\""
     },
     {
         "check":  "D: the pane headers match the pills after changing the source through the picker",
@@ -517,27 +612,137 @@
     {
         "check":  "D: the pane headers match the pills after Compare",
         "result":  "PASS",
-        "detail":  "source pane says \"runnervm97w80\\LOCALDB#0829A502 / CompareA\" for pill \"CompareA\"; target pane says \"runnervm97w80\\LOCALDB#0829A502 / CompareB\" for pill \"CompareB\""
+        "detail":  "source pane says \"runnervmadfh8\\LOCALDB#2805CC87 / CompareA\" for pill \"CompareA\"; target pane says \"runnervmadfh8\\LOCALDB#2805CC87 / CompareB\" for pill \"CompareB\""
     },
     {
         "check":  "D: the pane headers match the pills after opening the Definitions tab",
         "result":  "PASS",
-        "detail":  "source pane says \"runnervm97w80\\LOCALDB#0829A502 / CompareA\" for pill \"CompareA\"; target pane says \"runnervm97w80\\LOCALDB#0829A502 / CompareB\" for pill \"CompareB\""
+        "detail":  "source pane says \"runnervmadfh8\\LOCALDB#2805CC87 / CompareA\" for pill \"CompareA\"; target pane says \"runnervmadfh8\\LOCALDB#2805CC87 / CompareB\" for pill \"CompareB\""
     },
     {
-        "check":  "E: the app starts with the Alpha and Beta pair",
+        "check":  "E: the app starts",
         "result":  "PASS",
         "detail":  "title: ICS SQL COMPARE 3.0.6"
     },
     {
-        "check":  "E: the left pill restores the source database (Alpha)",
-        "result":  "FAIL",
-        "detail":  "left pill: \"\""
+        "check":  "E: the launch status line says a previous comparison is shown and nothing was read",
+        "result":  "PASS",
+        "detail":  "status: \"Showing the comparison from 10:24. Nothing was read from either database. Press Compare to refresh it.\""
     },
     {
-        "check":  "E: the right pill restores the target database (Beta)",
-        "result":  "FAIL",
-        "detail":  "right pill: \"\""
+        "check":  "E source: pill is present",
+        "result":  "PASS",
+        "detail":  ""
+    },
+    {
+        "check":  "E source: popover opens",
+        "result":  "PASS",
+        "detail":  ""
+    },
+    {
+        "check":  "E source: popover has a close button",
+        "result":  "PASS",
+        "detail":  "id=\"CloseSourcePopover\" name=\"Close\""
+    },
+    {
+        "check":  "E source: database picker is present",
+        "result":  "PASS",
+        "detail":  ""
+    },
+    {
+        "check":  "E source: database list opens",
+        "result":  "PASS",
+        "detail":  ""
+    },
+    {
+        "check":  "E source: database list shows no exception",
+        "result":  "PASS",
+        "detail":  "exception text: "
+    },
+    {
+        "check":  "E source: database list shows CompareA",
+        "result":  "PASS",
+        "detail":  "names: CompareA, CompareB, master, model, msdb, tempdb"
+    },
+    {
+        "check":  "E source: a database row can be clicked",
+        "result":  "PASS",
+        "detail":  ""
+    },
+    {
+        "check":  "E source: the clicked row is selected",
+        "result":  "PASS",
+        "detail":  "selected: CompareA"
+    },
+    {
+        "check":  "E source: the pill shows the chosen database",
+        "result":  "PASS",
+        "detail":  "window texts: ICS | ICS SQL COMPARE 3.0.6 | CompareA | (localdb)\\MSSQLLocalDB · Windows login | ? | ? | CompareB | (localdb)\\MSSQLLocalDB · Windows login | ? | ? | Compare | …"
+    },
+    {
+        "check":  "E target: pill is present",
+        "result":  "PASS",
+        "detail":  ""
+    },
+    {
+        "check":  "E target: popover opens",
+        "result":  "PASS",
+        "detail":  ""
+    },
+    {
+        "check":  "E target: popover has a close button",
+        "result":  "PASS",
+        "detail":  "id=\"CloseTargetPopover\" name=\"Close\""
+    },
+    {
+        "check":  "E target: database picker is present",
+        "result":  "PASS",
+        "detail":  ""
+    },
+    {
+        "check":  "E target: database list opens",
+        "result":  "PASS",
+        "detail":  ""
+    },
+    {
+        "check":  "E target: database list shows no exception",
+        "result":  "PASS",
+        "detail":  "exception text: "
+    },
+    {
+        "check":  "E target: database list shows CompareB",
+        "result":  "PASS",
+        "detail":  "names: CompareA, CompareB, master, model, msdb, tempdb"
+    },
+    {
+        "check":  "E target: a database row can be clicked",
+        "result":  "PASS",
+        "detail":  ""
+    },
+    {
+        "check":  "E target: the clicked row is selected",
+        "result":  "PASS",
+        "detail":  "selected: CompareB"
+    },
+    {
+        "check":  "E target: the pill shows the chosen database",
+        "result":  "PASS",
+        "detail":  "window texts: ICS | ICS SQL COMPARE 3.0.6 | CompareA | (localdb)\\MSSQLLocalDB · Windows login | ? | ? | CompareB | (localdb)\\MSSQLLocalDB · Windows login | ? | ? | Compare | …"
+    },
+    {
+        "check":  "E: Compare replaces the stale line with a real result",
+        "result":  "PASS",
+        "detail":  "status: \"Compared 4 objects · 3.0 s\""
+    },
+    {
+        "check":  "E: the stale-comparison line is gone after Compare",
+        "result":  "PASS",
+        "detail":  ""
+    },
+    {
+        "check":  "E: both pane headers name a database after Compare",
+        "result":  "PASS",
+        "detail":  "runnervmadfh8\\LOCALDB#2805CC87 / CompareA | runnervmadfh8\\LOCALDB#2805CC87 / CompareB"
     },
     {
         "check":  "C source: pill is present",
@@ -602,6 +807,6 @@
     {
         "check":  "C: the frame burst produced at least 100 frames",
         "result":  "PASS",
-        "detail":  "frames: 151"
+        "detail":  "frames: 159"
     }
 ]
