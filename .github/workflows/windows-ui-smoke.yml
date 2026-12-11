@@ -903,6 +903,35 @@ jobs:
                       Sum ('- O ' + $w + 'x' + $h + ': after the switch ModeDatabase selected=' + $dbSel + ', ModeScreen selected=' + $scrSel)
                       Check ('O: the mode switch actually moved to screen mode at ' + $w + 'x' + $h) ($scrSel -eq $true) ('ModeDatabase selected=' + $dbSel + ', ModeScreen selected=' + $scrSel)
                       Start-Sleep -Seconds 2
+                      # screen mode with a real comparison in it, so the mode content can build
+                      $cmpO = Find-Name $main 'Compare'
+                      if ($cmpO) {
+                          Sum ('- O ' + $w + 'x' + $h + ': pressing Compare while in screen mode')
+                          Invoke-El $cmpO | Out-Null
+                          $deadlineO = (Get-Date).AddSeconds(90)
+                          while ((Get-Date) -lt $deadlineO) {
+                              Start-Sleep -Milliseconds 700
+                              $busy = Find-Name $main 'COMPARING'
+                              if (-not $busy) { break }
+                          }
+                          Start-Sleep -Seconds 2
+                          Sum ('- O ' + $w + 'x' + $h + ': the read finished, the screen-mode window now says: ' + ((@(Text-Names $main ([System.Windows.Automation.ControlType]::Text)) | Select-Object -First 22) -join ' | '))
+                          $hdrsO = @(Find-Type $main ([System.Windows.Automation.ControlType]::HeaderItem))
+                          $hdrNamesO = @()
+                          foreach ($hd in $hdrsO) { try { $hdrNamesO += $hd.Current.Name } catch { } }
+                          Sum ('- O ' + $w + 'x' + $h + ': list column headers in screen mode: ' + ($hdrNamesO -join ' / '))
+                          $imgsO2 = Find-Type $main ([System.Windows.Automation.ControlType]::Image)
+                          $imgList = @()
+                          if ($imgsO2) { foreach ($im in $imgsO2) { try { $rrI = $im.Current.BoundingRectangle; $imgList += ('"{0}" {1}x{2} at {3},{4}' -f $im.Current.Name, [int]$rrI.Width, [int]$rrI.Height, [int]$rrI.Left, [int]$rrI.Top) } catch { } } }
+                          Sum ('- O ' + $w + 'x' + $h + ': image controls in screen mode: ' + $imgList.Count + ' -> ' + (($imgList | Select-Object -First 8) -join ' | '))
+                          $filterO = Find-Id $main 'TypeFilter'
+                          Sum ('- O ' + $w + 'x' + $h + ': type filter present in screen mode: ' + ($null -ne $filterO))
+                          $pillsO = @()
+                          foreach ($pid2 in @('SourcePill', 'TargetPill')) { $pp = Find-Id $main $pid2; if ($pp) { try { $pillsO += ($pid2 + '="' + $pp.Current.Name + '"') } catch { } } }
+                          Sum ('- O ' + $w + 'x' + $h + ': pills in screen mode: ' + ($pillsO -join ', '))
+                          Check ('O: screen mode after a read shows its own content, not the database object list at ' + $w + 'x' + $h) (($imgList.Count -gt 0) -or (($hdrNamesO -join ' ') -notmatch 'type')) ('headers: ' + ($hdrNamesO -join '/') + '; images: ' + $imgList.Count + '; filter present: ' + ($null -ne $filterO))
+                          O-Shot $main ('O-' + $w + 'x' + $h + '-screen-mode-after-compare.png')
+                      }
                       O-Shot $main ('O-' + $w + 'x' + $h + '-screen-mode.png')
                       $editsO = Find-Type $main ([System.Windows.Automation.ControlType]::Edit)
                       Sum ('- O ' + $w + 'x' + $h + ': edit fields in screen mode: ' + $(if ($editsO) { $editsO.Count } else { 0 }))
