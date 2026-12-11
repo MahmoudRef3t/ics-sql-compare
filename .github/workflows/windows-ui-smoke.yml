@@ -697,7 +697,7 @@ jobs:
               $p = Start-Process -FilePath $exePath -WorkingDirectory (Split-Path $exePath) -PassThru
               $p2 = [uint32]$p.Id
               $splashAt = -1; $splashPaintAt = -1; $mainAt = -1; $mainPaintAt = -1; $respAt = -1; $mainBy = ''
-              $splashClosedAt = -1; $splashDone = $false
+              $splashClosedAt = -1
               $splash = [IntPtr]::Zero; $m = [IntPtr]::Zero
               $seen = @{}; $timeline = New-Object System.Collections.ArrayList
               while ($sw.ElapsedMilliseconds -lt 30000) {
@@ -730,16 +730,14 @@ jobs:
                           }
                       }
                   }
-                  if ($splash -ne [IntPtr]::Zero -and -not $splashDone) {
-                      if (-not [W]::IsWindowVisible($splash)) {
-                          $splashClosedAt = $sw.ElapsedMilliseconds; $splashDone = $true
-                      } else {
-                          $sr = New-Object 'W+RECT'
-                          if ([W]::GetWindowRect($splash, [ref]$sr)) {
-                              if ((Screen-Count $sr) -gt 2) { $splashPaintAt = $sw.ElapsedMilliseconds; $splashDone = $true }
-                          }
-                          if (-not $splashDone -and $splashAt -ge 0 -and ($sw.ElapsedMilliseconds - $splashAt) -gt 3000) { $splashDone = $true }
+                  if ($splash -ne [IntPtr]::Zero -and $splashPaintAt -lt 0) {
+                      $sr = New-Object 'W+RECT'
+                      if ([W]::GetWindowRect($splash, [ref]$sr)) {
+                          if ((Screen-Count $sr) -gt 2) { $splashPaintAt = $sw.ElapsedMilliseconds }
                       }
+                  }
+                  if ($splash -ne [IntPtr]::Zero -and $splashClosedAt -lt 0) {
+                      if (-not [W]::IsWindowVisible($splash)) { $splashClosedAt = $sw.ElapsedMilliseconds }
                   }
                   if ($m -ne [IntPtr]::Zero -and $mainPaintAt -lt 0) {
                       $mr = New-Object 'W+RECT'
@@ -753,7 +751,8 @@ jobs:
                       $sw2.Stop()
                       if ($sw2.ElapsedMilliseconds -lt 1000) { $respAt = $sw.ElapsedMilliseconds }
                   }
-                  if ($splashDone -and $mainPaintAt -ge 0 -and $respAt -ge 0) { break }
+                  $splashSettled = ($splashClosedAt -ge 0) -or ($mainPaintAt -ge 0 -and ($sw.ElapsedMilliseconds - $mainPaintAt) -gt 4000)
+                  if ($splashSettled -and $mainPaintAt -ge 0 -and $respAt -ge 0) { break }
                   Start-Sleep -Milliseconds 50
               }
               $sw.Stop()
@@ -1317,7 +1316,7 @@ jobs:
               Check 'G: projects.json was migrated' (Test-Path (Join-Path $newSettingsDir 'projects.json')) ''
               $gHash2 = ''
               if (Test-Path (Join-Path $newSettingsDir 'projects.json')) { $gHash2 = (Get-FileHash -LiteralPath (Join-Path $newSettingsDir 'projects.json') -Algorithm SHA256).Hash }
-              Check 'G: the migrated projects file is present and non-empty' (Test-Path (Join-Path $newSettingsDir 'projects.json') -and ((Get-Item (Join-Path $newSettingsDir 'projects.json')).Length -gt 0)) ('sha ' + $(if ($gHash2) { $gHash2.Substring(0, 12) } else { 'missing' }) + ', seeded ' + $gHash.Substring(0, 12))
+              Check 'G: the migrated projects file is present and non-empty' (((Test-Path (Join-Path $newSettingsDir 'projects.json')) -eq $true) -and (((Get-Item (Join-Path $newSettingsDir 'projects.json')).Length -gt 0))) ('sha ' + $(if ($gHash2) { $gHash2.Substring(0, 12) } else { 'missing' }) + ', seeded ' + $gHash.Substring(0, 12))
               if ($gHash2 -ne $gHash) { Sum '- G: note: the app rewrote projects.json during the migration (seeded ' + $gHash.Substring(0, 12) + ', after the first launch ' + $gHash2.Substring(0, 12) + ')' }
               Check 'G: the old settings folder is gone' (-not (Test-Path $oldSettingsDir)) ('still there: ' + (Test-Path $oldSettingsDir))
               Shot $main 'G-after-migration.png' $true
