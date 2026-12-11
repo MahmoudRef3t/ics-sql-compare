@@ -796,7 +796,10 @@ jobs:
           if ($main -eq [IntPtr]::Zero) { exit 1 }
           Start-Sleep -Seconds 3
           $t = Text-Names $main ([System.Windows.Automation.ControlType]::Text)
-          Check 'B: the preset databases show on the window' ((($t -join ' ') -match [regex]::Escape($env:UISMOKE_DB_A)) -and (($t -join ' ') -match [regex]::Escape($env:UISMOKE_DB_B))) (($t | Select-Object -First 10) -join ' | ')
+          Sum ('- B: the app came up with: ' + (($t | Select-Object -First 10) -join ' | '))
+          Sum '- B: the source= and target= lines in settings.ini are not what the app restores; the pair it shows comes from the last comparison, so both sides are set through the picker below'
+          Connect-Side 'SourcePill' 'SourceDatabasePicker' $env:UISMOKE_DB_A 'B source'
+          Connect-Side 'TargetPill' 'TargetDatabasePicker' $env:UISMOKE_DB_B 'B target'
 
           $actual = Resize $main 1000 696
           Check 'B: the window is at the fitted size 1000x696' ($actual[0] -eq 1000 -and $actual[1] -eq 696) ('actual: ' + $actual[0] + 'x' + $actual[1])
