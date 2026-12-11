@@ -260,8 +260,10 @@ jobs:
                           if ($r.Top -gt ($win.Top + 120)) { continue }
                           [void]$rows.Add([pscustomobject]@{ id = $c.AutomationId; name = $c.Name; left = [int]$r.Left; right = [int]$r.Right })
                           if ($c.AutomationId) { $byId[$c.AutomationId] = [pscustomobject]@{ left = [int]$r.Left; right = [int]$r.Right } }
-                      } elseif ($c.Name -match 'ICS SQL COMPARE') {
-                          if ([int]$r.Left -lt $brandLeft) { $brandLeft = [int]$r.Left; $brand = [pscustomobject]@{ left = [int]$r.Left; right = [int]$r.Right; name = $c.Name } }
+                      } elseif (($c.ControlType.ProgrammaticName -eq 'ControlType.Image' -or $c.Name -eq 'ICS') -and $r.Top -lt ($win.Top + 120) -and $r.Height -lt 60) {
+                          if ([int]$r.Left -lt $brandLeft) { $brandLeft = [int]$r.Left; $brand = [pscustomobject]@{ left = [int]$r.Left; right = [int]$r.Right; name = ('logo tile (' + $c.ControlType.ProgrammaticName.Replace('ControlType.', '') + ' "' + $c.Name + '")') } }
+                      } elseif ($c.Name -match 'ICS SQL COMPARE' -and $null -eq $brand) {
+                          if ([int]$r.Left -lt $brandLeft) { $brandLeft = [int]$r.Left; $brand = [pscustomobject]@{ left = [int]$r.Left; right = [int]$r.Right; name = ('wordmark text "' + $c.Name + '"') } }
                       }
                   } catch { }
               }
@@ -925,6 +927,94 @@ jobs:
           Check 'no new crash in the event log' ($crashesAfter -le $crashesBefore) ('before ' + $crashesBefore + ' after ' + $crashesAfter)
           Shot $main 'B-after-hammer.png' $true
           Dump $main 'B: main window after hammer'
+
+          # ---------------- PHASE D: pane headers against the pills ----------------
+          Close-Strays
+          if ($proc -and -not $proc.HasExited) { Stop-Process -Id $procId -Force -ErrorAction SilentlyContinue }
+          Start-Sleep -Seconds 2
+          Sum '## Phase D: definition pane headers against the pills'
+          $dLines = @(
+          '# ICS SQL COMPARE settings',
+          'theme=light',
+          ('source=Data Source=' + $env:UISMOKE_SERVER + ';Initial Catalog=' + $env:UISMOKE_DB_A + ';Integrated Security=True'),
+          ('target=Data Source=' + $env:UISMOKE_SERVER + ';Initial Catalog=' + $env:UISMOKE_DB_B + ';Integrated Security=True'),
+          'windowwidth=1000', 'windowheight=696', 'windowmaximized=false', 'takebackup=true', 'rememberpasswords=true'
+          )
+          New-Item -ItemType Directory -Force -Path $settingsDir | Out-Null
+          Set-Content -LiteralPath $settingsFile -Value $dLines -Encoding ASCII
+          $main = Start-App
+          if ($main -eq [IntPtr]::Zero) { Check 'D: the app starts for the header pass' $false 'no main window'; } else {
+          Check 'D: the app starts for the header pass' $true ('title: ' + [W]::Title($main))
+          Start-Sleep -Seconds 3
+          function Header-Pair([string]$moment) {
+              $win = New-Object 'W+RECT'; [void][W]::GetWindowRect($main, [ref]$win)
+              $known = @($env:UISMOKE_DB_A, $env:UISMOKE_DB_B, 'master', 'model', 'msdb', 'tempdb')
+              $pillDbs = @(); $paneTexts = @()
+              foreach ($el in (All-Of $main)) {
+                  try {
+                      $c = $el.Current
+                      if ($c.ControlType.ProgrammaticName -ne 'ControlType.Text') { continue }
+                      $r = $c.BoundingRectangle
+                      if ($r.Width -le 0 -or [string]::IsNullOrWhiteSpace($c.Name)) { continue }
+                      $n = $c.Name
+                      if ($r.Top -lt ($win.Top + 120)) {
+                          if ($known -contains $n) { $pillDbs += [pscustomobject]@{ name = $n; left = [int]$r.Left } }
+                      } elseif ($n -match ' / ') {
+                          $paneTexts += [pscustomobject]@{ name = $n; left = [int]$r.Left }
+                      }
+                  } catch { }
+              }
+              $ps = @($pillDbs | Sort-Object left)
+              $pt = @($paneTexts | Sort-Object left)
+              $pillSrc = ''; $pillTgt = ''
+              if ($ps.Count -ge 1) { $pillSrc = $ps[0].name }
+              if ($ps.Count -ge 2) { $pillTgt = $ps[1].name }
+              $paneSrc = ''; $paneTgt = ''
+              if ($pt.Count -ge 1) { $paneSrc = $pt[0].name }
+              if ($pt.Count -ge 2) { $paneTgt = $pt[1].name }
+              Sum ('- ' + $moment + ': pills = source "' + $pillSrc + '", target "' + $pillTgt + '"; pane headers = source "' + $paneSrc + '", target "' + $paneTgt + '"')
+              $okSrc = ($pillSrc -ne '' -and $paneSrc -match [regex]::Escape($pillSrc))
+              $okTgt = ($pillTgt -ne '' -and $paneTgt -match [regex]::Escape($pillTgt))
+              Check ('D: the pane headers match the pills ' + $moment) ($okSrc -and $okTgt) ('source pane says "' + $paneSrc + '" for pill "' + $pillSrc + '"; target pane says "' + $paneTgt + '" for pill "' + $pillTgt + '"')
+          }
+          Header-Pair 'at launch with the restored pair'
+          function Pick-Target([string]$db) {
+              $pill = Find-Id $main 'TargetPill'
+              if (-not $pill) { return }
+              $before = Visible-Windows
+              Invoke-El $pill | Out-Null
+              $pop = [IntPtr]::Zero
+              $deadline = (Get-Date).AddSeconds(15)
+              while ((Get-Date) -lt $deadline) { Start-Sleep -Milliseconds 300; $pop = New-Window $before; if ($pop -ne [IntPtr]::Zero) { break } }
+              if ($pop -eq [IntPtr]::Zero) { return }
+              Start-Sleep -Milliseconds 1000
+              $picker = Find-Id $pop 'TargetDatabasePicker'
+              if (-not $picker) { [System.Windows.Forms.SendKeys]::SendWait('{ESC}'); return }
+              $before2 = Visible-Windows
+              Invoke-El $picker | Out-Null
+              $list = [IntPtr]::Zero
+              $deadline = (Get-Date).AddSeconds(20)
+              while ((Get-Date) -lt $deadline) { Start-Sleep -Milliseconds 300; $list = New-Window $before2; if ($list -ne [IntPtr]::Zero) { break } }
+              if ($list -eq [IntPtr]::Zero) { [System.Windows.Forms.SendKeys]::SendWait('{ESC}'); return }
+              Start-Sleep -Seconds 2
+              $items = Find-Type $list ([System.Windows.Automation.ControlType]::ListItem)
+              if ($items) { foreach ($i in $items) { try { if ($i.Current.Name -eq $db) { $rb = $i.Current.BoundingRectangle; [W]::Click([int]($rb.Left + $rb.Width / 2), [int]($rb.Top + $rb.Height / 2)); break } } catch { } } }
+              Start-Sleep -Milliseconds 1200
+              $done = Find-Name $pop 'Done'
+              if ($done) { Invoke-El $done | Out-Null }
+              Start-Sleep -Milliseconds 1500
+          }
+          Pick-Target $env:UISMOKE_DB_A
+          Header-Pair 'after changing the target through the picker'
+          Pick-Target $env:UISMOKE_DB_B
+          Header-Pair 'after setting the target back'
+          $cmpD = Find-Name $main 'Compare'
+          if ($cmpD) { Invoke-El $cmpD | Out-Null; $null = Wait-Compare 180; Start-Sleep -Seconds 2 }
+          Header-Pair 'after Compare'
+          $dtD = Find-Id $main 'DefinitionsTab'; if ($dtD) { Invoke-El $dtD | Out-Null; Start-Sleep -Milliseconds 1200 }
+          Header-Pair 'after opening the Definitions tab'
+          Shot $main 'D-headers-after-compare.png' $true
+          }
 
           # ---------------- PHASE C: timed frame burst for the video ----------------
           Close-Strays
