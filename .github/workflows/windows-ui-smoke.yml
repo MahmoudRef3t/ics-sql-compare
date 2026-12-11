@@ -25,12 +25,12 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           New-Item -ItemType Directory -Force -Path app, assets | Out-Null
-          $zip = Get-ChildItem -Path . -Filter '*3.0.7-exe*.zip' -File | Select-Object -First 1
+          $zip = Get-ChildItem -Path . -Filter '*3.0.8-exe*.zip' -File | Select-Object -First 1
           if ($zip) {
-            $expected = '06B37BC89DB43EA9E3F8D3251CA4DFB47E3B193301238383C91CD24768C27777'
+            $expected = '1CFD137DB2167AAEB7D39C3E00F10D0B5448A3C9AE2EB524535B134E0A671651'
             Write-Host ('build under test: ' + $zip.Name + ' (committed to the branch)')
           } else {
-            Write-Host 'the 3.0.7 zip is not in the branch, falling back to the published 3.0.1 asset'
+            Write-Host 'the 3.0.8 zip is not in the branch, falling back to the published 3.0.1 asset'
             gh release download v3.0.1 --repo MahmoudRef3t/ics-sql-compare --pattern 'ics-sql-compare-3.0.1-exe.zip' --dir assets
             $zip = Get-Item 'assets/ics-sql-compare-3.0.1-exe.zip'
             $expected = '23EBEB314BE62F6AAE77792238C6E925681AEA266DB6BE5EFD993FF7AC670D1F'
@@ -81,7 +81,7 @@ jobs:
           UISMOKE_SERVER: '(localdb)\MSSQLLocalDB'
           UISMOKE_DB_A: 'CompareA'
           UISMOKE_DB_B: 'CompareB'
-          PRODUCT_VERSION: '3.0.7'
+          PRODUCT_VERSION: '3.0.8'
         run: |
           # Full UI matrix for an ICS SQL COMPARE build on a real Windows runner.
           # Phase A: set both sides the way a person would (popovers + database picker), then Compare.
@@ -684,8 +684,8 @@ jobs:
               return [pscustomobject]@{ kind = $kind; splash = $splashAt; splashPaint = $splashPaintAt; main = $mainAt; mainPaint = $mainPaintAt; resp = $respAt }
           }
           $fResults = @()
-          for ($i = 1; $i -le 3; $i++) { $fResults += (Launch-Timed 'cold' $i) }
-          for ($i = 1; $i -le 3; $i++) { $fResults += (Launch-Timed 'warm' $i) }
+          for ($i = 1; $i -le 5; $i++) { $fResults += (Launch-Timed 'cold' $i) }
+          for ($i = 1; $i -le 5; $i++) { $fResults += (Launch-Timed 'warm' $i) }
           Sum '| run | splash exists | splash painted | main exists | main painted | responsive |'
           Sum '| --- | --- | --- | --- | --- | --- |'
           foreach ($r in $fResults) { Sum ('| {0} | {1} | {2} | {3} | {4} | {5} |' -f $r.kind, $r.splash, $r.splashPaint, $r.main, $r.mainPaint, $r.resp) }
