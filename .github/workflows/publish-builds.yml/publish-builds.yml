@@ -1,0 +1,45 @@
+name: publish-builds
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Assemble the builds and commit them to the branch
+        shell: powershell
+        run: |
+          Add-Type -AssemblyName System.IO.Compression | Out-Null
+          New-Item -ItemType Directory -Force -Path app | Out-Null
+          $chunks = @(Get-ChildItem -Filter 'chunk-*.b64' -File | Sort-Object Name)
+          if ($chunks.Count -eq 0) { throw 'no single-file chunks on the branch' }
+          $b64 = (($chunks | ForEach-Object { (Get-Content -LiteralPath $_.FullName -Raw) }) -join '') -replace '\s', ''
+          $gz = [Convert]::FromBase64String($b64)
+          $ms = New-Object System.IO.MemoryStream(,$gz)
+          $gzs = New-Object System.IO.Compression.GZipStream($ms, [System.IO.Compression.CompressionMode]::Decompress)
+          $fs = [System.IO.File]::Create((Join-Path $PWD 'app\IcsCompare.exe'))
+          $gzs.CopyTo($fs)
+          $fs.Close(); $gzs.Close()
+          Copy-Item 'app\IcsCompare.exe' 'ics-compare-3.0.19-single-a3de8aa2.exe' -Force
+          $pairChunks = @(Get-ChildItem -Filter 'pairchunk-*.b64' -File | Sort-Object Name)
+          if ($pairChunks.Count -gt 0) {
+            $pb64 = (($pairChunks | ForEach-Object { (Get-Content -LiteralPath $_.FullName -Raw) }) -join '') -replace '\s', ''
+            [IO.File]::WriteAllBytes((Join-Path $PWD 'ics-compare-3.0.19-pair.zip'), [Convert]::FromBase64String($pb64))
+          }
+          Get-ChildItem 'ics-compare-3.0.19*' | Format-Table Name, Length
+          Get-FileHash 'ics-compare-3.0.19-single-a3de8aa2.exe' -Algorithm SHA256 | Format-List
+          Get-FileHash 'ics-compare-3.0.19-pair.zip' -Algorithm SHA256 | Format-List
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add 'ics-compare-3.0.19-single-a3de8aa2.exe' 'ics-compare-3.0.19-pair.zip'
+          git commit -m 'test assets: 3.0.19 single and pair [skip ci]'
+          git push origin HEAD:ci/windows-ui-smoke
+          Write-Host 'published both builds to the branch root'
