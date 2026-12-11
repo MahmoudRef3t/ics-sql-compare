@@ -109,6 +109,12 @@ jobs:
               for ($i = 0; $i -lt $b64.Length; $i += 3000) { $n = [Math]::Min(3000, $b64.Length - $i); Write-Host ('B64:' + $name + ':' + $b64.Substring($i, $n)) }
           }
 
+          trap {
+              $msg = ('FATAL at line ' + $_.InvocationInfo.ScriptLineNumber + ': ' + $_.Exception.Message)
+              if ($summary) { Add-Content -LiteralPath $summary -Value ('- **FAIL** ' + $msg) }
+              Write-Host $msg
+              exit 1
+          }
           $checks = New-Object System.Collections.ArrayList
           function Check([string]$name, [bool]$ok, [string]$detail) {
               $r = 'FAIL'; if ($ok) { $r = 'PASS' }
@@ -664,11 +670,13 @@ jobs:
           Check 'A: the app closes cleanly with Alt+F4' $proc.HasExited ('exited=' + $proc.HasExited)
           if (Test-Path $settingsDir) {
               foreach ($f in Get-ChildItem -LiteralPath $settingsDir -File) {
-                  Sum ('### file after the manual pick: ' + $f.Name + ' (' + $f.Length + ' bytes)')
-                  Sum '```'
-                  Sum (Get-Content -LiteralPath $f.FullName -Raw)
-                  Sum '```'
-                  Copy-Item -LiteralPath $f.FullName -Destination (Join-Path $art ('appdata-' + $f.Name)) -Force
+                  try {
+                      Sum ('### file after the manual pick: ' + $f.Name + ' (' + $f.Length + ' bytes)')
+                      Sum '```'
+                      Sum (Get-Content -LiteralPath $f.FullName -Raw)
+                      Sum '```'
+                      Copy-Item -LiteralPath $f.FullName -Destination (Join-Path $art ('appdata-' + $f.Name)) -Force -ErrorAction SilentlyContinue
+                  } catch { Sum ('- could not read ' + $f.Name + ': ' + $_.Exception.Message) }
               }
           }
           if (Test-Path $settingsFile) {
