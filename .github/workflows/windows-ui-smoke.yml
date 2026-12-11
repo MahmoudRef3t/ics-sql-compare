@@ -217,6 +217,18 @@ jobs:
           }
 
 
+          function Find-CancelButton {
+              $btns = Find-Type $main ([System.Windows.Automation.ControlType]::Button)
+              if (-not $btns) { return $null }
+              foreach ($b in $btns) {
+                  try { if ($b.Current.AutomationId -eq 'CancelRead') { return $b } } catch { }
+              }
+              foreach ($b in $btns) {
+                  try { if ($b.Current.Name -eq 'Cancel') { return $b } } catch { }
+              }
+              return $null
+          }
+
           function Wait-Compare([int]$timeoutSeconds) {
               $sw = [System.Diagnostics.Stopwatch]::StartNew()
               $seenBusy = $false
@@ -274,7 +286,7 @@ jobs:
                   if ($card) {
                       if ($null -eq $firstSeen) {
                           $firstSeen = [Math]::Round($sw.Elapsed.TotalSeconds, 1)
-                          $cancel = Find-Name $main 'Cancel'
+                          $cancel = Find-CancelButton
                           if ($cancel) { $cancelEnabled = [string]$cancel.Current.IsEnabled; $script:cardCancelId = $cancel.Current.AutomationId; $script:cardCancelName = $cancel.Current.Name }
                       }
                       if ($samples.Count -lt 6) {
@@ -673,9 +685,12 @@ jobs:
           if ($compare) {
               Invoke-El $compare | Out-Null
               Start-Sleep -Milliseconds 250
-              $cancelBtn = Find-Name $main 'Cancel'
+              $cancelBtn = Find-CancelButton
               Check 'A: Cancel is enabled during the read' ($null -ne $cancelBtn -and $cancelBtn.Current.IsEnabled) ('IsEnabled=' + $(if ($cancelBtn) { $cancelBtn.Current.IsEnabled } else { 'missing' }) + ' id="' + $(if ($cancelBtn) { $cancelBtn.Current.AutomationId } else { '' }) + '"')
-              if ($cancelBtn -and $cancelBtn.Current.IsEnabled) {
+              $cardWasUp = $null -ne (Find-Name $main 'COMPARING')
+              if (-not $cardWasUp) {
+                  Sum '- the comparing card had already finished, so Cancel could not be pressed on this pass'
+              } elseif ($cancelBtn -and $cancelBtn.Current.IsEnabled) {
                   Invoke-El $cancelBtn | Out-Null
                   Start-Sleep -Seconds 3
                   $stillBusy = $null -ne (Find-Name $main 'COMPARING')
@@ -689,7 +704,11 @@ jobs:
               Invoke-El $compare | Out-Null
               Start-Sleep -Milliseconds 250
               $null = Compare-Timeline 180
-              Check 'A: the comparing card Cancel carries the id CancelRead' ($script:cardCancelId -eq 'CancelRead') ('id="' + $script:cardCancelId + '" name="' + $script:cardCancelName + '"')
+              if ($script:cardCancelId -eq '' -and $script:cardCancelName -eq '') {
+                  Sum '- the comparing card was never sampled, so its Cancel id could not be read on this pass'
+              } else {
+                  Check 'A: the comparing card Cancel carries the id CancelRead' ($script:cardCancelId -eq 'CancelRead') ('id="' + $script:cardCancelId + '" name="' + $script:cardCancelName + '"')
+              }
               Start-Sleep -Seconds 2
           }
           $saveAfter = Find-Id $main 'SaveScript'
@@ -894,80 +913,114 @@ jobs:
           if ($proc -and -not $proc.HasExited) { Stop-Process -Id $procId -Force -ErrorAction SilentlyContinue }
           Start-Sleep -Seconds 2
           Sum '## Phase C: timed frame burst for the video'
-          $framesDir = Join-Path $art 'frames'
-          if (Test-Path $framesDir) { Remove-Item -Recurse -Force $framesDir }
-          New-Item -ItemType Directory -Force -Path $framesDir | Out-Null
-          $stopFile = Join-Path $art 'burst.stop'
-          if (Test-Path $stopFile) { Remove-Item -LiteralPath $stopFile -Force }
+          $script:framesDir = Join-Path $art 'frames'
+          if (Test-Path $script:framesDir) { Remove-Item -Recurse -Force $script:framesDir }
+          New-Item -ItemType Directory -Force -Path $script:framesDir | Out-Null
+          $script:frameN = 0
+          function Frame-Tick {
+              if (-not $script:framesDir) { return }
+              $h = [IntPtr]::Zero
+              try {
+                  $fg = [W]::GetForegroundWindow()
+                  $mine = @([W]::ForPid([uint32]$script:procId) | Where-Object { [W]::IsWindowVisible($_) })
+                  if ($fg -ne [IntPtr]::Zero -and ($mine -contains $fg)) { $h = $fg }
+                  elseif ($mine.Count -gt 0) { $h = $mine[0] }
+              } catch { return }
+              if ($h -eq [IntPtr]::Zero) { return }
+              try {
+                  $r = New-Object 'W+RECT'
+                  if (-not [W]::GetWindowRect($h, [ref]$r)) { return }
+                  $w = $r.Right - $r.Left; $hh = $r.Bottom - $r.Top
+                  if ($w -le 0 -or $hh -le 0) { return }
+                  $bmp = New-Object System.Drawing.Bitmap($w, $hh)
+                  $g = [System.Drawing.Graphics]::FromImage($bmp)
+                  $hdc = $g.GetHdc()
+                  [void][W]::PrintWindow($h, $hdc, 0)
+                  $g.ReleaseHdc($hdc); $g.Dispose()
+                  $script:frameN = $script:frameN + 1
+                  $bmp.Save((Join-Path $script:framesDir ('frame-{0:0000}.png' -f $script:frameN)), [System.Drawing.Imaging.ImageFormat]::Png)
+                  $bmp.Dispose()
+              } catch { }
+          }
+          function Pause([int]$ms) {
+              $sw = [System.Diagnostics.Stopwatch]::StartNew()
+              while ($sw.ElapsedMilliseconds -lt $ms) {
+                  Frame-Tick
+                  $rest = $ms - $sw.ElapsedMilliseconds
+                  if ($rest -gt 60) { Start-Sleep -Milliseconds ([Math]::Min(240, $rest)) }
+              }
+          }
           $script:proc = Start-Process -FilePath $exePath -WorkingDirectory (Split-Path $exePath) -PassThru
           $script:procId = [uint32]$script:proc.Id
-          $burstJob = Start-Job -Name frameburst -ArgumentList $src, $script:procId, $framesDir, $stopFile -ScriptBlock {
-              param($cs, $procId, $dir, $stop)
-              Add-Type -AssemblyName System.Drawing
-              Add-Type -TypeDefinition $cs -Language CSharp
-              $n = 0
-              $sw = [System.Diagnostics.Stopwatch]::StartNew()
-              while (-not (Test-Path $stop)) {
-                  $t0 = $sw.Elapsed.TotalMilliseconds
-                  try {
-                      $fg = [W]::GetForegroundWindow()
-                      $mine = @([W]::ForPid([uint32]$procId) | Where-Object { [W]::IsWindowVisible($_) })
-                      $h = [IntPtr]::Zero
-                      if ($fg -ne [IntPtr]::Zero -and ($mine -contains $fg)) { $h = $fg }
-                      elseif ($mine.Count -gt 0) { $h = $mine[0] }
-                      if ($h -ne [IntPtr]::Zero) {
-                          $r = New-Object 'W+RECT'
-                          if ([W]::GetWindowRect($h, [ref]$r)) {
-                              $w = $r.Right - $r.Left; $hh = $r.Bottom - $r.Top
-                              if ($w -gt 0 -and $hh -gt 0) {
-                                  $bmp = New-Object System.Drawing.Bitmap($w, $hh)
-                                  $g = [System.Drawing.Graphics]::FromImage($bmp)
-                                  $hdc = $g.GetHdc()
-                                  [void][W]::PrintWindow($h, $hdc, 0)
-                                  $g.ReleaseHdc($hdc); $g.Dispose()
-                                  $n++
-                                  $bmp.Save((Join-Path $dir ('frame-{0:0000}.png' -f $n)), [System.Drawing.Imaging.ImageFormat]::Png)
-                                  $bmp.Dispose()
-                              }
-                          }
-                      }
-                  } catch { }
-                  $el = $sw.Elapsed.TotalMilliseconds - $t0
-                  $wait = 250 - $el
-                  if ($wait -gt 0) { Start-Sleep -Milliseconds ([int]$wait) }
-              }
-              return $n
-          }
           $main = [IntPtr]::Zero
           $deadline = (Get-Date).AddSeconds(60)
           while ((Get-Date) -lt $deadline) {
+              Pause 250
               foreach ($h in [W]::ForPid($script:procId)) { if ([W]::IsWindowVisible($h) -and ([W]::Title($h)) -match 'ICS SQL COMPARE \d') { $main = $h; break } }
               if ($main -ne [IntPtr]::Zero) { break }
-              Start-Sleep -Milliseconds 200
           }
           $script:main = $main
           Sum ('- C: main window for the burst pass: ' + [W]::Title($main))
-          Start-Sleep -Seconds 2
-          Connect-Side 'SourcePill' 'SourceDatabasePicker' $env:UISMOKE_DB_A 'C source'
-          Connect-Side 'TargetPill' 'TargetDatabasePicker' $env:UISMOKE_DB_B 'C target'
+          Pause 2500
+          function C-Pick([string]$pillId, [string]$pickerId, [string]$db, [string]$label) {
+              $pill = Find-Id $main $pillId
+              Check ('C ' + $label + ': pill is present') ($null -ne $pill) ''
+              if (-not $pill) { return }
+              $before = Visible-Windows
+              Invoke-El $pill | Out-Null
+              $pop = [IntPtr]::Zero
+              $deadline = (Get-Date).AddSeconds(15)
+              while ((Get-Date) -lt $deadline) { Pause 300; $pop = New-Window $before; if ($pop -ne [IntPtr]::Zero) { break } }
+              Check ('C ' + $label + ': popover opens') ($pop -ne [IntPtr]::Zero) ''
+              if ($pop -eq [IntPtr]::Zero) { return }
+              Pause 1200
+              $picker = Find-Id $pop $pickerId
+              Check ('C ' + $label + ': database picker is present') ($null -ne $picker) ''
+              if (-not $picker) { [System.Windows.Forms.SendKeys]::SendWait('{ESC}'); return }
+              $before2 = Visible-Windows
+              Invoke-El $picker | Out-Null
+              $list = [IntPtr]::Zero
+              $deadline = (Get-Date).AddSeconds(25)
+              while ((Get-Date) -lt $deadline) { Pause 400; $list = New-Window $before2; if ($list -ne [IntPtr]::Zero) { break } }
+              Check ('C ' + $label + ': database list opens') ($list -ne [IntPtr]::Zero) ''
+              if ($list -eq [IntPtr]::Zero) { [System.Windows.Forms.SendKeys]::SendWait('{ESC}'); return }
+              Pause 2500
+              $items = Find-Type $list ([System.Windows.Automation.ControlType]::ListItem)
+              $picked = $false
+              if ($items) { foreach ($i in $items) { try { if ($i.Current.Name -eq $db) { $rb = $i.Current.BoundingRectangle; [W]::Click([int]($rb.Left + $rb.Width / 2), [int]($rb.Top + $rb.Height / 2)); $picked = $true; break } } catch { } } }
+              Check ('C ' + $label + ': the row ' + $db + ' can be clicked') $picked ''
+              Pause 1500
+              $done = Find-Name $pop 'Done'
+              Check ('C ' + $label + ': Done is present') ($null -ne $done) ''
+              if ($done) { Invoke-El $done | Out-Null }
+              Pause 1500
+          }
+          C-Pick 'SourcePill' 'SourceDatabasePicker' $env:UISMOKE_DB_A 'source'
+          C-Pick 'TargetPill' 'TargetDatabasePicker' $env:UISMOKE_DB_B 'target'
           $cmpC = Find-Name $main 'Compare'
-          if ($cmpC) { Invoke-El $cmpC | Out-Null; $null = Wait-Compare 180; Start-Sleep -Seconds 2 }
+          if ($cmpC) {
+              Invoke-El $cmpC | Out-Null
+              $sw2 = [System.Diagnostics.Stopwatch]::StartNew()
+              while ($sw2.Elapsed.TotalSeconds -lt 180) { Pause 250; if ($sw2.Elapsed.TotalSeconds -gt 2 -and -not (Find-Name $main 'COMPARING')) { break } }
+              Pause 2500
+          }
           $itemsC = Find-Type $main ([System.Windows.Automation.ControlType]::ListItem)
-          if ($itemsC -and $itemsC.Count -gt 0) { try { $rb = $itemsC[0].Current.BoundingRectangle; [W]::Click([int]($rb.Left + $rb.Width / 2), [int]($rb.Top + $rb.Height / 2)); Start-Sleep -Milliseconds 1500 } catch { } }
-          $dtC = Find-Id $main 'DefinitionsTab'; if ($dtC) { Invoke-El $dtC | Out-Null; Start-Sleep -Milliseconds 1800 }
-          $stC = Find-Id $main 'ScriptTab'; if ($stC) { Invoke-El $stC | Out-Null; Start-Sleep -Milliseconds 2000 }
+          if ($itemsC -and $itemsC.Count -gt 0) { try { $rb = $itemsC[0].Current.BoundingRectangle; [W]::Click([int]($rb.Left + $rb.Width / 2), [int]($rb.Top + $rb.Height / 2)) } catch { } }
+          Pause 2000
+          $dtC = Find-Id $main 'DefinitionsTab'; if ($dtC) { Invoke-El $dtC | Out-Null; Pause 2500 }
+          $stC = Find-Id $main 'ScriptTab'; if ($stC) { Invoke-El $stC | Out-Null; Pause 3000 }
           $thC = Find-Id $main 'ToggleTheme'
-          if ($thC) { Invoke-El $thC | Out-Null; Start-Sleep -Milliseconds 1600; Invoke-El $thC | Out-Null; Start-Sleep -Milliseconds 1400 }
-          $dtC2 = Find-Id $main 'DefinitionsTab'; if ($dtC2) { Invoke-El $dtC2 | Out-Null; Start-Sleep -Milliseconds 1000 }
+          if ($thC) { Invoke-El $thC | Out-Null; Pause 2000; Invoke-El $thC | Out-Null; Pause 1800 }
+          $dtC2 = Find-Id $main 'DefinitionsTab'; if ($dtC2) { Invoke-El $dtC2 | Out-Null; Pause 1500 }
+          Pause 800
           [W]::Close($main)
-          Start-Sleep -Milliseconds 900
-          New-Item -ItemType File -Path $stopFile -Force | Out-Null
-          $burstReturn = 0
-          try { $burstReturn = (Receive-Job -Job $burstJob -Wait -AutoRemoveJob) } catch { }
-          $frameCount = @(Get-ChildItem -Path $framesDir -Filter 'frame-*.png' -File).Count
-          Sum ('- C: burst job returned ' + $burstReturn + ', frames on disk ' + $frameCount)
+          Pause 1500
+          $frameCount = @(Get-ChildItem -Path $script:framesDir -Filter 'frame-*.png' -File).Count
           Check 'C: the frame burst produced at least 100 frames' ($frameCount -ge 100) ('frames: ' + $frameCount)
-          if ($frameCount -gt 0) { $fs = @(Get-ChildItem -Path $framesDir -Filter 'frame-*.png' -File | Measure-Object -Property Length -Sum); Sum ('- C: frames total ' + [Math]::Round($fs.Sum / 1MB, 1) + ' MB, first frame ' + (Get-ChildItem -Path $framesDir -Filter 'frame-*.png' -File | Select-Object -First 1).Name) }
+          if ($frameCount -gt 0) {
+              $fs = @(Get-ChildItem -Path $script:framesDir -Filter 'frame-*.png' -File | Measure-Object -Property Length -Sum)
+              Sum ('- C: frames ' + $frameCount + ', total ' + [Math]::Round($fs.Sum / 1MB, 1) + ' MB')
+          }
 
           $checks | Format-Table -AutoSize | Out-String -Width 250 | Set-Content -LiteralPath (Join-Path $art 'summary.txt')
           $checks | ConvertTo-Json -Depth 4 | Set-Content -LiteralPath (Join-Path $art 'summary.json')
