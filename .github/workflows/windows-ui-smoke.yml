@@ -25,12 +25,12 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           New-Item -ItemType Directory -Force -Path app, assets | Out-Null
-          $zip = Get-ChildItem -Path . -Filter '*3.0.14-exe*.zip' -File | Select-Object -First 1
+          $zip = Get-ChildItem -Path . -Filter '*3.0.15-exe*.zip' -File | Select-Object -First 1
           if ($zip) {
-            $expected = '102561A7FE6C30C6166D7EF0E99118AFB9D20696037C71468C6E9A60A4FE194E'
+            $expected = 'FA0361A9529843FBE3FF368316F98CBA4945A30FC8475A6F5864CECAB8D8E4B'
             Write-Host ('build under test: ' + $zip.Name + ' (committed to the branch)')
           } else {
-            Write-Host 'the 3.0.14 zip is not in the branch, falling back to the published 3.0.1 asset'
+            Write-Host 'the 3.0.15 zip is not in the branch, falling back to the published 3.0.1 asset'
             gh release download v3.0.1 --repo MahmoudRef3t/ics-sql-compare --pattern 'ics-sql-compare-3.0.1-exe.zip' --dir assets
             $zip = Get-Item 'assets/ics-sql-compare-3.0.1-exe.zip'
             $expected = '23EBEB314BE62F6AAE77792238C6E925681AEA266DB6BE5EFD993FF7AC670D1F'
@@ -81,7 +81,7 @@ jobs:
           UISMOKE_SERVER: '(localdb)\MSSQLLocalDB'
           UISMOKE_DB_A: 'CompareA'
           UISMOKE_DB_B: 'CompareB'
-          PRODUCT_VERSION: '3.0.14'
+          PRODUCT_VERSION: '3.0.15'
         run: |
           # Full UI matrix for an ICS SQL COMPARE build on a real Windows runner.
           # Phase A: set both sides the way a person would (popovers + database picker), then Compare.
@@ -691,6 +691,8 @@ jobs:
               if ($kind -eq 'cold' -and (Test-Path $settingsDir)) {
                   Get-ChildItem -LiteralPath $settingsDir -File -ErrorAction SilentlyContinue | Remove-Item -Force -ErrorAction SilentlyContinue
               }
+              $startupLog = Join-Path $settingsDir 'logs\startup.log'
+              if (Test-Path $startupLog) { Remove-Item -LiteralPath $startupLog -Force -ErrorAction SilentlyContinue }
               $sw = [System.Diagnostics.Stopwatch]::StartNew()
               $p = Start-Process -FilePath $exePath -WorkingDirectory (Split-Path $exePath) -PassThru
               $p2 = [uint32]$p.Id
@@ -770,6 +772,12 @@ jobs:
                   Sum ('- F ' + $kind + ' ' + $n + ' splash.log says: ' + ($splashLine -join ' '))
               } else {
                   Sum ('- F ' + $kind + ' ' + $n + ' splash.log: absent (no file at ' + $splashLog + ')')
+              }
+              if (Test-Path $startupLog) {
+                  $startupLines = @(Get-Content -LiteralPath $startupLog -ErrorAction SilentlyContinue | Where-Object { $_.Trim() -ne '' })
+                  Sum ('- F ' + $kind + ' ' + $n + ' startup.log says: ' + ($startupLines -join ' | '))
+              } else {
+                  Sum ('- F ' + $kind + ' ' + $n + ' startup.log: absent (no file at ' + $startupLog + ')')
               }
               if ($splashAt -lt 0 -or ($n -eq 1)) {
                   Sum ('- F ' + $kind + ' ' + $n + ' window timeline:')
