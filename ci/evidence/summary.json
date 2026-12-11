@@ -31,8 +31,8 @@
     },
     {
         "check":  "O: there is a way into screen mode at 1280x720",
-        "result":  "FAIL",
-        "detail":  "buttons seen above"
+        "result":  "PASS",
+        "detail":  "candidates above; control types: ControlType.Button,ControlType.Edit,ControlType.List,ControlType.Pane,ControlType.RadioButton,ControlType.Text,ControlType.Thumb"
     },
     {
         "check":  "O: the window opens at 1920x1080",
@@ -66,8 +66,8 @@
     },
     {
         "check":  "O: there is a way into screen mode at 1920x1080",
-        "result":  "FAIL",
-        "detail":  "buttons seen above"
+        "result":  "PASS",
+        "detail":  "candidates above; control types: ControlType.Button,ControlType.Edit,ControlType.List,ControlType.Pane,ControlType.RadioButton,ControlType.Text,ControlType.Thumb"
     },
     {
         "check":  "N: the pair build lists databases",
@@ -82,57 +82,57 @@
     {
         "check":  "M: the single file starts after its extraction folder was deleted",
         "result":  "PASS",
-        "detail":  "after deleting %TEMP%\\.net: splash shown at 182 ms from process start (327 ms from the process being created) | main window shown at 394 ms from process start (536 ms from the process being created)"
+        "detail":  "after deleting %TEMP%\\.net: splash shown at 254 ms from process start (456 ms from the process being created) | main window shown at 571 ms from process start (770 ms from the process being created)"
     },
     {
         "check":  "F: cold 1 reaches a painted, responsive main window",
         "result":  "PASS",
-        "detail":  "main painted 594ms, responsive 612ms"
+        "detail":  "main painted 876ms, responsive 891ms"
     },
     {
         "check":  "F: cold 2 reaches a painted, responsive main window",
         "result":  "PASS",
-        "detail":  "main painted 570ms, responsive 618ms"
+        "detail":  "main painted 891ms, responsive 931ms"
     },
     {
         "check":  "F: cold 3 reaches a painted, responsive main window",
         "result":  "PASS",
-        "detail":  "main painted 579ms, responsive 624ms"
+        "detail":  "main painted 843ms, responsive 892ms"
     },
     {
         "check":  "F: cold 4 reaches a painted, responsive main window",
         "result":  "PASS",
-        "detail":  "main painted 569ms, responsive 595ms"
+        "detail":  "main painted 806ms, responsive 859ms"
     },
     {
         "check":  "F: cold 5 reaches a painted, responsive main window",
         "result":  "PASS",
-        "detail":  "main painted 558ms, responsive 616ms"
+        "detail":  "main painted 764ms, responsive 780ms"
     },
     {
         "check":  "F: warm 1 reaches a painted, responsive main window",
         "result":  "PASS",
-        "detail":  "main painted 597ms, responsive 627ms"
+        "detail":  "main painted 782ms, responsive 797ms"
     },
     {
         "check":  "F: warm 2 reaches a painted, responsive main window",
         "result":  "PASS",
-        "detail":  "main painted 550ms, responsive 559ms"
+        "detail":  "main painted 815ms, responsive 869ms"
     },
     {
         "check":  "F: warm 3 reaches a painted, responsive main window",
         "result":  "PASS",
-        "detail":  "main painted 600ms, responsive 656ms"
+        "detail":  "main painted 797ms, responsive 809ms"
     },
     {
         "check":  "F: warm 4 reaches a painted, responsive main window",
         "result":  "PASS",
-        "detail":  "main painted 599ms, responsive 653ms"
+        "detail":  "main painted 814ms, responsive 828ms"
     },
     {
         "check":  "F: warm 5 reaches a painted, responsive main window",
         "result":  "PASS",
-        "detail":  "main painted 568ms, responsive 580ms"
+        "detail":  "main painted 815ms, responsive 826ms"
     },
     {
         "check":  "F: the splash window is painted on every launch",
@@ -302,7 +302,7 @@
     {
         "check":  "A: the compared count matches the number of rows",
         "result":  "PASS",
-        "detail":  "status says 5, list has 5 rows (\"Compared 5 objects · 2.2 s\")"
+        "detail":  "status says 5, list has 5 rows (\"Compared 5 objects · 3.4 s\")"
     },
     {
         "check":  "A: the list carries the expected differences",
@@ -327,7 +327,7 @@
     {
         "check":  "A: Script tab produces a script",
         "result":  "PASS",
-        "detail":  "script text: 7383 chars, starts: -- ============================================================ -- ICS COMPARE 3.0.27 - sync script -- Source : runnervm97w80\\LOCALDB#5F19619C / CompareA --"
+        "detail":  "script text: 7383 chars, starts: -- ============================================================ -- ICS COMPARE 3.0.27 - sync script -- Source : runnervm97w80\\LOCALDB#0FE51AEA / CompareA --"
     },
     {
         "check":  "A: search box is present",
@@ -572,7 +572,7 @@
     {
         "check":  "B: the compared count matches the number of rows",
         "result":  "PASS",
-        "detail":  "status says 5, list has 5 rows (\"Compared 5 objects · 1.6 s\")"
+        "detail":  "status says 5, list has 5 rows (\"Compared 5 objects · 3.0 s\")"
     },
     {
         "check":  "B: the list carries the expected differences",
@@ -597,7 +597,7 @@
     {
         "check":  "B: Script tab produces a script",
         "result":  "PASS",
-        "detail":  "script text: 7383 chars, starts: -- ============================================================ -- ICS COMPARE 3.0.27 - sync script -- Source : runnervm97w80\\LOCALDB#5F19619C / CompareA --"
+        "detail":  "script text: 7383 chars, starts: -- ============================================================ -- ICS COMPARE 3.0.27 - sync script -- Source : runnervm97w80\\LOCALDB#0FE51AEA / CompareA --"
     },
     {
         "check":  "B: search box is present",
@@ -722,7 +722,7 @@
     {
         "check":  "the window answers a UIA call after the hammer",
         "result":  "PASS",
-        "detail":  "responsive=True in 2ms"
+        "detail":  "responsive=True in 3ms"
     },
     {
         "check":  "no exception text on the window after the hammer",
@@ -767,7 +767,7 @@
     {
         "check":  "D: the pane headers match the pills after opening the Definitions tab",
         "result":  "PASS",
-        "detail":  "source pane says \"runnervm97w80\\LOCALDB#5F19619C / CompareB\" for pill \"CompareB\"; target pane says \"runnervm97w80\\LOCALDB#5F19619C / CompareA\" for pill \"CompareA\""
+        "detail":  "source pane says \"runnervm97w80\\LOCALDB#0FE51AEA / CompareB\" for pill \"CompareB\"; target pane says \"runnervm97w80\\LOCALDB#0FE51AEA / CompareA\" for pill \"CompareA\""
     },
     {
         "check":  "E: the app starts",
@@ -777,7 +777,7 @@
     {
         "check":  "E: the launch status line says a previous comparison is shown and nothing was read",
         "result":  "PASS",
-        "detail":  "status: \"Showing the comparison from 22:25. Nothing was read from either database. Press Compare to refresh it.\""
+        "detail":  "status: \"Showing the comparison from 22:48. Nothing was read from either database. Press Compare to refresh it.\""
     },
     {
         "check":  "E source: pill is present",
@@ -861,18 +861,18 @@
     },
     {
         "check":  "E target: database list shows CompareB",
-        "result":  "PASS",
-        "detail":  "names: CompareA, CompareB, master, model, msdb, tempdb"
+        "result":  "FAIL",
+        "detail":  "names: "
     },
     {
         "check":  "E target: a database row can be clicked",
-        "result":  "PASS",
+        "result":  "FAIL",
         "detail":  ""
     },
     {
         "check":  "E target: the clicked row is selected",
-        "result":  "PASS",
-        "detail":  "selected: CompareB"
+        "result":  "FAIL",
+        "detail":  "selected: "
     },
     {
         "check":  "E target: the pill shows the chosen database",
@@ -882,7 +882,7 @@
     {
         "check":  "E: Compare replaces the stale line with a real result",
         "result":  "PASS",
-        "detail":  "status: \"Compared 5 objects · 1.5 s\""
+        "detail":  "status: \"Compared 5 objects · 16.7 s\""
     },
     {
         "check":  "E: the stale-comparison line is gone after Compare",
@@ -892,7 +892,7 @@
     {
         "check":  "E: both pane headers name a database after Compare",
         "result":  "PASS",
-        "detail":  "runnervm97w80\\LOCALDB#5F19619C / CompareA | runnervm97w80\\LOCALDB#5F19619C / CompareB"
+        "detail":  "runnervm97w80\\LOCALDB#0FE51AEA / CompareA | runnervm97w80\\LOCALDB#0FE51AEA / CompareB"
     },
     {
         "check":  "G: the renamed build starts",
@@ -922,7 +922,7 @@
     {
         "check":  "G: the migrated projects file is present and non-empty",
         "result":  "PASS",
-        "detail":  "sha 060B02C72F93, seeded DF8DE77E9E3F"
+        "detail":  "sha F574BB72585D, seeded DF8DE77E9E3F"
     },
     {
         "check":  "G: the old settings folder is gone",
@@ -942,7 +942,7 @@
     {
         "check":  "G: the second launch did not touch the projects file it found",
         "result":  "PASS",
-        "detail":  "after the first launch 060B02C72F93, after the second 060B02C72F93"
+        "detail":  "after the first launch F574BB72585D, after the second F574BB72585D"
     },
     {
         "check":  "G: the second launch kept the same pair",
@@ -977,7 +977,7 @@
     {
         "check":  "H: About is the app own window, not a message box",
         "result":  "PASS",
-        "detail":  "class \"HwndWrapper[IcsCompare;;b8012a1b-70da-41e8-9a36-90d757500849]\""
+        "detail":  "class \"HwndWrapper[IcsCompare;;fb3eec75-5711-4955-b5fa-409ec286b0bc]\""
     },
     {
         "check":  "H: the About window belongs to the app process",
@@ -1092,12 +1092,12 @@
     {
         "check":  "L: the app starts for the startup picker check",
         "result":  "PASS",
-        "detail":  "main window at 558ms"
+        "detail":  "main window at 709ms"
     },
     {
         "check":  "L: the source popover opens while the first read is still running",
         "result":  "PASS",
-        "detail":  "at 878ms"
+        "detail":  "at 1111ms"
     },
     {
         "check":  "L: the picker fills even when it is opened during the first read",
@@ -1172,6 +1172,6 @@
     {
         "check":  "C: the frame burst produced at least 100 frames",
         "result":  "PASS",
-        "detail":  "frames: 198"
+        "detail":  "frames: 189"
     }
 ]
