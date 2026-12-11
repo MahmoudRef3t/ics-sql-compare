@@ -449,8 +449,8 @@ jobs:
               for ($i = 0; $i -lt $rows.Count; $i++) { for ($j = $i + 1; $j -lt $rows.Count; $j++) {
                   $a = $rows[$i]; $b = $rows[$j]
                   $ox = [Math]::Min($a.right, $b.right) - [Math]::Max($a.left, $b.left)
-                  $oy = [Math]::Min(($a.top + 34), ($b.top + 34)) - [Math]::Max($a.top, $b.top)
-                  if ($ox -gt 1 -and $oy -gt 1) { $overlaps += ('{0}/{1} (top {2}, bottom {3}) x {4}/{5} (top {6}, bottom {7}) overlap {8}px across and {9}px down' -f $a.id, $a.name, $a.top, $a.bottom, $b.id, $b.name, $b.top, $b.bottom, $ox, $oy) }
+                  $oy = [Math]::Min($a.bottom, $b.bottom) - [Math]::Max($a.top, $b.top)
+                  if ($ox -gt 1 -and $oy -gt 1) { $overlaps += ('{0} "{1}" rect {2},{3} to {4},{5} x {6} "{7}" rect {8},{9} to {10},{11}: overlap {12}px across and {13}px down' -f $a.id, $a.name, $a.left, $a.top, $a.right, $a.bottom, $b.id, $b.name, $b.left, $b.top, $b.right, $b.bottom, $ox, $oy) }
               } }
               Check ('no two header controls overlap at ' + $tag) ($overlaps.Count -eq 0) ($overlaps -join '; ')
           }
@@ -887,8 +887,21 @@ jobs:
                   $screenBtn = $screenEl
                   Check ('O: there is a way into screen mode at ' + $w + 'x' + $h) ($null -ne $screenBtn) ('ModeScreen ' + $(if ($screenEl) { 'found as ' + $screenEl.Current.ControlType.ProgrammaticName } else { 'not found' }) + '; control types: ' + (($typeTally.Keys | Sort-Object) -join ','))
                   if ($screenBtn) {
-                      $inv = Invoke-El $screenBtn
-                      if (-not $inv) { try { $rbS = $screenBtn.Current.BoundingRectangle; [W]::Click([int]($rbS.Left + $rbS.Width / 2), [int]($rbS.Top + $rbS.Height / 2)) } catch { } }
+                      $sel = $false
+                      try { $screenBtn.GetCurrentPattern([System.Windows.Automation.SelectionItemPattern]::Pattern).Select(); $sel = $true } catch { Sum ('- O: selecting ModeScreen by pattern threw: ' + $_.Exception.Message) }
+                      Start-Sleep -Seconds 1
+                      try { $sel = $screenBtn.GetCurrentPattern([System.Windows.Automation.SelectionItemPattern]::Pattern).Current.IsSelected } catch { }
+                      if (-not $sel) {
+                          try { $rbS = $screenBtn.Current.BoundingRectangle; [W]::Click([int]($rbS.Left + $rbS.Width / 2), [int]($rbS.Top + $rbS.Height / 2)) } catch { }
+                          Start-Sleep -Seconds 1
+                          try { $sel = $screenBtn.GetCurrentPattern([System.Windows.Automation.SelectionItemPattern]::Pattern).Current.IsSelected } catch { }
+                      }
+                      $dbSel = 'unknown'
+                      $scrSel = 'unknown'
+                      try { $dbSel = $dbEl.GetCurrentPattern([System.Windows.Automation.SelectionItemPattern]::Pattern).Current.IsSelected } catch { }
+                      try { $scrSel = $screenBtn.GetCurrentPattern([System.Windows.Automation.SelectionItemPattern]::Pattern).Current.IsSelected } catch { }
+                      Sum ('- O ' + $w + 'x' + $h + ': after the switch ModeDatabase selected=' + $dbSel + ', ModeScreen selected=' + $scrSel)
+                      Check ('O: the mode switch actually moved to screen mode at ' + $w + 'x' + $h) ($scrSel -eq $true) ('ModeDatabase selected=' + $dbSel + ', ModeScreen selected=' + $scrSel)
                       Start-Sleep -Seconds 2
                       O-Shot $main ('O-' + $w + 'x' + $h + '-screen-mode.png')
                       $editsO = Find-Type $main ([System.Windows.Automation.ControlType]::Edit)
