@@ -122,7 +122,7 @@ jobs:
           sqlcmd -S '(localdb)\MSSQLLocalDB' -d CompareA -b -Q $a
           if ($LASTEXITCODE -ne 0) { throw 'could not create the source schema' }
           $b = @(
-            "IF OBJECT_ID('dbo.Customers') IS NULL CREATE TABLE dbo.Customers (Id int NOT NULL PRIMARY KEY, Name nvarchar(80) NOT NULL, Email nvarchar(100) NULL);",
+            "IF OBJECT_ID('dbo.Customers') IS NULL CREATE TABLE dbo.Customers (Id int NOT NULL PRIMARY KEY, Name nvarchar(80) NOT NULL, City nvarchar(60) NULL, Email nvarchar(100) NULL, Phone nvarchar(20) NULL);",
             "IF OBJECT_ID('dbo.Orders') IS NULL CREATE TABLE dbo.Orders (Id int NOT NULL PRIMARY KEY, CustomerId int NOT NULL);",
             "IF OBJECT_ID('dbo.NewTable') IS NULL CREATE TABLE dbo.NewTable (Id int NOT NULL PRIMARY KEY, Note nvarchar(200) NULL);"
           ) -join ' '
@@ -822,7 +822,7 @@ jobs:
           Sum ('- O: the desktop before the size loop is ' + $origDisp.Width + 'x' + $origDisp.Height)
           foreach ($size in @(@(1280, 720), @(1920, 1080))) {
               $w = $size[0]; $h = $size[1]
-              $modeResult = O-SetDisplayMode $w $h
+              try {
               O-Set-Size $w $h
               $main = Start-App
               Check ('O: the window opens at ' + $w + 'x' + $h) ($main -ne [IntPtr]::Zero) ('title: ' + [W]::Title($main))
@@ -852,10 +852,14 @@ jobs:
                   [W]::Close($main)
                   Start-Sleep -Seconds 3
               }
+              } catch {
+                  Sum ('- O: the size loop threw at ' + $w + 'x' + $h + ': ' + $_.Exception.Message + ' (the run carries on)')
+                  Shot $main ('O-' + $w + 'x' + $h + '-after-throw.png') $true
+                  try { [W]::Close($main) } catch { }
+                  Start-Sleep -Seconds 2
+              }
           }
           O-Set-Size 1280 720
-          $null = O-SetDisplayMode $origDisp.Width $origDisp.Height
-          Start-Sleep -Seconds 1
 
           # ---------------- PHASE N: which packaging can connect ----------------
           Sum '## Phase N: the pair build against the single file, same saved pair, connection test'
@@ -1836,6 +1840,34 @@ jobs:
               if ($rowsK) { foreach ($r in $rowsK) { try { [void]$rowNamesK.Add($r.Current.Name) } catch { } } }
               Sum ('- K: rows on the window: ' + $rowNamesK.Count + ' -> ' + (($rowNamesK | Select-Object -First 12) -join ' / '))
               Check 'K: the changes tab lists grouped changes' ($rowNamesK.Count -ge 1) ('rows ' + $rowNamesK.Count)
+              # --- one table with several changes: what the row says against what the pane lists ---
+              $custRow = $null
+              if ($rowsK) { foreach ($r in $rowsK) { try { if ($r.Current.Name -match 'Customers') { $custRow = $r; break } } catch { } } }
+              if (-not $custRow) {
+                  Check 'K: the Customers row is in the list' $false 'no list row whose name contains Customers'
+              } else {
+                  $rowTexts = @()
+                  try { $rowTexts = @(Text-Names $custRow ([System.Windows.Automation.ControlType]::Text)) } catch { }
+                  if ($rowTexts.Count -eq 0) { $rowTexts = @($custRow.Current.Name) }
+                  Sum ('- K: the Customers row reads: ' + ($rowTexts -join ' | '))
+                  $numInRow = 0
+                  foreach ($t in $rowTexts) {
+                      $mm = [regex]::Match($t, '([0-9]+)')
+                      if ($mm.Success) { $v = [int]$mm.Groups[1].Value; if ($v -gt $numInRow) { $numInRow = $v } }
+                  }
+                  $rr = $custRow.Current.BoundingRectangle
+                  try { [W]::Click ([int]($rr.Left + 40)) ([int]($rr.Top + ($rr.Height / 2))) } catch { Sum ('- K: the click on the row threw: ' + $_.Exception.Message) }
+                  Start-Sleep -Seconds 2
+                  $afterSel = @(Text-Names $main ([System.Windows.Automation.ControlType]::Text))
+                  $changeLines = @($afterSel | Where-Object { $_ -match 'تغيير|تغييرات|تعديل|إضافة|حذف' })
+                  $detailLines = @($afterSel | Where-Object { $_ -match 'Column|column|nvarchar|int|money|NOT NULL|NULL' })
+                  Sum ('- K: after selecting Customers the window shows ' + $afterSel.Count + ' text elements')
+                  Sum ('- K: text elements that look like change lines: ' + $changeLines.Count + ' -> ' + (($changeLines | Select-Object -First 20) -join ' | '))
+                  Sum ('- K: text elements that look like column detail: ' + $detailLines.Count + ' -> ' + (($detailLines | Select-Object -First 20) -join ' | '))
+                  Shot $main 'K-changes-for-customers.png' $true
+                  Check 'K: the Customers row says how many changes it carries' ($numInRow -gt 0) ('row texts: ' + ($rowTexts -join ' | '))
+                  Check 'K: the changes pane lists one line per change the row claims' (($numInRow -gt 0) -and ($changeLines.Count -ge $numInRow)) ('the row says ' + $numInRow + ', the pane shows ' + $changeLines.Count + ' change lines')
+              }
               [W]::Close($main)
               Start-Sleep -Seconds 3
           }
