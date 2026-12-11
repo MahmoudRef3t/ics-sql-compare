@@ -27,7 +27,7 @@ jobs:
           New-Item -ItemType Directory -Force -Path app, assets | Out-Null
           $zip = Get-ChildItem -Path . -Filter '*3.0.15-exe*.zip' -File | Select-Object -First 1
           if ($zip) {
-            $expected = 'FA0361A9529843FBE3FF368316F98CBA4945A30FC8475A6F5864CECAB8D8E4B'
+            $expected = 'FA0361A9529843FBE3FF368316F98CBA4945A30FC8475A6F5864CBECAB8D8E4B'
             Write-Host ('build under test: ' + $zip.Name + ' (committed to the branch)')
           } else {
             Write-Host 'the 3.0.15 zip is not in the branch, falling back to the published 3.0.1 asset'
@@ -38,6 +38,7 @@ jobs:
           Get-Item $zip.FullName | Format-List Name, Length
           $hash = (Get-FileHash -LiteralPath $zip.FullName -Algorithm SHA256).Hash
           Write-Host ('sha256: ' + $hash + ' expected: ' + $expected)
+          if ($expected.Length -ne 64) { throw ('the expected sha256 written in this workflow is ' + $expected.Length + ' characters, not 64: ' + $expected) }
           if ($hash -ne $expected) { throw 'sha256 does not match the expected build' }
           Expand-Archive -LiteralPath $zip.FullName -DestinationPath app -Force
           (Get-Item 'app/IcsCompare.exe').VersionInfo | Format-List FileVersion, ProductVersion
