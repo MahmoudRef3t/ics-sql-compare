@@ -693,6 +693,72 @@ jobs:
           Sum ('- build under test: file version {0}, product {1}' -f $vi.FileVersion, $vi.ProductVersion)
           Sum ('- screen {0}x{1}, session {2}' -f $screen.Width, $screen.Height, (Get-Process -Id $PID).SessionId)
 
+          # ---------------- PHASE N: which packaging can connect ----------------
+          Sum '## Phase N: the pair build against the single file, connection test'
+          function N-PickerCount([string]$exe, [string]$label) {
+              $p = Start-Process -FilePath $exe -WorkingDirectory (Split-Path $exe) -PassThru
+              $pid3 = [uint32]$p.Id
+              $main = [IntPtr]::Zero
+              $deadline = (Get-Date).AddSeconds(120)
+              while ((Get-Date) -lt $deadline) {
+                  foreach ($h in [W]::ForPid($pid3)) { if ([W]::IsWindowVisible($h) -and (([W]::Title($h)) -match 'ICS COMPARE \d')) { $main = $h; break } }
+                  if ($main -ne [IntPtr]::Zero) { break }
+                  Start-Sleep -Milliseconds 100
+              }
+              $n = -1; $err = ''
+              if ($main -ne [IntPtr]::Zero) {
+                  Start-Sleep -Seconds 3
+                  $pill = Find-Id $main 'SourcePill'
+                  $before = Visible-Windows
+                  $pop = [IntPtr]::Zero
+                  if ($pill) { Invoke-El $pill | Out-Null }
+                  $deadline = (Get-Date).AddSeconds(10)
+                  while ((Get-Date) -lt $deadline) { Start-Sleep -Milliseconds 100; $pop = New-Window $before; if ($pop -ne [IntPtr]::Zero) { break } }
+                  if ($pop -ne [IntPtr]::Zero) {
+                      $picker = Find-Id $pop 'SourceDatabasePicker'
+                      $list = [IntPtr]::Zero
+                      if ($picker) {
+                          $before2 = Visible-Windows
+                          Invoke-El $picker | Out-Null
+                          $deadline = (Get-Date).AddSeconds(15)
+                          while ((Get-Date) -lt $deadline) { Start-Sleep -Milliseconds 150; $list = New-Window $before2; if ($list -ne [IntPtr]::Zero) { break } }
+                      }
+                      if ($list -ne [IntPtr]::Zero) {
+                          $deadline = (Get-Date).AddSeconds(15)
+                          while ((Get-Date) -lt $deadline) {
+                              $items = Find-Type $list ([System.Windows.Automation.ControlType]::ListItem)
+                              $n = 0; if ($items) { $n = $items.Count }
+                              if ($n -gt 0) { break }
+                              Start-Sleep -Milliseconds 250
+                          }
+                          if ($n -eq 0) {
+                              $dumpN = @()
+                              foreach ($el in (All-Of $list)) { try { $dumpN += $el.Current.Name } catch { } }
+                              $err = (($dumpN | Where-Object { $_ -ne '' }) -join ' / ')
+                              Shot $list ('N-' + $label + '-empty.png') $true
+                          }
+                      }
+                  }
+                  foreach ($h in (Visible-Windows | Where-Object { $before -notcontains $_ })) { [W]::Close($h); Start-Sleep -Milliseconds 150 }
+                  [W]::Close($main)
+              }
+              Start-Sleep -Seconds 3
+              if (-not $p.HasExited) { Stop-Process -Id $pid3 -Force -ErrorAction SilentlyContinue }
+              Start-Sleep -Milliseconds 800
+              Sum ('- N ' + $label + ': picker items ' + $n + $(if ($err -ne '') { '; what the list said: ' + $err } else { '' }))
+              return $n
+          }
+          $pairExe = Join-Path (Join-Path $PWD 'app_pair') 'IcsCompare.exe'
+          $nPair = -1
+          if (Test-Path $pairExe) { $nPair = N-PickerCount $pairExe 'pair build' } else { Sum '- N: no pair build on the branch' }
+          $nSingle = N-PickerCount $exePath 'single file'
+          Check 'N: the pair build lists databases' ($nPair -gt 0) ('items ' + $nPair)
+          Check 'N: the single file lists databases' ($nSingle -gt 0) ('items ' + $nSingle)
+          if ($nPair -gt 0 -and $nSingle -le 0) {
+              Sum '- N: only the pair build connects, so the rest of this run uses the pair build'
+              $exePath = $pairExe
+          }
+
           # ---------------- PHASE M: the four cold-path measurements ----------------
           Sum '## Phase M: first-launch cost, the pair build against the single file'
           function M-Launch([string]$exe, [string]$label) {
