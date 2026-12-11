@@ -25,12 +25,12 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           New-Item -ItemType Directory -Force -Path app, assets | Out-Null
-          $zip = Get-ChildItem -Path . -Filter '*3.0.4-exe*.zip' -File | Select-Object -First 1
+          $zip = Get-ChildItem -Path . -Filter '*3.0.5-exe*.zip' -File | Select-Object -First 1
           if ($zip) {
-            $expected = '53BAAAEF1A566A002DAD5638019D54797EAF6A60C7277D2172FFC8C9731C0CD1'
+            $expected = 'F1D5E0BF9DDB5FA990EECD42A7A792FBA2126424AC20EC9572ADAA99F698D2F7'
             Write-Host ('build under test: ' + $zip.Name + ' (committed to the branch)')
           } else {
-            Write-Host 'the 3.0.4 zip is not in the branch, falling back to the published 3.0.1 asset'
+            Write-Host 'the 3.0.5 zip is not in the branch, falling back to the published 3.0.1 asset'
             gh release download v3.0.1 --repo MahmoudRef3t/ics-sql-compare --pattern 'ics-sql-compare-3.0.1-exe.zip' --dir assets
             $zip = Get-Item 'assets/ics-sql-compare-3.0.1-exe.zip'
             $expected = '23EBEB314BE62F6AAE77792238C6E925681AEA266DB6BE5EFD993FF7AC670D1F'
@@ -81,7 +81,7 @@ jobs:
           UISMOKE_SERVER: '(localdb)\MSSQLLocalDB'
           UISMOKE_DB_A: 'CompareA'
           UISMOKE_DB_B: 'CompareB'
-          PRODUCT_VERSION: '3.0.4'
+          PRODUCT_VERSION: '3.0.5'
         run: |
           # Full UI matrix for an ICS SQL COMPARE build on a real Windows runner.
           # Phase A: set both sides the way a person would (popovers + database picker), then Compare.
@@ -268,13 +268,14 @@ jobs:
               $sw = [System.Diagnostics.Stopwatch]::StartNew()
               $samples = New-Object System.Collections.ArrayList
               $firstSeen = $null; $cancelEnabled = ''
+              $script:cardCancelId = ''; $script:cardCancelName = ''
               while ($sw.Elapsed.TotalSeconds -lt $timeoutSeconds) {
                   $card = Find-Name $main 'COMPARING'
                   if ($card) {
                       if ($null -eq $firstSeen) {
                           $firstSeen = [Math]::Round($sw.Elapsed.TotalSeconds, 1)
                           $cancel = Find-Name $main 'Cancel'
-                          if ($cancel) { $cancelEnabled = [string]$cancel.Current.IsEnabled }
+                          if ($cancel) { $cancelEnabled = [string]$cancel.Current.IsEnabled; $script:cardCancelId = $cancel.Current.AutomationId; $script:cardCancelName = $cancel.Current.Name }
                       }
                       if ($samples.Count -lt 6) {
                           $texts = Text-Names $main ([System.Windows.Automation.ControlType]::Text)
@@ -688,6 +689,7 @@ jobs:
               Invoke-El $compare | Out-Null
               Start-Sleep -Milliseconds 250
               $null = Compare-Timeline 180
+              Check 'A: the comparing card Cancel carries the id CancelRead' ($script:cardCancelId -eq 'CancelRead') ('id="' + $script:cardCancelId + '" name="' + $script:cardCancelName + '"')
               Start-Sleep -Seconds 2
           }
           $saveAfter = Find-Id $main 'SaveScript'
@@ -816,6 +818,7 @@ jobs:
           # menu audit
           Close-Strays
           $menu = Find-Id $main 'MenuToggle'
+          if (-not $menu) { $menu = Find-Id $main 'MoreMenu' }
           if ($menu) {
               $before = Visible-Windows
               Invoke-El $menu | Out-Null
@@ -824,7 +827,7 @@ jobs:
               while ((Get-Date) -lt $deadline) { $mw = New-Window $before; if ($mw -ne [IntPtr]::Zero) { break }; Start-Sleep -Milliseconds 300 }
               if ($mw -ne [IntPtr]::Zero) { Start-Sleep -Milliseconds 800; [void](Button-Audit $mw 'menu' $false); Shot $mw 'B-menu.png' $true }
               [System.Windows.Forms.SendKeys]::SendWait('{ESC}'); Start-Sleep -Milliseconds 600
-          }
+          } else { Sum '- the menu button was not found by id (MenuToggle / MoreMenu)' }
 
           # animation frames: popover open and theme switch
           Close-Strays
@@ -886,6 +889,86 @@ jobs:
           Shot $main 'B-after-hammer.png' $true
           Dump $main 'B: main window after hammer'
 
+          # ---------------- PHASE C: timed frame burst for the video ----------------
+          Close-Strays
+          if ($proc -and -not $proc.HasExited) { Stop-Process -Id $procId -Force -ErrorAction SilentlyContinue }
+          Start-Sleep -Seconds 2
+          Sum '## Phase C: timed frame burst for the video'
+          $framesDir = Join-Path $art 'frames'
+          if (Test-Path $framesDir) { Remove-Item -Recurse -Force $framesDir }
+          New-Item -ItemType Directory -Force -Path $framesDir | Out-Null
+          $stopFile = Join-Path $art 'burst.stop'
+          if (Test-Path $stopFile) { Remove-Item -LiteralPath $stopFile -Force }
+          $script:proc = Start-Process -FilePath $exePath -WorkingDirectory (Split-Path $exePath) -PassThru
+          $script:procId = [uint32]$script:proc.Id
+          $burstJob = Start-Job -Name frameburst -ArgumentList $src, $script:procId, $framesDir, $stopFile -ScriptBlock {
+              param($cs, $procId, $dir, $stop)
+              Add-Type -AssemblyName System.Drawing
+              Add-Type -TypeDefinition $cs -Language CSharp
+              $n = 0
+              $sw = [System.Diagnostics.Stopwatch]::StartNew()
+              while (-not (Test-Path $stop)) {
+                  $t0 = $sw.Elapsed.TotalMilliseconds
+                  try {
+                      $fg = [W]::GetForegroundWindow()
+                      $mine = @([W]::ForPid([uint32]$procId) | Where-Object { [W]::IsWindowVisible($_) })
+                      $h = [IntPtr]::Zero
+                      if ($fg -ne [IntPtr]::Zero -and ($mine -contains $fg)) { $h = $fg }
+                      elseif ($mine.Count -gt 0) { $h = $mine[0] }
+                      if ($h -ne [IntPtr]::Zero) {
+                          $r = New-Object 'W+RECT'
+                          if ([W]::GetWindowRect($h, [ref]$r)) {
+                              $w = $r.Right - $r.Left; $hh = $r.Bottom - $r.Top
+                              if ($w -gt 0 -and $hh -gt 0) {
+                                  $bmp = New-Object System.Drawing.Bitmap($w, $hh)
+                                  $g = [System.Drawing.Graphics]::FromImage($bmp)
+                                  $hdc = $g.GetHdc()
+                                  [void][W]::PrintWindow($h, $hdc, 0)
+                                  $g.ReleaseHdc($hdc); $g.Dispose()
+                                  $n++
+                                  $bmp.Save((Join-Path $dir ('frame-{0:0000}.png' -f $n)), [System.Drawing.Imaging.ImageFormat]::Png)
+                                  $bmp.Dispose()
+                              }
+                          }
+                      }
+                  } catch { }
+                  $el = $sw.Elapsed.TotalMilliseconds - $t0
+                  $wait = 250 - $el
+                  if ($wait -gt 0) { Start-Sleep -Milliseconds ([int]$wait) }
+              }
+              return $n
+          }
+          $main = [IntPtr]::Zero
+          $deadline = (Get-Date).AddSeconds(60)
+          while ((Get-Date) -lt $deadline) {
+              foreach ($h in [W]::ForPid($script:procId)) { if ([W]::IsWindowVisible($h) -and ([W]::Title($h)) -match 'ICS SQL COMPARE \d') { $main = $h; break } }
+              if ($main -ne [IntPtr]::Zero) { break }
+              Start-Sleep -Milliseconds 200
+          }
+          $script:main = $main
+          Sum ('- C: main window for the burst pass: ' + [W]::Title($main))
+          Start-Sleep -Seconds 2
+          Connect-Side 'SourcePill' 'SourceDatabasePicker' $env:UISMOKE_DB_A 'C source'
+          Connect-Side 'TargetPill' 'TargetDatabasePicker' $env:UISMOKE_DB_B 'C target'
+          $cmpC = Find-Name $main 'Compare'
+          if ($cmpC) { Invoke-El $cmpC | Out-Null; $null = Wait-Compare 180; Start-Sleep -Seconds 2 }
+          $itemsC = Find-Type $main ([System.Windows.Automation.ControlType]::ListItem)
+          if ($itemsC -and $itemsC.Count -gt 0) { try { $rb = $itemsC[0].Current.BoundingRectangle; [W]::Click([int]($rb.Left + $rb.Width / 2), [int]($rb.Top + $rb.Height / 2)); Start-Sleep -Milliseconds 1500 } catch { } }
+          $dtC = Find-Id $main 'DefinitionsTab'; if ($dtC) { Invoke-El $dtC | Out-Null; Start-Sleep -Milliseconds 1800 }
+          $stC = Find-Id $main 'ScriptTab'; if ($stC) { Invoke-El $stC | Out-Null; Start-Sleep -Milliseconds 2000 }
+          $thC = Find-Id $main 'ToggleTheme'
+          if ($thC) { Invoke-El $thC | Out-Null; Start-Sleep -Milliseconds 1600; Invoke-El $thC | Out-Null; Start-Sleep -Milliseconds 1400 }
+          $dtC2 = Find-Id $main 'DefinitionsTab'; if ($dtC2) { Invoke-El $dtC2 | Out-Null; Start-Sleep -Milliseconds 1000 }
+          [W]::Close($main)
+          Start-Sleep -Milliseconds 900
+          New-Item -ItemType File -Path $stopFile -Force | Out-Null
+          $burstReturn = 0
+          try { $burstReturn = (Receive-Job -Job $burstJob -Wait -AutoRemoveJob) } catch { }
+          $frameCount = @(Get-ChildItem -Path $framesDir -Filter 'frame-*.png' -File).Count
+          Sum ('- C: burst job returned ' + $burstReturn + ', frames on disk ' + $frameCount)
+          Check 'C: the frame burst produced at least 100 frames' ($frameCount -ge 100) ('frames: ' + $frameCount)
+          if ($frameCount -gt 0) { $fs = @(Get-ChildItem -Path $framesDir -Filter 'frame-*.png' -File | Measure-Object -Property Length -Sum); Sum ('- C: frames total ' + [Math]::Round($fs.Sum / 1MB, 1) + ' MB, first frame ' + (Get-ChildItem -Path $framesDir -Filter 'frame-*.png' -File | Select-Object -First 1).Name) }
+
           $checks | Format-Table -AutoSize | Out-String -Width 250 | Set-Content -LiteralPath (Join-Path $art 'summary.txt')
           $checks | ConvertTo-Json -Depth 4 | Set-Content -LiteralPath (Join-Path $art 'summary.json')
           if (-not $proc.HasExited) { Stop-Process -Id $procId -Force -ErrorAction SilentlyContinue }
@@ -915,7 +998,7 @@ jobs:
         shell: powershell
         run: |
           New-Item -ItemType Directory -Force -Path ci/evidence | Out-Null
-          Copy-Item artifacts\* ci/evidence -Force -ErrorAction SilentlyContinue
+          Copy-Item artifacts\* ci/evidence -Recurse -Force -ErrorAction SilentlyContinue
           if (Test-Path matrix.mp4) { Copy-Item matrix.mp4 ci/evidence -Force }
           git config user.email 'actions@github.com'
           git config user.name 'ui-matrix'
