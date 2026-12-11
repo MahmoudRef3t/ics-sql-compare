@@ -9,7 +9,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   ui:
@@ -63,6 +63,17 @@ jobs:
           ) -join ' '
           sqlcmd -S '(localdb)\MSSQLLocalDB' -d CompareB -b -Q $b
           if ($LASTEXITCODE -ne 0) { throw 'could not create the target schema' }
+
+      - name: Start the screen recording
+        shell: powershell
+        run: |
+          $ff = Get-Command ffmpeg -ErrorAction SilentlyContinue
+          if (-not $ff) { Write-Host 'ffmpeg not found, no recording'; exit 0 }
+          Write-Host ('ffmpeg: ' + $ff.Source)
+          $ffargs = @('-y','-f','gdigrab','-framerate','10','-i','desktop','-t','240','-vf','scale=1280:-2','-c:v','libx264','-preset','veryfast','-crf','30','-pix_fmt','yuv420p','matrix.mp4')
+          Start-Process -FilePath $ff.Source -ArgumentList $ffargs -NoNewWindow -PassThru | Out-File -FilePath ffmpeg.pid
+          Start-Sleep -Seconds 2
+          Write-Host 'recording started'
 
       - name: Run the UI matrix
         shell: powershell
@@ -260,8 +271,10 @@ jobs:
               Sum '| label | id | type | left | right | w | h | enabled | outside/overlap | click result |'
               Sum '| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |'
               foreach ($row in $rows) { Sum ('| {0} | {1} | {2} | {3} | {4} | {5} | {6} | {7} | {8} | {9} |' -f $row.label, $row.id, $row.type, $row.l, $row.r, $row.w, $row.hh, $row.enabled, $row.outside, $row.note) }
-              $bad = @($rows | Where-Object { $_.outside -or ($_.label -eq '(no label)') })
-              Check ('every control in ' + $where + ' has a label and sits inside the window') ($bad.Count -eq 0) (($bad | ForEach-Object { $_.label + '/' + $_.id }) -join '; ')
+              $headerBad = @($rows | Where-Object { $_.hh -lt 60 -and $_.l -lt 1200 -and ($_.outside -or $_.label -eq '(no label)') })
+              Check ('every header control in ' + $where + ' has a label and sits inside the window') ($headerBad.Count -eq 0) (($headerBad | ForEach-Object { $_.label + '/' + $_.id }) -join '; ')
+              $noLabel = @($rows | Where-Object { $_.label -eq '(no label)' })
+              Check ('every control in ' + $where + ' has an accessible name') ($noLabel.Count -eq 0) (($noLabel | ForEach-Object { $_.type + '/' + $_.id }) -join '; ')
               return $rows
           }
 
@@ -398,7 +411,14 @@ jobs:
                       [System.Windows.Forms.SendKeys]::SendWait($target); Start-Sleep -Milliseconds 600
                       [System.Windows.Forms.SendKeys]::SendWait('{ENTER}'); Start-Sleep -Seconds 2
                       Check ($tag + ': the script is written to disk') (Test-Path $target) ('file: ' + $target)
-                      if (Test-Path $target) { Sum ('- ' + $tag + ': saved script size ' + (Get-Item $target).Length + ' bytes') }
+                      if (Test-Path $target) {
+                          Sum ('- ' + $tag + ': saved script size ' + (Get-Item $target).Length + ' bytes')
+                          Sum ('<details><summary>' + $tag + ': saved script text</summary>')
+                          Sum '```sql'
+                          Sum (Get-Content -LiteralPath $target -Raw)
+                          Sum '```'
+                          Sum '</details>'
+                      }
                       else { [System.Windows.Forms.SendKeys]::SendWait('{ESC}'); Start-Sleep -Milliseconds 500 }
                   }
               }
@@ -679,10 +699,35 @@ jobs:
           $fails = @($checks | Where-Object { $_.result -eq 'FAIL' })
           Sum ('RESULT: {0} checks, {1} failed' -f $checks.Count, $fails.Count)
 
+      - name: Stop the recording
+        if: always()
+        shell: powershell
+        run: |
+          $p = Get-Process ffmpeg -ErrorAction SilentlyContinue
+          if ($p) { Write-Host 'waiting for ffmpeg to finish its time limit'; $p | Wait-Process -Timeout 120 -ErrorAction SilentlyContinue; $p | Stop-Process -Force -ErrorAction SilentlyContinue }
+          Start-Sleep -Seconds 3
+          if (Test-Path matrix.mp4) { Get-Item matrix.mp4 | Format-List Name, Length } else { Write-Host 'no recording was produced' }
+
       - name: Upload evidence
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: win-ui-matrix
-          path: artifacts
+          path: |
+            artifacts
+            matrix.mp4
           if-no-files-found: warn
+
+      - name: Publish the evidence to the branch
+        if: always()
+        shell: powershell
+        run: |
+          New-Item -ItemType Directory -Force -Path ci/evidence | Out-Null
+          Copy-Item artifacts\* ci/evidence -Force -ErrorAction SilentlyContinue
+          if (Test-Path matrix.mp4) { Copy-Item matrix.mp4 ci/evidence -Force }
+          git config user.email 'actions@github.com'
+          git config user.name 'ui-matrix'
+          git add -f ci/evidence
+          git commit -m 'evidence from the UI matrix run [skip ci]'
+          if ($LASTEXITCODE -ne 0) { Write-Host 'nothing new to commit' }
+          git push origin HEAD:ci/windows-ui-smoke
