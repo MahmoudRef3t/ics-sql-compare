@@ -299,42 +299,86 @@ jobs:
               Log ('popover still visible after close: ' + [W]::IsWindowVisible($popup))
           }
 
+          function Find-Name([IntPtr]$hwnd, [string]$name) {
+              $e = $null
+              try { $e = [System.Windows.Automation.AutomationElement]::FromHandle($hwnd) } catch { return $null }
+              if (-not $e) { return $null }
+              $cond = [System.Windows.Automation.PropertyCondition]::new([System.Windows.Automation.AutomationElement]::NameProperty, $name)
+              return $e.FindFirst([System.Windows.Automation.TreeScope]::Descendants, $cond)
+          }
+
           $source = Open-Pill 'SourcePill' 'source' '02-source'
           if ($source) {
               $edits = Find-Type $source.popup ([System.Windows.Automation.ControlType]::Edit)
               $editCount = 0
               if ($edits) { $editCount = $edits.Count }
-              Check 'source popover has text fields' ($editCount -gt 0) ('fields: ' + $editCount) 'soft'
-              if ($editCount -gt 0) {
-                  $i = 0
-                  foreach ($ed in $edits) {
-                      try { Sum ('  edit {0}: id="{1}" name="{2}"' -f $i, $ed.Current.AutomationId, $ed.Current.Name) } catch { }
-                      $i++
-                  }
+              Check 'source popover has the server and login fields' ($editCount -ge 2) ('fields: ' + $editCount)
+              $picker = Find-Id $source.popup 'SourceDatabasePicker'
+              Check 'source popover has the database picker' ($null -ne $picker) 'AutomationId SourceDatabasePicker'
+
+              if ($edits -and $edits.Count -gt 0) {
                   try {
                       $edits[0].GetCurrentPattern([System.Windows.Automation.ValuePattern]::Pattern).SetValue($env:UISMOKE_SERVER)
-                      Sum ('typed the server into edit 0: ' + $env:UISMOKE_SERVER)
-                  } catch { Sum ('typing into edit 0 failed: ' + $_.Exception.Message) }
-                  try { $edits[0].SetFocus(); Start-Sleep -Milliseconds 300; [System.Windows.Forms.SendKeys]::SendWait('{ENTER}') } catch { }
-                  Start-Sleep -Seconds 3
-                  Dump-Tree $source.popup 'source popover after typing the server'
-                  Shot $source.popup '03-source-after-server.png'
+                      Start-Sleep -Milliseconds 500
+                      $now = $edits[0].GetCurrentPattern([System.Windows.Automation.ValuePattern]::Pattern).Current.Value
+                      Check 'the server name goes into the server field' ($now -eq $env:UISMOKE_SERVER) ('field now reads "' + $now + '"')
+                  } catch { Check 'the server name goes into the server field' $false $_.Exception.Message }
+                  Start-Sleep -Seconds 1
               }
-              Close-Popup $source.popup $source.pill
-              Start-Sleep -Milliseconds 600
-              $source = Open-Pill 'SourcePill' 'source (reopened)' '04-source-reopened'
-              if ($source) {
-                  Start-Sleep -Seconds 4
-                  Dump-Tree $source.popup 'source popover reopened after server was typed'
-                  Shot $source.popup '05-source-reopened.png'
-                  $names = Get-ListNames $source.popup
-                  Check 'the database list loads a real database' ($names -contains $env:UISMOKE_DB) ('expected "' + $env:UISMOKE_DB + '", list: ' + ($names -join ', ')) 'soft'
-                  Close-Popup $source.popup $source.pill
+
+              if ($picker) {
+                  $before2 = @([W]::ForPid($procId) | Where-Object { [W]::IsWindowVisible($_) })
+                  Check 'the database picker can be clicked' (Invoke-Element $picker) ''
+                  $nested = [IntPtr]::Zero
+                  $deadline = (Get-Date).AddSeconds(25)
+                  while ((Get-Date) -lt $deadline) {
+                      $nested = New-Window $before2
+                      if ($nested -ne [IntPtr]::Zero) { break }
+                      Start-Sleep -Milliseconds 400
+                  }
+                  if ($nested -eq [IntPtr]::Zero) {
+                      Check 'the database list opens inside the popover' $false 'no new window appeared'
+                  } else {
+                      Start-Sleep -Seconds 4
+                      Check 'the database list opens inside the popover' $true ('new window hwnd=' + $nested)
+                      Dump-Tree $nested 'database list'
+                      Shot $nested '03-database-list.png'
+                      $names = Get-ListNames $nested
+                      Sum ('- database names offered: ' + ($names -join ', '))
+                      Check 'the database list shows a real database from the server' ($names -contains $env:UISMOKE_DB) ('expected "' + $env:UISMOKE_DB + '", got: ' + ($names -join ', '))
+                      $items = Find-Type $nested ([System.Windows.Automation.ControlType]::ListItem)
+                      $picked = $false
+                      if ($items) {
+                          foreach ($it in $items) {
+                              try {
+                                  if ($it.Current.Name -eq $env:UISMOKE_DB) {
+                                      $it.GetCurrentPattern([System.Windows.Automation.SelectionItemPattern]::Pattern).Select()
+                                      $picked = $true
+                                      break
+                                  }
+                              } catch { }
+                          }
+                      }
+                      Check 'a database can be selected' $picked ''
+                      Start-Sleep -Milliseconds 900
+                      Shot $nested '04-database-selected.png'
+                  }
               }
+
+              $done = Find-Name $source.popup 'Done'
+              if ($done) { Invoke-Element $done | Out-Null; Start-Sleep -Milliseconds 900 }
+              Shot $main '05-main-after-picking.png'
+              $shown = Find-Name $main $env:UISMOKE_DB
+              Check 'the picked database shows on the main window' ($null -ne $shown) ('looking for "' + $env:UISMOKE_DB + '" in the main window')
+              Dump-Tree $main 'main window after picking'
           }
 
           $target = Open-Pill 'TargetPill' 'target' '06-target'
-          if ($target) { Close-Popup $target.popup $target.pill }
+          if ($target) {
+              $tPicker = Find-Id $target.popup 'TargetDatabasePicker'
+              Check 'target popover has the database picker' ($null -ne $tPicker) 'AutomationId TargetDatabasePicker'
+              Close-Popup $target.popup $target.pill
+          }
           Shot $main '07-main-window-after.png'
 
           $checks | Format-Table -AutoSize | Out-String -Width 240 | Set-Content -LiteralPath (Join-Path $art 'summary.txt')
