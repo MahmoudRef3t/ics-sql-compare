@@ -616,6 +616,94 @@ jobs:
           Sum ('- build under test: file version {0}, product {1}' -f $vi.FileVersion, $vi.ProductVersion)
           Sum ('- screen {0}x{1}, session {2}' -f $screen.Width, $screen.Height, (Get-Process -Id $PID).SessionId)
 
+          # ---------------- PHASE F: startup timing, cold and warm ----------------
+          Sum '## Phase F: startup timing'
+          Sum '- t0 is the moment Start-Process returns; polling granularity is about 5ms plus one PrintWindow per sample; cold means the app state folder is emptied first, warm means the files the previous run left are kept. The OS file cache cannot be dropped on a hosted runner, so cold here is a fresh app profile, not a cold disk.'
+          function Paint-Count([IntPtr]$hwnd) {
+              $r = New-Object 'W+RECT'
+              if (-not [W]::GetWindowRect($hwnd, [ref]$r)) { return 0 }
+              $w = $r.Right - $r.Left; $hh = $r.Bottom - $r.Top
+              if ($w -le 0 -or $hh -le 0) { return 0 }
+              $bmp = New-Object System.Drawing.Bitmap($w, $hh)
+              $g = [System.Drawing.Graphics]::FromImage($bmp)
+              $hdc = $g.GetHdc()
+              [void][W]::PrintWindow($hwnd, $hdc, 0)
+              $g.ReleaseHdc($hdc); $g.Dispose()
+              $set = @{}
+              for ($y = 0; $y -lt $hh; $y += 9) {
+                  for ($x = 0; $x -lt $w; $x += 9) {
+                      $set[$bmp.GetPixel($x, $y).ToArgb()] = 1
+                      if ($set.Count -gt 40) { $bmp.Dispose(); return $set.Count }
+                  }
+              }
+              $bmp.Dispose()
+              return $set.Count
+          }
+          function Launch-Timed([string]$kind, [int]$n) {
+              Get-Process IcsSqlCompare -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue
+              Start-Sleep -Milliseconds 900
+              if ($kind -eq 'cold' -and (Test-Path $settingsDir)) {
+                  Get-ChildItem -LiteralPath $settingsDir -File -ErrorAction SilentlyContinue | Remove-Item -Force -ErrorAction SilentlyContinue
+              }
+              $sw = [System.Diagnostics.Stopwatch]::StartNew()
+              $p = Start-Process -FilePath $exePath -WorkingDirectory (Split-Path $exePath) -PassThru
+              $p2 = [uint32]$p.Id
+              $splashAt = -1; $splashPaintAt = -1; $mainAt = -1; $mainPaintAt = -1; $respAt = -1
+              $splash = [IntPtr]::Zero; $m = [IntPtr]::Zero
+              while ($sw.ElapsedMilliseconds -lt 30000) {
+                  if ($splash -eq [IntPtr]::Zero) {
+                      foreach ($h in [W]::ForPid($p2)) {
+                          if (-not [W]::IsWindowVisible($h)) { continue }
+                          if ([W]::Title($h) -match '^ICS SQL COMPARE$') { $splash = $h; $splashAt = $sw.ElapsedMilliseconds; break }
+                      }
+                  }
+                  if ($splash -ne [IntPtr]::Zero -and $splashPaintAt -lt 0) {
+                      if ((Paint-Count $splash) -gt 2) { $splashPaintAt = $sw.ElapsedMilliseconds }
+                  }
+                  if ($m -eq [IntPtr]::Zero) {
+                      foreach ($h in [W]::ForPid($p2)) {
+                          if (-not [W]::IsWindowVisible($h)) { continue }
+                          if ([W]::Title($h) -match 'ICS SQL COMPARE \d') { $m = $h; $mainAt = $sw.ElapsedMilliseconds; break }
+                      }
+                  }
+                  if ($m -ne [IntPtr]::Zero -and $mainPaintAt -lt 0) {
+                      if ((Paint-Count $m) -gt 20) { $mainPaintAt = $sw.ElapsedMilliseconds }
+                  }
+                  if ($mainPaintAt -ge 0 -and $respAt -lt 0) {
+                      $sw2 = [System.Diagnostics.Stopwatch]::StartNew()
+                      try { $null = (Root $m).Current.Name } catch { }
+                      $sw2.Stop()
+                      if ($sw2.ElapsedMilliseconds -lt 1000) { $respAt = $sw.ElapsedMilliseconds }
+                  }
+                  if ($splashPaintAt -ge 0 -and $mainPaintAt -ge 0 -and $respAt -ge 0) { break }
+                  Start-Sleep -Milliseconds 5
+              }
+              $sw.Stop()
+              Sum ('- F ' + $kind + ' ' + $n + ': splash exists ' + $splashAt + 'ms, splash painted ' + $splashPaintAt + 'ms, main window exists ' + $mainAt + 'ms, main painted ' + $mainPaintAt + 'ms, responsive ' + $respAt + 'ms')
+              Check ('F: ' + $kind + ' ' + $n + ' reaches a painted, responsive main window') ($mainPaintAt -ge 0 -and $respAt -ge 0) ('main painted ' + $mainPaintAt + 'ms, responsive ' + $respAt + 'ms')
+              return [pscustomobject]@{ kind = $kind; splash = $splashAt; splashPaint = $splashPaintAt; main = $mainAt; mainPaint = $mainPaintAt; resp = $respAt }
+          }
+          $fResults = @()
+          for ($i = 1; $i -le 3; $i++) { $fResults += (Launch-Timed 'cold' $i) }
+          for ($i = 1; $i -le 3; $i++) { $fResults += (Launch-Timed 'warm' $i) }
+          Sum '| run | splash exists | splash painted | main exists | main painted | responsive |'
+          Sum '| --- | --- | --- | --- | --- | --- |'
+          foreach ($r in $fResults) { Sum ('| {0} | {1} | {2} | {3} | {4} | {5} |' -f $r.kind, $r.splash, $r.splashPaint, $r.main, $r.mainPaint, $r.resp) }
+          foreach ($kind in @('cold', 'warm')) {
+              foreach ($metric in @('splash', 'splashPaint', 'main', 'mainPaint', 'resp')) {
+                  $vals = @($fResults | Where-Object { $_.kind -eq $kind } | ForEach-Object { $_.$metric } | Where-Object { $_ -ge 0 } | Sort-Object)
+                  if ($vals.Count -gt 0) {
+                      $med = $vals[[int][Math]::Floor($vals.Count / 2)]
+                      Sum ('- F ' + $kind + ' ' + $metric + ': min ' + $vals[0] + 'ms, median ' + $med + 'ms, max ' + $vals[-1] + 'ms over ' + $vals.Count + ' runs')
+                  } else {
+                      Sum ('- F ' + $kind + ' ' + $metric + ': never observed')
+                  }
+              }
+          }
+          Check 'F: the splash window is painted on every launch' ((@($fResults | Where-Object { $_.splashPaint -lt 0 })).Count -eq 0) ('missed on ' + (@($fResults | Where-Object { $_.splashPaint -lt 0 })).Count + ' runs')
+          Get-Process IcsSqlCompare -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue
+          Start-Sleep -Milliseconds 800
+
           # ---------------- PHASE A: set both sides through the UI, no preset ----------------
           if (Test-Path $settingsFile) { Remove-Item -LiteralPath $settingsFile -Force }
           Sum '## Phase A: connect through the popovers and the picker, then Compare'
