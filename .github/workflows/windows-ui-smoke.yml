@@ -693,8 +693,34 @@ jobs:
           Sum ('- build under test: file version {0}, product {1}' -f $vi.FileVersion, $vi.ProductVersion)
           Sum ('- screen {0}x{1}, session {2}' -f $screen.Width, $screen.Height, (Get-Process -Id $PID).SessionId)
 
+          # ---------------- LocalDB state, printed first ----------------
+          Sum '## The LocalDB instance at the start of the matrix'
+          try {
+              Sum '```'
+              Sum ((& sqllocaldb info 2>&1) -join "`n")
+              Sum '---'
+              Sum ((& sqllocaldb info MSSQLLocalDB 2>&1) -join "`n")
+              Sum '---'
+              Sum ((& sqllocaldb info MSSQLLocalDB 2>&1 | Out-String))
+              Sum '```'
+          } catch { Sum ('- sqllocaldb could not be run: ' + $_.Exception.Message) }
+          try {
+              $ping = & sqlcmd -S '(localdb)\MSSQLLocalDB' -b -Q "SELECT name FROM sys.databases" -h -1 2>&1
+              Sum ('- sqlcmd against (localdb)\MSSQLLocalDB at matrix start: ' + (($ping | Out-String).Trim()))
+          } catch { Sum ('- sqlcmd failed: ' + $_.Exception.Message) }
+
           # ---------------- PHASE N: which packaging can connect ----------------
-          Sum '## Phase N: the pair build against the single file, connection test'
+          Sum '## Phase N: the pair build against the single file, same saved pair, connection test'
+          New-Item -ItemType Directory -Force -Path $settingsDir | Out-Null
+          $nLines = @(
+          '# ICS COMPARE settings',
+          'theme=light',
+          ('source=Data Source=' + $env:UISMOKE_SERVER + ';Initial Catalog=' + $env:UISMOKE_DB_A + ';Integrated Security=True'),
+          ('target=Data Source=' + $env:UISMOKE_SERVER + ';Initial Catalog=' + $env:UISMOKE_DB_B + ';Integrated Security=True'),
+          'windowwidth=1000', 'windowheight=696', 'windowmaximized=false', 'takebackup=true', 'rememberpasswords=true'
+          )
+          Set-Content -LiteralPath $settingsFile -Value $nLines -Encoding ASCII
+          Sum '- N: seeded the same saved pair into settings.ini for both builds'
           function N-PickerCount([string]$exe, [string]$label) {
               $p = Start-Process -FilePath $exe -WorkingDirectory (Split-Path $exe) -PassThru
               $pid3 = [uint32]$p.Id
@@ -705,47 +731,57 @@ jobs:
                   if ($main -ne [IntPtr]::Zero) { break }
                   Start-Sleep -Milliseconds 100
               }
-              $n = -1; $err = ''
+              $n = -1; $err = ''; $stage = 'the main window never appeared'
               if ($main -ne [IntPtr]::Zero) {
-                  Start-Sleep -Seconds 3
+                  Start-Sleep -Seconds 6
+                  $stage = 'the pill was not found'
                   $pill = Find-Id $main 'SourcePill'
-                  $before = Visible-Windows
-                  $pop = [IntPtr]::Zero
-                  if ($pill) { Invoke-El $pill | Out-Null }
-                  $deadline = (Get-Date).AddSeconds(10)
-                  while ((Get-Date) -lt $deadline) { Start-Sleep -Milliseconds 100; $pop = New-Window $before; if ($pop -ne [IntPtr]::Zero) { break } }
-                  if ($pop -ne [IntPtr]::Zero) {
-                      $picker = Find-Id $pop 'SourceDatabasePicker'
-                      $list = [IntPtr]::Zero
-                      if ($picker) {
-                          $before2 = Visible-Windows
-                          Invoke-El $picker | Out-Null
-                          $deadline = (Get-Date).AddSeconds(15)
-                          while ((Get-Date) -lt $deadline) { Start-Sleep -Milliseconds 150; $list = New-Window $before2; if ($list -ne [IntPtr]::Zero) { break } }
-                      }
-                      if ($list -ne [IntPtr]::Zero) {
-                          $deadline = (Get-Date).AddSeconds(15)
-                          while ((Get-Date) -lt $deadline) {
-                              $items = Find-Type $list ([System.Windows.Automation.ControlType]::ListItem)
-                              $n = 0; if ($items) { $n = $items.Count }
-                              if ($n -gt 0) { break }
-                              Start-Sleep -Milliseconds 250
+                  if ($pill) {
+                      $before = Visible-Windows
+                      $pop = [IntPtr]::Zero
+                      Invoke-El $pill | Out-Null
+                      $deadline = (Get-Date).AddSeconds(15)
+                      while ((Get-Date) -lt $deadline) { Start-Sleep -Milliseconds 100; $pop = New-Window $before; if ($pop -ne [IntPtr]::Zero) { break } }
+                      if ($pop -eq [IntPtr]::Zero) {
+                          $stage = 'the popover did not open'
+                      } else {
+                          Start-Sleep -Milliseconds 800
+                          $stage = 'the picker button was not found'
+                          $picker = Find-Id $pop 'SourceDatabasePicker'
+                          if ($picker) {
+                              $before2 = Visible-Windows
+                              $list = [IntPtr]::Zero
+                              Invoke-El $picker | Out-Null
+                              $deadline = (Get-Date).AddSeconds(20)
+                              while ((Get-Date) -lt $deadline) { Start-Sleep -Milliseconds 150; $list = New-Window $before2; if ($list -ne [IntPtr]::Zero) { break } }
+                              if ($list -eq [IntPtr]::Zero) {
+                                  $stage = 'the list window did not open'
+                              } else {
+                                  $stage = 'the list opened but stayed empty'
+                                  $deadline = (Get-Date).AddSeconds(20)
+                                  while ((Get-Date) -lt $deadline) {
+                                      $items = Find-Type $list ([System.Windows.Automation.ControlType]::ListItem)
+                                      $n = 0; if ($items) { $n = $items.Count }
+                                      if ($n -gt 0) { $stage = 'filled'; break }
+                                      Start-Sleep -Milliseconds 250
+                                  }
+                                  if ($n -le 0) {
+                                      $dumpN = @()
+                                      foreach ($el in (All-Of $list)) { try { $dumpN += $el.Current.Name } catch { } }
+                                      $err = (($dumpN | Where-Object { $_ -ne '' }) -join ' / ')
+                                      Shot $list ('N-' + $label + '-empty.png') $true
+                                  }
+                              }
                           }
-                          if ($n -eq 0) {
-                              $dumpN = @()
-                              foreach ($el in (All-Of $list)) { try { $dumpN += $el.Current.Name } catch { } }
-                              $err = (($dumpN | Where-Object { $_ -ne '' }) -join ' / ')
-                              Shot $list ('N-' + $label + '-empty.png') $true
-                          }
                       }
+                      foreach ($h in (Visible-Windows | Where-Object { $before -notcontains $_ })) { [W]::Close($h); Start-Sleep -Milliseconds 150 }
                   }
-                  foreach ($h in (Visible-Windows | Where-Object { $before -notcontains $_ })) { [W]::Close($h); Start-Sleep -Milliseconds 150 }
                   [W]::Close($main)
               }
               Start-Sleep -Seconds 3
               if (-not $p.HasExited) { Stop-Process -Id $pid3 -Force -ErrorAction SilentlyContinue }
               Start-Sleep -Milliseconds 800
-              Sum ('- N ' + $label + ': picker items ' + $n + $(if ($err -ne '') { '; what the list said: ' + $err } else { '' }))
+              Sum ('- N ' + $label + ': picker items ' + $n + ', ' + $stage + $(if ($err -ne '') { '; what the list said: ' + $err } else { '' }))
               return $n
           }
           $pairExe = Join-Path (Join-Path $PWD 'app_pair') 'IcsCompare.exe'
@@ -758,6 +794,8 @@ jobs:
               Sum '- N: only the pair build connects, so the rest of this run uses the pair build'
               $exePath = $pairExe
           }
+          if ($nPair -le 0 -and $nSingle -gt 0) { Sum '- N: only the single file connects, which would be the opposite of the packaging theory' }
+          if ($nPair -le 0 -and $nSingle -le 0) { Sum '- N: neither build lists databases with the same saved pair' }
 
           # ---------------- PHASE M: the four cold-path measurements ----------------
           Sum '## Phase M: first-launch cost, the pair build against the single file'
@@ -1918,6 +1956,21 @@ jobs:
           if ($frameCount -gt 0) {
               $fs = @(Get-ChildItem -Path $script:framesDir -Filter 'frame-*.png' -File | Measure-Object -Property Length -Sum)
               Sum ('- C: frames ' + $frameCount + ', total ' + [Math]::Round($fs.Sum / 1MB, 1) + ' MB')
+          }
+
+          # ---------------- the app's own logs, captured before the report ----------------
+          Sum '## The app own logs'
+          $logDir = Join-Path $settingsDir 'logs'
+          if (Test-Path $logDir) {
+              foreach ($f in Get-ChildItem -LiteralPath $logDir -File) {
+                  Copy-Item -LiteralPath $f.FullName -Destination (Join-Path $art ('appdata-logs-' + $f.Name)) -Force -ErrorAction SilentlyContinue
+                  Sum ('### log ' + $f.Name + ' (' + $f.Length + ' bytes)')
+                  Sum '```'
+                  Sum (Get-Content -LiteralPath $f.FullName -Raw)
+                  Sum '```'
+              }
+          } else {
+              Sum ('- no logs folder at ' + $logDir)
           }
 
           $checks | Format-Table -AutoSize | Out-String -Width 250 | Set-Content -LiteralPath (Join-Path $art 'summary.txt')
