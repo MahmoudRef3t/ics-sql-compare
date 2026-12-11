@@ -29,8 +29,8 @@ jobs:
         run: |
           Add-Type -AssemblyName System.IO.Compression | Out-Null
           New-Item -ItemType Directory -Force -Path app, assets | Out-Null
-          $ver = '3.0.28'
-          $expected = '3D1D06F4F12EFC781B23CC63A2ED14B94092DA54B51CE36AD50A5607AA77AF4A'
+          $ver = '3.0.29'
+          $expected = 'AC9075B0B4B4361E12B8F230AE8246002A9D1510A18971A71A6C08CEF2DB873D'
           $exePath = 'app/IcsCompare.exe'
           $chunks = @(Get-ChildItem -Path . -Filter 'chunk-*.b64' -File | Sort-Object Name)
           if ($chunks.Count -gt 0) {
@@ -91,7 +91,7 @@ jobs:
       - name: Publish the build to the branch so it has a download link
         shell: powershell
         run: |
-          $target = 'ics-compare-3.0.28-single-74b3bd31.exe'
+          $target = 'ics-compare-3.0.29-single-2fa70b59.exe'
           if (Test-Path $target) { Write-Host ('the build is already on the branch: ' + $target); exit 0 }
           Copy-Item 'app/IcsCompare.exe' $target -Force
           git config user.name 'github-actions[bot]'
@@ -159,7 +159,7 @@ jobs:
           UISMOKE_SERVER: '(localdb)\MSSQLLocalDB'
           UISMOKE_DB_A: 'CompareA'
           UISMOKE_DB_B: 'CompareB'
-          PRODUCT_VERSION: '3.0.28'
+          PRODUCT_VERSION: '3.0.29'
         run: |
           # Full UI matrix for an ICS SQL COMPARE build on a real Windows runner.
           # Phase A: set both sides the way a person would (popovers + database picker), then Compare.
