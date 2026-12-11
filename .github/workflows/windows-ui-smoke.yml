@@ -207,6 +207,22 @@ jobs:
               return ''
           }
 
+
+          function Wait-Compare([int]$timeoutSeconds) {
+              $sw = [System.Diagnostics.Stopwatch]::StartNew()
+              $seenBusy = $false
+              while ($sw.Elapsed.TotalSeconds -lt $timeoutSeconds) {
+                  $busy = $null -ne (Find-Name $main 'COMPARING')
+                  if ($busy) { $seenBusy = $true }
+                  if (-not $busy -and $seenBusy) { break }
+                  if (-not $busy -and -not $seenBusy -and $sw.Elapsed.TotalSeconds -gt 5) { break }
+                  Start-Sleep -Milliseconds 400
+              }
+              $sw.Stop()
+              Sum ('- compare dialog: seen=' + $seenBusy + ', closed after ' + [Math]::Round($sw.Elapsed.TotalSeconds, 1) + ' s')
+              return [Math]::Round($sw.Elapsed.TotalSeconds, 1)
+          }
+
           function Header-Check([string]$tag) {
               $win = New-Object 'W+RECT'; [void][W]::GetWindowRect($main, [ref]$win)
               $all = All-Of $main
@@ -298,7 +314,7 @@ jobs:
               $script:main = [IntPtr]::Zero
               $deadline = (Get-Date).AddSeconds(60)
               while ((Get-Date) -lt $deadline) {
-                  foreach ($h in [W]::ForPid($script:procId)) { if ([W]::IsWindowVisible($h) -and ([W]::Title($h)) -match 'ICS SQL COMPARE') { $script:main = $h; break } }
+                  foreach ($h in [W]::ForPid($script:procId)) { if ([W]::IsWindowVisible($h) -and ([W]::Title($h)) -match 'ICS SQL COMPARE \d') { $script:main = $h; break } }
                   if ($script:main -ne [IntPtr]::Zero) { break }
                   Start-Sleep -Milliseconds 300
               }
@@ -507,7 +523,7 @@ jobs:
 
           $compare = Find-Name $main 'Compare'
           Check 'A: Compare is present' ($null -ne $compare) ''
-          if ($compare) { Invoke-El $compare | Out-Null; Start-Sleep -Seconds 8 }
+          if ($compare) { Invoke-El $compare | Out-Null; Start-Sleep -Milliseconds 800; $null = Wait-Compare 180; Start-Sleep -Seconds 2 }
           $items = Find-Type $main ([System.Windows.Automation.ControlType]::ListItem)
           $names = New-Object System.Collections.ArrayList
           if ($items) { foreach ($i in $items) { try { [void]$names.Add($i.Current.Name) } catch { } } }
@@ -595,7 +611,7 @@ jobs:
           [void](Resize $main 1000 696)
           Dump $main 'B: main window'
           $cmpB = Find-Name $main 'Compare'
-          if ($cmpB) { Invoke-El $cmpB | Out-Null; Start-Sleep -Seconds 8 }
+          if ($cmpB) { Invoke-El $cmpB | Out-Null; Start-Sleep -Milliseconds 800; $null = Wait-Compare 180; Start-Sleep -Seconds 2 }
           Deep-Flow 'B'
 
           # button audit, main window
