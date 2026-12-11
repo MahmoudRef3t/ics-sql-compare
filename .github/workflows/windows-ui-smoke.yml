@@ -1048,11 +1048,11 @@ jobs:
           Shot $main 'D-headers-after-compare.png' $true
           }
 
-          # ---------------- PHASE E: restore order ----------------
+          # ---------------- PHASE E: what the app promises at launch ----------------
           Close-Strays
           if ($proc -and -not $proc.HasExited) { Stop-Process -Id $procId -Force -ErrorAction SilentlyContinue }
           Start-Sleep -Seconds 2
-          Sum '## Phase E: restore order, source and target'
+          Sum '## Phase E: the launch status line and the refresh it promises'
           $eLines = @(
           '# ICS SQL COMPARE settings',
           'theme=light',
@@ -1067,31 +1067,32 @@ jobs:
               $raw = @(Get-Content -LiteralPath $settingsFile | Where-Object { $_ -match '^(source|target)=' })
               Sum ('- ' + $when + ': ' + ($raw -join ' ; '))
           }
-          Settings-Pair 'E: settings written'
+          Settings-Pair 'E: settings written with Alpha as source and Beta as target'
           $main = Start-App
-          Check 'E: the app starts with the Alpha and Beta pair' ($main -ne [IntPtr]::Zero) ('title: ' + [W]::Title($main))
+          Check 'E: the app starts' ($main -ne [IntPtr]::Zero) ('title: ' + [W]::Title($main))
           if ($main -ne [IntPtr]::Zero) {
               Start-Sleep -Seconds 3
-              $win = New-Object 'W+RECT'; [void][W]::GetWindowRect($main, [ref]$win)
-              $pillDbs = @()
-              foreach ($el in (All-Of $main)) {
-                  try {
-                      $c = $el.Current
-                      if ($c.ControlType.ProgrammaticName -ne 'ControlType.Text') { continue }
-                      $r = $c.BoundingRectangle
-                      if ($r.Width -le 0 -or [string]::IsNullOrWhiteSpace($c.Name)) { continue }
-                      if ($r.Top -lt ($win.Top + 120) -and $c.Name -match '^(Alpha|Beta)$') { $pillDbs += [pscustomobject]@{ name = $c.Name; left = [int]$r.Left } }
-                  } catch { }
-              }
-              $ps = @($pillDbs | Sort-Object left)
-              $leftPill = ''; $rightPill = ''
-              if ($ps.Count -ge 1) { $leftPill = $ps[0].name }
-              if ($ps.Count -ge 2) { $rightPill = $ps[1].name }
-              Sum ('- E: pills after launch: left "' + $leftPill + '", right "' + $rightPill + '"')
-              Check 'E: the left pill restores the source database (Alpha)' ($leftPill -eq 'Alpha') ('left pill: "' + $leftPill + '"')
-              Check 'E: the right pill restores the target database (Beta)' ($rightPill -eq 'Beta') ('right pill: "' + $rightPill + '"')
-              Shot $main 'E-restore-order.png' $true
+              $texts = Text-Names $main ([System.Windows.Automation.ControlType]::Text)
+              $status = (@($texts | Where-Object { $_ -match 'Showing the comparison' }) -join ' ')
+              Sum ('- E: status line at launch: "' + $status + '"')
+              Check 'E: the launch status line says a previous comparison is shown and nothing was read' (($status -match 'Showing the comparison from') -and ($status -match 'Nothing was read from either database') -and ($status -match 'Press Compare to refresh')) ('status: "' + $status + '"')
+              Shot $main 'E-launch-status.png' $true
               Settings-Pair 'E: settings after launch, app still running'
+              Connect-Side 'SourcePill' 'SourceDatabasePicker' $env:UISMOKE_DB_A 'E source'
+              Connect-Side 'TargetPill' 'TargetDatabasePicker' $env:UISMOKE_DB_B 'E target'
+              $cmpE = Find-Name $main 'Compare'
+              if ($cmpE) { Invoke-El $cmpE | Out-Null; $null = Wait-Compare 180; Start-Sleep -Seconds 2 }
+              $texts2 = Text-Names $main ([System.Windows.Automation.ControlType]::Text)
+              $status2 = (@($texts2 | Where-Object { $_ -match 'Compared \d+ objects' }) -join ' ')
+              Sum ('- E: status line after Compare: "' + $status2 + '"')
+              Check 'E: Compare replaces the stale line with a real result' ($status2 -match 'Compared \d+ objects') ('status: "' + $status2 + '"')
+              Check 'E: the stale-comparison line is gone after Compare' (-not (($texts2 | Where-Object { $_ -match 'Nothing was read from either database' }).Count -gt 0)) ''
+              $defsE = Find-Id $main 'DefinitionsTab'; if ($defsE) { Invoke-El $defsE | Out-Null; Start-Sleep -Milliseconds 1200 }
+              $texts3 = Text-Names $main ([System.Windows.Automation.ControlType]::Text)
+              $paneE = @($texts3 | Where-Object { $_ -match ' / ' } | Select-Object -First 2)
+              Sum ('- E: pane headers after Compare: ' + ($paneE -join ' | '))
+              Check 'E: both pane headers name a database after Compare' (($paneE.Count -eq 2) -and ($paneE[0] -match $env:UISMOKE_DB_A) -and ($paneE[1] -match $env:UISMOKE_DB_B)) ($paneE -join ' | ')
+              Shot $main 'E-after-refresh.png' $true
               [W]::Close($main)
               Start-Sleep -Seconds 4
               Settings-Pair 'E: settings after a clean close'
