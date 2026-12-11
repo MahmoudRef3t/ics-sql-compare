@@ -29,8 +29,8 @@ jobs:
         run: |
           Add-Type -AssemblyName System.IO.Compression | Out-Null
           New-Item -ItemType Directory -Force -Path app, assets | Out-Null
-          $ver = '3.0.27'
-          $expected = '1E70D350A4A6F447A2DC6CCF7640BD5DB22DE6ACF49B86A7B58105297D4590E5'
+          $ver = '3.0.28'
+          $expected = '3D1D06F4F12EFC781B23CC63A2ED14B94092DA54B51CE36AD50A5607AA77AF4A'
           $exePath = 'app/IcsCompare.exe'
           $chunks = @(Get-ChildItem -Path . -Filter 'chunk-*.b64' -File | Sort-Object Name)
           if ($chunks.Count -gt 0) {
@@ -91,7 +91,7 @@ jobs:
       - name: Publish the build to the branch so it has a download link
         shell: powershell
         run: |
-          $target = 'ics-compare-3.0.27-single-05db08e9.exe'
+          $target = 'ics-compare-3.0.28-single-74b3bd31.exe'
           if (Test-Path $target) { Write-Host ('the build is already on the branch: ' + $target); exit 0 }
           Copy-Item 'app/IcsCompare.exe' $target -Force
           git config user.name 'github-actions[bot]'
@@ -159,7 +159,7 @@ jobs:
           UISMOKE_SERVER: '(localdb)\MSSQLLocalDB'
           UISMOKE_DB_A: 'CompareA'
           UISMOKE_DB_B: 'CompareB'
-          PRODUCT_VERSION: '3.0.27'
+          PRODUCT_VERSION: '3.0.28'
         run: |
           # Full UI matrix for an ICS SQL COMPARE build on a real Windows runner.
           # Phase A: set both sides the way a person would (popovers + database picker), then Compare.
@@ -857,6 +857,19 @@ jobs:
                   $modeCands = @()
                   $screenBtn = $null
                   $screenEl = $null
+                  $dbEl = Find-Id $main 'ModeDatabase'
+                  $screenEl = Find-Id $main 'ModeScreen'
+                  if ($screenEl) {
+                      $rrM = $screenEl.Current.BoundingRectangle
+                      Sum ('- O ' + $w + 'x' + $h + ': the mode switcher is there: ModeScreen ' + $screenEl.Current.ControlType.ProgrammaticName + ' name "' + $screenEl.Current.Name + '" ' + [int]$rrM.Width + 'x' + [int]$rrM.Height + ' at ' + [int]$rrM.Left + ',' + [int]$rrM.Top)
+                  } else {
+                      Sum ('- O ' + $w + 'x' + $h + ': no element with AutomationId ModeScreen')
+                  }
+                  if ($dbEl) { Sum ('- O ' + $w + 'x' + $h + ': ModeDatabase is ' + $dbEl.Current.ControlType.ProgrammaticName + ' name "' + $dbEl.Current.Name + '"') }
+                  foreach ($langId in @('LanguageArabic', 'LanguageEnglish')) {
+                      $lEl = Find-Id $main $langId
+                      if ($lEl) { Sum ('- O ' + $w + 'x' + $h + ': ' + $langId + ' is ' + $lEl.Current.ControlType.ProgrammaticName + ' name "' + $lEl.Current.Name + '" selected=' + $lEl.GetCurrentPattern([System.Windows.Automation.SelectionItemPattern]::Pattern).Current.IsSelected) }
+                  }
                   if ($allO) {
                       foreach ($el in $allO) {
                           try {
@@ -872,7 +885,7 @@ jobs:
                   if ($allO) { foreach ($el in $allO) { try { $tn = $el.Current.ControlType.ProgrammaticName; if ($typeTally.ContainsKey($tn)) { $typeTally[$tn] = $typeTally[$tn] + 1 } else { $typeTally[$tn] = 1 } } catch { } } }
                   Sum ('- O ' + $w + 'x' + $h + ': control types on the window: ' + (($typeTally.Keys | Sort-Object | ForEach-Object { $_ + '=' + $typeTally[$_] }) -join ', '))
                   $screenBtn = $screenEl
-                  Check ('O: there is a way into screen mode at ' + $w + 'x' + $h) ($null -ne $screenBtn) ('candidates above; control types: ' + (($typeTally.Keys | Sort-Object) -join ','))
+                  Check ('O: there is a way into screen mode at ' + $w + 'x' + $h) ($null -ne $screenBtn) ('ModeScreen ' + $(if ($screenEl) { 'found as ' + $screenEl.Current.ControlType.ProgrammaticName } else { 'not found' }) + '; control types: ' + (($typeTally.Keys | Sort-Object) -join ','))
                   if ($screenBtn) {
                       $inv = Invoke-El $screenBtn
                       if (-not $inv) { try { $rbS = $screenBtn.Current.BoundingRectangle; [W]::Click([int]($rbS.Left + $rbS.Width / 2), [int]($rbS.Top + $rbS.Height / 2)) } catch { } }
