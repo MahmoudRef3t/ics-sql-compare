@@ -1,11 +1,11 @@
-[20:11:04] ## UI matrix run
-[20:11:04] - build under test: file version 3.0.21.0, product 3.0.21
-[20:11:04] - screen 1024x768, session 2
-[20:11:04] ## The LocalDB instance at the start of the matrix
-[20:11:04] ```
-[20:11:04] MSSQLLocalDB
-[20:11:04] ---
-[20:11:04] Name:               MSSQLLocalDB
+[20:27:56] ## UI matrix run
+[20:27:56] - build under test: file version 3.0.23.0, product 3.0.23
+[20:27:56] - screen 1024x768, session 2
+[20:27:56] ## The LocalDB instance at the start of the matrix
+[20:27:56] ```
+[20:27:56] MSSQLLocalDB
+[20:27:56] ---
+[20:27:56] Name:               MSSQLLocalDB
 
 Version:            17.0.4025.3
 
@@ -17,12 +17,12 @@ Auto-create:        Yes
 
 State:              Running
 
-Last start time:    12/11/2026 8:11:01 PM
+Last start time:    12/11/2026 8:27:52 PM
 
-Instance pipe name: np:\\.\pipe\LOCALDB#A56F3F2E\tsql\query
+Instance pipe name: np:\\.\pipe\LOCALDB#DBE00DDF\tsql\query
 
-[20:11:04] ---
-[20:11:05] Name:               MSSQLLocalDB
+[20:27:56] ---
+[20:27:56] Name:               MSSQLLocalDB
 
 Version:            17.0.4025.3
 
@@ -34,13 +34,13 @@ Auto-create:        Yes
 
 State:              Running
 
-Last start time:    12/11/2026 8:11:01 PM
+Last start time:    12/11/2026 8:27:52 PM
 
-Instance pipe name: np:\\.\pipe\LOCALDB#A56F3F2E\tsql\query
+Instance pipe name: np:\\.\pipe\LOCALDB#DBE00DDF\tsql\query
 
 
-[20:11:05] ```
-[20:11:05] - sqlcmd against (localdb)\MSSQLLocalDB at matrix start: master                                                                                                                          
+[20:27:56] ```
+[20:27:56] - sqlcmd against (localdb)\MSSQLLocalDB at matrix start: master                                                                                                                          
 tempdb                                                                                                                          
 model                                                                                                                           
 msdb                                                                                                                            
@@ -48,162 +48,161 @@ CompareA
 CompareB                                                                                                                        
 
 (6 rows affected)
-[20:11:05] ## Phase O: window sizes and the two modes
-[20:11:05] - O: the desktop is 1024x768
-[20:11:05] - O: display modes the adapter reports: 640 x 480 x 4294967296 colors @ 64 Hertz / 800 x 600 x 4294967296 colors @ 64 Hertz / 1024 x 768 x 4294967296 colors @ 64 Hertz / 1152 x 864 x 4294967296 colors @ 64 Hertz / 1280 x 720 x 4294967296 colors @ 64 Hertz / 1280 x 800 x 4294967296 colors @ 64 Hertz / 1280 x 1024 x 4294967296 colors @ 64 Hertz / 1366 x 768 x 4294967296 colors @ 64 Hertz / 1440 x 900 x 4294967296 colors @ 64 Hertz / 1600 x 900 x 4294967296 colors @ 64 Hertz / 1600 x 1200 x 4294967296 colors @ 64 Hertz / 1680 x 1050 x 4294967296 colors @ 64 Hertz / 1920 x 1080 x 4294967296 colors @ 64 Hertz
-[20:11:05] ## Phase N: the pair build against the single file, same saved pair, connection test
-[20:11:05] - N: seeded the same saved pair into settings.ini for both builds
-[20:11:05] - N: no pair build on the branch
-[20:11:21] - N single file: picker items -1, the pill was not found
-[20:11:21] - **FAIL** N: the pair build lists databases: items -1
-[20:11:21] - **FAIL** N: the single file lists databases: items -1
-[20:11:21] - N: neither build lists databases with the same saved pair
-[20:11:21] ## Phase M: first-launch cost, the pair build against the single file
-[20:11:21] - M: no pair build on the branch, so measurements 1 and 2 are skipped
-[20:11:21] - M: deleted %TEMP%\.net before the single-file measurement
-[20:11:23] - M 3 single file, after deleting %TEMP%\.net: main window at 536ms by my poll; startup.log says: splash shown at 206 ms from process start (362 ms from the process being created)
-[20:11:30] - M 4 single file, second launch: main window at 554ms by my poll; startup.log says: splash shown at 201 ms from process start (358 ms from the process being created)
-[20:11:34] - **PASS** M: the single file starts after its extraction folder was deleted: after deleting %TEMP%\.net: splash shown at 206 ms from process start (362 ms from the process being created)
-[20:11:34] ## Phase F: startup timing
-[20:11:34] - t0 is the moment Start-Process returns; polling granularity is about 5ms plus one PrintWindow per sample; cold means the app state folder is emptied first, warm means the files the previous run left are kept. The OS file cache cannot be dropped on a hosted runner, so cold here is a fresh app profile, not a cold disk.
-[20:11:35] - F cold 1: process at poll end alive=True exit=alive, main found by title
-[20:11:35] - F cold 1: splash exists 369ms, splash painted 544ms, splash closed 544ms, splash stayed up 175ms, main window exists 602ms, main painted 620ms, responsive 625ms
-[20:11:35] - **PASS** F: cold 1 reaches a painted, responsive main window: main painted 620ms, responsive 625ms
-[20:11:35] - F cold 1 splash.log: absent (no file at C:\Users\runneradmin\AppData\Roaming\ICS COMPARE\splash.log)
-[20:11:35] - F cold 1 startup.log says: splash shown at 219 ms from process start (371 ms from the process being created)
-[20:11:35] - F cold 1 window timeline:
-[20:11:35]     t=209ms hwnd=0x60186 class="HwndWrapper[IcsCompare;;0d27b63a-a8db-4485-9788-bc4fbd35f942]" title="" style=0x4C00000 ex=0x100 owner=0x0 rect=136x39@0,0 visible=False
-[20:11:35]     t=235ms hwnd=0x40218 class="IME" title="Default IME" style=0x8C000000 ex=0x0 owner=0x60186 rect=0x0@0,0 visible=False
-[20:11:35]     t=293ms hwnd=0x5006E class="HwndWrapper[IcsCompare;;0e37603a-7143-4137-a81c-4c35244e39c9]" title="" style=0x4C00000 ex=0x100 owner=0x0 rect=136x39@0,0 visible=False
-[20:11:35]     t=294ms hwnd=0x40228 class="HwndWrapper[IcsCompare;;05d9d1f2-85f9-4252-9c82-fd4f5cabdd68]" title="" style=0x6080000 ex=0x80000 owner=0x4021A rect=460x190@282,265 visible=False
-[20:11:35]     t=294ms hwnd=0x4021A class="HwndWrapper[IcsCompare;;9de0d4b7-285b-4065-ae24-4ca71be9eb01]" title="Hidden Window" style=0x4CF0000 ex=0x100 owner=0x0 rect=768x519@78,78 visible=False
-[20:11:35]     t=295ms hwnd=0x60224 class="HwndWrapper[IcsCompare;;8fd1b851-6bc9-4d60-aa96-4a18646a6d56]" title="SystemResourceNotifyWindow" style=0x8C000000 ex=0x0 owner=0x0 rect=0x0@0,0 visible=False
-[20:11:35]     t=295ms hwnd=0x4022E class="HwndWrapper[IcsCompare;;05971622-f8b5-452d-992f-c24f700a42f7]" title="MediaContextNotificationWindow" style=0x84000000 ex=0x0 owner=0x0 rect=0x0@0,0 visible=False
-[20:11:35]     t=367ms hwnd=0x40228 class="HwndWrapper[IcsCompare;;05d9d1f2-85f9-4252-9c82-fd4f5cabdd68]" title="ICS COMPARE" style=0x16080000 ex=0x80000 owner=0x4021A rect=460x190@282,265 visible=True
-[20:11:35]     t=381ms hwnd=0x70222 class="MSCTFIME UI" title="MSCTFIME UI" style=0x8C000000 ex=0x0 owner=0x40218 rect=0x0@0,0 visible=False
-[20:11:35]     t=601ms hwnd=0x50228 class="#32770" title="ICS COMPARE 3.0.22" style=0x94C801C5 ex=0x10101 owner=0x0 rect=427x673@329,43 visible=True
-[20:11:37] - F cold 2: process at poll end alive=True exit=alive, main found by title
-[20:11:37] - F cold 2: splash exists 323ms, splash painted 367ms, splash closed 481ms, splash stayed up 158ms, main window exists 550ms, main painted 576ms, responsive 578ms
-[20:11:37] - **PASS** F: cold 2 reaches a painted, responsive main window: main painted 576ms, responsive 578ms
-[20:11:37] - F cold 2 splash.log: absent (no file at C:\Users\runneradmin\AppData\Roaming\ICS COMPARE\splash.log)
-[20:11:37] - F cold 2 startup.log says: splash shown at 228 ms from process start (375 ms from the process being created)
-[20:11:38] - F cold 3: process at poll end alive=True exit=alive, main found by title
-[20:11:38] - F cold 3: splash exists 399ms, splash painted 447ms, splash closed 503ms, splash stayed up 104ms, main window exists 565ms, main painted 607ms, responsive 608ms
-[20:11:38] - **PASS** F: cold 3 reaches a painted, responsive main window: main painted 607ms, responsive 608ms
-[20:11:38] - F cold 3 splash.log: absent (no file at C:\Users\runneradmin\AppData\Roaming\ICS COMPARE\splash.log)
-[20:11:38] - F cold 3 startup.log says: splash shown at 217 ms from process start (401 ms from the process being created)
-[20:11:40] - F cold 4: process at poll end alive=True exit=alive, main found by title
-[20:11:40] - F cold 4: splash exists 365ms, splash painted 399ms, splash closed 466ms, splash stayed up 101ms, main window exists 521ms, main painted 560ms, responsive 561ms
-[20:11:40] - **PASS** F: cold 4 reaches a painted, responsive main window: main painted 560ms, responsive 561ms
-[20:11:40] - F cold 4 splash.log: absent (no file at C:\Users\runneradmin\AppData\Roaming\ICS COMPARE\splash.log)
-[20:11:40] - F cold 4 startup.log says: splash shown at 217 ms from process start (356 ms from the process being created)
-[20:11:41] - F cold 5: process at poll end alive=True exit=alive, main found by title
-[20:11:41] - F cold 5: splash exists 322ms, splash painted 348ms, splash closed 464ms, splash stayed up 142ms, main window exists 526ms, main painted 557ms, responsive 557ms
-[20:11:41] - **PASS** F: cold 5 reaches a painted, responsive main window: main painted 557ms, responsive 557ms
-[20:11:41] - F cold 5 splash.log: absent (no file at C:\Users\runneradmin\AppData\Roaming\ICS COMPARE\splash.log)
-[20:11:41] - F cold 5 startup.log says: splash shown at 213 ms from process start (353 ms from the process being created)
-[20:11:43] - F warm 1: process at poll end alive=True exit=alive, main found by title
-[20:11:43] - F warm 1: splash exists 321ms, splash painted 353ms, splash closed 480ms, splash stayed up 159ms, main window exists 549ms, main painted 578ms, responsive 579ms
-[20:11:43] - **PASS** F: warm 1 reaches a painted, responsive main window: main painted 578ms, responsive 579ms
-[20:11:43] - F warm 1 splash.log: absent (no file at C:\Users\runneradmin\AppData\Roaming\ICS COMPARE\splash.log)
-[20:11:43] - F warm 1 startup.log says: splash shown at 222 ms from process start (367 ms from the process being created)
-[20:11:43] - F warm 1 window timeline:
-[20:11:43]     t=190ms hwnd=0xC0186 class="HwndWrapper[IcsCompare;;99af243a-3465-4d16-9d0c-1c7a30b51f9d]" title="MediaContextNotificationWindow" style=0x84000000 ex=0x0 owner=0x0 rect=0x0@0,0 visible=False
-[20:11:43]     t=190ms hwnd=0x70168 class="HwndWrapper[IcsCompare;;2d11a02a-a8db-40d4-8432-d5222534e46d]" title="" style=0x4C00000 ex=0x100 owner=0x0 rect=136x39@0,0 visible=False
-[20:11:43]     t=190ms hwnd=0x60170 class="IME" title="Default IME" style=0x8C000000 ex=0x0 owner=0x70168 rect=0x0@0,0 visible=False
-[20:11:43]     t=254ms hwnd=0x80190 class="HwndWrapper[IcsCompare;;f6dbe410-3160-4ba0-a137-01bbedf2c29f]" title="" style=0x4C00000 ex=0x100 owner=0x0 rect=136x39@0,0 visible=False
-[20:11:43]     t=255ms hwnd=0xA0182 class="HwndWrapper[IcsCompare;;883b23a0-9241-44b6-8d10-8516c11632dc]" title="" style=0x6080000 ex=0x80000 owner=0x9018A rect=768x519@52,52 visible=False
-[20:11:43]     t=255ms hwnd=0x9018A class="HwndWrapper[IcsCompare;;3feea60e-61a8-4245-8806-a4e13bd3e1c5]" title="Hidden Window" style=0x4CF0000 ex=0x100 owner=0x0 rect=768x519@26,26 visible=False
-[20:11:43]     t=256ms hwnd=0xA018E class="HwndWrapper[IcsCompare;;5fdbd0e2-0c9b-447a-88f5-bc6dbcb66438]" title="SystemResourceNotifyWindow" style=0x8C000000 ex=0x0 owner=0x0 rect=0x0@0,0 visible=False
-[20:11:43]     t=320ms hwnd=0xA0182 class="HwndWrapper[IcsCompare;;883b23a0-9241-44b6-8d10-8516c11632dc]" title="ICS COMPARE" style=0x16080000 ex=0x80000 owner=0x9018A rect=460x190@282,265 visible=True
-[20:11:43]     t=321ms hwnd=0x60196 class="MSCTFIME UI" title="MSCTFIME UI" style=0x8C000000 ex=0x0 owner=0x60170 rect=0x0@0,0 visible=False
-[20:11:43]     t=548ms hwnd=0xB0182 class="#32770" title="ICS COMPARE 3.0.22" style=0x94C801C5 ex=0x10101 owner=0x0 rect=427x673@329,43 visible=True
-[20:11:44] - F warm 2: process at poll end alive=True exit=alive, main found by title
-[20:11:44] - F warm 2: splash exists 362ms, splash painted 399ms, splash closed 534ms, splash stayed up 172ms, main window exists 533ms, main painted 576ms, responsive 577ms
-[20:11:44] - **PASS** F: warm 2 reaches a painted, responsive main window: main painted 576ms, responsive 577ms
-[20:11:44] - F warm 2 splash.log: absent (no file at C:\Users\runneradmin\AppData\Roaming\ICS COMPARE\splash.log)
-[20:11:44] - F warm 2 startup.log says: splash shown at 222 ms from process start (369 ms from the process being created)
-[20:11:46] - F warm 3: process at poll end alive=True exit=alive, main found by title
-[20:11:46] - F warm 3: splash exists 360ms, splash painted 407ms, splash closed 459ms, splash stayed up 99ms, main window exists 523ms, main painted 552ms, responsive 555ms
-[20:11:46] - **PASS** F: warm 3 reaches a painted, responsive main window: main painted 552ms, responsive 555ms
-[20:11:46] - F warm 3 splash.log: absent (no file at C:\Users\runneradmin\AppData\Roaming\ICS COMPARE\splash.log)
-[20:11:46] - F warm 3 startup.log says: splash shown at 220 ms from process start (362 ms from the process being created)
-[20:11:47] - F warm 4: process at poll end alive=True exit=alive, main found by title
-[20:11:47] - F warm 4: splash exists 330ms, splash painted 355ms, splash closed 486ms, splash stayed up 156ms, main window exists 537ms, main painted 565ms, responsive 566ms
-[20:11:47] - **PASS** F: warm 4 reaches a painted, responsive main window: main painted 565ms, responsive 566ms
-[20:11:47] - F warm 4 splash.log: absent (no file at C:\Users\runneradmin\AppData\Roaming\ICS COMPARE\splash.log)
-[20:11:47] - F warm 4 startup.log says: splash shown at 216 ms from process start (361 ms from the process being created)
-[20:11:49] - F warm 5: process at poll end alive=True exit=alive, main found by title
-[20:11:49] - F warm 5: splash exists 318ms, splash painted 353ms, splash closed 482ms, splash stayed up 164ms, main window exists 543ms, main painted 562ms, responsive 563ms
-[20:11:49] - **PASS** F: warm 5 reaches a painted, responsive main window: main painted 562ms, responsive 563ms
-[20:11:49] - F warm 5 splash.log: absent (no file at C:\Users\runneradmin\AppData\Roaming\ICS COMPARE\splash.log)
-[20:11:49] - F warm 5 startup.log says: splash shown at 228 ms from process start (370 ms from the process being created)
-[20:11:49] | run | splash exists | splash painted | main exists | main painted | responsive |
-[20:11:49] | --- | --- | --- | --- | --- | --- |
-[20:11:49] | cold | 369 | 544 | 602 | 620 | 625 |
-[20:11:49] | cold | 323 | 367 | 550 | 576 | 578 |
-[20:11:49] | cold | 399 | 447 | 565 | 607 | 608 |
-[20:11:49] | cold | 365 | 399 | 521 | 560 | 561 |
-[20:11:49] | cold | 322 | 348 | 526 | 557 | 557 |
-[20:11:49] | warm | 321 | 353 | 549 | 578 | 579 |
-[20:11:49] | warm | 362 | 399 | 533 | 576 | 577 |
-[20:11:49] | warm | 360 | 407 | 523 | 552 | 555 |
-[20:11:49] | warm | 330 | 355 | 537 | 565 | 566 |
-[20:11:49] | warm | 318 | 353 | 543 | 562 | 563 |
-[20:11:49] - F cold splash: min 322ms, median 365ms, max 399ms over 5 runs
-[20:11:49] - F cold splashPaint: min 348ms, median 399ms, max 544ms over 5 runs
-[20:11:49] - F cold main: min 521ms, median 550ms, max 602ms over 5 runs
-[20:11:49] - F cold mainPaint: min 557ms, median 576ms, max 620ms over 5 runs
-[20:11:49] - F cold resp: min 557ms, median 578ms, max 625ms over 5 runs
-[20:11:49] - F warm splash: min 318ms, median 330ms, max 362ms over 5 runs
-[20:11:49] - F warm splashPaint: min 353ms, median 355ms, max 407ms over 5 runs
-[20:11:49] - F warm main: min 523ms, median 537ms, max 549ms over 5 runs
-[20:11:49] - F warm mainPaint: min 552ms, median 565ms, max 578ms over 5 runs
-[20:11:49] - F warm resp: min 555ms, median 566ms, max 579ms over 5 runs
-[20:11:49] - **PASS** F: the splash window is painted on every launch: missed on 0 runs
-[20:11:50] ## Phase A: connect through the popovers and the picker, then Compare
-[20:11:50] - window appeared: title "ICS COMPARE" 460x190 at 300ms
-[20:11:50] - shot splash-3.png: 460x190 colors=1 printwindow=True
-[20:11:50] inline image splash-3.png 892 bytes
-[20:11:50] - window appeared: title "ICS COMPARE 3.0.22" 427x673 at 400ms
-[20:11:54] - **PASS** A: main window opens: title: ICS COMPARE 3.0.22
-[20:11:54] - process DPI awareness: 1 (0=unaware,1=system,2=permonitor)
-[20:11:57] - **FAIL** A source: pill is present: 
-[20:11:57] - **FAIL** A target: pill is present: 
-[20:11:57] - **FAIL** A: Compare is present: 
-[20:11:57] - **FAIL** A: Save script is disabled with no statements: IsEnabled=missing
-[20:11:57] - **FAIL** A: Copy is disabled with no statements: IsEnabled=missing
-[20:11:57] - **FAIL** A: Save script is enabled once there are statements: IsEnabled=missing
-[20:11:57] - A: object list rows: 0 -> 
-[20:11:57] - **FAIL** A: Compare fills the object list: rows: 0
-[20:11:58] - shot A-after-compare.png: 427x673 colors=44 printwindow=True
-[20:11:58] inline image A-after-compare.png 38023 bytes
-[20:11:58] - **PASS** A: no exception text on the window after Compare: found: 
-[20:11:58] - A: object list rows: 0 -> 
-[20:11:58] - **FAIL** A: the object list fills after Compare: rows: 0
-[20:11:58] - **FAIL** A: the compared count matches the number of rows: no "Compared N objects" status line; texts: 
-[20:11:58] - **FAIL** A: the list carries the expected differences: looking for NewTable and OldTable in: 
-[20:11:58] - **FAIL** A: the list carries the changed table: looking for Customers
-[20:11:58] - A: definition pane elements: 
-[20:11:58] - **FAIL** A: both definition panes have an accessible name and id: 
-[20:12:02] - A: definition read took 7 attempt(s)
-[20:12:02] - **FAIL** A: Definitions shows DDL for the selected object: longest definition text: 0 chars, starts: 
-[20:12:02] - shot A-definitions.png: 427x673 colors=44 printwindow=True
-[20:12:02] inline image A-definitions.png 38023 bytes
-[20:12:06] - A: script read took 7 attempt(s)
-[20:12:06] - **FAIL** A: Script tab produces a script: script text: 0 chars, starts: 
-[20:12:06] - shot A-script-tab.png: 427x673 colors=44 printwindow=True
-[20:12:06] inline image A-script-tab.png 38023 bytes
-[20:12:06] - **FAIL** A: search box is present: 
-[20:12:06] - **FAIL** A: the list has group tick boxes: check boxes: 0
-[20:12:07] - **FAIL** A: Ctrl+F focuses the search box: focused id: 2
-[20:12:07] - **FAIL** A: the splitter can be dragged: no Thumb control
-[20:12:07] - **FAIL** A: Save script is present: 
-[20:12:07] <details><summary>tree: A: main window after compare (3)</summary>
-[20:12:07] ```
-[20:12:07] ControlType.Pane | id="2" | name="OK" | enabled=True | off=False
-[20:12:07] ControlType.Pane | id="20" | name="" | enabled=True | off=False
-[20:12:07] ControlType.Pane | id="65535" | name="The window could not be opened.
+[20:27:56] ## Phase O: window sizes and the two modes
+[20:27:56] - O: the desktop is 1024x768
+[20:27:56] - O: display modes the adapter reports: 640 x 480 x 4294967296 colors @ 64 Hertz / 800 x 600 x 4294967296 colors @ 64 Hertz / 1024 x 768 x 4294967296 colors @ 64 Hertz / 1152 x 864 x 4294967296 colors @ 64 Hertz / 1280 x 720 x 4294967296 colors @ 64 Hertz / 1280 x 800 x 4294967296 colors @ 64 Hertz / 1280 x 1024 x 4294967296 colors @ 64 Hertz / 1366 x 768 x 4294967296 colors @ 64 Hertz / 1440 x 900 x 4294967296 colors @ 64 Hertz / 1600 x 900 x 4294967296 colors @ 64 Hertz / 1600 x 1200 x 4294967296 colors @ 64 Hertz / 1680 x 1050 x 4294967296 colors @ 64 Hertz / 1920 x 1080 x 4294967296 colors @ 64 Hertz
+[20:27:56] ## Phase N: the pair build against the single file, same saved pair, connection test
+[20:27:56] - N: seeded the same saved pair into settings.ini for both builds
+[20:27:56] - N: no pair build on the branch
+[20:28:11] - N single file: picker items -1, the pill was not found
+[20:28:11] - **FAIL** N: the pair build lists databases: items -1
+[20:28:11] - **FAIL** N: the single file lists databases: items -1
+[20:28:11] - N: neither build lists databases with the same saved pair
+[20:28:11] ## Phase M: first-launch cost, the pair build against the single file
+[20:28:11] - M: no pair build on the branch, so measurements 1 and 2 are skipped
+[20:28:11] - M: deleted %TEMP%\.net before the single-file measurement
+[20:28:14] - M 3 single file, after deleting %TEMP%\.net: main window at 535ms by my poll; startup.log says: splash shown at 189 ms from process start (329 ms from the process being created)
+[20:28:20] - M 4 single file, second launch: main window at 530ms by my poll; startup.log says: splash shown at 181 ms from process start (331 ms from the process being created)
+[20:28:24] - **PASS** M: the single file starts after its extraction folder was deleted: after deleting %TEMP%\.net: splash shown at 189 ms from process start (329 ms from the process being created)
+[20:28:24] ## Phase F: startup timing
+[20:28:24] - t0 is the moment Start-Process returns; polling granularity is about 5ms plus one PrintWindow per sample; cold means the app state folder is emptied first, warm means the files the previous run left are kept. The OS file cache cannot be dropped on a hosted runner, so cold here is a fresh app profile, not a cold disk.
+[20:28:26] - F cold 1: process at poll end alive=True exit=alive, main found by title
+[20:28:26] - F cold 1: splash exists 318ms, splash painted 427ms, splash closed 485ms, splash stayed up 167ms, main window exists 608ms, main painted 646ms, responsive 651ms
+[20:28:26] - **PASS** F: cold 1 reaches a painted, responsive main window: main painted 646ms, responsive 651ms
+[20:28:26] - F cold 1 splash.log: absent (no file at C:\Users\runneradmin\AppData\Roaming\ICS COMPARE\splash.log)
+[20:28:26] - F cold 1 startup.log says: splash shown at 212 ms from process start (355 ms from the process being created)
+[20:28:26] - F cold 1 window timeline:
+[20:28:26]     t=209ms hwnd=0x70160 class="HwndWrapper[IcsCompare;;7de70fed-1fcc-4f8c-bee9-6b1ab379787f]" title="MediaContextNotificationWindow" style=0x84000000 ex=0x0 owner=0x0 rect=0x0@0,0 visible=False
+[20:28:26]     t=231ms hwnd=0x7021E class="HwndWrapper[IcsCompare;;03c8c868-f76c-4839-88ff-d1e03ef87e12]" title="" style=0x4C00000 ex=0x100 owner=0x0 rect=136x39@0,0 visible=False
+[20:28:26]     t=232ms hwnd=0x40216 class="IME" title="Default IME" style=0x8C000000 ex=0x0 owner=0x7021E rect=0x0@0,0 visible=False
+[20:28:26]     t=315ms hwnd=0x60072 class="HwndWrapper[IcsCompare;;022ee048-df38-437e-9b52-57d1281fcc52]" title="ICS COMPARE" style=0x16080000 ex=0x80000 owner=0x4022E rect=460x190@282,265 visible=True
+[20:28:26]     t=319ms hwnd=0x4022E class="HwndWrapper[IcsCompare;;c0915b8c-47d6-49a5-8294-65ed6babe221]" title="Hidden Window" style=0x4CF0000 ex=0x100 owner=0x0 rect=768x519@78,78 visible=False
+[20:28:26]     t=320ms hwnd=0x600EC class="HwndWrapper[IcsCompare;;867e0294-2a59-4ca1-ac53-aac1e07e2c13]" title="" style=0x4C00000 ex=0x100 owner=0x0 rect=136x39@0,0 visible=False
+[20:28:26]     t=320ms hwnd=0x6020A class="HwndWrapper[IcsCompare;;cb141c72-2ee4-4408-b403-251e85273651]" title="SystemResourceNotifyWindow" style=0x8C000000 ex=0x0 owner=0x0 rect=0x0@0,0 visible=False
+[20:28:26]     t=484ms hwnd=0x6021A class="MSCTFIME UI" title="MSCTFIME UI" style=0x8C000000 ex=0x0 owner=0x40216 rect=0x0@0,0 visible=False
+[20:28:26]     t=607ms hwnd=0x70072 class="#32770" title="ICS COMPARE 3.0.23" style=0x94C801C5 ex=0x10101 owner=0x0 rect=427x673@329,43 visible=True
+[20:28:27] - F cold 2: process at poll end alive=True exit=alive, main found by title
+[20:28:27] - F cold 2: splash exists 362ms, splash painted 398ms, splash closed 467ms, splash stayed up 105ms, main window exists 524ms, main painted 559ms, responsive 559ms
+[20:28:27] - **PASS** F: cold 2 reaches a painted, responsive main window: main painted 559ms, responsive 559ms
+[20:28:27] - F cold 2 splash.log: absent (no file at C:\Users\runneradmin\AppData\Roaming\ICS COMPARE\splash.log)
+[20:28:27] - F cold 2 startup.log says: splash shown at 222 ms from process start (364 ms from the process being created)
+[20:28:29] - F cold 3: process at poll end alive=True exit=alive, main found by title
+[20:28:29] - F cold 3: splash exists 396ms, splash painted 439ms, splash closed 497ms, splash stayed up 101ms, main window exists 557ms, main painted 592ms, responsive 593ms
+[20:28:29] - **PASS** F: cold 3 reaches a painted, responsive main window: main painted 592ms, responsive 593ms
+[20:28:29] - F cold 3 splash.log: absent (no file at C:\Users\runneradmin\AppData\Roaming\ICS COMPARE\splash.log)
+[20:28:29] - F cold 3 startup.log says: splash shown at 207 ms from process start (398 ms from the process being created)
+[20:28:30] - F cold 4: process at poll end alive=True exit=alive, main found by title
+[20:28:30] - F cold 4: splash exists 336ms, splash painted 381ms, splash closed 494ms, splash stayed up 158ms, main window exists 556ms, main painted 573ms, responsive 574ms
+[20:28:30] - **PASS** F: cold 4 reaches a painted, responsive main window: main painted 573ms, responsive 574ms
+[20:28:30] - F cold 4 splash.log: absent (no file at C:\Users\runneradmin\AppData\Roaming\ICS COMPARE\splash.log)
+[20:28:30] - F cold 4 startup.log says: splash shown at 221 ms from process start (366 ms from the process being created)
+[20:28:32] - F cold 5: process at poll end alive=True exit=alive, main found by title
+[20:28:32] - F cold 5: splash exists 313ms, splash painted 347ms, splash closed 459ms, splash stayed up 146ms, main window exists 524ms, main painted 556ms, responsive 557ms
+[20:28:32] - **PASS** F: cold 5 reaches a painted, responsive main window: main painted 556ms, responsive 557ms
+[20:28:32] - F cold 5 splash.log: absent (no file at C:\Users\runneradmin\AppData\Roaming\ICS COMPARE\splash.log)
+[20:28:32] - F cold 5 startup.log says: splash shown at 213 ms from process start (354 ms from the process being created)
+[20:28:33] - F warm 1: process at poll end alive=True exit=alive, main found by title
+[20:28:33] - F warm 1: splash exists 330ms, splash painted 374ms, splash closed 510ms, splash stayed up 180ms, main window exists 509ms, main painted 551ms, responsive 552ms
+[20:28:33] - **PASS** F: warm 1 reaches a painted, responsive main window: main painted 551ms, responsive 552ms
+[20:28:33] - F warm 1 splash.log: absent (no file at C:\Users\runneradmin\AppData\Roaming\ICS COMPARE\splash.log)
+[20:28:33] - F warm 1 startup.log says: splash shown at 212 ms from process start (354 ms from the process being created)
+[20:28:33] - F warm 1 window timeline:
+[20:28:33]     t=195ms hwnd=0xC0216 class="HwndWrapper[IcsCompare;;80e96da8-e0fe-471f-b61e-a867af500a3b]" title="SystemResourceNotifyWindow" style=0x8C000000 ex=0x0 owner=0x0 rect=0x0@0,0 visible=False
+[20:28:33]     t=196ms hwnd=0xD0214 class="HwndWrapper[IcsCompare;;72ca0928-b05f-4185-aa74-44e637ab1507]" title="MediaContextNotificationWindow" style=0x84000000 ex=0x0 owner=0x0 rect=0x0@0,0 visible=False
+[20:28:33]     t=196ms hwnd=0xB015C class="HwndWrapper[IcsCompare;;ad56ab39-29cf-4e44-9f97-e7989142790c]" title="" style=0x4C00000 ex=0x100 owner=0x0 rect=136x39@0,0 visible=False
+[20:28:33]     t=196ms hwnd=0xC020A class="IME" title="Default IME" style=0x8C000000 ex=0x0 owner=0xB015C rect=0x0@0,0 visible=False
+[20:28:33]     t=259ms hwnd=0xF021A class="HwndWrapper[IcsCompare;;619cd601-9557-430c-8bce-1d81f18a520d]" title="" style=0x4C00000 ex=0x100 owner=0x0 rect=136x39@0,0 visible=False
+[20:28:33]     t=260ms hwnd=0xC0160 class="HwndWrapper[IcsCompare;;01d918b6-e874-41d9-a3f7-320b6567b744]" title="" style=0x6080000 ex=0x80000 owner=0xB017A rect=460x190@282,265 visible=False
+[20:28:33]     t=260ms hwnd=0xB017A class="HwndWrapper[IcsCompare;;3329998b-e4aa-4d39-b028-39d7ade0814f]" title="Hidden Window" style=0x4CF0000 ex=0x100 owner=0x0 rect=768x519@26,26 visible=False
+[20:28:33]     t=330ms hwnd=0xC0160 class="HwndWrapper[IcsCompare;;01d918b6-e874-41d9-a3f7-320b6567b744]" title="ICS COMPARE" style=0x16080000 ex=0x80000 owner=0xB017A rect=460x190@282,265 visible=True
+[20:28:33]     t=330ms hwnd=0xB0222 class="MSCTFIME UI" title="MSCTFIME UI" style=0x8C000000 ex=0x0 owner=0xC020A rect=0x0@0,0 visible=False
+[20:28:33]     t=508ms hwnd=0xD0160 class="#32770" title="ICS COMPARE 3.0.23" style=0x94C801C5 ex=0x10101 owner=0x0 rect=427x673@329,43 visible=True
+[20:28:35] - F warm 2: process at poll end alive=True exit=alive, main found by title
+[20:28:35] - F warm 2: splash exists 331ms, splash painted 362ms, splash closed 484ms, splash stayed up 153ms, main window exists 543ms, main painted 571ms, responsive 571ms
+[20:28:35] - **PASS** F: warm 2 reaches a painted, responsive main window: main painted 571ms, responsive 571ms
+[20:28:35] - F warm 2 splash.log: absent (no file at C:\Users\runneradmin\AppData\Roaming\ICS COMPARE\splash.log)
+[20:28:35] - F warm 2 startup.log says: splash shown at 216 ms from process start (358 ms from the process being created)
+[20:28:36] - F warm 3: process at poll end alive=True exit=alive, main found by title
+[20:28:36] - F warm 3: splash exists 348ms, splash painted 377ms, splash closed 512ms, splash stayed up 164ms, main window exists 512ms, main painted 556ms, responsive 557ms
+[20:28:36] - **PASS** F: warm 3 reaches a painted, responsive main window: main painted 556ms, responsive 557ms
+[20:28:36] - F warm 3 splash.log: absent (no file at C:\Users\runneradmin\AppData\Roaming\ICS COMPARE\splash.log)
+[20:28:36] - F warm 3 startup.log says: splash shown at 212 ms from process start (351 ms from the process being created)
+[20:28:38] - F warm 4: process at poll end alive=True exit=alive, main found by title
+[20:28:38] - F warm 4: splash exists 307ms, splash painted 351ms, splash closed 475ms, splash stayed up 168ms, main window exists 540ms, main painted 562ms, responsive 564ms
+[20:28:38] - **PASS** F: warm 4 reaches a painted, responsive main window: main painted 562ms, responsive 564ms
+[20:28:38] - F warm 4 splash.log: absent (no file at C:\Users\runneradmin\AppData\Roaming\ICS COMPARE\splash.log)
+[20:28:38] - F warm 4 startup.log says: splash shown at 218 ms from process start (358 ms from the process being created)
+[20:28:39] - F warm 5: process at poll end alive=True exit=alive, main found by title
+[20:28:39] - F warm 5: splash exists 324ms, splash painted 351ms, splash closed 478ms, splash stayed up 154ms, main window exists 540ms, main painted 577ms, responsive 578ms
+[20:28:39] - **PASS** F: warm 5 reaches a painted, responsive main window: main painted 577ms, responsive 578ms
+[20:28:39] - F warm 5 splash.log: absent (no file at C:\Users\runneradmin\AppData\Roaming\ICS COMPARE\splash.log)
+[20:28:39] - F warm 5 startup.log says: splash shown at 226 ms from process start (368 ms from the process being created)
+[20:28:39] | run | splash exists | splash painted | main exists | main painted | responsive |
+[20:28:39] | --- | --- | --- | --- | --- | --- |
+[20:28:39] | cold | 318 | 427 | 608 | 646 | 651 |
+[20:28:39] | cold | 362 | 398 | 524 | 559 | 559 |
+[20:28:39] | cold | 396 | 439 | 557 | 592 | 593 |
+[20:28:39] | cold | 336 | 381 | 556 | 573 | 574 |
+[20:28:39] | cold | 313 | 347 | 524 | 556 | 557 |
+[20:28:39] | warm | 330 | 374 | 509 | 551 | 552 |
+[20:28:39] | warm | 331 | 362 | 543 | 571 | 571 |
+[20:28:39] | warm | 348 | 377 | 512 | 556 | 557 |
+[20:28:39] | warm | 307 | 351 | 540 | 562 | 564 |
+[20:28:39] | warm | 324 | 351 | 540 | 577 | 578 |
+[20:28:39] - F cold splash: min 313ms, median 336ms, max 396ms over 5 runs
+[20:28:39] - F cold splashPaint: min 347ms, median 398ms, max 439ms over 5 runs
+[20:28:39] - F cold main: min 524ms, median 556ms, max 608ms over 5 runs
+[20:28:39] - F cold mainPaint: min 556ms, median 573ms, max 646ms over 5 runs
+[20:28:39] - F cold resp: min 557ms, median 574ms, max 651ms over 5 runs
+[20:28:39] - F warm splash: min 307ms, median 330ms, max 348ms over 5 runs
+[20:28:39] - F warm splashPaint: min 351ms, median 362ms, max 377ms over 5 runs
+[20:28:39] - F warm main: min 509ms, median 540ms, max 543ms over 5 runs
+[20:28:39] - F warm mainPaint: min 551ms, median 562ms, max 577ms over 5 runs
+[20:28:39] - F warm resp: min 552ms, median 564ms, max 578ms over 5 runs
+[20:28:39] - **PASS** F: the splash window is painted on every launch: missed on 0 runs
+[20:28:40] ## Phase A: connect through the popovers and the picker, then Compare
+[20:28:41] - window appeared: title "ICS COMPARE" 460x190 at 300ms
+[20:28:41] - shot splash-3.png: 460x190 colors=1 printwindow=True
+[20:28:41] inline image splash-3.png 892 bytes
+[20:28:41] - window appeared: title "ICS COMPARE 3.0.23" 427x673 at 400ms
+[20:28:45] - **PASS** A: main window opens: title: ICS COMPARE 3.0.23
+[20:28:45] - process DPI awareness: 1 (0=unaware,1=system,2=permonitor)
+[20:28:48] - **FAIL** A source: pill is present: 
+[20:28:48] - **FAIL** A target: pill is present: 
+[20:28:48] - **FAIL** A: Compare is present: 
+[20:28:48] - **FAIL** A: Save script is disabled with no statements: IsEnabled=missing
+[20:28:48] - **FAIL** A: Copy is disabled with no statements: IsEnabled=missing
+[20:28:48] - **FAIL** A: Save script is enabled once there are statements: IsEnabled=missing
+[20:28:48] - A: object list rows: 0 -> 
+[20:28:48] - **FAIL** A: Compare fills the object list: rows: 0
+[20:28:48] - shot A-after-compare.png: 427x673 colors=44 printwindow=True
+[20:28:48] inline image A-after-compare.png 38032 bytes
+[20:28:48] - **PASS** A: no exception text on the window after Compare: found: 
+[20:28:48] - A: object list rows: 0 -> 
+[20:28:48] - **FAIL** A: the object list fills after Compare: rows: 0
+[20:28:48] - **FAIL** A: the compared count matches the number of rows: no "Compared N objects" status line; texts: 
+[20:28:48] - **FAIL** A: the list carries the expected differences: looking for NewTable and OldTable in: 
+[20:28:48] - **FAIL** A: the list carries the changed table: looking for Customers
+[20:28:48] - A: definition pane elements: 
+[20:28:48] - **FAIL** A: both definition panes have an accessible name and id: 
+[20:28:52] - A: definition read took 7 attempt(s)
+[20:28:52] - **FAIL** A: Definitions shows DDL for the selected object: longest definition text: 0 chars, starts: 
+[20:28:52] - shot A-definitions.png: 427x673 colors=44 printwindow=True
+[20:28:52] inline image A-definitions.png 38032 bytes
+[20:28:58] - A: script read took 7 attempt(s)
+[20:28:58] - **FAIL** A: Script tab produces a script: script text: 0 chars, starts: 
+[20:28:58] - shot A-script-tab.png: 427x673 colors=44 printwindow=True
+[20:28:58] inline image A-script-tab.png 38032 bytes
+[20:28:58] - **FAIL** A: search box is present: 
+[20:28:58] - **FAIL** A: the list has group tick boxes: check boxes: 0
+[20:28:59] - **FAIL** A: Ctrl+F focuses the search box: focused id: 2
+[20:28:59] - **FAIL** A: the splitter can be dragged: no Thumb control
+[20:28:59] - **FAIL** A: Save script is present: 
+[20:28:59] <details><summary>tree: A: main window after compare (3)</summary>
+[20:28:59] ```
+[20:28:59] ControlType.Pane | id="2" | name="OK" | enabled=True | off=False
+[20:28:59] ControlType.Pane | id="20" | name="" | enabled=True | off=False
+[20:28:59] ControlType.Pane | id="65535" | name="The window could not be opened.
 
 System.Windows.Markup.XamlParseException: Set property 'System.Windows.Controls.Grid.Row' threw an exception.
  ---> System.ArgumentException: '-1' is not a valid value for property 'Row'.
@@ -219,26 +218,26 @@ System.Windows.Markup.XamlParseException: Set property 'System.Windows.Controls.
    at SchemaCompare.App.MainWindow.InitializeComponent()
    at SchemaCompare.App.MainWindow..ctor(MainViewModel viewModel, SettingsService settings)
    at SchemaCompare.App.App.OpenMainWindow(ThemeService themes, AccentService accents)" | enabled=True | off=False
-[20:12:07] ```
-[20:12:07] </details>
-[20:12:08] - **PASS** A: the app closes cleanly with Alt+F4: exited=True
-[20:12:08] ### file after the manual pick: projects.json (219 bytes)
-[20:12:08] ```
-[20:12:08] {
+[20:28:59] ```
+[20:28:59] </details>
+[20:29:00] - **PASS** A: the app closes cleanly with Alt+F4: exited=True
+[20:29:00] ### file after the manual pick: projects.json (219 bytes)
+[20:29:00] ```
+[20:29:00] {
   "FormatVersion": 1,
-  "SelectedId": "c3298721aa8e44219fba5a61724e4b28",
+  "SelectedId": "8ca203d2f14949f482323f368b388502",
   "Projects": [
     {
       "FormatVersion": 1,
-      "Id": "c3298721aa8e44219fba5a61724e4b28",
+      "Id": "8ca203d2f14949f482323f368b388502",
       "Name": "Project 1"
     }
   ]
 }
-[20:12:08] ```
-[20:12:08] ### file after the manual pick: settings.ini (166 bytes)
-[20:12:08] ```
-[20:12:08] # ICS COMPARE settings
+[20:29:00] ```
+[20:29:00] ### file after the manual pick: settings.ini (166 bytes)
+[20:29:00] ```
+[20:29:00] # ICS COMPARE settings
 theme=light
 accent=#38BDF8
 source=
@@ -249,45 +248,45 @@ windowmaximized=false
 recent=
 rememberpasswords=true
 
-[20:12:08] ```
-[20:12:08] ### settings written by the app after the manual pick
-[20:12:08] ```
-[20:12:08] source=
-[20:12:08] target=
-[20:12:08] ```
-[20:12:08] - **FAIL** A: the picked source database is saved in the connection string: saved: source=
-[20:12:08] - **FAIL** A: the picked target database is saved in the connection string: saved: target=
-[20:12:08] ## Phase B: preset connections, deep matrix
-[20:12:09] - window appeared: title "ICS COMPARE" 460x190 at 300ms
-[20:12:09] - shot splash-3.png: 460x190 colors=1 printwindow=True
-[20:12:09] inline image splash-3.png 892 bytes
-[20:12:09] - window appeared: title "ICS COMPARE 3.0.22" 427x673 at 400ms
-[20:12:13] - **PASS** B: main window opens: title: ICS COMPARE 3.0.22
-[20:12:16] - B: the app came up with: 
-[20:12:16] - B: the source= and target= lines in settings.ini are not what the app restores; the pair it shows comes from the last comparison, so both sides are set through the picker below
-[20:12:16] - **FAIL** B source: pill is present: 
-[20:12:16] - **FAIL** B target: pill is present: 
-[20:12:17] - **PASS** B: the window is at the fitted size 1000x696: actual: 1000x696
-[20:12:17] #### header geometry at 1000x696: window 1000x696 (screen x 0..1000)
-[20:12:17] | label | id | left | right | width | offscreen |
-[20:12:17] | --- | --- | --- | --- | --- | --- |
-[20:12:17] - **PASS** no header control is clipped at 1000x696: outside or offscreen:  (window x 0..1000)
-[20:12:17] - **PASS** no two header controls overlap at 1000x696: 
-[20:12:17] | left control | right control | gap px |
-[20:12:17] | --- | --- | --- |
-[20:12:17] - brand element: not found
-[20:12:17] - **FAIL** the gap from SourcePill to SwapSides is 10px: missing element: SourcePill
-[20:12:17] - **FAIL** the gap from SwapSides to TargetPill is 10px: missing element: SwapSides
-[20:12:17] - **FAIL** the gap from TargetPill to Compare is 14px: missing element: TargetPill
-[20:12:17] - **FAIL** the gap from Compare to ToggleTheme is 14px: missing element: Compare
-[20:12:17] - **FAIL** the gap from ToggleTheme to MoreMenu is 8px: missing element: ToggleTheme
-[20:12:17] - shot B-main-1000x696.png: 1000x696 colors=44 printwindow=True
-[20:12:17] inline image B-main-1000x696.png 44251 bytes
-[20:12:18] <details><summary>tree: B: main window (3)</summary>
-[20:12:18] ```
-[20:12:18] ControlType.Pane | id="2" | name="OK" | enabled=True | off=False
-[20:12:18] ControlType.Pane | id="20" | name="" | enabled=True | off=False
-[20:12:18] ControlType.Pane | id="65535" | name="The window could not be opened.
+[20:29:00] ```
+[20:29:00] ### settings written by the app after the manual pick
+[20:29:00] ```
+[20:29:00] source=
+[20:29:00] target=
+[20:29:00] ```
+[20:29:00] - **FAIL** A: the picked source database is saved in the connection string: saved: source=
+[20:29:00] - **FAIL** A: the picked target database is saved in the connection string: saved: target=
+[20:29:00] ## Phase B: preset connections, deep matrix
+[20:29:01] - window appeared: title "ICS COMPARE" 460x190 at 300ms
+[20:29:01] - shot splash-3.png: 460x190 colors=1 printwindow=True
+[20:29:01] inline image splash-3.png 892 bytes
+[20:29:01] - window appeared: title "ICS COMPARE 3.0.23" 427x673 at 400ms
+[20:29:05] - **PASS** B: main window opens: title: ICS COMPARE 3.0.23
+[20:29:08] - B: the app came up with: 
+[20:29:08] - B: the source= and target= lines in settings.ini are not what the app restores; the pair it shows comes from the last comparison, so both sides are set through the picker below
+[20:29:08] - **FAIL** B source: pill is present: 
+[20:29:08] - **FAIL** B target: pill is present: 
+[20:29:09] - **PASS** B: the window is at the fitted size 1000x696: actual: 1000x696
+[20:29:09] #### header geometry at 1000x696: window 1000x696 (screen x 0..1000)
+[20:29:09] | label | id | left | right | width | offscreen |
+[20:29:09] | --- | --- | --- | --- | --- | --- |
+[20:29:09] - **PASS** no header control is clipped at 1000x696: outside or offscreen:  (window x 0..1000)
+[20:29:09] - **PASS** no two header controls overlap at 1000x696: 
+[20:29:09] | left control | right control | gap px |
+[20:29:09] | --- | --- | --- |
+[20:29:09] - brand element: not found
+[20:29:09] - **FAIL** the gap from SourcePill to SwapSides is 10px: missing element: SourcePill
+[20:29:09] - **FAIL** the gap from SwapSides to TargetPill is 10px: missing element: SwapSides
+[20:29:09] - **FAIL** the gap from TargetPill to Compare is 14px: missing element: TargetPill
+[20:29:09] - **FAIL** the gap from Compare to ToggleTheme is 14px: missing element: Compare
+[20:29:09] - **FAIL** the gap from ToggleTheme to MoreMenu is 8px: missing element: ToggleTheme
+[20:29:09] - shot B-main-1000x696.png: 1000x696 colors=44 printwindow=True
+[20:29:09] inline image B-main-1000x696.png 44261 bytes
+[20:29:10] <details><summary>tree: B: main window (3)</summary>
+[20:29:10] ```
+[20:29:10] ControlType.Pane | id="2" | name="OK" | enabled=True | off=False
+[20:29:10] ControlType.Pane | id="20" | name="" | enabled=True | off=False
+[20:29:10] ControlType.Pane | id="65535" | name="The window could not be opened.
 
 System.Windows.Markup.XamlParseException: Set property 'System.Windows.Controls.Grid.Row' threw an exception.
  ---> System.ArgumentException: '-1' is not a valid value for property 'Row'.
@@ -303,47 +302,47 @@ System.Windows.Markup.XamlParseException: Set property 'System.Windows.Controls.
    at SchemaCompare.App.MainWindow.InitializeComponent()
    at SchemaCompare.App.MainWindow..ctor(MainViewModel viewModel, SettingsService settings)
    at SchemaCompare.App.App.OpenMainWindow(ThemeService themes, AccentService accents)" | enabled=True | off=False
-[20:12:18] ```
-[20:12:18] </details>
-[20:12:18] - B: object list rows: 0 -> 
-[20:12:18] - **FAIL** B: the object list fills after Compare: rows: 0
-[20:12:18] - **FAIL** B: the compared count matches the number of rows: no "Compared N objects" status line; texts: 
-[20:12:18] - **FAIL** B: the list carries the expected differences: looking for NewTable and OldTable in: 
-[20:12:18] - **FAIL** B: the list carries the changed table: looking for Customers
-[20:12:18] - B: definition pane elements: 
-[20:12:18] - **FAIL** B: both definition panes have an accessible name and id: 
-[20:12:22] - B: definition read took 7 attempt(s)
-[20:12:22] - **FAIL** B: Definitions shows DDL for the selected object: longest definition text: 0 chars, starts: 
-[20:12:22] - shot B-definitions.png: 1000x696 colors=44 printwindow=True
-[20:12:22] inline image B-definitions.png 44251 bytes
-[20:12:27] - B: script read took 7 attempt(s)
-[20:12:27] - **FAIL** B: Script tab produces a script: script text: 0 chars, starts: 
-[20:12:27] - shot B-script-tab.png: 1000x696 colors=44 printwindow=True
-[20:12:27] inline image B-script-tab.png 44251 bytes
-[20:12:27] - **FAIL** B: search box is present: 
-[20:12:27] - **FAIL** B: the list has group tick boxes: check boxes: 0
-[20:12:28] - **FAIL** B: Ctrl+F focuses the search box: focused id: 2
-[20:12:28] - **FAIL** B: the splitter can be dragged: no Thumb control
-[20:12:28] - **FAIL** B: Save script is present: 
-[20:12:28] #### buttons: main window
-[20:12:28] | label | id | type | left | right | w | h | enabled | outside/overlap | click result |
-[20:12:28] | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-[20:12:28] - **PASS** every header control in main window has a label and sits inside the window: 
-[20:12:28] - **PASS** every control in main window has an accessible name: 
-[20:12:28] - the menu button was not found by id (MenuToggle / MoreMenu)
-[20:12:28] - **FAIL** theme switch is present: 
-[20:12:28] ## Stability
-[20:12:38] - **PASS** the window answers a UIA call after the hammer: responsive=True in 0ms
-[20:12:38] - **PASS** no exception text on the window after the hammer: found: 
-[20:12:38] - **PASS** the process is still running: exited=False
-[20:12:38] - **PASS** no new crash in the event log: before 0 after 0
-[20:12:38] - shot B-after-hammer.png: 1000x696 colors=44 printwindow=True
-[20:12:38] inline image B-after-hammer.png 44251 bytes
-[20:12:38] <details><summary>tree: B: main window after hammer (3)</summary>
-[20:12:38] ```
-[20:12:38] ControlType.Pane | id="2" | name="OK" | enabled=True | off=False
-[20:12:38] ControlType.Pane | id="20" | name="" | enabled=True | off=False
-[20:12:38] ControlType.Pane | id="65535" | name="The window could not be opened.
+[20:29:10] ```
+[20:29:10] </details>
+[20:29:10] - B: object list rows: 0 -> 
+[20:29:10] - **FAIL** B: the object list fills after Compare: rows: 0
+[20:29:10] - **FAIL** B: the compared count matches the number of rows: no "Compared N objects" status line; texts: 
+[20:29:10] - **FAIL** B: the list carries the expected differences: looking for NewTable and OldTable in: 
+[20:29:10] - **FAIL** B: the list carries the changed table: looking for Customers
+[20:29:10] - B: definition pane elements: 
+[20:29:10] - **FAIL** B: both definition panes have an accessible name and id: 
+[20:29:14] - B: definition read took 7 attempt(s)
+[20:29:14] - **FAIL** B: Definitions shows DDL for the selected object: longest definition text: 0 chars, starts: 
+[20:29:14] - shot B-definitions.png: 1000x696 colors=44 printwindow=True
+[20:29:14] inline image B-definitions.png 44261 bytes
+[20:29:18] - B: script read took 7 attempt(s)
+[20:29:18] - **FAIL** B: Script tab produces a script: script text: 0 chars, starts: 
+[20:29:18] - shot B-script-tab.png: 1000x696 colors=44 printwindow=True
+[20:29:18] inline image B-script-tab.png 44261 bytes
+[20:29:18] - **FAIL** B: search box is present: 
+[20:29:18] - **FAIL** B: the list has group tick boxes: check boxes: 0
+[20:29:20] - **FAIL** B: Ctrl+F focuses the search box: focused id: 2
+[20:29:20] - **FAIL** B: the splitter can be dragged: no Thumb control
+[20:29:20] - **FAIL** B: Save script is present: 
+[20:29:20] #### buttons: main window
+[20:29:20] | label | id | type | left | right | w | h | enabled | outside/overlap | click result |
+[20:29:20] | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+[20:29:20] - **PASS** every header control in main window has a label and sits inside the window: 
+[20:29:20] - **PASS** every control in main window has an accessible name: 
+[20:29:20] - the menu button was not found by id (MenuToggle / MoreMenu)
+[20:29:20] - **FAIL** theme switch is present: 
+[20:29:20] ## Stability
+[20:29:30] - **PASS** the window answers a UIA call after the hammer: responsive=True in 0ms
+[20:29:30] - **PASS** no exception text on the window after the hammer: found: 
+[20:29:30] - **PASS** the process is still running: exited=False
+[20:29:30] - **PASS** no new crash in the event log: before 0 after 0
+[20:29:30] - shot B-after-hammer.png: 1000x696 colors=44 printwindow=True
+[20:29:30] inline image B-after-hammer.png 44261 bytes
+[20:29:30] <details><summary>tree: B: main window after hammer (3)</summary>
+[20:29:30] ```
+[20:29:30] ControlType.Pane | id="2" | name="OK" | enabled=True | off=False
+[20:29:30] ControlType.Pane | id="20" | name="" | enabled=True | off=False
+[20:29:30] ControlType.Pane | id="65535" | name="The window could not be opened.
 
 System.Windows.Markup.XamlParseException: Set property 'System.Windows.Controls.Grid.Row' threw an exception.
  ---> System.ArgumentException: '-1' is not a valid value for property 'Row'.
@@ -359,145 +358,10 @@ System.Windows.Markup.XamlParseException: Set property 'System.Windows.Controls.
    at SchemaCompare.App.MainWindow.InitializeComponent()
    at SchemaCompare.App.MainWindow..ctor(MainViewModel viewModel, SettingsService settings)
    at SchemaCompare.App.App.OpenMainWindow(ThemeService themes, AccentService accents)" | enabled=True | off=False
-[20:12:38] ```
-[20:12:38] </details>
-[20:12:40] ## Phase D: definition pane headers against the pills
-[20:12:40] - window appeared: title "ICS COMPARE" 460x190 at 300ms
-[20:12:40] - shot splash-3.png: 460x190 colors=1 printwindow=True
-[20:12:40] inline image splash-3.png 892 bytes
-[20:12:40] - window appeared: title "ICS COMPARE 3.0.22" 427x673 at 400ms
-[20:12:44] - **PASS** D: the app starts for the header pass: title: ICS COMPARE 3.0.22
-[20:12:48] - at launch with the restored pair: pills = source "", target ""; pane headers = source "", target ""
-[20:12:48] - **FAIL** D: the pane headers match the pills at launch with the restored pair: source pane says "" for pill ""; target pane says "" for pill ""
-[20:12:48] - after changing the source through the picker: pills = source "", target ""; pane headers = source "", target ""
-[20:12:48] - **FAIL** D: the pane headers match the pills after changing the source through the picker: source pane says "" for pill ""; target pane says "" for pill ""
-[20:12:48] - after changing the target through the picker: pills = source "", target ""; pane headers = source "", target ""
-[20:12:48] - **FAIL** D: the pane headers match the pills after changing the target through the picker: source pane says "" for pill ""; target pane says "" for pill ""
-[20:12:48] - after Compare: pills = source "", target ""; pane headers = source "", target ""
-[20:12:48] - **FAIL** D: the pane headers match the pills after Compare: source pane says "" for pill ""; target pane says "" for pill ""
-[20:12:48] - after opening the Definitions tab: pills = source "", target ""; pane headers = source "", target ""
-[20:12:48] - **FAIL** D: the pane headers match the pills after opening the Definitions tab: source pane says "" for pill ""; target pane says "" for pill ""
-[20:12:48] - shot D-headers-after-compare.png: 427x673 colors=44 printwindow=True
-[20:12:48] inline image D-headers-after-compare.png 38071 bytes
-[20:12:50] ## Phase E: the launch status line and the refresh it promises
-[20:12:50] - E: settings written with Alpha as source and Beta as target: source=Data Source=(localdb)\MSSQLLocalDB;Initial Catalog=Alpha;Integrated Security=True ; target=Data Source=(localdb)\MSSQLLocalDB;Initial Catalog=Beta;Integrated Security=True
-[20:12:50] - window appeared: title "ICS COMPARE" 460x190 at 300ms
-[20:12:50] - shot splash-3.png: 460x190 colors=1 printwindow=True
-[20:12:50] inline image splash-3.png 892 bytes
-[20:12:51] - window appeared: title "ICS COMPARE 3.0.22" 427x673 at 400ms
-[20:12:55] - **PASS** E: the app starts: title: ICS COMPARE 3.0.22
-[20:12:58] - E: status line at launch: ""
-[20:12:58] - **FAIL** E: the launch status line says a previous comparison is shown and nothing was read: status: ""
-[20:12:58] - shot E-launch-status.png: 427x673 colors=44 printwindow=True
-[20:12:58] inline image E-launch-status.png 38071 bytes
-[20:12:58] - E: settings after launch, app still running: source=Data Source=(localdb)\MSSQLLocalDB;Initial Catalog=Alpha;Integrated Security=True ; target=Data Source=(localdb)\MSSQLLocalDB;Initial Catalog=Beta;Integrated Security=True
-[20:12:58] - **FAIL** E source: pill is present: 
-[20:12:58] - **FAIL** E target: pill is present: 
-[20:12:58] - E: status line after Compare: ""
-[20:12:58] - **FAIL** E: Compare replaces the stale line with a real result: status: ""
-[20:12:58] - **PASS** E: the stale-comparison line is gone after Compare: 
-[20:12:58] - E: pane headers after Compare: 
-[20:12:58] - **FAIL** E: both pane headers name a database after Compare: 
-[20:12:58] - shot E-after-refresh.png: 427x673 colors=44 printwindow=True
-[20:12:58] inline image E-after-refresh.png 38071 bytes
-[20:13:02] - E: settings after a clean close: source=Data Source=(localdb)MSSQLLocalDB;Initial Catalog=Alpha;Integrated Security=True ; target=Data Source=(localdb)MSSQLLocalDB;Initial Catalog=Beta;Integrated Security=True
-[20:13:03] ## Phase G: migration from the old settings folder
-[20:13:03] - G: seeded the old folder with settings.ini and projects.json (projects sha DF8DE77E9E3F)
-[20:13:03] - window appeared: title "ICS COMPARE" 460x190 at 300ms
-[20:13:03] - shot splash-3.png: 460x190 colors=1 printwindow=True
-[20:13:03] inline image splash-3.png 892 bytes
-[20:13:03] - window appeared: title "ICS COMPARE 3.0.22" 427x673 at 400ms
-[20:13:07] - **PASS** G: the renamed build starts: title: ICS COMPARE 3.0.22
-[20:13:10] - **FAIL** G: the migrated settings carry the pair into the new build: 
-[20:13:10] - **PASS** G: the new settings folder exists: C:\Users\runneradmin\AppData\Roaming\ICS COMPARE
-[20:13:10] - **PASS** G: settings.ini was migrated: 
-[20:13:10] - **PASS** G: projects.json was migrated: 
-[20:13:10] - **PASS** G: the migrated projects file is present and non-empty: sha 18E5296B2E30, seeded DF8DE77E9E3F
-[20:13:10] - G: note: the app rewrote projects.json during the migration (seeded 
-[20:13:10] - **PASS** G: the old settings folder is gone: still there: False
-[20:13:10] - shot G-after-migration.png: 427x673 colors=44 printwindow=True
-[20:13:10] inline image G-after-migration.png 38071 bytes
-[20:13:15] - window appeared: title "ICS COMPARE" 460x190 at 300ms
-[20:13:15] - shot splash-3.png: 460x190 colors=1 printwindow=True
-[20:13:15] inline image splash-3.png 892 bytes
-[20:13:15] - window appeared: title "ICS COMPARE 3.0.22" 427x673 at 400ms
-[20:13:19] - **PASS** G: the second launch starts: title: ICS COMPARE 3.0.22
-[20:13:22] - **PASS** G: the old folder is still gone after a second launch: 
-[20:13:22] - **PASS** G: the second launch did not touch the projects file it found: after the first launch 18E5296B2E30, after the second 18E5296B2E30
-[20:13:22] - **PASS** G: the second launch kept the same pair: before CompareA|CompareB, after CompareA|CompareB
-[20:13:25] ## Phase H: the About window and the product name
-[20:13:25] - window appeared: title "ICS COMPARE" 460x190 at 300ms
-[20:13:25] - shot splash-3.png: 460x190 colors=1 printwindow=True
-[20:13:25] inline image splash-3.png 892 bytes
-[20:13:26] - window appeared: title "ICS COMPARE 3.0.22" 427x673 at 400ms
-[20:13:30] - **PASS** H: the app starts for the About check: title: ICS COMPARE 3.0.22
-[20:13:33] - **FAIL** H: the menu button is present: 
-[20:13:33] - **FAIL** H: the About window opens: 
-[20:13:33] - **PASS** I: the main window title carries the new name: title: ICS COMPARE 3.0.22
-[20:13:33] - I: report name check: the build under test is 3.0.22 with exe IcsCompare.exe
-[20:13:36] ## Phase K: the Arabic changes tab
-[20:13:37] - window appeared: title "ICS COMPARE" 460x190 at 300ms
-[20:13:37] - shot splash-3.png: 460x190 colors=1 printwindow=True
-[20:13:37] inline image splash-3.png 892 bytes
-[20:13:37] - window appeared: title "ICS COMPARE 3.0.22" 427x673 at 400ms
-[20:13:41] - **PASS** K: the app starts for the changes tab: title: ICS COMPARE 3.0.22
-[20:13:44] - K: tabs at launch: 0 -> 
-[20:13:44] - K: at launch the window shows التغييرات 0 times, badges إضافة 0, حذف 0, تعديل 0
-[20:13:44] - K: tabs after Compare: 0 -> 
-[20:13:44] - K: buttons on the main window: 
-[20:13:44] - K: text elements on the window: 0, first 16: 
-[20:13:44] - K: the Arabic tab word appears 0 times; badge counts إضافة 0, حذف 0, تعديل 0
-[20:13:44] - shot K-changes-tab.png: 427x673 colors=44 printwindow=True
-[20:13:44] inline image K-changes-tab.png 38071 bytes
-[20:13:44] - **FAIL** K: the Arabic changes tab is on the main window: tabs: ; التغييرات seen 0 times
-[20:13:44] - **FAIL** K: the changes tab shows the إضافة badge: count 0
-[20:13:44] - **FAIL** K: the changes tab shows the حذف badge: count 0
-[20:13:44] - **FAIL** K: the changes tab shows the تعديل badge: count 0
-[20:13:44] - K: rows on the window: 0 -> 
-[20:13:44] - **FAIL** K: the changes tab lists grouped changes: rows 0
-[20:13:47] ## Phase J: the database picker, five attempts per side
-[20:13:47] - window appeared: title "ICS COMPARE" 460x190 at 300ms
-[20:13:47] - shot splash-3.png: 460x190 colors=1 printwindow=True
-[20:13:47] inline image splash-3.png 892 bytes
-[20:13:48] - window appeared: title "ICS COMPARE 3.0.22" 427x673 at 400ms
-[20:13:52] - **PASS** J: the app starts for the picker check: title: ICS COMPARE 3.0.22
-[20:13:55] - J source attempt 1: the pill was not found
-[20:13:55] - J source attempt 2: the pill was not found
-[20:13:55] - J source attempt 3: the pill was not found
-[20:13:55] - J source attempt 4: the pill was not found
-[20:13:55] - J source attempt 5: the pill was not found
-[20:13:55] - **FAIL** J: the source picker lists databases on all five attempts: item counts: -1, -1, -1, -1, -1
-[20:13:55] - J target attempt 1: the pill was not found
-[20:13:55] - J target attempt 2: the pill was not found
-[20:13:55] - J target attempt 3: the pill was not found
-[20:13:55] - J target attempt 4: the pill was not found
-[20:13:55] - J target attempt 5: the pill was not found
-[20:13:55] - **FAIL** J: the target picker lists databases on all five attempts: item counts: -1, -1, -1, -1, -1
-[20:13:55] - J: source counts -1, -1, -1, -1, -1; target counts -1, -1, -1, -1, -1
-[20:13:59] ## Phase L: the picker during the first read, and the type dropdown
-[20:13:59] - **PASS** L: the app starts for the startup picker check: main window at 529ms
-[20:14:05] - L: the source pill was there at 6595ms
-[20:14:15] - **FAIL** L: the source popover opens while the first read is still running: at 16661ms
-[20:14:19] - L: combo boxes on the main window: 0 -> 
-[20:14:19] - **FAIL** L: the type dropdown is beside the search box: no combo box was found on the main window
-[20:14:19] - shot L-type-dropdown.png: 427x673 colors=44 printwindow=True
-[20:14:19] inline image L-type-dropdown.png 38071 bytes
-[20:14:24] ## Phase C: timed frame burst for the video
-[20:14:25] - C: main window for the burst pass: ICS COMPARE 3.0.22
-[20:14:27] - **FAIL** C source: pill is present: 
-[20:14:27] - **FAIL** C target: pill is present: 
-[20:14:32] - **FAIL** C: the frame burst produced at least 100 frames: frames: 24
-[20:14:32] - C: frames 24, total 0.8 MB
-[20:14:32] ## The app own logs
-[20:14:32] ### log startup.log (581 bytes)
-[20:14:32] ```
-[20:14:32] splash shown at 201 ms from process start (360 ms from the process being created)
-splash shown at 202 ms from process start (352 ms from the process being created)
-splash shown at 213 ms from process start (362 ms from the process being created)
-splash shown at 192 ms from process start (332 ms from the process being created)
-splash shown at 206 ms from process start (351 ms from the process being created)
-splash shown at 198 ms from process start (341 ms from the process being created)
-splash shown at 187 ms from process start (334 ms from the process being created)
-
-[20:14:32] ```
-[20:14:32] RESULT: 111 checks, 68 failed
+[20:29:30] ```
+[20:29:30] </details>
+[20:29:32] ## Phase D: definition pane headers against the pills
+[20:29:33] - window appeared: title "ICS COMPARE" 460x190 at 300ms
+[20:29:33] - shot splash-3.png: 460x190 colors=1 printwindow=True
+[20:29:33] inline image splash-3.png 892 bytes
+[20:29:33] - window appeared: title "ICS COMPARE 3.0.23" 427x673 at 400ms
