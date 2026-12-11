@@ -157,7 +157,7 @@
     {
         "check":  "A: the compared count matches the number of rows",
         "result":  "PASS",
-        "detail":  "status says 4, list has 4 rows (\"Compared 4 objects · 4.0 s\")"
+        "detail":  "status says 4, list has 4 rows (\"Compared 4 objects · 3.9 s\")"
     },
     {
         "check":  "A: the list carries the expected differences",
@@ -312,7 +312,7 @@
     {
         "check":  "B: the compared count matches the number of rows",
         "result":  "PASS",
-        "detail":  "status says 4, list has 4 rows (\"Compared 4 objects · 3.3 s\")"
+        "detail":  "status says 4, list has 4 rows (\"Compared 4 objects · 3.1 s\")"
     },
     {
         "check":  "B: the list carries the expected differences",
@@ -411,8 +411,8 @@
     },
     {
         "check":  "every header control in main window has a label and sits inside the window",
-        "result":  "FAIL",
-        "detail":  "Filter dropdown/DropDown; Filter dropdown/DropDown"
+        "result":  "PASS",
+        "detail":  ""
     },
     {
         "check":  "every control in main window has an accessible name",
