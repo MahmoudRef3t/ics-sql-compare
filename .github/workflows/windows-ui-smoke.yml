@@ -29,8 +29,8 @@ jobs:
         run: |
           Add-Type -AssemblyName System.IO.Compression | Out-Null
           New-Item -ItemType Directory -Force -Path app, assets | Out-Null
-          $ver = '3.0.21'
-          $expected = '9E20BEE80CE136B9FE6AA117E840EFFF77DBB811ACAC0EA22F8B159CAA851A654'
+          $ver = '3.0.22'
+          $expected = '42FFB4F97DEAE52CA644066AFD0452B85FFBCF2F4F505FAE03454F716FA9E4BC'
           $exePath = 'app/IcsCompare.exe'
           $chunks = @(Get-ChildItem -Path . -Filter 'chunk-*.b64' -File | Sort-Object Name)
           if ($chunks.Count -gt 0) {
@@ -91,15 +91,21 @@ jobs:
       - name: Publish the build to the branch so it has a download link
         shell: powershell
         run: |
-          $target = 'ics-compare-3.0.21-single-e5f215a9.exe'
+          $target = 'ics-compare-3.0.22-single-3044380f.exe'
           if (Test-Path $target) { Write-Host ('the build is already on the branch: ' + $target); exit 0 }
           Copy-Item 'app/IcsCompare.exe' $target -Force
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add $target
-          git commit -m ('test asset: ' + $target + ' [skip ci]')
-          git push origin HEAD:ci/windows-ui-smoke
-          Write-Host ('pushed ' + $target + ' to ci/windows-ui-smoke')
+          try {
+            git add $target
+            git commit -m ('test asset: ' + $target + ' [skip ci]')
+            git pull --rebase origin ci/windows-ui-smoke
+            git push origin HEAD:ci/windows-ui-smoke
+            Write-Host ('pushed ' + $target + ' to ci/windows-ui-smoke')
+          } catch {
+            Write-Host ('publishing the build failed, the matrix carries on: ' + $_.Exception.Message)
+          }
+          exit 0
 
       - name: Build two local databases that differ
         shell: powershell
@@ -123,6 +129,15 @@ jobs:
           sqlcmd -S '(localdb)\MSSQLLocalDB' -d CompareB -b -Q $b
           if ($LASTEXITCODE -ne 0) { throw 'could not create the target schema' }
 
+      - name: Stop the LocalDB instance so the app has to start it
+        shell: powershell
+        run: |
+          sqllocaldb stop MSSQLLocalDB
+          Write-Host '--- state after the stop ---'
+          sqllocaldb info MSSQLLocalDB
+          sqlcmd -S '(localdb)\MSSQLLocalDB' -b -Q "SELECT name FROM sys.databases" 2>&1 | Write-Host
+          Write-Host 'the app under test has to bring the instance back by itself'
+
       - name: Start the screen recording
         shell: powershell
         run: |
@@ -140,7 +155,7 @@ jobs:
           UISMOKE_SERVER: '(localdb)\MSSQLLocalDB'
           UISMOKE_DB_A: 'CompareA'
           UISMOKE_DB_B: 'CompareB'
-          PRODUCT_VERSION: '3.0.21'
+          PRODUCT_VERSION: '3.0.22'
         run: |
           # Full UI matrix for an ICS SQL COMPARE build on a real Windows runner.
           # Phase A: set both sides the way a person would (popovers + database picker), then Compare.
@@ -2067,4 +2082,5 @@ jobs:
           git add -f ci/evidence
           git commit -m 'evidence from the UI matrix run [skip ci]'
           if ($LASTEXITCODE -ne 0) { Write-Host 'nothing new to commit' }
+          git pull --rebase origin ci/windows-ui-smoke
           git push origin HEAD:ci/windows-ui-smoke
