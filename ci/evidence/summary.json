@@ -122,7 +122,7 @@
     {
         "check":  "A: Cancel is enabled during the read",
         "result":  "PASS",
-        "detail":  "IsEnabled=True id=\"\""
+        "detail":  "IsEnabled=True id=\"CancelRead\""
     },
     {
         "check":  "A: pressing Cancel stops the read",
@@ -131,13 +131,13 @@
     },
     {
         "check":  "A: the window is clean after Cancel",
-        "result":  "FAIL",
-        "detail":  "rows: 4"
+        "result":  "PASS",
+        "detail":  "rows: 0"
     },
     {
         "check":  "A: the comparing card Cancel carries the id CancelRead",
-        "result":  "FAIL",
-        "detail":  "id=\"\" name=\"\""
+        "result":  "PASS",
+        "detail":  "id=\"CancelRead\" name=\"Cancel the read\""
     },
     {
         "check":  "A: Save script is enabled once there are statements",
@@ -162,7 +162,7 @@
     {
         "check":  "A: the compared count matches the number of rows",
         "result":  "PASS",
-        "detail":  "status says 4, list has 4 rows (\"Compared 4 objects · 0.1 s\")"
+        "detail":  "status says 4, list has 4 rows (\"Compared 4 objects · 2.0 s\")"
     },
     {
         "check":  "A: the list carries the expected differences",
@@ -317,7 +317,7 @@
     {
         "check":  "B: the compared count matches the number of rows",
         "result":  "PASS",
-        "detail":  "status says 4, list has 4 rows (\"Compared 4 objects · 2.2 s\")"
+        "detail":  "status says 4, list has 4 rows (\"Compared 4 objects · 1.9 s\")"
     },
     {
         "check":  "B: the list carries the expected differences",
@@ -462,7 +462,7 @@
     {
         "check":  "the window answers a UIA call after the hammer",
         "result":  "PASS",
-        "detail":  "responsive=True in 6ms"
+        "detail":  "responsive=True in 2ms"
     },
     {
         "check":  "no exception text on the window after the hammer",
@@ -490,11 +490,6 @@
         "detail":  ""
     },
     {
-        "check":  "C source: popover has a close button",
-        "result":  "PASS",
-        "detail":  "id=\"CloseSourcePopover\" name=\"Close\""
-    },
-    {
         "check":  "C source: database picker is present",
         "result":  "PASS",
         "detail":  ""
@@ -505,29 +500,14 @@
         "detail":  ""
     },
     {
-        "check":  "C source: database list shows no exception",
-        "result":  "PASS",
-        "detail":  "exception text: "
-    },
-    {
-        "check":  "C source: database list shows CompareA",
-        "result":  "PASS",
-        "detail":  "names: CompareA, CompareB, master, model, msdb, tempdb"
-    },
-    {
-        "check":  "C source: a database row can be clicked",
+        "check":  "C source: the row CompareA can be clicked",
         "result":  "PASS",
         "detail":  ""
     },
     {
-        "check":  "C source: the clicked row is selected",
+        "check":  "C source: Done is present",
         "result":  "PASS",
-        "detail":  "selected: CompareA"
-    },
-    {
-        "check":  "C source: the pill shows the chosen database",
-        "result":  "PASS",
-        "detail":  "window texts: ICS | ICS SQL COMPARE 3.0.5 | CompareA | (localdb)\\MSSQLLocalDB · Windows login | ? | ? | CompareA | (localdb)\\MSSQLLocalDB · Windows login | ? | ? | Compare | …"
+        "detail":  ""
     },
     {
         "check":  "C target: pill is present",
@@ -540,11 +520,6 @@
         "detail":  ""
     },
     {
-        "check":  "C target: popover has a close button",
-        "result":  "PASS",
-        "detail":  "id=\"CloseTargetPopover\" name=\"Close\""
-    },
-    {
         "check":  "C target: database picker is present",
         "result":  "PASS",
         "detail":  ""
@@ -555,33 +530,18 @@
         "detail":  ""
     },
     {
-        "check":  "C target: database list shows no exception",
-        "result":  "PASS",
-        "detail":  "exception text: "
-    },
-    {
-        "check":  "C target: database list shows CompareB",
-        "result":  "PASS",
-        "detail":  "names: CompareA, CompareB, master, model, msdb, tempdb"
-    },
-    {
-        "check":  "C target: a database row can be clicked",
+        "check":  "C target: the row CompareB can be clicked",
         "result":  "PASS",
         "detail":  ""
     },
     {
-        "check":  "C target: the clicked row is selected",
+        "check":  "C target: Done is present",
         "result":  "PASS",
-        "detail":  "selected: CompareB"
-    },
-    {
-        "check":  "C target: the pill shows the chosen database",
-        "result":  "PASS",
-        "detail":  "window texts: ICS | ICS SQL COMPARE 3.0.5 | CompareA | (localdb)\\MSSQLLocalDB · Windows login | ? | ? | CompareB | (localdb)\\MSSQLLocalDB · Windows login | ? | ? | Compare | …"
+        "detail":  ""
     },
     {
         "check":  "C: the frame burst produced at least 100 frames",
-        "result":  "FAIL",
-        "detail":  "frames: 0"
+        "result":  "PASS",
+        "detail":  "frames: 156"
     }
 ]
