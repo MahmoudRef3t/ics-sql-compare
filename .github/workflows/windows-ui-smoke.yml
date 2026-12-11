@@ -29,8 +29,8 @@ jobs:
         run: |
           Add-Type -AssemblyName System.IO.Compression | Out-Null
           New-Item -ItemType Directory -Force -Path app, assets | Out-Null
-          $ver = '3.0.24'
-          $expected = '9E25161BA264D1E6A09CB87FA5DA2D605A50A8E2229C8DE63CB40DEFA425B7D2'
+          $ver = '3.0.26'
+          $expected = 'FF0B5CB63BA1175233EF9D25F09C360E5F2314822B50C9D602783147846453B0'
           $exePath = 'app/IcsCompare.exe'
           $chunks = @(Get-ChildItem -Path . -Filter 'chunk-*.b64' -File | Sort-Object Name)
           if ($chunks.Count -gt 0) {
@@ -91,7 +91,7 @@ jobs:
       - name: Publish the build to the branch so it has a download link
         shell: powershell
         run: |
-          $target = 'ics-compare-3.0.24-single-bea9d3eb.exe'
+          $target = 'ics-compare-3.0.26-single-f83fb9f9.exe'
           if (Test-Path $target) { Write-Host ('the build is already on the branch: ' + $target); exit 0 }
           Copy-Item 'app/IcsCompare.exe' $target -Force
           git config user.name 'github-actions[bot]'
@@ -118,7 +118,7 @@ jobs:
             "IF OBJECT_ID('dbo.OldTable') IS NULL CREATE TABLE dbo.OldTable (Id int NOT NULL PRIMARY KEY);",
             "IF OBJECT_ID('dbo.Customers') IS NULL CREATE TABLE dbo.Customers (Id int NOT NULL PRIMARY KEY, Name nvarchar(50) NOT NULL, City nvarchar(30) NULL);",
             "IF OBJECT_ID('dbo.Orders') IS NULL CREATE TABLE dbo.Orders (Id int NOT NULL PRIMARY KEY, CustomerId int NOT NULL, Total money NOT NULL);"
-            "IF OBJECT_ID('dbo.Wide') IS NULL CREATE TABLE dbo.Wide (Id int NOT NULL PRIMARY KEY, c01 int NULL, c02 int NULL, c03 int NULL, c04 int NULL, c05 int NULL, c06 int NULL, c07 int NULL, c08 int NULL, c09 int NULL, c10 int NULL, c11 int NULL, c12 int NULL, c13 int NULL, c14 int NULL, c15 int NULL);"
+            "IF OBJECT_ID('dbo.Wide') IS NULL CREATE TABLE dbo.Wide (Id int NOT NULL PRIMARY KEY, c01 int NULL, c02 int NULL, c03 int NULL, c04 int NULL, c05 int NULL, c06 int NULL, c07 int NULL, c08 int NULL, c09 int NULL, c10 int NULL, c11 int NULL, c12 int NULL, c13 int NULL, c14 int NULL, c15 int NULL, c16 int NULL, c17 int NULL, c18 int NULL, c19 int NULL, c20 int NULL, c21 int NULL, c22 int NULL, c23 int NULL, c24 int NULL, c25 int NULL, c26 int NULL, c27 int NULL, c28 int NULL, c29 int NULL, c30 int NULL, c31 int NULL, c32 int NULL, c33 int NULL, c34 int NULL, c35 int NULL, c36 int NULL, c37 int NULL, c38 int NULL, c39 int NULL, c40 int NULL, c41 int NULL, c42 int NULL, c43 int NULL, c44 int NULL, c45 int NULL, c46 int NULL, c47 int NULL, c48 int NULL, c49 int NULL, c50 int NULL, c51 int NULL, c52 int NULL, c53 int NULL);"
           ) -join ' '
           sqlcmd -S '(localdb)\MSSQLLocalDB' -d CompareA -b -Q $a
           if ($LASTEXITCODE -ne 0) { throw 'could not create the source schema' }
@@ -126,7 +126,7 @@ jobs:
             "IF OBJECT_ID('dbo.Customers') IS NULL CREATE TABLE dbo.Customers (Id int NOT NULL PRIMARY KEY, Name nvarchar(80) NOT NULL, City nvarchar(60) NULL, Email nvarchar(100) NULL, Phone nvarchar(20) NULL);",
             "IF OBJECT_ID('dbo.Orders') IS NULL CREATE TABLE dbo.Orders (Id int NOT NULL PRIMARY KEY, CustomerId int NOT NULL);",
             "IF OBJECT_ID('dbo.NewTable') IS NULL CREATE TABLE dbo.NewTable (Id int NOT NULL PRIMARY KEY, Note nvarchar(200) NULL);"
-            "IF OBJECT_ID('dbo.Wide') IS NULL CREATE TABLE dbo.Wide (Id int NOT NULL PRIMARY KEY, c01 nvarchar(30) NULL, c02 nvarchar(30) NULL, c03 nvarchar(30) NULL, c04 nvarchar(30) NULL, c05 nvarchar(30) NULL, c06 nvarchar(30) NULL, c07 nvarchar(30) NULL, c08 nvarchar(30) NULL, c09 nvarchar(30) NULL, c10 nvarchar(30) NULL, c11 nvarchar(30) NULL, c12 nvarchar(30) NULL, c13 nvarchar(30) NULL, c14 nvarchar(30) NULL, c15 nvarchar(30) NULL);"
+            "IF OBJECT_ID('dbo.Wide') IS NULL CREATE TABLE dbo.Wide (Id int NOT NULL PRIMARY KEY, c01 nvarchar(30) NULL, c02 nvarchar(30) NULL, c03 nvarchar(30) NULL, c04 nvarchar(30) NULL, c05 nvarchar(30) NULL, c06 nvarchar(30) NULL, c07 nvarchar(30) NULL, c08 nvarchar(30) NULL, c09 nvarchar(30) NULL, c10 nvarchar(30) NULL, c11 nvarchar(30) NULL, c12 nvarchar(30) NULL, c13 nvarchar(30) NULL, c14 nvarchar(30) NULL, c15 nvarchar(30) NULL, c16 nvarchar(30) NULL, c17 nvarchar(30) NULL, c18 nvarchar(30) NULL, c19 nvarchar(30) NULL, c20 nvarchar(30) NULL, c21 nvarchar(30) NULL, c22 nvarchar(30) NULL, c23 nvarchar(30) NULL, c24 nvarchar(30) NULL, c25 nvarchar(30) NULL, c26 nvarchar(30) NULL, c27 nvarchar(30) NULL, c28 nvarchar(30) NULL, c29 nvarchar(30) NULL, c30 nvarchar(30) NULL, c31 nvarchar(30) NULL, c32 nvarchar(30) NULL, c33 nvarchar(30) NULL, c34 nvarchar(30) NULL, c35 nvarchar(30) NULL, c36 nvarchar(30) NULL, c37 nvarchar(30) NULL, c38 nvarchar(30) NULL, c39 nvarchar(30) NULL, c40 nvarchar(30) NULL, c41 nvarchar(30) NULL, c42 nvarchar(30) NULL, c43 nvarchar(30) NULL, c44 nvarchar(30) NULL, c45 nvarchar(30) NULL, c46 nvarchar(30) NULL, c47 nvarchar(30) NULL, c48 nvarchar(30) NULL, c49 nvarchar(30) NULL, c50 nvarchar(30) NULL, c51 nvarchar(30) NULL, c52 nvarchar(30) NULL, c53 nvarchar(30) NULL);"
           ) -join ' '
           sqlcmd -S '(localdb)\MSSQLLocalDB' -d CompareB -b -Q $b
           if ($LASTEXITCODE -ne 0) { throw 'could not create the target schema' }
@@ -159,7 +159,7 @@ jobs:
           UISMOKE_SERVER: '(localdb)\MSSQLLocalDB'
           UISMOKE_DB_A: 'CompareA'
           UISMOKE_DB_B: 'CompareB'
-          PRODUCT_VERSION: '3.0.24'
+          PRODUCT_VERSION: '3.0.26'
         run: |
           # Full UI matrix for an ICS SQL COMPARE build on a real Windows runner.
           # Phase A: set both sides the way a person would (popovers + database picker), then Compare.
@@ -1777,6 +1777,42 @@ jobs:
                   Start-Sleep -Milliseconds 1200
                   Check 'H: the close button closes the About window' (-not [W]::IsWindowVisible($about)) ('still visible: ' + [W]::IsWindowVisible($about))
               }
+              # --- the signature, and the history screen and its menu entry must be gone ---
+              try {
+                  $sig = Get-AuthenticodeSignature -FilePath $exePath
+                  $signer = 'none'
+                  if ($sig.SignerCertificate) { $signer = $sig.SignerCertificate.Subject }
+                  Sum ('- P: exe signature status "' + $sig.Status + '", signer "' + $signer + '", message "' + $sig.StatusMessage + '"')
+                  Check 'P: the exe carries a signature' ($null -ne $sig.SignerCertificate) ('status ' + $sig.Status + ', signer ' + $signer)
+                  Check 'P: the signature is valid' ($sig.Status -eq 'Valid') ('status ' + $sig.Status + ', message ' + $sig.StatusMessage)
+              } catch { Check 'P: the exe signature could be read' $false ($_.Exception.Message) }
+              $menuP = Find-Id $main 'MoreMenu'
+              if ($menuP) {
+                  $beforeP = Visible-Windows
+                  Invoke-El $menuP | Out-Null
+                  $mw = [IntPtr]::Zero
+                  $deadline = (Get-Date).AddSeconds(10)
+                  while ((Get-Date) -lt $deadline) { Start-Sleep -Milliseconds 300; $mw = New-Window $beforeP; if ($mw -ne [IntPtr]::Zero) { break } }
+                  if ($mw -ne [IntPtr]::Zero) {
+                      Start-Sleep -Milliseconds 700
+                      $itemsP = @(Text-Names $mw ([System.Windows.Automation.ControlType]::Text))
+                      $btnsP = Find-Type $mw ([System.Windows.Automation.ControlType]::Button)
+                      if ($btnsP) { foreach ($b in $btnsP) { try { $itemsP += $b.Current.Name } catch { } } }
+                      Sum ('- P: the menu reads: ' + (($itemsP | Where-Object { $_ -ne '' }) -join ' | '))
+                      Check 'P: the menu has no history entry' (-not (($itemsP -join ' ') -match 'istory|السجل|التاريخ')) (($itemsP | Where-Object { $_ -ne '' } | Select-Object -First 10) -join ' | ')
+                      [W]::Close($mw)
+                      Start-Sleep -Milliseconds 500
+                  } else { Check 'P: the menu opens for the history check' $false 'no menu window appeared' }
+              } else { Check 'P: the menu button is on the window for the history check' $false 'no MoreMenu' }
+              $histHits = @()
+              foreach ($h in [W]::ForPid([uint32]$procId)) {
+                  if (-not [W]::IsWindowVisible($h)) { continue }
+                  $txH = @(Text-Names $h ([System.Windows.Automation.ControlType]::Text))
+                  foreach ($x in $txH) { if ($x -match 'istory|السجل|التاريخ') { $histHits += ($x + ' in "' + [W]::Title($h) + '"') } }
+                  $btH = Find-Type $h ([System.Windows.Automation.ControlType]::Button)
+                  if ($btH) { foreach ($b in $btH) { try { if ($b.Current.Name -match 'istory|السجل|التاريخ') { $histHits += ('button ' + $b.Current.Name) } } catch { } } }
+              }
+              Check 'P: no history screen or history control is left anywhere on screen' ($histHits.Count -eq 0) (($histHits | Select-Object -First 6) -join ' ; ')
               $titleH = [W]::Title($main)
               Check 'I: the main window title carries the new name' ($titleH -match '^ICS COMPARE \d') ('title: ' + $titleH)
               Sum ('- I: report name check: the build under test is ' + $env:PRODUCT_VERSION + ' with exe ' + (Split-Path $exePath -Leaf))
@@ -1876,7 +1912,7 @@ jobs:
               $wideRow = $null
               if ($rowsK) { foreach ($r in $rowsK) { try { if ($r.Current.Name -match 'Wide') { $wideRow = $r; break } } catch { } } }
               if (-not $wideRow) {
-                  Check 'K: the Wide row with fifteen changed columns is in the list' $false 'no list row whose name contains Wide'
+                  Check 'K: the Wide row with fifty-three changed columns is in the list' $false 'no list row whose name contains Wide'
               } else {
                   $wr = $wideRow.Current.BoundingRectangle
                   try { [W]::Click([int]($wr.Left + 40), [int]($wr.Top + ($wr.Height / 2))) } catch { }
@@ -1894,8 +1930,8 @@ jobs:
                   $lastAfter = ''
                   if ($afterT.Count -gt 0) { $lastAfter = $afterT[$afterT.Count - 1] }
                   Sum ('- K: after scrolling the window shows ' + $afterT.Count + ' text elements; the last one reads: ' + $lastAfter)
-                  $seenC = @($afterT | Where-Object { $_ -match 'c1[0-5]' })
-                  Sum ('- K: column names c10 to c15 visible after the scroll: ' + $seenC.Count + ' -> ' + (($seenC | Select-Object -First 12) -join ' | '))
+                  $seenC = @($afterT | Where-Object { $_ -match 'c[1-5][0-9]' })
+                  Sum ('- K: column names c10 to c53 visible after the scroll: ' + $seenC.Count + ' -> ' + (($seenC | Select-Object -First 12) -join ' | '))
                   Shot $main 'K-changes-wide-after-scroll.png' $true
                   Check 'K: a group with more than ten lines scrolls and the last line is readable' (($afterT.Count -ne $beforeT.Count) -or ($lastAfter -ne $lastBefore) -or ($seenC.Count -ge 1)) ('before: ' + $beforeT.Count + ' texts, last "' + $lastBefore + '"; after: ' + $afterT.Count + ' texts, last "' + $lastAfter + '"; c10-c15 visible ' + $seenC.Count)
               }
