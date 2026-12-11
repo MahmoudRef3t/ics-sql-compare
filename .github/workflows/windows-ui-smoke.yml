@@ -167,7 +167,7 @@ jobs:
               $bmp.Save($path, [System.Drawing.Imaging.ImageFormat]::Png)
               $bmp.Dispose()
               Sum ('- shot {0}: PrintWindow={1} {2}x{3} distinct-colors={4}' -f $file, $ok, $w, $h, $colors.Count)
-              Emit-Base64 $path
+              if ($file -like '*database-list*') { Emit-Base64 $path }
           }
 
           function Get-Tree([IntPtr]$hwnd) {
@@ -344,6 +344,10 @@ jobs:
                       Dump-Tree $nested 'database list'
                       Shot $nested '03-database-list.png'
                       $names = Get-ListNames $nested
+                      $texts = New-Object System.Collections.ArrayList
+                      $tnodes = Find-Type $nested ([System.Windows.Automation.ControlType]::Text)
+                      if ($tnodes) { foreach ($t in $tnodes) { try { [void]$texts.Add($t.Current.Name) } catch { } } }
+                      Sum ('- text inside the database list window: ' + ($texts -join ' | '))
                       Sum ('- database names offered: ' + ($names -join ', '))
                       Check 'the database list shows a real database from the server' ($names -contains $env:UISMOKE_DB) ('expected "' + $env:UISMOKE_DB + '", got: ' + ($names -join ', '))
                       $items = Find-Type $nested ([System.Windows.Automation.ControlType]::ListItem)
