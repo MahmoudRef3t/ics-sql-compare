@@ -1,6 +1,7 @@
 PASS | S: the two form files are on the runner | before=True after=True
 PASS | S: the window is the screens app | title: "ICS COMPARE - Screens"
-FAIL | S: both form files were picked | picked 0 of 2
+FAIL | S: the window is in English so the control names are readable | Compare found after the switch: False
+PASS | S: both form files were picked | picked 2 of 2
 FAIL | S: Compare is present | 
 FAIL | S: comparing two forms produces change rows | rows: 0 -> 
 PASS | S: no screen design is drawn | image controls: 0; 

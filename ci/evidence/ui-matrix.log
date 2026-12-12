@@ -1,11 +1,11 @@
-[08:34:15] ## UI matrix run
-[08:34:16] - build under test: file version 3.1.2.0, product 3.1.2
-[08:34:16] - screen 1024x768, session 2
-[08:34:16] ## The LocalDB instance at the start of the matrix
-[08:34:16] ```
-[08:34:16] MSSQLLocalDB
-[08:34:16] ---
-[08:34:16] Name:               MSSQLLocalDB
+[08:38:03] ## UI matrix run
+[08:38:03] - build under test: file version 3.1.2.0, product 3.1.2
+[08:38:03] - screen 1024x768, session 2
+[08:38:03] ## The LocalDB instance at the start of the matrix
+[08:38:03] ```
+[08:38:03] MSSQLLocalDB
+[08:38:03] ---
+[08:38:03] Name:               MSSQLLocalDB
 
 Version:            17.0.4025.3
 
@@ -17,12 +17,12 @@ Auto-create:        Yes
 
 State:              Stopped
 
-Last start time:    12/12/2026 8:34:04 AM
+Last start time:    12/12/2026 8:37:55 AM
 
 Instance pipe name: 
 
-[08:34:16] ---
-[08:34:16] Name:               MSSQLLocalDB
+[08:38:03] ---
+[08:38:03] Name:               MSSQLLocalDB
 
 Version:            17.0.4025.3
 
@@ -34,61 +34,118 @@ Auto-create:        Yes
 
 State:              Stopped
 
-Last start time:    12/12/2026 8:34:04 AM
+Last start time:    12/12/2026 8:37:55 AM
 
 Instance pipe name: 
 
 
-[08:34:16] ```
-[08:34:16] - the instance is not contacted here on purpose: the first launch of the app has to start it, and a sqlcmd here would start it first
-[08:34:16] - LocalDB state just before the first app launch: Stopped
-[08:34:16] ## Phase S: two real forms (ST_ISSUE before and after)
-[08:34:16] - **PASS** S: the two form files are on the runner: before=True after=True
-[08:34:20] - window appeared: title "ICS COMPARE - Screens" 1044x760 at 3400ms
-[08:34:20] - shot splash-34.png: 1044x760 colors=7 printwindow=True
-[08:34:20] inline image splash-34.png 10411 bytes
-[08:34:21] - main window found by fallback: title "ICS COMPARE - Screens" 1044x760 class "HwndWrapper[IcsCompare.Screens;;d27247cf-f203-4f4b-92dd-b4e5d6b5549b]"
-[08:34:24] - S: window title: "ICS COMPARE - Screens"
-[08:34:24] - **PASS** S: the window is the screens app: title: "ICS COMPARE - Screens"
-[08:34:24] - shot S-1-launch.png: 1044x760 colors=64 printwindow=True
-[08:34:24] - S: no "(no file)" pill left before pick 0
-[08:34:24] - **FAIL** S: both form files were picked: picked 0 of 2
-[08:34:24] - S: button names after the picks: Before: the older screen file | After: the newer screen file | About ICS COMPARE - Screens
-[08:34:25] - shot S-2-picked.png: 1044x760 colors=64 printwindow=True
-[08:34:25] - **FAIL** S: Compare is present: 
-[08:34:25] - S: after Compare the window says: S | (no file) | ????? ??? | ? | (no file) | ????? ??? | … | ???? | English | ???? ??????? ?? ?????? ??. | ???????? ?? ??? ???? | Pick two versions of the same screen. | ????? ????? ?? ?????? ???? ???????. | ?????? ??????? ???? ??????
-[08:34:25] - S: change rows: 0 -> 
-[08:34:25] - **FAIL** S: comparing two forms produces change rows: rows: 0 -> 
-[08:34:25] - shot S-3-compared.png: 1044x760 colors=64 printwindow=True
-[08:34:25] - S: image controls on the window: 0; drawing-ish classes: 
-[08:34:25] - **PASS** S: no screen design is drawn: image controls: 0; 
-[08:34:25] <details><summary>tree: screens window after the compare (23)</summary>
-[08:34:25] ```
-[08:34:25] ControlType.Text | id="" | name="S" | enabled=True | off=False
-[08:34:25] ControlType.Button | id="BeforeScreenFile" | name="Before: the older screen file" | enabled=True | off=False
-[08:34:25] ControlType.Text | id="" | name="(no file)" | enabled=True | off=False
-[08:34:25] ControlType.Text | id="" | name="????? ???" | enabled=True | off=False
-[08:34:25] ControlType.Text | id="ScreenDirection" | name="?" | enabled=True | off=False
-[08:34:25] ControlType.Button | id="AfterScreenFile" | name="After: the newer screen file" | enabled=True | off=False
-[08:34:25] ControlType.Text | id="" | name="(no file)" | enabled=True | off=False
-[08:34:25] ControlType.Text | id="" | name="????? ???" | enabled=True | off=False
-[08:34:25] ControlType.Button | id="AboutScreens" | name="About ICS COMPARE - Screens" | enabled=True | off=False
-[08:34:25] ControlType.Text | id="" | name="…" | enabled=True | off=False
-[08:34:25] ControlType.RadioButton | id="LanguageArabic" | name="Arabic" | enabled=True | off=False
-[08:34:25] ControlType.Text | id="" | name="????" | enabled=True | off=False
-[08:34:25] ControlType.RadioButton | id="LanguageEnglish" | name="English" | enabled=True | off=False
-[08:34:25] ControlType.Text | id="" | name="English" | enabled=True | off=False
-[08:34:25] ControlType.Text | id="" | name="???? ??????? ?? ?????? ??." | enabled=True | off=False
-[08:34:25] ControlType.Text | id="" | name="???????? ?? ??? ????" | enabled=True | off=False
-[08:34:25] ControlType.Text | id="" | name="Pick two versions of the same screen." | enabled=True | off=False
-[08:34:25] ControlType.List | id="ScreenChanges" | name="Screen changes" | enabled=True | off=False
-[08:34:25] ControlType.Thumb | id="" | name="" | enabled=True | off=False
-[08:34:25] ControlType.Text | id="" | name="????? ????? ?? ?????? ???? ???????." | enabled=True | off=False
-[08:34:25] ControlType.Text | id="" | name="?????? ??????? ???? ??????" | enabled=True | off=False
-[08:34:25] ControlType.Pane | id="" | name="" | enabled=True | off=False
-[08:34:25] ControlType.List | id="ScreenDetails" | name="" | enabled=True | off=False
-[08:34:25] ```
-[08:34:25] </details>
-[08:34:28] ## The app own logs
-[08:34:28] - no logs folder at C:\Users\runneradmin\AppData\Roaming\ICS COMPARE\logs
-[08:34:29] RESULT: 6 checks, 3 failed
+[08:38:03] ```
+[08:38:03] - the instance is not contacted here on purpose: the first launch of the app has to start it, and a sqlcmd here would start it first
+[08:38:03] - LocalDB state just before the first app launch: Stopped
+[08:38:03] ## Phase S: two real forms (ST_ISSUE before and after)
+[08:38:03] - **PASS** S: the two form files are on the runner: before=True after=True
+[08:38:07] - window appeared: title "ICS COMPARE - Screens" 1044x760 at 3300ms
+[08:38:07] - shot splash-33.png: 1044x760 colors=7 printwindow=True
+[08:38:07] inline image splash-33.png 10411 bytes
+[08:38:08] - main window found by fallback: title "ICS COMPARE - Screens" 1044x760 class "HwndWrapper[IcsCompare.Screens;;131fbaa1-bc64-45c9-8ad1-413ab7f89675]"
+[08:38:11] - S: window title: "ICS COMPARE - Screens"
+[08:38:11] - **PASS** S: the window is the screens app: title: "ICS COMPARE - Screens"
+[08:38:14] - **FAIL** S: the window is in English so the control names are readable: Compare found after the switch: False
+[08:38:14] - shot S-1-launch.png: 1044x760 colors=64 printwindow=True
+[08:38:17] - S: pick 0 "D:\a\ics-sql-compare\ics-sql-compare\screens\before\ST_ISSUE.frm" -> the file name field refused the path
+[08:38:21] - S: pick 1 "D:\a\ics-sql-compare\ics-sql-compare\screens\after\ST_ISSUE.frm" -> the file name field refused the path
+[08:38:22] - **PASS** S: both form files were picked: picked 2 of 2
+[08:38:22] - S: button names after the picks: &Help | View Slider | Organize | New folder | Filter dropdown | Filter dropdown | Filter dropdown | Filter dropdown | Search | Before: the older screen file | After: the newer screen file | About ICS COMPARE - Screens
+[08:38:23] - shot S-2-picked.png: 1044x760 colors=65 printwindow=True
+[08:38:23] - **FAIL** S: Compare is present: 
+[08:38:23] - S: after Compare the window says: S | (no file) | Before file | ? | (no file) | After file | … | ???? | English | ???? ??????? ?? ?????? ??. | In reading order, top to bottom | Pick two versions of the same screen. | ????? ????? ?? ?????? ???? ???????. | Details of the selected change
+[08:38:23] - S: change rows: 0 -> 
+[08:38:23] - **FAIL** S: comparing two forms produces change rows: rows: 0 -> 
+[08:38:23] - shot S-3-compared.png: 1044x760 colors=65 printwindow=True
+[08:38:24] - S: image controls on the window: 0; drawing-ish classes: 
+[08:38:24] - **PASS** S: no screen design is drawn: image controls: 0; 
+[08:38:24] <details><summary>tree: screens window after the compare (78)</summary>
+[08:38:24] ```
+[08:38:24] ControlType.Window | id="" | name="Open" | enabled=True | off=False
+[08:38:24] ControlType.Pane | id="" | name="" | enabled=True | off=False
+[08:38:24] ControlType.ToolBar | id="FolderBandModuleInner" | name="Command Module" | enabled=True | off=False
+[08:38:24] ControlType.Button | id="HelpButton" | name="&Help" | enabled=True | off=False
+[08:38:24] ControlType.CheckBox | id="PreviewButton" | name="Preview pane" | enabled=True | off=False
+[08:38:24] ControlType.SplitButton | id="ViewControl" | name="Details" | enabled=True | off=False
+[08:38:24] ControlType.Button | id="SplitMenuButton" | name="View Slider" | enabled=True | off=False
+[08:38:24] ControlType.Button | id="{7DDC1264-7E4D-4F74-BBC0-D191987C8D0F}" | name="Organize" | enabled=True | off=False
+[08:38:24] ControlType.Button | id="{E44616AD-6DF1-4B94-85A4-E465AE8A19DB}" | name="New folder" | enabled=True | off=False
+[08:38:24] ControlType.Pane | id="ProperTreeHost" | name="Control Host" | enabled=True | off=False
+[08:38:24] ControlType.Pane | id="100" | name="Navigation Pane" | enabled=True | off=False
+[08:38:24] ControlType.Pane | id="listview" | name="Shell Folder View" | enabled=True | off=False
+[08:38:24] ControlType.List | id="" | name="Items View" | enabled=True | off=False
+[08:38:24] ControlType.Pane | id="HorizontalScrollBar" | name="Horizontal" | enabled=True | off=False
+[08:38:24] ControlType.Header | id="" | name="Header" | enabled=True | off=False
+[08:38:24] ControlType.SplitButton | id="System.ItemNameDisplay" | name="Name" | enabled=True | off=False
+[08:38:24] ControlType.Button | id="DropDown" | name="Filter dropdown" | enabled=True | off=False
+[08:38:24] ControlType.SplitButton | id="System.DateModified" | name="Date modified" | enabled=True | off=False
+[08:38:24] ControlType.Button | id="DropDown" | name="Filter dropdown" | enabled=True | off=False
+[08:38:24] ControlType.SplitButton | id="System.ItemTypeText" | name="Type" | enabled=True | off=False
+[08:38:24] ControlType.Button | id="DropDown" | name="Filter dropdown" | enabled=True | off=True
+[08:38:24] ControlType.SplitButton | id="System.Size" | name="Size" | enabled=True | off=True
+[08:38:24] ControlType.Button | id="DropDown" | name="Filter dropdown" | enabled=True | off=True
+[08:38:24] ControlType.ListItem | id="0" | name="Visual Studio 18" | enabled=True | off=False
+[08:38:24] ControlType.Edit | id="System.ItemNameDisplay" | name="Name" | enabled=True | off=False
+[08:38:24] ControlType.Edit | id="System.DateModified" | name="Date modified" | enabled=True | off=False
+[08:38:24] ControlType.Edit | id="System.ItemTypeText" | name="Type" | enabled=True | off=False
+[08:38:24] ControlType.Edit | id="System.Size" | name="Size" | enabled=True | off=True
+[08:38:24] ControlType.Tree | id="AppControlsModuleInner" | name="Application Controls" | enabled=True | off=True
+[08:38:24] ControlType.Pane | id="1090" | name="File name:" | enabled=True | off=False
+[08:38:24] ControlType.Pane | id="1148" | name="" | enabled=True | off=False
+[08:38:24] ControlType.Pane | id="1148" | name="" | enabled=True | off=False
+[08:38:24] ControlType.Pane | id="1148" | name="" | enabled=True | off=False
+[08:38:24] ControlType.Pane | id="1136" | name="Visual Basic 6 screen (*.frm)" | enabled=True | off=False
+[08:38:24] ControlType.Pane | id="1" | name="Open" | enabled=True | off=False
+[08:38:24] ControlType.Pane | id="2" | name="Cancel" | enabled=True | off=False
+[08:38:24] ControlType.Pane | id="" | name="" | enabled=True | off=False
+[08:38:24] ControlType.Pane | id="" | name="" | enabled=True | off=False
+[08:38:24] ControlType.Pane | id="40965" | name="" | enabled=True | off=False
+[08:38:24] ControlType.Pane | id="" | name="" | enabled=True | off=False
+[08:38:24] ControlType.Pane | id="" | name="Navigation buttons" | enabled=True | off=False
+[08:38:24] ControlType.Pane | id="" | name="" | enabled=True | off=False
+[08:38:24] ControlType.Pane | id="" | name="Up band" | enabled=True | off=False
+[08:38:24] ControlType.Pane | id="41477" | name="" | enabled=True | off=False
+[08:38:24] ControlType.Pane | id="" | name="" | enabled=True | off=False
+[08:38:24] ControlType.Pane | id="" | name="" | enabled=True | off=False
+[08:38:24] ControlType.Pane | id="1001" | name="Address: Documents" | enabled=True | off=False
+[08:38:24] ControlType.Pane | id="" | name="Address band" | enabled=True | off=False
+[08:38:24] ControlType.Pane | id="" | name="" | enabled=True | off=False
+[08:38:24] ControlType.Pane | id="" | name="" | enabled=True | off=False
+[08:38:24] ControlType.Pane | id="" | name="" | enabled=True | off=False
+[08:38:24] ControlType.Pane | id="" | name="" | enabled=True | off=False
+[08:38:24] ControlType.Edit | id="SearchEditBox" | name="Search Box" | enabled=True | off=False
+[08:38:24] ControlType.Button | id="SearchBoxSearchButton" | name="Search" | enabled=True | off=False
+[08:38:24] ControlType.Pane | id="" | name="" | enabled=True | off=False
+[08:38:24] ControlType.Text | id="" | name="S" | enabled=True | off=False
+[08:38:24] ControlType.Button | id="BeforeScreenFile" | name="Before: the older screen file" | enabled=True | off=False
+[08:38:24] ControlType.Text | id="" | name="(no file)" | enabled=True | off=False
+[08:38:24] ControlType.Text | id="" | name="Before file" | enabled=True | off=False
+[08:38:24] ControlType.Text | id="ScreenDirection" | name="?" | enabled=True | off=False
+[08:38:24] ControlType.Button | id="AfterScreenFile" | name="After: the newer screen file" | enabled=True | off=False
+[08:38:24] ControlType.Text | id="" | name="(no file)" | enabled=True | off=False
+[08:38:24] ControlType.Text | id="" | name="After file" | enabled=True | off=False
+[08:38:24] ControlType.Button | id="AboutScreens" | name="About ICS COMPARE - Screens" | enabled=True | off=False
+[08:38:24] ControlType.Text | id="" | name="…" | enabled=True | off=False
+[08:38:24] ControlType.RadioButton | id="LanguageArabic" | name="Arabic" | enabled=True | off=False
+[08:38:24] ControlType.Text | id="" | name="????" | enabled=True | off=False
+[08:38:24] ControlType.RadioButton | id="LanguageEnglish" | name="English" | enabled=True | off=False
+[08:38:24] ControlType.Text | id="" | name="English" | enabled=True | off=False
+[08:38:24] ControlType.Text | id="" | name="???? ??????? ?? ?????? ??." | enabled=True | off=False
+[08:38:24] ControlType.Text | id="" | name="In reading order, top to bottom" | enabled=True | off=False
+[08:38:24] ControlType.Text | id="" | name="Pick two versions of the same screen." | enabled=True | off=False
+[08:38:24] ControlType.List | id="ScreenChanges" | name="Screen changes" | enabled=True | off=False
+[08:38:24] ControlType.Thumb | id="" | name="" | enabled=True | off=False
+[08:38:24] ControlType.Text | id="" | name="????? ????? ?? ?????? ???? ???????." | enabled=True | off=False
+[08:38:24] ControlType.Text | id="" | name="Details of the selected change" | enabled=True | off=False
+[08:38:24] ControlType.Pane | id="" | name="" | enabled=True | off=False
+[08:38:24] ControlType.List | id="ScreenDetails" | name="" | enabled=True | off=False
+[08:38:24] ```
+[08:38:24] </details>
+[08:38:27] ## The app own logs
+[08:38:27] - no logs folder at C:\Users\runneradmin\AppData\Roaming\ICS COMPARE\logs
+[08:38:28] RESULT: 7 checks, 3 failed

@@ -1,12 +1,13 @@
 
-check                                       result detail                        
------                                       ------ ------                        
-S: the two form files are on the runner     PASS   before=True after=True        
-S: the window is the screens app            PASS   title: "ICS COMPARE - Screens"
-S: both form files were picked              FAIL   picked 0 of 2                 
-S: Compare is present                       FAIL                                 
-S: comparing two forms produces change rows FAIL   rows: 0 ->                    
-S: no screen design is drawn                PASS   image controls: 0;            
+check                                                         result detail                               
+-----                                                         ------ ------                               
+S: the two form files are on the runner                       PASS   before=True after=True               
+S: the window is the screens app                              PASS   title: "ICS COMPARE - Screens"       
+S: the window is in English so the control names are readable FAIL   Compare found after the switch: False
+S: both form files were picked                                PASS   picked 2 of 2                        
+S: Compare is present                                         FAIL                                        
+S: comparing two forms produces change rows                   FAIL   rows: 0 ->                           
+S: no screen design is drawn                                  PASS   image controls: 0;                   
 
 
 

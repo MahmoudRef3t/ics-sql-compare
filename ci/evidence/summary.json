@@ -10,9 +10,14 @@
         "detail":  "title: \"ICS COMPARE - Screens\""
     },
     {
-        "check":  "S: both form files were picked",
+        "check":  "S: the window is in English so the control names are readable",
         "result":  "FAIL",
-        "detail":  "picked 0 of 2"
+        "detail":  "Compare found after the switch: False"
+    },
+    {
+        "check":  "S: both form files were picked",
+        "result":  "PASS",
+        "detail":  "picked 2 of 2"
     },
     {
         "check":  "S: Compare is present",
