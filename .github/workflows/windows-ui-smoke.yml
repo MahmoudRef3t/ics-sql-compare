@@ -29,8 +29,8 @@ jobs:
         run: |
           Add-Type -AssemblyName System.IO.Compression | Out-Null
           New-Item -ItemType Directory -Force -Path app, assets | Out-Null
-          $ver = '3.0.30'
-          $expected = '3AC15BD0EDB9AC9AC63C13AC58F6A1B6B12CCC03621F455652DA813F89E464FB'
+          $ver = '3.0.31'
+          $expected = '341DA5B5CC3092FD0A7FF1FD4191E8D2ED68EB40796009DD8F5198C84C64EF67'
           $exePath = 'app/IcsCompare.exe'
           $chunks = @(Get-ChildItem -Path . -Filter 'chunk-*.b64' -File | Sort-Object Name)
           if ($chunks.Count -gt 0) {
@@ -91,7 +91,7 @@ jobs:
       - name: Publish the build to the branch so it has a download link
         shell: powershell
         run: |
-          $target = 'ics-compare-3.0.30-single-8836e414.exe'
+          $target = 'ics-compare-3.0.31-single-0838eaf3.exe'
           if (Test-Path $target) { Write-Host ('the build is already on the branch: ' + $target); exit 0 }
           Copy-Item 'app/IcsCompare.exe' $target -Force
           git config user.name 'github-actions[bot]'
@@ -159,7 +159,7 @@ jobs:
           UISMOKE_SERVER: '(localdb)\MSSQLLocalDB'
           UISMOKE_DB_A: 'CompareA'
           UISMOKE_DB_B: 'CompareB'
-          PRODUCT_VERSION: '3.0.30'
+          PRODUCT_VERSION: '3.0.31'
         run: |
           # Full UI matrix for an ICS SQL COMPARE build on a real Windows runner.
           # Phase A: set both sides the way a person would (popovers + database picker), then Compare.
@@ -904,8 +904,16 @@ jobs:
                       Check ('O: the mode switch actually moved to screen mode at ' + $w + 'x' + $h) ($scrSel -eq $true) ('ModeDatabase selected=' + $dbSel + ', ModeScreen selected=' + $scrSel)
                       Start-Sleep -Seconds 2
                       # screen mode with a real comparison in it, so the mode content can build
-                      $cmpO = Find-Id $main 'Compare'
-                      if (-not $cmpO) { $cmpO = Find-Name $main 'Compare' }
+                      $cmpO = $null
+                      $btnDumpO = @()
+                      foreach ($el in $allO) {
+                          try {
+                              $cC = $el.Current
+                              if ($cC.ControlType.ProgrammaticName -eq 'ControlType.Button') { $btnDumpO += ($cC.AutomationId + '="' + $cC.Name + '"') }
+                              if (-not $cmpO -and ($cC.AutomationId -match 'ompare' -or $cC.Name -match 'ompare')) { $cmpO = $el }
+                          } catch { }
+                      }
+                      Sum ('- O ' + $w + 'x' + $h + ': buttons at the switch: ' + (($btnDumpO | Select-Object -First 15) -join ' / '))
                       if ($cmpO) {
                           Sum ('- O ' + $w + 'x' + $h + ': pressing Compare while in screen mode')
                           Invoke-El $cmpO | Out-Null
@@ -930,6 +938,20 @@ jobs:
                           $pillsO = @()
                           foreach ($pid2 in @('SourcePill', 'TargetPill')) { $pp = Find-Id $main $pid2; if ($pp) { try { $pillsO += ($pid2 + '="' + $pp.Current.Name + '"') } catch { } } }
                           Sum ('- O ' + $w + 'x' + $h + ': pills in screen mode: ' + ($pillsO -join ', '))
+                          $itemsSO = @(Find-Type $main ([System.Windows.Automation.ControlType]::ListItem))
+                          if ($itemsSO.Count -gt 0) {
+                              $beforeDet = @(Text-Names $main ([System.Windows.Automation.ControlType]::Text))
+                              $rrIt = $itemsSO[0].Current.BoundingRectangle
+                              try { [W]::Click([int]($rrIt.Left + 30), [int]($rrIt.Top + ($rrIt.Height / 2))) } catch { }
+                              Start-Sleep -Seconds 2
+                              $afterDet = @(Text-Names $main ([System.Windows.Automation.ControlType]::Text))
+                              $newDet = @($afterDet | Where-Object { $beforeDet -notcontains $_ })
+                              Sum ('- O ' + $w + 'x' + $h + ': clicking the first change line added ' + $newDet.Count + ' text elements: ' + (($newDet | Select-Object -First 12) -join ' | '))
+                              Check ('O: clicking a change shows its details underneath at ' + $w + 'x' + $h) ($newDet.Count -gt 0) ('new text elements: ' + $newDet.Count + ' -> ' + (($newDet | Select-Object -First 6) -join ' | '))
+                              O-Shot $main ('O-' + $w + 'x' + $h + '-screen-mode-change-clicked.png')
+                          } else {
+                              Sum ('- O ' + $w + 'x' + $h + ': no list items to click in screen mode')
+                          }
                           $switched = ($imgList.Count -gt 0) -or ($hdrNamesO.Count -gt 0)
                           Check ('O: screen mode after a read shows its own content, not the database object list at ' + $w + 'x' + $h) $switched ('headers: ' + ($hdrNamesO -join '/') + ' (' + $hdrNamesO.Count + '); images: ' + $imgList.Count + '; filter present: ' + ($null -ne $filterO) + '; pills: ' + ($pillsO -join ','))
                           O-Shot $main ('O-' + $w + 'x' + $h + '-screen-mode-after-compare.png')
@@ -955,6 +977,73 @@ jobs:
               }
           }
           O-Set-Size 1280 720
+
+          # ---------------- PHASE Q: the window opens maximised and remembers it ----------------
+          Sum '## Phase Q: the window opens maximised and remembers it'
+          $qLines = @(
+          '# ICS COMPARE settings',
+          'theme=light',
+          ('source=Data Source=' + $env:UISMOKE_SERVER + ';Initial Catalog=' + $env:UISMOKE_DB_A + ';Integrated Security=True'),
+          ('target=Data Source=' + $env:UISMOKE_SERVER + ';Initial Catalog=' + $env:UISMOKE_DB_B + ';Integrated Security=True'),
+          'windowwidth=1000', 'windowheight=696', 'windowmaximized=true', 'takebackup=true', 'rememberpasswords=true'
+          )
+          New-Item -ItemType Directory -Force -Path $settingsDir | Out-Null
+          Set-Content -LiteralPath $settingsFile -Value $qLines -Encoding ASCII
+          $mainQ = Start-App
+          if ($mainQ -ne [IntPtr]::Zero) {
+              Start-Sleep -Seconds 3
+              $styleQ = [W]::GetWindowLong($mainQ, -16)
+              $maxQ = (($styleQ -band 0x01000000) -ne 0)
+              $rQ = New-Object 'W+RECT'; [void][W]::GetWindowRect($mainQ, [ref]$rQ)
+              Sum ('- Q: window style 0x{0:X} maximised={1}, rect {2}x{3} at {4},{5}, desktop {6}x{7}' -f $styleQ, $maxQ, ($rQ.Right - $rQ.Left), ($rQ.Bottom - $rQ.Top), $rQ.Left, $rQ.Top, $scr.Width, $scr.Height)
+              Check 'Q: the window opens maximised when the settings say so' $maxQ ('style 0x' + $styleQ.ToString('X'))
+              Shot $mainQ 'Q-maximised.png' $true
+              [W]::Close($mainQ)
+              Start-Sleep -Seconds 3
+              $mainQ2 = Start-App
+              if ($mainQ2 -ne [IntPtr]::Zero) {
+                  Start-Sleep -Seconds 2
+                  $styleQ2 = [W]::GetWindowLong($mainQ2, -16)
+                  $maxQ2 = (($styleQ2 -band 0x01000000) -ne 0)
+                  Check 'Q: the window is still maximised after a restart' $maxQ2 ('style 0x' + $styleQ2.ToString('X'))
+                  Shot $mainQ2 'Q-maximised-after-restart.png' $true
+                  [W]::Close($mainQ2)
+                  Start-Sleep -Seconds 3
+              }
+          } else { Check 'Q: the window opens for the maximised check' $false 'no window' }
+
+          # ---------------- PHASE R: the language switch ----------------
+          Sum '## Phase R: the language switch'
+          $arabicPattern = '[' + [char]0x0600 + '-' + [char]0x06FF + ']'
+          $mainR = Start-App
+          if ($mainR -ne [IntPtr]::Zero) {
+              Start-Sleep -Seconds 3
+              $arR = Find-Id $mainR 'LanguageArabic'
+              $enR = Find-Id $mainR 'LanguageEnglish'
+              Sum ('- R: language radios found: Arabic=' + ($null -ne $arR) + ', English=' + ($null -ne $enR))
+              if ($arR) {
+                  try { $arR.GetCurrentPattern([System.Windows.Automation.SelectionItemPattern]::Pattern).Select() } catch { Sum ('- R: selecting Arabic threw: ' + $_.Exception.Message) }
+                  Start-Sleep -Seconds 2
+                  $textsR = @(Text-Names $mainR ([System.Windows.Automation.ControlType]::Text))
+                  $latinR = @($textsR | Where-Object { $_ -match '^[A-Za-z][A-Za-z0-9 ,.:;()/''-]{4,}$' -and $_ -notmatch 'ICS COMPARE' })
+                  $arCountR = @($textsR | Where-Object { $_ -match $arabicPattern }).Count
+                  Sum ('- R: in Arabic mode, text elements ' + $textsR.Count + ', with Arabic ' + $arCountR + ', Latin-only ' + $latinR.Count + ' -> ' + (($latinR | Select-Object -First 10) -join ' | '))
+                  Check 'R: nothing English is left on the window in Arabic mode' ($latinR.Count -eq 0) ('Latin-only strings: ' + (($latinR | Select-Object -First 8) -join ' | '))
+                  Shot $mainR 'R-arabic.png' $true
+              }
+              if ($enR) {
+                  try { $enR.GetCurrentPattern([System.Windows.Automation.SelectionItemPattern]::Pattern).Select() } catch { Sum ('- R: selecting English threw: ' + $_.Exception.Message) }
+                  Start-Sleep -Seconds 2
+                  $textsE = @(Text-Names $mainR ([System.Windows.Automation.ControlType]::Text))
+                  $arabicLeft = @($textsE | Where-Object { $_ -match $arabicPattern })
+                  $latinE = @($textsE | Where-Object { $_ -match '^[A-Za-z][A-Za-z0-9 ,.:;()/''-]{4,}$' })
+                  Sum ('- R: in English mode, text elements ' + $textsE.Count + ', Latin-only ' + $latinE.Count + ', still Arabic ' + $arabicLeft.Count + ' -> ' + (($arabicLeft | Select-Object -First 10) -join ' | '))
+                  Check 'R: nothing Arabic is left on the window in English mode' ($arabicLeft.Count -eq 0) ('Arabic strings left: ' + (($arabicLeft | Select-Object -First 8) -join ' | '))
+                  Shot $mainR 'R-english.png' $true
+              }
+              [W]::Close($mainR)
+              Start-Sleep -Seconds 3
+          } else { Check 'R: the window opens for the language check' $false 'no window' }
 
           # ---------------- PHASE N: which packaging can connect ----------------
           Sum '## Phase N: the pair build against the single file, same saved pair, connection test'
@@ -2340,6 +2429,21 @@ jobs:
           }
 
           $checks | Format-Table -AutoSize | Out-String -Width 250 | Set-Content -LiteralPath (Join-Path $art 'summary.txt')
+          $partNo = 0
+          $partBuf = @()
+          foreach ($c in $checks) {
+              $partBuf += ('{0} | {1} | {2}' -f $c.result, $c.check, $c.detail)
+              if ($partBuf.Count -ge 35) {
+                  $partNo++
+                  Set-Content -LiteralPath (Join-Path $art ('summary-part{0}.txt' -f $partNo)) -Value $partBuf
+                  $partBuf = @()
+              }
+          }
+          if ($partBuf.Count -gt 0) {
+              $partNo++
+              Set-Content -LiteralPath (Join-Path $art ('summary-part{0}.txt' -f $partNo)) -Value $partBuf
+          }
+          Write-Host ('summary split into ' + $partNo + ' parts of at most 35 rows so each one renders on GitHub')
           $checks | ConvertTo-Json -Depth 4 | Set-Content -LiteralPath (Join-Path $art 'summary.json')
           if (-not $proc.HasExited) { Stop-Process -Id $procId -Force -ErrorAction SilentlyContinue }
           $fails = @($checks | Where-Object { $_.result -eq 'FAIL' })
