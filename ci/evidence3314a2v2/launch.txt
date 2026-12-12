@@ -1,0 +1,65 @@
+﻿A2 select-all fixture: 350 additional changed tables in the disposable target
+SQL facts before app launch: Rig3314Source
+objects|FN|50
+objects|P |51
+objects|TR|10
+objects|U |2003
+objects|V |50
+rows|T0000|300000
+rows|T0001|50000
+rows|T0002|25000
+column|ProbeColumns.Name|160
+index|IX_ProbeIndexes|1|Code
+index|IX_ProbeIndexes|2|State
+procedure|CREATE PROCEDURE dbo.ProbeProcedure AS SELECT 11 AS Marker;
+presence|SourceOnlyObject|1
+presence|TargetOnlyObject|0
+SQL facts before app launch: Rig3314Peer
+objects|FN|50
+objects|P |51
+objects|TR|10
+objects|U |2003
+objects|V |50
+rows|T0000|300000
+rows|T0001|50000
+rows|T0002|25000
+column|ProbeColumns.Name|80
+index|IX_ProbeIndexes|1|Code
+procedure|CREATE PROCEDURE dbo.ProbeProcedure AS SELECT 22 AS Marker;
+presence|SourceOnlyObject|0
+presence|TargetOnlyObject|1
+SQL facts before app launch: Rig3314Scratch
+objects|FN|50
+objects|P |51
+objects|TR|10
+objects|U |2003
+objects|V |50
+rows|T0000|300000
+rows|T0001|50000
+rows|T0002|25000
+column|ProbeColumns.Name|80
+index|IX_ProbeIndexes|1|Code
+procedure|CREATE PROCEDURE dbo.ProbeProcedure AS SELECT 22 AS Marker;
+presence|SourceOnlyObject|0
+presence|TargetOnlyObject|1
+- photographed 01-native.png
+FileVersion: 3.3.14.0
+Window title: ICS COMPARE - Databases
+Window version text: ICS COMPARE 3.3.14
+Exception-text matches: 0
+Desktop bounds: {Width=1024, Height=768}
+Native bounds: 1040x736
+- photographed 02-maximized.png
+Maximized bounds: 1040x736
+- photographed 03-requested-1024x700.png
+1024x700 requested, observed bounds: 1024x700
+Round 1 progress at 0.357 s: COMPARING | Starting…
+- photographed busy-compare-1.png
+Round 1 progress at 1.217 s: COMPARING | Reading target: tables and columns…
+Round 1 progress at 1.802 s: COMPARING | Reading target: indexes…
+Round 1 progress at 2.097 s: COMPARING | Reading source: keys and constraints…
+Round 1 progress at 2.381 s: COMPARING | Reading source: views, procedures and functions…
+Round 1 progress at 2.69 s: COMPARING | Reading target: permissions…
+Round 1 progress at 6.33 s: 
+Compare 1: observed completion=False; elapsed=70.37s; initial working set=198623232; peak sampled working set=322080768; final working set=323969024; private=225726464 bytes; message probes answered=38; missed=0; 
+- photographed compare-incomplete.png
