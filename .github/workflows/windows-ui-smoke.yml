@@ -1,6 +1,3 @@
-# run marker: 3.3.8 connection popover - a separate step opens the popover and records every element in both modes
-# Full UI matrix for an ICS SQL COMPARE build on a real Windows runner.
-# The build under test is the zip committed next to this workflow (ci/3.0.2), sha256 checked first.
 name: windows-ui-matrix
 
 on:
@@ -18,7 +15,7 @@ permissions:
 
 jobs:
   launch:
-    if: ${{ github.event_name == 'push' && contains(github.event.head_commit.message, 'rig-visual-final') }}
+    if: ${{ github.event_name == 'push' && contains(github.event.head_commit.message, 'rig-launch-3313') }}
     runs-on: windows-latest
     timeout-minutes: 20
     steps:
@@ -30,7 +27,7 @@ jobs:
         run: |
           Add-Type -AssemblyName System.IO.Compression | Out-Null
           New-Item -ItemType Directory -Force -Path app | Out-Null
-          $expected = '20BE67DFDDD460A3D0D4C79F8030DBD2987E65C89BB14A5CA09FD425E2E2EDF8'
+          $expected = 'DA39B0A9E04176188682F0CAF06D46E01B8F6F3D4505B8653714B83718B660A7'
           $exePath = 'app/IcsCompare.exe'
           $chunks = @(Get-ChildItem -Path . -Filter 'chunk-*.b64' -File | Sort-Object Name)
           if ($chunks.Count -eq 0) { throw 'no build chunks on the branch, so there is nothing to launch' }
@@ -53,11 +50,11 @@ jobs:
           }
           Write-Host 'the build is unpacked'
 
-      - name: Photograph the saved profile in Server details
+      - name: Photograph launch and try the source pill once
         shell: powershell
         run: |
           $ErrorActionPreference = 'Stop'
-          $out = 'ci/evidence3311/visual-final'
+          $out = 'ci/evidence3313/launch'
           New-Item -ItemType Directory -Force -Path $out | Out-Null
           $script:lines = @()
           function Note([string]$t) { $script:lines += $t; Write-Host $t }
@@ -100,16 +97,6 @@ jobs:
               $bmp.Save((Join-Path $PWD ($out + '/' + $name)), [System.Drawing.Imaging.ImageFormat]::Png); $bmp.Dispose()
               Note ('- photographed ' + $name)
           }
-          Add-Type -AssemblyName System.Security
-          $dir = Join-Path ([Environment]::GetFolderPath('ApplicationData')) 'ICS COMPARE'
-          New-Item -ItemType Directory -Force -Path $dir | Out-Null
-          $sample = [Guid]::NewGuid().ToString('N').Substring(0,9)
-          $enc = [Text.Encoding]::UTF8
-          $protected = [Security.Cryptography.ProtectedData]::Protect($enc.GetBytes($sample), $enc.GetBytes('ICS SQL COMPARE 1.1'), [Security.Cryptography.DataProtectionScope]::CurrentUser)
-          $p = [ordered]@{Server='127.0.0.1,1'; Database='RigDb'; IntegratedSecurity=$false; UserName='rig_login'; ProtectedPassword=[Convert]::ToBase64String($protected)}
-          $json = $p | ConvertTo-Json -Compress
-          @('rememberpasswords=true', ('sourceprofile=' + $json), ('recent=[' + $json + ']')) | Set-Content -LiteralPath (Join-Path $dir 'databases.ini') -Encoding UTF8
-          Write-Host 'Seeded a synthetic SQL login profile on this runner using CurrentUser DPAPI. Expected masked length: 9.'
           function Find-Id([IntPtr]$h, [string]$id) {
               try {
               $el = [System.Windows.Automation.AutomationElement]::FromHandle($h)
@@ -137,32 +124,32 @@ jobs:
                   if (-not $source) { Start-Sleep -Milliseconds 500 }
               } while (-not $source -and (Get-Date) -lt $dl -and -not $p.HasExited)
               if (-not $source) { throw 'No stable main-window handle with a source pill' }
-              Shot-Win $main 'Z-0-window-opened.png'
+              Start-Sleep -Seconds 2
+              Shot-Win $main '3.3.13-main.png'
               Note ('FileVersion: ' + (Get-Item $exe).VersionInfo.FileVersion)
               Note ('Window title: ' + [W]::Title($main))
+              $root = [System.Windows.Automation.AutomationElement]::FromHandle($main)
+              $names = @($root.FindAll([System.Windows.Automation.TreeScope]::Descendants, [System.Windows.Automation.Condition]::TrueCondition) | ForEach-Object { try { $_.Current.Name } catch {} })
+              $v = @($names | Where-Object { $_ -match 'ICS COMPARE\s+3\.3\.13(?![0-9])' })
+              $e = @($names | Where-Object { $_ -match '(?i)exception|unhandled|NullReference|stack trace' })
+              Note ('Window version text: ' + ($v -join ' | '))
+              Note ('Exception-text matches: ' + $e.Count)
+              if (-not $v.Count -or $e.Count) { throw 'Window acceptance check did not pass' }
+              $before = @([W]::ForPid([uint32]$p.Id))
               Click-El $source
               $popup = [IntPtr]::Zero
-              $mode = $null
-              $dl = (Get-Date).AddSeconds(12)
+              $dl = (Get-Date).AddSeconds(9)
               do {
                   foreach ($h in @([W]::ForPid([uint32]$p.Id))) {
-                      if ($h -eq $main) { continue }
-                      $mode = Find-Id $h 'SourceModeServer'
-                      if ($mode) { $popup = $h; break }
+                      if ($h -notin $before) { $popup = $h; break }
                   }
-                  if (-not $mode) { Start-Sleep -Milliseconds 400 }
-              } while (-not $mode -and (Get-Date) -lt $dl)
-              if (-not $mode) { throw 'Source popover with Server details not found' }
-              Shot-Win $popup 'P-1-popover-open.png'
-              $pattern = $null
-              if ($mode.TryGetCurrentPattern([System.Windows.Automation.TogglePattern]::Pattern, [ref]$pattern)) {
-                  if ($pattern.Current.ToggleState -ne [System.Windows.Automation.ToggleState]::On) { $pattern.Toggle() }
-              } else { Click-El $mode }
-              Start-Sleep -Seconds 2
-              $box = Find-Id $popup 'SourcePasswordBox'
-              if (-not $box -or $box.Current.IsOffscreen) { throw 'Cannot reach visible Server details password field' }
-              Shot-Win $popup 'P-2-server-details.png'
-              Note 'Server details password field visible; inspect the screenshot, not UI Automation, for bullets.'
+                  if ($popup -eq [IntPtr]::Zero) { Start-Sleep -Milliseconds 400 }
+              } while ($popup -eq [IntPtr]::Zero -and (Get-Date) -lt $dl)
+              if ($popup -ne [IntPtr]::Zero) {
+                  Start-Sleep -Milliseconds 500
+                  Shot-Win $popup '3.3.13-source-popover.png'
+                  Note 'New source popup HWND observed after one click'
+              } else { Note 'No popup HWND observed after one source-pill click; stopped' }
           } finally {
               $script:lines | Set-Content (Join-Path $out 'popover.txt') -Encoding UTF8
               if (-not $p.HasExited) { Stop-Process -Id $p.Id -Force }
@@ -173,7 +160,7 @@ jobs:
         run: |
           git config user.email 'actions@github.com'
           git config user.name 'ui-matrix'
-          git add -f ci/evidence3311/visual-final
+          git add -f ci/evidence3313/launch
           git commit -m 'evidence: the launch of the build under test [skip ci]'
           if ($LASTEXITCODE -ne 0) { Write-Host 'nothing new to commit' }
           git pull --rebase origin ci/windows-ui-smoke
@@ -184,5 +171,5 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: launch-evidence
-          path: ci/evidence3311/visual-final
+          path: ci/evidence3313/launch
           if-no-files-found: warn
