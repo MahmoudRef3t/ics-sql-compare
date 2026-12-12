@@ -79,6 +79,8 @@ jobs:
           '  [DllImport("user32.dll")] public static extern bool GetWindowRect(IntPtr h, out RECT r);'
           '  [DllImport("user32.dll")] public static extern bool PrintWindow(IntPtr h, IntPtr hdc, uint flags);'
           '  [DllImport("user32.dll")] public static extern bool SetProcessDPIAware();'
+          '  [DllImport("user32.dll")] public static extern int GetWindowLong(IntPtr h, int i);'
+          '  public static bool Rtl(IntPtr h) { return (GetWindowLong(h, -20) & 0x400000) != 0; }'
           '  [StructLayout(LayoutKind.Sequential)] public struct RECT { public int Left; public int Top; public int Right; public int Bottom; }'
           '  public static List<IntPtr> ForPid(uint pid) { var list = new List<IntPtr>(); EnumWindows(delegate(IntPtr h, IntPtr l) { uint p; GetWindowThreadProcessId(h, out p); if (p == pid && IsWindowVisible(h)) list.Add(h); return true; }, IntPtr.Zero); return list; }'
           '  public static string Title(IntPtr h) { var sb = new StringBuilder(512); GetWindowText(h, sb, 512); return sb.ToString(); }'
@@ -95,8 +97,11 @@ jobs:
               $g = [System.Drawing.Graphics]::FromImage($bmp); $hdc = $g.GetHdc()
               $ok = [W]::PrintWindow($h, $hdc, 2)
               $g.ReleaseHdc($hdc); $g.Dispose()
+              $mirror = $false
+              try { $mirror = [W]::Rtl($h) } catch { }
+              if ($mirror) { $bmp.RotateFlip([System.Drawing.RotateFlipType]::RotateNoneFlipX) }
               $bmp.Save((Join-Path $PWD ($out + '/' + $name)), [System.Drawing.Imaging.ImageFormat]::Png); $bmp.Dispose()
-              Note ('- photographed ' + $name + ' at ' + $w + 'x' + $hh + ', PrintWindow ' + $ok)
+              Note ('- photographed ' + $name + ' at ' + $w + 'x' + $hh + ', PrintWindow ' + $ok + ', RTL flipped ' + $mirror)
           }
           function Text-Of-Hwnd([IntPtr]$h) {
               $names = @()
@@ -116,7 +121,10 @@ jobs:
           $deadline = (Get-Date).AddSeconds(45)
           while ((Get-Date) -lt $deadline) {
               Start-Sleep -Seconds 2
-              foreach ($h in @([W]::ForPid([uint32]$p.Id))) { if ([W]::Title($h)) { $main = $h; break } }
+              $titled = @()
+              foreach ($h in @([W]::ForPid([uint32]$p.Id))) { $tt = [W]::Title($h); if ($tt) { $titled += ,@($tt, $h) } }
+              foreach ($pair in $titled) { if ($pair[0] -match 'ICS COMPARE') { $main = $pair[1]; break } }
+              if ($main -eq [IntPtr]::Zero -and $titled.Count -gt 0) { $main = $titled[0][1] }
               if ($main -ne [IntPtr]::Zero) { break }
               if ($p.HasExited) { Note ('- the process exited while waiting, code ' + $p.ExitCode); break }
           }
@@ -294,7 +302,17 @@ jobs:
       - name: Build two local databases that differ
         shell: powershell
         run: |
-          sqlcmd -S '(localdb)\MSSQLLocalDB' -b -Q "IF DB_ID('CompareA') IS NULL CREATE DATABASE CompareA; IF DB_ID('CompareB') IS NULL CREATE DATABASE CompareB;"
+          sqllocaldb start MSSQLLocalDB | Out-Null
+          Start-Sleep -Seconds 8
+          $ready = $false
+          for ($attempt = 1; $attempt -le 5; $attempt++) {
+            sqlcmd -S '(localdb)\MSSQLLocalDB' -b -l 120 -Q "IF DB_ID('CompareA') IS NULL CREATE DATABASE CompareA; IF DB_ID('CompareB') IS NULL CREATE DATABASE CompareB;"
+            if ($LASTEXITCODE -eq 0) { $ready = $true; break }
+            Write-Host ('LocalDB did not take a connection on attempt ' + $attempt + ', starting it again')
+            sqllocaldb start MSSQLLocalDB | Out-Null
+            Start-Sleep -Seconds 10
+          }
+          if (-not $ready) { throw 'LocalDB never accepted a connection, so the pair cannot be seeded' }
           $tables = @(); $tablesB = @()
           $n = 0
           while ($n -lt 3600) {
@@ -307,8 +325,8 @@ jobs:
           }
           Set-Content -Path 'bulk_a.sql' -Value ($tables -join [Environment]::NewLine) -Encoding ASCII
           Set-Content -Path 'bulk_b.sql' -Value ($tablesB -join [Environment]::NewLine) -Encoding ASCII
-          sqlcmd -S '(localdb)\MSSQLLocalDB' -d CompareA -b -i bulk_a.sql; if ($LASTEXITCODE -ne 0) { throw 'bulk tables failed on the source' }
-          sqlcmd -S '(localdb)\MSSQLLocalDB' -d CompareB -b -i bulk_b.sql; if ($LASTEXITCODE -ne 0) { throw 'bulk tables failed on the target' }
+          sqlcmd -S '(localdb)\MSSQLLocalDB' -d CompareA -b -l 120 -i bulk_a.sql; if ($LASTEXITCODE -ne 0) { throw 'bulk tables failed on the source' }
+          sqlcmd -S '(localdb)\MSSQLLocalDB' -d CompareB -b -l 120 -i bulk_b.sql; if ($LASTEXITCODE -ne 0) { throw 'bulk tables failed on the target' }
           $procsA = @(); $procsB = @()
           $p = 0
           while ($p -lt 300) {
@@ -323,8 +341,8 @@ jobs:
           }
           Set-Content -Path 'proc_a.sql' -Value ($procsA -join [Environment]::NewLine) -Encoding ASCII
           Set-Content -Path 'proc_b.sql' -Value ($procsB -join [Environment]::NewLine) -Encoding ASCII
-          sqlcmd -S '(localdb)\MSSQLLocalDB' -d CompareA -b -i proc_a.sql; if ($LASTEXITCODE -ne 0) { throw 'procedures failed on the source' }
-          sqlcmd -S '(localdb)\MSSQLLocalDB' -d CompareB -b -i proc_b.sql; if ($LASTEXITCODE -ne 0) { throw 'procedures failed on the target' }
+          sqlcmd -S '(localdb)\MSSQLLocalDB' -d CompareA -b -l 120 -i proc_a.sql; if ($LASTEXITCODE -ne 0) { throw 'procedures failed on the source' }
+          sqlcmd -S '(localdb)\MSSQLLocalDB' -d CompareB -b -l 120 -i proc_b.sql; if ($LASTEXITCODE -ne 0) { throw 'procedures failed on the target' }
           $viewsA = @(); $viewsB = @()
           $v = 0
           while ($v -lt 100) {
@@ -335,16 +353,16 @@ jobs:
           }
           Set-Content -Path 'view_a.sql' -Value ($viewsA -join [Environment]::NewLine) -Encoding ASCII
           Set-Content -Path 'view_b.sql' -Value ($viewsB -join [Environment]::NewLine) -Encoding ASCII
-          sqlcmd -S '(localdb)\MSSQLLocalDB' -d CompareA -b -i view_a.sql; if ($LASTEXITCODE -ne 0) { throw 'views failed on the source' }
-          sqlcmd -S '(localdb)\MSSQLLocalDB' -d CompareB -b -i view_b.sql; if ($LASTEXITCODE -ne 0) { throw 'views failed on the target' }
+          sqlcmd -S '(localdb)\MSSQLLocalDB' -d CompareA -b -l 120 -i view_a.sql; if ($LASTEXITCODE -ne 0) { throw 'views failed on the source' }
+          sqlcmd -S '(localdb)\MSSQLLocalDB' -d CompareB -b -l 120 -i view_b.sql; if ($LASTEXITCODE -ne 0) { throw 'views failed on the target' }
           $fn = "CREATE OR ALTER FUNCTION dbo.TotalFor(@id int) RETURNS money AS BEGIN RETURN (SELECT ISNULL(SUM(B),0) FROM dbo.T0000 WHERE Id = @id); END"
-          sqlcmd -S '(localdb)\MSSQLLocalDB' -d CompareA -b -Q $fn
-          sqlcmd -S '(localdb)\MSSQLLocalDB' -d CompareB -b -Q ($fn -replace 'money', 'decimal(18,2)')
+          sqlcmd -S '(localdb)\MSSQLLocalDB' -d CompareA -b -l 120 -Q $fn
+          sqlcmd -S '(localdb)\MSSQLLocalDB' -d CompareB -b -l 120 -Q ($fn -replace 'money', 'decimal(18,2)')
           $tr = "CREATE OR ALTER TRIGGER dbo.trgT0000 ON dbo.T0000 AFTER INSERT AS BEGIN SET NOCOUNT ON; UPDATE dbo.T0000 SET B = B WHERE 1 = 0; END"
-          sqlcmd -S '(localdb)\MSSQLLocalDB' -d CompareA -b -Q $tr
-          sqlcmd -S '(localdb)\MSSQLLocalDB' -d CompareB -b -Q ($tr -replace 'B = B', "B = 1")
-          sqlcmd -S '(localdb)\MSSQLLocalDB' -d CompareA -b -Q "IF NOT EXISTS (SELECT 1 FROM sys.indexes WHERE name = 'IX_T0000_A') CREATE INDEX IX_T0000_A ON dbo.T0000 (A);"
-          sqlcmd -S '(localdb)\MSSQLLocalDB' -d CompareB -b -Q "IF NOT EXISTS (SELECT 1 FROM sys.indexes WHERE name = 'IX_T0000_A') CREATE INDEX IX_T0000_A ON dbo.T0000 (A, B);"
+          sqlcmd -S '(localdb)\MSSQLLocalDB' -d CompareA -b -l 120 -Q $tr
+          sqlcmd -S '(localdb)\MSSQLLocalDB' -d CompareB -b -l 120 -Q ($tr -replace 'B = B', "B = 1")
+          sqlcmd -S '(localdb)\MSSQLLocalDB' -d CompareA -b -l 120 -Q "IF NOT EXISTS (SELECT 1 FROM sys.indexes WHERE name = 'IX_T0000_A') CREATE INDEX IX_T0000_A ON dbo.T0000 (A);"
+          sqlcmd -S '(localdb)\MSSQLLocalDB' -d CompareB -b -l 120 -Q "IF NOT EXISTS (SELECT 1 FROM sys.indexes WHERE name = 'IX_T0000_A') CREATE INDEX IX_T0000_A ON dbo.T0000 (A, B);"
           function Ar([int[]]$cp) { return (-join ($cp | ForEach-Object { [char]$_ })) }
           $arTable = Ar @(0x062C,0x062F,0x0648,0x0644,0x005F,0x0627,0x0644,0x0639,0x0645,0x0644,0x0627,0x0621)
           $arCol   = Ar @(0x0627,0x0644,0x0627,0x0633,0x0645)
@@ -365,10 +383,10 @@ jobs:
           )
           Set-Content -Path 'ar_a.sql' -Value ($sqlArA -join [Environment]::NewLine) -Encoding Unicode
           Set-Content -Path 'ar_b.sql' -Value ($sqlArB -join [Environment]::NewLine) -Encoding Unicode
-          sqlcmd -S '(localdb)\MSSQLLocalDB' -d CompareA -b -i ar_a.sql; if ($LASTEXITCODE -ne 0) { throw 'the Arabic seeds failed on the source' }
-          sqlcmd -S '(localdb)\MSSQLLocalDB' -d CompareB -b -i ar_b.sql; if ($LASTEXITCODE -ne 0) { throw 'the Arabic seeds failed on the target' }
+          sqlcmd -S '(localdb)\MSSQLLocalDB' -d CompareA -b -l 120 -i ar_a.sql; if ($LASTEXITCODE -ne 0) { throw 'the Arabic seeds failed on the source' }
+          sqlcmd -S '(localdb)\MSSQLLocalDB' -d CompareB -b -l 120 -i ar_b.sql; if ($LASTEXITCODE -ne 0) { throw 'the Arabic seeds failed on the target' }
           Write-Host ('arabic seed: table dbo.' + $arTable + ' and procedure dbo.' + $arProc + ' on both sides, the procedure body differs between them')
-          $cnt = (& sqlcmd -S '(localdb)\MSSQLLocalDB' -d CompareA -b -h -1 -Q "SET NOCOUNT ON; SELECT COUNT(*) FROM sys.objects WHERE type IN ('U','P','V','FN','TR') AND is_ms_shipped = 0" | Out-String).Trim()
+          $cnt = (& sqlcmd -S '(localdb)\MSSQLLocalDB' -d CompareA -b -l 120 -h -1 -Q "SET NOCOUNT ON; SELECT COUNT(*) FROM sys.objects WHERE type IN ('U','P','V','FN','TR') AND is_ms_shipped = 0" | Out-String).Trim()
           Write-Host ('objects seeded on the source: ' + $cnt)
       - name: Stop the LocalDB instance so the app has to start it
         shell: powershell
