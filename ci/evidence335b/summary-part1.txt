@@ -1,0 +1,35 @@
+PASS | X source: pill is present | 
+PASS | X source: popover opens | 
+PASS | X source: popover has a close button | id="CloseSourcePopover" name="Close"
+PASS | X source: database picker is present | 
+PASS | X source: database list opens | 
+PASS | X source: database list shows no exception | exception text: 
+PASS | X source: database list shows CompareA | names: CompareA, CompareB, master, model, msdb, tempdb
+PASS | X source: a database row can be clicked | 
+PASS | X source: the clicked row is selected | selected: CompareA
+PASS | X source: the pill shows the chosen database | window texts: ICS | ICS COMPARE 3.3.5 | CompareA | (localdb)\MSSQLLocalDB · Windows login | ? | ? | (pick a database) | no server yet · Windows login | ? | Source to target | Target to source | ?
+PASS | X target: pill is present | 
+PASS | X target: popover opens | 
+PASS | X target: popover has a close button | id="CloseTargetPopover" name="Close"
+PASS | X target: database picker is present | 
+PASS | X target: database list opens | 
+PASS | X target: database list shows no exception | exception text: 
+PASS | X target: database list shows CompareB | names: CompareA, CompareB, master, model, msdb, tempdb
+PASS | X target: a database row can be clicked | 
+PASS | X target: the clicked row is selected | selected: CompareB
+PASS | X target: the pill shows the chosen database | window texts: ICS | ICS COMPARE 3.3.5 | CompareA | (localdb)\MSSQLLocalDB · Windows login | ? | ? | CompareB | (localdb)\MSSQLLocalDB · Windows login | ? | Source to target | Target to source | ?
+FAIL | X: tables appear in the object list | rows: 
+FAIL | X: stored procedures appear in the object list | rows: 
+FAIL | X: views appear in the object list | rows: 
+PASS | X: functions appear in the object list | rows: dbo.TotalFor, Update (Scalar Function)
+PASS | X: the functions card carries a change line | parts: 6; numbers: 1; worded: False
+FAIL | X: triggers appear in the object list | rows: 
+PASS | X: every card carries a line under its name | cards with a subtitle: 420 of 420
+PASS | X: no index is listed as an object row of its own | index-named rows: 
+FAIL | X: the card text no longer uses the old Latin words | hits: 3 columns | definition differs | definition differs | definition differs | definition differs | definition differs
+FAIL | X: no Latin letters are left in the card text outside the object name | hits: dbo.T0000, Update (Table) :: T0000 | dbo.T0000, Update (Table) :: Update | dbo.T0000, Update (Table) :: 1 column, 1 index | dbo.T0000, Update (Table) :: 2 changes | dbo.T0005, Update (Table) :: T0005 | dbo.T0005, Update (Table) :: Update | dbo.T0005, Update (Table) :: 3 columns | dbo.T0005, Update (Table) :: 3 changes
+PASS | X: the header count equals the rows on the list | header numbers: 420,420; rows: 420
+FAIL | X: the footer agrees with the rows on the list | footer numbers: 80; rows: 420
+PASS | X: the type filter carries no number while every type is in | combo texts: 
+FAIL | X: the generated script carries a statement for tables | looked for ALTER TABLE in 235 characters
+FAIL | X: the generated script carries a statement for stored procedures | looked for PROCEDURE in 235 characters
