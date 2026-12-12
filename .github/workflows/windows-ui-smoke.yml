@@ -15,7 +15,7 @@ permissions:
 
 jobs:
   launch:
-    if: ${{ github.event_name == 'push' && contains(github.event.head_commit.message, 'rig-launch-3313') }}
+    if: ${{ github.event_name == 'push' && contains(github.event.head_commit.message, 'rig-launch-rebuilt3313') }}
     runs-on: windows-latest
     timeout-minutes: 20
     steps:
@@ -27,7 +27,7 @@ jobs:
         run: |
           Add-Type -AssemblyName System.IO.Compression | Out-Null
           New-Item -ItemType Directory -Force -Path app | Out-Null
-          $expected = 'DA39B0A9E04176188682F0CAF06D46E01B8F6F3D4505B8653714B83718B660A7'
+          $expected = 'B20FE55BAD6E322FFE7634667C75F531775953DDE857E1C5A46326AB6AC02809'
           $exePath = 'app/IcsCompare.exe'
           $chunks = @(Get-ChildItem -Path . -Filter 'chunk-*.b64' -File | Sort-Object Name)
           if ($chunks.Count -eq 0) { throw 'no build chunks on the branch, so there is nothing to launch' }
@@ -50,11 +50,11 @@ jobs:
           }
           Write-Host 'the build is unpacked'
 
-      - name: Photograph launch and try the source pill once
+      - name: Photograph the main window at launch
         shell: powershell
         run: |
           $ErrorActionPreference = 'Stop'
-          $out = 'ci/evidence3313/launch'
+          $out = 'ci/evidence3313/rebuilt-header'
           New-Item -ItemType Directory -Force -Path $out | Out-Null
           $script:lines = @()
           function Note([string]$t) { $script:lines += $t; Write-Host $t }
@@ -125,7 +125,7 @@ jobs:
               } while (-not $source -and (Get-Date) -lt $dl -and -not $p.HasExited)
               if (-not $source) { throw 'No stable main-window handle with a source pill' }
               Start-Sleep -Seconds 2
-              Shot-Win $main '3.3.13-main.png'
+              Shot-Win $main '3.3.13-rebuilt-main.png'
               Note ('FileVersion: ' + (Get-Item $exe).VersionInfo.FileVersion)
               Note ('Window title: ' + [W]::Title($main))
               $root = [System.Windows.Automation.AutomationElement]::FromHandle($main)
@@ -135,23 +135,8 @@ jobs:
               Note ('Window version text: ' + ($v -join ' | '))
               Note ('Exception-text matches: ' + $e.Count)
               if (-not $v.Count -or $e.Count) { throw 'Window acceptance check did not pass' }
-              $before = @([W]::ForPid([uint32]$p.Id))
-              Click-El $source
-              $popup = [IntPtr]::Zero
-              $dl = (Get-Date).AddSeconds(9)
-              do {
-                  foreach ($h in @([W]::ForPid([uint32]$p.Id))) {
-                      if ($h -notin $before) { $popup = $h; break }
-                  }
-                  if ($popup -eq [IntPtr]::Zero) { Start-Sleep -Milliseconds 400 }
-              } while ($popup -eq [IntPtr]::Zero -and (Get-Date) -lt $dl)
-              if ($popup -ne [IntPtr]::Zero) {
-                  Start-Sleep -Milliseconds 500
-                  Shot-Win $popup '3.3.13-source-popover.png'
-                  Note 'New source popup HWND observed after one click'
-              } else { Note 'No popup HWND observed after one source-pill click; stopped' }
           } finally {
-              $script:lines | Set-Content (Join-Path $out 'popover.txt') -Encoding UTF8
+              $script:lines | Set-Content (Join-Path $out 'launch.txt') -Encoding UTF8
               if (-not $p.HasExited) { Stop-Process -Id $p.Id -Force }
           }
       - name: Save the launch evidence to the branch
@@ -160,7 +145,7 @@ jobs:
         run: |
           git config user.email 'actions@github.com'
           git config user.name 'ui-matrix'
-          git add -f ci/evidence3313/launch
+          git add -f ci/evidence3313/rebuilt-header
           git commit -m 'evidence: the launch of the build under test [skip ci]'
           if ($LASTEXITCODE -ne 0) { Write-Host 'nothing new to commit' }
           git pull --rebase origin ci/windows-ui-smoke
@@ -171,5 +156,5 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: launch-evidence
-          path: ci/evidence3313/launch
+          path: ci/evidence3313/rebuilt-header
           if-no-files-found: warn
