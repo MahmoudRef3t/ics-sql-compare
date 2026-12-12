@@ -1,0 +1,10 @@
+PASS | Y: a search with no match shows an empty list and says so | rows: 0; MatchCount "420 / 0"
+PASS | Y: the type filter popover carries a card per type | TypeFilterRow elements: 8
+PASS | Y: the object header above the panes carries its change sentence | matching strings: 2 -> dbo.T0010 | T0010 | Table | Update | 1 column | 1 change | dbo.T0020, Update (Table) | dbo.T0020
+PASS | Y: his Arabic-named object is listed with its name intact | rows with Arabic: 2; expected one naming "????_???????"
+PASS | Y: the search finds an object by its Arabic name | rows: 1 of 420
+PASS | Y: the Arabic procedure is the object selected in the panes | elements naming it: 2; first texts: ICS | ICS COMPARE 3.3.8 | CompareA | (localdb)\MSSQLLocalDB · Windows login | ? | ? | CompareB | (localdb)\MSSQLLocalDB · Windows login | ? | Source to target | Target to source | ?
+PASS | Y: his Arabic body text renders intact in the code panes, both sides | source found: True; target found: True
+PASS | Y: the Arabic text is not turned into question marks or replacement boxes | question marks: False; replacement characters: False
+PASS | Y: no Arabic chrome anywhere on the window, accessible names included | hits: 0 -> 
+PASS | Y: the language toggle is gone | found 0 elements named that way

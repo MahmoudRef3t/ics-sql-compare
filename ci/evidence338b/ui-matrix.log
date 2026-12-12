@@ -1,0 +1,263 @@
+[16:00:36] ## UI matrix run
+[16:00:36] - build under test: file version 3.3.8.0, product 3.3.8
+[16:00:36] - screen 1024x768, session 2
+[16:00:36] ## The LocalDB instance at the start of the matrix
+[16:00:36] ```
+[16:00:36] MSSQLLocalDB
+[16:00:36] ---
+[16:00:36] Name:               MSSQLLocalDB
+
+Version:            17.0.4025.3
+
+Shared name:        
+
+Owner:              runnervm97w80\runneradmin
+
+Auto-create:        Yes
+
+State:              Stopped
+
+Last start time:    12/12/2026 3:59:48 PM
+
+Instance pipe name: 
+
+[16:00:36] ---
+[16:00:36] Name:               MSSQLLocalDB
+
+Version:            17.0.4025.3
+
+Shared name:        
+
+Owner:              runnervm97w80\runneradmin
+
+Auto-create:        Yes
+
+State:              Stopped
+
+Last start time:    12/12/2026 3:59:48 PM
+
+Instance pipe name: 
+
+
+[16:00:36] ```
+[16:00:36] - the instance is not contacted here on purpose: the first launch of the app has to start it, and a sqlcmd here would start it first
+[16:00:37] - LocalDB state just before the first app launch: Stopped
+[16:00:37] ## Phase X: the cards with a count on each, six object kinds
+[16:00:39] - X: app profile cleared before the cards: True
+[16:00:44] - window appeared: title "ICS COMPARE" 460x190 at 3800ms
+[16:00:45] - shot splash-38.png: 460x190 colors=1 printwindow=True
+[16:00:45] inline image splash-38.png 728 bytes
+[16:00:45] - window appeared: title "ICS COMPARE - Databases" 1040x736 at 3900ms
+[16:00:45] - shot splash-39.png: 1040x736 colors=155 printwindow=True
+[16:00:45] inline image splash-39.png 46690 bytes
+[16:00:45] - main window found by fallback: title "ICS COMPARE - Databases" 1040x736 class "HwndWrapper[IcsCompare.Databases;;39ebc44f-1a23-4038-9a48-6b7662acbe47]"
+[16:00:49] - **PASS** X source: pill is present: 
+[16:00:49] - **PASS** X source: popover opens: 
+[16:00:50] - **PASS** X source: popover has a close button: id="CloseSourcePopover" name="Close"
+[16:00:51] - **PASS** X source: database picker is present: 
+[16:00:51] - **PASS** X source: database list opens: 
+[16:00:54] - X source: database list text: LocalDB: start MSSQLLocalDB exit 0, state Running. | CompareA | CompareB | master | model | msdb | tempdb
+[16:00:54] - **PASS** X source: database list shows no exception: exception text: 
+[16:00:54] - shot X source-database-list.png: 300x250 colors=18 printwindow=True
+[16:00:54] inline image X source-database-list.png 4746 bytes
+[16:00:54] - **PASS** X source: database list shows CompareA: names: CompareA, CompareB, master, model, msdb, tempdb
+[16:00:55] - X source: clicked the row "CompareA" at 439,367
+[16:00:55] - **PASS** X source: a database row can be clicked: 
+[16:00:56] - **PASS** X source: the clicked row is selected: selected: CompareA
+[16:00:57] - **PASS** X source: the pill shows the chosen database: window texts: ICS | ICS COMPARE 3.3.8 | CompareA | (localdb)\MSSQLLocalDB · Windows login | ? | ? | (pick a database) | no server yet · Windows login | ? | Source to target | Target to source | ?
+[16:00:57] - **PASS** X target: pill is present: 
+[16:00:57] - **PASS** X target: popover opens: 
+[16:00:59] - **PASS** X target: popover has a close button: id="CloseTargetPopover" name="Close"
+[16:00:59] - **PASS** X target: database picker is present: 
+[16:01:00] - **PASS** X target: database list opens: 
+[16:01:03] - X target: database list text: LocalDB: start MSSQLLocalDB exit 0, state Running. | CompareA | CompareB | master | model | msdb | tempdb
+[16:01:03] - **PASS** X target: database list shows no exception: exception text: 
+[16:01:03] - shot X target-database-list.png: 300x250 colors=16 printwindow=True
+[16:01:03] inline image X target-database-list.png 4436 bytes
+[16:01:03] - **PASS** X target: database list shows CompareB: names: CompareA, CompareB, master, model, msdb, tempdb
+[16:01:03] - X target: clicked the row "CompareB" at 838,397
+[16:01:03] - **PASS** X target: a database row can be clicked: 
+[16:01:04] - **PASS** X target: the clicked row is selected: selected: CompareB
+[16:01:06] - **PASS** X target: the pill shows the chosen database: window texts: ICS | ICS COMPARE 3.3.8 | CompareA | (localdb)\MSSQLLocalDB · Windows login | ? | ? | CompareB | (localdb)\MSSQLLocalDB · Windows login | ? | Source to target | Target to source | ?
+[16:01:13] - compare dialog: seen=True, closed after 7.7 s
+[16:01:18] - X: object rows: 420 -> dbo.T0000, Update (Table) | dbo.T0005, Update (Table) | dbo.T0010, Update (Table) | dbo.T0020, Update (Table) | dbo.T0030, Update (Table) | dbo.T0040, Update (Table) | dbo.T0050, Update (Table) | dbo.T0060, Update (Table) | dbo.T0070, Update (Table) | dbo.T0080, Update (Table) | dbo.T0090, Update (Table) | dbo.T0100, Update (Table) | dbo.T0110, Update (Table) | dbo.T0120, Update (Table) | dbo.T0130, Update (Table) | dbo.T0140, Update (Table) | dbo.T0150, Update (Table) | dbo.T0160, Update (Table) | dbo.T0170, Update (Table) | dbo.T0180, Update (Table) | dbo.T0190, Update (Table) | dbo.T0200, Update (Table) | dbo.T0210, Update (Table) | dbo.T0220, Update (Table) | dbo.T0230, Update (Table) | dbo.T0240, Update (Table) | dbo.T0250, Update (Table) | dbo.T0260, Update (Table) | dbo.T0270, Update (Table) | dbo.T0280, Update (Table)
+[16:01:18] - shot X-1-cards.png: 1040x736 colors=210 printwindow=True
+[16:01:18] - **FAIL** X: tables appear in the object list: rows: 
+[16:01:18] - **FAIL** X: stored procedures appear in the object list: rows: 
+[16:01:18] - **FAIL** X: views appear in the object list: rows: 
+[16:01:18] - **PASS** X: functions appear in the object list: rows: dbo.TotalFor, Update (Scalar Function)
+[16:01:18] - X: functions card "dbo.TotalFor, Update (Scalar Function)"; parts 6; text inside: "dbo.TotalFor | TotalFor | Scalar Function | Update | definition differs | 1 change"
+[16:01:18] - **PASS** X: the functions card carries a change line: parts: 6; numbers: 1; worded: False
+[16:01:18] - **FAIL** X: triggers appear in the object list: rows: 
+[16:01:18] - X: the Orders card text, where the index count used to sit: ""
+[16:01:23] - X: the line under each name: dbo.T0000, Update (Table) => Table || dbo.T0005, Update (Table) => Table || dbo.T0010, Update (Table) => Table || dbo.T0020, Update (Table) => Table || dbo.T0030, Update (Table) => Table || dbo.T0040, Update (Table) => Table || dbo.T0050, Update (Table) => Table || dbo.T0060, Update (Table) => Table || dbo.T0070, Update (Table) => Table || dbo.T0080, Update (Table) => Table || dbo.T0090, Update (Table) => Table || dbo.T0100, Update (Table) => Table || dbo.T0110, Update (Table) => Table || dbo.T0120, Update (Table) => Table || dbo.T0130, Update (Table) => Table || dbo.T0140, Update (Table) => Table || dbo.T0150, Update (Table) => Table || dbo.T0160, Update (Table) => Table || dbo.T0170, Update (Table) => Table || dbo.T0180, Update (Table) => Table || dbo.T0190, Update (Table) => Table || dbo.T0200, Update (Table) => Table || dbo.T0210, Update (Table) => Table || dbo.T0220, Update (Table) => Table || dbo.T0230, Update (Table) => Table || dbo.T0240, Update (Table) => Table || dbo.T0250, Update (Table) => Table || dbo.T0260, Update (Table) => Table || dbo.T0270, Update (Table) => Table || dbo.T0280, Update (Table) => Table || dbo.T0290, Update (Table) => Table || dbo.T0300, Update (Table) => Table || dbo.T0310, Update (Table) => Table || dbo.T0320, Update (Table) => Table || dbo.T0330, Update (Table) => Table || dbo.T0340, Update (Table) => Table || dbo.T0350, Update (Table) => Table || dbo.T0360, Update (Table) => Table || dbo.T0370, Update (Table) => Table || dbo.T0380, Update (Table) => Table || dbo.T0390, Update (Table) => Table || dbo.T0400, Update (Table) => Table || dbo.T0410, Update (Table) => Table || dbo.T0420, Update (Table) => Table || dbo.T0430, Update (Table) => Table || dbo.T0440, Update (Table) => Table || dbo.T0450, Update (Table) => Table || dbo.T0460, Update (Table) => Table || dbo.T0470, Update (Table) => Table || dbo.T0480, Update (Table) => Table || dbo.T0490, Update (Table) => Table || dbo.T0500, Update (Table) => Table || dbo.T0510, Update (Table) => Table || dbo.T0520, Update (Table) => Table || dbo.T0530, Update (Table) => Table || dbo.T0540, Update (Table) => Table || dbo.T0550, Update (Table) => Table || dbo.T0560, Update (Table) => Table || dbo.T0570, Update (Table) => Table || dbo.T0580, Update (Table) => Table || dbo.T0590, Update (Table) => Table || dbo.T0600, Update (Table) => Table || dbo.T0610, Update (Table) => Table || dbo.T0620, Update (Table) => Table || dbo.T0630, Update (Table) => Table || dbo.T0640, Update (Table) => Table || dbo.T0650, Update (Table) => Table || dbo.T0660, Update (Table) => Table || dbo.T0670, Update (Table) => Table || dbo.T0680, Update (Table) => Table || dbo.T0690, Update (Table) => Table || dbo.T0700, Update (Table) => Table || dbo.T0710, Update (Table) => Table || dbo.T0720, Update (Table) => Table || dbo.T0730, Update (Table) => Table || dbo.T0740, Update (Table) => Table || dbo.T0750, Update (Table) => Table || dbo.T0760, Update (Table) => Table || dbo.T0770, Update (Table) => Table || dbo.T0780, Update (Table) => Table || dbo.T0790, Update (Table) => Table || dbo.T0800, Update (Table) => Table || dbo.T0810, Update (Table) => Table || dbo.T0820, Update (Table) => Table || dbo.T0830, Update (Table) => Table || dbo.T0840, Update (Table) => Table || dbo.T0850, Update (Table) => Table || dbo.T0860, Update (Table) => Table || dbo.T0870, Update (Table) => Table || dbo.T0880, Update (Table) => Table || dbo.T0890, Update (Table) => Table || dbo.T0900, Update (Table) => Table || dbo.T0910, Update (Table) => Table || dbo.T0920, Update (Table) => Table || dbo.T0930, Update (Table) => Table || dbo.T0940, Update (Table) => Table || dbo.T0950, Update (Table) => Table || dbo.T0960, Update (Table) => Table || dbo.T0970, Update (Table) => Table || dbo.T0980, Update (Table) => Table || dbo.T0990, Update (Table) => Table || dbo.T1000, Update (Table) => Table || dbo.T1010, Update (Table) => Table || dbo.T1020, Update (Table) => Table || dbo.T1030, Update (Table) => Table || dbo.T1040, Update (Table) => Table || dbo.T1050, Update (Table) => Table || dbo.T1060, Update (Table) => Table || dbo.T1070, Update (Table) => Table || dbo.T1080, Update (Table) => Table || dbo.T1090, Update (Table) => Table || dbo.T1100, Update (Table) => Table || dbo.T1110, Update (Table) => Table || dbo.T1120, Update (Table) => Table || dbo.T1130, Update (Table) => Table || dbo.T1140, Update (Table) => Table || dbo.T1150, Update (Table) => Table || dbo.T1160, Update (Table) => Table || dbo.T1170, Update (Table) => Table || dbo.T1180, Update (Table) => Table || dbo.T1190, Update (Table) => Table || dbo.T1200, Update (Table) => Table || dbo.T1210, Update (Table) => Table || dbo.T1220, Update (Table) => Table || dbo.T1230, Update (Table) => Table || dbo.T1240, Update (Table) => Table || dbo.T1250, Update (Table) => Table || dbo.T1260, Update (Table) => Table || dbo.T1270, Update (Table) => Table || dbo.T1280, Update (Table) => Table || dbo.T1290, Update (Table) => Table || dbo.T1300, Update (Table) => Table || dbo.T1310, Update (Table) => Table || dbo.T1320, Update (Table) => Table || dbo.T1330, Update (Table) => Table || dbo.T1340, Update (Table) => Table || dbo.T1350, Update (Table) => Table || dbo.T1360, Update (Table) => Table || dbo.T1370, Update (Table) => Table || dbo.T1380, Update (Table) => Table || dbo.T1390, Update (Table) => Table || dbo.T1400, Update (Table) => Table || dbo.T1410, Update (Table) => Table || dbo.T1420, Update (Table) => Table || dbo.T1430, Update (Table) => Table || dbo.T1440, Update (Table) => Table || dbo.T1450, Update (Table) => Table || dbo.T1460, Update (Table) => Table || dbo.T1470, Update (Table) => Table || dbo.T1480, Update (Table) => Table || dbo.T1490, Update (Table) => Table || dbo.T1500, Update (Table) => Table || dbo.T1510, Update (Table) => Table || dbo.T1520, Update (Table) => Table || dbo.T1530, Update (Table) => Table || dbo.T1540, Update (Table) => Table || dbo.T1550, Update (Table) => Table || dbo.T1560, Update (Table) => Table || dbo.T1570, Update (Table) => Table || dbo.T1580, Update (Table) => Table || dbo.T1590, Update (Table) => Table || dbo.T1600, Update (Table) => Table || dbo.T1610, Update (Table) => Table || dbo.T1620, Update (Table) => Table || dbo.T1630, Update (Table) => Table || dbo.T1640, Update (Table) => Table || dbo.T1650, Update (Table) => Table || dbo.T1660, Update (Table) => Table || dbo.T1670, Update (Table) => Table || dbo.T1680, Update (Table) => Table || dbo.T1690, Update (Table) => Table || dbo.T1700, Update (Table) => Table || dbo.T1710, Update (Table) => Table || dbo.T1720, Update (Table) => Table || dbo.T1730, Update (Table) => Table || dbo.T1740, Update (Table) => Table || dbo.T1750, Update (Table) => Table || dbo.T1760, Update (Table) => Table || dbo.T1770, Update (Table) => Table || dbo.T1780, Update (Table) => Table || dbo.T1790, Update (Table) => Table || dbo.T1800, Update (Table) => Table || dbo.T1810, Update (Table) => Table || dbo.T1820, Update (Table) => Table || dbo.T1830, Update (Table) => Table || dbo.T1840, Update (Table) => Table || dbo.T1850, Update (Table) => Table || dbo.T1860, Update (Table) => Table || dbo.T1870, Update (Table) => Table || dbo.T1880, Update (Table) => Table || dbo.T1890, Update (Table) => Table || dbo.T1900, Update (Table) => Table || dbo.T1910, Update (Table) => Table || dbo.T1920, Update (Table) => Table || dbo.T1930, Update (Table) => Table || dbo.T1940, Update (Table) => Table || dbo.T1950, Update (Table) => Table || dbo.T1960, Update (Table) => Table || dbo.T1970, Update (Table) => Table || dbo.T1980, Update (Table) => Table || dbo.T1990, Update (Table) => Table || dbo.T2000, Update (Table) => Table || dbo.T2010, Update (Table) => Table || dbo.T2020, Update (Table) => Table || dbo.T2030, Update (Table) => Table || dbo.T2040, Update (Table) => Table || dbo.T2050, Update (Table) => Table || dbo.T2060, Update (Table) => Table || dbo.T2070, Update (Table) => Table || dbo.T2080, Update (Table) => Table || dbo.T2090, Update (Table) => Table || dbo.T2100, Update (Table) => Table || dbo.T2110, Update (Table) => Table || dbo.T2120, Update (Table) => Table || dbo.T2130, Update (Table) => Table || dbo.T2140, Update (Table) => Table || dbo.T2150, Update (Table) => Table || dbo.T2160, Update (Table) => Table || dbo.T2170, Update (Table) => Table || dbo.T2180, Update (Table) => Table || dbo.T2190, Update (Table) => Table || dbo.T2200, Update (Table) => Table || dbo.T2210, Update (Table) => Table || dbo.T2220, Update (Table) => Table || dbo.T2230, Update (Table) => Table || dbo.T2240, Update (Table) => Table || dbo.T2250, Update (Table) => Table || dbo.T2260, Update (Table) => Table || dbo.T2270, Update (Table) => Table || dbo.T2280, Update (Table) => Table || dbo.T2290, Update (Table) => Table || dbo.T2300, Update (Table) => Table || dbo.T2310, Update (Table) => Table || dbo.T2320, Update (Table) => Table || dbo.T2330, Update (Table) => Table || dbo.T2340, Update (Table) => Table || dbo.T2350, Update (Table) => Table || dbo.T2360, Update (Table) => Table || dbo.T2370, Update (Table) => Table || dbo.T2380, Update (Table) => Table || dbo.T2390, Update (Table) => Table || dbo.T2400, Update (Table) => Table || dbo.T2410, Update (Table) => Table || dbo.T2420, Update (Table) => Table || dbo.T2430, Update (Table) => Table || dbo.T2440, Update (Table) => Table || dbo.T2450, Update (Table) => Table || dbo.T2460, Update (Table) => Table || dbo.T2470, Update (Table) => Table || dbo.T2480, Update (Table) => Table || dbo.T2490, Update (Table) => Table || dbo.T2500, Update (Table) => Table || dbo.T2510, Update (Table) => Table || dbo.T2520, Update (Table) => Table || dbo.T2530, Update (Table) => Table || dbo.T2540, Update (Table) => Table || dbo.T2550, Update (Table) => Table || dbo.T2560, Update (Table) => Table || dbo.T2570, Update (Table) => Table || dbo.T2580, Update (Table) => Table || dbo.T2590, Update (Table) => Table || dbo.T2600, Update (Table) => Table || dbo.T2610, Update (Table) => Table || dbo.T2620, Update (Table) => Table || dbo.T2630, Update (Table) => Table || dbo.T2640, Update (Table) => Table || dbo.T2650, Update (Table) => Table || dbo.T2660, Update (Table) => Table || dbo.T2670, Update (Table) => Table || dbo.T2680, Update (Table) => Table || dbo.T2690, Update (Table) => Table || dbo.T2700, Update (Table) => Table || dbo.T2710, Update (Table) => Table || dbo.T2720, Update (Table) => Table || dbo.T2730, Update (Table) => Table || dbo.T2740, Update (Table) => Table || dbo.T2750, Update (Table) => Table || dbo.T2760, Update (Table) => Table || dbo.T2770, Update (Table) => Table || dbo.T2780, Update (Table) => Table || dbo.T2790, Update (Table) => Table || dbo.T2800, Update (Table) => Table || dbo.T2810, Update (Table) => Table || dbo.T2820, Update (Table) => Table || dbo.T2830, Update (Table) => Table || dbo.T2840, Update (Table) => Table || dbo.T2850, Update (Table) => Table || dbo.T2860, Update (Table) => Table || dbo.T2870, Update (Table) => Table || dbo.T2880, Update (Table) => Table || dbo.T2890, Update (Table) => Table || dbo.T2900, Update (Table) => Table || dbo.T2910, Update (Table) => Table || dbo.T2920, Update (Table) => Table || dbo.T2930, Update (Table) => Table || dbo.T2940, Update (Table) => Table || dbo.T2950, Update (Table) => Table || dbo.T2960, Update (Table) => Table || dbo.T2970, Update (Table) => Table || dbo.T2980, Update (Table) => Table || dbo.T2990, Update (Table) => Table || dbo.T3000, Update (Table) => Table || dbo.T3010, Update (Table) => Table || dbo.T3020, Update (Table) => Table || dbo.T3030, Update (Table) => Table || dbo.T3040, Update (Table) => Table || dbo.T3050, Update (Table) => Table || dbo.T3060, Update (Table) => Table || dbo.T3070, Update (Table) => Table || dbo.T3080, Update (Table) => Table || dbo.T3090, Update (Table) => Table || dbo.T3100, Update (Table) => Table || dbo.T3110, Update (Table) => Table || dbo.T3120, Update (Table) => Table || dbo.T3130, Update (Table) => Table || dbo.T3140, Update (Table) => Table || dbo.T3150, Update (Table) => Table || dbo.T3160, Update (Table) => Table || dbo.T3170, Update (Table) => Table || dbo.T3180, Update (Table) => Table || dbo.T3190, Update (Table) => Table || dbo.T3200, Update (Table) => Table || dbo.T3210, Update (Table) => Table || dbo.T3220, Update (Table) => Table || dbo.T3230, Update (Table) => Table || dbo.T3240, Update (Table) => Table || dbo.T3250, Update (Table) => Table || dbo.T3260, Update (Table) => Table || dbo.T3270, Update (Table) => Table || dbo.T3280, Update (Table) => Table || dbo.T3290, Update (Table) => Table || dbo.T3300, Update (Table) => Table || dbo.T3310, Update (Table) => Table || dbo.T3320, Update (Table) => Table || dbo.T3330, Update (Table) => Table || dbo.T3340, Update (Table) => Table || dbo.T3350, Update (Table) => Table || dbo.T3360, Update (Table) => Table || dbo.T3370, Update (Table) => Table || dbo.T3380, Update (Table) => Table || dbo.T3390, Update (Table) => Table || dbo.T3400, Update (Table) => Table || dbo.T3410, Update (Table) => Table || dbo.T3420, Update (Table) => Table || dbo.T3430, Update (Table) => Table || dbo.T3440, Update (Table) => Table || dbo.T3450, Update (Table) => Table || dbo.T3460, Update (Table) => Table || dbo.T3470, Update (Table) => Table || dbo.T3480, Update (Table) => Table || dbo.T3490, Update (Table) => Table || dbo.T3500, Update (Table) => Table || dbo.T3510, Update (Table) => Table || dbo.T3520, Update (Table) => Table || dbo.T3530, Update (Table) => Table || dbo.T3540, Update (Table) => Table || dbo.T3550, Update (Table) => Table || dbo.T3560, Update (Table) => Table || dbo.T3570, Update (Table) => Table || dbo.T3580, Update (Table) => Table || dbo.T3590, Update (Table) => Table || dbo.????_???????, Update (Table) => Table || dbo.V000, Update (View) => View || dbo.V009, Update (View) => View || dbo.V018, Update (View) => View || dbo.V027, Update (View) => View || dbo.V036, Update (View) => View || dbo.V045, Update (View) => View || dbo.V054, Update (View) => View || dbo.V063, Update (View) => View || dbo.V072, Update (View) => View || dbo.V081, Update (View) => View || dbo.V090, Update (View) => View || dbo.V099, Update (View) => View || dbo.P000, Update (Stored Procedure) => Stored Procedure || dbo.P007, Update (Stored Procedure) => Stored Procedure || dbo.P014, Update (Stored Procedure) => Stored Procedure || dbo.P021, Update (Stored Procedure) => Stored Procedure || dbo.P028, Update (Stored Procedure) => Stored Procedure || dbo.P035, Update (Stored Procedure) => Stored Procedure || dbo.P042, Update (Stored Procedure) => Stored Procedure || dbo.P049, Update (Stored Procedure) => Stored Procedure || dbo.P056, Update (Stored Procedure) => Stored Procedure || dbo.P063, Update (Stored Procedure) => Stored Procedure || dbo.P070, Update (Stored Procedure) => Stored Procedure || dbo.P077, Update (Stored Procedure) => Stored Procedure || dbo.P084, Update (Stored Procedure) => Stored Procedure || dbo.P091, Update (Stored Procedure) => Stored Procedure || dbo.P098, Update (Stored Procedure) => Stored Procedure || dbo.P105, Update (Stored Procedure) => Stored Procedure || dbo.P112, Update (Stored Procedure) => Stored Procedure || dbo.P119, Update (Stored Procedure) => Stored Procedure || dbo.P126, Update (Stored Procedure) => Stored Procedure || dbo.P133, Update (Stored Procedure) => Stored Procedure || dbo.P140, Update (Stored Procedure) => Stored Procedure || dbo.P147, Update (Stored Procedure) => Stored Procedure || dbo.P154, Update (Stored Procedure) => Stored Procedure || dbo.P161, Update (Stored Procedure) => Stored Procedure || dbo.P168, Update (Stored Procedure) => Stored Procedure || dbo.P175, Update (Stored Procedure) => Stored Procedure || dbo.P182, Update (Stored Procedure) => Stored Procedure || dbo.P189, Update (Stored Procedure) => Stored Procedure || dbo.P196, Update (Stored Procedure) => Stored Procedure || dbo.P203, Update (Stored Procedure) => Stored Procedure || dbo.P210, Update (Stored Procedure) => Stored Procedure || dbo.P217, Update (Stored Procedure) => Stored Procedure || dbo.P224, Update (Stored Procedure) => Stored Procedure || dbo.P231, Update (Stored Procedure) => Stored Procedure || dbo.P238, Update (Stored Procedure) => Stored Procedure || dbo.P245, Update (Stored Procedure) => Stored Procedure || dbo.P252, Update (Stored Procedure) => Stored Procedure || dbo.P259, Update (Stored Procedure) => Stored Procedure || dbo.P266, Update (Stored Procedure) => Stored Procedure || dbo.P273, Update (Stored Procedure) => Stored Procedure || dbo.P280, Update (Stored Procedure) => Stored Procedure || dbo.P287, Update (Stored Procedure) => Stored Procedure || dbo.P294, Update (Stored Procedure) => Stored Procedure || dbo.?????_???????, Update (Stored Procedure) => Stored Procedure || dbo.TotalFor, Update (Scalar Function) => Scalar Function || dbo.trgT0000, Update (Trigger) => Trigger
+[16:01:23] - **PASS** X: every card carries a line under its name: cards with a subtitle: 420 of 420
+[16:01:23] - **PASS** X: no index is listed as an object row of its own: index-named rows: 
+[16:01:39] - X: text carrying the old Latin card words: 59 -> 3 columns | definition differs | definition differs | definition differs | definition differs | definition differs
+[16:01:39] - **FAIL** X: the card text no longer uses the old Latin words: hits: 3 columns | definition differs | definition differs | definition differs | definition differs | definition differs
+[16:01:44] - X: card text outside the object name that still carries Latin letters: 1678 -> dbo.T0000, Update (Table) :: T0000 | dbo.T0000, Update (Table) :: Update | dbo.T0000, Update (Table) :: 1 column, 1 index | dbo.T0000, Update (Table) :: 2 changes | dbo.T0005, Update (Table) :: T0005 | dbo.T0005, Update (Table) :: Update | dbo.T0005, Update (Table) :: 3 columns | dbo.T0005, Update (Table) :: 3 changes
+[16:01:44] - **FAIL** X: no Latin letters are left in the card text outside the object name: hits: dbo.T0000, Update (Table) :: T0000 | dbo.T0000, Update (Table) :: Update | dbo.T0000, Update (Table) :: 1 column, 1 index | dbo.T0000, Update (Table) :: 2 changes | dbo.T0005, Update (Table) :: T0005 | dbo.T0005, Update (Table) :: Update | dbo.T0005, Update (Table) :: 3 columns | dbo.T0005, Update (Table) :: 3 changes
+[16:01:44] - X: topmost line carrying a number: "420 / 420"
+[16:01:44] - X: bottom-most line carrying a number: "420 of 420 objects selected"
+[16:01:44] - **PASS** X: the header count equals the rows on the list: header numbers: 420,420; rows: 420
+[16:01:44] - **PASS** X: the footer agrees with the rows on the list: footer numbers: 420,420; rows: 420
+[16:01:46] - X: combo boxes on the window: 
+[16:01:46] - **PASS** X: the type filter carries no number while every type is in: combo texts: 
+[16:01:52] - X: tab candidates found by position: 0
+[16:01:52] - X: tabs on the window: 
+[16:01:54] - X: a text document holds 225 characters
+[16:01:54] - X: a text document holds 235 characters
+[16:01:56] - X: a text document holds 0 characters
+[16:01:56] - X: the script text read is 235 characters
+[16:01:56] - X: script head: CREATE TABLE [dbo].[T0000] (
+    [Id] int NOT NULL,
+    [A] nvarchar(120) NULL,
+    [B] int NULL,
+    CONSTRAINT [PK_T0000] PRIMARY KEY CLUSTERED ([Id] ASC)
+);
+CREATE NONCLUSTERED INDEX [IX_T0000_A] ON [dbo].[T0000] ([A] ASC, [B] ASC);
+[16:01:56] - **FAIL** X: the generated script carries a statement for tables: looked for ALTER TABLE in 235 characters
+[16:01:56] - **FAIL** X: the generated script carries a statement for stored procedures: looked for PROCEDURE in 235 characters
+[16:01:56] - **FAIL** X: the generated script carries a statement for views: looked for VIEW in 235 characters
+[16:01:56] - **PASS** X: the generated script carries a statement for indexes: looked for INDEX in 235 characters
+[16:01:56] - **FAIL** X: the generated script carries a statement for functions: looked for FUNCTION in 235 characters
+[16:01:56] - **FAIL** X: the generated script carries a statement for triggers: looked for TRIGGER in 235 characters
+[16:01:58] - X: no collapse control on the window, so the list keeps its size
+[16:01:58] - shot X-2-cards-top.png: 1040x736 colors=210 printwindow=True
+[16:01:59] - X: scrolled the object list to its end
+[16:02:01] - X: rows fully inside the window after the scroll: dbo.P266, Update (Stored Procedure) | dbo.P273, Update (Stored Procedure) | dbo.P280, Update (Stored Procedure) | dbo.P287, Update (Stored Procedure) | dbo.P294, Update (Stored Procedure) | dbo.?????_???????, Update (Stored Procedure) | dbo.TotalFor, Update (Scalar Function) | dbo.trgT0000, Update (Trigger)
+[16:02:01] - shot X-3-cards-end.png: 1040x736 colors=212 printwindow=True
+[16:02:04] ## Phase Y: the window opens, then the list, the search, the type filter and the code panes
+[16:02:07] - window appeared: title "ICS COMPARE" 460x190 at 400ms
+[16:02:07] - shot splash-4.png: 460x190 colors=1 printwindow=True
+[16:02:07] inline image splash-4.png 728 bytes
+[16:02:07] - window appeared: title "ICS COMPARE - Databases" 1040x736 at 500ms
+[16:02:07] - shot splash-5.png: 1040x736 colors=155 printwindow=True
+[16:02:07] inline image splash-5.png 46690 bytes
+[16:02:11] - main window found by fallback: title "ICS COMPARE - Databases" 1040x736 class "HwndWrapper[IcsCompare.Databases;;6e0a2fee-e48b-4e4b-a255-b2d87f341eb4]"
+[16:02:14] - shot Z-0-window-opened.png: 1040x736 colors=155 printwindow=True
+[16:02:14] - Y: the main window title is "ICS COMPARE - Databases"
+[16:02:14] - **PASS** Y: the window opens on 3.3.2: title: "ICS COMPARE - Databases"
+[16:02:14] - Y: exception text on the window: 0 -> 
+[16:02:14] - **PASS** Y: no exception is shown on the window: hits: 
+[16:02:14] - Y: Arabic strings on the window at launch, before any data is loaded: 0 -> 
+[16:02:14] - **PASS** Y: the window carries no Arabic chrome at launch: arabic texts: 0 -> 
+[16:02:14] - **PASS** Y source: pill is present: 
+[16:02:14] - **PASS** Y source: popover opens: 
+[16:02:16] - **PASS** Y source: popover has a close button: id="CloseSourcePopover" name="Close"
+[16:02:16] - **PASS** Y source: database picker is present: 
+[16:02:16] - **PASS** Y source: database list opens: 
+[16:02:20] - Y source: database list text: LocalDB: start MSSQLLocalDB exit 0, state Running. | CompareA | CompareB | master | model | msdb | tempdb
+[16:02:20] - **PASS** Y source: database list shows no exception: exception text: 
+[16:02:20] - shot Y source-database-list.png: 300x250 colors=16 printwindow=True
+[16:02:20] inline image Y source-database-list.png 4436 bytes
+[16:02:20] - **PASS** Y source: database list shows CompareA: names: CompareA, CompareB, master, model, msdb, tempdb
+[16:02:20] - Y source: clicked the row "CompareA" at 439,367
+[16:02:20] - **PASS** Y source: a database row can be clicked: 
+[16:02:21] - **PASS** Y source: the clicked row is selected: selected: CompareA
+[16:02:23] - **PASS** Y source: the pill shows the chosen database: window texts: ICS | ICS COMPARE 3.3.8 | CompareA | (localdb)\MSSQLLocalDB · Windows login | ? | ? | (pick a database) | no server yet · Windows login | ? | Source to target | Target to source | ?
+[16:02:23] - **PASS** Y target: pill is present: 
+[16:02:23] - **PASS** Y target: popover opens: 
+[16:02:24] - **PASS** Y target: popover has a close button: id="CloseTargetPopover" name="Close"
+[16:02:25] - **PASS** Y target: database picker is present: 
+[16:02:25] - **PASS** Y target: database list opens: 
+[16:02:28] - Y target: database list text: LocalDB: start MSSQLLocalDB exit 0, state Running. | CompareA | CompareB | master | model | msdb | tempdb
+[16:02:28] - **PASS** Y target: database list shows no exception: exception text: 
+[16:02:28] - shot Y target-database-list.png: 300x250 colors=16 printwindow=True
+[16:02:28] inline image Y target-database-list.png 4436 bytes
+[16:02:28] - **PASS** Y target: database list shows CompareB: names: CompareA, CompareB, master, model, msdb, tempdb
+[16:02:28] - Y target: clicked the row "CompareB" at 838,397
+[16:02:28] - **PASS** Y target: a database row can be clicked: 
+[16:02:29] - **PASS** Y target: the clicked row is selected: selected: CompareB
+[16:02:31] - **PASS** Y target: the pill shows the chosen database: window texts: ICS | ICS COMPARE 3.3.8 | CompareA | (localdb)\MSSQLLocalDB · Windows login | ? | ? | CompareB | (localdb)\MSSQLLocalDB · Windows login | ? | Source to target | Target to source | ?
+[16:02:38] - compare dialog: seen=True, closed after 7.3 s
+[16:03:04] - Y: FOOTER-SWEEP: every string in the bottom band of the window with its position: dbo.T0070, Update (Table) [ListItem @23,620] | dbo.T0070 [CheckBox @52,637] | T0070 [Text @80,629] | Table [Text @80,646] | Update [Text @116,646] | 1 column [Text @529,637] | 1 change [Text @909,636] | dbo.T0080, Update (Table) [ListItem @23,669] | dbo.T0080 [CheckBox @52,686] | T0080 [Text @80,678] | Table [Text @80,695] | Update [Text @116,695] | 1 column [Text @529,686] | 1 change [Text @909,685] | dbo.T0090, Update (Table) [ListItem @23,718] | dbo.T0090 [CheckBox @52,735] | T0090 [Text @80,727] | Table [Text @80,744] | Update [Text @116,744] | 1 column [Text @529,735]
+[16:03:10] - Y: FOOTER-IDS: MatchCount reads "420 / 420"; ObjectCount reads ""; ChangedCount reads ""; StatusLine reads ""
+[16:03:10] - Y: COMPARE-TIMING: the compare took 7.4 s from the click until the app stopped working, wait returned True; reading the list count of 420 took 2.51 s
+[16:03:10] - **PASS** Y: the compare on the seeded pair finishes inside two minutes: took 7.4 s
+[16:03:13] - Y: the full list was written to rows.txt, 420 rows, so this run can be diffed row by row against another build
+[16:03:33] - Y: GROUP-BADGE: strings in the group header band right of centre: 
+[16:03:33] - **FAIL** Y: the group header shows its count: numeric strings in the badge area: 0 -> 
+[16:03:35] - Y: SEARCH-COUNT: the count "420 / 420" sits at 259,109 and the search field spans 29 to 251
+[16:03:35] - **FAIL** Y: the search count sits inside the search field: count inside field: False
+[16:03:39] - Y: rows after the compare: 420; MatchCount "420 / 420"
+[16:03:39] - Y: window text: ICS | ICS COMPARE 3.3.8 | CompareA | (localdb)\MSSQLLocalDB · Windows login | ? | ? | CompareB | (localdb)\MSSQLLocalDB · Windows login | ? | Source to target | Target to source | ? | Compare | … | 420 / 420 | Search by name or type | Changed | Source only | Target only | All types | ? | Compared 4005 objects · 420 changed · 3.2 s | Type | Name | Change | What changes | T0000 | Table | Update | 1 column, 1 index | 2 changes | T0005 | Table | Update
+[16:03:39] - Y: the last elements on the window, where the status line sits: Script | dbo.T0000 | Table |  ·  | 1 column · 1 index | SOURCE | runnervm97w80\LOCALDB#D4D566D4 / CompareA | Show all | TARGET | runnervm97w80\LOCALDB#D4D566D4 / CompareB | 420 of 420 objects selected | 3584 identical objects are hidden. Nothing has been run. | Run on target... | Save script
+[16:03:39] - **FAIL** Y: the large pair lists at least 500 rows: rows: 420
+[16:03:39] - Y: Arabic after the compare: 2 strings, of which 0 are not the seeded data -> 
+[16:03:39] - **PASS** Y: the window carries no Arabic chrome after the compare: chrome hits: 0 -> 
+[16:03:39] - shot Y-1-list-before-search.png: 1040x736 colors=210 printwindow=True
+[16:03:41] - **PASS** Y: the search box is there: name ""
+[16:03:44] - shot Y-2-search-mid.png: 1040x736 colors=209 printwindow=True
+[16:03:45] - Y: typing "T00" left 12 rows of 420; MatchCount "420 / 101"; reading took 0.2 s
+[16:03:45] - **PASS** Y: a matching search keeps its rows and the app answers: rows: 12; read 0.2 s
+[16:03:48] - shot Y-3-search-cleared.png: 1040x736 colors=210 printwindow=True
+[16:03:50] - Y: after Escape the list holds 420 rows; MatchCount "420 / 420"
+[16:03:50] - **PASS** Y: Escape brings every row back: rows: 420 of 420
+[16:03:54] - shot Y-4-search-no-match.png: 1040x736 colors=180 printwindow=True
+[16:03:54] - Y: a search that matches nothing left 0 rows; MatchCount "420 / 0"
+[16:03:54] - **PASS** Y: a search with no match shows an empty list and says so: rows: 0; MatchCount "420 / 0"
+[16:03:58] - shot Y-5-type-filter-open.png: 1040x736 colors=181 printwindow=True
+[16:04:03] - Y: with the type filter open: Which object types the list, the script and Apply cover | Object types in scope | Tables | 3602 | objects | Views | 100 | objects | Procedures | 301 | objects | Functions | 1 | objects | Indexes | 1 | objects | Sequences | 0 | objects | Synonyms | 0 | objects | Permissions | 0 | objects | All | None | ICS | ICS COMPARE 3.3.8
+[16:04:08] - Y: the type filter popover elements by id: TypeFilterRow, SelectAllTypes, ClearTypes, TypeFilter
+[16:04:08] - **PASS** Y: the type filter popover carries a card per type: TypeFilterRow elements: 8
+[16:04:08] - Y: the popover has SelectAllTypes: True
+[16:04:08] - Y: the popover has ClearTypes: True
+[16:04:11] - Y: the object chosen for the pane capture is "dbo.T0005, Update (Table)"
+[16:04:14] - shot Y-6-code-changed-only.png: 1040x736 colors=200 printwindow=True
+[16:04:50] - Y: PANE-HEADER: strings in the band above the panes: dbo.T0010 | T0010 | Table | Update | 1 column | 1 change | dbo.T0020, Update (Table) | dbo.T0020 | T0020 | 1 column
+[16:04:50] - **PASS** Y: the object header above the panes carries its change sentence: matching strings: 2 -> dbo.T0010 | T0010 | Table | Update | 1 column | 1 change | dbo.T0020, Update (Table) | dbo.T0020
+[16:04:50] - Y: pane-shaped elements found under the list: 2
+[16:04:50] - Y: pane 1 sits at 479x151
+[16:04:50] - Y: the text inside pane 1: CREATE TABLE [dbo].[T0005] ( /     [Id] int NOT NULL, /     [A] nvarchar(120) NULL, /     [B] int NULL, /     [C] nvarchar(20) NULL, /     [D] datetime NULL, /     CONSTRAINT [PK_T0005] PRIMARY KEY CLUSTERED ([Id] ASC) / );
+[16:04:50] - Y: pane 1 was cropped at double size into Y-6-pane-1-zoom.png
+[16:04:50] - Y: pane 2 sits at 479x151
+[16:04:50] - Y: the text inside pane 2: CREATE TABLE [dbo].[T0005] ( /     [Id] int NOT NULL, /     [A] nvarchar(50) NULL, /     [B] int NULL, /  /  /     CONSTRAINT [PK_T0005] PRIMARY KEY CLUSTERED ([Id] ASC) / );
+[16:04:50] - Y: pane 2 was cropped at double size into Y-6-pane-2-zoom.png
+[16:04:54] - Y: with a changed object selected: ICS | ICS COMPARE 3.3.8 | CompareA | (localdb)\MSSQLLocalDB · Windows login | ? | ? | CompareB | (localdb)\MSSQLLocalDB · Windows login | ? | Source to target | Target to source | ? | Compare | … | 420 / 420 | Search by name or type | Changed | Source only | Target only | All types | ? | Compared 4005 objects · 420 changed · 3.2 s | Type | Name | Change | What changes | T0000 | Table | Update | 1 column, 1 index
+[16:05:02] - shot Y-7-code-show-all.png: 1040x736 colors=204 printwindow=True
+[16:05:02] - Y: pressed "Show changes only" for the full code
+[16:05:02] - Y: the Arabic seed this run: table "????_???????", procedure "?????_???????", source body "?? ???????", target body "?? ??????? ?????"
+[16:05:05] - Y: list rows whose name carries Arabic: 2 -> dbo.????_???????, Update (Table) | dbo.?????_???????, Update (Stored Procedure)
+[16:05:05] - **PASS** Y: his Arabic-named object is listed with its name intact: rows with Arabic: 2; expected one naming "????_???????"
+[16:05:08] - shot Y-8-arabic-search.png: 1040x736 colors=192 printwindow=True
+[16:05:08] - Y: searching for the Arabic name "????_???????" left 1 rows of 420
+[16:05:08] - **PASS** Y: the search finds an object by its Arabic name: rows: 1 of 420
+[16:05:14] - Y: searching for the Arabic procedure name left 1 rows of 420
+[16:05:17] - shot Y-9-arabic-code.png: 1040x736 colors=185 printwindow=True
+[16:05:17] - Y: the pane header carries the Arabic procedure name: True (2 elements name it)
+[16:05:17] - **PASS** Y: the Arabic procedure is the object selected in the panes: elements naming it: 2; first texts: ICS | ICS COMPARE 3.3.8 | CompareA | (localdb)\MSSQLLocalDB · Windows login | ? | ? | CompareB | (localdb)\MSSQLLocalDB · Windows login | ? | Source to target | Target to source | ?
+[16:05:17] - Y: with the Arabic procedure selected, the window carries 53 text runs
+[16:05:17] - Y: the source Arabic body "?? ???????" is on the window: True; the target body "?? ??????? ?????": True
+[16:05:17] - Y: the Arabic read back from the window: ?????_??????? | dbo.?????_??????? | ?????_??????? | ?????_??????? | CREATE   PROCEDURE dbo.[?????_???????] AS BEGIN SET NOCOUNT ON; DECLARE @m nvarchar(100) = N'?? ???????'; SELECT Id, [?????], @m AS note FROM dbo.[????_???????]; END
+ | CREATE   PROCEDURE dbo.[?????_???????] AS BEGIN SET NOCOUNT ON; DECLARE @m nvarchar(100) = N'?? ???????'; SELECT Id, [?????], @m AS note FROM dbo.[????_???????]; END
+ | CREATE   PROCEDURE dbo.[?????_???????] AS BEGIN SET NOCOUNT ON; DECLARE @m nvarchar(100) = N'?? ??????? ?????'; SELECT Id, [?????], @m AS note FROM dbo.[????_???????]; END
+ | CREATE   PROCEDURE dbo.[?????_???????] AS BEGIN SET NOCOUNT ON; DECLARE @m nvarchar(100) = N'?? ??????? ?????'; SELECT Id, [?????], @m AS note FROM dbo.[????_???????]; END
+
+[16:05:17] - **PASS** Y: his Arabic body text renders intact in the code panes, both sides: source found: True; target found: True
+[16:05:17] - **PASS** Y: the Arabic text is not turned into question marks or replacement boxes: question marks: False; replacement characters: False
+[16:05:18] - Y: the sweep read 108 strings on the window (names, automation ids, help texts)
+[16:05:18] - Y: Arabic anywhere in the sweep that is not the seeded data: 0 -> 
+[16:05:18] - **PASS** Y: no Arabic chrome anywhere on the window, accessible names included: hits: 0 -> 
+[16:05:18] - Y: elements named with the Arabic word for Arabic: 0
+[16:05:18] - **PASS** Y: the language toggle is gone: found 0 elements named that way
+[16:05:18] - Y: the window says "Compare" exactly 3 times
+[16:05:18] - Y: the window says "Source database" exactly 1 times
+[16:05:18] - Y: the window says "Target database" exactly 1 times
+[16:05:18] - Y: the window says "Definitions" exactly 2 times
+[16:05:18] - Y: the window says "Script" exactly 2 times
+[16:05:18] - Y: the window says "Ready" exactly 1 times
+[16:05:18] - Y: the window says "Save script" exactly 1 times
+[16:05:18] - Y: no more button found by its name on the window
+[16:05:21] ## The app own logs
+[16:05:21] ### log startup.log (437 bytes)
+[16:05:21] ```
+[16:05:21] splash shown at 223 ms from process start (400 ms from the process being created)
+main window shown at 545 ms from process start (718 ms from the process being created)
+read databases: source server='(localdb)\MSSQLLocalDB' database='' login='Windows login'
+read databases: source returned 6 name(s)
+read databases: target server='(localdb)\MSSQLLocalDB' database='' login='Windows login'
+read databases: target returned 6 name(s)
+
+[16:05:21] ```
+[16:05:21] RESULT: 80 checks, 14 failed
