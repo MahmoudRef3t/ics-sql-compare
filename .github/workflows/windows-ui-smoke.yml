@@ -2072,3 +2072,5 @@ jobs:
           if ($LASTEXITCODE -ne 0) { Write-Host 'nothing new to commit' }
           git pull --rebase origin ci/windows-ui-smoke
           git push origin HEAD:ci/windows-ui-smoke
+
+# rerun marker 2
