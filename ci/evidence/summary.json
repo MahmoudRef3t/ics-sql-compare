@@ -47,7 +47,7 @@
     {
         "check":  "V source: the pill shows the chosen database",
         "result":  "PASS",
-        "detail":  "window texts: ICS | ICS COMPARE 3.1.1 | CompareA | (localdb)\\MSSQLLocalDB · Windows login | ? | ? | (pick a database) | no server yet · Windows login | ? | ?????? ? ??????? | ??????? ? ?????? | ?"
+        "detail":  "window texts: ICS | ICS COMPARE 3.1.2 | CompareA | (localdb)\\MSSQLLocalDB · Windows login | ? | ? | (pick a database) | no server yet · Windows login | ? | ?????? ? ??????? | ??????? ? ?????? | ?"
     },
     {
         "check":  "V target: pill is present",
@@ -97,7 +97,7 @@
     {
         "check":  "V target: the pill shows the chosen database",
         "result":  "PASS",
-        "detail":  "window texts: ICS | ICS COMPARE 3.1.1 | CompareA | (localdb)\\MSSQLLocalDB · Windows login | ? | ? | CompareB | (localdb)\\MSSQLLocalDB · Windows login | ? | ?????? ? ??????? | ??????? ? ?????? | ?"
+        "detail":  "window texts: ICS | ICS COMPARE 3.1.2 | CompareA | (localdb)\\MSSQLLocalDB · Windows login | ? | ? | CompareB | (localdb)\\MSSQLLocalDB · Windows login | ? | ?????? ? ??????? | ??????? ? ?????? | ?"
     },
     {
         "check":  "V: the pills name the two picked databases",
@@ -167,7 +167,7 @@
     {
         "check":  "V same source: the pill shows the chosen database",
         "result":  "PASS",
-        "detail":  "window texts: ICS | ICS COMPARE 3.1.1 | CompareA | (localdb)\\MSSQLLocalDB · Windows login | ? | ? | CompareB | (localdb)\\MSSQLLocalDB · Windows login | ? | ?????? ? ??????? | ??????? ? ?????? | ?"
+        "detail":  "window texts: ICS | ICS COMPARE 3.1.2 | CompareA | (localdb)\\MSSQLLocalDB · Windows login | ? | ? | CompareB | (localdb)\\MSSQLLocalDB · Windows login | ? | ?????? ? ??????? | ??????? ? ?????? | ?"
     },
     {
         "check":  "V same target: pill is present",
@@ -217,7 +217,7 @@
     {
         "check":  "V same target: the pill shows the chosen database",
         "result":  "PASS",
-        "detail":  "window texts: ICS | ICS COMPARE 3.1.1 | CompareA | (localdb)\\MSSQLLocalDB · Windows login | ? | ? | CompareA | (localdb)\\MSSQLLocalDB · Windows login | ? | ?????? ? ??????? | ??????? ? ?????? | ?"
+        "detail":  "window texts: ICS | ICS COMPARE 3.1.2 | CompareA | (localdb)\\MSSQLLocalDB · Windows login | ? | ? | CompareA | (localdb)\\MSSQLLocalDB · Windows login | ? | ?????? ? ??????? | ??????? ? ?????? | ?"
     },
     {
         "check":  "V: both sides really show the same database",
@@ -228,5 +228,35 @@
         "check":  "V: both copy controls are disabled when the two sides are the same database",
         "result":  "PASS",
         "detail":  "enabled states: False, False"
+    },
+    {
+        "check":  "W: the source pill is present",
+        "result":  "PASS",
+        "detail":  ""
+    },
+    {
+        "check":  "W: the source popover opens",
+        "result":  "PASS",
+        "detail":  ""
+    },
+    {
+        "check":  "W: the popover has a password field",
+        "result":  "PASS",
+        "detail":  "field index 2"
+    },
+    {
+        "check":  "W: the password is not written in clear in databases.ini",
+        "result":  "PASS",
+        "detail":  "file length 1005; password present in clear: False"
+    },
+    {
+        "check":  "W: the settings file records the source connection",
+        "result":  "PASS",
+        "detail":  "source line present: True"
+    },
+    {
+        "check":  "W: the comparison still connects on the restored profile",
+        "result":  "PASS",
+        "detail":  "rows: 5; status: "
     }
 ]

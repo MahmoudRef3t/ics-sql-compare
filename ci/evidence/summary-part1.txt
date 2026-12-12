@@ -7,7 +7,7 @@ PASS | V source: database list shows no exception | exception text:
 PASS | V source: database list shows CompareA | names: CompareA, CompareB, master, model, msdb, tempdb
 PASS | V source: a database row can be clicked | 
 PASS | V source: the clicked row is selected | selected: CompareA
-PASS | V source: the pill shows the chosen database | window texts: ICS | ICS COMPARE 3.1.1 | CompareA | (localdb)\MSSQLLocalDB · Windows login | ? | ? | (pick a database) | no server yet · Windows login | ? | ?????? ? ??????? | ??????? ? ?????? | ?
+PASS | V source: the pill shows the chosen database | window texts: ICS | ICS COMPARE 3.1.2 | CompareA | (localdb)\MSSQLLocalDB · Windows login | ? | ? | (pick a database) | no server yet · Windows login | ? | ?????? ? ??????? | ??????? ? ?????? | ?
 PASS | V target: pill is present | 
 PASS | V target: popover opens | 
 PASS | V target: popover has a close button | id="CloseTargetPopover" name="Close"
@@ -17,7 +17,7 @@ PASS | V target: database list shows no exception | exception text:
 PASS | V target: database list shows CompareB | names: CompareA, CompareB, master, model, msdb, tempdb
 PASS | V target: a database row can be clicked | 
 PASS | V target: the clicked row is selected | selected: CompareB
-PASS | V target: the pill shows the chosen database | window texts: ICS | ICS COMPARE 3.1.1 | CompareA | (localdb)\MSSQLLocalDB · Windows login | ? | ? | CompareB | (localdb)\MSSQLLocalDB · Windows login | ? | ?????? ? ??????? | ??????? ? ?????? | ?
+PASS | V target: the pill shows the chosen database | window texts: ICS | ICS COMPARE 3.1.2 | CompareA | (localdb)\MSSQLLocalDB · Windows login | ? | ? | CompareB | (localdb)\MSSQLLocalDB · Windows login | ? | ?????? ? ??????? | ??????? ? ?????? | ?
 PASS | V: the pills name the two picked databases | source "CompareA (localdb)\MSSQLLocalDB · Windows login ? ?", target "CompareB (localdb)\MSSQLLocalDB · Windows login ?"
 PASS | V: there are two copy controls | found 2
 PASS | V: both copy controls are enabled when the two sides differ | enabled states: True, True
@@ -31,5 +31,5 @@ PASS | V same source: database list shows no exception | exception text:
 PASS | V same source: database list shows CompareA | names: CompareA, CompareB, master, model, msdb, tempdb
 PASS | V same source: a database row can be clicked | 
 PASS | V same source: the clicked row is selected | selected: CompareA
-PASS | V same source: the pill shows the chosen database | window texts: ICS | ICS COMPARE 3.1.1 | CompareA | (localdb)\MSSQLLocalDB · Windows login | ? | ? | CompareB | (localdb)\MSSQLLocalDB · Windows login | ? | ?????? ? ??????? | ??????? ? ?????? | ?
+PASS | V same source: the pill shows the chosen database | window texts: ICS | ICS COMPARE 3.1.2 | CompareA | (localdb)\MSSQLLocalDB · Windows login | ? | ? | CompareB | (localdb)\MSSQLLocalDB · Windows login | ? | ?????? ? ??????? | ??????? ? ?????? | ?
 PASS | V same target: pill is present | 

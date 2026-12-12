@@ -6,6 +6,12 @@ PASS | V same target: database list shows no exception | exception text:
 PASS | V same target: database list shows CompareA | names: CompareA, CompareB, master, model, msdb, tempdb
 PASS | V same target: a database row can be clicked | 
 PASS | V same target: the clicked row is selected | selected: CompareA
-PASS | V same target: the pill shows the chosen database | window texts: ICS | ICS COMPARE 3.1.1 | CompareA | (localdb)\MSSQLLocalDB · Windows login | ? | ? | CompareA | (localdb)\MSSQLLocalDB · Windows login | ? | ?????? ? ??????? | ??????? ? ?????? | ?
+PASS | V same target: the pill shows the chosen database | window texts: ICS | ICS COMPARE 3.1.2 | CompareA | (localdb)\MSSQLLocalDB · Windows login | ? | ? | CompareA | (localdb)\MSSQLLocalDB · Windows login | ? | ?????? ? ??????? | ??????? ? ?????? | ?
 PASS | V: both sides really show the same database | source "CompareA (localdb)\MSSQLLocalDB · Windows login ? ?", target "CompareA (localdb)\MSSQLLocalDB · Windows login ?"
 PASS | V: both copy controls are disabled when the two sides are the same database | enabled states: False, False
+PASS | W: the source pill is present | 
+PASS | W: the source popover opens | 
+PASS | W: the popover has a password field | field index 2
+PASS | W: the password is not written in clear in databases.ini | file length 1005; password present in clear: False
+PASS | W: the settings file records the source connection | source line present: True
+PASS | W: the comparison still connects on the restored profile | rows: 5; status: 
