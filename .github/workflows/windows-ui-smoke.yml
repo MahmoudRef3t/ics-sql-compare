@@ -1,4 +1,4 @@
-# run marker: 3.1.2 Databases, V plus the saved-password profile row
+# run marker: 3.1.2 Databases, V plus W2 the DPAPI password profile
 # Full UI matrix for an ICS SQL COMPARE build on a real Windows runner.
 # The build under test is the zip committed next to this workflow (ci/3.0.2), sha256 checked first.
 name: windows-ui-matrix
@@ -2922,7 +2922,7 @@ jobs:
               Start-Sleep -Seconds 3
           }
 
-          # ---------------- PHASE W: a saved connection profile that carries a password ----------------
+          # ---------------- PHASE W: the saved profile, the password, and the DPAPI store ----------------
           Sum '## Phase W: the saved profile carries the password'
           Ensure-Instance
           $pwW = 'SmokePass2026x'
@@ -2932,81 +2932,107 @@ jobs:
               Check 'W: the app starts for the profile test' $false 'no window'
           } else {
               Start-Sleep -Seconds 3
+              Connect-Side 'SourcePill' 'SourceDatabasePicker' $env:UISMOKE_DB_A 'W source'
+              Connect-Side 'TargetPill' 'TargetDatabasePicker' $env:UISMOKE_DB_B 'W target'
+              $cmpW0 = Find-Id $main 'Compare'; if (-not $cmpW0) { $cmpW0 = Find-Name $main 'Compare' }
+              if ($cmpW0) { Invoke-El $cmpW0 | Out-Null; [void](Wait-Compare 120); Start-Sleep -Seconds 2 }
+              $rowsW0 = Find-Type $main ([System.Windows.Automation.ControlType]::ListItem)
+              $nW0 = 0; if ($rowsW0) { $nW0 = $rowsW0.Count }
+              $textsW0 = @(Text-Names $main ([System.Windows.Automation.ControlType]::Text))
+              $staleW = @($textsW0 | Where-Object { $_ -match '(?i)nothing to compare|Both sides point' }) -join ' | '
+              $statusW0 = (@($textsW0 | Where-Object { $_ -match 'Compared|failed|Could not|error 40' -or ($arCompared -ne '' -and $_.StartsWith($arCompared)) }) -join ' | ')
+              Sum ('- W: the Windows-auth pair compared: rows=' + $nW0 + '; status="' + $statusW0 + '"; nothing-to-compare notice="' + $staleW + '"')
+              Check 'W: a Windows-auth pair compares on its own' (($nW0 -gt 0) -and ($staleW -eq '')) ('rows: ' + $nW0 + '; status: ' + $statusW0 + '; notice: ' + $staleW)
+              Shot $main 'W-2-restored-connected.png' $false
+              # now put an SQL login and a password on the source profile
               $pillW = Find-Id $main 'SourcePill'
-              Check 'W: the source pill is present' ($null -ne $pillW) ''
+              $popW = [IntPtr]::Zero
               if ($pillW) {
                   $beforeW = Visible-Windows
                   Invoke-El $pillW | Out-Null
-                  $popW = [IntPtr]::Zero
                   $deadW = (Get-Date).AddSeconds(15)
                   while ((Get-Date) -lt $deadW) { $popW = New-Window $beforeW; if ($popW -ne [IntPtr]::Zero) { break }; Start-Sleep -Milliseconds 300 }
-                  Check 'W: the source popover opens' ($popW -ne [IntPtr]::Zero) ''
-                  if ($popW -ne [IntPtr]::Zero) {
-                      Start-Sleep -Milliseconds 1200
-                      Dump $popW 'the source popover'
-                      $editsW = Find-Type $popW ([System.Windows.Automation.ControlType]::Edit)
-                      $dumpW = @(); $idx = 0
-                      if ($editsW) { foreach ($e in $editsW) { try { $dumpW += ('[' + $idx + '] id="' + $e.Current.AutomationId + '" name="' + $e.Current.Name + '"') } catch { }; $idx++ } }
-                      Sum ('- W: edit fields in the source popover: ' + ($dumpW -join ' | '))
-                      $pwEdit = $null; $pwIdx = -1; $k = 0
-                      if ($editsW) { foreach ($e in $editsW) { try { if (($e.Current.AutomationId + ' ' + $e.Current.Name) -match '(?i)pass') { $pwEdit = $e; $pwIdx = $k; break } } catch { }; $k++ } }
-                      if (-not $pwEdit -and $editsW -and $editsW.Count -ge 3) { $pwEdit = $editsW[$editsW.Count - 1]; $pwIdx = $editsW.Count - 1 }
-                      Check 'W: the popover has a password field' ($null -ne $pwEdit) ('field index ' + $pwIdx)
-                      if ($pwEdit) {
-                          if ($editsW -and $editsW.Count -gt 0) { try { $editsW[0].GetCurrentPattern([System.Windows.Automation.ValuePattern]::Pattern).SetValue($env:UISMOKE_SERVER); Start-Sleep -Milliseconds 500 } catch { } }
-                          try { $pwEdit.GetCurrentPattern([System.Windows.Automation.ValuePattern]::Pattern).SetValue($pwW); Start-Sleep -Milliseconds 500 } catch { }
-                          $applied = $false
-                          foreach ($nm in @('Apply', 'OK', 'Connect', 'Use this connection', 'Done')) {
-                              $ab = Find-Name $popW $nm
-                              if ($ab) { Invoke-El $ab | Out-Null; $applied = $true; break }
-                          }
-                          if (-not $applied) {
-                              $ab2 = $null
-                              $bsW = Find-Type $popW ([System.Windows.Automation.ControlType]::Button)
-                              if ($bsW) { foreach ($b in $bsW) { try { if ($b.Current.Name -match '(?i)apply|ok|connect|done|use') { $ab2 = $b; break } } catch { } } }
-                              if ($ab2) { Invoke-El $ab2 | Out-Null; $applied = $true }
-                          }
-                          Sum ('- W: applied the connection: ' + $applied)
-                          Start-Sleep -Seconds 2
+              }
+              Check 'W: the source popover opens for the password' ($popW -ne [IntPtr]::Zero) ''
+              $switched = $false
+              if ($popW -ne [IntPtr]::Zero) {
+                  Start-Sleep -Milliseconds 1200
+                  Dump $popW 'the source popover, Windows auth'
+                  $allW = All-Of $popW
+                  $authEl = $null
+                  if ($allW) {
+                      foreach ($e in $allW) {
+                          try {
+                              $c = $e.Current
+                              if ($c.ControlType.ProgrammaticName -match 'CheckBox|RadioButton|Button' -and ($c.Name -match '(?i)sql|login|auth|integrated|windows')) { $authEl = $e; break }
+                          } catch { }
                       }
                   }
-                  if ($popW -ne [IntPtr]::Zero) { try { [W]::PostMessage($popW, 0x0010, [IntPtr]::Zero, [IntPtr]::Zero) } catch { }; Start-Sleep -Milliseconds 800 }
+                  Sum ('- W: the authentication control found: ' + $(if ($authEl) { 'id="' + $authEl.Current.AutomationId + '" name="' + $authEl.Current.Name + '" type=' + $authEl.Current.ControlType.ProgrammaticName } else { 'none' }))
+                  if ($authEl) { $switched = Invoke-El $authEl; Start-Sleep -Seconds 1 }
+                  Dump $popW 'the source popover, after the auth switch'
+                  $editsW = Find-Type $popW ([System.Windows.Automation.ControlType]::Edit)
+                  $dumpW = @(); $k = 0
+                  if ($editsW) { foreach ($e in $editsW) { try { $dumpW += ('[' + $k + '] id="' + $e.Current.AutomationId + '"') } catch { }; $k++ } }
+                  Sum ('- W: edit fields after the switch: ' + ($dumpW -join ' | '))
+                  $userEdit = $null; $pwEdit = $null
+                  if ($editsW) {
+                      foreach ($e in $editsW) { try { if ($e.Current.AutomationId -match '(?i)user|login') { $userEdit = $e } } catch { } }
+                      foreach ($e in $editsW) { try { if ($e.Current.AutomationId -match '(?i)pass') { $pwEdit = $e } } catch { } }
+                  }
+                  if ($userEdit) { try { $userEdit.GetCurrentPattern([System.Windows.Automation.ValuePattern]::Pattern).SetValue('sa'); Start-Sleep -Milliseconds 400 } catch { } }
+                  Check 'W: a user name field is available for the SQL login' ($null -ne $userEdit) $(if ($userEdit) { 'id="' + $userEdit.Current.AutomationId + '"' } else { 'no edit whose id mentions user or login' })
+                  Check 'W: the popover has a password field' ($null -ne $pwEdit) $(if ($pwEdit) { 'id="' + $pwEdit.Current.AutomationId + '"' } else { 'no edit whose id mentions pass' })
+                  if ($pwEdit) { try { $pwEdit.GetCurrentPattern([System.Windows.Automation.ValuePattern]::Pattern).SetValue($pwW); Start-Sleep -Milliseconds 400 } catch { } }
+                  $applied = $false
+                  foreach ($nm in @('Apply', 'OK', 'Connect', 'Done')) { $ab = Find-Name $popW $nm; if ($ab) { Invoke-El $ab | Out-Null; $applied = $true; break } }
+                  Sum ('- W: applied the SQL profile: ' + $applied + ' (auth switched: ' + $switched + ')')
+                  try { [W]::PostMessage($popW, 0x0010, [IntPtr]::Zero, [IntPtr]::Zero) } catch { }
+                  Start-Sleep -Milliseconds 900
               }
-              Shot $main 'W-1-profile-set.png' $false
               [W]::Close($main)
               Start-Sleep -Seconds 4
               $iniW = ''
               if (Test-Path -LiteralPath $settingsFile) { $iniW = (Get-Content -LiteralPath $settingsFile -Raw) }
+              $profW = @($iniW -split "`n" | Where-Object { $_ -match '^sourceprofile=' }) -join ''
+              Sum ('- W: the saved source profile: ' + $profW)
               $hasClear = $iniW.Contains($pwW)
-              $pwLines = @()
-              foreach ($ln in ($iniW -split "`n")) { if ($ln -match '(?i)pass|login|source|target') { $pwLines += $ln.Trim() } }
-              Sum ('- W: the settings file after the close: ' + (($pwLines | Select-Object -First 10) -join ' | '))
-              Sum ('- W: the settings file holds the password in clear: ' + $hasClear)
               Check 'W: the password is not written in clear in databases.ini' (-not $hasClear) ('file length ' + $iniW.Length + '; password present in clear: ' + $hasClear)
-              Check 'W: the settings file records the source connection' (($iniW -match 'source=') -and ($iniW -match 'Catalog=')) ('source line present: ' + ($iniW -match 'source='))
+              $prot = $null
+              try { $m = [regex]::Match($profW, '"ProtectedPassword":"([^"]*)"'); if ($m.Success) { $prot = $m.Groups[1].Value } } catch { }
+              Sum ('- W: ProtectedPassword in the profile: "' + [string]$prot + '"')
+              Check 'W: the profile stores a protected password' (($null -ne $prot) -and ($prot -ne '') -and ($prot -ne 'null') -and (-not $prot.Contains($pwW))) ('ProtectedPassword: "' + [string]$prot + '"')
+              Check 'W: the saved profile records the SQL login' ($profW -match '"IntegratedSecurity":false') ('profile: ' + $profW)
               $main = Start-App
               if ($main -eq [IntPtr]::Zero) {
                   Check 'W: the app starts again on the saved profile' $false 'no window'
               } else {
                   Start-Sleep -Seconds 3
                   $pillW2 = Find-Id $main 'SourcePill'
-                  $srcName = ''
-                  if ($pillW2) { try { $srcName = $pillW2.Current.Name } catch { } }
+                  $srcName = ''; if ($pillW2) { try { $srcName = $pillW2.Current.Name } catch { } }
                   Sum ('- W: on the next launch the source pill reads "' + $srcName + '"')
-                  $cmpW = Find-Id $main 'Compare'; if (-not $cmpW) { $cmpW = Find-Name $main 'Compare' }
-                  if ($cmpW) {
-                      Invoke-El $cmpW | Out-Null
-                      [void](Wait-Compare 120)
-                      Start-Sleep -Seconds 2
+                  Check 'W: the saved profile comes back on the next launch' ($srcName -notmatch '(?i)^\s*Source database\s*$') ('source pill: "' + $srcName + '"')
+                  $popW2 = [IntPtr]::Zero
+                  if ($pillW2) {
+                      $beforeW2 = Visible-Windows
+                      Invoke-El $pillW2 | Out-Null
+                      $deadW2 = (Get-Date).AddSeconds(15)
+                      while ((Get-Date) -lt $deadW2) { $popW2 = New-Window $beforeW2; if ($popW2 -ne [IntPtr]::Zero) { break }; Start-Sleep -Milliseconds 300 }
                   }
-                  $rowsW = Find-Type $main ([System.Windows.Automation.ControlType]::ListItem)
-                  $nW = 0; if ($rowsW) { $nW = $rowsW.Count }
-                  $textsW = @(Text-Names $main ([System.Windows.Automation.ControlType]::Text))
-                  $arCmp = $arCompared
-                  $statusW = (@($textsW | Where-Object { $_ -match 'Compared|failed|Could not|error 40' -or ($arCmp -ne '' -and $_.StartsWith($arCmp)) }) -join ' | ')
-                  Sum ('- W: after Compare on the restored profile: ' + $nW + ' rows; the window says: ' + $statusW)
-                  Check 'W: the comparison still connects on the restored profile' (($nW -gt 0) -or ($statusW -match 'Compared') -or ($arCmp -ne '' -and $statusW.Contains($arCmp))) ('rows: ' + $nW + '; status: ' + $statusW)
-                  Shot $main 'W-2-restored-profile.png' $false
+                  $pwBack = ''
+                  if ($popW2 -ne [IntPtr]::Zero) {
+                      Start-Sleep -Milliseconds 1200
+                      Dump $popW2 'the source popover after the restart'
+                      $editsW2 = Find-Type $popW2 ([System.Windows.Automation.ControlType]::Edit)
+                      $pwEdit2 = $null
+                      if ($editsW2) { foreach ($e in $editsW2) { try { if ($e.Current.AutomationId -match '(?i)pass') { $pwEdit2 = $e } } catch { } } }
+                      if ($pwEdit2) { try { $pwBack = $pwEdit2.GetCurrentPattern([System.Windows.Automation.ValuePattern]::Pattern).Current.Value } catch { } }
+                      Sum ('- W: the password field after the restart holds ' + $pwBack.Length + ' characters')
+                      Shot $main 'W-3-password-back.png' $false
+                      try { [W]::PostMessage($popW2, 0x0010, [IntPtr]::Zero, [IntPtr]::Zero) } catch { }
+                      Start-Sleep -Milliseconds 800
+                  }
+                  Check 'W: the password field comes back non-empty after the restart' ($pwBack.Length -gt 0) ('characters in the field: ' + $pwBack.Length)
                   [W]::Close($main)
                   Start-Sleep -Seconds 3
               }
