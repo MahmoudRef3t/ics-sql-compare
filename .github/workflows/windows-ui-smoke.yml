@@ -1,4 +1,4 @@
-# run marker: 3.0.34 final, maximised, stopped instance, language, pane headings
+# run marker: 3.0.36 delivery build, copy controls and pair saved on close
 # Full UI matrix for an ICS SQL COMPARE build on a real Windows runner.
 # The build under test is the zip committed next to this workflow (ci/3.0.2), sha256 checked first.
 name: windows-ui-matrix
@@ -32,8 +32,8 @@ jobs:
         run: |
           Add-Type -AssemblyName System.IO.Compression | Out-Null
           New-Item -ItemType Directory -Force -Path app, assets | Out-Null
-          $ver = '3.0.34'
-          $expected = '82D141F8E1243735175FFC179EC67AF837FC73483ADD0AA043A659110D5DB807'
+          $ver = '3.0.36'
+          $expected = 'AD98BAFEC69F69F3021D14347FCF712DE2D6606F521B634DD45BEFE3C5A91CB0'
           $exePath = 'app/IcsCompare.exe'
           $chunks = @(Get-ChildItem -Path . -Filter 'chunk-*.b64' -File | Sort-Object Name)
           if ($chunks.Count -gt 0) {
@@ -94,7 +94,7 @@ jobs:
       - name: Publish the build to the branch so it has a download link
         shell: powershell
         run: |
-          $target = 'ics-compare-3.0.34-single-c4766a87.exe'
+          $target = 'ics-compare-3.0.36-single-800db2bd.exe'
           if (Test-Path $target) { Write-Host ('the build is already on the branch: ' + $target); exit 0 }
           Copy-Item 'app/IcsCompare.exe' $target -Force
           git config user.name 'github-actions[bot]'
@@ -162,7 +162,7 @@ jobs:
           UISMOKE_SERVER: '(localdb)\MSSQLLocalDB'
           UISMOKE_DB_A: 'CompareA'
           UISMOKE_DB_B: 'CompareB'
-          PRODUCT_VERSION: '3.0.34'
+          PRODUCT_VERSION: '3.0.36'
         run: |
           # Full UI matrix for an ICS SQL COMPARE build on a real Windows runner.
           # Phase A: set both sides the way a person would (popovers + database picker), then Compare.
@@ -2738,6 +2738,101 @@ jobs:
               Start-Sleep -Seconds 2
           }
           Sum '- U: the idle-stop poll was skipped on this run at main request; the deliberately stopped case above is the same code path'
+
+          # ---------------- PHASE V: the two copy controls, and the pair kept when the window closes ----------------
+          Sum '## Phase V: the two copy controls, and the pair kept when the window closes'
+          Ensure-Instance
+          function V-Settings([string]$srcDb, [string]$tgtDb) {
+              $lines = @(
+              '# ICS COMPARE settings',
+              'theme=light',
+              ('source=Data Source=' + $env:UISMOKE_SERVER + ';Initial Catalog=' + $srcDb + ';Integrated Security=True'),
+              ('target=Data Source=' + $env:UISMOKE_SERVER + ';Initial Catalog=' + $tgtDb + ';Integrated Security=True'),
+              'windowwidth=1000', 'windowheight=696', 'windowmaximized=false', 'takebackup=true', 'rememberpasswords=true'
+              )
+              New-Item -ItemType Directory -Force -Path $settingsDir | Out-Null
+              Set-Content -LiteralPath $settingsFile -Value $lines -Encoding ASCII
+          }
+          function V-CopyButtons([IntPtr]$h) {
+              $out = @()
+              $bs = Find-Type $h ([System.Windows.Automation.ControlType]::Button)
+              if ($bs) { foreach ($b in $bs) { try { $c = $b.Current; $n = $c.Name; $id = $c.AutomationId; if ($n -match '(?i)copy|نسخ' -or $id -match '(?i)copy') { $r = $c.BoundingRectangle; $out += [pscustomobject]@{ el = $b; id = $id; name = $n; left = [int]$r.Left; enabled = $c.IsEnabled } } } catch { } } }
+              return @($out | Sort-Object left)
+          }
+          function V-Pills([IntPtr]$h) {
+              $s = ''; $t = ''
+              $ps = Find-Id $h 'SourcePill'; if ($ps) { try { $s = $ps.Current.Name } catch { } }
+              $pt = Find-Id $h 'TargetPill'; if ($pt) { try { $t = $pt.Current.Name } catch { } }
+              return [pscustomobject]@{ source = $s; target = $t }
+          }
+
+          # V1: both sides the same, so both copy controls should be disabled
+          V-Settings $env:UISMOKE_DB_A $env:UISMOKE_DB_A
+          $main = Start-App
+          if ($main -ne [IntPtr]::Zero) {
+              Start-Sleep -Seconds 3
+              $cv1 = V-CopyButtons $main
+              $dumpV1 = @(); foreach ($c in $cv1) { $dumpV1 += ('id="' + $c.id + '" name="' + $c.name + '" enabled=' + $c.enabled) }
+              Sum ('- V: copy controls with both sides the same: ' + $cv1.Count + ' -> ' + ($dumpV1 -join ' | '))
+              $allBtnsV = Find-Type $main ([System.Windows.Automation.ControlType]::Button)
+              $namesV = @(); if ($allBtnsV) { foreach ($b in $allBtnsV) { try { $namesV += ($b.Current.AutomationId + '="' + $b.Current.Name + '"') } catch { } } }
+              Sum ('- V: every button on the window: ' + ($namesV -join ' | '))
+              Check 'V: there are two copy controls' ($cv1.Count -eq 2) ('found ' + $cv1.Count)
+              $allDisabled = $true
+              foreach ($c in $cv1) { if ($c.enabled) { $allDisabled = $false } }
+              Check 'V: both copy controls are disabled when the two sides are the same database' ($cv1.Count -eq 2 -and $allDisabled) ('enabled states: ' + (($cv1 | ForEach-Object { [string]$_.enabled }) -join ', '))
+              Shot $main 'V-copy-disabled.png' $false
+              [W]::Close($main)
+              Start-Sleep -Seconds 3
+          } else { Check 'V: the app starts for the copy controls' $false 'no window' }
+
+          # V2: different sides, then each copy control in turn
+          V-Settings $env:UISMOKE_DB_A $env:UISMOKE_DB_B
+          $main = Start-App
+          if ($main -ne [IntPtr]::Zero) {
+              Start-Sleep -Seconds 3
+              $beforeV = V-Pills $main
+              Sum ('- V: before any copy: source pill "' + $beforeV.source + '", target pill "' + $beforeV.target + '"')
+              $cv2 = V-CopyButtons $main
+              $dumpV2 = @(); foreach ($c in $cv2) { $dumpV2 += ('id="' + $c.id + '" name="' + $c.name + '" enabled=' + $c.enabled) }
+              Sum ('- V: copy controls with different sides: ' + $cv2.Count + ' -> ' + ($dumpV2 -join ' | '))
+              Check 'V: both copy controls are enabled when the two sides differ' ($cv2.Count -eq 2 -and -not ($cv2 | Where-Object { -not $_.enabled })) ('enabled states: ' + (($cv2 | ForEach-Object { [string]$_.enabled }) -join ', '))
+              $step = 0
+              foreach ($c in $cv2) {
+                  $step++
+                  $prev = V-Pills $main
+                  try { Invoke-El $c.el | Out-Null } catch { try { $rr = $c.el.Current.BoundingRectangle; [W]::Click([int]($rr.Left + $rr.Width / 2), [int]($rr.Top + $rr.Height / 2)) } catch { } }
+                  Start-Sleep -Seconds 2
+                  $now = V-Pills $main
+                  Sum ('- V: after copy control ' + $step + ' (id="' + $c.id + '" name="' + $c.name + '"): source "' + $prev.source + '" -> "' + $now.source + '", target "' + $prev.target + '" -> "' + $now.target + '"')
+                  if ($step -eq 1) {
+                      Check 'V: a copy control changes one side and leaves the other as it was' (($now.source -ne $prev.source) -xor ($now.target -ne $prev.target)) ('source ' + $prev.source + '->' + $now.source + ', target ' + $prev.target + '->' + $now.target)
+                  }
+                  Shot $main ('V-copy-' + $step + '.png') $false
+              }
+              # V3: change the target through the picker, close the window, and look again on the next launch
+              Connect-Side 'TargetPill' 'TargetDatabasePicker' 'master' 'V target'
+              Start-Sleep -Seconds 1
+              $afterPick = V-Pills $main
+              Sum ('- V: after picking master for the target: source "' + $afterPick.source + '", target "' + $afterPick.target + '"')
+              [W]::Close($main)
+              Start-Sleep -Seconds 3
+              $iniV = ''
+              if (Test-Path -LiteralPath $settingsFile) { $iniV = (Get-Content -LiteralPath $settingsFile -Raw) }
+              $tgtLineV = (($iniV -split "`n") | Where-Object { $_ -match '^target=' }) -join ''
+              Sum ('- V: the settings file after the window closed: ' + $tgtLineV)
+              Check 'V: the target picked before the window closed is saved without pressing Compare' ($tgtLineV -match 'Catalog=master') ('saved line: ' + $tgtLineV)
+              $main = Start-App
+              if ($main -ne [IntPtr]::Zero) {
+                  Start-Sleep -Seconds 3
+                  $reloadV = V-Pills $main
+                  Sum ('- V: on the next launch the pills say source "' + $reloadV.source + '", target "' + $reloadV.target + '"')
+                  Check 'V: the next launch shows the target picked before the close' ($reloadV.target -eq 'master') ('target pill: ' + $reloadV.target)
+                  Shot $main 'V-relaunch.png' $false
+                  [W]::Close($main)
+                  Start-Sleep -Seconds 3
+              }
+          } else { Check 'V: the app starts for the copy test' $false 'no window' }
 
           # ---------------- the app's own logs, captured before the report ----------------
           Sum '## The app own logs'
