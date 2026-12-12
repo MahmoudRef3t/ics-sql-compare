@@ -1,0 +1,70 @@
+﻿POPOVER-RUN PROCESS-ID: 8956
+MAIN-WINDOW: True "ICS COMPARE - Databases"
+ELEMENTS-BEFORE: 71
+PILL: id=SourcePill name=Source database at 199,30 188x49
+- photographed P-1-popover-open.png
+ELEMENTS-AFTER-OPEN: 71
+  EL: Text | id= | name=ICS | focus=False | at 22,49
+  EL: Text | id= | name=ICS COMPARE 3.3.10 | focus=False | at 52,45
+  EL: Button | id=SourcePill | name=Source database | focus=False | at 199,30
+  EL: Text | id= | name=(pick a database) | focus=False | at 212,39
+  EL: Text | id= | name=no server yet · Windows login | focus=False | at 212,57
+  EL: Text | id= | name=▾ | focus=False | at 368,49
+  EL: Text | id= | name=→ | focus=False | at 211,44
+  EL: Button | id=TargetPill | name=Target database | focus=False | at 595,30
+  EL: Text | id= | name=(pick a database) | focus=False | at 608,39
+  EL: Text | id= | name=no server yet · Windows login | focus=False | at 608,57
+  EL: Text | id= | name=▾ | focus=False | at 764,49
+  EL: Button | id=CopySourceToTarget | name=Source to target | focus=False | at 397,30
+  EL: Text | id= | name=Source to target | focus=False | at 406,47
+  EL: Button | id=CopyTargetToSource | name=Target to source | focus=False | at 499,30
+  EL: Text | id= | name=Target to source | focus=False | at 508,47
+  EL: Button | id=SwapSides | name=Swap source and target | focus=False | at 397,30
+  EL: Text | id= | name=⇆ | focus=False | at 484,44
+  EL: Button | id=Compare | name=Compare | focus=False | at 797,30
+  EL: Text | id= | name=Compare | focus=False | at 819,46
+  EL: Button | id=ToggleTheme | name=Switch between the light and dark theme | focus=False | at 907,38
+  EL: Button | id=MoreMenu | name=Recent pairs, snapshots, about the program | focus=False | at 966,38
+  EL: Text | id= | name=… | focus=False | at 981,42
+  EL: Edit | id=ObjectSearchBox | name= | focus=False | at 29,100
+  EL: Text | id=MatchCount | name=0 / 0 | focus=False | at 282,109
+  EL: Text | id= | name=Search by name or type | focus=False | at 29,108
+  EL: Button | id=QuickChanged | name=Changed | focus=False | at 326,99
+  EL: Text | id= | name=Changed | focus=False | at 339,108
+  EL: Button | id=QuickSourceOnly | name=Source only | focus=False | at 418,99
+  EL: Text | id= | name=Source only | focus=False | at 431,108
+  EL: Button | id=QuickTargetOnly | name=Target only | focus=False | at 512,99
+  EL: Text | id= | name=Target only | focus=False | at 525,108
+  EL: Button | id=TypeFilter | name=Filter by object type | focus=False | at 608,99
+  EL: Text | id= | name=All types | focus=False | at 621,108
+  EL: Text | id= | name=▾ | focus=False | at 672,109
+  EL: Text | id= | name=Ready | focus=False | at 757,109
+  EL: Text | id= | name=Type | focus=False | at 75,148
+  EL: Text | id= | name=Name | focus=False | at 175,148
+  EL: Text | id= | name=Change | focus=False | at 655,148
+  EL: Text | id= | name=What changes | focus=False | at 725,148
+  EL: List | id=DifferenceList | name= | focus=False | at 17,168
+  EL: Text | id= | name=Nothing has been read yet | focus=False | at 427,272
+  EL: Text | id= | name=Press Compare to read both databases. Until then nothing is read and nothing is written. | focus=False | at 307,297
+  EL: RadioButton | id=DefinitionsTab | name=Definitions | focus=False | at 27,436
+  EL: Text | id= | name=Definitions | focus=False | at 37,439
+  EL: RadioButton | id=ScriptTab | name=Script | focus=False | at 108,436
+  EL: Text | id= | name=Script | focus=False | at 118,439
+  EL: Text | id= | name= ·  | focus=False | at 987,447
+  EL: Text | id= | name=SOURCE | focus=False | at 40,473
+  EL: Text | id= | name=(not set) | focus=False | at 84,473
+  EL: Button | id=ShowAllDefinition | name=Show all | focus=False | at 134,471
+  EL: Text | id= | name=Show all | focus=False | at 143,473
+  EL: Document | id=SourceDefinition | name=Source definition | focus=False | at 28,493
+  EL: ScrollBar | id=HorizontalScrollBar | name= | focus=False | at 28,634
+  EL: Text | id= | name=TARGET | focus=False | at 529,473
+  EL: Text | id= | name=(not set) | focus=False | at 571,473
+  EL: Document | id=TargetDefinition | name=Target definition | focus=False | at 517,493
+  EL: ScrollBar | id=HorizontalScrollBar | name= | focus=False | at 517,634
+  EL: Text | id=NoChangedLines | name=This object has no changed lines | focus=False | at 1008,497
+  EL: Text | id= | name=Select an object in the list to see its definition on both sides. | focus=False | at 366,548
+  EL: Button | id=RunOnTarget | name=Run on target... | focus=False | at 783,675
+  EL: Text | id= | name=Run on target... | focus=False | at 800,684
+  EL: Button | id=SaveScript | name=Save the script to a file | focus=False | at 911,675
+  EL: Text | id= | name=Save script | focus=False | at 929,684
+no server details element found after the click

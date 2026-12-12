@@ -1,0 +1,9 @@
+﻿FILEVERSION: 3.3.10.0 / product 3.3.10
+PROCESS-ID: 5676
+WINDOW-OPENED: yes
+WINDOW-TITLE: ICS COMPARE - Databases
+- photographed Z-0-window-opened.png at 1040x736, PrintWindow True, RTL flipped False
+EXCEPTION-TEXT: 0
+ARABIC-TEXTS-ON-WINDOW: 0
+WINDOW-TEXT: ICS | ICS COMPARE 3.3.10 | Source database | (pick a database) | no server yet · Windows login | ▾ | → | Target database | (pick a database) | no server yet · Windows login | ▾ | Source to target | Source to target | Target to source | Target to source | Swap source and target | ⇆ | Compare | Compare | Switch between the light and dark theme | Recent pairs, snapshots, about the program | … | 0 / 0 | Search by name or type | Changed | Changed | Source only | Source only | Target only | Target only | Filter by object type | All types | ▾ | Ready | Type | Name | Change | What changes | Nothing has been read yet | Press Compare to read both databases. Until then nothing is read and nothing is written.
+PROCESS-ALIVE: yes
