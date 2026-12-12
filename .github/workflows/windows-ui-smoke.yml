@@ -15,7 +15,7 @@ permissions:
 
 jobs:
   launch:
-    if: ${{ github.event_name == 'push' && contains(github.event.head_commit.message, 'rig-isolate-next') }}
+    if: ${{ github.event_name == 'push' && contains(github.event.head_commit.message, 'rig-isolate-next-r3') }}
     runs-on: windows-latest
     timeout-minutes: 45
     steps:
@@ -54,7 +54,7 @@ jobs:
         shell: powershell
         run: |
           $ErrorActionPreference = 'Stop'
-          $out = 'ci/evidence3314next'
+          $out = 'ci/evidence3314next-r3'
           New-Item -ItemType Directory -Force -Path $out | Out-Null
           $script:lines = @()
           @'
@@ -384,7 +384,15 @@ jobs:
                   $prior=@([W]::ForPid([uint32]$proc.Id))
                   Action $w 'SaveScript'
                   $dlg=Wait-Popup $proc $prior '(?i)save'
-                  if ($dlg -eq [IntPtr]::Zero) { Note "Save script $name`: no save dialog appeared"; return $null }
+                  if ($dlg -eq [IntPtr]::Zero) {
+                      Note "Save script $name`: no save dialog appeared; the main window's buttons follow"
+                      try {
+                          foreach ($bt in [System.Windows.Automation.AutomationElement]::FromHandle($w).FindAll([System.Windows.Automation.TreeScope]::Descendants,[System.Windows.Automation.Condition]::TrueCondition)) {
+                              try { if ($bt.Current.ControlType.ProgrammaticName -eq 'ControlType.Button') { Note ("Button: id=$($bt.Current.AutomationId) name=$($bt.Current.Name) enabled=$($bt.Current.IsEnabled)") } } catch {}
+                          }
+                      } catch { Note 'Could not list the main window buttons' }
+                      return $null
+                  }
                   Start-Sleep -Milliseconds 700
                   $path=Join-Path $PWD ($out + '/' + $name)
                   [System.Windows.Forms.SendKeys]::SendWait($path)
@@ -580,6 +588,7 @@ jobs:
                       Note ("Tickable boxes found=$($boxes.Count); not On=$($off.Count)")
                       foreach ($o in $off) { try { $o.El.Toggle(); Start-Sleep -Milliseconds 300; Note 'Ticked a box that was not On' } catch { Note 'A box that was not On could not be toggled' } }
                       if ($off.Count) { Start-Sleep -Milliseconds 600; Note ('Footer after ticking: ' + ((Names $main | Where-Object {$_ -match '(?i)objects selected'}) -join ' | ')); Shot-Win $main 'apply-02-ticked.png' }
+                      $fileBefore=Save-Script $main $p 'saved-script.sql'
                       $prior=@([W]::ForPid([uint32]$p.Id))
                       Action $main 'RunOnTarget'
                       $dlg=Wait-Popup $p $prior '(?i)Apply to target|Run on target'
@@ -594,8 +603,7 @@ jobs:
                           elseif (($dnames -join ' ') -match '(?i)CityLand|Rig3314Peer|Rig3314Source') { Note 'End-to-end: the dialog names a database other than the disposable copy, so Apply was not pressed' }
                           else {
                               Note ('Confirmed disposable destination: ' + (($dnames | Where-Object {$_ -match $ApplyDb}) -join ' | '))
-                              $fileBefore=Save-Script $main $p 'saved-script.sql'
-                              Compare-Script 'Script saved before Apply' $preview $fileBefore
+                              Compare-Script 'Script saved before the preview was opened' $preview $fileBefore
                               Action $dlg 'ApplyScript'
                               $until=(Get-Date).AddSeconds(30); $hits=0; $misses=0; $applied=@()
                               do {
@@ -661,7 +669,7 @@ jobs:
         run: |
           git config user.email 'actions@github.com'
           git config user.name 'ui-matrix'
-          git add -f ci/evidence3314next
+          git add -f ci/evidence3314next-r3
           git commit -m 'evidence: the launch of the build under test [skip ci]'
           if ($LASTEXITCODE -ne 0) { Write-Host 'nothing new to commit' }
           git pull --rebase origin ci/windows-ui-smoke
@@ -671,6 +679,6 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: launch-evidence-next
-          path: ci/evidence3314next
+          name: launch-evidence-next-r3
+          path: ci/evidence3314next-r3
           if-no-files-found: warn
