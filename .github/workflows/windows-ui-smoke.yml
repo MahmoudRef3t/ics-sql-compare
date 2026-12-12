@@ -1,4 +1,4 @@
-# run marker: databases 3.1.3 cards, six object kinds seeded (target function and index fixed)
+# run marker: databases 3.1.3 cards, Connect-Side at the top of the X phase
 # Full UI matrix for an ICS SQL COMPARE build on a real Windows runner.
 # The build under test is the zip committed next to this workflow (ci/3.0.2), sha256 checked first.
 name: windows-ui-matrix
@@ -193,6 +193,72 @@ jobs:
           UISMOKE_DB_B: 'CompareB'
           PRODUCT_VERSION: '3.1.3'
         run: |
+          function Connect-Side([string]$pillId, [string]$pickerId, [string]$db, [string]$label) {
+              $pill = Find-Id $main $pillId
+              Check ($label + ': pill is present') ($null -ne $pill) ''
+              if (-not $pill) { return }
+              $before = Visible-Windows
+              Invoke-El $pill | Out-Null
+              $pop = [IntPtr]::Zero
+              $deadline = (Get-Date).AddSeconds(15)
+              while ((Get-Date) -lt $deadline) { $pop = New-Window $before; if ($pop -ne [IntPtr]::Zero) { break }; Start-Sleep -Milliseconds 300 }
+              Check ($label + ': popover opens') ($pop -ne [IntPtr]::Zero) ''
+              if ($pop -eq [IntPtr]::Zero) { return }
+              Start-Sleep -Milliseconds 1200
+              $closeBtn = $null
+              foreach ($nm in @('Close', 'Close this popover', 'X')) { $closeBtn = Find-Name $pop $nm; if ($closeBtn) { break } }
+              Check ($label + ': popover has a close button') ($null -ne $closeBtn) ('id="' + $(if ($closeBtn) { $closeBtn.Current.AutomationId } else { '' }) + '" name="' + $(if ($closeBtn) { $closeBtn.Current.Name } else { '' }) + '"')
+              $edits = Find-Type $pop ([System.Windows.Automation.ControlType]::Edit)
+              if ($edits -and $edits.Count -gt 0) {
+                  try { $edits[0].GetCurrentPattern([System.Windows.Automation.ValuePattern]::Pattern).SetValue($env:UISMOKE_SERVER); Start-Sleep -Milliseconds 700 } catch { }
+              }
+              $picker = Find-Id $pop $pickerId
+              Check ($label + ': database picker is present') ($null -ne $picker) ''
+              if (-not $picker) { [System.Windows.Forms.SendKeys]::SendWait('{ESC}'); return }
+              $before2 = Visible-Windows
+              Invoke-El $picker | Out-Null
+              $list = [IntPtr]::Zero
+              $deadline = (Get-Date).AddSeconds(25)
+              while ((Get-Date) -lt $deadline) { $list = New-Window $before2; if ($list -ne [IntPtr]::Zero) { break }; Start-Sleep -Milliseconds 400 }
+              Check ($label + ': database list opens') ($list -ne [IntPtr]::Zero) ''
+              if ($list -eq [IntPtr]::Zero) { [System.Windows.Forms.SendKeys]::SendWait('{ESC}'); return }
+              Start-Sleep -Seconds 3
+              $err = Exception-Text $list
+              $texts = Text-Names $list ([System.Windows.Automation.ControlType]::Text)
+              Sum ('- ' + $label + ': database list text: ' + ($texts -join ' | '))
+              Check ($label + ': database list shows no exception') ([string]::IsNullOrEmpty($err)) ('exception text: ' + $err)
+              Shot $list ($label + '-database-list.png') $true
+              $items = Find-Type $list ([System.Windows.Automation.ControlType]::ListItem)
+              $names = New-Object System.Collections.ArrayList
+              if ($items) { foreach ($i in $items) { try { [void]$names.Add($i.Current.Name) } catch { } } }
+              Check ($label + ': database list shows ' + $db) ($names -contains $db) ('names: ' + ($names -join ', '))
+              $picked = $false
+              if ($items) {
+                  foreach ($i in $items) {
+                      try {
+                          if ($i.Current.Name -eq $db) {
+                              $rb = $i.Current.BoundingRectangle
+                              $mx = [int]($rb.Left + $rb.Width / 2); $my = [int]($rb.Top + $rb.Height / 2)
+                              [W]::Click($mx, $my)
+                              $picked = $true
+                              Sum ('- ' + $label + ': clicked the row "' + $db + '" at ' + $mx + ',' + $my)
+                              break
+                          }
+                      } catch { }
+                  }
+              }
+              Check ($label + ': a database row can be clicked') $picked ''
+              Start-Sleep -Milliseconds 1200
+              $sel = @()
+              if ($items) { foreach ($i in $items) { try { if ($i.GetCurrentPattern([System.Windows.Automation.SelectionItemPattern]::Pattern).Current.IsSelected) { $sel += $i.Current.Name } } catch { } } }
+              Check ($label + ': the clicked row is selected') ($sel -contains $db) ('selected: ' + ($sel -join ', '))
+              Start-Sleep -Milliseconds 500
+              $done = Find-Name $pop 'Done'
+              if ($done) { Invoke-El $done | Out-Null; Start-Sleep -Milliseconds 900 }
+              $t = Text-Names $main ([System.Windows.Automation.ControlType]::Text)
+              Check ($label + ': the pill shows the chosen database') (($t -join ' ') -match [regex]::Escape($db)) ('window texts: ' + (($t | Select-Object -First 12) -join ' | '))
+          }
+
           # Full UI matrix for an ICS SQL COMPARE build on a real Windows runner.
           # Phase A: set both sides the way a person would (popovers + database picker), then Compare.
           # Phase B: preset the connections, then run the deep matrix: header geometry at three sizes,
