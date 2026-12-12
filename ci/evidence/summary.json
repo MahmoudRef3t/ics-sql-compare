@@ -16,8 +16,8 @@
     },
     {
         "check":  "S: both form files were picked",
-        "result":  "PASS",
-        "detail":  "picked 2 of 2"
+        "result":  "FAIL",
+        "detail":  "picked 0 of 2"
     },
     {
         "check":  "S: Compare is present",
