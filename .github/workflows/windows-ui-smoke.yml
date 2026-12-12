@@ -2061,10 +2061,12 @@ jobs:
         if: always()
         shell: powershell
         run: |
+          $logsrc = Join-Path $env:GITHUB_WORKSPACE 'windowtests.log'
+          Write-Host ('log source: ' + $logsrc + ' exists=' + (Test-Path $logsrc))
           Set-Location rig
           $dst = 'ci/evidence339'
           New-Item -ItemType Directory -Force -Path $dst | Out-Null
-          if (Test-Path 'windowtests.log') { Copy-Item 'windowtests.log' (Join-Path $dst 'windowtests.log') -Force } else { Write-Host 'NO-LOG-FILE' }
+          if (Test-Path $logsrc) { Copy-Item $logsrc (Join-Path $dst 'windowtests.log') -Force } else { Write-Host 'NO-LOG-FILE' }
           git config user.email 'actions@github.com'
           git config user.name 'ui-matrix'
           git add -f $dst
