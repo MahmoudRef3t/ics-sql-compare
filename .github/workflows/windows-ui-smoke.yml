@@ -15,7 +15,7 @@ permissions:
 
 jobs:
   launch:
-    if: ${{ github.event_name == 'push' && contains(github.event.head_commit.message, 'rig-split-delta-579d') }}
+    if: ${{ github.event_name == 'push' && contains(github.event.head_commit.message, 'rig-isolate-1b3d394a') }}
     runs-on: windows-latest
     timeout-minutes: 45
     steps:
@@ -27,7 +27,7 @@ jobs:
         run: |
           Add-Type -AssemblyName System.IO.Compression | Out-Null
           New-Item -ItemType Directory -Force -Path app | Out-Null
-          $expected = '579D07998D8AA08B019F68682090A7F7DD650AF6FDF1AE4C762A8D01FD259E20'
+          $expected = 'BFC9D286C1D5C58CC022D6C14CB74C58ED428D9C0A39CFF0A0F273D6F7925933'
           $exePath = 'app/IcsCompare.exe'
           $chunks = @(Get-ChildItem -Path . -Filter 'chunk-*.b64' -File | Sort-Object Name)
           if ($chunks.Count -eq 0) { throw 'no build chunks on the branch, so there is nothing to launch' }
@@ -54,7 +54,7 @@ jobs:
         shell: powershell
         run: |
           $ErrorActionPreference = 'Stop'
-          $out = 'ci/evidence3314delta'
+          $out = 'ci/evidence3314iso1b3d'
           New-Item -ItemType Directory -Force -Path $out | Out-Null
           $script:lines = @()
           @'
@@ -84,6 +84,7 @@ jobs:
           '  [DllImport("user32.dll")] public static extern bool SetProcessDPIAware();'
           '  [DllImport("user32.dll")] public static extern bool MoveWindow(IntPtr h, int x, int y, int w, int hh, bool repaint);'
           '  [DllImport("user32.dll")] public static extern bool ShowWindow(IntPtr h, int command);'
+          '  [DllImport("user32.dll")] public static extern bool SetForegroundWindow(IntPtr h);'
           '  [DllImport("user32.dll")] public static extern IntPtr SendMessageTimeout(IntPtr h, uint m, IntPtr wp, IntPtr lp, uint flags, uint timeout, out IntPtr result);'
           '  [DllImport("user32.dll")] public static extern bool SetCursorPos(int x, int y);'
           '  [DllImport("user32.dll")] public static extern void mouse_event(uint f, uint x, uint y, uint d, IntPtr e);'
@@ -125,13 +126,14 @@ jobs:
           $SourceDb = 'Rig3314Source'
           $PeerDb = 'Rig3314Peer'
           $ScratchDb = 'Rig3314Scratch'
+          $ApplyDb = 'Rig3314Apply'
           function Sql([string]$Db,[string]$Text) {
               $res = & sqlcmd -S $Server -d $Db -b -l 45 -t 180 -W -h -1 -s '|' -Q ('SET NOCOUNT ON; ' + $Text)
               if ($LASTEXITCODE -ne 0) { throw "sqlcmd failed on disposable database $Db ($LASTEXITCODE): $res" }
               @($res | Where-Object { $_.Trim() })
           }
           function Seed([string]$Db,[bool]$IsSource) {
-              if ($Db -notin @($SourceDb,$PeerDb,$ScratchDb)) { throw 'Not a rig database' }
+              if ($Db -notin @($SourceDb,$PeerDb,$ScratchDb,$ApplyDb)) { throw 'Not a rig database' }
               Sql master "IF DB_ID('$Db') IS NOT NULL THROW 50001, 'Existing rig database, refusing to overwrite', 1;" | Out-Null
               Sql master "CREATE DATABASE [$Db];" | Out-Null
               $width = if ($IsSource) { 80 } else { 40 }
@@ -265,6 +267,107 @@ jobs:
               Measure-Split $h "Drag $side"
               Shot-Win $h "splitter-$side.png"
           }
+              function Geometry([IntPtr]$w,[string]$tag) {
+                  Measure-Split $w $tag
+                  $el=Find-Id $w 'SourceDefinition'
+                  if ($el) { $rr=$el.Current.BoundingRectangle; Note ("$tag`: SourceDefinition x=$($rr.Left) width=$($rr.Width)") }
+                  $el=Find-Id $w 'TargetDefinition'
+                  if ($el) { $rr=$el.Current.BoundingRectangle; Note ("$tag`: TargetDefinition x=$($rr.Left) width=$($rr.Width)") }
+              }
+              function Probe([IntPtr]$w,[int]$dx,[string]$label) {
+                  $el=Split-Handle $w
+                  if (-not $el) { Note "$label`: no splitter element"; return 0 }
+                  $r=$el.Current.BoundingRectangle
+                  $sx=[int]($r.Left+$r.Width/2); $sy=[int]($r.Top+$r.Height/2)
+                  [W]::DragTo($sx,$sy,($sx+$dx))
+                  Start-Sleep -Milliseconds 400
+                  $after=Split-Handle $w
+                  if (-not $after) { Note "$label`: splitter lost after the probe"; return 0 }
+                  $ar=$after.Current.BoundingRectangle
+                  $d=[int]($ar.Left-$r.Left)
+                  Note ("$label`: asked $dx px; left before=$($r.Left) after=$($ar.Left) delta=$d")
+                  return $d
+              }
+              function Drag-Center([IntPtr]$w,[int]$dest) {
+                  $el=Split-Handle $w
+                  if (-not $el) { Note 'Drag skipped: no splitter element'; return }
+                  $r=$el.Current.BoundingRectangle
+                  [W]::DragTo([int]($r.Left+$r.Width/2),[int]($r.Top+$r.Height/2),$dest)
+                  Start-Sleep -Milliseconds 600
+              }
+              function Keyboard-Travel([IntPtr]$w) {
+                  $el=Split-Handle $w
+                  if (-not $el) { Note 'Keyboard travel skipped: no splitter element'; return }
+                  try {
+                      [void][W]::SetForegroundWindow($w); Start-Sleep -Milliseconds 250
+                      $el.SetFocus(); Start-Sleep -Milliseconds 250
+                      $f=[System.Windows.Automation.AutomationElement]::FocusedElement
+                      Note ("Focus after request: id=$($f.Current.AutomationId); type=$($f.Current.ControlType.ProgrammaticName); hasKeyboardFocus=$($f.Current.HasKeyboardFocus)")
+                      if (-not $f.Current.HasKeyboardFocus) { Note 'Keyboard travel not exercised: the splitter did not take focus'; return }
+                      [System.Windows.Forms.SendKeys]::SendWait('{RIGHT}'); Start-Sleep -Milliseconds 320
+                      Measure-Split $w 'Keyboard after one Right'
+                      [System.Windows.Forms.SendKeys]::SendWait('{RIGHT 200}'); Start-Sleep -Milliseconds 450
+                      Measure-Split $w 'Keyboard after 200 Right'; Shot-Win $w 'keyboard-right.png'
+                      [System.Windows.Forms.SendKeys]::SendWait('{LEFT 200}'); Start-Sleep -Milliseconds 450
+                      Measure-Split $w 'Keyboard after 200 Left'; Shot-Win $w 'keyboard-left.png'
+                  } catch { Note ('Keyboard travel failed: ' + $_.Exception.Message) }
+              }
+              function CodeText([IntPtr]$w,[string]$tag) {
+                  foreach ($id2 in @('SourceDefinition','TargetDefinition')) {
+                      $el=Find-Id $w $id2
+                      if (-not $el) { Note "$tag`: $id2 not found"; continue }
+                      try {
+                          $t=$el.GetCurrentPattern([System.Windows.Automation.TextPattern]::Pattern).DocumentRange.GetText(-1)
+                          $lf=([regex]::Matches($t,'\n')).Count; $cr=([regex]::Matches($t,'\r')).Count
+                          $head=($t.Substring(0,[Math]::Min(60,$t.Length)) -replace '\s+',' ')
+                          Note ("$tag`: $id2 text length=$($t.Length); LF=$lf; CR=$cr; farMarker=$($t.Contains('FAR_RIGHT_SENTINEL')); endMarker=$($t.Contains('MULTILINE_END_SENTINEL')); head=$head")
+                      } catch { Note "$tag`: $id2 TextPattern unavailable" }
+                  }
+              }
+              function Wait-Popup([System.Diagnostics.Process]$proc,[object[]]$prior,[string]$Pattern) {
+                  $until=(Get-Date).AddSeconds(12)
+                  do {
+                      foreach ($h3 in [W]::ForPid([uint32]$proc.Id)) { if ($h3 -notin $prior -and [W]::Title($h3) -match $Pattern) { return $h3 } }
+                      Start-Sleep -Milliseconds 300
+                  } while ((Get-Date) -lt $until)
+                  return [IntPtr]::Zero
+              }
+              function Dialog-Text([IntPtr]$h) {
+                  $parts=@()
+                  try {
+                      foreach ($e5 in [System.Windows.Automation.AutomationElement]::FromHandle($h).FindAll([System.Windows.Automation.TreeScope]::Descendants,[System.Windows.Automation.Condition]::TrueCondition)) {
+                          try {
+                              $tp=$null
+                              if ($e5.TryGetCurrentPattern([System.Windows.Automation.TextPattern]::Pattern,[ref]$tp)) { $t=$tp.DocumentRange.GetText(-1); if ($t) { $parts+=($t -replace '\s+',' ').Trim() } }
+                              else { $n=$e5.Current.Name; if ($n) { $parts+=$n.Trim() } }
+                          } catch {}
+                      }
+                  } catch {}
+                  ($parts -join ' ~ ')
+              }
+              function Compare-Script([string]$tag,[string]$preview,[string]$file) {
+                  if (-not $file) { Note "$tag`: no saved script to compare"; return }
+                  $pc=($preview -replace '\s',''); $fc=($file -replace '\s','')
+                  $pcount=([regex]::Match($preview,'([0-9]+) statement')).Groups[1].Value
+                  $fcount=([regex]::Match($file,'Statements:\s*([0-9]+)')).Groups[1].Value
+                  Note ("$tag`: preview statement count=$pcount; file statement count=$fcount; preview chars=$($pc.Length); file chars=$($fc.Length); file-inside-preview=$($pc.Contains($fc))")
+                  foreach ($nm in @('ProbeColumns','ProbeIndexes','ProbeProcedure','SourceOnlyObject','TargetOnlyObject')) { Note ("$tag`: file mentions $nm = " + [bool]($file -match $nm)) }
+              }
+              function Save-Script([IntPtr]$w,[System.Diagnostics.Process]$proc,[string]$name) {
+                  $prior=@([W]::ForPid([uint32]$proc.Id))
+                  Action $w 'SaveScript'
+                  $dlg=Wait-Popup $proc $prior '(?i)save'
+                  if ($dlg -eq [IntPtr]::Zero) { Note "Save script $name`: no save dialog appeared"; return $null }
+                  Start-Sleep -Milliseconds 700
+                  $path=Join-Path $PWD ($out + '/' + $name)
+                  [System.Windows.Forms.SendKeys]::SendWait($path)
+                  Start-Sleep -Milliseconds 400
+                  [System.Windows.Forms.SendKeys]::SendWait('{ENTER}')
+                  Start-Sleep -Seconds 2
+                  if (-not (Test-Path -LiteralPath $path)) { Note "Save script $name`: no file at $path"; return $null }
+                  Note ("Save script $name`: wrote " + (Get-Item $path).Length + ' bytes')
+                  return (Get-Content -LiteralPath $path -Raw)
+              }
           Settings $ScratchDb
           $exe = Join-Path $PWD 'app/IcsCompare.exe'
           $p = Start-Process $exe -PassThru
@@ -323,60 +426,36 @@ jobs:
               $row=$null
               foreach ($e2 in $root.FindAll([System.Windows.Automation.TreeScope]::Descendants,[System.Windows.Automation.Condition]::TrueCondition)) { try { if (-not $e2.Current.IsOffscreen -and $e2.Current.Name -match 'ProbeProcedure' -and $e2.Current.ControlType.ProgrammaticName -match 'Text|ListItem|DataItem|TreeItem') { $row=$e2; break } } catch {} }
               if ($row) { Click-El $row; Start-Sleep -Milliseconds 500; Shot-Win $main 'procedure-selected.png' }
-              $bars=0
-              $root=[System.Windows.Automation.AutomationElement]::FromHandle($main)
-              foreach ($bar in $root.FindAll([System.Windows.Automation.TreeScope]::Descendants,[System.Windows.Automation.Condition]::TrueCondition)) {
-                  try {
-                      $c=$bar.Current
-                      if ($c.AutomationId -notmatch '(?i)HorizontalScrollBar' -or $c.IsOffscreen -or $c.BoundingRectangle.Top -lt 270) { continue }
-                      $range=$null
-                      if ($bar.TryGetCurrentPattern([System.Windows.Automation.RangeValuePattern]::Pattern,[ref]$range) -and $range.Current.Maximum -gt $range.Current.Minimum) {
-                          $max=$range.Current.Maximum; $range.SetValue($max); $bars++
-                          Start-Sleep -Milliseconds 320
-                          Note ("Code horizontal bar $bars`: value=$($range.Current.Value), maximum=$max")
-                      }
-                  } catch {}
+              foreach ($dbx in @($SourceDb,$ScratchDb)) {
+                  Note ("SQL length/newlines/marker $dbx`: " + (Sql $dbx "DECLARE @d nvarchar(max)=OBJECT_DEFINITION(OBJECT_ID('dbo.ProbeProcedure')); SELECT DATALENGTH(@d)/2,LEN(@d)-LEN(REPLACE(@d,CHAR(10),'')),CHARINDEX('FAR_RIGHT_SENTINEL',@d);"))
               }
-              if ($bars -eq 0) {
-                  foreach ($bar2 in $root.FindAll([System.Windows.Automation.TreeScope]::Descendants,[System.Windows.Automation.Condition]::TrueCondition)) {
+              $root=[System.Windows.Automation.AutomationElement]::FromHandle($main)
+              $ranges=@()
+              foreach ($id2 in @('SourceDefinition','TargetDefinition')) {
+                  $el=Find-Id $main $id2
+                  if (-not $el) {Note "$id2 not found"; continue}
+                  try {
+                      $t=$el.GetCurrentPattern([System.Windows.Automation.TextPattern]::Pattern).DocumentRange.GetText(-1)
+                      Note ("$id2 text length=$($t.Length); LF=$(([regex]::Matches($t,'\n')).Count); CR=$(([regex]::Matches($t,'\r')).Count); marker=$($t.Contains('FAR_RIGHT_SENTINEL'))")
+                  } catch {Note "$id2 TextPattern unavailable"}
+                  foreach ($bar in $el.FindAll([System.Windows.Automation.TreeScope]::Descendants,[System.Windows.Automation.Condition]::TrueCondition)) {
                       try {
-                          $c2=$bar2.Current; $rr=$c2.BoundingRectangle
-                          if ($c2.AutomationId -notmatch '(?i)HorizontalScrollBar' -or $rr.Top -lt 270 -or $rr.Width -lt 80 -or $rr.Height -gt 24) { continue }
-                          $thumbCondition=[System.Windows.Automation.PropertyCondition]::new([System.Windows.Automation.AutomationElement]::ControlTypeProperty,[System.Windows.Automation.ControlType]::Thumb)
-                          $thumb2=$bar2.FindFirst([System.Windows.Automation.TreeScope]::Descendants,$thumbCondition)
-                          if (-not $thumb2) { continue }
-                          $r2=$thumb2.Current.BoundingRectangle
-                          if ($r2.IsEmpty -or $r2.Width -ge $rr.Width-20) { continue }
-                          [W]::DragTo([int]($r2.Left+$r2.Width/2),[int]($r2.Top+$r2.Height/2),[int]($rr.Right-12))
-                          $bars++; Start-Sleep -Milliseconds 250
-                          Note ("Dragged code scrollbar $bars to right edge")
+                          if ($bar.Current.AutomationId -ne 'HorizontalScrollBar') {continue}
+                          $rng=$bar.GetCurrentPattern([System.Windows.Automation.RangeValuePattern]::Pattern)
+                          $ranges+=@($rng); Note ("$id2 scroll min=$($rng.Current.Minimum), current=$($rng.Current.Value), max=$($rng.Current.Maximum)")
                       } catch {}
                   }
               }
-              Note ('Code horizontal bars moved to maximum: ' + $bars)
-              Shot-Win $main 'procedure-scroll-end.png'
-              [void][W]::ShowWindow($main,9); [void][W]::MoveWindow($main,0,0,940,700,$true); Start-Sleep -Milliseconds 650
-              Shot-Win $main 'compared-940.png'
-              $before=@([W]::ForPid([uint32]$p.Id))
-              Action $main 'RunOnTarget'
-              $dlg=[IntPtr]::Zero; $until=(Get-Date).AddSeconds(8)
-              do {
-                  foreach ($item in [W]::ForPid([uint32]$p.Id)) {
-                      if ($item -notin $before -and (([W]::Title($item) -match 'Apply to target|Run on target') -or (Find-Id $item 'CancelApply'))) { $dlg=$item; break }
+              if (-not $ranges.Count) {
+                  foreach ($bar in $root.FindAll([System.Windows.Automation.TreeScope]::Descendants,[System.Windows.Automation.Condition]::TrueCondition)) {
+                      try { if ($bar.Current.AutomationId -eq 'HorizontalScrollBar' -and $bar.Current.BoundingRectangle.Top -gt 270) {$ranges+=@($bar.GetCurrentPattern([System.Windows.Automation.RangeValuePattern]::Pattern))} } catch {}
                   }
-                  if ($dlg -eq [IntPtr]::Zero) { Start-Sleep -Milliseconds 260 }
-              } while ($dlg -eq [IntPtr]::Zero -and (Get-Date) -lt $until)
-              if ($dlg -ne [IntPtr]::Zero) {
-                  Shot-Win $dlg 'apply-confirmation.png'
-                  Note ('Confirmation header (no Apply): ' + ((Names $dlg | Where-Object {$_ -match 'statement\(s\) on|Rig3314Scratch'}) -join ' | '))
-                  $cancel=Find-Id $dlg 'CancelApply'; if ($cancel) { Click-El $cancel }
-              } else { Note 'Confirmation was not detected; no Apply performed' }
-              function Geometry([IntPtr]$w,[string]$tag) {
-                  Measure-Split $w $tag
-                  $el=Find-Id $w 'SourceDefinition'
-                  if ($el) { $rr=$el.Current.BoundingRectangle; Note ("$tag`: SourceDefinition x=$($rr.Left) width=$($rr.Width)") }
-                  $el=Find-Id $w 'TargetDefinition'
-                  if ($el) { $rr=$el.Current.BoundingRectangle; Note ("$tag`: TargetDefinition x=$($rr.Left) width=$($rr.Width)") }
+              }
+              CodeText $main 'Long-line code view before scrolling'
+              foreach ($stop in @(0,0.025,0.5,0.75,1)) {
+                  foreach ($rng in $ranges) { try { $rng.SetValue($rng.Current.Minimum + $stop*($rng.Current.Maximum-$rng.Current.Minimum)); Note ("Scroll fraction $stop actual $($rng.Current.Value)") } catch {} }
+                  Start-Sleep -Milliseconds 450
+                  Shot-Win $main ("scroll-$stop.png")
               }
               foreach ($scenario in @('right-and-recover','left','940','below-minimum')) {
                   if (-not $p.HasExited) { Stop-Process -Id $p.Id -Force; $p.WaitForExit(5000) | Out-Null }
@@ -391,20 +470,153 @@ jobs:
                   [void][W]::ShowWindow($main,9)
                   $width=switch ($scenario) { '940' {940} 'below-minimum' {600} default {1024} }
                   [void][W]::MoveWindow($main,0,0,$width,700,$true); Start-Sleep -Milliseconds 650
+                  $grip=Split-Handle $main
+                  if ($grip) {
+                      try {
+                          $rect=$grip.Current.BoundingRectangle
+                          $pt=New-Object System.Windows.Point -ArgumentList ([double]($rect.Left+$rect.Width/2)),([double]($rect.Top+$rect.Height/2))
+                          $at=[System.Windows.Automation.AutomationElement]::FromPoint($pt)
+                          Note ("Pointer hit test before ${scenario}: type=$($at.Current.ControlType.ProgrammaticName); id=$($at.Current.AutomationId); name=$($at.Current.Name)")
+                          $tr=$null
+                          if ($grip.TryGetCurrentPattern([System.Windows.Automation.TransformPattern]::Pattern,[ref]$tr)) { Note "Splitter transform CanMove=$($tr.Current.CanMove)" } else { Note 'Splitter has no TransformPattern' }
+                      } catch { Note ('Hit test failed: ' + $_.Exception.Message) }
+                  } else { Note "$scenario`: splitter element not located" }
                   Geometry $main "Fresh $scenario, requested $width"
-                  switch ($scenario) {
-                      'right-and-recover' {
-                          Drag-Split $main 'right'; Geometry $main 'Right extreme'
-                          $handle=Split-Handle $main
-                          $win=New-Object 'W+RECT'; [void][W]::GetWindowRect($main,[ref]$win)
-                          if ($handle -and $handle.Current.BoundingRectangle.Right -lt ($win.Right-15)) {
-                              Drag-Split $main 'middle'; Geometry $main 'Recovered in same session'; Shot-Win $main 'right-recovered.png'
-                          } else { Note 'Right extreme put the grip at the edge or out of reach; no false recovery attempt' }
+                  if ($scenario -eq 'right-and-recover') {
+                      $win=New-Object 'W+RECT'; [void][W]::GetWindowRect($main,[ref]$win)
+                      $desk=[Windows.Forms.Screen]::PrimaryScreen.Bounds
+                      $right=Probe $main 5 'Five-pixel probe right'
+                      $left=Probe $main -5 'Five-pixel probe left'
+                      if ([Math]::Abs($right) -le 2 -and [Math]::Abs($left) -le 2) { Note 'Grip verdict from the probes: unproven, neither 5 px move took' } else { Note 'Grip verdict from the probes: confirmed, at least one 5 px move took' }
+                      Drag-Center $main ([int]$win.Left+300+5); Geometry $main 'Dragged toward objects 300 px'; Shot-Win $main 'splitter-300.png'
+                      Drag-Center $main ([int][Math]::Min($win.Right-4,$desk.Right-4)); Geometry $main 'Right extreme'; Shot-Win $main 'splitter-right.png'
+                      $h2=Split-Handle $main
+                      if ($h2 -and $h2.Current.BoundingRectangle.Right -lt ($win.Right-15)) {
+                          Drag-Center $main ([int](($win.Left+$win.Right)/2)); Geometry $main 'Recovered in same session'; Shot-Win $main 'right-recovered.png'
+                      } else { Note 'Right extreme put the grip at the edge or out of reach; no false recovery attempt' }
+                      Keyboard-Travel $main
+                  }
+                  elseif ($scenario -eq 'left') { Drag-Split $main 'left'; Geometry $main 'Left extreme' }
+                  else { Shot-Win $main "fresh-$scenario.png" }
+              }
+              if (-not $p.HasExited) { Stop-Process -Id $p.Id -Force; $p.WaitForExit(5000) | Out-Null }
+              Sql master "IF DB_ID('$ApplyDb') IS NOT NULL THROW 50002, 'Apply rig database already exists, refusing to overwrite', 1;" | Out-Null
+              Seed $ApplyDb $false
+              Note "End-to-end pass starts on a fresh copy $ApplyDb seeded from the same definition as the scratch target"
+              Settings $ApplyDb
+              $p=Start-Process $exe -PassThru
+              $main=[IntPtr]::Zero; $deadline=(Get-Date).AddSeconds(35)
+              do {
+                  foreach ($h2 in [W]::ForPid([uint32]$p.Id)) { if (Find-Id $h2 'Compare') { $main=$h2; break } }
+                  if ($main -eq [IntPtr]::Zero) { Start-Sleep -Milliseconds 350 }
+              } while ($main -eq [IntPtr]::Zero -and (Get-Date) -lt $deadline)
+              if ($main -eq [IntPtr]::Zero) { Note 'End-to-end: no main window' }
+              else {
+                  [void][W]::ShowWindow($main,9); [void][W]::MoveWindow($main,0,0,1024,700,$true); Start-Sleep -Milliseconds 700
+                  Note ('End-to-end pills: ' + ((Names $main | Where-Object {$_ -match 'Rig3314'}) -join ' | '))
+                  Action $main 'Compare'
+                  $erow=$null; $esw=[Diagnostics.Stopwatch]::StartNew()
+                  do {
+                      if (Pump $main) {
+                          foreach ($e4 in [System.Windows.Automation.AutomationElement]::FromHandle($main).FindAll([System.Windows.Automation.TreeScope]::Descendants,[System.Windows.Automation.Condition]::TrueCondition)) {
+                              try { if (-not $e4.Current.IsOffscreen -and $e4.Current.Name -match 'ProbeProcedure' -and $e4.Current.ControlType.ProgrammaticName -match 'Text|ListItem|DataItem|TreeItem') { $erow=$e4; break } } catch {}
+                          }
                       }
-                      'left' { Drag-Split $main 'left'; Geometry $main 'Left extreme' }
-                      default { Shot-Win $main "fresh-$scenario.png" }
+                      if (-not $erow) { Start-Sleep -Milliseconds 250 }
+                  } while (-not $erow -and $esw.Elapsed.TotalSeconds -lt 70)
+                  if (-not $erow) { Note 'End-to-end: the comparison never completed' }
+                  else {
+                      Start-Sleep -Milliseconds 700
+                      Shot-Win $main 'apply-01-compared.png'
+                      Note ('End-to-end footer: ' + ((Names $main | Where-Object {$_ -match '(?i)read at|objects selected|identical objects|[0-9]+ of [0-9,]+'}) -join ' | '))
+                      $boxes=@()
+                      foreach ($cb in [System.Windows.Automation.AutomationElement]::FromHandle($main).FindAll([System.Windows.Automation.TreeScope]::Descendants,[System.Windows.Automation.Condition]::TrueCondition)) {
+                          try {
+                              if ($cb.Current.ControlType.ProgrammaticName -ne 'ControlType.CheckBox') { continue }
+                              $r=$cb.Current.BoundingRectangle
+                              if ($r.Top -lt 230 -or $r.Top -gt 500 -or $r.Left -gt 420) { continue }
+                              $tg=$cb.GetCurrentPattern([System.Windows.Automation.TogglePattern]::Pattern)
+                              $boxes+=@([pscustomobject]@{El=$cb; State=[string]$tg.Current.ToggleState})
+                              Note ("Tickable box at $([int]$r.Left),$([int]$r.Top) state=$($tg.Current.ToggleState)")
+                          } catch {}
+                      }
+                      $off=@($boxes | Where-Object { $_.State -ne 'On' })
+                      Note ("Tickable boxes found=$($boxes.Count); not On=$($off.Count)")
+                      foreach ($o in $off) { try { $o.El.Toggle(); Start-Sleep -Milliseconds 300; Note 'Ticked a box that was not On' } catch { Note 'A box that was not On could not be toggled' } }
+                      if ($off.Count) { Start-Sleep -Milliseconds 600; Note ('Footer after ticking: ' + ((Names $main | Where-Object {$_ -match '(?i)objects selected'}) -join ' | ')); Shot-Win $main 'apply-02-ticked.png' }
+                      $prior=@([W]::ForPid([uint32]$p.Id))
+                      Action $main 'RunOnTarget'
+                      $dlg=Wait-Popup $p $prior '(?i)Apply to target|Run on target'
+                      if ($dlg -eq [IntPtr]::Zero) { Note 'End-to-end: the apply dialog never appeared, so nothing was applied' }
+                      else {
+                          $dnames=@(Names $dlg)
+                          $preview=Dialog-Text $dlg
+                          Set-Content -LiteralPath (Join-Path $out 'apply-preview.txt') -Value $preview -Encoding UTF8
+                          Shot-Win $dlg 'apply-03-preview.png'
+                          Note ('Apply preview text: ' + $preview)
+                          if (($dnames -join ' ') -notmatch $ApplyDb) { Note 'End-to-end: the dialog does not name the disposable copy, so Apply was not pressed' }
+                          elseif (($dnames -join ' ') -match '(?i)CityLand|Rig3314Peer|Rig3314Source') { Note 'End-to-end: the dialog names a database other than the disposable copy, so Apply was not pressed' }
+                          else {
+                              Note ('Confirmed disposable destination: ' + (($dnames | Where-Object {$_ -match $ApplyDb}) -join ' | '))
+                              $fileBefore=Save-Script $main $p 'saved-script.sql'
+                              Compare-Script 'Script saved before Apply' $preview $fileBefore
+                              Action $dlg 'ApplyScript'
+                              $until=(Get-Date).AddSeconds(30); $hits=0; $misses=0; $applied=@()
+                              do {
+                                  if (Pump $main) { $hits++; $applied=@(Names $main | Where-Object { $_ -match '(?i)applied|rolled back|failed|complete' }); if ($applied -match 'applied|rolled back|failed') { break } } else { $misses++ }
+                                  Start-Sleep -Milliseconds 450
+                              } while ((Get-Date) -lt $until)
+                              Note ("Apply status probes: $hits answered, $misses missed; status: " + ($applied -join ' | '))
+                              Shot-Win $main 'apply-04-applied.png'
+                              $fileAfter=Save-Script $main $p 'saved-script-after-apply.sql'
+                              Compare-Script 'Script saved after Apply' $preview $fileAfter
+                              foreach ($f in (Facts $ApplyDb)) { Note ("Apply copy after the run: " + $f) }
+                              Note ('Apply copy definition lines: ' + (Sql $ApplyDb "DECLARE @d nvarchar(max)=OBJECT_DEFINITION(OBJECT_ID('dbo.ProbeProcedure')); SELECT DATALENGTH(@d)/2,LEN(@d)-LEN(REPLACE(@d,CHAR(10),''));"))
+                          }
+                      }
                   }
               }
+              $mlBody="ALTER PROCEDURE dbo.ProbeProcedure AS`r`nBEGIN`r`n    SET NOCOUNT ON;`r`n    DECLARE @a int = {0};`r`n    DECLARE @b int = 2;`r`n    DECLARE @c int = 3;`r`n    SELECT @a AS A, @b AS B, @c AS C;`r`n    SELECT 'LINE07' AS L7;`r`n    SELECT 'LINE08' AS L8;`r`n    SELECT 'LINE09' AS L9;`r`n    SELECT 'LINE10' AS L10;`r`n    SELECT 'LINE11' AS L11;`r`n    SELECT 'LINE12' AS L12;`r`n    -- MULTILINE_END_SENTINEL`r`nEND"
+              Sql $SourceDb ("EXEC sp_executesql N'" + (($mlBody -f 1).Replace("'","''")) + "';") | Out-Null
+              Sql $ScratchDb ("EXEC sp_executesql N'" + (($mlBody -f 9).Replace("'","''")) + "';") | Out-Null
+              foreach ($dbx in @($SourceDb,$ScratchDb)) {
+                  Note ("Multiline definition $dbx`: " + (Sql $dbx "DECLARE @d nvarchar(max)=OBJECT_DEFINITION(OBJECT_ID('dbo.ProbeProcedure')); SELECT DATALENGTH(@d)/2,LEN(@d)-LEN(REPLACE(@d,CHAR(10),'')),CHARINDEX('MULTILINE_END_SENTINEL',@d);"))
+              }
+              if (-not $p.HasExited) { Stop-Process -Id $p.Id -Force; $p.WaitForExit(5000) | Out-Null }
+              Settings $ScratchDb
+              $p=Start-Process $exe -PassThru
+              $main=[IntPtr]::Zero; $deadline=(Get-Date).AddSeconds(30)
+              do {
+                  foreach ($h2 in [W]::ForPid([uint32]$p.Id)) { if (Find-Id $h2 'Compare') { $main=$h2; break } }
+                  if ($main -eq [IntPtr]::Zero) { Start-Sleep -Milliseconds 350 }
+              } while ($main -eq [IntPtr]::Zero -and (Get-Date) -lt $deadline)
+              if ($main -ne [IntPtr]::Zero) {
+                  [void][W]::ShowWindow($main,9); [void][W]::MoveWindow($main,0,0,1024,700,$true); Start-Sleep -Milliseconds 650
+                  Action $main 'Compare'
+                  $mrow=$null; $msw=[Diagnostics.Stopwatch]::StartNew()
+                  do {
+                      if (Pump $main) {
+                          foreach ($e3 in [System.Windows.Automation.AutomationElement]::FromHandle($main).FindAll([System.Windows.Automation.TreeScope]::Descendants,[System.Windows.Automation.Condition]::TrueCondition)) {
+                              try { if (-not $e3.Current.IsOffscreen -and $e3.Current.Name -match 'ProbeProcedure' -and $e3.Current.ControlType.ProgrammaticName -match 'ListItem|DataItem|TreeItem|Text') { $mrow=$e3; break } } catch {}
+                          }
+                      }
+                      if (-not $mrow) { Start-Sleep -Milliseconds 250 }
+                  } while (-not $mrow -and $msw.Elapsed.TotalSeconds -lt 65)
+                  if ($mrow) {
+                      Click-El $mrow; Start-Sleep -Milliseconds 700
+                      Shot-Win $main 'multiline-selected.png'
+                      Note ('Multiline count text: ' + ((Names $main | Where-Object {$_ -match '(?i)read at|objects selected|identical objects|[0-9]+ of [0-9,]+'}) -join ' | '))
+                      CodeText $main 'Multiline code view'
+                      $mranges=@()
+                      foreach ($id3 in @('SourceDefinition','TargetDefinition')) {
+                          $el3=Find-Id $main $id3
+                          if (-not $el3) { continue }
+                          foreach ($bar3 in $el3.FindAll([System.Windows.Automation.TreeScope]::Descendants,[System.Windows.Automation.Condition]::TrueCondition)) {
+                              try { if ($bar3.Current.AutomationId -ne 'HorizontalScrollBar') { continue }; $rg3=$bar3.GetCurrentPattern([System.Windows.Automation.RangeValuePattern]::Pattern); $mranges+=@($rg3); Note ("Multiline $id3 horizontal scroll min=$($rg3.Current.Minimum) max=$($rg3.Current.Maximum)") } catch {}
+                          }
+                      }
+                  } else { Note 'Multiline: the ProbeProcedure row never appeared after the re-compare' }
+              } else { Note 'Multiline: no main window for the re-compare launch' }
           } finally {
               $script:lines | Set-Content (Join-Path $out 'launch.txt') -Encoding UTF8
               if (-not $p.HasExited) { Stop-Process -Id $p.Id -Force }
@@ -415,7 +627,7 @@ jobs:
         run: |
           git config user.email 'actions@github.com'
           git config user.name 'ui-matrix'
-          git add -f ci/evidence3314delta
+          git add -f ci/evidence3314iso1b3d
           git commit -m 'evidence: the launch of the build under test [skip ci]'
           if ($LASTEXITCODE -ne 0) { Write-Host 'nothing new to commit' }
           git pull --rebase origin ci/windows-ui-smoke
@@ -426,5 +638,5 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: launch-evidence
-          path: ci/evidence3314delta
+          path: ci/evidence3314iso1b3d
           if-no-files-found: warn
