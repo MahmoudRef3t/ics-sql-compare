@@ -1,11 +1,8 @@
-FAIL | X: the footer agrees with the rows on the list | footer numbers: 9; rows: 840
-PASS | X: the type filter carries no number while every type is in | combo texts: 
-FAIL | X: the generated script carries a statement for tables | looked for ALTER TABLE in 164 characters
-FAIL | X: the generated script carries a statement for stored procedures | looked for PROCEDURE in 164 characters
-FAIL | X: the generated script carries a statement for views | looked for VIEW in 164 characters
-FAIL | X: the generated script carries a statement for indexes | looked for INDEX in 164 characters
-FAIL | X: the generated script carries a statement for functions | looked for FUNCTION in 164 characters
-FAIL | X: the generated script carries a statement for triggers | looked for TRIGGER in 164 characters
+PASS | X: the generated script carries a statement for indexes | looked for INDEX in 1301256 characters
+PASS | X: the generated script carries a statement for functions | looked for FUNCTION in 1301256 characters
+PASS | X: the generated script carries a statement for triggers | looked for TRIGGER in 1301256 characters
+PASS | Y: the window opens on 3.3.2 | title: "ICS COMPARE - Databases"
+PASS | Y: no exception is shown on the window | hits: 
 PASS | Y source: pill is present | 
 PASS | Y source: popover opens | 
 PASS | Y source: popover has a close button | id="CloseSourcePopover" name="Close"
@@ -15,7 +12,7 @@ PASS | Y source: database list shows no exception | exception text:
 PASS | Y source: database list shows CompareA | names: CompareA, CompareB, master, model, msdb, tempdb
 PASS | Y source: a database row can be clicked | 
 PASS | Y source: the clicked row is selected | selected: CompareA
-PASS | Y source: the pill shows the chosen database | window texts: ICS | ICS COMPARE 3.3.0 | CompareA | (localdb)\MSSQLLocalDB · Windows login | ? | ? | (pick a database) | no server yet · Windows login | ? | ?????? ? ??????? | ??????? ? ?????? | ?
+PASS | Y source: the pill shows the chosen database | window texts: ICS | ICS COMPARE 3.3.2 | CompareA | (localdb)\MSSQLLocalDB · Windows login | ? | ? | (pick a database) | no server yet · Windows login | ? | ?????? ? ??????? | ??????? ? ?????? | ?
 PASS | Y target: pill is present | 
 PASS | Y target: popover opens | 
 PASS | Y target: popover has a close button | id="CloseTargetPopover" name="Close"
@@ -25,11 +22,13 @@ PASS | Y target: database list shows no exception | exception text:
 PASS | Y target: database list shows CompareB | names: CompareA, CompareB, master, model, msdb, tempdb
 PASS | Y target: a database row can be clicked | 
 PASS | Y target: the clicked row is selected | selected: CompareB
-PASS | Y target: the pill shows the chosen database | window texts: ICS | ICS COMPARE 3.3.0 | CompareA | (localdb)\MSSQLLocalDB · Windows login | ? | ? | CompareB | (localdb)\MSSQLLocalDB · Windows login | ? | ?????? ? ??????? | ??????? ? ?????? | ?
-PASS | Y: the large pair lists at least 200 items | items: 840
-PASS | Y: the filter bar carries MatchCount | 
-PASS | Y: the two chips combine into one filter, not replace | base 840, changed 2, both 1
-FAIL | Y: clearing the chips brings the rows back | items: 1
-FAIL | Y: no Arabic is left on the English window | arabic texts: 3 -> ???? | 839 ???? ?? 840 ???? | ??? ???? ?? ??????? ????? ?? ????? ??? ???? ???? ??????
-PASS | Y: typing in the search box keeps the app answering | read took 0.1 s; items 0
-FAIL | Y: typing "Bul" leaves the matching rows on the list | items after typing: 0 (was 1)
+PASS | Y target: the pill shows the chosen database | window texts: ICS | ICS COMPARE 3.3.2 | CompareA | (localdb)\MSSQLLocalDB · Windows login | ? | ? | CompareB | (localdb)\MSSQLLocalDB · Windows login | ? | ?????? ? ??????? | ??????? ? ?????? | ?
+PASS | Y: the large pair lists at least 500 rows | rows: 3659
+PASS | Y: the search box is there | name ""
+PASS | Y: a matching search keeps its rows and the app answers | rows: 101; read 0.4 s
+PASS | Y: Escape brings every row back | rows: 3659 of 3659
+PASS | Y: a search with no match shows an empty list and says so | rows: 0; MatchCount "3659 / 0"
+FAIL | Y: the type filter is there | no TypeFilter id
+PASS | Y: his Arabic-named object is listed with its name intact | rows with Arabic: 3659; expected one naming "????_???????"
+PASS | Y: the search finds an object by its Arabic name | rows: 1 of 3659
+FAIL | Y: the Arabic procedure is in the list | no row naming "?????_???????"

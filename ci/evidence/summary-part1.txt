@@ -7,7 +7,7 @@ PASS | X source: database list shows no exception | exception text:
 PASS | X source: database list shows CompareA | names: CompareA, CompareB, master, model, msdb, tempdb
 PASS | X source: a database row can be clicked | 
 PASS | X source: the clicked row is selected | selected: CompareA
-PASS | X source: the pill shows the chosen database | window texts: ICS | ICS COMPARE 3.3.0 | CompareA | (localdb)\MSSQLLocalDB · Windows login | ? | ? | (pick a database) | no server yet · Windows login | ? | ?????? ? ??????? | ??????? ? ?????? | ?
+PASS | X source: the pill shows the chosen database | window texts: ICS | ICS COMPARE 3.3.2 | CompareA | (localdb)\MSSQLLocalDB · Windows login | ? | ? | (pick a database) | no server yet · Windows login | ? | ?????? ? ??????? | ??????? ? ?????? | ?
 PASS | X target: pill is present | 
 PASS | X target: popover opens | 
 PASS | X target: popover has a close button | id="CloseTargetPopover" name="Close"
@@ -17,19 +17,19 @@ PASS | X target: database list shows no exception | exception text:
 PASS | X target: database list shows CompareB | names: CompareA, CompareB, master, model, msdb, tempdb
 PASS | X target: a database row can be clicked | 
 PASS | X target: the clicked row is selected | selected: CompareB
-PASS | X target: the pill shows the chosen database | window texts: ICS | ICS COMPARE 3.3.0 | CompareA | (localdb)\MSSQLLocalDB · Windows login | ? | ? | CompareB | (localdb)\MSSQLLocalDB · Windows login | ? | ?????? ? ??????? | ??????? ? ?????? | ?
-PASS | X: tables appear in the object list | rows: dbo.Customers, ????? (Table)
-PASS | X: the tables card carries a change line | parts: 6; numbers: 4, 2, 6; worded: False
-PASS | X: stored procedures appear in the object list | rows: dbo.GetCustomer, ????? (Stored Procedure)
-PASS | X: the stored procedures card carries a change line | parts: 6; numbers: ; worded: True
-PASS | X: views appear in the object list | rows: dbo.CustomerView, ????? (View)
-PASS | X: the views card carries a change line | parts: 6; numbers: ; worded: True
-PASS | X: functions appear in the object list | rows: dbo.TotalFor, ????? (Scalar Function)
-PASS | X: the functions card carries a change line | parts: 6; numbers: ; worded: True
-PASS | X: triggers appear in the object list | rows: dbo.trgCustomer, ????? (Trigger)
-PASS | X: the triggers card carries a change line | parts: 6; numbers: ; worded: True
-PASS | X: every card carries a line under its name | cards with a subtitle: 840 of 840
+PASS | X target: the pill shows the chosen database | window texts: ICS | ICS COMPARE 3.3.2 | CompareA | (localdb)\MSSQLLocalDB · Windows login | ? | ? | CompareB | (localdb)\MSSQLLocalDB · Windows login | ? | ?????? ? ??????? | ??????? ? ?????? | ?
+FAIL | X: tables appear in the object list | rows: 
+FAIL | X: stored procedures appear in the object list | rows: 
+FAIL | X: views appear in the object list | rows: 
+FAIL | X: functions appear in the object list | rows: 
+FAIL | X: triggers appear in the object list | rows: 
+PASS | X: every card carries a line under its name | cards with a subtitle: 0 of 0
 PASS | X: no index is listed as an object row of its own | index-named rows: 
 PASS | X: the card text no longer uses the old Latin words | hits: 
-FAIL | X: no Latin letters are left in the card text outside the object name | hits: dbo.Bulk000, ????? (Table) :: Bulk000 | dbo.Bulk001, ????? (Table) :: Bulk001 | dbo.Bulk002, ????? (Table) :: Bulk002 | dbo.Bulk003, ????? (Table) :: Bulk003 | dbo.Bulk004, ????? (Table) :: Bulk004 | dbo.Bulk005, ????? (Table) :: Bulk005 | dbo.Bulk006, ????? (Table) :: Bulk006 | dbo.Bulk007, ????? (Table) :: Bulk007
-PASS | X: the header count equals the rows on the list | header numbers: 840,840; rows: 840
+PASS | X: no Latin letters are left in the card text outside the object name | hits: 
+PASS | X: the header count equals the rows on the list | header numbers: 0; rows: 0
+FAIL | X: the footer agrees with the rows on the list | footer numbers: 9; rows: 0
+PASS | X: the type filter carries no number while every type is in | combo texts: 
+PASS | X: the generated script carries a statement for tables | looked for ALTER TABLE in 1301256 characters
+PASS | X: the generated script carries a statement for stored procedures | looked for PROCEDURE in 1301256 characters
+PASS | X: the generated script carries a statement for views | looked for VIEW in 1301256 characters

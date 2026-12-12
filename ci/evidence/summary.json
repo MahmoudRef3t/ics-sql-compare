@@ -47,7 +47,7 @@
     {
         "check":  "X source: the pill shows the chosen database",
         "result":  "PASS",
-        "detail":  "window texts: ICS | ICS COMPARE 3.3.0 | CompareA | (localdb)\\MSSQLLocalDB · Windows login | ? | ? | (pick a database) | no server yet · Windows login | ? | ?????? ? ??????? | ??????? ? ?????? | ?"
+        "detail":  "window texts: ICS | ICS COMPARE 3.3.2 | CompareA | (localdb)\\MSSQLLocalDB · Windows login | ? | ? | (pick a database) | no server yet · Windows login | ? | ?????? ? ??????? | ??????? ? ?????? | ?"
     },
     {
         "check":  "X target: pill is present",
@@ -97,62 +97,37 @@
     {
         "check":  "X target: the pill shows the chosen database",
         "result":  "PASS",
-        "detail":  "window texts: ICS | ICS COMPARE 3.3.0 | CompareA | (localdb)\\MSSQLLocalDB · Windows login | ? | ? | CompareB | (localdb)\\MSSQLLocalDB · Windows login | ? | ?????? ? ??????? | ??????? ? ?????? | ?"
+        "detail":  "window texts: ICS | ICS COMPARE 3.3.2 | CompareA | (localdb)\\MSSQLLocalDB · Windows login | ? | ? | CompareB | (localdb)\\MSSQLLocalDB · Windows login | ? | ?????? ? ??????? | ??????? ? ?????? | ?"
     },
     {
         "check":  "X: tables appear in the object list",
-        "result":  "PASS",
-        "detail":  "rows: dbo.Customers, ????? (Table)"
-    },
-    {
-        "check":  "X: the tables card carries a change line",
-        "result":  "PASS",
-        "detail":  "parts: 6; numbers: 4, 2, 6; worded: False"
+        "result":  "FAIL",
+        "detail":  "rows: "
     },
     {
         "check":  "X: stored procedures appear in the object list",
-        "result":  "PASS",
-        "detail":  "rows: dbo.GetCustomer, ????? (Stored Procedure)"
-    },
-    {
-        "check":  "X: the stored procedures card carries a change line",
-        "result":  "PASS",
-        "detail":  "parts: 6; numbers: ; worded: True"
+        "result":  "FAIL",
+        "detail":  "rows: "
     },
     {
         "check":  "X: views appear in the object list",
-        "result":  "PASS",
-        "detail":  "rows: dbo.CustomerView, ????? (View)"
-    },
-    {
-        "check":  "X: the views card carries a change line",
-        "result":  "PASS",
-        "detail":  "parts: 6; numbers: ; worded: True"
+        "result":  "FAIL",
+        "detail":  "rows: "
     },
     {
         "check":  "X: functions appear in the object list",
-        "result":  "PASS",
-        "detail":  "rows: dbo.TotalFor, ????? (Scalar Function)"
-    },
-    {
-        "check":  "X: the functions card carries a change line",
-        "result":  "PASS",
-        "detail":  "parts: 6; numbers: ; worded: True"
+        "result":  "FAIL",
+        "detail":  "rows: "
     },
     {
         "check":  "X: triggers appear in the object list",
-        "result":  "PASS",
-        "detail":  "rows: dbo.trgCustomer, ????? (Trigger)"
-    },
-    {
-        "check":  "X: the triggers card carries a change line",
-        "result":  "PASS",
-        "detail":  "parts: 6; numbers: ; worded: True"
+        "result":  "FAIL",
+        "detail":  "rows: "
     },
     {
         "check":  "X: every card carries a line under its name",
         "result":  "PASS",
-        "detail":  "cards with a subtitle: 840 of 840"
+        "detail":  "cards with a subtitle: 0 of 0"
     },
     {
         "check":  "X: no index is listed as an object row of its own",
@@ -166,18 +141,18 @@
     },
     {
         "check":  "X: no Latin letters are left in the card text outside the object name",
-        "result":  "FAIL",
-        "detail":  "hits: dbo.Bulk000, ????? (Table) :: Bulk000 | dbo.Bulk001, ????? (Table) :: Bulk001 | dbo.Bulk002, ????? (Table) :: Bulk002 | dbo.Bulk003, ????? (Table) :: Bulk003 | dbo.Bulk004, ????? (Table) :: Bulk004 | dbo.Bulk005, ????? (Table) :: Bulk005 | dbo.Bulk006, ????? (Table) :: Bulk006 | dbo.Bulk007, ????? (Table) :: Bulk007"
+        "result":  "PASS",
+        "detail":  "hits: "
     },
     {
         "check":  "X: the header count equals the rows on the list",
         "result":  "PASS",
-        "detail":  "header numbers: 840,840; rows: 840"
+        "detail":  "header numbers: 0; rows: 0"
     },
     {
         "check":  "X: the footer agrees with the rows on the list",
         "result":  "FAIL",
-        "detail":  "footer numbers: 9; rows: 840"
+        "detail":  "footer numbers: 9; rows: 0"
     },
     {
         "check":  "X: the type filter carries no number while every type is in",
@@ -186,33 +161,43 @@
     },
     {
         "check":  "X: the generated script carries a statement for tables",
-        "result":  "FAIL",
-        "detail":  "looked for ALTER TABLE in 164 characters"
+        "result":  "PASS",
+        "detail":  "looked for ALTER TABLE in 1301256 characters"
     },
     {
         "check":  "X: the generated script carries a statement for stored procedures",
-        "result":  "FAIL",
-        "detail":  "looked for PROCEDURE in 164 characters"
+        "result":  "PASS",
+        "detail":  "looked for PROCEDURE in 1301256 characters"
     },
     {
         "check":  "X: the generated script carries a statement for views",
-        "result":  "FAIL",
-        "detail":  "looked for VIEW in 164 characters"
+        "result":  "PASS",
+        "detail":  "looked for VIEW in 1301256 characters"
     },
     {
         "check":  "X: the generated script carries a statement for indexes",
-        "result":  "FAIL",
-        "detail":  "looked for INDEX in 164 characters"
+        "result":  "PASS",
+        "detail":  "looked for INDEX in 1301256 characters"
     },
     {
         "check":  "X: the generated script carries a statement for functions",
-        "result":  "FAIL",
-        "detail":  "looked for FUNCTION in 164 characters"
+        "result":  "PASS",
+        "detail":  "looked for FUNCTION in 1301256 characters"
     },
     {
         "check":  "X: the generated script carries a statement for triggers",
-        "result":  "FAIL",
-        "detail":  "looked for TRIGGER in 164 characters"
+        "result":  "PASS",
+        "detail":  "looked for TRIGGER in 1301256 characters"
+    },
+    {
+        "check":  "Y: the window opens on 3.3.2",
+        "result":  "PASS",
+        "detail":  "title: \"ICS COMPARE - Databases\""
+    },
+    {
+        "check":  "Y: no exception is shown on the window",
+        "result":  "PASS",
+        "detail":  "hits: "
     },
     {
         "check":  "Y source: pill is present",
@@ -262,7 +247,7 @@
     {
         "check":  "Y source: the pill shows the chosen database",
         "result":  "PASS",
-        "detail":  "window texts: ICS | ICS COMPARE 3.3.0 | CompareA | (localdb)\\MSSQLLocalDB · Windows login | ? | ? | (pick a database) | no server yet · Windows login | ? | ?????? ? ??????? | ??????? ? ?????? | ?"
+        "detail":  "window texts: ICS | ICS COMPARE 3.3.2 | CompareA | (localdb)\\MSSQLLocalDB · Windows login | ? | ? | (pick a database) | no server yet · Windows login | ? | ?????? ? ??????? | ??????? ? ?????? | ?"
     },
     {
         "check":  "Y target: pill is present",
@@ -312,46 +297,51 @@
     {
         "check":  "Y target: the pill shows the chosen database",
         "result":  "PASS",
-        "detail":  "window texts: ICS | ICS COMPARE 3.3.0 | CompareA | (localdb)\\MSSQLLocalDB · Windows login | ? | ? | CompareB | (localdb)\\MSSQLLocalDB · Windows login | ? | ?????? ? ??????? | ??????? ? ?????? | ?"
+        "detail":  "window texts: ICS | ICS COMPARE 3.3.2 | CompareA | (localdb)\\MSSQLLocalDB · Windows login | ? | ? | CompareB | (localdb)\\MSSQLLocalDB · Windows login | ? | ?????? ? ??????? | ??????? ? ?????? | ?"
     },
     {
-        "check":  "Y: the large pair lists at least 200 items",
+        "check":  "Y: the large pair lists at least 500 rows",
         "result":  "PASS",
-        "detail":  "items: 840"
+        "detail":  "rows: 3659"
     },
     {
-        "check":  "Y: the filter bar carries MatchCount",
+        "check":  "Y: the search box is there",
         "result":  "PASS",
-        "detail":  ""
+        "detail":  "name \"\""
     },
     {
-        "check":  "Y: the two chips combine into one filter, not replace",
+        "check":  "Y: a matching search keeps its rows and the app answers",
         "result":  "PASS",
-        "detail":  "base 840, changed 2, both 1"
+        "detail":  "rows: 101; read 0.4 s"
     },
     {
-        "check":  "Y: clearing the chips brings the rows back",
+        "check":  "Y: Escape brings every row back",
+        "result":  "PASS",
+        "detail":  "rows: 3659 of 3659"
+    },
+    {
+        "check":  "Y: a search with no match shows an empty list and says so",
+        "result":  "PASS",
+        "detail":  "rows: 0; MatchCount \"3659 / 0\""
+    },
+    {
+        "check":  "Y: the type filter is there",
         "result":  "FAIL",
-        "detail":  "items: 1"
+        "detail":  "no TypeFilter id"
     },
     {
-        "check":  "Y: no Arabic is left on the English window",
-        "result":  "FAIL",
-        "detail":  "arabic texts: 3 -\u003e ???? | 839 ???? ?? 840 ???? | ??? ???? ?? ??????? ????? ?? ????? ??? ???? ???? ??????"
-    },
-    {
-        "check":  "Y: typing in the search box keeps the app answering",
+        "check":  "Y: his Arabic-named object is listed with its name intact",
         "result":  "PASS",
-        "detail":  "read took 0.1 s; items 0"
+        "detail":  "rows with Arabic: 3659; expected one naming \"????_???????\""
     },
     {
-        "check":  "Y: typing \"Bul\" leaves the matching rows on the list",
-        "result":  "FAIL",
-        "detail":  "items after typing: 0 (was 1)"
-    },
-    {
-        "check":  "Y: Escape clears the search and the rows come back",
+        "check":  "Y: the search finds an object by its Arabic name",
         "result":  "PASS",
-        "detail":  "items after Escape: 840"
+        "detail":  "rows: 1 of 3659"
+    },
+    {
+        "check":  "Y: the Arabic procedure is in the list",
+        "result":  "FAIL",
+        "detail":  "no row naming \"?????_???????\""
     }
 ]
