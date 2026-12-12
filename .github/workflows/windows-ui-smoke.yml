@@ -2069,7 +2069,11 @@ jobs:
           dotnet --version
           $ErrorActionPreference = 'Continue'
           $log = Join-Path $env:GITHUB_WORKSPACE 'windowtests.log'
-          dotnet test tests/SchemaCompare.WindowTests -c Release 2>&1 | Out-File -FilePath $log -Encoding utf8
+          Write-Host '--- build the test project ---'
+          dotnet build tests/SchemaCompare.WindowTests -c Release 2>&1 | Tee-Object -FilePath $log
+          Write-Host ('BUILD-EXIT-CODE: ' + $LASTEXITCODE)
+          Write-Host '--- run the tests, no restore, hang guard 180s ---'
+          dotnet test tests/SchemaCompare.WindowTests -c Release --no-build --logger "console;verbosity=normal" --blame-hang-timeout 180s 2>&1 | Tee-Object -FilePath $log -Append
           Write-Host ('TEST-EXIT-CODE: ' + $LASTEXITCODE)
           exit 0
       - name: Save the test output to the branch
@@ -2092,4 +2096,4 @@ jobs:
 
 # rerun marker 2
 
-# ui run marker 2
+# ui run marker 3
