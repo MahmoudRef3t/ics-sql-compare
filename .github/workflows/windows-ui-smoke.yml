@@ -3519,8 +3519,8 @@ jobs:
               print(out, len(raw), got)
               if got != want.upper():
                   raise SystemExit('sha mismatch for ' + out + ': ' + got)
-          build('chunk-*.b64', 'ics-compare-databases-3.1.5-single.exe', 'CF73A562D5DCB8F03741CEE2C1FBECF5B080F9DACA81CF06D76B2896ACA43AC9')
-          build('big-*.b64', 'ics-compare-screens-3.1.6-single.exe', '39755265E4613E172A7504CB8EB1F7930AD1E5F77C889F3B594F361FE842120A')
+          build('chunk-*.b64', 'ics-compare-databases-3.1.7-single.exe', 'B9EB01BEE1C3DC6497B7C641F6062EC430CE71D1B83E1EA6A0D20026D2A0A81D')
+          build('big-*.b64', 'ics-compare-screens-3.1.7-single.exe', '6CD4FCE6C4B4DF87FB7EA45D61EB30BE343E04A4F4BC6A4133152A8C9FE18E6C')
           PY
           ls -l ics-compare-*.exe
       - name: Publish the release with both assets
@@ -3532,8 +3532,8 @@ jobs:
           set -x
           S="$GITHUB_STEP_SUMMARY"
           { gh --version; gh auth status; } >> "$S" || true
-          gh release view v3.1.6-screens --repo "$GITHUB_REPOSITORY" >> "$S" 2>&1 || gh release create v3.1.6-screens --repo "$GITHUB_REPOSITORY" --title "ICS COMPARE - Screens 3.1.6" --notes "Screens 3.1.6, signed single file." >> "$S" 2>&1
-          gh release upload v3.1.6-screens ics-compare-screens-3.1.6-single.exe --clobber --repo "$GITHUB_REPOSITORY" >> "$S" 2>&1
-          gh release view v3.1.6-screens --repo "$GITHUB_REPOSITORY" --json url --jq '.url' >> "$S" 2>&1
-          gh release view v3.1.6-screens --repo "$GITHUB_REPOSITORY" --json assets --jq '.assets[] | .name + " " + (.size|tostring) + " " + .digest + " " + .url' >> "$S" 2>&1
+          gh release view v3.1.7 --repo "$GITHUB_REPOSITORY" >> "$S" 2>&1 || gh release create v3.1.7 --repo "$GITHUB_REPOSITORY" --title "ICS COMPARE 3.1.7" --notes "Databases and Screens 3.1.7, signed single-file builds. Both assets carry their sha256." >> "$S" 2>&1
+          gh release upload v3.1.7 ics-compare-databases-3.1.7-single.exe ics-compare-screens-3.1.7-single.exe --clobber --repo "$GITHUB_REPOSITORY" >> "$S" 2>&1
+          gh release view v3.1.7 --repo "$GITHUB_REPOSITORY" --json url --jq '.url' >> "$S" 2>&1
+          gh release view v3.1.7 --repo "$GITHUB_REPOSITORY" --json assets --jq '.assets[] | .name + " " + (.size|tostring) + " " + .digest + " " + .url' >> "$S" 2>&1
           echo done >> "$S"
