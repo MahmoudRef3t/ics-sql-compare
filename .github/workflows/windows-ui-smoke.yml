@@ -1,4 +1,4 @@
-# run marker: 3.1.7 Databases, X cards on a six-kind pair plus a procedure body over 8000 characters
+# run marker: screens app 3.1.8, command line pair, code row selected, Arabic shot before the switch
 # Full UI matrix for an ICS SQL COMPARE build on a real Windows runner.
 # The build under test is the zip committed next to this workflow (ci/3.0.2), sha256 checked first.
 name: windows-ui-matrix
@@ -19,7 +19,6 @@ permissions:
 
 jobs:
   ui:
-    if: ${{ !contains(github.event.head_commit.message, 'publish-release') }}
     runs-on: windows-latest
     timeout-minutes: 45
     steps:
@@ -33,10 +32,10 @@ jobs:
         run: |
           Add-Type -AssemblyName System.IO.Compression | Out-Null
           New-Item -ItemType Directory -Force -Path app, assets | Out-Null
-          $ver = '3.1.7'
-          $expected = 'B9EB01BEE1C3DC6497B7C641F6062EC430CE71D1B83E1EA6A0D20026D2A0A81D'
+          $ver = '3.1.8'
+          $expected = '628D664A90DE9BA1DCF95707CE8A8C0DF3936CACE299B866FB380DEC924AACD6'
           $exePath = 'app/IcsCompare.exe'
-          $chunks = @(Get-ChildItem -Path . -Filter 'chunk-*.b64' -File | Sort-Object Name)
+          $chunks = @(Get-ChildItem -Path . -Filter 'big-*.b64' -File | Sort-Object Name)
           if ($chunks.Count -gt 0) {
             Write-Host ('build under test: assembled from ' + $chunks.Count + ' base64 chunks committed to the branch')
             $b64 = (($chunks | ForEach-Object { (Get-Content -LiteralPath $_.FullName -Raw) }) -join '') -replace '\s', ''
@@ -95,7 +94,7 @@ jobs:
       - name: Publish the build to the branch so it has a download link
         shell: powershell
         run: |
-          $target = 'ics-compare-databases-3.1.7-single.exe'
+          $target = 'ics-compare-screens-3.1.8-single.exe'
           if (Test-Path $target) { Write-Host ('the build is already on the branch: ' + $target); exit 0 }
           Copy-Item 'app/IcsCompare.exe' $target -Force
           git config user.name 'github-actions[bot]'
@@ -111,28 +110,18 @@ jobs:
           }
           exit 0
 
-      - name: A SQL-login instance for the password test
+      - name: Unpack the screen pair
         shell: powershell
         run: |
-          choco install sql-server-express -y --no-progress --limit-output
-          $svc = Get-Service -Name 'MSSQL$SQLEXPRESS' -ErrorAction SilentlyContinue
-          if (-not $svc) { Write-Host 'SQL Express did not install, the W phase will report it'; exit 0 }
-          if ($svc.Status -ne 'Running') { Start-Service 'MSSQL$SQLEXPRESS' }
-          $root = 'HKLM:\SOFTWARE\Microsoft\Microsoft SQL Server'
-          $key = Get-ChildItem $root -ErrorAction SilentlyContinue | Where-Object { $_.PSChildName -match '^MSSQL\d+\.SQLEXPRESS$' } | Select-Object -First 1
-          if ($key) {
-            $inst = Join-Path $key.PSPath 'MSSQLServer'
-            Set-ItemProperty -Path $inst -Name LoginMode -Value 2
-            Write-Host ('mixed mode set on ' + $key.PSChildName)
-          } else { Write-Host 'no SQLEXPRESS instance key found' }
-          Restart-Service 'MSSQL$SQLEXPRESS' -Force
-          Start-Sleep -Seconds 15
-          sqlcmd -S '.\SQLEXPRESS' -E -b -Q "ALTER LOGIN sa WITH PASSWORD='SmokePass2026x', CHECK_POLICY=OFF; ALTER LOGIN sa ENABLE;"
-          sqlcmd -S '.\SQLEXPRESS' -E -b -Q "IF DB_ID('Sqla') IS NULL CREATE DATABASE Sqla; IF DB_ID('Sqlb') IS NULL CREATE DATABASE Sqlb;"
-          sqlcmd -S '.\SQLEXPRESS' -E -b -d Sqla -Q "IF OBJECT_ID('dbo.T') IS NULL CREATE TABLE dbo.T (Id int NOT NULL PRIMARY KEY, Note nvarchar(50) NULL);"
-          sqlcmd -S '.\SQLEXPRESS' -E -b -d Sqlb -Q "IF OBJECT_ID('dbo.T') IS NULL CREATE TABLE dbo.T (Id int NOT NULL PRIMARY KEY, Note nvarchar(80) NULL); IF OBJECT_ID('dbo.T2') IS NULL CREATE TABLE dbo.T2 (Id int NOT NULL PRIMARY KEY);"
-          $probe = (& sqlcmd -S '.\SQLEXPRESS' -U sa -P 'SmokePass2026x' -b -h -1 -Q "SET NOCOUNT ON; SELECT 'sql login ok'" 2>&1 | Out-String).Trim()
-          Write-Host ('SQL login probe: ' + $probe)
+          $chunks = @(Get-ChildItem -Path . -Filter 'formpair-*.b64' -File | Sort-Object Name)
+          if ($chunks.Count -eq 0) { throw 'no formpair-*.b64 chunks on the branch, the screen pair is missing' }
+          Write-Host ('screen pair: assembling from ' + $chunks.Count + ' base64 chunks')
+          $b64 = (($chunks | ForEach-Object { (Get-Content -LiteralPath $_.FullName -Raw) }) -join '') -replace '\s', ''
+          [IO.File]::WriteAllBytes((Join-Path $PWD 'screens.zip'), [Convert]::FromBase64String($b64))
+          Write-Host ('screens.zip ' + (Get-Item 'screens.zip').Length + ' bytes')
+          Expand-Archive -LiteralPath 'screens.zip' -DestinationPath $PWD -Force
+          Get-ChildItem -Recurse -Path (Join-Path $PWD 'screens') | Format-Table FullName, Length
+
       - name: Build two local databases that differ
         shell: powershell
         run: |
@@ -143,43 +132,19 @@ jobs:
           $a = @(
             "IF OBJECT_ID('dbo.OldTable') IS NULL CREATE TABLE dbo.OldTable (Id int NOT NULL PRIMARY KEY);",
             "IF OBJECT_ID('dbo.Customers') IS NULL CREATE TABLE dbo.Customers (Id int NOT NULL PRIMARY KEY, Name nvarchar(50) NOT NULL, City nvarchar(30) NULL);",
-            "IF OBJECT_ID('dbo.Orders') IS NULL CREATE TABLE dbo.Orders (Id int NOT NULL PRIMARY KEY, CustomerId int NOT NULL, Total money NOT NULL);",
-            "IF OBJECT_ID('dbo.Wide') IS NULL CREATE TABLE dbo.Wide (Id int NOT NULL PRIMARY KEY, c01 int NULL, c02 int NULL, c03 int NULL, c04 int NULL, c05 int NULL);"
+            "IF OBJECT_ID('dbo.Orders') IS NULL CREATE TABLE dbo.Orders (Id int NOT NULL PRIMARY KEY, CustomerId int NOT NULL, Total money NOT NULL);"
+            "IF OBJECT_ID('dbo.Wide') IS NULL CREATE TABLE dbo.Wide (Id int NOT NULL PRIMARY KEY, c01 int NULL, c02 int NULL, c03 int NULL, c04 int NULL, c05 int NULL, c06 int NULL, c07 int NULL, c08 int NULL, c09 int NULL, c10 int NULL, c11 int NULL, c12 int NULL, c13 int NULL, c14 int NULL, c15 int NULL, c16 int NULL, c17 int NULL, c18 int NULL, c19 int NULL, c20 int NULL, c21 int NULL, c22 int NULL, c23 int NULL, c24 int NULL, c25 int NULL, c26 int NULL, c27 int NULL, c28 int NULL, c29 int NULL, c30 int NULL, c31 int NULL, c32 int NULL, c33 int NULL, c34 int NULL, c35 int NULL, c36 int NULL, c37 int NULL, c38 int NULL, c39 int NULL, c40 int NULL, c41 int NULL, c42 int NULL, c43 int NULL, c44 int NULL, c45 int NULL, c46 int NULL, c47 int NULL, c48 int NULL, c49 int NULL, c50 int NULL, c51 int NULL, c52 int NULL, c53 int NULL);"
           ) -join ' '
           sqlcmd -S '(localdb)\MSSQLLocalDB' -d CompareA -b -Q $a
           if ($LASTEXITCODE -ne 0) { throw 'could not create the source schema' }
           $b = @(
             "IF OBJECT_ID('dbo.Customers') IS NULL CREATE TABLE dbo.Customers (Id int NOT NULL PRIMARY KEY, Name nvarchar(80) NOT NULL, City nvarchar(60) NULL, Email nvarchar(100) NULL, Phone nvarchar(20) NULL);",
             "IF OBJECT_ID('dbo.Orders') IS NULL CREATE TABLE dbo.Orders (Id int NOT NULL PRIMARY KEY, CustomerId int NOT NULL);",
-            "IF OBJECT_ID('dbo.NewTable') IS NULL CREATE TABLE dbo.NewTable (Id int NOT NULL PRIMARY KEY, Note nvarchar(200) NULL);",
-            "IF OBJECT_ID('dbo.Wide') IS NULL CREATE TABLE dbo.Wide (Id int NOT NULL PRIMARY KEY, c01 nvarchar(30) NULL, c02 nvarchar(30) NULL, c03 nvarchar(30) NULL, c04 nvarchar(30) NULL, c05 nvarchar(30) NULL);"
+            "IF OBJECT_ID('dbo.NewTable') IS NULL CREATE TABLE dbo.NewTable (Id int NOT NULL PRIMARY KEY, Note nvarchar(200) NULL);"
+            "IF OBJECT_ID('dbo.Wide') IS NULL CREATE TABLE dbo.Wide (Id int NOT NULL PRIMARY KEY, c01 nvarchar(30) NULL, c02 nvarchar(30) NULL, c03 nvarchar(30) NULL, c04 nvarchar(30) NULL, c05 nvarchar(30) NULL, c06 nvarchar(30) NULL, c07 nvarchar(30) NULL, c08 nvarchar(30) NULL, c09 nvarchar(30) NULL, c10 nvarchar(30) NULL, c11 nvarchar(30) NULL, c12 nvarchar(30) NULL, c13 nvarchar(30) NULL, c14 nvarchar(30) NULL, c15 nvarchar(30) NULL, c16 nvarchar(30) NULL, c17 nvarchar(30) NULL, c18 nvarchar(30) NULL, c19 nvarchar(30) NULL, c20 nvarchar(30) NULL, c21 nvarchar(30) NULL, c22 nvarchar(30) NULL, c23 nvarchar(30) NULL, c24 nvarchar(30) NULL, c25 nvarchar(30) NULL, c26 nvarchar(30) NULL, c27 nvarchar(30) NULL, c28 nvarchar(30) NULL, c29 nvarchar(30) NULL, c30 nvarchar(30) NULL, c31 nvarchar(30) NULL, c32 nvarchar(30) NULL, c33 nvarchar(30) NULL, c34 nvarchar(30) NULL, c35 nvarchar(30) NULL, c36 nvarchar(30) NULL, c37 nvarchar(30) NULL, c38 nvarchar(30) NULL, c39 nvarchar(30) NULL, c40 nvarchar(30) NULL, c41 nvarchar(30) NULL, c42 nvarchar(30) NULL, c43 nvarchar(30) NULL, c44 nvarchar(30) NULL, c45 nvarchar(30) NULL, c46 nvarchar(30) NULL, c47 nvarchar(30) NULL, c48 nvarchar(30) NULL, c49 nvarchar(30) NULL, c50 nvarchar(30) NULL, c51 nvarchar(30) NULL, c52 nvarchar(30) NULL, c53 nvarchar(30) NULL);"
           ) -join ' '
           sqlcmd -S '(localdb)\MSSQLLocalDB' -d CompareB -b -Q $b
           if ($LASTEXITCODE -ne 0) { throw 'could not create the target schema' }
-          $aObjects = @(
-            "CREATE OR ALTER PROCEDURE dbo.GetCustomer AS BEGIN SET NOCOUNT ON; SELECT Id, Name FROM dbo.Customers; END",
-            "CREATE OR ALTER VIEW dbo.CustomerView AS SELECT Id, Name FROM dbo.Customers",
-            "CREATE OR ALTER FUNCTION dbo.TotalFor(@id int) RETURNS money AS BEGIN RETURN (SELECT ISNULL(SUM(Total),0) FROM dbo.Orders WHERE CustomerId = @id); END",
-            "CREATE OR ALTER TRIGGER dbo.trgCustomer ON dbo.Customers AFTER INSERT AS BEGIN SET NOCOUNT ON; UPDATE dbo.Customers SET City = City WHERE 1 = 0; END",
-            "IF EXISTS (SELECT 1 FROM sys.indexes WHERE name = 'IX_Orders_Customer') DROP INDEX IX_Orders_Customer ON dbo.Orders; CREATE INDEX IX_Orders_Customer ON dbo.Orders (CustomerId);"
-          )
-          foreach ($s in $aObjects) { sqlcmd -S '(localdb)\MSSQLLocalDB' -d CompareA -b -Q $s; if ($LASTEXITCODE -ne 0) { throw ('source object failed: ' + $s) } }
-          $bObjects = @(
-            "CREATE OR ALTER PROCEDURE dbo.GetCustomer AS BEGIN SET NOCOUNT ON; SELECT Id, Name, City FROM dbo.Customers; END",
-            "CREATE OR ALTER VIEW dbo.CustomerView AS SELECT Id, Name, City FROM dbo.Customers",
-            "CREATE OR ALTER FUNCTION dbo.TotalFor(@id int) RETURNS decimal(18,2) AS BEGIN RETURN (SELECT COUNT(*) FROM dbo.Orders WHERE CustomerId = @id); END",
-            "CREATE OR ALTER TRIGGER dbo.trgCustomer ON dbo.Customers AFTER INSERT AS BEGIN SET NOCOUNT ON; UPDATE dbo.Customers SET City = 'changed' WHERE 1 = 0; END",
-            "IF EXISTS (SELECT 1 FROM sys.indexes WHERE name = 'IX_Orders_Customer') DROP INDEX IX_Orders_Customer ON dbo.Orders; CREATE INDEX IX_Orders_Customer ON dbo.Orders (CustomerId, Id);"
-          )
-          foreach ($s in $bObjects) { sqlcmd -S '(localdb)\MSSQLLocalDB' -d CompareB -b -Q $s; if ($LASTEXITCODE -ne 0) { throw ('target object failed: ' + $s) } }
-          $aBig = "CREATE OR ALTER PROCEDURE dbo.BigProc AS BEGIN /* " + ('x' * 9000) + " */ SET NOCOUNT ON; SELECT Id, Name FROM dbo.Customers; END"
-          $bBig = "CREATE OR ALTER PROCEDURE dbo.BigProc AS BEGIN /* " + ('y' * 9000) + " */ SET NOCOUNT ON; SELECT Id, Name, City FROM dbo.Customers; END"
-          sqlcmd -S '(localdb)\MSSQLLocalDB' -d CompareA -b -Q $aBig; if ($LASTEXITCODE -ne 0) { throw 'the long procedure failed on the source' }
-          sqlcmd -S '(localdb)\MSSQLLocalDB' -d CompareB -b -Q $bBig; if ($LASTEXITCODE -ne 0) { throw 'the long procedure failed on the target' }
-          $aBigLen = (& sqlcmd -S '(localdb)\MSSQLLocalDB' -d CompareA -b -h -1 -Q "SET NOCOUNT ON; SELECT LEN(OBJECT_DEFINITION(OBJECT_ID('dbo.BigProc')))" | Out-String).Trim()
-          $bBigLen = (& sqlcmd -S '(localdb)\MSSQLLocalDB' -d CompareB -b -h -1 -Q "SET NOCOUNT ON; SELECT LEN(OBJECT_DEFINITION(OBJECT_ID('dbo.BigProc')))" | Out-String).Trim()
-          Write-Host ('long procedure definition lengths: source ' + $aBigLen + ', target ' + $bBigLen)
-          Write-Host 'six object kinds seeded: tables, stored procedures, views, indexes, functions, triggers'
 
       - name: Stop the LocalDB instance so the app has to start it
         shell: powershell
@@ -209,10 +174,7 @@ jobs:
           UISMOKE_SERVER: '(localdb)\MSSQLLocalDB'
           UISMOKE_DB_A: 'CompareA'
           UISMOKE_DB_B: 'CompareB'
-          UISMOKE_SQL_SERVER: '.\SQLEXPRESS'
-          UISMOKE_SQL_DB_A: 'Sqla'
-          UISMOKE_SQL_DB_B: 'Sqlb'
-          PRODUCT_VERSION: '3.1.7'
+          PRODUCT_VERSION: '3.1.8'
         run: |
           # Full UI matrix for an ICS SQL COMPARE build on a real Windows runner.
           # Phase A: set both sides the way a person would (popovers + database picker), then Compare.
@@ -229,7 +191,6 @@ jobs:
           $newSettingsDir = $settingsDir
           $oldSettingsDir = Join-Path $env:APPDATA 'ICS SQL COMPARE'
           $settingsFile = Join-Path $settingsDir 'databases.ini'
-          $arCompared = [string]::Join('', @(0x062A,0x0645,0x062A,0x0020,0x0645,0x0642,0x0627,0x0631,0x0646,0x0629 | ForEach-Object { [char]$_ }))
 
           function Log([string]$m) { $line = ('[{0:HH:mm:ss}] {1}' -f (Get-Date), $m); Write-Host $line; Add-Content -LiteralPath $logPath -Value $line }
           function Sum([string]$m) { if ($summary) { Add-Content -LiteralPath $summary -Value $m }; Log $m }
@@ -587,8 +548,12 @@ jobs:
               }
           }
 
-          function Start-App {
-              $script:proc = Start-Process -FilePath $exePath -WorkingDirectory (Split-Path $exePath) -PassThru
+          function Start-App([string]$appArgs = '') {
+              if ($appArgs) {
+                  $script:proc = Start-Process -FilePath $exePath -WorkingDirectory (Split-Path $exePath) -ArgumentList $appArgs -PassThru
+              } else {
+                  $script:proc = Start-Process -FilePath $exePath -WorkingDirectory (Split-Path $exePath) -PassThru
+              }
               $script:procId = [uint32]$script:proc.Id
               # watch the first seconds for a splash window
               $seen = @{}
@@ -636,9 +601,9 @@ jobs:
               Sum ('- ' + $tag + ': object list rows: ' + $names.Count + ' -> ' + (($names | Select-Object -First 14) -join ' / '))
               Check ($tag + ': the object list fills after Compare') ($names.Count -gt 0) ('rows: ' + $names.Count)
               $statusTexts = Text-Names $main ([System.Windows.Automation.ControlType]::Text)
-              $statusLine = ($statusTexts | Where-Object { ($_ -match '^Compared \d+ objects') -or ($arCompared -ne '' -and $_.StartsWith($arCompared)) } | Select-Object -First 1)
+              $statusLine = ($statusTexts | Where-Object { $_ -match '^Compared \d+ objects' } | Select-Object -First 1)
               if ($statusLine) {
-                  $compared = [int]([regex]::Match($statusLine, '\d+').Value)
+                  $compared = [int]([regex]::Match($statusLine, 'Compared (\d+) objects').Groups[1].Value)
                   Check ($tag + ': the compared count matches the number of rows') ($compared -eq $names.Count) ('status says ' + $compared + ', list has ' + $names.Count + ' rows ("' + $statusLine + '")')
               } else {
                   Check ($tag + ': the compared count matches the number of rows') $false ('no "Compared N objects" status line; texts: ' + (($statusTexts | Select-Object -First 8) -join ' | '))
@@ -790,73 +755,6 @@ jobs:
           Sum '## UI matrix run'
           Sum ('- build under test: file version {0}, product {1}' -f $vi.FileVersion, $vi.ProductVersion)
           Sum ('- screen {0}x{1}, session {2}' -f $screen.Width, $screen.Height, (Get-Process -Id $PID).SessionId)
-
-          function Connect-Side([string]$pillId, [string]$pickerId, [string]$db, [string]$label) {
-              $pill = Find-Id $main $pillId
-              Check ($label + ': pill is present') ($null -ne $pill) ''
-              if (-not $pill) { return }
-              $before = Visible-Windows
-              Invoke-El $pill | Out-Null
-              $pop = [IntPtr]::Zero
-              $deadline = (Get-Date).AddSeconds(15)
-              while ((Get-Date) -lt $deadline) { $pop = New-Window $before; if ($pop -ne [IntPtr]::Zero) { break }; Start-Sleep -Milliseconds 300 }
-              Check ($label + ': popover opens') ($pop -ne [IntPtr]::Zero) ''
-              if ($pop -eq [IntPtr]::Zero) { return }
-              Start-Sleep -Milliseconds 1200
-              $closeBtn = $null
-              foreach ($nm in @('Close', 'Close this popover', 'X')) { $closeBtn = Find-Name $pop $nm; if ($closeBtn) { break } }
-              Check ($label + ': popover has a close button') ($null -ne $closeBtn) ('id="' + $(if ($closeBtn) { $closeBtn.Current.AutomationId } else { '' }) + '" name="' + $(if ($closeBtn) { $closeBtn.Current.Name } else { '' }) + '"')
-              $edits = Find-Type $pop ([System.Windows.Automation.ControlType]::Edit)
-              if ($edits -and $edits.Count -gt 0) {
-                  try { $edits[0].GetCurrentPattern([System.Windows.Automation.ValuePattern]::Pattern).SetValue($env:UISMOKE_SERVER); Start-Sleep -Milliseconds 700 } catch { }
-              }
-              $picker = Find-Id $pop $pickerId
-              Check ($label + ': database picker is present') ($null -ne $picker) ''
-              if (-not $picker) { [System.Windows.Forms.SendKeys]::SendWait('{ESC}'); return }
-              $before2 = Visible-Windows
-              Invoke-El $picker | Out-Null
-              $list = [IntPtr]::Zero
-              $deadline = (Get-Date).AddSeconds(25)
-              while ((Get-Date) -lt $deadline) { $list = New-Window $before2; if ($list -ne [IntPtr]::Zero) { break }; Start-Sleep -Milliseconds 400 }
-              Check ($label + ': database list opens') ($list -ne [IntPtr]::Zero) ''
-              if ($list -eq [IntPtr]::Zero) { [System.Windows.Forms.SendKeys]::SendWait('{ESC}'); return }
-              Start-Sleep -Seconds 3
-              $err = Exception-Text $list
-              $texts = Text-Names $list ([System.Windows.Automation.ControlType]::Text)
-              Sum ('- ' + $label + ': database list text: ' + ($texts -join ' | '))
-              Check ($label + ': database list shows no exception') ([string]::IsNullOrEmpty($err)) ('exception text: ' + $err)
-              Shot $list ($label + '-database-list.png') $true
-              $items = Find-Type $list ([System.Windows.Automation.ControlType]::ListItem)
-              $names = New-Object System.Collections.ArrayList
-              if ($items) { foreach ($i in $items) { try { [void]$names.Add($i.Current.Name) } catch { } } }
-              Check ($label + ': database list shows ' + $db) ($names -contains $db) ('names: ' + ($names -join ', '))
-              $picked = $false
-              if ($items) {
-                  foreach ($i in $items) {
-                      try {
-                          if ($i.Current.Name -eq $db) {
-                              $rb = $i.Current.BoundingRectangle
-                              $mx = [int]($rb.Left + $rb.Width / 2); $my = [int]($rb.Top + $rb.Height / 2)
-                              [W]::Click($mx, $my)
-                              $picked = $true
-                              Sum ('- ' + $label + ': clicked the row "' + $db + '" at ' + $mx + ',' + $my)
-                              break
-                          }
-                      } catch { }
-                  }
-              }
-              Check ($label + ': a database row can be clicked') $picked ''
-              Start-Sleep -Milliseconds 1200
-              $sel = @()
-              if ($items) { foreach ($i in $items) { try { if ($i.GetCurrentPattern([System.Windows.Automation.SelectionItemPattern]::Pattern).Current.IsSelected) { $sel += $i.Current.Name } } catch { } } }
-              Check ($label + ': the clicked row is selected') ($sel -contains $db) ('selected: ' + ($sel -join ', '))
-              Start-Sleep -Milliseconds 500
-              $done = Find-Name $pop 'Done'
-              if ($done) { Invoke-El $done | Out-Null; Start-Sleep -Milliseconds 900 }
-              $t = Text-Names $main ([System.Windows.Automation.ControlType]::Text)
-              Check ($label + ': the pill shows the chosen database') (($t -join ' ') -match [regex]::Escape($db)) ('window texts: ' + (($t | Select-Object -First 12) -join ' | '))
-          }
-
 
           # ---------------- LocalDB state, printed first ----------------
           Sum '## The LocalDB instance at the start of the matrix'
@@ -2609,7 +2507,10 @@ jobs:
           #         } catch { }
           #     }
           #     if (-not $edit) { try { [W]::PostMessage($dlg, 0x0010, [IntPtr]::Zero, [IntPtr]::Zero) } catch { }; return 'the dialog has no file name field' }
-          #     try { $edit.GetCurrentPattern([System.Windows.Automation.ValuePattern]::Pattern).SetValue($path) } catch { return 'the file name field refused the path' }
+          #     $typed = $false
+          #     try { $edit.GetCurrentPattern([System.Windows.Automation.ValuePattern]::Pattern).SetValue($path); $typed = $true } catch { }
+          #     if (-not $typed) { try { $edit.SetFocus(); Start-Sleep -Milliseconds 400; [System.Windows.Forms.SendKeys]::SendWait($path); Start-Sleep -Milliseconds 500; $typed = $true } catch { } }
+          #     if (-not $typed) { return 'the file name field refused the path and the keystrokes too' }
           #     Start-Sleep -Milliseconds 700
           #     $btn = $null
           #     try {
@@ -2622,127 +2523,191 @@ jobs:
           #     return 'typed and pressed enter'
           # }
 
-          # # ---------------- PHASE S: screen mode with two real forms ----------------
-          # if ($false) {
+          # ---------------- PHASE S: the screens comparison on two real .frm files ----------------
+          Sum '## Phase S: two real forms (ST_ISSUE before and after)'
+          function Set-FormFile([int]$thePid, [string]$path) {
+              $dlg = [IntPtr]::Zero
+              $deadline = (Get-Date).AddSeconds(12)
+              while ((Get-Date) -lt $deadline) {
+                  foreach ($h in [W]::ForPid($thePid)) {
+                      if (-not [W]::IsWindowVisible($h)) { continue }
+                      if ([W]::Cls($h) -eq '#32770') { $dlg = $h; break }
+                  }
+                  if ($dlg -ne [IntPtr]::Zero) { break }
+                  Start-Sleep -Milliseconds 400
+              }
+              if ($dlg -eq [IntPtr]::Zero) {
+                  $br = $null
+                  $bs = Find-Type $main ([System.Windows.Automation.ControlType]::Button)
+                  if ($bs) { foreach ($b in $bs) { try { if ($b.Current.Name -match '(?i)browse|pick|choose|select|open') { $br = $b; break } } catch { } } }
+                  if ($br) {
+                      $rr2 = $br.Current.BoundingRectangle
+                      try { [W]::Click([int]($rr2.Left + [int]($rr2.Width / 2)), [int]($rr2.Top + [int]($rr2.Height / 2))) } catch { }
+                      Start-Sleep -Milliseconds 1500
+                      $deadline = (Get-Date).AddSeconds(10)
+                      while ((Get-Date) -lt $deadline) {
+                          foreach ($h in [W]::ForPid($thePid)) {
+                              if (-not [W]::IsWindowVisible($h)) { continue }
+                              if ([W]::Cls($h) -eq '#32770') { $dlg = $h; break }
+                          }
+                          if ($dlg -ne [IntPtr]::Zero) { break }
+                          Start-Sleep -Milliseconds 400
+                      }
+                  }
+              }
+              if ($dlg -eq [IntPtr]::Zero) { return 'no file dialog appeared' }
+              Start-Sleep -Milliseconds 900
+              $root = [System.Windows.Automation.AutomationElement]::FromHandle($dlg)
+              $edit = $null
+              try {
+                  $c = [System.Windows.Automation.PropertyCondition]::new([System.Windows.Automation.AutomationElement]::AutomationIdProperty, '1148')
+                  $edit = $root.FindFirst([System.Windows.Automation.TreeScope]::Descendants, $c)
+              } catch { }
+              if (-not $edit) {
+                  try {
+                      $c2 = [System.Windows.Automation.PropertyCondition]::new([System.Windows.Automation.AutomationElement]::ControlTypeProperty, [System.Windows.Automation.ControlType]::Edit)
+                      $edit = $root.FindFirst([System.Windows.Automation.TreeScope]::Descendants, $c2)
+                  } catch { }
+              }
+              if (-not $edit) { try { [W]::PostMessage($dlg, 0x0010, [IntPtr]::Zero, [IntPtr]::Zero) } catch { }; return 'the dialog has no file name field' }
+              $typed = $false
+              try { $edit.GetCurrentPattern([System.Windows.Automation.ValuePattern]::Pattern).SetValue($path); $typed = $true } catch { }
+              if (-not $typed) { try { $edit.SetFocus(); Start-Sleep -Milliseconds 400; [System.Windows.Forms.SendKeys]::SendWait($path); Start-Sleep -Milliseconds 500; $typed = $true } catch { } }
+              if (-not $typed) { return 'the file name field refused the path and the keystrokes too' }
+              Start-Sleep -Milliseconds 700
+              $btn = $null
+              try {
+                  $c3 = [System.Windows.Automation.PropertyCondition]::new([System.Windows.Automation.AutomationElement]::AutomationIdProperty, '1')
+                  $btn = $root.FindFirst([System.Windows.Automation.TreeScope]::Descendants, $c3)
+              } catch { }
+              if ($btn) { try { $btn.GetCurrentPattern([System.Windows.Automation.InvokePattern]::Pattern).Invoke(); return 'ok' } catch { } }
+              try { $root.SetFocus() } catch { }
+              try { [System.Windows.Forms.SendKeys]::SendWait('{ENTER}') } catch { }
+              return 'typed and pressed enter'
+          }
 
-          # Sum '## Phase S: screen mode with two real forms (ST_ISSUE before and after)'
-          # $pairRoot = Join-Path $art 'screens'
-          # $frmBefore = Join-Path $pairRoot 'before\ST_ISSUE.frm'
-          # $frmAfter = Join-Path $pairRoot 'after\ST_ISSUE.frm'
-          # Sum ('- S: the two form files are there: before=' + (Test-Path -LiteralPath $frmBefore) + ' after=' + (Test-Path -LiteralPath $frmAfter) + ' (each one has its frx beside it)')
-          # if ((Test-Path -LiteralPath $frmBefore) -and (Test-Path -LiteralPath $frmAfter)) {
-          #     $mainS = Start-App
-          #     if ($mainS -ne [IntPtr]::Zero) {
-          #         $main = $mainS
-          #         Start-Sleep -Seconds 3
-          #         $radS = Find-Id $main 'ModeScreen'
-          #         if ($radS) { Invoke-El $radS | Out-Null; Start-Sleep -Seconds 2 }
-          #         $selS = $false
-          #         $radS2 = Find-Id $main 'ModeScreen'
-          #         if ($radS2) { try { $selS = $radS2.GetCurrentPattern([System.Windows.Automation.SelectionItemPattern]::Pattern).Current.IsSelected } catch { } }
-          #         Check 'S: the mode switch moved to screen mode' $selS ('ModeScreen selected=' + $selS)
-          #         $btnsS = Find-Type $main ([System.Windows.Automation.ControlType]::Button)
-          #         $bd = @()
-          #         if ($btnsS) { foreach ($b in $btnsS) { try { $bd += ('id="' + $b.Current.AutomationId + '" name="' + $b.Current.Name + '"') } catch { } } }
-          #         Sum ('- S: buttons in screen mode: ' + ($bd -join ' | '))
-          #         $paths = @($frmBefore, $frmAfter)
-          #         for ($pi = 0; $pi -lt 2; $pi++) {
-          #             $cand = $null
-          #             $btnsS = Find-Type $main ([System.Windows.Automation.ControlType]::Button)
-          #             if ($btnsS) {
-          #                 foreach ($b in $btnsS) {
-          #                     try { if ($b.Current.Name -match '\(no file\)') { $cand = $b; break } } catch { }
-          #                 }
-          #             }
-          #             if (-not $cand) { Sum ('- S: no file button left before pick ' + $pi); break }
-          #             $rc = $cand.Current.BoundingRectangle
-          #             Sum ('- S: clicking the file pill "' + $cand.Current.Name + '" at ' + [int]$rc.Left + ',' + [int]$rc.Top + ' ' + [int]$rc.Width + 'x' + [int]$rc.Height)
-          #             try { [W]::Click([int]($rc.Left + [int]($rc.Width / 2)), [int]($rc.Top + [int]($rc.Height / 2))) } catch { }
-          #             Start-Sleep -Milliseconds 1500
-          #             $res = Set-FormFile $procId $paths[$pi]
-          #             Sum ('- S: pick ' + $pi + ' of "' + $paths[$pi] + '" -> ' + $res)
-          #             Start-Sleep -Milliseconds 1200
-          #         }
-          #         $afterPills = @()
-          #         $btnsS = Find-Type $main ([System.Windows.Automation.ControlType]::Button)
-          #         if ($btnsS) { foreach ($b in $btnsS) { try { $nm = $b.Current.Name; if ($nm -notmatch '^$') { $afterPills += $nm } } catch { } } }
-          #         Sum ('- S: button names after the two picks: ' + ($afterPills -join ' | '))
-          #         Shot $main 'S-screen-mode-picked.png' $true
-          #         $cmpS = Find-Id $main 'Compare'
-          #         if (-not $cmpS) { $cmpS = Find-Name $main 'Compare' }
-          #         if ($cmpS) {
-          #             Sum '- S: pressing Compare on the two forms'
-          #             Invoke-El $cmpS | Out-Null
-          #             $deadS = (Get-Date).AddSeconds(120)
-          #             while ((Get-Date) -lt $deadS) {
-          #                 Start-Sleep -Milliseconds 700
-          #                 $busyS = Find-Name $main 'COMPARING'
-          #                 if (-not $busyS) { break }
-          #             }
-          #             Start-Sleep -Seconds 2
-          #             $textsS = @(Text-Names $main ([System.Windows.Automation.ControlType]::Text))
-          #             Sum ('- S: after Compare the window says: ' + (($textsS | Select-Object -First 26) -join ' | '))
-          #             $listS = Find-Id $main 'ScreenChanges'
-          #             $itemsS = @()
-          #             if ($listS) {
-          #                 try {
-          #                     $cnd = [System.Windows.Automation.PropertyCondition]::new([System.Windows.Automation.AutomationElement]::ControlTypeProperty, [System.Windows.Automation.ControlType]::ListItem)
-          #                     $found = $listS.FindAll([System.Windows.Automation.TreeScope]::Descendants, $cnd)
-          #                     foreach ($f in $found) { try { $itemsS += $f } catch { } }
-          #                 } catch { }
-          #             }
-          #             $itemNames = @()
-          #             foreach ($it in $itemsS) { try { $itemNames += $it.Current.Name } catch { } }
-          #             Sum ('- S: change rows: ' + $itemsS.Count + ' -> ' + (($itemNames | Select-Object -First 20) -join ' | '))
-          #             Check 'S: comparing two forms produces change rows' ($itemsS.Count -gt 0) ('rows: ' + $itemsS.Count + ' -> ' + (($itemNames | Select-Object -First 8) -join ' | '))
-          #             if ($itemsS.Count -gt 0) {
-          #                 $detBefore = @(Text-Names $main ([System.Windows.Automation.ControlType]::Text))
-          #                 $rr = $itemsS[0].Current.BoundingRectangle
-          #                 try { [W]::Click([int]($rr.Left + 20), [int]($rr.Top + [int]($rr.Height / 2))) } catch { }
-          #                 Start-Sleep -Seconds 2
-          #                 $detAfter = @(Text-Names $main ([System.Windows.Automation.ControlType]::Text))
-          #                 $newDet = @($detAfter | Where-Object { $detBefore -notcontains $_ })
-          #                 Sum ('- S: clicking the first change added ' + $newDet.Count + ' text elements: ' + (($newDet | Select-Object -First 16) -join ' | '))
-          #                 $detList = Find-Id $main 'ScreenDetails'
-          #                 $detRows = @()
-          #                 if ($detList) {
-          #                     try {
-          #                         $cnd2 = [System.Windows.Automation.PropertyCondition]::new([System.Windows.Automation.AutomationElement]::ControlTypeProperty, [System.Windows.Automation.ControlType]::ListItem)
-          #                         $f2 = $detList.FindAll([System.Windows.Automation.TreeScope]::Descendants, $cnd2)
-          #                         foreach ($x in $f2) { try { $detRows += $x.Current.Name } catch { } }
-          #                     } catch { }
-          #                 }
-          #                 Sum ('- S: the details pane holds ' + $detRows.Count + ' lines: ' + ($detRows -join ' | '))
-          #                 Check 'S: clicking a change shows its details underneath' ($detRows.Count -gt 0) ('details lines: ' + $detRows.Count + ' -> ' + (($detRows | Select-Object -First 10) -join ' | '))
-          #                 Shot $main 'S-screen-mode-change-clicked.png' $true
-          #                 $designRow = $null
-          #                 foreach ($it in $itemsS) { try { if ($it.Current.Name -match '(?i)width|caption|property|design') { $designRow = $it; break } } catch { } }
-          #                 if ($designRow) {
-          #                     $r2 = $designRow.Current.BoundingRectangle
-          #                     try { [W]::Click([int]($r2.Left + 20), [int]($r2.Top + [int]($r2.Height / 2))) } catch { }
-          #                     Start-Sleep -Seconds 2
-          #                     $detRows2 = @()
-          #                     if ($detList) {
-          #                         try {
-          #                             $cnd3 = [System.Windows.Automation.PropertyCondition]::new([System.Windows.Automation.AutomationElement]::ControlTypeProperty, [System.Windows.Automation.ControlType]::ListItem)
-          #                             $f3 = $detList.FindAll([System.Windows.Automation.TreeScope]::Descendants, $cnd3)
-          #                             foreach ($x in $f3) { try { $detRows2 += $x.Current.Name } catch { } }
-          #                         } catch { }
-          #                     }
-          #                     Sum ('- S: the design row "' + $designRow.Current.Name + '" shows: ' + ($detRows2 -join ' | '))
-          #                     Shot $main 'S-screen-mode-design-details.png' $true
-          #                 } else { Sum '- S: no row name mentions width or caption' }
-          #             }
-          #         } else { Check 'S: Compare is present in screen mode' $false 'no Compare button' }
-          #         [W]::Close($main)
-          #         Start-Sleep -Seconds 3
-          #     } else { Check 'S: the app starts for the screen pair' $false 'no window' }
-          # } else {
-          #     Check 'S: the two form files are on the runner' $false ('missing: ' + $frmBefore + ' / ' + $frmAfter)
-          # }
-
-          # }
-
+          $frmBefore = Join-Path $PWD 'screens\before\ST_ISSUE.frm'
+          $frmAfter  = Join-Path $PWD 'screens\after\ST_ISSUE.frm'
+          Check 'S: the two form files are on the runner' ((Test-Path -LiteralPath $frmBefore) -and (Test-Path -LiteralPath $frmAfter)) ('before=' + (Test-Path -LiteralPath $frmBefore) + ' after=' + (Test-Path -LiteralPath $frmAfter))
+          $main = Start-App -appArgs ('--before "{0}" --after "{1}"' -f $frmBefore, $frmAfter)
+          if ($main -eq [IntPtr]::Zero) {
+              Check 'S: the app starts' $false 'no window'
+          } else {
+              Start-Sleep -Seconds 3
+              $titleS = [W]::Title($main)
+              Sum ('- S: window title: "' + $titleS + '"')
+              Check 'S: the window is the screens app' ($titleS -match 'Screens') ('title: "' + $titleS + '"')
+              # the Arabic window first, before the English switch, so the chips and header can be judged
+              Shot $main 'S-0-arabic.png' $false
+              $arTexts = @(Text-Names $main ([System.Windows.Automation.ControlType]::Text))
+              $latinAr = @($arTexts | Where-Object { $_ -match '[A-Za-z]' })
+              Sum ('- S: text on the Arabic window carrying Latin letters: ' + $latinAr.Count + ' of ' + $arTexts.Count + ' -> ' + (($latinAr | Select-Object -First 8) -join ' | '))
+              $engS = Find-Name $main 'English'
+              if ($engS) { Invoke-El $engS | Out-Null; Start-Sleep -Seconds 2 }
+              Check 'S: the window is in English so the control names are readable' ($null -ne (Find-Name $main 'Compare')) ('Compare found after the switch: ' + ($null -ne (Find-Name $main 'Compare')))
+              Shot $main 'S-1-launch.png' $false
+              $paths = @($frmBefore, $frmAfter)
+              # the exe takes the pair on its command line and compares on start, so no picker is driven here
+              $pillNames = @()
+              $btns0 = Find-Type $main ([System.Windows.Automation.ControlType]::Button)
+              if ($btns0) { foreach ($b in $btns0) { try { $nm = $b.Current.Name; if ($nm) { $pillNames += $nm } } catch { } } }
+              Sum ('- S: button names after launch: ' + ($pillNames -join ' | '))
+              $beforePill = ''; $afterPill = ''
+              foreach ($nm in $pillNames) { if ($nm -match '^Before') { if (-not $beforePill) { $beforePill = $nm } } ; if ($nm -match '^After') { if (-not $afterPill) { $afterPill = $nm } } }
+              if (-not $beforePill -or -not $afterPill) {
+                  foreach ($nm in $pillNames) { if ($nm -match '\.frm') { if (-not $beforePill) { $beforePill = $nm } elseif (-not $afterPill) { $afterPill = $nm } } }
+              }
+              Sum ('- S: before pill: "' + $beforePill + '" / after pill: "' + $afterPill + '"')
+              Check 'S: the before file came from the command line' ($beforePill -match '(?i)ST_ISSUE\.frm') ('before pill: "' + $beforePill + '"')
+              Check 'S: the after file came from the command line' ($afterPill -match '(?i)ST_ISSUE\.frm') ('after pill: "' + $afterPill + '"')
+              Shot $main 'S-2-picked.png' $false
+              # the exe compares on start, so wait for rows before pressing anything
+              $rowsOnStart = @()
+              $deadS0 = (Get-Date).AddSeconds(90)
+              while ((Get-Date) -lt $deadS0) {
+                  $l0 = Find-Id $main 'ScreenChanges'; if (-not $l0) { $l0 = Find-Name $main 'Changes' }
+                  $rowsOnStart = @()
+                  if ($l0) {
+                      try {
+                          $cnd0 = [System.Windows.Automation.PropertyCondition]::new([System.Windows.Automation.AutomationElement]::ControlTypeProperty, [System.Windows.Automation.ControlType]::ListItem)
+                          foreach ($f in $l0.FindAll([System.Windows.Automation.TreeScope]::Descendants, $cnd0)) { $rowsOnStart += $f }
+                      } catch { }
+                  }
+                  if ($rowsOnStart.Count -gt 0) { break }
+                  Start-Sleep -Milliseconds 900
+              }
+              Sum ('- S: change rows present without pressing Compare: ' + $rowsOnStart.Count)
+              Check 'S: the command line pair compares on start' ($rowsOnStart.Count -gt 0) ('rows on start: ' + $rowsOnStart.Count)
+              $cmpS = Find-Id $main 'Compare'; if (-not $cmpS) { $cmpS = Find-Name $main 'Compare' }
+              Check 'S: Compare is present' ($null -ne $cmpS) ''
+              if ($cmpS -and $rowsOnStart.Count -eq 0) {
+                  Invoke-El $cmpS | Out-Null
+                  $deadS = (Get-Date).AddSeconds(120)
+                  while ((Get-Date) -lt $deadS) { Start-Sleep -Milliseconds 700; if (-not (Find-Name $main 'COMPARING')) { break } }
+                  Start-Sleep -Seconds 2
+              }
+              $textsS = @(Text-Names $main ([System.Windows.Automation.ControlType]::Text))
+              Sum ('- S: after Compare the window says: ' + (($textsS | Select-Object -First 24) -join ' | '))
+              $listS = Find-Id $main 'ScreenChanges'
+              if (-not $listS) { $listS = Find-Name $main 'Changes' }
+              $itemsS = @()
+              if ($listS) {
+                  try {
+                      $cnd = [System.Windows.Automation.PropertyCondition]::new([System.Windows.Automation.AutomationElement]::ControlTypeProperty, [System.Windows.Automation.ControlType]::ListItem)
+                      foreach ($f in $listS.FindAll([System.Windows.Automation.TreeScope]::Descendants, $cnd)) { try { $itemsS += $f } catch { } }
+                  } catch { }
+              }
+              $itemNames = @(); foreach ($it in $itemsS) { try { $itemNames += $it.Current.Name } catch { } }
+              Sum ('- S: change rows: ' + $itemsS.Count + ' -> ' + (($itemNames | Select-Object -First 20) -join ' | '))
+              Check 'S: comparing two forms produces change rows' ($itemsS.Count -gt 0) ('rows: ' + $itemsS.Count + ' -> ' + (($itemNames | Select-Object -First 8) -join ' | '))
+              Shot $main 'S-3-compared.png' $false
+              $imgs = Find-Type $main ([System.Windows.Automation.ControlType]::Image)
+              $imgN = 0; if ($imgs) { $imgN = $imgs.Count }
+              $pics = @()
+              $allS = All-Of $main
+              if ($allS) { foreach ($e in $allS) { try { $cn = $e.Current.ClassName; if ($cn -match '(?i)image|picture|canvas|visual') { $pics += ($cn + ':' + $e.Current.Name) } } catch { } } }
+              Sum ('- S: image controls on the window: ' + $imgN + '; drawing-ish classes: ' + ($pics -join ' | '))
+              Check 'S: no screen design is drawn' ($imgN -eq 0) ('image controls: ' + $imgN + '; ' + (($pics | Select-Object -First 6) -join ' | '))
+              if ($itemsS.Count -gt 0) {
+                  $beforeDet = @(Text-Names $main ([System.Windows.Automation.ControlType]::Text))
+                  $rr = $itemsS[0].Current.BoundingRectangle
+                  try { [W]::Click([int]($rr.Left + 20), [int]($rr.Top + [int]($rr.Height / 2))) } catch { }
+                  Start-Sleep -Seconds 2
+                  $detList = Find-Id $main 'ScreenDetails'
+                  if (-not $detList) { $detList = Find-Name $main 'Details' }
+                  $detRows = @()
+                  if ($detList) {
+                      try {
+                          $cnd2 = [System.Windows.Automation.PropertyCondition]::new([System.Windows.Automation.AutomationElement]::ControlTypeProperty, [System.Windows.Automation.ControlType]::ListItem)
+                          foreach ($x in $detList.FindAll([System.Windows.Automation.TreeScope]::Descendants, $cnd2)) { try { $detRows += $x.Current.Name } catch { } }
+                      } catch { }
+                  }
+                  $afterDet = @(Text-Names $main ([System.Windows.Automation.ControlType]::Text))
+                  $newDet = @($afterDet | Where-Object { $beforeDet -notcontains $_ })
+                  Sum ('- S: clicking the first change added ' + $newDet.Count + ' text elements: ' + (($newDet | Select-Object -First 14) -join ' | '))
+                  Sum ('- S: the details area holds ' + $detRows.Count + ' lines: ' + (($detRows | Select-Object -First 14) -join ' | '))
+                  Check 'S: clicking a change shows its details underneath' (($detRows.Count -gt 0) -or ($newDet.Count -gt 0)) ('details lines: ' + $detRows.Count + '; new text elements: ' + $newDet.Count + ' -> ' + ((($detRows + $newDet) | Select-Object -First 8) -join ' | '))
+                  Shot $main 'S-4-change-details.png' $false
+                  if ($itemsS.Count -gt 1) {
+                      $rr2 = $itemsS[1].Current.BoundingRectangle
+                      try { [W]::Click([int]($rr2.Left + 20), [int]($rr2.Top + [int]($rr2.Height / 2))) } catch { }
+                      Start-Sleep -Seconds 2
+                      $detRows2 = @()
+                      if ($detList) {
+                          try {
+                              $cnd3 = [System.Windows.Automation.PropertyCondition]::new([System.Windows.Automation.AutomationElement]::ControlTypeProperty, [System.Windows.Automation.ControlType]::ListItem)
+                              foreach ($x in $detList.FindAll([System.Windows.Automation.TreeScope]::Descendants, $cnd3)) { try { $detRows2 += $x.Current.Name } catch { } }
+                          } catch { }
+                      }
+                      Sum ('- S: the second change shows: ' + (($detRows2 | Select-Object -First 12) -join ' | '))
+                      Check 'S: a second change shows its own details' (($detRows2.Count -gt 0) -and (($detRows2 -join ' ') -ne ($detRows -join ' '))) ('lines: ' + $detRows2.Count)
+                      Shot $main 'S-5-second-change.png' $false
+                  }
+              }
+              Dump $main 'screens window after the compare'
+              [W]::Close($main)
+              Start-Sleep -Seconds 3
+          }
           # # ---------------- PHASE T: can the desktop be forced to another size ----------------
           # Sum '## Phase T: forcing the desktop resolution'
           # $dispSrc = @(
@@ -2830,9 +2795,9 @@ jobs:
           #         Start-Sleep -Seconds 2
           #         $swU.Stop()
           #         $textsU = @(Text-Names $main ([System.Windows.Automation.ControlType]::Text))
-          #         $statusU = ($textsU | Where-Object { $_ -match 'Compared|Compare failed|error 40|Could not open|Nothing has been read' -or ($arCompared -ne '' -and $_.StartsWith($arCompared)) }) -join ' | '
+          #         $statusU = ($textsU | Where-Object { $_ -match 'Compared|Compare failed|error 40|Could not open|Nothing has been read' }) -join ' | '
           #         Sum ('- U: first Compare after the instance was stopped took ' + [Math]::Round($swU.Elapsed.TotalSeconds, 1) + ' s; the window says: ' + $statusU)
-          #         $okU = ($statusU -match 'Compared') -or ($arCompared -ne '' -and $statusU.Contains($arCompared))
+          #         $okU = ($statusU -match 'Compared')
           #         Check 'U: the first Compare after the instance was stopped connects' $okU ([Math]::Round($swU.Elapsed.TotalSeconds, 1).ToString() + ' s; ' + $statusU)
           #         Shot $main 'U-after-stopped-instance.png' $true
           #         $uInfo2 = (& sqllocaldb info MSSQLLocalDB 2>&1 | Out-String)
@@ -2884,560 +2849,73 @@ jobs:
           #     return [pscustomobject]@{ source = $s; target = $t }
           # }
 
-          # function Connect-Side([string]$pillId, [string]$pickerId, [string]$db, [string]$label) {
-          #     $pill = Find-Id $main $pillId
-          #     Check ($label + ': pill is present') ($null -ne $pill) ''
-          #     if (-not $pill) { return }
-          #     $before = Visible-Windows
-          #     Invoke-El $pill | Out-Null
-          #     $pop = [IntPtr]::Zero
-          #     $deadline = (Get-Date).AddSeconds(15)
-          #     while ((Get-Date) -lt $deadline) { $pop = New-Window $before; if ($pop -ne [IntPtr]::Zero) { break }; Start-Sleep -Milliseconds 300 }
-          #     Check ($label + ': popover opens') ($pop -ne [IntPtr]::Zero) ''
-          #     if ($pop -eq [IntPtr]::Zero) { return }
-          #     Start-Sleep -Milliseconds 1200
-          #     $closeBtn = $null
-          #     foreach ($nm in @('Close', 'Close this popover', 'X')) { $closeBtn = Find-Name $pop $nm; if ($closeBtn) { break } }
-          #     Check ($label + ': popover has a close button') ($null -ne $closeBtn) ('id="' + $(if ($closeBtn) { $closeBtn.Current.AutomationId } else { '' }) + '" name="' + $(if ($closeBtn) { $closeBtn.Current.Name } else { '' }) + '"')
-          #     $edits = Find-Type $pop ([System.Windows.Automation.ControlType]::Edit)
-          #     if ($edits -and $edits.Count -gt 0) {
-          #         try { $edits[0].GetCurrentPattern([System.Windows.Automation.ValuePattern]::Pattern).SetValue($env:UISMOKE_SERVER); Start-Sleep -Milliseconds 700 } catch { }
-          #     }
-          #     $picker = Find-Id $pop $pickerId
-          #     Check ($label + ': database picker is present') ($null -ne $picker) ''
-          #     if (-not $picker) { [System.Windows.Forms.SendKeys]::SendWait('{ESC}'); return }
-          #     $before2 = Visible-Windows
-          #     Invoke-El $picker | Out-Null
-          #     $list = [IntPtr]::Zero
-          #     $deadline = (Get-Date).AddSeconds(25)
-          #     while ((Get-Date) -lt $deadline) { $list = New-Window $before2; if ($list -ne [IntPtr]::Zero) { break }; Start-Sleep -Milliseconds 400 }
-          #     Check ($label + ': database list opens') ($list -ne [IntPtr]::Zero) ''
-          #     if ($list -eq [IntPtr]::Zero) { [System.Windows.Forms.SendKeys]::SendWait('{ESC}'); return }
-          #     Start-Sleep -Seconds 3
-          #     $err = Exception-Text $list
-          #     $texts = Text-Names $list ([System.Windows.Automation.ControlType]::Text)
-          #     Sum ('- ' + $label + ': database list text: ' + ($texts -join ' | '))
-          #     Check ($label + ': database list shows no exception') ([string]::IsNullOrEmpty($err)) ('exception text: ' + $err)
-          #     Shot $list ($label + '-database-list.png') $true
-          #     $items = Find-Type $list ([System.Windows.Automation.ControlType]::ListItem)
-          #     $names = New-Object System.Collections.ArrayList
-          #     if ($items) { foreach ($i in $items) { try { [void]$names.Add($i.Current.Name) } catch { } } }
-          #     Check ($label + ': database list shows ' + $db) ($names -contains $db) ('names: ' + ($names -join ', '))
-          #     $picked = $false
-          #     if ($items) {
-          #         foreach ($i in $items) {
-          #             try {
-          #                 if ($i.Current.Name -eq $db) {
-          #                     $rb = $i.Current.BoundingRectangle
-          #                     $mx = [int]($rb.Left + $rb.Width / 2); $my = [int]($rb.Top + $rb.Height / 2)
-          #                     [W]::Click($mx, $my)
-          #                     $picked = $true
-          #                     Sum ('- ' + $label + ': clicked the row "' + $db + '" at ' + $mx + ',' + $my)
-          #                     break
-          #                 }
-          #             } catch { }
-          #         }
-          #     }
-          #     Check ($label + ': a database row can be clicked') $picked ''
-          #     Start-Sleep -Milliseconds 1200
-          #     $sel = @()
-          #     if ($items) { foreach ($i in $items) { try { if ($i.GetCurrentPattern([System.Windows.Automation.SelectionItemPattern]::Pattern).Current.IsSelected) { $sel += $i.Current.Name } } catch { } } }
-          #     Check ($label + ': the clicked row is selected') ($sel -contains $db) ('selected: ' + ($sel -join ', '))
-          #     Start-Sleep -Milliseconds 500
-          #     $done = Find-Name $pop 'Done'
-          #     if ($done) { Invoke-El $done | Out-Null; Start-Sleep -Milliseconds 900 }
-          #     $t = Text-Names $main ([System.Windows.Automation.ControlType]::Text)
-          #     Check ($label + ': the pill shows the chosen database') (($t -join ' ') -match [regex]::Escape($db)) ('window texts: ' + (($t | Select-Object -First 12) -join ' | '))
-          # }
-
-          # function V-PillText([IntPtr]$h, [string]$pillId) {
-          #     $p = Find-Id $h $pillId
-          #     if (-not $p) { return '' }
-          #     try { $pr = $p.Current.BoundingRectangle } catch { return '' }
-          #     $names = @()
-          #     $els = Find-Type $h ([System.Windows.Automation.ControlType]::Text)
-          #     if ($els) {
-          #         foreach ($e in $els) {
-          #             try {
-          #                 $c = $e.Current; $r = $c.BoundingRectangle
-          #                 if ($r.Width -le 0) { continue }
-          #                 if ($r.Left -ge ($pr.Left - 3) -and $r.Right -le ($pr.Right + 3) -and $r.Top -ge ($pr.Top - 3) -and $r.Bottom -le ($pr.Bottom + 3)) { $names += $c.Name }
-          #             } catch { }
-          #         }
-          #     }
-          #     $txt = ($names -join ' ').Trim()
-          #     if ($txt -eq '') { try { $txt = $p.Current.Name } catch { } }
-          #     return $txt
-          # }
-
-          # # V0: a real pair picked through the UI, then a compare, so there is state to move
-          # if (Test-Path -LiteralPath $settingsFile) { Remove-Item -LiteralPath $settingsFile -Force }
+          # # V1: both sides the same, so both copy controls should be disabled
+          # V-Settings $env:UISMOKE_DB_A $env:UISMOKE_DB_A
           # $main = Start-App
-          # if ($main -eq [IntPtr]::Zero) {
-          #     Check 'V: the app starts for the copy test' $false 'no window'
-          # } else {
+          # if ($main -ne [IntPtr]::Zero) {
           #     Start-Sleep -Seconds 3
-          #     Connect-Side 'SourcePill' 'SourceDatabasePicker' $env:UISMOKE_DB_A 'V source'
-          #     Connect-Side 'TargetPill' 'TargetDatabasePicker' $env:UISMOKE_DB_B 'V target'
-          #     $pS0 = V-PillText $main 'SourcePill'; $pT0 = V-PillText $main 'TargetPill'
-          #     Sum ('- V: the pills after picking: source "' + $pS0 + '", target "' + $pT0 + '"')
-          #     Check 'V: the pills name the two picked databases' (($pS0 -match [regex]::Escape($env:UISMOKE_DB_A)) -and ($pT0 -match [regex]::Escape($env:UISMOKE_DB_B))) ('source "' + $pS0 + '", target "' + $pT0 + '"')
-          #     $cmpV = Find-Id $main 'Compare'; if (-not $cmpV) { $cmpV = Find-Name $main 'Compare' }
-          #     if ($cmpV) { Invoke-El $cmpV | Out-Null; [void](Wait-Compare 120); Start-Sleep -Seconds 1 }
-          #     $rowsV = Find-Type $main ([System.Windows.Automation.ControlType]::ListItem)
-          #     $nV = 0; if ($rowsV) { $nV = $rowsV.Count }
-          #     Sum ('- V: object list rows after the compare: ' + $nV)
-          #     $pS1 = V-PillText $main 'SourcePill'; $pT1 = V-PillText $main 'TargetPill'
-          #     Sum ('- V: the pills after the compare: source "' + $pS1 + '", target "' + $pT1 + '"')
-          #     $cvV = V-CopyButtons $main
-          #     $dumpV = @(); foreach ($c in $cvV) { $dumpV += ('id="' + $c.id + '" name="' + $c.name + '" enabled=' + $c.enabled + ' at ' + $c.left) }
-          #     Sum ('- V: copy controls on a real pair: ' + $cvV.Count + ' -> ' + ($dumpV -join ' | '))
-          #     Check 'V: there are two copy controls' ($cvV.Count -eq 2) ('found ' + $cvV.Count)
-          #     Check 'V: both copy controls are enabled when the two sides differ' ($cvV.Count -eq 2 -and -not ($cvV | Where-Object { -not $_.enabled })) ('enabled states: ' + (($cvV | ForEach-Object { [string]$_.enabled }) -join ', '))
-          #     Shot $main 'V-pair-before-copy.png' $false
+          #     $cv1 = V-CopyButtons $main
+          #     $dumpV1 = @(); foreach ($c in $cv1) { $dumpV1 += ('id="' + $c.id + '" name="' + $c.name + '" enabled=' + $c.enabled) }
+          #     Sum ('- V: copy controls with both sides the same: ' + $cv1.Count + ' -> ' + ($dumpV1 -join ' | '))
+          #     $allBtnsV = Find-Type $main ([System.Windows.Automation.ControlType]::Button)
+          #     $namesV = @(); if ($allBtnsV) { foreach ($b in $allBtnsV) { try { $namesV += ($b.Current.AutomationId + '="' + $b.Current.Name + '"') } catch { } } }
+          #     Sum ('- V: every button on the window: ' + ($namesV -join ' | '))
+          #     Check 'V: there are two copy controls' ($cv1.Count -eq 2) ('found ' + $cv1.Count)
+          #     $allDisabled = $true
+          #     foreach ($c in $cv1) { if ($c.enabled) { $allDisabled = $false } }
+          #     Check 'V: both copy controls are disabled when the two sides are the same database' ($cv1.Count -eq 2 -and $allDisabled) ('enabled states: ' + (($cv1 | ForEach-Object { [string]$_.enabled }) -join ', '))
+          #     Shot $main 'V-copy-disabled.png' $false
+          #     [W]::Close($main)
+          #     Start-Sleep -Seconds 3
+          # } else { Check 'V: the app starts for the copy controls' $false 'no window' }
+
+          # # V2: different sides, then each copy control in turn
+          # V-Settings $env:UISMOKE_DB_A $env:UISMOKE_DB_B
+          # $main = Start-App
+          # if ($main -ne [IntPtr]::Zero) {
+          #     Start-Sleep -Seconds 3
+          #     $beforeV = V-Pills $main
+          #     Sum ('- V: before any copy: source pill "' + $beforeV.source + '", target pill "' + $beforeV.target + '"')
+          #     $cv2 = V-CopyButtons $main
+          #     $dumpV2 = @(); foreach ($c in $cv2) { $dumpV2 += ('id="' + $c.id + '" name="' + $c.name + '" enabled=' + $c.enabled) }
+          #     Sum ('- V: copy controls with different sides: ' + $cv2.Count + ' -> ' + ($dumpV2 -join ' | '))
+          #     Check 'V: both copy controls are enabled when the two sides differ' ($cv2.Count -eq 2 -and -not ($cv2 | Where-Object { -not $_.enabled })) ('enabled states: ' + (($cv2 | ForEach-Object { [string]$_.enabled }) -join ', '))
           #     $step = 0
-          #     foreach ($c in $cvV) {
+          #     foreach ($c in $cv2) {
           #         $step++
-          #         $bS = V-PillText $main 'SourcePill'; $bT = V-PillText $main 'TargetPill'
-          #         $clicked = $false
-          #         try { $clicked = Invoke-El $c.el } catch { }
-          #         if (-not $clicked) { try { $rr = $c.el.Current.BoundingRectangle; [W]::Click([int]($rr.Left + $rr.Width / 2), [int]($rr.Top + $rr.Height / 2)); $clicked = $true } catch { } }
+          #         $prev = V-Pills $main
+          #         try { Invoke-El $c.el | Out-Null } catch { try { $rr = $c.el.Current.BoundingRectangle; [W]::Click([int]($rr.Left + $rr.Width / 2), [int]($rr.Top + $rr.Height / 2)) } catch { } }
           #         Start-Sleep -Seconds 2
-          #         $aS = V-PillText $main 'SourcePill'; $aT = V-PillText $main 'TargetPill'
-          #         Sum ('- V: copy control ' + $step + ' (id="' + $c.id + '" name="' + $c.name + '" clicked=' + $clicked + '): source "' + $bS + '" -> "' + $aS + '", target "' + $bT + '" -> "' + $aT + '"')
+          #         $now = V-Pills $main
+          #         Sum ('- V: after copy control ' + $step + ' (id="' + $c.id + '" name="' + $c.name + '"): source "' + $prev.source + '" -> "' + $now.source + '", target "' + $prev.target + '" -> "' + $now.target + '"')
           #         if ($step -eq 1) {
-          #             Check 'V: one copy control moves exactly one side and leaves the other' (($aS -ne $bS) -xor ($aT -ne $bT)) ('source ' + $bS + '->' + $aS + ', target ' + $bT + '->' + $aT)
+          #             Check 'V: a copy control changes one side and leaves the other as it was' (($now.source -ne $prev.source) -xor ($now.target -ne $prev.target)) ('source ' + $prev.source + '->' + $now.source + ', target ' + $prev.target + '->' + $now.target)
           #         }
-          #         Shot $main ('V-after-copy-' + $step + '.png') $false
+          #         Shot $main ('V-copy-' + $step + '.png') $false
           #     }
+          #     # V3: change the target through the picker, close the window, and look again on the next launch
+          #     Connect-Side 'TargetPill' 'TargetDatabasePicker' 'master' 'V target'
+          #     Start-Sleep -Seconds 1
+          #     $afterPick = V-Pills $main
+          #     Sum ('- V: after picking master for the target: source "' + $afterPick.source + '", target "' + $afterPick.target + '"')
           #     [W]::Close($main)
           #     Start-Sleep -Seconds 3
-          # }
-
-          # # V1: one database on both sides, picked through the UI, so both controls should be off
-          # if (Test-Path -LiteralPath $settingsFile) { Remove-Item -LiteralPath $settingsFile -Force }
-          # $main = Start-App
-          # if ($main -eq [IntPtr]::Zero) {
-          #     Check 'V: the app starts for the same-database pass' $false 'no window'
-          # } else {
-          #     Start-Sleep -Seconds 3
-          #     Connect-Side 'SourcePill' 'SourceDatabasePicker' $env:UISMOKE_DB_A 'V same source'
-          #     Connect-Side 'TargetPill' 'TargetDatabasePicker' $env:UISMOKE_DB_A 'V same target'
-          #     $sS = V-PillText $main 'SourcePill'; $sT = V-PillText $main 'TargetPill'
-          #     Sum ('- V: the pills with one database on both sides: source "' + $sS + '", target "' + $sT + '"')
-          #     Check 'V: both sides really show the same database' (($sS -match [regex]::Escape($env:UISMOKE_DB_A)) -and ($sT -match [regex]::Escape($env:UISMOKE_DB_A))) ('source "' + $sS + '", target "' + $sT + '"')
-          #     $cmpS = Find-Id $main 'Compare'; if (-not $cmpS) { $cmpS = Find-Name $main 'Compare' }
-          #     if ($cmpS) { Invoke-El $cmpS | Out-Null; [void](Wait-Compare 120); Start-Sleep -Seconds 1 }
-          #     $cvS = V-CopyButtons $main
-          #     $dumpS = @(); foreach ($c in $cvS) { $dumpS += ('id="' + $c.id + '" enabled=' + $c.enabled) }
-          #     Sum ('- V: copy controls with one database on both sides: ' + $cvS.Count + ' -> ' + ($dumpS -join ' | '))
-          #     $allOff = ($cvS.Count -eq 2)
-          #     foreach ($c in $cvS) { if ($c.enabled) { $allOff = $false } }
-          #     Check 'V: both copy controls are disabled when the two sides are the same database' $allOff ('enabled states: ' + (($cvS | ForEach-Object { [string]$_.enabled }) -join ', '))
-          #     Shot $main 'V-same-database.png' $false
-          #     [W]::Close($main)
-          #     Start-Sleep -Seconds 3
-          # }
-
-          # ---------------- PHASE W: a saved SQL-login profile connects after a restart ----------------
-          Sum '## Phase W: the saved SQL-login profile carries the password and connects with it'
-          Ensure-Instance
-          $pwW = 'SmokePass2026x'
-          $sqlServer = $env:UISMOKE_SQL_SERVER
-          $sqlDbA = $env:UISMOKE_SQL_DB_A
-          $sqlDbB = $env:UISMOKE_SQL_DB_B
-          Sum ('- W: the SQL instance under test: ' + $sqlServer + ', databases ' + $sqlDbA + ' and ' + $sqlDbB)
-          if (Test-Path -LiteralPath $settingsFile) { Remove-Item -LiteralPath $settingsFile -Force }
-
-          function Count-Rows([IntPtr]$win) {
-              $n = 0
-              $items = Find-Type $win ([System.Windows.Automation.ControlType]::ListItem)
-              if ($items) { foreach ($it in $items) { try { if ($it.Current.Name) { $n++ } } catch { } } }
-              return $n
-          }
-
-          function Set-SqlSide([string]$pillId, [string]$pickerId, [string]$server, [string]$user, [string]$pw, [string]$db, [string]$label) {
-              $pill = Find-Id $main $pillId
-              Check ($label + ': pill is present') ($null -ne $pill) ''
-              if (-not $pill) { return $false }
-              $before = Visible-Windows
-              Invoke-El $pill | Out-Null
-              $pop = [IntPtr]::Zero
-              $deadline = (Get-Date).AddSeconds(15)
-              while ((Get-Date) -lt $deadline) { $pop = New-Window $before; if ($pop -ne [IntPtr]::Zero) { break }; Start-Sleep -Milliseconds 300 }
-              Check ($label + ': popover opens') ($pop -ne [IntPtr]::Zero) ''
-              if ($pop -eq [IntPtr]::Zero) { return $false }
-              Start-Sleep -Milliseconds 1400
-              $all = All-Of $pop
-              $sqlRadio = $null
-              if ($all) {
-                  foreach ($e in $all) { try { $c = $e.Current; if ($c.ControlType.ProgrammaticName -match 'RadioButton|CheckBox' -and ($c.Name -match '(?i)sql')) { $sqlRadio = $e; break } } catch { } }
-              }
-              Sum ('- ' + $label + ': the SQL login control: ' + $(if ($sqlRadio) { 'name="' + $sqlRadio.Current.Name + '"' } else { 'none' }))
-              Check ($label + ': the popover offers a SQL login') ($null -ne $sqlRadio) ''
-              if ($sqlRadio) { Invoke-El $sqlRadio | Out-Null; Start-Sleep -Milliseconds 1400 }
-              $edits = Find-Type $pop ([System.Windows.Automation.ControlType]::Edit)
-              $serverEdit = $null; $userEdit = $null; $pwEdit = $null
-              if ($edits) {
-                  if ($edits.Count -ge 1) { $serverEdit = $edits[0] }
-                  if ($edits.Count -ge 2) { $userEdit = $edits[1] }
-                  foreach ($e in $edits) { try { if ($e.Current.AutomationId -match '(?i)pass') { $pwEdit = $e } } catch { } }
-              }
-              Check ($label + ': the server field is there') ($null -ne $serverEdit) ''
-              Check ($label + ': the user field is there') ($null -ne $userEdit) ''
-              Check ($label + ': the password field is there') ($null -ne $pwEdit) ''
-              if ($serverEdit) { try { $serverEdit.GetCurrentPattern([System.Windows.Automation.ValuePattern]::Pattern).SetValue($server); Start-Sleep -Milliseconds 600 } catch { } }
-              if ($userEdit) { try { $userEdit.GetCurrentPattern([System.Windows.Automation.ValuePattern]::Pattern).SetValue($user); Start-Sleep -Milliseconds 600 } catch { } }
-              if ($pwEdit) { try { $pwEdit.GetCurrentPattern([System.Windows.Automation.ValuePattern]::Pattern).SetValue($pw); Start-Sleep -Milliseconds 600 } catch { } }
-              $picker = Find-Id $pop $pickerId
-              $picked = $false
-              if ($picker) {
-                  Invoke-El $picker | Out-Null
-                  Start-Sleep -Seconds 3
-                  $hit = $null
-                  $items = Find-Type $main ([System.Windows.Automation.ControlType]::ListItem)
-                  if ($items) { foreach ($it in $items) { try { if ($it.Current.Name -eq $db) { $hit = $it; break } } catch { } } }
-                  Sum ('- ' + $label + ': the row "' + $db + '" on the server list: ' + ($null -ne $hit))
-                  if ($hit) { Invoke-El $hit | Out-Null; Start-Sleep -Milliseconds 1800; $picked = $true }
-              } else {
-                  Sum ('- ' + $label + ': no database picker inside the popover')
-              }
-              Check ($label + ': the database was picked from the SQL server list') $picked ''
-              $applied = $false
-              foreach ($nm in @('Apply', 'OK', 'Connect', 'Done')) { $ab = Find-Name $pop $nm; if ($ab) { Invoke-El $ab | Out-Null; $applied = $true; break } }
-              Sum ('- ' + $label + ': applied the SQL profile: ' + $applied)
-              try { [W]::PostMessage($pop, 0x0010, [IntPtr]::Zero, [IntPtr]::Zero) } catch { }
-              Start-Sleep -Milliseconds 1400
-              $pn = Find-Id $main $pillId
-              $txt = ''; if ($pn) { try { $txt = $pn.Current.Name } catch { } }
-              Sum ('- ' + $label + ': the pill now reads "' + $txt + '"')
-              Check ($label + ': the pill names the SQL login') ($txt -match '(?i)sql') ('pill: "' + $txt + '"')
-              return $true
-          }
-
-          $main = Start-App
-          if ($main -eq [IntPtr]::Zero) {
-              Check 'W: the app starts for the SQL profile' $false 'no window'
-          } else {
-              Start-Sleep -Seconds 3
-              [void](Set-SqlSide 'SourcePill' 'SourceDatabasePicker' $sqlServer 'sa' $pwW $sqlDbA 'W source SQL')
-              [void](Set-SqlSide 'TargetPill' 'TargetDatabasePicker' $sqlServer 'sa' $pwW $sqlDbB 'W target SQL')
-              $cmpW = Find-Id $main 'Compare'; if (-not $cmpW) { $cmpW = Find-Name $main 'Compare' }
-              if ($cmpW) { Invoke-El $cmpW | Out-Null; [void](Wait-Compare 240); Start-Sleep -Seconds 2 }
-              $rowsW = Count-Rows $main
-              Sum ('- W: rows after the first SQL-login comparison: ' + $rowsW)
-              Check 'W: a SQL-login pair compares and produces rows' ($rowsW -gt 0) ('rows: ' + $rowsW)
-              Shot $main 'W-2-sql-compared.png' $false
-              [W]::Close($main)
-              Start-Sleep -Seconds 4
-              $iniW = ''
-              if (Test-Path -LiteralPath $settingsFile) { $iniW = (Get-Content -LiteralPath $settingsFile -Raw) }
-              $profW = @($iniW -split "`n" | Where-Object { $_ -match '^sourceprofile=' }) -join ''
-              Sum ('- W: the saved source profile: ' + $profW)
-              $hasClear = $iniW.Contains($pwW)
-              Check 'W: the password is not written in clear in databases.ini' (-not $hasClear) ('file length ' + $iniW.Length + '; password present in clear: ' + $hasClear)
-              $prot = ''
-              try { $m = [regex]::Match($profW, '"ProtectedPassword":"([^"]*)"'); if ($m.Success) { $prot = $m.Groups[1].Value } } catch { }
-              Check 'W: the profile stores a protected password' (($prot -ne '') -and ($prot -ne 'null') -and (-not $prot.Contains($pwW))) ('ProtectedPassword length: ' + $prot.Length)
-              Check 'W: the saved profile records the SQL login' (($profW -match '"IntegratedSecurity":false') -and ($profW -match '"UserName":"sa"')) ('profile: ' + $profW)
-              $main = Start-App
-              if ($main -eq [IntPtr]::Zero) {
-                  Check 'W: the app starts again on the saved profile' $false 'no window'
-              } else {
-                  Start-Sleep -Seconds 3
-                  $pillW2 = Find-Id $main 'SourcePill'
-                  $srcName = ''; if ($pillW2) { try { $srcName = $pillW2.Current.Name } catch { } }
-                  Sum ('- W: on the next launch the source pill reads "' + $srcName + '"')
-                  Check 'W: the saved profile comes back on the next launch' ($srcName -match '(?i)sql') ('source pill: "' + $srcName + '"')
-                  $cmpW2 = Find-Id $main 'Compare'; if (-not $cmpW2) { $cmpW2 = Find-Name $main 'Compare' }
-                  if ($cmpW2) { Invoke-El $cmpW2 | Out-Null; [void](Wait-Compare 240); Start-Sleep -Seconds 2 }
-                  $rowsW2 = Count-Rows $main
-                  $textsW2 = @(Text-Names $main ([System.Windows.Automation.ControlType]::Text))
-                  $loginFail = @($textsW2 | Where-Object { $_ -match '(?i)login failed|rejected' })
-                  Sum ('- W: rows after the restart with nothing typed: ' + $rowsW2)
-                  Sum ('- W: login complaints on the window: ' + $loginFail.Count + ' -> ' + (($loginFail | Select-Object -First 3) -join ' | '))
-                  Check 'W: the restart compares with the stored password and no typing' (($rowsW2 -gt 0) -and ($loginFail.Count -eq 0)) ('rows: ' + $rowsW2 + '; login complaints: ' + $loginFail.Count)
-                  Shot $main 'W-3-restored-sql.png' $false
-                  [W]::Close($main)
-                  Start-Sleep -Seconds 3
-              }
-          }
-
-          function Connect-Side([string]$pillId, [string]$pickerId, [string]$db, [string]$label) {
-              $pill = Find-Id $main $pillId
-              Check ($label + ': pill is present') ($null -ne $pill) ''
-              if (-not $pill) { return }
-              $before = Visible-Windows
-              Invoke-El $pill | Out-Null
-              $pop = [IntPtr]::Zero
-              $deadline = (Get-Date).AddSeconds(15)
-              while ((Get-Date) -lt $deadline) { $pop = New-Window $before; if ($pop -ne [IntPtr]::Zero) { break }; Start-Sleep -Milliseconds 300 }
-              Check ($label + ': popover opens') ($pop -ne [IntPtr]::Zero) ''
-              if ($pop -eq [IntPtr]::Zero) { return }
-              Start-Sleep -Milliseconds 1200
-              $closeBtn = $null
-              foreach ($nm in @('Close', 'Close this popover', 'X')) { $closeBtn = Find-Name $pop $nm; if ($closeBtn) { break } }
-              Check ($label + ': popover has a close button') ($null -ne $closeBtn) ('id="' + $(if ($closeBtn) { $closeBtn.Current.AutomationId } else { '' }) + '" name="' + $(if ($closeBtn) { $closeBtn.Current.Name } else { '' }) + '"')
-              $edits = Find-Type $pop ([System.Windows.Automation.ControlType]::Edit)
-              if ($edits -and $edits.Count -gt 0) {
-                  try { $edits[0].GetCurrentPattern([System.Windows.Automation.ValuePattern]::Pattern).SetValue($env:UISMOKE_SERVER); Start-Sleep -Milliseconds 700 } catch { }
-              }
-              $picker = Find-Id $pop $pickerId
-              Check ($label + ': database picker is present') ($null -ne $picker) ''
-              if (-not $picker) { [System.Windows.Forms.SendKeys]::SendWait('{ESC}'); return }
-              $before2 = Visible-Windows
-              Invoke-El $picker | Out-Null
-              $list = [IntPtr]::Zero
-              $deadline = (Get-Date).AddSeconds(25)
-              while ((Get-Date) -lt $deadline) { $list = New-Window $before2; if ($list -ne [IntPtr]::Zero) { break }; Start-Sleep -Milliseconds 400 }
-              Check ($label + ': database list opens') ($list -ne [IntPtr]::Zero) ''
-              if ($list -eq [IntPtr]::Zero) { [System.Windows.Forms.SendKeys]::SendWait('{ESC}'); return }
-              Start-Sleep -Seconds 3
-              $err = Exception-Text $list
-              $texts = Text-Names $list ([System.Windows.Automation.ControlType]::Text)
-              Sum ('- ' + $label + ': database list text: ' + ($texts -join ' | '))
-              Check ($label + ': database list shows no exception') ([string]::IsNullOrEmpty($err)) ('exception text: ' + $err)
-              Shot $list ($label + '-database-list.png') $true
-              $items = Find-Type $list ([System.Windows.Automation.ControlType]::ListItem)
-              $names = New-Object System.Collections.ArrayList
-              if ($items) { foreach ($i in $items) { try { [void]$names.Add($i.Current.Name) } catch { } } }
-              Check ($label + ': database list shows ' + $db) ($names -contains $db) ('names: ' + ($names -join ', '))
-              $picked = $false
-              if ($items) {
-                  foreach ($i in $items) {
-                      try {
-                          if ($i.Current.Name -eq $db) {
-                              $rb = $i.Current.BoundingRectangle
-                              $mx = [int]($rb.Left + $rb.Width / 2); $my = [int]($rb.Top + $rb.Height / 2)
-                              [W]::Click($mx, $my)
-                              $picked = $true
-                              Sum ('- ' + $label + ': clicked the row "' + $db + '" at ' + $mx + ',' + $my)
-                              break
-                          }
-                      } catch { }
-                  }
-              }
-              Check ($label + ': a database row can be clicked') $picked ''
-              Start-Sleep -Milliseconds 1200
-              $sel = @()
-              if ($items) { foreach ($i in $items) { try { if ($i.GetCurrentPattern([System.Windows.Automation.SelectionItemPattern]::Pattern).Current.IsSelected) { $sel += $i.Current.Name } } catch { } } }
-              Check ($label + ': the clicked row is selected') ($sel -contains $db) ('selected: ' + ($sel -join ', '))
-              Start-Sleep -Milliseconds 500
-              $done = Find-Name $pop 'Done'
-              if ($done) { Invoke-El $done | Out-Null; Start-Sleep -Milliseconds 900 }
-              $t = Text-Names $main ([System.Windows.Automation.ControlType]::Text)
-              Check ($label + ': the pill shows the chosen database') (($t -join ' ') -match [regex]::Escape($db)) ('window texts: ' + (($t | Select-Object -First 12) -join ' | '))
-          }
-
-          # ---------------- PHASE X: the cards on a pair that differs in six object kinds ----------------
-          Sum '## Phase X: the cards with a count on each, six object kinds'
-          Ensure-Instance
-          if (Test-Path -LiteralPath $settingsFile) { Remove-Item -LiteralPath $settingsFile -Force }
-          # the W phase leaves a SQL-login profile behind, and LocalDB rejects it: wipe the whole app profile first
-          if (Test-Path -LiteralPath $settingsDir) { Remove-Item -LiteralPath $settingsDir -Recurse -Force -ErrorAction SilentlyContinue }
-          Sum ('- X: app profile cleared before the cards: ' + (-not (Test-Path -LiteralPath $settingsDir)))
-          $main = Start-App
-          if ($main -eq [IntPtr]::Zero) {
-              Check 'X: the app starts for the cards' $false 'no window'
-          } else {
-              Start-Sleep -Seconds 3
-              Connect-Side 'SourcePill' 'SourceDatabasePicker' $env:UISMOKE_DB_A 'X source'
-              Connect-Side 'TargetPill' 'TargetDatabasePicker' $env:UISMOKE_DB_B 'X target'
-              $cmpX = Find-Id $main 'Compare'; if (-not $cmpX) { $cmpX = Find-Name $main 'Compare' }
-              if ($cmpX) { Invoke-El $cmpX | Out-Null; [void](Wait-Compare 180); Start-Sleep -Seconds 2 }
-              $itemsX = Find-Type $main ([System.Windows.Automation.ControlType]::ListItem)
-              $rowsX = @()
-              if ($itemsX) { foreach ($it in $itemsX) { try { $rowsX += [pscustomobject]@{ el = $it; name = $it.Current.Name } } catch { } } }
-              Sum ('- X: object rows: ' + $rowsX.Count + ' -> ' + (($rowsX | ForEach-Object { $_.name } | Select-Object -First 30) -join ' | '))
-              Shot $main 'X-1-cards.png' $false
-              function Get-CardText($el) {
-                  $names = @()
-                  try {
-                      $all = $el.FindAll([System.Windows.Automation.TreeScope]::Descendants, [System.Windows.Automation.Condition]::TrueCondition)
-                      foreach ($e in $all) { try { $n = $e.Current.Name; if ($n) { $names += $n } } catch { } }
-                  } catch { }
-                  return ($names -join ' | ')
-              }
-              $kinds = @(
-                  @{ tag = 'tables';            re = 'dbo\.Customers';  label = 'Customers' },
-                  @{ tag = 'stored procedures'; re = 'GetCustomer';     label = 'GetCustomer' },
-                  @{ tag = 'views';             re = 'CustomerView';    label = 'CustomerView' },
-                  @{ tag = 'functions';         re = 'TotalFor';        label = 'TotalFor' },
-                  @{ tag = 'triggers';          re = 'trgCustomer';     label = 'trgCustomer' }
-              )
-              foreach ($k in $kinds) {
-                  $hits = @($rowsX | Where-Object { $_.name -match $k.re })
-                  Check ('X: ' + $k.tag + ' appear in the object list') ($hits.Count -gt 0) ('rows: ' + (($hits | ForEach-Object { $_.name }) -join ' | '))
-                  if ($hits.Count -gt 0) {
-                      $cardText = Get-CardText $hits[0].el
-                      $parts = @($cardText -split ' \| ' | Where-Object { $_ -ne '' })
-                      $nums = @([regex]::Matches($cardText, '\d+') | ForEach-Object { $_.Value })
-                      $worded = ($nums.Count -eq 0) -and ($parts.Count -ge 5)
-                      Sum ('- X: ' + $k.tag + ' card "' + $hits[0].name + '"; parts ' + $parts.Count + '; text inside: "' + $cardText + '"')
-                      Check ('X: the ' + $k.tag + ' card carries a change line') (($nums.Count -gt 0) -or $worded) ('parts: ' + $parts.Count + '; numbers: ' + (($nums | Select-Object -First 8) -join ', ') + '; worded: ' + $worded)
-                  }
-              }
-              # indexes are counted inside the table card, not listed as an object row of their own
-              $ordRow = @($rowsX | Where-Object { $_.name -match 'dbo\.Orders' })
-              $ordText = ''
-              if ($ordRow.Count -gt 0) { $ordText = Get-CardText $ordRow[0].el }
-              Sum ('- X: the Orders card text, where the index count used to sit: "' + $ordText + '"')
-              $subs = @()
-              foreach ($r in $rowsX) {
-                  $parts = @((Get-CardText $r.el) -split ' \| ' | Where-Object { $_ -ne '' })
-                  if ($parts.Count -ge 3) { $subs += ($r.name + ' => ' + $parts[2]) }
-              }
-              Sum ('- X: the line under each name: ' + ($subs -join ' || '))
-              Check 'X: every card carries a line under its name' ($subs.Count -eq $rowsX.Count) ('cards with a subtitle: ' + $subs.Count + ' of ' + $rowsX.Count)
-              $ixRows = @($rowsX | Where-Object { $_.name -match 'IX_' })
-              Check 'X: no index is listed as an object row of its own' ($ixRows.Count -eq 0) ('index-named rows: ' + (($ixRows | ForEach-Object { $_.name }) -join ' | '))
-              # the five copy and number fixes, asserted rather than eyeballed
-              function Norm-Digits([string]$s) {
-                  if (-not $s) { return '' }
-                  $sb = New-Object System.Text.StringBuilder
-                  foreach ($ch in $s.ToCharArray()) {
-                      $c = [int]$ch
-                      if ($c -ge 0x0660 -and $c -le 0x0669) { [void]$sb.Append([char](0x30 + ($c - 0x0660))) }
-                      elseif ($c -ge 0x06F0 -and $c -le 0x06F9) { [void]$sb.Append([char](0x30 + ($c - 0x06F0))) }
-                      else { [void]$sb.Append($ch) }
-                  }
-                  return $sb.ToString()
-              }
-              $allTextEls = Find-Type $main ([System.Windows.Automation.ControlType]::Text)
-              $txtRows = @()
-              if ($allTextEls) {
-                  foreach ($t in $allTextEls) {
-                      try { $nm = $t.Current.Name; if (-not $nm) { continue }; $bb = $t.Current.BoundingRectangle; $txtRows += [pscustomobject]@{ s = $nm; n = (Norm-Digits $nm); top = [int]$bb.Top; h = [int]$bb.Height } } catch { }
-                  }
-              }
-              $oldWords = @($txtRows | Where-Object { $_.s -match '(?i)indexs|columns|definition differs|table changes' })
-              Sum ('- X: text carrying the old Latin card words: ' + $oldWords.Count + ' -> ' + (($oldWords | ForEach-Object { $_.s } | Select-Object -First 6) -join ' | '))
-              Check 'X: the card text no longer uses the old Latin words' ($oldWords.Count -eq 0) ('hits: ' + (($oldWords | ForEach-Object { $_.s } | Select-Object -First 6) -join ' | '))
-              $latinOther = @()
-              foreach ($r in $rowsX) {
-                  $nmz = @()
-                  try {
-                      $all2 = $r.el.FindAll([System.Windows.Automation.TreeScope]::Descendants, [System.Windows.Automation.Condition]::TrueCondition)
-                      foreach ($e in $all2) { try { $n2 = $e.Current.Name; if ($n2) { $nmz += $n2 } } catch { } }
-                  } catch { }
-                  foreach ($n2 in $nmz) { if ($n2 -match '[A-Za-z]' -and $n2 -notmatch 'dbo\.' -and $n2 -notmatch '(?i)^(Table|View|Stored Procedure|Scalar Function|Trigger)$') { $latinOther += ($r.name + ' :: ' + $n2) } }
-              }
-              Sum ('- X: card text outside the object name that still carries Latin letters: ' + $latinOther.Count + ' -> ' + (($latinOther | Select-Object -First 8) -join ' | '))
-              Check 'X: no Latin letters are left in the card text outside the object name' ($latinOther.Count -eq 0) ('hits: ' + (($latinOther | Select-Object -First 8) -join ' | '))
-              $winR = New-Object 'W+RECT'; [void][W]::GetWindowRect($main, [ref]$winR)
-              $firstRowTop = 999999
-              if ($rowsX.Count -gt 0) { try { $firstRowTop = [int]$rowsX[0].el.Current.BoundingRectangle.Top } catch { } }
-              $footerBand = $winR.Bottom - 60
-              $withNums = @($txtRows | Where-Object { $_.n -match '\d' })
-              $headerCand = @($withNums | Where-Object { $_.top -lt ($firstRowTop - 5) -and $_.top -gt ($winR.Top + 60) } | Sort-Object top)
-              $footerCand = @($withNums | Where-Object { $_.top -ge $footerBand } | Sort-Object top)
-              $headerLine = ''; $footerLine = ''
-              if ($headerCand.Count -gt 0) { $headerLine = $headerCand[$headerCand.Count - 1].n }
-              if ($footerCand.Count -gt 0) { $footerLine = $footerCand[0].n }
-              Sum ('- X: topmost line carrying a number: "' + $headerLine + '"')
-              Sum ('- X: bottom-most line carrying a number: "' + $footerLine + '"')
-              $headerNums = @([regex]::Matches($headerLine, '\d+') | ForEach-Object { [int]$_.Value })
-              $footerNums = @([regex]::Matches($footerLine, '\d+') | ForEach-Object { [int]$_.Value })
-              Check 'X: the header count equals the rows on the list' ($headerNums -contains $rowsX.Count) ('header numbers: ' + ($headerNums -join ',') + '; rows: ' + $rowsX.Count)
-              Check 'X: the footer agrees with the rows on the list' (($footerNums -contains $rowsX.Count) -and ($footerNums.Count -ge 1)) ('footer numbers: ' + ($footerNums -join ',') + '; rows: ' + $rowsX.Count)
-              $combos = Find-Type $main ([System.Windows.Automation.ControlType]::ComboBox)
-              $comboNames = @()
-              if ($combos) { foreach ($cb in $combos) { try { $cn = $cb.Current.Name; if ($cn) { $comboNames += (Norm-Digits $cn) } } catch { } } }
-              Sum ('- X: combo boxes on the window: ' + ($comboNames -join ' | '))
-              $comboNums = @()
-              foreach ($cn in $comboNames) { $comboNums += @([regex]::Matches($cn, '\d+')) }
-              Check 'X: the type filter carries no number while every type is in' ($comboNums.Count -eq 0) ('combo texts: ' + ($comboNames -join ' | '))
-              # the script tab is found by its content, not by its name, because the app opens in Arabic
-              $tabItems = @()
-              $tabFound = Find-Type $main ([System.Windows.Automation.ControlType]::TabItem)
-              if ($tabFound) { foreach ($t in $tabFound) { try { $tabItems += $t } catch { } } }
-              if ($tabItems.Count -eq 0) {
-                  # the details tabs are not tab items in this UI: take the short controls in the strip under the list
-                  $listBottom = 0
-                  if ($rowsX.Count -gt 0) { try { $listBottom = [int]$rowsX[$rowsX.Count - 1].el.Current.BoundingRectangle.Bottom } catch { } }
-                  $winB = New-Object 'W+RECT'; [void][W]::GetWindowRect($main, [ref]$winB)
-                  foreach ($ctName in @('Button', 'RadioButton')) {
-                      $els = Find-Type $main ([System.Windows.Automation.ControlType]::$ctName)
-                      if (-not $els) { continue }
-                      foreach ($e in $els) {
-                          try {
-                              $bb = $e.Current.BoundingRectangle
-                              if ($bb.Height -le 0 -or $bb.Height -gt 40) { continue }
-                              if ($bb.Top -lt ($listBottom - 5)) { continue }
-                              if ($bb.Top -gt ($winB.Bottom - 140)) { continue }
-                              $tabItems += $e
-                          } catch { }
-                      }
-                  }
-                  Sum ('- X: tab candidates found by position: ' + $tabItems.Count)
-              }
-              $tabNames = @(); foreach ($t in $tabItems) { try { $tabNames += $t.Current.Name } catch { } }
-              Sum ('- X: tabs on the window: ' + ($tabNames -join ' | '))
-              $scriptX = ''
-              foreach ($t in $tabItems) {
-                  Invoke-El $t | Out-Null
-                  Start-Sleep -Seconds 2
-                  $tx = @(Text-Names $main ([System.Windows.Automation.ControlType]::Text))
-                  $long = ''
-                  foreach ($s in $tx) { if ($s.Length -gt $long.Length) { $long = $s } }
-                  Sum ('- X: tab "' + $t.Current.Name + '" longest text is ' + $long.Length + ' characters')
-                  if ($long.Length -gt $scriptX.Length) { $scriptX = $long }
-              }
-              if ($scriptX.Length -lt 200) {
-                  foreach ($ct in @([System.Windows.Automation.ControlType]::Document, [System.Windows.Automation.ControlType]::Edit)) {
-                      $docs = Find-Type $main $ct
-                      if ($docs) {
-                          foreach ($d in $docs) {
-                              try {
-                                  $tp = $d.GetCurrentPattern([System.Windows.Automation.TextPattern]::Pattern)
-                                  $s = $tp.DocumentRange.GetText(-1)
-                                  Sum ('- X: a text document holds ' + $s.Length + ' characters')
-                                  if ($s.Length -gt $scriptX.Length) { $scriptX = $s }
-                              } catch { }
-                          }
-                      }
-                  }
-              }
-              Sum ('- X: the script text read is ' + $scriptX.Length + ' characters')
-              if ($scriptX.Length -gt 0) { Sum ('- X: script head: ' + $scriptX.Substring(0, [Math]::Min(400, $scriptX.Length))) }
-              foreach ($need in @(
-                  @{ tag = 'tables';            re = 'ALTER TABLE' },
-                  @{ tag = 'stored procedures'; re = 'PROCEDURE' },
-                  @{ tag = 'views';             re = 'VIEW' },
-                  @{ tag = 'indexes';           re = 'INDEX' },
-                  @{ tag = 'functions';         re = 'FUNCTION' },
-                  @{ tag = 'triggers';          re = 'TRIGGER' })) {
-                  Check ('X: the generated script carries a statement for ' + $need.tag) ($scriptX -match $need.re) ('looked for ' + $need.re + ' in ' + $scriptX.Length + ' characters')
-              }
-              # two captures, so all six kinds end up on record: the top of the list and the end of it
-              $collapse = $null
-              $btnsX = Find-Type $main ([System.Windows.Automation.ControlType]::Button)
-              if ($btnsX) { foreach ($b in $btnsX) { try { $aid = $b.Current.AutomationId; $nm = $b.Current.Name; if ($aid -match 'Collaps|HidePane|ClosePane' -or $nm -match 'Collaps') { $collapse = $b; break } } catch { } } }
-              if ($collapse) { Invoke-El $collapse | Out-Null; Start-Sleep -Seconds 1; Sum ('- X: collapsed the details pane using "' + $collapse.Current.Name + '"') } else { Sum '- X: no collapse control on the window, so the list keeps its size' }
-              Shot $main 'X-2-cards-top.png' $false
-              $listX = $null
-              if ($rowsX.Count -gt 0) {
-                  try {
-                      $walk = [System.Windows.Automation.TreeWalker]::ControlViewWalker
-                      $p = $walk.GetParent($rowsX[0].el)
-                      for ($i2 = 0; $i2 -lt 8 -and $p; $i2++) {
-                          $ct2 = $p.Current.ControlType
-                          if ($ct2 -eq [System.Windows.Automation.ControlType]::List -or $ct2 -eq [System.Windows.Automation.ControlType]::DataGrid) { $listX = $p; break }
-                          $p = $walk.GetParent($p)
-                      }
-                  } catch { }
-              }
-              if ($listX) {
-                  try { $sp = $listX.GetCurrentPattern([System.Windows.Automation.ScrollPattern]::Pattern); $sp.SetScrollPercent(-1, 100); Start-Sleep -Seconds 1; Sum '- X: scrolled the object list to its end' } catch { Sum ('- X: the object list would not scroll: ' + $_.Exception.Message) }
-              } else { Sum '- X: no scrollable list element found' }
-              $visX = @()
-              $wr = New-Object 'W+RECT'; [void][W]::GetWindowRect($main, [ref]$wr)
-              foreach ($r in $rowsX) { try { $b = $r.el.Current.BoundingRectangle; if ($b.Height -gt 0 -and $b.Top -ge $wr.Top -and $b.Bottom -le $wr.Bottom) { $visX += $r.name } } catch { } }
-              Sum ('- X: rows fully inside the window after the scroll: ' + ($visX -join ' | '))
-              Shot $main 'X-3-cards-end.png' $false
-              [W]::Close($main)
-              Start-Sleep -Seconds 3
-          }
+          #     $iniV = ''
+          #     if (Test-Path -LiteralPath $settingsFile) { $iniV = (Get-Content -LiteralPath $settingsFile -Raw) }
+          #     $tgtLineV = (($iniV -split "`n") | Where-Object { $_ -match '^target=' }) -join ''
+          #     Sum ('- V: the settings file after the window closed: ' + $tgtLineV)
+          #     Check 'V: the target picked before the window closed is saved without pressing Compare' ($tgtLineV -match 'Catalog=master') ('saved line: ' + $tgtLineV)
+          #     $main = Start-App
+          #     if ($main -ne [IntPtr]::Zero) {
+          #         Start-Sleep -Seconds 3
+          #         $reloadV = V-Pills $main
+          #         Sum ('- V: on the next launch the pills say source "' + $reloadV.source + '", target "' + $reloadV.target + '"')
+          #         Check 'V: the next launch shows the target picked before the close' ($reloadV.target -eq 'master') ('target pill: ' + $reloadV.target)
+          #         Shot $main 'V-relaunch.png' $false
+          #         [W]::Close($main)
+          #         Start-Sleep -Seconds 3
+          #     }
+          # } else { Check 'V: the app starts for the copy test' $false 'no window' }
 
           # ---------------- the app's own logs, captured before the report ----------------
           Sum '## The app own logs'
@@ -3507,43 +2985,3 @@ jobs:
           if ($LASTEXITCODE -ne 0) { Write-Host 'nothing new to commit' }
           git pull --rebase origin ci/windows-ui-smoke
           git push origin HEAD:ci/windows-ui-smoke
-
-
-  release315:
-    if: contains(github.event.head_commit.message, 'publish-release')
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - name: Reassemble both builds and check their sha256
-        shell: bash
-        run: |
-          set -euo pipefail
-          python3 - <<'PY'
-          import glob, gzip, base64, hashlib
-          def build(pattern, out, want):
-              b = ''.join(open(f).read() for f in sorted(glob.glob(pattern)))
-              b = ''.join(b.split())
-              raw = gzip.decompress(base64.b64decode(b))
-              open(out, 'wb').write(raw)
-              got = hashlib.sha256(raw).hexdigest().upper()
-              print(out, len(raw), got)
-              if got != want.upper():
-                  raise SystemExit('sha mismatch for ' + out + ': ' + got)
-          build('chunk-*.b64', 'ics-compare-databases-3.1.7-single.exe', 'B9EB01BEE1C3DC6497B7C641F6062EC430CE71D1B83E1EA6A0D20026D2A0A81D')
-          build('big-*.b64', 'ics-compare-screens-3.1.7-single.exe', '6CD4FCE6C4B4DF87FB7EA45D61EB30BE343E04A4F4BC6A4133152A8C9FE18E6C')
-          PY
-          ls -l ics-compare-*.exe
-      - name: Publish the release with both assets
-        shell: bash
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          exec 2>&1
-          set -x
-          S="$GITHUB_STEP_SUMMARY"
-          { gh --version; gh auth status; } >> "$S" || true
-          gh release view v3.1.7 --repo "$GITHUB_REPOSITORY" >> "$S" 2>&1 || gh release create v3.1.7 --repo "$GITHUB_REPOSITORY" --title "ICS COMPARE 3.1.7" --notes "Databases and Screens 3.1.7, signed single-file builds. Both assets carry their sha256." >> "$S" 2>&1
-          gh release upload v3.1.7 ics-compare-databases-3.1.7-single.exe ics-compare-screens-3.1.7-single.exe --clobber --repo "$GITHUB_REPOSITORY" >> "$S" 2>&1
-          gh release view v3.1.7 --repo "$GITHUB_REPOSITORY" --json url --jq '.url' >> "$S" 2>&1
-          gh release view v3.1.7 --repo "$GITHUB_REPOSITORY" --json assets --jq '.assets[] | .name + " " + (.size|tostring) + " " + .digest + " " + .url' >> "$S" 2>&1
-          echo done >> "$S"
