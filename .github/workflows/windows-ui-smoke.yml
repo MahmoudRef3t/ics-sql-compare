@@ -1,4 +1,4 @@
-# run marker: screens app 3.1.2, two real .frm forms, no design drawn, details under the list
+# run marker: screens app 3.1.2 rerun, English first, Before and After buttons, rows and details
 # Full UI matrix for an ICS SQL COMPARE build on a real Windows runner.
 # The build under test is the zip committed next to this workflow (ci/3.0.2), sha256 checked first.
 name: windows-ui-matrix
@@ -2587,13 +2587,18 @@ jobs:
               $titleS = [W]::Title($main)
               Sum ('- S: window title: "' + $titleS + '"')
               Check 'S: the window is the screens app' ($titleS -match 'Screens') ('title: "' + $titleS + '"')
+              $engS = Find-Name $main 'English'
+              if ($engS) { Invoke-El $engS | Out-Null; Start-Sleep -Seconds 2 }
+              Check 'S: the window is in English so the control names are readable' ($null -ne (Find-Name $main 'Compare')) ('Compare found after the switch: ' + ($null -ne (Find-Name $main 'Compare')))
               Shot $main 'S-1-launch.png' $false
               $paths = @($frmBefore, $frmAfter)
               $picked = 0
               for ($pi = 0; $pi -lt 2; $pi++) {
                   $cand = $null
                   $btns = Find-Type $main ([System.Windows.Automation.ControlType]::Button)
-                  if ($btns) { foreach ($b in $btns) { try { if ($b.Current.Name -match '\(no file\)') { $cand = $b; break } } catch { } } }
+                  $wantS = @('^Before:', '^After:')[$pi]
+                  if ($btns) { foreach ($b in $btns) { try { if ($b.Current.Name -match $wantS) { $cand = $b; break } } catch { } } }
+                  if (-not $cand -and $btns) { foreach ($b in $btns) { try { if ($b.Current.Name -match '\(no file\)') { $cand = $b; break } } catch { } } }
                   if (-not $cand) {
                       Sum ('- S: no "(no file)" pill left before pick ' + $pi)
                       break
