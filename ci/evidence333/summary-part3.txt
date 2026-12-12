@@ -1,0 +1,4 @@
+FAIL | Y: his Arabic body text renders intact in the code panes, both sides | source found: False; target found: False
+PASS | Y: the Arabic text is not turned into question marks or replacement boxes | question marks: False; replacement characters: False
+PASS | Y: no Arabic chrome anywhere on the window, accessible names included | hits: 0 -> 
+PASS | Y: the language toggle is gone | found 0 elements named that way
