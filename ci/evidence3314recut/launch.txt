@@ -1,0 +1,59 @@
+﻿SQL facts before app launch: Rig3314Source
+objects|FN|50
+objects|P |51
+objects|TR|10
+objects|U |2003
+objects|V |50
+rows|T0000|300000
+rows|T0001|50000
+rows|T0002|25000
+column|ProbeColumns.Name|160
+index|IX_ProbeIndexes|1|Code
+index|IX_ProbeIndexes|2|State
+procedure|CREATE PROCEDURE dbo.ProbeProcedure AS SELECT 11 AS Marker;
+presence|SourceOnlyObject|1
+presence|TargetOnlyObject|0
+SQL facts before app launch: Rig3314Peer
+objects|FN|50
+objects|P |51
+objects|TR|10
+objects|U |2003
+objects|V |50
+rows|T0000|300000
+rows|T0001|50000
+rows|T0002|25000
+column|ProbeColumns.Name|80
+index|IX_ProbeIndexes|1|Code
+procedure|CREATE PROCEDURE dbo.ProbeProcedure AS SELECT 22 AS Marker;
+presence|SourceOnlyObject|0
+presence|TargetOnlyObject|1
+SQL facts before app launch: Rig3314Scratch
+objects|FN|50
+objects|P |51
+objects|TR|10
+objects|U |2003
+objects|V |50
+rows|T0000|300000
+rows|T0001|50000
+rows|T0002|25000
+column|ProbeColumns.Name|80
+index|IX_ProbeIndexes|1|Code
+procedure|CREATE PROCEDURE dbo.ProbeProcedure AS SELECT 22 AS Marker;
+presence|SourceOnlyObject|0
+presence|TargetOnlyObject|1
+- photographed 01-native.png
+FileVersion: 3.3.14.0
+Window title: ICS COMPARE - Databases
+Window version text: ICS COMPARE 3.3.14
+Exception-text matches: 0
+Desktop bounds: {Width=1024, Height=768}
+Native bounds: 1040x736
+- photographed 02-maximized.png
+Maximized bounds: 1040x736
+- photographed 03-requested-1024x700.png
+1024x700 requested, observed bounds: 1024x700
+- photographed 04-populated.png
+Populated header/accessibility text: 4 of 2,165 | Different | dbo.SourceOnlyObject, Rename (Table) | Rename | renamed | dbo.ProbeProcedure, Update (Stored Procedure) | dbo.ProbeProcedure | ProbeProcedure | Changed objects | Changed objects | Different | Different | Only in source | Only in source | Only in target | Only in target | 4 of 4 objects selected
+Procedure became visible at 5.41 s
+- photographed 05-procedure-code.png
+Selected names: dbo.ProbeProcedure, Update (Stored Procedure) | dbo.ProbeProcedure | ProbeProcedure | dbo.ProbeProcedure
