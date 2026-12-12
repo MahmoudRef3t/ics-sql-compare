@@ -1,35 +1,35 @@
-PASS | F: the splash window is painted on every launch | missed on 0 runs
-PASS | A: main window opens | title: ICS COMPARE 3.0.38
-PASS | A source: pill is present | 
-PASS | A source: popover opens | 
-PASS | A source: popover has a close button | id="CloseSourcePopover" name="Close"
-PASS | A source: database picker is present | 
-PASS | A source: database list opens | 
-PASS | A source: database list shows no exception | exception text: 
-PASS | A source: database list shows CompareA | names: CompareA, CompareB, master, model, msdb, tempdb
-PASS | A source: a database row can be clicked | 
-PASS | A source: the clicked row is selected | selected: CompareA
-PASS | A source: the pill shows the chosen database | window texts: ICS | ICS COMPARE 3.0.38 | ?????? ????? ???????? | ?????? ??????? | CompareA | (localdb)\MSSQLLocalDB · Windows login | ? | ? | (pick a database) | no server yet · Windows login | ? | ?????? ? ???????
-PASS | A target: pill is present | 
-PASS | A target: popover opens | 
-PASS | A target: popover has a close button | id="CloseTargetPopover" name="Close"
-PASS | A target: database picker is present | 
-PASS | A target: database list opens | 
-PASS | A target: database list shows no exception | exception text: 
-PASS | A target: database list shows CompareB | names: CompareA, CompareB, master, model, msdb, tempdb
-PASS | A target: a database row can be clicked | 
-PASS | A target: the clicked row is selected | selected: CompareB
-PASS | A target: the pill shows the chosen database | window texts: ICS | ICS COMPARE 3.0.38 | ?????? ????? ???????? | ?????? ??????? | CompareA | (localdb)\MSSQLLocalDB · Windows login | ? | ? | CompareB | (localdb)\MSSQLLocalDB · Windows login | ? | ?????? ? ???????
-PASS | A: Compare is present | 
-PASS | A: Save script is disabled with no statements | IsEnabled=False
-FAIL | A: Copy is disabled with no statements | IsEnabled=missing
-PASS | A: Cancel is enabled during the read | IsEnabled=True id="CancelRead"
-PASS | A: pressing Cancel stops the read | card still up: False
-PASS | A: the window is clean after Cancel | rows: 0
-PASS | A: the comparing card Cancel carries the id CancelRead | id="CancelRead" name="Cancel the read"
-PASS | A: Save script is enabled once there are statements | IsEnabled=True
-PASS | A: Compare fills the object list | rows: 5
-PASS | A: no exception text on the window after Compare | found: 
 PASS | A: the object list fills after Compare | rows: 5
-FAIL | A: the compared count matches the number of rows | no "Compared N objects" status line; texts: ICS | ICS COMPARE 3.0.38 | ?????? ????? ???????? | ?????? ??????? | CompareA | (localdb)\MSSQLLocalDB · Windows login | ? | ?
-PASS | A: the list carries the expected differences | looking for NewTable and OldTable in: dbo.Customers, ????? (Table) dbo.Orders, ????? (Table) dbo.Wide, ????? (Table) dbo.OldTable, ????? (Table) dbo.NewTable, ??? (Table)
+PASS | A: the compared count matches the number of rows | status says 5, list has 5 rows ("Compared 5 objects · 3.3 s")
+PASS | A: the list carries the expected differences | looking for NewTable and OldTable in: dbo.Customers, Update (Table) dbo.Orders, Update (Table) dbo.Wide, Update (Table) dbo.OldTable, Add (Table) dbo.NewTable, Remove (Table)
+PASS | A: the list carries the changed table | looking for Customers
+PASS | A: both definition panes have an accessible name and id | id="SourceDefinition" name="Source definition" ; id="TargetDefinition" name="Target definition"
+PASS | A: Definitions shows DDL for the selected object | longest definition text: 266 chars, starts: CREATE TABLE [dbo].[Customers] ( [Id] int NOT NULL, [Name] nvarchar(80) NOT NULL, [City] nvarchar(60) NULL, 
+PASS | A: Script tab produces a script | script text: 7382 chars, starts: -- ============================================================ -- ICS COMPARE 3.1.0 - sync script -- Source : runnervm97w80\LOCALDB#F87088BB / CompareA -- 
+PASS | A: search box is present | 
+PASS | A: search by name filters the list | rows now: 1 of 5 -> dbo.Customers, Update (Table)
+PASS | A: a search with no match empties the list | rows: 0
+PASS | A: search by type filters the list | rows for "table": 5
+PASS | A: the list has group tick boxes | check boxes: 5
+PASS | A: a group tick toggles | before On after Off
+PASS | A: the group tick toggles back | now On
+PASS | A: Ctrl+F focuses the search box | focused id: ObjectSearchBox
+PASS | A: the splitter can be dragged | top before 415 after 365
+PASS | A: Save script is present | 
+PASS | A: Save script opens a save dialog | dialog: Save sync script
+PASS | A: the script is written to disk | file: D:\a\ics-sql-compare\ics-sql-compare\artifacts\saved-script.sql
+PASS | A: the script header version matches the build | header says "3.1.0", build is 3.1.0
+PASS | A: the script header does not carry the old product name | header line: -- ICS COMPARE 3.1.0 - sync script
+PASS | A: the statement numbers are contiguous from 1 | header declares 65, numbers found: 1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65
+PASS | A: the app closes cleanly with Alt+F4 | exited=True
+FAIL | A: the app writes its settings file on exit | missing: C:\Users\runneradmin\AppData\Roaming\ICS COMPARE\settings.ini
+PASS | B: main window opens | title: ICS COMPARE - Databases
+PASS | B source: pill is present | 
+PASS | B source: popover opens | 
+PASS | B source: popover has a close button | id="CloseSourcePopover" name="Close"
+PASS | B source: database picker is present | 
+PASS | B source: database list opens | 
+PASS | B source: database list shows no exception | exception text: 
+PASS | B source: database list shows CompareA | names: CompareA, CompareB, master, model, msdb, tempdb
+PASS | B source: a database row can be clicked | 
+PASS | B source: the clicked row is selected | selected: CompareA
+PASS | B source: the pill shows the chosen database | window texts: ICS | ICS COMPARE 3.1.0 | CompareA | (localdb)\MSSQLLocalDB · Windows login | ? | ? | CompareB | (localdb)\MSSQLLocalDB · Windows login | ? | Source to target | Target to source | ?

@@ -1,35 +1,35 @@
-PASS | O: the window opens at 1280x720 | title: ICS COMPARE 3.0.38
-FAIL | the gap from SourcePill to SwapSides is 10px | missing element: SourcePill
-FAIL | the gap from SwapSides to TargetPill is 10px | missing element: TargetPill
-FAIL | the gap from TargetPill to Compare is 14px | missing element: TargetPill
-FAIL | the gap from Compare to ToggleTheme is 14px | measured -37px
-PASS | the gap from ToggleTheme to MoreMenu is 8px | measured 8px
-PASS | O: there is a way into screen mode at 1280x720 | ModeScreen found as ControlType.RadioButton; control types: ControlType.Button,ControlType.Edit,ControlType.List,ControlType.Pane,ControlType.RadioButton,ControlType.Text,ControlType.Thumb
-PASS | O: the mode switch actually moved to screen mode at 1280x720 | ModeDatabase selected=False, ModeScreen selected=True
-PASS | O: screen mode is a change list with a details pane and no drawing at 1280x720 | lists 2; image controls 0; type filter present False; database-mode pills 0; the pane says: Pick two versions of the same screen.
-PASS | O: the window opens at 1920x1080 | title: ICS COMPARE 3.0.38
-FAIL | the gap from SourcePill to SwapSides is 10px | missing element: SourcePill
-FAIL | the gap from SwapSides to TargetPill is 10px | missing element: TargetPill
-FAIL | the gap from TargetPill to Compare is 14px | missing element: TargetPill
-FAIL | the gap from Compare to ToggleTheme is 14px | measured -37px
-PASS | the gap from ToggleTheme to MoreMenu is 8px | measured 8px
-PASS | O: there is a way into screen mode at 1920x1080 | ModeScreen found as ControlType.RadioButton; control types: ControlType.Button,ControlType.Edit,ControlType.List,ControlType.Pane,ControlType.RadioButton,ControlType.Text,ControlType.Thumb
-PASS | O: the mode switch actually moved to screen mode at 1920x1080 | ModeDatabase selected=False, ModeScreen selected=True
-PASS | O: screen mode is a change list with a details pane and no drawing at 1920x1080 | lists 2; image controls 0; type filter present False; database-mode pills 0; the pane says: Pick two versions of the same screen.
 PASS | Q: the window opens maximised when the settings say so | style 0x17CF0000
 PASS | Q: the window is still maximised after a restart | style 0x17CF0000
 FAIL | R: nothing English is left on the window in Arabic mode | Latin-only strings: CompareA | CompareB | English
 FAIL | R: nothing Arabic is left on the window in English mode | Arabic strings left: ????
-FAIL | N: the pair build lists databases | items -1
-FAIL | N: the single file lists databases | items -1
-PASS | M: the single file starts after its extraction folder was deleted | after deleting %TEMP%\.net: splash shown at 206 ms from process start (374 ms from the process being created) | main window shown at 473 ms from process start (637 ms from the process being created)
-PASS | F: cold 1 reaches a painted, responsive main window | main painted 707ms, responsive 731ms
-PASS | F: cold 2 reaches a painted, responsive main window | main painted 1065ms, responsive 1074ms
-PASS | F: cold 3 reaches a painted, responsive main window | main painted 648ms, responsive 678ms
-PASS | F: cold 4 reaches a painted, responsive main window | main painted 656ms, responsive 679ms
-PASS | F: cold 5 reaches a painted, responsive main window | main painted 931ms, responsive 939ms
-PASS | F: warm 1 reaches a painted, responsive main window | main painted 665ms, responsive 681ms
-PASS | F: warm 2 reaches a painted, responsive main window | main painted 653ms, responsive 674ms
-PASS | F: warm 3 reaches a painted, responsive main window | main painted 662ms, responsive 676ms
-PASS | F: warm 4 reaches a painted, responsive main window | main painted 649ms, responsive 666ms
-PASS | F: warm 5 reaches a painted, responsive main window | main painted 659ms, responsive 670ms
+PASS | A: main window opens | title: ICS COMPARE - Databases
+PASS | A source: pill is present | 
+PASS | A source: popover opens | 
+PASS | A source: popover has a close button | id="CloseSourcePopover" name="Close"
+PASS | A source: database picker is present | 
+PASS | A source: database list opens | 
+PASS | A source: database list shows no exception | exception text: 
+PASS | A source: database list shows CompareA | names: CompareA, CompareB, master, model, msdb, tempdb
+PASS | A source: a database row can be clicked | 
+PASS | A source: the clicked row is selected | selected: CompareA
+PASS | A source: the pill shows the chosen database | window texts: ICS | ICS COMPARE 3.1.0 | CompareA | (localdb)\MSSQLLocalDB · Windows login | ? | ? | CompareB | (localdb)MSSQLLocalDB · Windows login | ? | Source to target | Target to source | ?
+PASS | A target: pill is present | 
+PASS | A target: popover opens | 
+PASS | A target: popover has a close button | id="CloseTargetPopover" name="Close"
+PASS | A target: database picker is present | 
+PASS | A target: database list opens | 
+PASS | A target: database list shows no exception | exception text: 
+PASS | A target: database list shows CompareB | names: CompareA, CompareB, master, model, msdb, tempdb
+PASS | A target: a database row can be clicked | 
+PASS | A target: the clicked row is selected | selected: CompareB
+PASS | A target: the pill shows the chosen database | window texts: ICS | ICS COMPARE 3.1.0 | CompareA | (localdb)\MSSQLLocalDB · Windows login | ? | ? | CompareB | (localdb)\MSSQLLocalDB · Windows login | ? | Source to target | Target to source | ?
+PASS | A: Compare is present | 
+PASS | A: Save script is disabled with no statements | IsEnabled=False
+PASS | A: Copy is disabled with no statements | IsEnabled=False
+PASS | A: Cancel is enabled during the read | IsEnabled=True id="CancelRead"
+PASS | A: pressing Cancel stops the read | card still up: False
+PASS | A: the window is clean after Cancel | rows: 0
+PASS | A: the comparing card Cancel carries the id CancelRead | id="CancelRead" name="Cancel the read"
+PASS | A: Save script is enabled once there are statements | IsEnabled=True
+PASS | A: Compare fills the object list | rows: 5
+PASS | A: no exception text on the window after Compare | found: 
