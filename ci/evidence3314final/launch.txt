@@ -46,23 +46,258 @@ FileVersion: 3.3.14.0
 Window title: ICS COMPARE - Databases
 Window version text: ICS COMPARE 3.3.14
 Exception-text matches: 0
+Round 1 progress at 0.345 s: COMPARING | Starting…
+- photographed busy-compare-1.png
+Round 1 progress at 1.046 s: COMPARING | Reading source: tables and columns…
+Round 1 progress at 1.976 s: COMPARING | Reading source: indexes…
+Round 1 progress at 2.696 s: COMPARING | Reading target: views, procedures and functions…
+Round 1 progress at 3.555 s: 
+Compare 1: observed completion=True; elapsed=3.60s; initial working set=182210560; peak sampled working set=260591616; final working set=293232640; private=203145216 bytes; message probes answered=9; missed=0; 4 of 4 objects selected
 - photographed compared-1024x700.png
-Count and footer text: 4 of 2,164 | Read at 22:24:05. | 4 of 4 objects selected | 2160 identical objects are hidden. Nothing has been run.
+Count and footer text: 4 of 2,164 | Read at 23:38:53. | 4 of 4 objects selected | 2160 identical objects are hidden. Nothing has been run.
 - photographed compared-maximized.png
 Maximized bounds: 1040x736
 - photographed procedure-selected.png
-Code horizontal bar 1: value=99730, maximum=99730
-Code horizontal bar 2: value=99730, maximum=99730
-Code horizontal bars moved to maximum: 2
-- photographed procedure-scroll-end.png
-- photographed apply-confirmation.png
-Confirmation header (no Apply): 5 statement(s) on  runnervm97w80\LOCALDB#2F3573E0 / Rig3314Scratch
-Before drag: window 1024x700; splitter x=405, w=9, h=505; pixels left/right=405/610
-Drag right: window 1024x700; splitter x=1015, w=9, h=505; pixels left/right=1015/0
+SQL length/newlines/marker Rig3314Source: 576|0|559
+SQL length/newlines/marker Rig3314Scratch: 576|0|559
+SourceDefinition text length=576; LF=0; CR=0; marker=True
+SourceDefinition scroll min=0, current=0, max=3285.88
+TargetDefinition text length=576; LF=0; CR=0; marker=True
+TargetDefinition scroll min=0, current=0, max=3286.88
+Long-line code view before scrolling: SourceDefinition text length=576; LF=0; CR=0; farMarker=True; endMarker=False; head=CREATE PROCEDURE dbo.ProbeProcedure AS SELECT 11 AS Marker; 
+Long-line code view before scrolling: TargetDefinition text length=576; LF=0; CR=0; farMarker=True; endMarker=False; head=CREATE PROCEDURE dbo.ProbeProcedure AS SELECT 22 AS Marker; 
+Scroll fraction 0 actual 0
+Scroll fraction 0 actual 0
+- photographed scroll-0.png
+Scroll fraction 0.025 actual 82.147
+Scroll fraction 0.025 actual 82.172
+- photographed scroll-0.025.png
+Scroll fraction 0.5 actual 1642.94
+Scroll fraction 0.5 actual 1643.44
+- photographed scroll-0.5.png
+Scroll fraction 0.75 actual 2464.41
+Scroll fraction 0.75 actual 2465.16
+- photographed scroll-0.75.png
+Scroll fraction 0.95 actual 3121.586
+Scroll fraction 0.95 actual 3122.536
+- photographed scroll-0.95.png
+Scroll fraction 1 actual 3285.88
+Scroll fraction 1 actual 3286.88
+- photographed scroll-1.png
+Pointer hit test before right-and-recover: type=ControlType.Thumb; id=PaneSplitter; name=Drag to give the objects or the definitions more room
+Splitter transform CanMove=True
+Fresh right-and-recover, requested 1024: window 1024x700; splitter x=411, w=9, h=505; pixels left/right=411/604
+Fresh right-and-recover, requested 1024: SourceDefinition x=431 width=267
+Fresh right-and-recover, requested 1024: TargetDefinition x=708 width=266
+Five-pixel probe right: asked 5 px; left before=411 after=416 delta=5
+Five-pixel probe left: asked -5 px; left before=416 after=411 delta=-5
+Grip verdict from the probes: confirmed, at least one 5 px move took
+Dragged toward objects 300 px: window 1024x700; splitter x=350, w=9, h=505; pixels left/right=350/665
+Dragged toward objects 300 px: SourceDefinition x=370 width=297
+Dragged toward objects 300 px: TargetDefinition x=677 width=297
+- photographed splitter-300.png
+Right extreme: window 1024x700; splitter x=650, w=9, h=505; pixels left/right=650/365
+Right extreme: SourceDefinition x=670 width=147
+Right extreme: TargetDefinition x=827 width=147
 - photographed splitter-right.png
-Right-drag collapse or offscreen handle; starting a fresh app to exercise left independently.
-Fresh start before left: window 1024x700; splitter x=405, w=9, h=505; pixels left/right=405/610
-Drag left: window 1024x700; splitter x=325, w=9, h=505; pixels left/right=325/690
+Right extreme card text: Objects | 4 of 2,164 | Different | Changed objects | Only in source | Only in target
+Right extreme header button: id=SourcePill name=Source database x=224 y=39 w=245 h=48
+Right extreme header button: id=TargetPill name=Target database x=523 y=39 w=244 h=48
+Right extreme header button: id=SwapSides name=Swap source and target x=479 y=39 w=34 h=48
+Right extreme header button: id=Compare name=Compare x=781 y=39 w=96 h=48
+Right extreme header button: id=ToggleTheme name=Switch between the light and dark theme x=891 y=46 w=51 h=33
+Right extreme header button: id=MoreMenu name=Recent pairs, snapshots, about the program x=950 y=46 w=42 h=33
+Right extreme header button: id=TypeFilter name=Filter by object type x=604 y=120 w=34 h=24
+Right extreme header button: id=TypeChip name=All, 0 x=39 y=152 w=49 h=30
+Right extreme header button: id=TypeChip name=Tables, 0 x=94 y=152 w=66 h=30
+Right extreme header button: id=TypeChip name=Views, 0 x=166 y=152 w=64 h=30
+Right extreme header button: id=TypeChip name=Procedures, 0 x=236 y=152 w=88 h=30
+Right extreme header button: id=TypeChip name=Functions, 0 x=330 y=152 w=83 h=30
+Right extreme header button: id=TypeChip name=Triggers, 0 x=419 y=152 w=74 h=30
+Right extreme header button: id=StatusChangedObjects name=Changed objects x=659 y=120 w=74 h=77
+Right extreme header button: id=StatusDifferent name=Different x=741 y=120 w=74 h=77
+Right extreme header button: id=StatusOnlyInSource name=Only in source x=823 y=120 w=73 h=77
+Right extreme header button: id=StatusOnlyInTarget name=Only in target x=904 y=120 w=81 h=77
+Dragged back toward the middle in the same session: window 1024x700; splitter x=508, w=9, h=505; pixels left/right=508/507
+Dragged back toward the middle in the same session: SourceDefinition x=528 width=218
+Dragged back toward the middle in the same session: TargetDefinition x=756 width=218
+- photographed right-recovered.png
+Dragged back to the left extreme in the same session: window 1024x700; splitter x=350, w=9, h=505; pixels left/right=350/665
+Dragged back to the left extreme in the same session: SourceDefinition x=370 width=297
+Dragged back to the left extreme in the same session: TargetDefinition x=677 width=297
+- photographed right-recovered-left.png
+Focus after request: id=PaneSplitter; type=ControlType.Thumb; hasKeyboardFocus=True
+Keyboard after one Right: window 1024x700; splitter x=360, w=9, h=505; pixels left/right=360/655
+Keyboard after 200 Right: window 1024x700; splitter x=650, w=9, h=505; pixels left/right=650/365
+- photographed keyboard-right.png
+Keyboard after 200 Left: window 1024x700; splitter x=350, w=9, h=505; pixels left/right=350/665
+- photographed keyboard-left.png
+Pointer hit test before keyboard-max: type=ControlType.Thumb; id=PaneSplitter; name=Drag to give the objects or the definitions more room
+Splitter transform CanMove=True
+Fresh keyboard-max, requested 1024: window 1024x700; splitter x=411, w=9, h=505; pixels left/right=411/604
+Fresh keyboard-max, requested 1024: SourceDefinition x=431 width=267
+Fresh keyboard-max, requested 1024: TargetDefinition x=708 width=266
+Keyboard right batch 1: window 1024x700; splitter x=650, w=9, h=505; pixels left/right=650/365
+Keyboard right batch 2: window 1024x700; splitter x=650, w=9, h=505; pixels left/right=650/365
+Keyboard right batch 3: window 1024x700; splitter x=650, w=9, h=505; pixels left/right=650/365
+Keyboard right batch 4: window 1024x700; splitter x=650, w=9, h=505; pixels left/right=650/365
+Keyboard right batch 5: window 1024x700; splitter x=650, w=9, h=505; pixels left/right=650/365
+Keyboard right batch 6: window 1024x700; splitter x=650, w=9, h=505; pixels left/right=650/365
+- photographed keyboard-max-right.png
+Keyboard left batch 1: window 1024x700; splitter x=350, w=9, h=505; pixels left/right=350/665
+Keyboard left batch 2: window 1024x700; splitter x=350, w=9, h=505; pixels left/right=350/665
+Keyboard left batch 3: window 1024x700; splitter x=350, w=9, h=505; pixels left/right=350/665
+Keyboard left batch 4: window 1024x700; splitter x=350, w=9, h=505; pixels left/right=350/665
+Keyboard left batch 5: window 1024x700; splitter x=350, w=9, h=505; pixels left/right=350/665
+Keyboard left batch 6: window 1024x700; splitter x=350, w=9, h=505; pixels left/right=350/665
+- photographed keyboard-max-left.png
+Pointer hit test before persist: type=ControlType.Thumb; id=PaneSplitter; name=Drag to give the objects or the definitions more room
+Splitter transform CanMove=True
+Fresh persist, requested 1024: window 1024x700; splitter x=411, w=9, h=505; pixels left/right=411/604
+Fresh persist, requested 1024: SourceDefinition x=431 width=267
+Fresh persist, requested 1024: TargetDefinition x=708 width=266
+Persist: dragged to objects about 600 px: window 1024x700; splitter x=600, w=9, h=505; pixels left/right=600/415
+Persist: dragged to objects about 600 px: SourceDefinition x=620 width=172
+Persist: dragged to objects about 600 px: TargetDefinition x=802 width=172
+- photographed persist-before.png
+Persist: the app closed normally after the drag, CloseMainWindow returned True
+Persist: after the relaunch at 1024: window 1024x700; splitter x=604, w=9, h=505; pixels left/right=604/411
+Persist: after the relaunch at 1024: SourceDefinition x=624 width=170
+Persist: after the relaunch at 1024: TargetDefinition x=804 width=170
+- photographed persist-after.png
+Pointer hit test before left: type=ControlType.Thumb; id=PaneSplitter; name=Drag to give the objects or the definitions more room
+Splitter transform CanMove=True
+Fresh left, requested 1024: window 1024x700; splitter x=411, w=9, h=505; pixels left/right=411/604
+Fresh left, requested 1024: SourceDefinition x=431 width=267
+Fresh left, requested 1024: TargetDefinition x=708 width=266
+Drag left: window 1024x700; splitter x=350, w=9, h=505; pixels left/right=350/665
 - photographed splitter-left.png
-Drag middle: window 1024x700; splitter x=507, w=9, h=505; pixels left/right=507/508
-- photographed splitter-middle.png
+Left extreme: window 1024x700; splitter x=350, w=9, h=505; pixels left/right=350/665
+Left extreme: SourceDefinition x=370 width=297
+Left extreme: TargetDefinition x=677 width=297
+Pointer hit test before 940: type=ControlType.Thumb; id=PaneSplitter; name=Drag to give the objects or the definitions more room
+Splitter transform CanMove=True
+Fresh 940, requested 940: window 940x700; splitter x=377, w=9, h=505; pixels left/right=377/554
+Fresh 940, requested 940: SourceDefinition x=397 width=242
+Fresh 940, requested 940: TargetDefinition x=649 width=242
+- photographed fresh-940.png
+Fresh 940 card text: Objects | 4 of 2,164 | Different | Changed objects | Only in source | Only in target
+Fresh 940 header button: id=SourcePill name=Source database x=224 y=39 w=203 h=48
+Fresh 940 header button: id=TargetPill name=Target database x=481 y=39 w=202 h=48
+Fresh 940 header button: id=SwapSides name=Swap source and target x=437 y=39 w=34 h=48
+Fresh 940 header button: id=Compare name=Compare x=697 y=39 w=96 h=48
+Fresh 940 header button: id=ToggleTheme name=Switch between the light and dark theme x=807 y=46 w=51 h=33
+Fresh 940 header button: id=MoreMenu name=Recent pairs, snapshots, about the program x=866 y=46 w=42 h=33
+Fresh 940 header button: id=TypeFilter name=Filter by object type x=331 y=120 w=34 h=24
+Fresh 940 header button: id=TypeChip name=All, 0 x=39 y=152 w=49 h=30
+Fresh 940 header button: id=TypeChip name=Tables, 0 x=94 y=152 w=66 h=30
+Fresh 940 header button: id=TypeChip name=Views, 0 x=166 y=152 w=64 h=30
+Fresh 940 header button: id=TypeChip name=Procedures, 0 x=236 y=152 w=88 h=30
+Fresh 940 header button: id=StatusChangedObjects name=Changed objects x=386 y=120 w=121 h=63
+Fresh 940 header button: id=StatusDifferent name=Different x=515 y=120 w=121 h=63
+Fresh 940 header button: id=StatusOnlyInSource name=Only in source x=644 y=120 w=121 h=63
+Fresh 940 header button: id=StatusOnlyInTarget name=Only in target x=773 y=120 w=128 h=63
+Pointer hit test before below-minimum: type=ControlType.Thumb; id=PaneSplitter; name=Drag to give the objects or the definitions more room
+Splitter transform CanMove=True
+Fresh below-minimum, requested 600: window 940x700; splitter x=377, w=9, h=505; pixels left/right=377/554
+Fresh below-minimum, requested 600: SourceDefinition x=397 width=242
+Fresh below-minimum, requested 600: TargetDefinition x=649 width=242
+- photographed fresh-below-minimum.png
+Fresh below-minimum card text: Objects | 4 of 2,164 | Different | Changed objects | Only in source | Only in target
+Fresh below-minimum header button: id=SourcePill name=Source database x=224 y=39 w=203 h=48
+Fresh below-minimum header button: id=TargetPill name=Target database x=481 y=39 w=202 h=48
+Fresh below-minimum header button: id=SwapSides name=Swap source and target x=437 y=39 w=34 h=48
+Fresh below-minimum header button: id=Compare name=Compare x=697 y=39 w=96 h=48
+Fresh below-minimum header button: id=ToggleTheme name=Switch between the light and dark theme x=807 y=46 w=51 h=33
+Fresh below-minimum header button: id=MoreMenu name=Recent pairs, snapshots, about the program x=866 y=46 w=42 h=33
+Fresh below-minimum header button: id=TypeFilter name=Filter by object type x=331 y=120 w=34 h=24
+Fresh below-minimum header button: id=TypeChip name=All, 0 x=39 y=152 w=49 h=30
+Fresh below-minimum header button: id=TypeChip name=Tables, 0 x=94 y=152 w=66 h=30
+Fresh below-minimum header button: id=TypeChip name=Views, 0 x=166 y=152 w=64 h=30
+Fresh below-minimum header button: id=TypeChip name=Procedures, 0 x=236 y=152 w=88 h=30
+Fresh below-minimum header button: id=StatusChangedObjects name=Changed objects x=386 y=120 w=121 h=63
+Fresh below-minimum header button: id=StatusDifferent name=Different x=515 y=120 w=121 h=63
+Fresh below-minimum header button: id=StatusOnlyInSource name=Only in source x=644 y=120 w=121 h=63
+Fresh below-minimum header button: id=StatusOnlyInTarget name=Only in target x=773 y=120 w=128 h=63
+End-to-end pass starts on a fresh copy Rig3314Apply seeded from the same definition as the scratch target
+End-to-end pills: Rig3314Source | Rig3314Apply | (localdb)\MSSQLLocalDB / Rig3314Source | (localdb)\MSSQLLocalDB / Rig3314Apply
+Round 1 progress at 0.413 s: COMPARING | Starting…
+- photographed busy-compare-1.png
+Round 1 progress at 0.904 s: COMPARING | Reading target: tables and columns…
+Round 1 progress at 1.648 s: COMPARING | Reading target: indexes…
+Round 1 progress at 2.93 s: COMPARING | Reading target: keys and constraints…
+Round 1 progress at 3.305 s: COMPARING | Reading source: sequences…
+Round 1 progress at 3.691 s: COMPARING | Reading source: permissions…
+Round 1 progress at 4.138 s: 
+Compare 1: observed completion=True; elapsed=4.18s; initial working set=210558976; peak sampled working set=287264768; final working set=303005696; private=214982656 bytes; message probes answered=10; missed=0; 4 of 4 objects selected
+- photographed apply-01-compared.png
+End-to-end footer: 4 of 2,164 | Read at 23:40:09. | 4 of 4 objects selected | 2160 identical objects are hidden. Nothing has been run.
+Tickable box at 60,312 state=On
+Tickable box at 60,361 state=On
+Tickable box at 60,410 state=On
+Tickable box at 60,459 state=On
+Tickable boxes found=4; not On=0
+Save script saved-script.sql: wrote 1758 bytes
+- photographed apply-03-preview.png
+Apply preview text: RUN THESE STATEMENTS? ~ 5 statement(s) on  runnervm97w80\LOCALDB#2990FCA2 / Rig3314Apply ~ rename dbo.TargetOnlyObject to SourceOnlyObject ~ • ~ rename dbo.TargetOnlyObject to SourceOnlyObject ~ drop index IX_ProbeIndexes on dbo.ProbeIndexes ~ • ~ drop index IX_ProbeIndexes on dbo.ProbeIndexes ~ alter column Name to nvarchar(80) ~ • ~ alter column Name to nvarchar(80) ~ create index IX_ProbeIndexes on dbo.ProbeIndexes ~ • ~ create index IX_ProbeIndexes on dbo.ProbeIndexes ~ create or alter stored procedure dbo.ProbeProcedure ~ • ~ create or alter stored procedure dbo.ProbeProcedure ~ 1 of these drop objects and cannot be undone by re-running the comparison. ~ Everything runs inside one transaction: if a statement fails, the whole script is rolled back. A rollback script is saved next to the log. ~ Cancel ~ Cancel ~ Apply the statements ~ Apply  5  statements
+Confirmed disposable destination: 5 statement(s) on  runnervm97w80\LOCALDB#2990FCA2 / Rig3314Apply
+Script saved before the preview was opened: preview statement count=5; file statement count=5; preview chars=737; file chars=1526; file-inside-preview=False
+Script saved before the preview was opened: file mentions ProbeColumns = True
+Script saved before the preview was opened: file mentions ProbeIndexes = True
+Script saved before the preview was opened: file mentions ProbeProcedure = True
+Script saved before the preview was opened: file mentions SourceOnlyObject = True
+Script saved before the preview was opened: file mentions TargetOnlyObject = True
+Apply status probes: 1 answered, 0 missed; status: One transaction. If a statement fails, everything is rolled back.
+- photographed apply-04-applied.png
+Save script saved-script-after-apply.sql: no save dialog appeared; the main window's buttons follow
+Button: id=SourcePill name=Source database enabled=True
+Button: id=TargetPill name=Target database enabled=True
+Button: id=SwapSides name=Swap source and target enabled=True
+Button: id=Compare name=Compare enabled=True
+Button: id=ToggleTheme name=Switch between the light and dark theme enabled=True
+Button: id=MoreMenu name=Recent pairs, snapshots, about the program enabled=True
+Button: id=TypeFilter name=Filter by object type enabled=True
+Button: id=TypeChip name=All, 0 enabled=True
+Button: id=TypeChip name=Tables, 0 enabled=True
+Button: id=TypeChip name=Views, 0 enabled=True
+Button: id=TypeChip name=Procedures, 0 enabled=True
+Button: id=TypeChip name=Functions, 0 enabled=True
+Button: id=TypeChip name=Triggers, 0 enabled=True
+Button: id=StatusChangedObjects name=Changed objects enabled=True
+Button: id=StatusDifferent name=Different enabled=True
+Button: id=StatusOnlyInSource name=Only in source enabled=True
+Button: id=StatusOnlyInTarget name=Only in target enabled=True
+Button: id=ShowAllDefinition name=Show all enabled=True
+Button: id=DismissOutcome name=Dismiss enabled=True
+Button: id=RunOnTarget name=Run on target... enabled=False
+Button: id=SaveScript name=Save the script to a file enabled=False
+Script saved after Apply: no saved script to compare
+Apply copy after the run: objects|FN|50
+Apply copy after the run: objects|P |51
+Apply copy after the run: objects|TR|10
+Apply copy after the run: objects|U |2003
+Apply copy after the run: objects|V |50
+Apply copy after the run: rows|T0000|300000
+Apply copy after the run: rows|T0001|50000
+Apply copy after the run: rows|T0002|25000
+Apply copy after the run: column|ProbeColumns.Name|160
+Apply copy after the run: index|IX_ProbeIndexes|1|Code
+Apply copy after the run: index|IX_ProbeIndexes|2|State
+Apply copy after the run: procedure|CREATE   PROCEDURE dbo.ProbeProcedure AS SELECT 11 AS Marker; -- 0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 0123
+Apply copy after the run: presence|SourceOnlyObject|1
+Apply copy after the run: presence|TargetOnlyObject|0
+Apply copy definition lines: 578|0
+Multiline definition Rig3314Source: 387|14|361
+Multiline definition Rig3314Scratch: 387|14|361
+Round 1 progress at 0.307 s: COMPARING | Starting…
+- photographed busy-compare-1.png
+Round 1 progress at 0.729 s: COMPARING | Reading source: tables and columns…
+Round 1 progress at 1.397 s: COMPARING | Reading target: indexes…
+Round 1 progress at 2.057 s: COMPARING | Reading target: keys and constraints…
+Round 1 progress at 2.415 s: COMPARING | Reading target: sequences…
+Round 1 progress at 3.089 s: 
+Compare 1: observed completion=True; elapsed=3.16s; initial working set=194269184; peak sampled working set=270262272; final working set=298373120; private=211607552 bytes; message probes answered=8; missed=0; 4 of 4 objects selected
+- photographed multiline-selected.png
+Multiline count text: 4 of 2,164 | Read at 23:40:36. | 4 of 4 objects selected | 2160 identical objects are hidden. Nothing has been run.
+Multiline code view: SourceDefinition text length=119; LF=6; CR=0; farMarker=False; endMarker=False; head=⋯ 1 lines BEGIN SET NOCOUNT ON; DECLARE @a int = 1;
+Multiline code view: TargetDefinition text length=119; LF=6; CR=0; farMarker=False; endMarker=False; head=⋯ 1 lines BEGIN SET NOCOUNT ON; DECLARE @a int = 9;
