@@ -1,35 +1,11 @@
-PASS | A: the object list fills after Compare | rows: 5
-FAIL | A: the compared count matches the number of rows | no "Compared N objects" status line; texts: ICS | ICS COMPARE 3.1.1 | CompareA | (localdb)\MSSQLLocalDB · Windows login | ? | ? | CompareB | (localdb)\MSSQLLocalDB · Windows login
-PASS | A: the list carries the expected differences | looking for NewTable and OldTable in: dbo.Customers, ????? (Table) dbo.Orders, ????? (Table) dbo.Wide, ????? (Table) dbo.OldTable, ????? (Table) dbo.NewTable, ??? (Table)
-PASS | A: the list carries the changed table | looking for Customers
-PASS | A: both definition panes have an accessible name and id | id="SourceDefinition" name="Source definition" ; id="TargetDefinition" name="Target definition"
-PASS | A: Definitions shows DDL for the selected object | longest definition text: 266 chars, starts: CREATE TABLE [dbo].[Customers] ( [Id] int NOT NULL, [Name] nvarchar(80) NOT NULL, [City] nvarchar(60) NULL, 
-PASS | A: Script tab produces a script | script text: 7382 chars, starts: -- ============================================================ -- ICS COMPARE 3.1.1 - sync script -- Source : runnervm97w80\LOCALDB#5D31A35B / CompareA -- 
-PASS | A: search box is present | 
-PASS | A: search by name filters the list | rows now: 1 of 5 -> dbo.Customers, ????? (Table)
-PASS | A: a search with no match empties the list | rows: 0
-PASS | A: search by type filters the list | rows for "table": 5
-PASS | A: the list has group tick boxes | check boxes: 5
-PASS | A: a group tick toggles | before On after Off
-PASS | A: the group tick toggles back | now On
-PASS | A: Ctrl+F focuses the search box | focused id: ObjectSearchBox
-PASS | A: the splitter can be dragged | top before 415 after 365
-PASS | A: Save script is present | 
-PASS | A: Save script opens a save dialog | dialog: Save sync script
-PASS | A: the script is written to disk | file: D:\a\ics-sql-compare\ics-sql-compare\artifacts\saved-script.sql
-PASS | A: the script header version matches the build | header says "3.1.1", build is 3.1.1
-PASS | A: the script header does not carry the old product name | header line: -- ICS COMPARE 3.1.1 - sync script
-PASS | A: the statement numbers are contiguous from 1 | header declares 65, numbers found: 1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65
-PASS | A: the app closes cleanly with Alt+F4 | exited=True
-PASS | A: the picked source database is saved in the connection string | saved: source=Data Source=(localdb)\\MSSQLLocalDB;Initial Catalog=CompareA;Integrated Security=True;Connect Timeout=15;Trust Server Certificate=True;Application Name="ICS COMPARE"
-PASS | A: the picked target database is saved in the connection string | saved: target=Data Source=(localdb)\\MSSQLLocalDB;Initial Catalog=CompareB;Integrated Security=True;Connect Timeout=15;Trust Server Certificate=True;Application Name="ICS COMPARE"
-FAIL | U: the first Compare after the instance was stopped connects | 7.4 s; 
-PASS | V: there are two copy controls | found 2
-FAIL | V: both copy controls are disabled when the two sides are the same database | enabled states: True, True
-PASS | V: both copy controls are enabled when the two sides differ | enabled states: True, True
-FAIL | V: a copy control changes one side and leaves the other as it was | source Source database->Source database, target Target database->Target database
-PASS | V target: pill is present | 
-PASS | V target: popover opens | 
-PASS | V target: popover has a close button | id="CloseTargetPopover" name="Close"
-PASS | V target: database picker is present | 
-PASS | V target: database list opens | 
+PASS | V same target: popover opens | 
+PASS | V same target: popover has a close button | id="CloseTargetPopover" name="Close"
+PASS | V same target: database picker is present | 
+PASS | V same target: database list opens | 
+PASS | V same target: database list shows no exception | exception text: 
+PASS | V same target: database list shows CompareA | names: CompareA, CompareB, master, model, msdb, tempdb
+PASS | V same target: a database row can be clicked | 
+PASS | V same target: the clicked row is selected | selected: CompareA
+PASS | V same target: the pill shows the chosen database | window texts: ICS | ICS COMPARE 3.1.1 | CompareA | (localdb)\MSSQLLocalDB · Windows login | ? | ? | CompareA | (localdb)\MSSQLLocalDB · Windows login | ? | ?????? ? ??????? | ??????? ? ?????? | ?
+PASS | V: both sides really show the same database | source "CompareA (localdb)\MSSQLLocalDB · Windows login ? ?", target "CompareA (localdb)\MSSQLLocalDB · Windows login ?"
+PASS | V: both copy controls are disabled when the two sides are the same database | enabled states: False, False

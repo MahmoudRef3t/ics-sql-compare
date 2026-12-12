@@ -1,11 +1,11 @@
-[07:16:44] ## UI matrix run
-[07:16:44] - build under test: file version 3.1.1.0, product 3.1.1
-[07:16:44] - screen 1024x768, session 2
-[07:16:44] ## The LocalDB instance at the start of the matrix
-[07:16:44] ```
-[07:16:44] MSSQLLocalDB
-[07:16:44] ---
-[07:16:44] Name:               MSSQLLocalDB
+[07:28:37] ## UI matrix run
+[07:28:37] - build under test: file version 3.1.1.0, product 3.1.1
+[07:28:37] - screen 1024x768, session 2
+[07:28:37] ## The LocalDB instance at the start of the matrix
+[07:28:37] ```
+[07:28:37] MSSQLLocalDB
+[07:28:37] ---
+[07:28:37] Name:               MSSQLLocalDB
 
 Version:            17.0.4025.3
 
@@ -17,12 +17,12 @@ Auto-create:        Yes
 
 State:              Stopped
 
-Last start time:    12/12/2026 7:16:36 AM
+Last start time:    12/12/2026 7:28:28 AM
 
 Instance pipe name: 
 
-[07:16:44] ---
-[07:16:44] Name:               MSSQLLocalDB
+[07:28:37] ---
+[07:28:37] Name:               MSSQLLocalDB
 
 Version:            17.0.4025.3
 
@@ -34,699 +34,117 @@ Auto-create:        Yes
 
 State:              Stopped
 
-Last start time:    12/12/2026 7:16:36 AM
+Last start time:    12/12/2026 7:28:28 AM
 
 Instance pipe name: 
 
 
-[07:16:44] ```
-[07:16:44] - the instance is not contacted here on purpose: the first launch of the app has to start it, and a sqlcmd here would start it first
-[07:16:44] - LocalDB state just before the first app launch: Stopped
-[07:16:44] ## Phase Q: the window opens maximised and remembers it
-[07:16:48] - window appeared: title "ICS COMPARE" 460x190 at 3400ms
-[07:16:49] - shot splash-34.png: 460x190 colors=1 printwindow=True
-[07:16:49] inline image splash-34.png 728 bytes
-[07:16:49] - window appeared: title "ICS COMPARE - Databases" 1040x736 at 3500ms
-[07:16:50] - shot splash-35.png: 1040x736 colors=116 printwindow=True (the window is mirrored, the picture was flipped back)
-[07:16:50] inline image splash-35.png 37372 bytes
-[07:16:50] - main window found by fallback: title "ICS COMPARE - Databases" 1040x736 class "HwndWrapper[IcsCompare.Databases;;ec5704d9-cf7f-463e-912d-4535365f0f79]"
-[07:16:53] - Q: window style 0x17CF0000 maximised=True, rect 1040x736 at -8,-8, desktop x, work area 1024x720 at 0,0
-[07:16:54] - **PASS** Q: the window opens maximised when the settings say so: style 0x17CF0000
-[07:16:54] - shot Q-maximised.png: 1040x736 colors=116 printwindow=True (the window is mirrored, the picture was flipped back)
-[07:16:54] inline image Q-maximised.png 37372 bytes
-[07:16:58] - window appeared: title "ICS COMPARE" 460x190 at 500ms
-[07:16:58] - shot splash-5.png: 460x190 colors=1 printwindow=True
-[07:16:58] inline image splash-5.png 728 bytes
-[07:16:58] - window appeared: title "ICS COMPARE - Databases" 1040x736 at 600ms
-[07:16:58] - shot splash-6.png: 1040x736 colors=116 printwindow=True (the window is mirrored, the picture was flipped back)
-[07:16:58] inline image splash-6.png 37372 bytes
-[07:17:02] - main window found by fallback: title "ICS COMPARE - Databases" 1040x736 class "HwndWrapper[IcsCompare.Databases;;0cbf1558-3852-4fe9-b4a9-c86989e3647d]"
-[07:17:04] - **PASS** Q: the window is still maximised after a restart: style 0x17CF0000
-[07:17:04] - shot Q-maximised-after-restart.png: 1040x736 colors=116 printwindow=True (the window is mirrored, the picture was flipped back)
-[07:17:04] inline image Q-maximised-after-restart.png 37372 bytes
-[07:17:07] ## Phase R: the language switch
-[07:17:08] - window appeared: title "ICS COMPARE" 460x190 at 600ms
-[07:17:09] - shot splash-6.png: 460x190 colors=1 printwindow=True
-[07:17:09] inline image splash-6.png 728 bytes
-[07:17:09] - window appeared: title "ICS COMPARE - Databases" 1040x736 at 700ms
-[07:17:09] - shot splash-7.png: 1040x736 colors=9 printwindow=True (the window is mirrored, the picture was flipped back)
-[07:17:09] inline image splash-7.png 9995 bytes
-[07:17:13] - main window found by fallback: title "ICS COMPARE - Databases" 1040x736 class "HwndWrapper[IcsCompare.Databases;;ca899c25-a970-4470-9da6-1029eb5ab7bc]"
-[07:17:16] - R: language radios found: Arabic=True, English=True
-[07:17:19] - R: in Arabic mode, text elements 35, with Arabic 20, Latin-only 3 -> CompareA | CompareB | English
-[07:17:19] - R: every text element in Arabic mode with its place on screen: "ICS" at 989,49 13x11 | "ICS COMPARE 3.1.1" at 862,45 110x17 | "CompareA" at 740,39 81x17 | "(localdb)MSSQLLocalDB · Windows login" at 740,57 81x13 | "?" at 724,49 8x12 | "?" at 719,44 103x21 | "CompareB" at 394,39 80x17 | "(localdb)MSSQLLocalDB · Windows login" at 394,57 80x13 | "?" at 378,49 8x12 | "?????? ? ???????" at 607,47 87x15 | "??????? ? ??????" at 496,47 87x15 | "?" at 593,44 14x20 | "??????" at 290,46 31x17 | "…" at 155,42 14x20 | "????" at 91,47 25x15 | "English" at 30,47 37x15 | "??? ?????? ?? ?????" at 699,107 298x16 | "?? ??????? 8" at 609,107 56x16 | "?" at 595,108 8x15 | "????" at 16,108 513x14 | "?????" at 849,146 100x13 | "?????" at 369,146 480x13 | "???????" at 299,146 70x13 | "??? ???? ??????" at 39,146 260x13 | "??? ???? ???? ??????" at 443,270 138x19 | "???? ?????? ???? ???? ?????????. ??? ?????? ???? ????? ????? ?????." at 357,295 310x14 | "?????????" at 945,435 42x15 | "?????????" at 877,435 46x15 | "????????" at 809,435 46x15 | "?? ????? ??? ?????? ???? ??? ?????" at 39,459 166x25 | "???? ???????. ???? ???? ???? ???? ???? ??????." at 27,495 270x16 | "" at 282,676 726x17 | "" at 282,695 726x15 | "???? ??? ???????…" at 156,684 93x17 | "???? ????????" at 32,684 81x17
-[07:17:19] - **FAIL** R: nothing English is left on the window in Arabic mode: Latin-only strings: CompareA | CompareB | English
-[07:17:19] - shot R-arabic.png: 1040x736 colors=116 printwindow=True (the window is mirrored, the picture was flipped back)
-[07:17:19] inline image R-arabic.png 37372 bytes
-[07:17:21] - R: in English mode, text elements 35, Latin-only 21, still Arabic 1 -> ????
-[07:17:21] - R: every text element in English mode with its place on screen: "ICS" at 22,49 13x11 | "ICS COMPARE 3.1.1" at 52,45 110x17 | "CompareA" at 203,39 90x17 | "(localdb)MSSQLLocalDB · Windows login" at 203,57 90x13 | "?" at 301,49 8x12 | "?" at 202,44 112x21 | "CompareB" at 541,39 89x17 | "(localdb)MSSQLLocalDB · Windows login" at 541,57 89x13 | "?" at 638,49 8x12 | "Source to target" at 339,47 78x15 | "Target to source" at 441,47 78x15 | "?" at 417,44 14x20 | "Compare" at 693,46 51x17 | "…" at 855,42 14x20 | "????" at 908,47 25x15 | "English" at 957,47 37x15 | "Search by name or type" at 27,107 298x16 | "All types 8" at 359,107 55x16 | "?" at 420,108 8x15 | "Ready" at 495,108 513x14 | "Type" at 75,146 100x13 | "Name" at 175,146 480x13 | "Change" at 655,146 70x13 | "What changes" at 725,146 260x13 | "Nothing has been read yet" at 427,270 169x19 | "Press Compare to read both databases. Until then nothing is read and nothing is written." at 307,295 409x14 | "Changes" at 37,435 45x15 | "Definitions" at 104,435 55x15 | "Script" at 181,435 29x15 | "What happens on the target, one sentence per change" at 39,459 264x25 | "No changes. Press Compare to see what would happen." at 27,495 294x16 | "" at 16,676 755x17 | "" at 16,695 755x15 | "Run on target..." at 804,684 84x17 | "Save script" at 931,684 61x17
-[07:17:21] - **FAIL** R: nothing Arabic is left on the window in English mode: Arabic strings left: ????
-[07:17:21] - shot R-english.png: 1040x736 colors=137 printwindow=True
-[07:17:21] inline image R-english.png 39153 bytes
-[07:17:24] ## Phase A: connect through the popovers and the picker, then Compare
-[07:17:25] - window appeared: title "ICS COMPARE" 460x190 at 400ms
-[07:17:25] - shot splash-4.png: 460x190 colors=1 printwindow=True
-[07:17:25] inline image splash-4.png 892 bytes
-[07:17:25] - window appeared: title "ICS COMPARE - Databases" 1040x736 at 700ms
-[07:17:25] - shot splash-7.png: 1040x736 colors=9 printwindow=True (the window is mirrored, the picture was flipped back)
-[07:17:25] inline image splash-7.png 9995 bytes
-[07:17:29] - main window found by fallback: title "ICS COMPARE - Databases" 1040x736 class "HwndWrapper[IcsCompare.Databases;;19c95feb-0152-4ac7-85ef-7f602cf3f050]"
-[07:17:29] - **PASS** A: main window opens: title: ICS COMPARE - Databases
-[07:17:29] - process DPI awareness: 1 (0=unaware,1=system,2=permonitor)
-[07:17:32] - **PASS** A source: pill is present: 
-[07:17:32] - **PASS** A source: popover opens: 
-[07:17:33] - **PASS** A source: popover has a close button: id="CloseSourcePopover" name="Close"
-[07:17:34] - **PASS** A source: database picker is present: 
-[07:17:34] - **PASS** A source: database list opens: 
-[07:17:37] - A source: database list text: ????? ???????? ??? ??????? | LocalDB: start MSSQLLocalDB exit 0, state Running. | CompareA | CompareB | master | model | msdb | tempdb
-[07:17:37] - **PASS** A source: database list shows no exception: exception text: 
-[07:17:37] - shot A source-database-list.png: 280x244 colors=36 printwindow=True
-[07:17:37] inline image A source-database-list.png 5881 bytes
-[07:17:38] - **PASS** A source: database list shows CompareA: names: CompareA, CompareB, master, model, msdb, tempdb
-[07:17:38] - A source: clicked the row "CompareA" at 599,314
-[07:17:38] - **PASS** A source: a database row can be clicked: 
-[07:17:39] - **PASS** A source: the clicked row is selected: selected: CompareA
-[07:17:41] - **PASS** A source: the pill shows the chosen database: window texts: ICS | ICS COMPARE 3.1.1 | CompareA | (localdb)\MSSQLLocalDB · Windows login | ? | ? | CompareB | (localdb)MSSQLLocalDB · Windows login | ? | ?????? ? ??????? | ??????? ? ?????? | ?
-[07:17:41] - **PASS** A target: pill is present: 
-[07:17:41] - **PASS** A target: popover opens: 
-[07:17:42] - **PASS** A target: popover has a close button: id="CloseTargetPopover" name="Close"
-[07:17:43] - **PASS** A target: database picker is present: 
-[07:17:43] - **PASS** A target: database list opens: 
-[07:17:46] - A target: database list text: ????? ???????? ??? ??????? | LocalDB: start MSSQLLocalDB exit 0, state Running. | CompareA | CompareB | master | model | msdb | tempdb
-[07:17:46] - **PASS** A target: database list shows no exception: exception text: 
-[07:17:46] - shot A target-database-list.png: 280x244 colors=33 printwindow=True
-[07:17:46] inline image A target-database-list.png 5681 bytes
-[07:17:46] - **PASS** A target: database list shows CompareB: names: CompareA, CompareB, master, model, msdb, tempdb
-[07:17:46] - A target: clicked the row "CompareB" at 252,344
-[07:17:46] - **PASS** A target: a database row can be clicked: 
-[07:17:47] - **PASS** A target: the clicked row is selected: selected: CompareB
-[07:17:49] - **PASS** A target: the pill shows the chosen database: window texts: ICS | ICS COMPARE 3.1.1 | CompareA | (localdb)\MSSQLLocalDB · Windows login | ? | ? | CompareB | (localdb)\MSSQLLocalDB · Windows login | ? | ?????? ? ??????? | ??????? ? ?????? | ?
-[07:17:49] - **PASS** A: Compare is present: 
-[07:17:49] - **PASS** A: Save script is disabled with no statements: IsEnabled=False
-[07:17:50] - **FAIL** A: Copy is disabled with no statements: IsEnabled=missing
-[07:17:51] - **PASS** A: Cancel is enabled during the read: IsEnabled=True id="CancelRead"
-[07:17:54] - **PASS** A: pressing Cancel stops the read: card still up: False
-[07:17:54] - **PASS** A: the window is clean after Cancel: rows: 0
-[07:17:55] - shot A-after-cancel.png: 1040x736 colors=151 printwindow=True (the window is mirrored, the picture was flipped back)
-[07:17:55] inline image A-after-cancel.png 44637 bytes
-[07:18:01] - progress card: first seen at 0.1 s, gone at 4.9 s, Cancel enabled during read: True
-[07:18:01] - progress samples: 0.4s: 0% Starting… 1 of 17 steps | 0.9s: 6% Reading target: tables and columns… 1 of 17 steps | 1.5s: 6% Reading target: tables and columns… 1 of 17 steps | 1.9s: 18% Reading source: indexes… 3 of 17 steps | 2.5s: 18% Reading source: indexes… 3 of 17 steps | 3s: 29% Reading target: keys and constraints… 5 of 17 steps
-[07:18:01] - **PASS** A: the comparing card Cancel carries the id CancelRead: id="CancelRead" name="Cancel the read"
-[07:18:03] - **PASS** A: Save script is enabled once there are statements: IsEnabled=True
-[07:18:04] - A: object list rows: 5 -> dbo.Customers, ????? (Table) / dbo.Orders, ????? (Table) / dbo.Wide, ????? (Table) / dbo.OldTable, ????? (Table) / dbo.NewTable, ??? (Table)
-[07:18:04] - **PASS** A: Compare fills the object list: rows: 5
-[07:18:04] - shot A-after-compare.png: 1040x736 colors=181 printwindow=True (the window is mirrored, the picture was flipped back)
-[07:18:04] inline image A-after-compare.png 56409 bytes
-[07:18:04] - **PASS** A: no exception text on the window after Compare: found: 
-[07:18:05] - A: object list rows: 5 -> dbo.Customers, ????? (Table) / dbo.Orders, ????? (Table) / dbo.Wide, ????? (Table) / dbo.OldTable, ????? (Table) / dbo.NewTable, ??? (Table)
-[07:18:05] - **PASS** A: the object list fills after Compare: rows: 5
-[07:18:05] - **FAIL** A: the compared count matches the number of rows: no "Compared N objects" status line; texts: ICS | ICS COMPARE 3.1.1 | CompareA | (localdb)\MSSQLLocalDB · Windows login | ? | ? | CompareB | (localdb)\MSSQLLocalDB · Windows login
-[07:18:05] - **PASS** A: the list carries the expected differences: looking for NewTable and OldTable in: dbo.Customers, ????? (Table) dbo.Orders, ????? (Table) dbo.Wide, ????? (Table) dbo.OldTable, ????? (Table) dbo.NewTable, ??? (Table)
-[07:18:05] - **PASS** A: the list carries the changed table: looking for Customers
-[07:18:07] - A: clicked the first list row at 514,215
-[07:18:08] - A: definition pane elements: id="SourceDefinition" name="Source definition" ; id="TargetDefinition" name="Target definition"
-[07:18:08] - **PASS** A: both definition panes have an accessible name and id: id="SourceDefinition" name="Source definition" ; id="TargetDefinition" name="Target definition"
-[07:18:08] - A: definition read took 1 attempt(s)
-[07:18:08] - **PASS** A: Definitions shows DDL for the selected object: longest definition text: 266 chars, starts: CREATE TABLE [dbo].[Customers] ( [Id] int NOT NULL, [Name] nvarchar(80) NOT NULL, [City] nvarchar(60) NULL, 
-[07:18:09] - shot A-definitions.png: 1040x736 colors=182 printwindow=True (the window is mirrored, the picture was flipped back)
-[07:18:09] inline image A-definitions.png 55035 bytes
-[07:18:10] - A: script read took 1 attempt(s)
-[07:18:10] - **PASS** A: Script tab produces a script: script text: 7382 chars, starts: -- ============================================================ -- ICS COMPARE 3.1.1 - sync script -- Source : runnervm97w80\LOCALDB#5D31A35B / CompareA -- 
-[07:18:10] - shot A-script-tab.png: 1040x736 colors=204 printwindow=True (the window is mirrored, the picture was flipped back)
-[07:18:10] inline image A-script-tab.png 60933 bytes
-[07:18:11] - **PASS** A: search box is present: 
-[07:18:13] - **PASS** A: search by name filters the list: rows now: 1 of 5 -> dbo.Customers, ????? (Table)
-[07:18:15] - **PASS** A: a search with no match empties the list: rows: 0
-[07:18:18] - **PASS** A: search by type filters the list: rows for "table": 5
-[07:18:19] - **PASS** A: the list has group tick boxes: check boxes: 5
-[07:18:20] - **PASS** A: a group tick toggles: before On after Off
-[07:18:21] - **PASS** A: the group tick toggles back: now On
-[07:18:22] - **PASS** A: Ctrl+F focuses the search box: focused id: ObjectSearchBox
-[07:18:24] - **PASS** A: the splitter can be dragged: top before 415 after 365
-[07:18:24] - **PASS** A: Save script is present: 
-[07:18:27] - **PASS** A: Save script opens a save dialog: dialog: Save sync script
-[07:18:27] - shot A-save-dialog.png: 625x480 colors=68 printwindow=True
-[07:18:27] inline image A-save-dialog.png 23452 bytes
-[07:18:32] - **PASS** A: the script is written to disk: file: D:\a\ics-sql-compare\ics-sql-compare\artifacts\saved-script.sql
-[07:18:32] - A: saved script size 7382 bytes
-[07:18:32] - **PASS** A: the script header version matches the build: header says "3.1.1", build is 3.1.1
-[07:18:32] - **PASS** A: the script header does not carry the old product name: header line: -- ICS COMPARE 3.1.1 - sync script
-[07:18:32] - **PASS** A: the statement numbers are contiguous from 1: header declares 65, numbers found: 1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65
-[07:18:32] <details><summary>A: saved script text</summary>
-[07:18:32] ```sql
-[07:18:32] -- ============================================================
--- ICS COMPARE 3.1.1 - sync script
--- Source  : runnervm97w80\LOCALDB#5D31A35B / CompareA
--- Target  : runnervm97w80\LOCALDB#5D31A35B / CompareB
--- Created : 2026-12-12 07:18:30 UTC
--- Statements: 65 (5 destructive, 0 manual)
--- Review every line before running. DROP statements destroy data.
--- ============================================================
-SET NOCOUNT ON;
-SET XACT_ABORT ON;
-GO
-BEGIN TRANSACTION;
-GO
-
--- [1] drop constraint PK__Customer__3214EC07D3C424B2 on dbo.Customers   (DESTRUCTIVE)
-ALTER TABLE [dbo].[Customers] DROP CONSTRAINT [PK__Customer__3214EC07D3C424B2];
-GO
-
--- [2] drop constraint PK__Orders__3214EC07FAF6DE1B on dbo.Orders   (DESTRUCTIVE)
-ALTER TABLE [dbo].[Orders] DROP CONSTRAINT [PK__Orders__3214EC07FAF6DE1B];
-GO
-
--- [3] drop constraint PK__Wide__3214EC07F45D8568 on dbo.Wide   (DESTRUCTIVE)
-ALTER TABLE [dbo].[Wide] DROP CONSTRAINT [PK__Wide__3214EC07F45D8568];
-GO
-
--- [4] create table dbo.OldTable
-CREATE TABLE [dbo].[OldTable] (
-    [Id] int NOT NULL,
-    CONSTRAINT [PK__OldTable__3214EC07AFA0F29B] PRIMARY KEY CLUSTERED ([Id] ASC)
-);
-GO
-
--- [5] alter column City to nvarchar(30)
-ALTER TABLE [dbo].[Customers] ALTER COLUMN [City] nvarchar(30) COLLATE SQL_Latin1_General_CP1_CI_AS NULL;
-GO
-
--- [6] drop column Email from dbo.Customers   (DESTRUCTIVE)
-ALTER TABLE [dbo].[Customers] DROP COLUMN [Email];
-GO
-
--- [7] alter column Name to nvarchar(50)
-ALTER TABLE [dbo].[Customers] ALTER COLUMN [Name] nvarchar(50) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL;
-GO
-
--- [8] drop column Phone from dbo.Customers   (DESTRUCTIVE)
-ALTER TABLE [dbo].[Customers] DROP COLUMN [Phone];
-GO
-
--- [9] add column Total to dbo.Orders
-ALTER TABLE [dbo].[Orders] ADD [Total] money NOT NULL;
-GO
-
--- [10] alter column c01 to int
-ALTER TABLE [dbo].[Wide] ALTER COLUMN [c01] int NULL;
-GO
-
--- [11] alter column c02 to int
-ALTER TABLE [dbo].[Wide] ALTER COLUMN [c02] int NULL;
-GO
-
--- [12] alter column c03 to int
-ALTER TABLE [dbo].[Wide] ALTER COLUMN [c03] int NULL;
-GO
-
--- [13] alter column c04 to int
-ALTER TABLE [dbo].[Wide] ALTER COLUMN [c04] int NULL;
-GO
-
--- [14] alter column c05 to int
-ALTER TABLE [dbo].[Wide] ALTER COLUMN [c05] int NULL;
-GO
-
--- [15] alter column c06 to int
-ALTER TABLE [dbo].[Wide] ALTER COLUMN [c06] int NULL;
-GO
-
--- [16] alter column c07 to int
-ALTER TABLE [dbo].[Wide] ALTER COLUMN [c07] int NULL;
-GO
-
--- [17] alter column c08 to int
-ALTER TABLE [dbo].[Wide] ALTER COLUMN [c08] int NULL;
-GO
-
--- [18] alter column c09 to int
-ALTER TABLE [dbo].[Wide] ALTER COLUMN [c09] int NULL;
-GO
-
--- [19] alter column c10 to int
-ALTER TABLE [dbo].[Wide] ALTER COLUMN [c10] int NULL;
-GO
-
--- [20] alter column c11 to int
-ALTER TABLE [dbo].[Wide] ALTER COLUMN [c11] int NULL;
-GO
-
--- [21] alter column c12 to int
-ALTER TABLE [dbo].[Wide] ALTER COLUMN [c12] int NULL;
-GO
-
--- [22] alter column c13 to int
-ALTER TABLE [dbo].[Wide] ALTER COLUMN [c13] int NULL;
-GO
-
--- [23] alter column c14 to int
-ALTER TABLE [dbo].[Wide] ALTER COLUMN [c14] int NULL;
-GO
-
--- [24] alter column c15 to int
-ALTER TABLE [dbo].[Wide] ALTER COLUMN [c15] int NULL;
-GO
-
--- [25] alter column c16 to int
-ALTER TABLE [dbo].[Wide] ALTER COLUMN [c16] int NULL;
-GO
-
--- [26] alter column c17 to int
-ALTER TABLE [dbo].[Wide] ALTER COLUMN [c17] int NULL;
-GO
-
--- [27] alter column c18 to int
-ALTER TABLE [dbo].[Wide] ALTER COLUMN [c18] int NULL;
-GO
-
--- [28] alter column c19 to int
-ALTER TABLE [dbo].[Wide] ALTER COLUMN [c19] int NULL;
-GO
-
--- [29] alter column c20 to int
-ALTER TABLE [dbo].[Wide] ALTER COLUMN [c20] int NULL;
-GO
-
--- [30] alter column c21 to int
-ALTER TABLE [dbo].[Wide] ALTER COLUMN [c21] int NULL;
-GO
-
--- [31] alter column c22 to int
-ALTER TABLE [dbo].[Wide] ALTER COLUMN [c22] int NULL;
-GO
-
--- [32] alter column c23 to int
-ALTER TABLE [dbo].[Wide] ALTER COLUMN [c23] int NULL;
-GO
-
--- [33] alter column c24 to int
-ALTER TABLE [dbo].[Wide] ALTER COLUMN [c24] int NULL;
-GO
-
--- [34] alter column c25 to int
-ALTER TABLE [dbo].[Wide] ALTER COLUMN [c25] int NULL;
-GO
-
--- [35] alter column c26 to int
-ALTER TABLE [dbo].[Wide] ALTER COLUMN [c26] int NULL;
-GO
-
--- [36] alter column c27 to int
-ALTER TABLE [dbo].[Wide] ALTER COLUMN [c27] int NULL;
-GO
-
--- [37] alter column c28 to int
-ALTER TABLE [dbo].[Wide] ALTER COLUMN [c28] int NULL;
-GO
-
--- [38] alter column c29 to int
-ALTER TABLE [dbo].[Wide] ALTER COLUMN [c29] int NULL;
-GO
-
--- [39] alter column c30 to int
-ALTER TABLE [dbo].[Wide] ALTER COLUMN [c30] int NULL;
-GO
-
--- [40] alter column c31 to int
-ALTER TABLE [dbo].[Wide] ALTER COLUMN [c31] int NULL;
-GO
-
--- [41] alter column c32 to int
-ALTER TABLE [dbo].[Wide] ALTER COLUMN [c32] int NULL;
-GO
-
--- [42] alter column c33 to int
-ALTER TABLE [dbo].[Wide] ALTER COLUMN [c33] int NULL;
-GO
-
--- [43] alter column c34 to int
-ALTER TABLE [dbo].[Wide] ALTER COLUMN [c34] int NULL;
-GO
-
--- [44] alter column c35 to int
-ALTER TABLE [dbo].[Wide] ALTER COLUMN [c35] int NULL;
-GO
-
--- [45] alter column c36 to int
-ALTER TABLE [dbo].[Wide] ALTER COLUMN [c36] int NULL;
-GO
-
--- [46] alter column c37 to int
-ALTER TABLE [dbo].[Wide] ALTER COLUMN [c37] int NULL;
-GO
-
--- [47] alter column c38 to int
-ALTER TABLE [dbo].[Wide] ALTER COLUMN [c38] int NULL;
-GO
-
--- [48] alter column c39 to int
-ALTER TABLE [dbo].[Wide] ALTER COLUMN [c39] int NULL;
-GO
-
--- [49] alter column c40 to int
-ALTER TABLE [dbo].[Wide] ALTER COLUMN [c40] int NULL;
-GO
-
--- [50] alter column c41 to int
-ALTER TABLE [dbo].[Wide] ALTER COLUMN [c41] int NULL;
-GO
-
--- [51] alter column c42 to int
-ALTER TABLE [dbo].[Wide] ALTER COLUMN [c42] int NULL;
-GO
-
--- [52] alter column c43 to int
-ALTER TABLE [dbo].[Wide] ALTER COLUMN [c43] int NULL;
-GO
-
--- [53] alter column c44 to int
-ALTER TABLE [dbo].[Wide] ALTER COLUMN [c44] int NULL;
-GO
-
--- [54] alter column c45 to int
-ALTER TABLE [dbo].[Wide] ALTER COLUMN [c45] int NULL;
-GO
-
--- [55] alter column c46 to int
-ALTER TABLE [dbo].[Wide] ALTER COLUMN [c46] int NULL;
-GO
-
--- [56] alter column c47 to int
-ALTER TABLE [dbo].[Wide] ALTER COLUMN [c47] int NULL;
-GO
-
--- [57] alter column c48 to int
-ALTER TABLE [dbo].[Wide] ALTER COLUMN [c48] int NULL;
-GO
-
--- [58] alter column c49 to int
-ALTER TABLE [dbo].[Wide] ALTER COLUMN [c49] int NULL;
-GO
-
--- [59] alter column c50 to int
-ALTER TABLE [dbo].[Wide] ALTER COLUMN [c50] int NULL;
-GO
-
--- [60] alter column c51 to int
-ALTER TABLE [dbo].[Wide] ALTER COLUMN [c51] int NULL;
-GO
-
--- [61] alter column c52 to int
-ALTER TABLE [dbo].[Wide] ALTER COLUMN [c52] int NULL;
-GO
-
--- [62] alter column c53 to int
-ALTER TABLE [dbo].[Wide] ALTER COLUMN [c53] int NULL;
-GO
-
--- [63] add primary key PK__Customer__3214EC0726CCF084 on dbo.Customers
-ALTER TABLE [dbo].[Customers] ADD CONSTRAINT [PK__Customer__3214EC0726CCF084] PRIMARY KEY CLUSTERED ([Id] ASC);
-GO
-
--- [64] add primary key PK__Orders__3214EC07A678029C on dbo.Orders
-ALTER TABLE [dbo].[Orders] ADD CONSTRAINT [PK__Orders__3214EC07A678029C] PRIMARY KEY CLUSTERED ([Id] ASC);
-GO
-
--- [65] add primary key PK__Wide__3214EC070B8E0987 on dbo.Wide
-ALTER TABLE [dbo].[Wide] ADD CONSTRAINT [PK__Wide__3214EC070B8E0987] PRIMARY KEY CLUSTERED ([Id] ASC);
-GO
-COMMIT TRANSACTION;
-GO
-
-[07:18:32] ```
-[07:18:32] </details>
-[07:18:32] <details><summary>tree: A: main window after compare (304)</summary>
-[07:18:32] ```
-[07:18:32] ControlType.Window | id="" | name="" | enabled=True | off=False
-[07:18:32] ControlType.ToolTip | id="" | name="???? ???? ??? ?????? ?? ?????? ???? ??? ????? ????" | enabled=True | off=False
-[07:18:32] ControlType.Text | id="" | name="???? ???? ??? ?????? ?? ?????? ???? ??? ????? ????" | enabled=True | off=False
-[07:18:32] ControlType.Text | id="" | name="ICS" | enabled=True | off=False
-[07:18:32] ControlType.Text | id="" | name="ICS COMPARE 3.1.1" | enabled=True | off=False
-[07:18:32] ControlType.Button | id="SourcePill" | name="Source database" | enabled=True | off=False
-[07:18:32] ControlType.Text | id="" | name="CompareA" | enabled=True | off=False
-[07:18:32] ControlType.Text | id="" | name="(localdb)\MSSQLLocalDB · Windows login" | enabled=True | off=False
-[07:18:32] ControlType.Text | id="" | name="?" | enabled=True | off=False
-[07:18:32] ControlType.Text | id="" | name="?" | enabled=True | off=False
-[07:18:32] ControlType.Button | id="TargetPill" | name="Target database" | enabled=True | off=False
-[07:18:32] ControlType.Text | id="" | name="CompareB" | enabled=True | off=False
-[07:18:32] ControlType.Text | id="" | name="(localdb)\MSSQLLocalDB · Windows login" | enabled=True | off=False
-[07:18:32] ControlType.Text | id="" | name="?" | enabled=True | off=False
-[07:18:32] ControlType.Button | id="CopySourceToTarget" | name="?????? ? ???????" | enabled=True | off=False
-[07:18:32] ControlType.Text | id="" | name="?????? ? ???????" | enabled=True | off=False
-[07:18:32] ControlType.Button | id="CopyTargetToSource" | name="??????? ? ??????" | enabled=True | off=False
-[07:18:32] ControlType.Text | id="" | name="??????? ? ??????" | enabled=True | off=False
-[07:18:32] ControlType.Button | id="SwapSides" | name="Swap source and target" | enabled=True | off=False
-[07:18:32] ControlType.Text | id="" | name="?" | enabled=True | off=False
-[07:18:32] ControlType.Button | id="Compare" | name="Compare" | enabled=True | off=False
-[07:18:32] ControlType.Text | id="" | name="??????" | enabled=True | off=False
-[07:18:32] ControlType.Button | id="ToggleTheme" | name="Switch between the light and dark theme" | enabled=True | off=False
-[07:18:32] ControlType.Button | id="MoreMenu" | name="??? ?????????? ??????????? ?? ????????" | enabled=True | off=False
-[07:18:32] ControlType.Text | id="" | name="…" | enabled=True | off=False
-[07:18:32] ControlType.RadioButton | id="LanguageArabic" | name="Arabic" | enabled=True | off=False
-[07:18:32] ControlType.Text | id="" | name="????" | enabled=True | off=False
-[07:18:32] ControlType.RadioButton | id="LanguageEnglish" | name="English" | enabled=True | off=False
-[07:18:32] ControlType.Text | id="" | name="English" | enabled=True | off=False
-[07:18:32] ControlType.Edit | id="ObjectSearchBox" | name="" | enabled=True | off=False
-[07:18:32] ControlType.Text | id="" | name="??? ?????? ?? ?????" | enabled=True | off=False
-[07:18:32] ControlType.Button | id="TypeFilter" | name="Filter by object type" | enabled=True | off=False
-[07:18:32] ControlType.Text | id="" | name="?? ??????? 8" | enabled=True | off=False
-[07:18:32] ControlType.Text | id="" | name="?" | enabled=True | off=False
-[07:18:32] ControlType.Text | id="" | name="Script saved to D:\a\ics-sql-compare\ics-sql-compare\artifacts\saved-script.sql" | enabled=True | off=False
-[07:18:32] ControlType.Text | id="" | name="?????" | enabled=True | off=False
-[07:18:32] ControlType.Text | id="" | name="?????" | enabled=True | off=False
-[07:18:32] ControlType.Text | id="" | name="???????" | enabled=True | off=False
-[07:18:32] ControlType.Text | id="" | name="??? ???? ??????" | enabled=True | off=False
-[07:18:32] ControlType.List | id="" | name="" | enabled=True | off=False
-[07:18:32] ControlType.Group | id="" | name="Different" | enabled=True | off=False
-[07:18:32] ControlType.ListItem | id="" | name="dbo.Customers, ????? (Table)" | enabled=True | off=False
-[07:18:32] ControlType.CheckBox | id="TickObject" | name="dbo.Customers" | enabled=True | off=False
-[07:18:32] ControlType.Text | id="" | name="Table" | enabled=True | off=False
-[07:18:32] ControlType.Text | id="" | name="dbo.Customers" | enabled=True | off=False
-[07:18:32] ControlType.Text | id="" | name="?????" | enabled=True | off=False
-[07:18:32] ControlType.Text | id="" | name="4 columns · 2 indexs" | enabled=True | off=False
-[07:18:32] ControlType.ListItem | id="" | name="dbo.Orders, ????? (Table)" | enabled=True | off=False
-[07:18:32] ControlType.CheckBox | id="TickObject" | name="dbo.Orders" | enabled=True | off=False
-[07:18:32] ControlType.Text | id="" | name="Table" | enabled=True | off=False
-[07:18:32] ControlType.Text | id="" | name="dbo.Orders" | enabled=True | off=False
-[07:18:32] ControlType.Text | id="" | name="?????" | enabled=True | off=False
-[07:18:32] ControlType.Text | id="" | name="1 column · 2 indexs" | enabled=True | off=False
-[07:18:32] ControlType.ListItem | id="" | name="dbo.Wide, ????? (Table)" | enabled=True | off=False
-[07:18:32] ControlType.CheckBox | id="TickObject" | name="dbo.Wide" | enabled=True | off=False
-[07:18:33] ControlType.Text | id="" | name="Table" | enabled=True | off=False
-[07:18:33] ControlType.Text | id="" | name="dbo.Wide" | enabled=True | off=False
-[07:18:33] ControlType.Text | id="" | name="?????" | enabled=True | off=False
-[07:18:33] ControlType.Text | id="" | name="53 columns · 2 indexs" | enabled=True | off=False
-[07:18:33] ControlType.Group | id="" | name="Only in source" | enabled=True | off=False
-[07:18:33] ControlType.ListItem | id="" | name="dbo.OldTable, ????? (Table)" | enabled=True | off=False
-[07:18:33] ControlType.CheckBox | id="TickObject" | name="dbo.OldTable" | enabled=True | off=False
-[07:18:33] ControlType.Text | id="" | name="Table" | enabled=True | off=False
-[07:18:33] ControlType.Text | id="" | name="dbo.OldTable" | enabled=True | off=False
-[07:18:33] ControlType.Text | id="" | name="?????" | enabled=True | off=False
-[07:18:33] ControlType.Text | id="" | name="????? ??? ???????" | enabled=True | off=False
-[07:18:33] ControlType.Group | id="" | name="Only in target" | enabled=True | off=True
-[07:18:33] ControlType.ListItem | id="" | name="dbo.NewTable, ??? (Table)" | enabled=True | off=True
-[07:18:33] ControlType.CheckBox | id="TickObject" | name="dbo.NewTable" | enabled=True | off=False
-[07:18:33] ControlType.Text | id="" | name="Table" | enabled=True | off=False
-[07:18:33] ControlType.Text | id="" | name="dbo.NewTable" | enabled=True | off=False
-[07:18:33] ControlType.Text | id="" | name="???" | enabled=True | off=False
-[07:18:33] ControlType.Text | id="" | name="????? ?? ???????" | enabled=True | off=False
-[07:18:33] ControlType.Thumb | id="" | name="" | enabled=True | off=False
-[07:18:33] ControlType.RadioButton | id="ChangesTab" | name="?????????" | enabled=True | off=False
-[07:18:33] ControlType.Text | id="" | name="?????????" | enabled=True | off=False
-[07:18:33] ControlType.RadioButton | id="DefinitionsTab" | name="Definitions" | enabled=True | off=False
-[07:18:33] ControlType.Text | id="" | name="?????????" | enabled=True | off=False
-[07:18:33] ControlType.RadioButton | id="ScriptTab" | name="Script" | enabled=True | off=False
-[07:18:33] ControlType.Text | id="" | name="????????" | enabled=True | off=False
-[07:18:33] ControlType.Text | id="" | name="?? ????? ??? ?????? ???? ??? ?????" | enabled=True | off=False
-[07:18:33] ControlType.Pane | id="" | name="" | enabled=True | off=False
-[07:18:33] ControlType.List | id="ChangesList" | name="?????????" | enabled=True | off=False
-[07:18:33] ControlType.DataItem | id="" | name="SchemaCompare.Core.Reporting.ChangeGroup" | enabled=True | off=False
-[07:18:33] ControlType.Text | id="" | name="6 ??????? ???? dbo.Customers" | enabled=True | off=False
-[07:18:33] ControlType.List | id="" | name="" | enabled=True | off=False
-[07:18:33] ControlType.DataItem | id="" | name="SchemaCompare.Core.Reporting.ChangeLine" | enabled=True | off=False
-[07:18:33] ControlType.Text | id="" | name="?????" | enabled=True | off=False
-[07:18:33] ControlType.Text | id="" | name="?????? ??? [Name] ?? ?? 50 ??? ?? 80" | enabled=True | off=False
-[07:18:33] ControlType.DataItem | id="" | name="SchemaCompare.Core.Reporting.ChangeLine" | enabled=True | off=False
-[07:18:33] ControlType.Text | id="" | name="?????" | enabled=True | off=False
-[07:18:33] ControlType.Text | id="" | name="?????? ??? [City] ?? ?? 30 ??? ?? 60" | enabled=True | off=False
-[07:18:33] ControlType.DataItem | id="" | name="SchemaCompare.Core.Reporting.ChangeLine" | enabled=True | off=False
-[07:18:33] ControlType.Text | id="" | name="???" | enabled=True | off=False
-[07:18:33] ControlType.Text | id="" | name="?????? ???? [Email]" | enabled=True | off=False
-[07:18:33] ControlType.DataItem | id="" | name="SchemaCompare.Core.Reporting.ChangeLine" | enabled=True | off=False
-[07:18:33] ControlType.Text | id="" | name="???" | enabled=True | off=False
-[07:18:33] ControlType.Text | id="" | name="?????? ???? [Phone]" | enabled=True | off=False
-[07:18:33] ControlType.DataItem | id="" | name="SchemaCompare.Core.Reporting.ChangeLine" | enabled=True | off=False
-[07:18:33] ControlType.Text | id="" | name="?????" | enabled=True | off=False
-[07:18:33] ControlType.Text | id="" | name="????? ???? [PK__Customer__3214EC0726CCF084]" | enabled=True | off=False
-[07:18:33] ControlType.DataItem | id="" | name="SchemaCompare.Core.Reporting.ChangeLine" | enabled=True | off=False
-[07:18:33] ControlType.Text | id="" | name="???" | enabled=True | off=False
-[07:18:33] ControlType.Text | id="" | name="?????? ???? [PK__Customer__3214EC07D3C424B2]" | enabled=True | off=False
-[07:18:33] ControlType.DataItem | id="" | name="SchemaCompare.Core.Reporting.ChangeGroup" | enabled=True | off=False
-[07:18:33] ControlType.Text | id="" | name="????? ???? ???? dbo.OldTable" | enabled=True | off=False
-[07:18:33] ControlType.List | id="" | name="" | enabled=True | off=False
-[07:18:33] ControlType.DataItem | id="" | name="SchemaCompare.Core.Reporting.ChangeLine" | enabled=True | off=False
-[07:18:33] ControlType.Text | id="" | name="?????" | enabled=True | off=False
-[07:18:33] ControlType.Text | id="" | name="?????? ?????? ???? [dbo].[OldTable]" | enabled=True | off=False
-[07:18:33] ... truncated
-[07:18:33] ```
-[07:18:33] </details>
-[07:18:34] - **PASS** A: the app closes cleanly with Alt+F4: exited=True
-[07:18:34] ### file after the manual pick: databases.ini (530 bytes)
-[07:18:34] ```
-[07:18:34] # ICS COMPARE settings
-theme=light
-accent=#38BDF8
-language=arabic
-pane.changes=292
-source=Data Source=(localdb)\\MSSQLLocalDB;Initial Catalog=CompareA;Integrated Security=True;Connect Timeout=15;Trust Server Certificate=True;Application Name="ICS COMPARE"
-target=Data Source=(localdb)\\MSSQLLocalDB;Initial Catalog=CompareB;Integrated Security=True;Connect Timeout=15;Trust Server Certificate=True;Application Name="ICS COMPARE"
-windowwidth=1280
-windowheight=820
-windowmaximized=true
-recent=
-rememberpasswords=true
-
-[07:18:34] ```
-[07:18:34] ### file after the manual pick: last-comparison.json (42255 bytes)
-[07:18:34] ```
-[07:18:34] {"FormatVersion":1,"ProductVersion":"3.1.1","ComparedAtUtc":"2026-12-12T07:18:00.6141207Z","SourceLabel":"runnervm97w80\\LOCALDB#5D31A35B / CompareA","TargetLabel":"runnervm97w80\\LOCALDB#5D31A35B / CompareB","Scope":{"Tables":true,"Views":true,"Procedures":true,"Functions":true,"Indexes":true,"Sequences":true,"Synonyms":true,"Permissions":true,"IsEmpty":false,"NeedsTableStructure":true,"NeedsProgrammableObjects":true},"Options":{"Scope":{"Tables":true,"Views":true,"Procedures":true,"Functions":true,"Indexes":true,"Sequences":true,"Synonyms":true,"Permissions":true,"IsEmpty":false,"NeedsTableStructure":true,"NeedsProgrammableObjects":true},"IgnoreWhitespace":true,"IgnoreCaseInDefinitions":true,"IgnoreColumnOrder":true,"IgnoreCollation":true,"DetectRenames":true,"CompareIndexes":true,"CompareForeignKeys":true,"CompareCheckConstraints":true,"CompareDefaults":true,"IncludeIdentical":true},"Source":{"ServerName":"runnervm97w80\\LOCALDB#5D31A35B","DatabaseName":"CompareA","ProductVersion":"17.0.4025.3","CapturedAtUtc":"2026-12-12T07:17:56.1447862Z","Tables":[{"Schema":"dbo","Name":"Customers","Columns":[{"Name":"Id","Ordinal":1,"TypeName":"int","MaxLength":4,"Precision":10,"Scale":0,"IsNullable":false,"IsIdentity":false,"IsComputed":false,"TypeDisplay":"int","HasDefault":false},{"Name":"Name","Ordinal":2,"TypeName":"nvarchar","MaxLength":100,"Precision":0,"Scale":0,"IsNullable":false,"IsIdentity":false,"IsComputed":false,"CollationName":"SQL_Latin1_General_CP1_CI_AS","TypeDisplay":"nvarchar(50)","HasDefault":false},{"Name":"City","Ordinal":3,"TypeName":"nvarchar","MaxLength":60,"Precision":0,"Scale":0,"IsNullable":true,"IsIdentity":false,"IsComputed":false,"CollationName":"SQL_Latin1_General_CP1_CI_AS","TypeDisplay":"nvarchar(30)","HasDefault":false}],"Indexes":[{"Name":"PK__Customer__3214EC0726CCF084","IsUnique":true,"IsPrimaryKey":true,"IsUniqueConstraint":false,"TypeDescription":"CLUSTERED","KeyColumns":[{"Name":"Id","Descending":false}],"IncludedColumns":[],"HasFilter":false,"IsDisabled":false,"KeySignature":"Id ASC","IncludedSignature":"","IsConstraintBacked":true}],"ForeignKeys":[],"CheckConstraints":[],"Key":{"Kind":"Table","Schema":"dbo","Name":"Customers","FullName":"dbo.Customers"},"FullName":"dbo.Customers"},{"Schema":"dbo","Name":"OldTable","Columns":[{"Name":"Id","Ordinal":1,"TypeName":"int","MaxLength":4,"Precision":10,"Scale":0,"IsNullable":false,"IsIdentity":false,"IsComputed":false,"TypeDisplay":"int","HasDefault":false}],"Indexes":[{"Name":"PK__OldTable__3214EC07AFA0F29B","IsUnique":true,"IsPrimaryKey":true,"IsUniqueConstraint":false,"TypeDescription":"CLUSTERED","KeyColumns":[{"Name":"Id","Descending":false}],"IncludedColumns":[],"HasFilter":false,"IsDisabled":false,"KeySignature":"Id ASC","IncludedSignature":"","IsConstraintBacked":true}],"ForeignKeys":[],"CheckConstraints":[],"Key":{"Kind":"Table","Schema":"dbo","Name":"OldTable","FullName":"dbo.OldTable"},"FullName":"dbo.OldTable"},{"Schema":"dbo","Name":"Orders","Columns":[{"Name":"Id","Ordinal":1,"TypeName":"int","MaxLength":4,"Precision":10,"Scale":0,"IsNullable":false,"IsIdentity":false,"IsComputed":false,"TypeDisplay":"int","HasDefault":false},{"Name":"CustomerId","Ordinal":2,"TypeName":"int","MaxLength":4,"Precision":10,"Scale":0,"IsNullable":false,"IsIdentity":false,"IsComputed":false,"TypeDisplay":"int","HasDefault":false},{"Name":"Total","Ordinal":3,"TypeName":"money","MaxLength":8,"Precision":19,"Scale":4,"IsNullable":false,"IsIdentity":false,"IsComputed":false,"TypeDisplay":"money","HasDefault":false}],"Indexes":[{"Name":"PK__Orders__3214EC07A678029C","IsUnique":true,"IsPrimaryKey":true,"IsUniqueConstraint":false,"TypeDescription":"CLUSTERED","KeyColumns":[{"Name":"Id","Descending":false}],"IncludedColumns":[],"HasFilter":false,"IsDisabled":false,"KeySignature":"Id ASC","IncludedSignature":"","IsConstraintBacked":true}],"ForeignKeys":[],"CheckConstraints":[],"Key":{"Kind":"Table","Schema":"dbo","Name":"Orders","FullName":"dbo.Orders"},"FullName":"dbo.Orders"},{"Schema":"dbo","Name":"Wide","Columns":[{"Name":"Id","Ordinal":1,"TypeName":"int","MaxLength":4,"Precision":10,"Scale":0,"IsNullable":false,"IsIdentity":false,"IsComputed":false,"TypeDisplay":"int","HasDefault":false},{"Name":"c01","Ordinal":2,"TypeName":"int","MaxLength":4,"Precision":10,"Scale":0,"IsNullable":true,"IsIdentity":false,"IsComputed":false,"TypeDisplay":"int","HasDefault":false},{"Name":"c02","Ordinal":3,"TypeName":"int","MaxLength":4,"Precision":10,"Scale":0,"IsNullable":true,"IsIdentity":false,"IsComputed":false,"TypeDisplay":"int","HasDefault":false},{"Name":"c03","Ordinal":4,"TypeName":"int","MaxLength":4,"Precision":10,"Scale":0,"IsNullable":true,"IsIdentity":false,"IsComputed":false,"TypeDisplay":"int","HasDefault":false},{"Name":"c04","Ordinal":5,"TypeName":"int","MaxLength":4,"Precision":10,"Scale":0,"IsNullable":true,"IsIdentity":false,"IsComputed":false,"TypeDisplay":"int","HasDefault":false},{"Name":"c05","Ordinal":6,"TypeName":"int","MaxLength":4,"Precision":10,"Scale":0,"IsNullable":true,"IsIdentity":false,"IsComputed":false,"TypeDisplay":"int","HasDefault":false},{"Name":"c06","Ordinal":7,"TypeName":"int","MaxLength":4,"Precision":10,"Scale":0,"IsNullable":true,"IsIdentity":false,"IsComputed":false,"TypeDisplay":"int","HasDefault":false},{"Name":"c07","Ordinal":8,"TypeName":"int","MaxLength":4,"Precision":10,"Scale":0,"IsNullable":true,"IsIdentity":false,"IsComputed":false,"TypeDisplay":"int","HasDefault":false},{"Name":"c08","Ordinal":9,"TypeName":"int","MaxLength":4,"Precision":10,"Scale":0,"IsNullable":true,"IsIdentity":false,"IsComputed":false,"TypeDisplay":"int","HasDefault":false},{"Name":"c09","Ordinal":10,"TypeName":"int","MaxLength":4,"Precision":10,"Scale":0,"IsNullable":true,"IsIdentity":false,"IsComputed":false,"TypeDisplay":"int","HasDefault":false},{"Name":"c10","Ordinal":11,"TypeName":"int","MaxLength":4,"Precision":10,"Scale":0,"IsNullable":true,"IsIdentity":false,"IsComputed":false,"TypeDisplay":"int","HasDefault":false},{"Name":"c11","Ordinal":12,"TypeName":"int","MaxLength":4,"Precision":10,"Scale":0,"IsNullable":true,"IsIdentity":false,"IsComputed":false,"TypeDisplay":"int","HasDefault":false},{"Name":"c12","Ordinal":13,"TypeName":"int","MaxLength":4,"Precision":10,"Scale":0,"IsNullable":true,"IsIdentity":false,"IsComputed":false,"TypeDisplay":"int","HasDefault":false},{"Name":"c13","Ordinal":14,"TypeName":"int","MaxLength":4,"Precision":10,"Scale":0,"IsNullable":true,"IsIdentity":false,"IsComputed":false,"TypeDisplay":"int","HasDefault":false},{"Name":"c14","Ordinal":15,"TypeName":"int","MaxLength":4,"Precision":10,"Scale":0,"IsNullable":true,"IsIdentity":false,"IsComputed":false,"TypeDisplay":"int","HasDefault":false},{"Name":"c15","Ordinal":16,"TypeName":"int","MaxLength":4,"Precision":10,"Scale":0,"IsNullable":true,"IsIdentity":false,"IsComputed":false,"TypeDisplay":"int","HasDefault":false},{"Name":"c16","Ordinal":17,"TypeName":"int","MaxLength":4,"Precision":10,"Scale":0,"IsNullable":true,"IsIdentity":false,"IsComputed":false,"TypeDisplay":"int","HasDefault":false},{"Name":"c17","Ordinal":18,"TypeName":"int","MaxLength":4,"Precision":10,"Scale":0,"IsNullable":true,"IsIdentity":false,"IsComputed":false,"TypeDisplay":"int","HasDefault":false},{"Name":"c18","Ordinal":19,"TypeName":"int","MaxLength":4,"Precision":10,"Scale":0,"IsNullable":true,"IsIdentity":false,"IsComputed":false,"TypeDisplay":"int","HasDefault":false},{"Name":"c19","Ordinal":20,"TypeName":"int","MaxLength":4,"Precision":10,"Scale":0,"IsNullable":true,"IsIdentity":false,"IsComputed":false,"TypeDisplay":"int","HasDefault":false},{"Name":"c20","Ordinal":21,"TypeName":"int","MaxLength":4,"Precision":10,"Scale":0,"IsNullable":true,"IsIdentity":false,"IsComputed":false,"TypeDisplay":"int","HasDefault":false},{"Name":"c21","Ordinal":22,"TypeName":"int","MaxLength":4,"Precision":10,"Scale":0,"IsNullable":true,"IsIdentity":false,"IsComputed":false,"TypeDisplay":"int","HasDefault":false},{"Name":"c22","Ordinal":23,"TypeName":"int","MaxLength":4,"Precision":10,"Scale":0,"IsNullable":true,"IsIdentity":false,"IsComputed":false,"TypeDisplay":"int","HasDefault":false},{"Name":"c23","Ordinal":24,"TypeName":"int","MaxLength":4,"Precision":10,"Scale":0,"IsNullable":true,"IsIdentity":false,"IsComputed":false,"TypeDisplay":"int","HasDefault":false},{"Name":"c24","Ordinal":25,"TypeName":"int","MaxLength":4,"Precision":10,"Scale":0,"IsNullable":true,"IsIdentity":false,"IsComputed":false,"TypeDisplay":"int","HasDefault":false},{"Name":"c25","Ordinal":26,"TypeName":"int","MaxLength":4,"Precision":10,"Scale":0,"IsNullable":true,"IsIdentity":false,"IsComputed":false,"TypeDisplay":"int","HasDefault":false},{"Name":"c26","Ordinal":27,"TypeName":"int","MaxLength":4,"Precision":10,"Scale":0,"IsNullable":true,"IsIdentity":false,"IsComputed":false,"TypeDisplay":"int","HasDefault":false},{"Name":"c27","Ordinal":28,"TypeName":"int","MaxLength":4,"Precision":10,"Scale":0,"IsNullable":true,"IsIdentity":false,"IsComputed":false,"TypeDisplay":"int","HasDefault":false},{"Name":"c28","Ordinal":29,"TypeName":"int","MaxLength":4,"Precision":10,"Scale":0,"IsNullable":true,"IsIdentity":false,"IsComputed":false,"TypeDisplay":"int","HasDefault":false},{"Name":"c29","Ordinal":30,"TypeName":"int","MaxLength":4,"Precision":10,"Scale":0,"IsNullable":true,"IsIdentity":false,"IsComputed":false,"TypeDisplay":"int","HasDefault":false},{"Name":"c30","Ordinal":31,"TypeName":"int","MaxLength":4,"Precision":10,"Scale":0,"IsNullable":true,"IsIdentity":false,"IsComputed":false,"TypeDisplay":"int","HasDefault":false},{"Name":"c31","Ordinal":32,"TypeName":"int","MaxLength":4,"Precision":10,"Scale":0,"IsNullable":true,"IsIdentity":false,"IsComputed":false,"TypeDisplay":"int","HasDefault":false},{"Name":"c32","Ordinal":33,"TypeName":"int","MaxLength":4,"Precision":10,"Scale":0,"IsNullable":true,"IsIdentity":false,"IsComputed":false,"TypeDisplay":"int","HasDefault":false},{"Name":"c33","Ordinal":34,"TypeName":"int","MaxLength":4,"Precision":10,"Scale":0,"IsNullable":true,"IsIdentity":false,"IsComputed":false,"TypeDisplay":"int","HasDefault":false},{"Name":"c34","Ordinal":35,"TypeName":"int","MaxLength":4,"Precision":10,"Scale":0,"IsNullable":true,"IsIdentity":false,"IsComputed":false,"TypeDisplay":"int","HasDefault":false},{"Name":"c35","Ordinal":36,"TypeName":"int","MaxLength":4,"Precision":10,"Scale":0,"IsNullable":true,"IsIdentity":false,"IsComputed":false,"TypeDisplay":"int","HasDefault":false},{"Name":"c36","Ordinal":37,"TypeName":"int","MaxLength":4,"Precision":10,"Scale":0,"IsNullable":true,"IsIdentity":false,"IsComputed":false,"TypeDisplay":"int","HasDefault":false},{"Name":"c37","Ordinal":38,"TypeName":"int","MaxLength":4,"Precision":10,"Scale":0,"IsNullable":true,"IsIdentity":false,"IsComputed":false,"TypeDisplay":"int","HasDefault":false},{"Name":"c38","Ordinal":39,"TypeName":"int","MaxLength":4,"Precision":10,"Scale":0,"IsNullable":true,"IsIdentity":false,"IsComputed":false,"TypeDisplay":"int","HasDefault":false},{"Name":"c39","Ordinal":40,"TypeName":"int","MaxLength":4,"Precision":10,"Scale":0,"IsNullable":true,"IsIdentity":false,"IsComputed":false,"TypeDisplay":"int","HasDefault":false},{"Name":"c40","Ordinal":41,"TypeName":"int","MaxLength":4,"Precision":10,"Scale":0,"IsNullable":true,"IsIdentity":false,"IsComputed":false,"TypeDisplay":"int","HasDefault":false},{"Name":"c41","Ordinal":42,"TypeName":"int","MaxLength":4,"Precision":10,"Scale":0,"IsNullable":true,"IsIdentity":false,"IsComputed":false,"TypeDisplay":"int","HasDefault":false},{"Name":"c42","Ordinal":43,"TypeName":"int","MaxLength":4,"Precision":10,"Scale":0,"IsNullable":true,"IsIdentity":false,"IsComputed":false,"TypeDisplay":"int","HasDefault":false},{"Name":"c43","Ordinal":44,"TypeName":"int","MaxLength":4,"Precision":10,"Scale":0,"IsNullable":true,"IsIdentity":false,"IsComputed":false,"TypeDisplay":"int","HasDefault":false},{"Name":"c44","Ordinal":45,"TypeName":"int","MaxLength":4,"Precision":10,"Scale":0,"IsNullable":true,"IsIdentity":false,"IsComputed":false,"TypeDisplay":"int","HasDefault":false},{"Name":"c45","Ordinal":46,"TypeName":"int","MaxLength":4,"Precision":10,"Scale":0,"IsNullable":true,"IsIdentity":false,"IsComputed":false,"TypeDisplay":"int","HasDefault":false},{"Name":"c46","Ordinal":47,"TypeName":"int","MaxLength":4,"Precision":10,"Scale":0,"IsNullable":true,"IsIdentity":false,"IsComputed":false,"TypeDisplay":"int","HasDefault":false},{"Name":"c47","Ordinal":48,"TypeName":"int","MaxLength":4,"Precision":10,"Scale":0,"IsNullable":true,"IsIdentity":false,"IsComputed":false,"TypeDisplay":"int","HasDefault":false},{"Name":"c48","Ordinal":49,"TypeName":"int","MaxLength":4,"Precision":10,"Scale":0,"IsNullable":true,"IsIdentity":false,"IsComputed":false,"TypeDisplay":"int","HasDefault":false},{"Name":"c49","Ordinal":50,"TypeName":"int","MaxLength":4,"Precision":10,"Scale":0,"IsNullable":true,"IsIdentity":false,"IsComputed":false,"TypeDisplay":"int","HasDefault":false},{"Name":"c50","Ordinal":51,"TypeName":"int","MaxLength":4,"Precision":10,"Scale":0,"IsNullable":true,"IsIdentity":false,"IsComputed":false,"TypeDisplay":"int","HasDefault":false},{"Name":"c51","Ordinal":52,"TypeName":"int","MaxLength":4,"Precision":10,"Scale":0,"IsNullable":true,"IsIdentity":false,"IsComputed":false,"TypeDisplay":"int","HasDefault":false},{"Name":"c52","Ordinal":53,"TypeName":"int","MaxLength":4,"Precision":10,"Scale":0,"IsNullable":true,"IsIdentity":false,"IsComputed":false,"TypeDisplay":"int","HasDefault":false},{"Name":"c53","Ordinal":54,"TypeName":"int","MaxLength":4,"Precision":10,"Scale":0,"IsNullable":true,"IsIdentity":false,"IsComputed":false,"TypeDisplay":"int","HasDefault":false}],"Indexes":[{"Name":"PK__Wide__3214EC070B8E0987","IsUnique":true,"IsPrimaryKey":true,"IsUniqueConstraint":false,"TypeDescription":"CLUSTERED","KeyColumns":[{"Name":"Id","Descending":false}],"IncludedColumns":[],"HasFilter":false,"IsDisabled":false,"KeySignature":"Id ASC","IncludedSignature":"","IsConstraintBacked":true}],"ForeignKeys":[],"CheckConstraints":[],"Key":{"Kind":"Table","Schema":"dbo","Name":"Wide","FullName":"dbo.Wide"},"FullName":"dbo.Wide"}],"ProgrammableObjects":[],"Sequences":[],"Synonyms":[],"Permissions":[],"SkippedTypes":[],"DisplayName":"runnervm97w80\\LOCALDB#5D31A35B / CompareA"},"Target":{"ServerName":"runnervm97w80\\LOCALDB#5D31A35B","DatabaseName":"CompareB","ProductVersion":"17.0.4025.3","CapturedAtUtc":"2026-12-12T07:17:56.2933651Z","Tables":[{"Schema":"dbo","Name":"Customers","Columns":[{"Name":"Id","Ordinal":1,"TypeName":"int","MaxLength":4,"Precision":10,"Scale":0,"IsNullable":false,"IsIdentity":false,"IsComputed":false,"TypeDisplay":"int","HasDefault":false},{"Name":"Name","Ordinal":2,"TypeName":"nvarchar","MaxLength":160,"Precision":0,"Scale":0,"IsNullable":false,"IsIdentity":false,"IsComputed":false,"CollationName":"SQL_Latin1_General_CP1_CI_AS","TypeDisplay":"nvarchar(80)","HasDefault":false},{"Name":"City","Ordinal":3,"TypeName":"nvarchar","MaxLength":120,"Precision":0,"Scale":0,"IsNullable":true,"IsIdentity":false,"IsComputed":false,"CollationName":"SQL_Latin1_General_CP1_CI_AS","TypeDisplay":"nvarchar(60)","HasDefault":false},{"Name":"Email","Ordinal":4,"TypeName":"nvarchar","MaxLength":200,"Precision":0,"Scale":0,"IsNullable":true,"IsIdentity":false,"IsComputed":false,"CollationName":"SQL_Latin1_General_CP1_CI_AS","TypeDisplay":"nvarchar(100)","HasDefault":false},{"Name":"Phone","Ordinal":5,"TypeName":"nvarchar","MaxLength":40,"Precision":0,"Scale":0,"IsNullable":true,"IsIdentity":false,"IsComputed":false,"CollationName":"SQL_Latin1_General_CP1_CI_AS","TypeDisplay":"nvarchar(20)","HasDefault":false}],"Indexes":[{"Name":"PK__Customer__3214EC07D3C424B2","IsUnique":true,"IsPrimaryKey":true,"IsUniqueConstraint":false,"TypeDescription":"CLUSTERED","KeyColumns":[{"Name":"Id","Descending":false}],"IncludedColumns":[],"HasFilter":false,"IsDisabled":false,"KeySignature":"Id ASC","IncludedSignature":"","IsConstraintBacked":true}],"ForeignKeys":[],"CheckConstraints":[],"Key":{"Kind":"Table","Schema":"dbo","Name":"Customers","FullName":"dbo.Customers"},"FullName":"dbo.Customers"},{"Schema":"dbo","Name":"NewTable","Columns":[{"Name":"Id","Ordinal":1,"TypeName":"int","MaxLength":4,"Precision":10,"Scale":0,"IsNullable":false,"IsIdentity":false,"IsComputed":false,"TypeDisplay":"int","HasDefault":false},{"Name":"Note","Ordinal":2,"TypeName":"nvarchar","MaxLength":400,"Precision":0,"Scale":0,"IsNullable":true,"IsIdentity":false,"IsComputed":false,"CollationName":"SQL_Latin1_General_CP1_CI_AS","TypeDisplay":"nvarchar(200)","HasDefault":false}],"Indexes":[{"Name":"PK__NewTable__3214EC07B4DE093E","IsUnique":true,"IsPrimaryKey":true,"IsUniqueConstraint":false,"TypeDescription":"CLUSTERED","KeyColumns":[{"Name":"Id","Descending":false}],"IncludedColumns":[],"HasFilter":false,"IsDisabled":false,"KeySignature":"Id ASC","IncludedSignature":"","IsConstraintBacked":true}],"ForeignKeys":[],"CheckConstraints":[],"Key":{"Kind":"Table","Schema":"dbo","Name":"NewTable","FullName":"dbo.NewTable"},"FullName":"dbo.NewTable"},{"Schema":"dbo","Name":"Orders","Columns":[{"Name":"Id","Ordinal":1,"TypeName":"int","MaxLength":4,"Precision":10,"Scale":0,"IsNullable":false,"IsIdentity":false,"IsComputed":false,"TypeDisplay":"int","HasDefault":false},{"Name":"CustomerId","Ordinal":2,"TypeName":"int","MaxLength":4,"Precision":10,"Scale":0,"IsNullable":false,"IsIdentity":false,"IsComputed":false,"TypeDisplay":"int","HasDefault":false}],"Indexes":[{"Name":"PK__Orders__3214EC07FAF6DE1B","IsUnique":true,"IsPrimaryKey":true,"IsUniqueConstraint":false,"TypeDescription":"CLUSTERED","KeyColumns":[{"Name":"Id","Descending":false}],"IncludedColumns":[],"HasFilter":false,"IsDisabled":false,"KeySignature":"Id ASC","IncludedSignature":"","IsConstraintBacked":true}],"ForeignKeys":[],"CheckConstraints":[],"Key":{"Kind":"Table","Schema":"dbo","Name":"Orders","FullName":"dbo.Orders"},"FullName":"dbo.Orders"},{"Schema":"dbo","Name":"Wide","Columns":[{"Name":"Id","Ordinal":1,"TypeName":"int","MaxLength":4,"Precision":10,"Scale":0,"IsNullable":false,"IsIdentity":false,"IsComputed":false,"TypeDisplay":"int","HasDefault":false},{"Name":"c01","Ordinal":2,"TypeName":"nvarchar","MaxLength":60,"Precision":0,"Scale":0,"IsNullable":true,"IsIdentity":false,"IsComputed":false,"CollationName":"SQL_Latin1_General_CP1_CI_AS","TypeDisplay":"nvarchar(30)","HasDefault":false},{"Name":"c02","Ordinal":3,"TypeName":"nvarchar","MaxLength":60,"Precision":0,"Scale":0,"IsNullable":true,"IsIdentity":false,"IsComputed":false,"CollationName":"SQL_Latin1_General_CP1_CI_AS","TypeDisplay":"nvarchar(30)","HasDefault":false},{"Name":"c03","Ordinal":4,"TypeName":"nvarchar","MaxLength":60,"Precision":0,"Scale":0,"IsNullable":true,"IsIdentity":false,"IsComputed":false,"CollationName":"SQL_Latin1_General_CP1_CI_AS","TypeDisplay":"nvarchar(30)","HasDefault":false},{"Name":"c04","Ordinal":5,"TypeName":"nvarchar","MaxLength":60,"Precision":0,"Scale":0,"IsNullable":true,"IsIdentity":false,"IsComputed":false,"CollationName":"SQL_Latin1_General_CP1_CI_AS","TypeDisplay":"nvarchar(30)","HasDefault":false},{"Name":"c05","Ordinal":6,"TypeName":"nvarchar","MaxLength":60,"Precision":0,"Scale":0,"IsNullable":true,"IsIdentity":false,"IsComputed":false,"CollationName":"SQL_Latin1_General_CP1_CI_AS","TypeDisplay":"nvarchar(30)","HasDefault":false},{"Name":"c06","Ordinal":7,"TypeName":"nvarchar","MaxLength":60,"Precision":0,"Scale":0,"IsNullable":true,"IsIdentity":false,"IsComputed":false,"CollationName":"SQL_Latin1_General_CP1_CI_AS","TypeDisplay":"nvarchar(30)","HasDefault":false},{"Name":"c07","Ordinal":8,"TypeName":"nvarchar","MaxLength":60,"Precision":0,"Scale":0,"IsNullable":true,"IsIdentity":false,"IsComputed":false,"CollationName":"SQL_Latin1_General_CP1_CI_AS","TypeDisplay":"nvarchar(30)","HasDefault":false},{"Name":"c08","Ordinal":9,"TypeName":"nvarchar","MaxLength":60,"Precision":0,"Scale":0,"IsNullable":true,"IsIdentity":false,"IsComputed":false,"CollationName":"SQL_Latin1_General_CP1_CI_AS","TypeDisplay":"nvarchar(30)","HasDefault":false},{"Name":"c09","Ordinal":10,"TypeName":"nvarchar","MaxLength":60,"Precision":0,"Scale":0,"IsNullable":true,"IsIdentity":false,"IsComputed":false,"CollationName":"SQL_Latin1_General_CP1_CI_AS","TypeDisplay":"nvarchar(30)","HasDefault":false},{"Name":"c10","Ordinal":11,"TypeName":"nvarchar","MaxLength":60,"Precision":0,"Scale":0,"IsNullable":true,"IsIdentity":false,"IsComputed":false,"CollationName":"SQL_Latin1_General_CP1_CI_AS","TypeDisplay":"nvarchar(30)","HasDefault":false},{"Name":"c11","Ordinal":12,"TypeName":"nvarchar","MaxLength":60,"Precision":0,"Scale":0,"IsNullable":true,"IsIdentity":false,"IsComputed":false,"CollationName":"SQL_Latin1_General_CP1_CI_AS","TypeDisplay":"nvarchar(30)","HasDefault":false},{"Name":"c12","Ordinal":13,"TypeName":"nvarchar","MaxLength":60,"Precision":0,"Scale":0,"IsNullable":true,"IsIdentity":false,"IsComputed":false,"CollationName":"SQL_Latin1_General_CP1_CI_AS","TypeDisplay":"nvarchar(30)","HasDefault":false},{"Name":"c13","Ordinal":14,"TypeName":"nvarchar","MaxLength":60,"Precision":0,"Scale":0,"IsNullable":true,"IsIdentity":false,"IsComputed":false,"CollationName":"SQL_Latin1_General_CP1_CI_AS","TypeDisplay":"nvarchar(30)","HasDefault":false},{"Name":"c14","Ordinal":15,"TypeName":"nvarchar","MaxLength":60,"Precision":0,"Scale":0,"IsNullable":true,"IsIdentity":false,"IsComputed":false,"CollationName":"SQL_Latin1_General_CP1_CI_AS","TypeDisplay":"nvarchar(30)","HasDefault":false},{"Name":"c15","Ordinal":16,"TypeName":"nvarchar","MaxLength":60,"Precision":0,"Scale":0,"IsNullable":true,"IsIdentity":false,"IsComputed":false,"CollationName":"SQL_Latin1_General_CP1_CI_AS","TypeDisplay":"nvarchar(30)","HasDefault":false},{"Name":"c16","Ordinal":17,"TypeName":"nvarchar","MaxLength":60,"Precision":0,"Scale":0,"IsNullable":true,"IsIdentity":false,"IsComputed":false,"CollationName":"SQL_Latin1_General_CP1_CI_AS","TypeDisplay":"nvarchar(30)","HasDefault":false},{"Name":"c17","Ordinal":18,"TypeName":"nvarchar","MaxLength":60,"Precision":0,"Scale":0,"IsNullable":true,"IsIdentity":false,"IsComputed":false,"CollationName":"SQL_Latin1_General_CP1_CI_AS","TypeDisplay":"nvarchar(30)","HasDefault":false},{"Name":"c18","Ordinal":19,"TypeName":"nvarchar","MaxLength":60,"Precision":0,"Scale":0,"IsNullable":true,"IsIdentity":false,"IsComputed":false,"CollationName":"SQL_Latin1_General_CP1_CI_AS","TypeDisplay":"nvarchar(30)","HasDefault":false},{"Name":"c19","Ordinal":20,"TypeName":"nvarchar","MaxLength":60,"Precision":0,"Scale":0,"IsNullable":true,"IsIdentity":false,"IsComputed":false,"CollationName":"SQL_Latin1_General_CP1_CI_AS","TypeDisplay":"nvarchar(30)","HasDefault":false},{"Name":"c20","Ordinal":21,"TypeName":"nvarchar","MaxLength":60,"Precision":0,"Scale":0,"IsNullable":true,"IsIdentity":false,"IsComputed":false,"CollationName":"SQL_Latin1_General_CP1_CI_AS","TypeDisplay":"nvarchar(30)","HasDefault":false},{"Name":"c21","Ordinal":22,"TypeName":"nvarchar","MaxLength":60,"Precision":0,"Scale":0,"IsNullable":true,"IsIdentity":false,"IsComputed":false,"CollationName":"SQL_Latin1_General_CP1_CI_AS","TypeDisplay":"nvarchar(30)","HasDefault":false},{"Name":"c22","Ordinal":23,"TypeName":"nvarchar","MaxLength":60,"Precision":0,"Scale":0,"IsNullable":true,"IsIdentity":false,"IsComputed":false,"CollationName":"SQL_Latin1_General_CP1_CI_AS","TypeDisplay":"nvarchar(30)","HasDefault":false},{"Name":"c23","Ordinal":24,"TypeName":"nvarchar","MaxLength":60,"Precision":0,"Scale":0,"IsNullable":true,"IsIdentity":false,"IsComputed":false,"CollationName":"SQL_Latin1_General_CP1_CI_AS","TypeDisplay":"nvarchar(30)","HasDefault":false},{"Name":"c24","Ordinal":25,"TypeName":"nvarchar","MaxLength":60,"Precision":0,"Scale":0,"IsNullable":true,"IsIdentity":false,"IsComputed":false,"CollationName":"SQL_Latin1_General_CP1_CI_AS","TypeDisplay":"nvarchar(30)","HasDefault":false},{"Name":"c25","Ordinal":26,"TypeName":"nvarchar","MaxLength":60,"Precision":0,"Scale":0,"IsNullable":true,"IsIdentity":false,"IsComputed":false,"CollationName":"SQL_Latin1_General_CP1_CI_AS","TypeDisplay":"nvarchar(30)","HasDefault":false},{"Name":"c26","Ordinal":27,"TypeName":"nvarchar","MaxLength":60,"Precision":0,"Scale":0,"IsNullable":true,"IsIdentity":false,"IsComputed":false,"CollationName":"SQL_Latin1_General_CP1_CI_AS","TypeDisplay":"nvarchar(30)","HasDefault":false},{"Name":"c27","Ordinal":28,"TypeName":"nvarchar","MaxLength":60,"Precision":0,"Scale":0,"IsNullable":true,"IsIdentity":false,"IsComputed":false,"CollationName":"SQL_Latin1_General_CP1_CI_AS","TypeDisplay":"nvarchar(30)","HasDefault":false},{"Name":"c28","Ordinal":29,"TypeName":"nvarchar","MaxLength":60,"Precision":0,"Scale":0,"IsNullable":true,"IsIdentity":false,"IsComputed":false,"CollationName":"SQL_Latin1_General_CP1_CI_AS","TypeDisplay":"nvarchar(30)","HasDefault":false},{"Name":"c29","Ordinal":30,"TypeName":"nvarchar","MaxLength":60,"Precision":0,"Scale":0,"IsNullable":true,"IsIdentity":false,"IsComputed":false,"CollationName":"SQL_Latin1_General_CP1_CI_AS","TypeDisplay":"nvarchar(30)","HasDefault":false},{"Name":"c30","Ordinal":31,"TypeName":"nvarchar","MaxLength":60,"Precision":0,"Scale":0,"IsNullable":true,"IsIdentity":false,"IsComputed":false,"CollationName":"SQL_Latin1_General_CP1_CI_AS","TypeDisplay":"nvarchar(30)","HasDefault":false},{"Name":"c31","Ordinal":32,"TypeName":"nvarchar","MaxLength":60,"Precision":0,"Scale":0,"IsNullable":true,"IsIdentity":false,"IsComputed":false,"CollationName":"SQL_Latin1_General_CP1_CI_AS","TypeDisplay":"nvarchar(30)","HasDefault":false},{"Name":"c32","Ordinal":33,"TypeName":"nvarchar","MaxLength":60,"Precision":0,"Scale":0,"IsNullable":true,"IsIdentity":false,"IsComputed":false,"CollationName":"SQL_Latin1_General_CP1_CI_AS","TypeDisplay":"nvarchar(30)","HasDefault":false},{"Name":"c33","Ordinal":34,"TypeName":"nvarchar","MaxLength":60,"Precision":0,"Scale":0,"IsNullable":true,"IsIdentity":false,"IsComputed":false,"CollationName":"SQL_Latin1_General_CP1_CI_AS","TypeDisplay":"nvarchar(30)","HasDefault":false},{"Name":"c34","Ordinal":35,"TypeName":"nvarchar","MaxLength":60,"Precision":0,"Scale":0,"IsNullable":true,"IsIdentity":false,"IsComputed":false,"CollationName":"SQL_Latin1_General_CP1_CI_AS","TypeDisplay":"nvarchar(30)","HasDefault":false},{"Name":"c35","Ordinal":36,"TypeName":"nvarchar","MaxLength":60,"Precision":0,"Scale":0,"IsNullable":true,"IsIdentity":false,"IsComputed":false,"CollationName":"SQL_Latin1_General_CP1_CI_AS","TypeDisplay":"nvarchar(30)","HasDefault":false},{"Name":"c36","Ordinal":37,"TypeName":"nvarchar","MaxLength":60,"Precision":0,"Scale":0,"IsNullable":true,"IsIdentity":false,"IsComputed":false,"CollationName":"SQL_Latin1_General_CP1_CI_AS","TypeDisplay":"nvarchar(30)","HasDefault":false},{"Name":"c37","Ordinal":38,"TypeName":"nvarchar","MaxLength":60,"Precision":0,"Scale":0,"IsNullable":true,"IsIdentity":false,"IsComputed":false,"CollationName":"SQL_Latin1_General_CP1_CI_AS","TypeDisplay":"nvarchar(30)","HasDefault":false},{"Name":"c38","Ordinal":39,"TypeName":"nvarchar","MaxLength":60,"Precision":0,"Scale":0,"IsNullable":true,"IsIdentity":false,"IsComputed":false,"CollationName":"SQL_Latin1_General_CP1_CI_AS","TypeDisplay":"nvarchar(30)","HasDefault":false},{"Name":"c39","Ordinal":40,"TypeName":"nvarchar","MaxLength":60,"Precision":0,"Scale":0,"IsNullable":true,"IsIdentity":false,"IsComputed":false,"CollationName":"SQL_Latin1_General_CP1_CI_AS","TypeDisplay":"nvarchar(30)","HasDefault":false},{"Name":"c40","Ordinal":41,"TypeName":"nvarchar","MaxLength":60,"Precision":0,"Scale":0,"IsNullable":true,"IsIdentity":false,"IsComputed":false,"CollationName":"SQL_Latin1_General_CP1_CI_AS","TypeDisplay":"nvarchar(30)","HasDefault":false},{"Name":"c41","Ordinal":42,"TypeName":"nvarchar","MaxLength":60,"Precision":0,"Scale":0,"IsNullable":true,"IsIdentity":false,"IsComputed":false,"CollationName":"SQL_Latin1_General_CP1_CI_AS","TypeDisplay":"nvarchar(30)","HasDefault":false},{"Name":"c42","Ordinal":43,"TypeName":"nvarchar","MaxLength":60,"Precision":0,"Scale":0,"IsNullable":true,"IsIdentity":false,"IsComputed":false,"CollationName":"SQL_Latin1_General_CP1_CI_AS","TypeDisplay":"nvarchar(30)","HasDefault":false},{"Name":"c43","Ordinal":44,"TypeName":"nvarchar","MaxLength":60,"Precision":0,"Scale":0,"IsNullable":true,"IsIdentity":false,"IsComputed":false,"CollationName":"SQL_Latin1_General_CP1_CI_AS","TypeDisplay":"nvarchar(30)","HasDefault":false},{"Name":"c44","Ordinal":45,"TypeName":"nvarchar","MaxLength":60,"Precision":0,"Scale":0,"IsNullable":true,"IsIdentity":false,"IsComputed":false,"CollationName":"SQL_Latin1_General_CP1_CI_AS","TypeDisplay":"nvarchar(30)","HasDefault":false},{"Name":"c45","Ordinal":46,"TypeName":"nvarchar","MaxLength":60,"Precision":0,"Scale":0,"IsNullable":true,"IsIdentity":false,"IsComputed":false,"CollationName":"SQL_Latin1_General_CP1_CI_AS","TypeDisplay":"nvarchar(30)","HasDefault":false},{"Name":"c46","Ordinal":47,"TypeName":"nvarchar","MaxLength":60,"Precision":0,"Scale":0,"IsNullable":true,"IsIdentity":false,"IsComputed":false,"CollationName":"SQL_Latin1_General_CP1_CI_AS","TypeDisplay":"nvarchar(30)","HasDefault":false},{"Name":"c47","Ordinal":48,"TypeName":"nvarchar","MaxLength":60,"Precision":0,"Scale":0,"IsNullable":true,"IsIdentity":false,"IsComputed":false,"CollationName":"SQL_Latin1_General_CP1_CI_AS","TypeDisplay":"nvarchar(30)","HasDefault":false},{"Name":"c48","Ordinal":49,"TypeName":"nvarchar","MaxLength":60,"Precision":0,"Scale":0,"IsNullable":true,"IsIdentity":false,"IsComputed":false,"CollationName":"SQL_Latin1_General_CP1_CI_AS","TypeDisplay":"nvarchar(30)","HasDefault":false},{"Name":"c49","Ordinal":50,"TypeName":"nvarchar","MaxLength":60,"Precision":0,"Scale":0,"IsNullable":true,"IsIdentity":false,"IsComputed":false,"CollationName":"SQL_Latin1_General_CP1_CI_AS","TypeDisplay":"nvarchar(30)","HasDefault":false},{"Name":"c50","Ordinal":51,"TypeName":"nvarchar","MaxLength":60,"Precision":0,"Scale":0,"IsNullable":true,"IsIdentity":false,"IsComputed":false,"CollationName":"SQL_Latin1_General_CP1_CI_AS","TypeDisplay":"nvarchar(30)","HasDefault":false},{"Name":"c51","Ordinal":52,"TypeName":"nvarchar","MaxLength":60,"Precision":0,"Scale":0,"IsNullable":true,"IsIdentity":false,"IsComputed":false,"CollationName":"SQL_Latin1_General_CP1_CI_AS","TypeDisplay":"nvarchar(30)","HasDefault":false},{"Name":"c52","Ordinal":53,"TypeName":"nvarchar","MaxLength":60,"Precision":0,"Scale":0,"IsNullable":true,"IsIdentity":false,"IsComputed":false,"CollationName":"SQL_Latin1_General_CP1_CI_AS","TypeDisplay":"nvarchar(30)","HasDefault":false},{"Name":"c53","Ordinal":54,"TypeName":"nvarchar","MaxLength":60,"Precision":0,"Scale":0,"IsNullable":true,"IsIdentity":false,"IsComputed":false,"CollationName":"SQL_Latin1_General_CP1_CI_AS","TypeDisplay":"nvarchar(30)","HasDefault":false}],"Indexes":[{"Name":"PK__Wide__3214EC07F45D8568","IsUnique":true,"IsPrimaryKey":true,"IsUniqueConstraint":false,"TypeDescription":"CLUSTERED","KeyColumns":[{"Name":"Id","Descending":false}],"IncludedColumns":[],"HasFilter":false,"IsDisabled":false,"KeySignature":"Id ASC","IncludedSignature":"","IsConstraintBacked":true}],"ForeignKeys":[],"CheckConstraints":[],"Key":{"Kind":"Table","Schema":"dbo","Name":"Wide","FullName":"dbo.Wide"},"FullName":"dbo.Wide"}],"ProgrammableObjects":[],"Sequences":[],"Synonyms":[],"Permissions":[],"SkippedTypes":[],"DisplayName":"runnervm97w80\\LOCALDB#5D31A35B / CompareB"},"Differences":[{"ObjectKind":"Table","SchemaName":"dbo","ObjectName":"Customers","ObjectTypeLabel":"Table","Kind":"Modified","Details":[{"Type":"Modify","Scope":"Column","Name":"Name","Property":"Type","SourceValue":"nvarchar(50)","TargetValue":"nvarchar(80)","RequiresManualIntervention":false},{"Type":"Modify","Scope":"Column","Name":"City","Property":"Type","SourceValue":"nvarchar(30)","TargetValue":"nvarchar(60)","RequiresManualIntervention":false},{"Type":"Remove","Scope":"Column","Name":"Email","TargetValue":"nvarchar(100) NULL","RequiresManualIntervention":false,"Note":"column exists only in target"},{"Type":"Remove","Scope":"Column","Name":"Phone","TargetValue":"nvarchar(20) NULL","RequiresManualIntervention":false,"Note":"column exists only in target"},{"Type":"Add","Scope":"Index","Name":"PK__Customer__3214EC0726CCF084","SourceValue":"CLUSTERED UNIQUE (Id ASC)","RequiresManualIntervention":false,"Note":"constraint missing in target"},{"Type":"Remove","Scope":"Index","Name":"PK__Customer__3214EC07D3C424B2","TargetValue":"CLUSTERED UNIQUE (Id ASC)","RequiresManualIntervention":false,"Note":"constraint exists only in target"}]},{"ObjectKind":"Table","SchemaName":"dbo","ObjectName":"OldTable","ObjectTypeLabel":"Table","Kind":"SourceOnly","Details":[{"Type":"Add","Scope":"Object","Name":"dbo.OldTable","RequiresManualIntervention":false,"Note":"object exists only in source"}]},{"ObjectKind":"Table","SchemaName":"dbo","ObjectName":"Orders","ObjectTypeLabel":"Table","Kind":"Modified","Details":[{"Type":"Add","Scope":"Column","Name":"Total","SourceValue":"money NOT NULL","RequiresManualIntervention":false,"Note":"column exists only in source"},{"Type":"Add","Scope":"Index","Name":"PK__Orders__3214EC07A678029C","SourceValue":"CLUSTERED UNIQUE (Id ASC)","RequiresManualIntervention":false,"Note":"constraint missing in target"},{"Type":"Remove","Scope":"Index","Name":"PK__Orders__3214EC07FAF6DE1B","TargetValue":"CLUSTERED UNIQUE (Id ASC)","RequiresManualIntervention":false,"Note":"constraint exists only in target"}]},{"ObjectKind":"Table","SchemaName":"dbo","ObjectName":"Wide","ObjectTypeLabel":"Table","Kind":"Modified","Details":[{"Type":"Modify","Scope":"Column","Name":"c01","Property":"Type","SourceValue":"int","TargetValue":"nvarchar(30)","RequiresManualIntervention":false},{"Type":"Modify","Scope":"Column","Name":"c02","Property":"Type","SourceValue":"int","TargetValue":"nvarchar(30)","RequiresManualIntervention":false},{"Type":"Modify","Scope":"Column","Name":"c03","Property":"Type","SourceValue":"int","TargetValue":"nvarchar(30)","RequiresManualIntervention":false},{"Type":"Modify","Scope":"Column","Name":"c04","Property":"Type","SourceValue":"int","TargetValue":"nvarchar(30)","RequiresManualIntervention":false},{"Type":"Modify","Scope":"Column","Name":"c05","Property":"Type","SourceValue":"int","TargetValue":"nvarchar(30)","RequiresManualIntervention":false},{"Type":"Modify","Scope":"Column","Name":"c06","Property":"Type","SourceValue":"int","TargetValue":"nvarchar(30)","RequiresManualIntervention":false},{"Type":"Modify","Scope":"Column","Name":"c07","Property":"Type","SourceValue":"int","TargetValue":"nvarchar(30)","RequiresManualIntervention":false},{"Type":"Modify","Scope":"Column","Name":"c08","Property":"Type","SourceValue":"int","TargetValue":"nvarchar(30)","RequiresManualIntervention":false},{"Type":"Modify","Scope":"Column","Name":"c09","Property":"Type","SourceValue":"int","TargetValue":"nvarchar(30)","RequiresManualIntervention":false},{"Type":"Modify","Scope":"Column","Name":"c10","Property":"Type","SourceValue":"int","TargetValue":"nvarchar(30)","RequiresManualIntervention":false},{"Type":"Modify","Scope":"Column","Name":"c11","Property":"Type","SourceValue":"int","TargetValue":"nvarchar(30)","RequiresManualIntervention":false},{"Type":"Modify","Scope":"Column","Name":"c12","Property":"Type","SourceValue":"int","TargetValue":"nvarchar(30)","RequiresManualIntervention":false},{"Type":"Modify","Scope":"Column","Name":"c13","Property":"Type","SourceValue":"int","TargetValue":"nvarchar(30)","RequiresManualIntervention":false},{"Type":"Modify","Scope":"Column","Name":"c14","Property":"Type","SourceValue":"int","TargetValue":"nvarchar(30)","RequiresManualIntervention":false},{"Type":"Modify","Scope":"Column","Name":"c15","Property":"Type","SourceValue":"int","TargetValue":"nvarchar(30)","RequiresManualIntervention":false},{"Type":"Modify","Scope":"Column","Name":"c16","Property":"Type","SourceValue":"int","TargetValue":"nvarchar(30)","RequiresManualIntervention":false},{"Type":"Modify","Scope":"Column","Name":"c17","Property":"Type","SourceValue":"int","TargetValue":"nvarchar(30)","RequiresManualIntervention":false},{"Type":"Modify","Scope":"Column","Name":"c18","Property":"Type","SourceValue":"int","TargetValue":"nvarchar(30)","RequiresManualIntervention":false},{"Type":"Modify","Scope":"Column","Name":"c19","Property":"Type","SourceValue":"int","TargetValue":"nvarchar(30)","RequiresManualIntervention":false},{"Type":"Modify","Scope":"Column","Name":"c20","Property":"Type","SourceValue":"int","TargetValue":"nvarchar(30)","RequiresManualIntervention":false},{"Type":"Modify","Scope":"Column","Name":"c21","Property":"Type","SourceValue":"int","TargetValue":"nvarchar(30)","RequiresManualIntervention":false},{"Type":"Modify","Scope":"Column","Name":"c22","Property":"Type","SourceValue":"int","TargetValue":"nvarchar(30)","RequiresManualIntervention":false},{"Type":"Modify","Scope":"Column","Name":"c23","Property":"Type","SourceValue":"int","TargetValue":"nvarchar(30)","RequiresManualIntervention":false},{"Type":"Modify","Scope":"Column","Name":"c24","Property":"Type","SourceValue":"int","TargetValue":"nvarchar(30)","RequiresManualIntervention":false},{"Type":"Modify","Scope":"Column","Name":"c25","Property":"Type","SourceValue":"int","TargetValue":"nvarchar(30)","RequiresManualIntervention":false},{"Type":"Modify","Scope":"Column","Name":"c26","Property":"Type","SourceValue":"int","TargetValue":"nvarchar(30)","RequiresManualIntervention":false},{"Type":"Modify","Scope":"Column","Name":"c27","Property":"Type","SourceValue":"int","TargetValue":"nvarchar(30)","RequiresManualIntervention":false},{"Type":"Modify","Scope":"Column","Name":"c28","Property":"Type","SourceValue":"int","TargetValue":"nvarchar(30)","RequiresManualIntervention":false},{"Type":"Modify","Scope":"Column","Name":"c29","Property":"Type","SourceValue":"int","TargetValue":"nvarchar(30)","RequiresManualIntervention":false},{"Type":"Modify","Scope":"Column","Name":"c30","Property":"Type","SourceValue":"int","TargetValue":"nvarchar(30)","RequiresManualIntervention":false},{"Type":"Modify","Scope":"Column","Name":"c31","Property":"Type","SourceValue":"int","TargetValue":"nvarchar(30)","RequiresManualIntervention":false},{"Type":"Modify","Scope":"Column","Name":"c32","Property":"Type","SourceValue":"int","TargetValue":"nvarchar(30)","RequiresManualIntervention":false},{"Type":"Modify","Scope":"Column","Name":"c33","Property":"Type","SourceValue":"int","TargetValue":"nvarchar(30)","RequiresManualIntervention":false},{"Type":"Modify","Scope":"Column","Name":"c34","Property":"Type","SourceValue":"int","TargetValue":"nvarchar(30)","RequiresManualIntervention":false},{"Type":"Modify","Scope":"Column","Name":"c35","Property":"Type","SourceValue":"int","TargetValue":"nvarchar(30)","RequiresManualIntervention":false},{"Type":"Modify","Scope":"Column","Name":"c36","Property":"Type","SourceValue":"int","TargetValue":"nvarchar(30)","RequiresManualIntervention":false},{"Type":"Modify","Scope":"Column","Name":"c37","Property":"Type","SourceValue":"int","TargetValue":"nvarchar(30)","RequiresManualIntervention":false},{"Type":"Modify","Scope":"Column","Name":"c38","Property":"Type","SourceValue":"int","TargetValue":"nvarchar(30)","RequiresManualIntervention":false},{"Type":"Modify","Scope":"Column","Name":"c39","Property":"Type","SourceValue":"int","TargetValue":"nvarchar(30)","RequiresManualIntervention":false},{"Type":"Modify","Scope":"Column","Name":"c40","Property":"Type","SourceValue":"int","TargetValue":"nvarchar(30)","RequiresManualIntervention":false},{"Type":"Modify","Scope":"Column","Name":"c41","Property":"Type","SourceValue":"int","TargetValue":"nvarchar(30)","RequiresManualIntervention":false},{"Type":"Modify","Scope":"Column","Name":"c42","Property":"Type","SourceValue":"int","TargetValue":"nvarchar(30)","RequiresManualIntervention":false},{"Type":"Modify","Scope":"Column","Name":"c43","Property":"Type","SourceValue":"int","TargetValue":"nvarchar(30)","RequiresManualIntervention":false},{"Type":"Modify","Scope":"Column","Name":"c44","Property":"Type","SourceValue":"int","TargetValue":"nvarchar(30)","RequiresManualIntervention":false},{"Type":"Modify","Scope":"Column","Name":"c45","Property":"Type","SourceValue":"int","TargetValue":"nvarchar(30)","RequiresManualIntervention":false},{"Type":"Modify","Scope":"Column","Name":"c46","Property":"Type","SourceValue":"int","TargetValue":"nvarchar(30)","RequiresManualIntervention":false},{"Type":"Modify","Scope":"Column","Name":"c47","Property":"Type","SourceValue":"int","TargetValue":"nvarchar(30)","RequiresManualIntervention":false},{"Type":"Modify","Scope":"Column","Name":"c48","Property":"Type","SourceValue":"int","TargetValue":"nvarchar(30)","RequiresManualIntervention":false},{"Type":"Modify","Scope":"Column","Name":"c49","Property":"Type","SourceValue":"int","TargetValue":"nvarchar(30)","RequiresManualIntervention":false},{"Type":"Modify","Scope":"Column","Name":"c50","Property":"Type","SourceValue":"int","TargetValue":"nvarchar(30)","RequiresManualIntervention":false},{"Type":"Modify","Scope":"Column","Name":"c51","Property":"Type","SourceValue":"int","TargetValue":"nvarchar(30)","RequiresManualIntervention":false},{"Type":"Modify","Scope":"Column","Name":"c52","Property":"Type","SourceValue":"int","TargetValue":"nvarchar(30)","RequiresManualIntervention":false},{"Type":"Modify","Scope":"Column","Name":"c53","Property":"Type","SourceValue":"int","TargetValue":"nvarchar(30)","RequiresManualIntervention":false},{"Type":"Add","Scope":"Index","Name":"PK__Wide__3214EC070B8E0987","SourceValue":"CLUSTERED UNIQUE (Id ASC)","RequiresManualIntervention":false,"Note":"constraint missing in target"},{"Type":"Remove","Scope":"Index","Name":"PK__Wide__3214EC07F45D8568","TargetValue":"CLUSTERED UNIQUE (Id ASC)","RequiresManualIntervention":false,"Note":"constraint exists only in target"}]},{"ObjectKind":"Table","SchemaName":"dbo","ObjectName":"NewTable","ObjectTypeLabel":"Table","Kind":"TargetOnly","Details":[{"Type":"Remove","Scope":"Object","Name":"dbo.NewTable","RequiresManualIntervention":false,"Note":"object exists only in target"}]}]}
-[07:18:34] ```
-[07:18:34] ### file after the manual pick: projects.json (701 bytes)
-[07:18:34] ```
-[07:18:34] {
-  "FormatVersion": 1,
-  "SelectedId": "790e85de700c421f84bf684eb767f1f0",
-  "Projects": [
-    {
-      "FormatVersion": 1,
-      "Id": "790e85de700c421f84bf684eb767f1f0",
-      "Name": "Project 1",
-      "SourceConnectionString": "Data Source=(localdb)\\MSSQLLocalDB;Initial Catalog=CompareA;Integrated Security=True;Connect Timeout=15;Trust Server Certificate=True;Application Name=\u0022ICS COMPARE\u0022",
-      "TargetConnectionString": "Data Source=(localdb)\\MSSQLLocalDB;Initial Catalog=CompareB;Integrated Security=True;Connect Timeout=15;Trust Server Certificate=True;Application Name=\u0022ICS COMPARE\u0022",
-      "LastComparedUtc": "2026-12-12T07:18:00.6583438Z"
-    }
-  ]
-}
-[07:18:34] ```
-[07:18:34] ### settings written by the app after the manual pick
-[07:18:34] ```
-[07:18:34] source=Data Source=(localdb)\\MSSQLLocalDB;Initial Catalog=CompareA;Integrated Security=True;Connect Timeout=15;Trust Server Certificate=True;Application Name="ICS COMPARE"
-[07:18:34] target=Data Source=(localdb)\\MSSQLLocalDB;Initial Catalog=CompareB;Integrated Security=True;Connect Timeout=15;Trust Server Certificate=True;Application Name="ICS COMPARE"
-[07:18:34] ```
-[07:18:34] - **PASS** A: the picked source database is saved in the connection string: saved: source=Data Source=(localdb)\\MSSQLLocalDB;Initial Catalog=CompareA;Integrated Security=True;Connect Timeout=15;Trust Server Certificate=True;Application Name="ICS COMPARE"
-[07:18:34] - **PASS** A: the picked target database is saved in the connection string: saved: target=Data Source=(localdb)\\MSSQLLocalDB;Initial Catalog=CompareB;Integrated Security=True;Connect Timeout=15;Trust Server Certificate=True;Application Name="ICS COMPARE"
-[07:18:34] ## Phase U: a stopped LocalDB instance, how long a start takes, how long idle takes to stop it
-[07:18:34] - U: sqllocaldb stop says: LocalDB instance "MSSQLLocalDB" stopped.
-[07:18:34] - U: the instance state after the stop: Stopped
-[07:18:34] - window appeared: title "ICS COMPARE" 460x190 at 400ms
-[07:18:34] - shot splash-4.png: 460x190 colors=1 printwindow=True
-[07:18:35] inline image splash-4.png 892 bytes
-[07:18:35] - window appeared: title "ICS COMPARE - Databases" 1040x736 at 600ms
-[07:18:35] - shot splash-6.png: 1040x736 colors=9 printwindow=True (the window is mirrored, the picture was flipped back)
-[07:18:35] inline image splash-6.png 9995 bytes
-[07:18:36] - window appeared: title "" 256x26 at 1800ms
-[07:18:36] - shot splash-18.png: 256x26 colors=8 printwindow=True
-[07:18:36] inline image splash-18.png 1524 bytes
-[07:18:39] - main window found by fallback: title "ICS COMPARE - Databases" 1040x736 class "HwndWrapper[IcsCompare.Databases;;9ccb65a1-5dba-491c-94c3-f7e6b4473306]"
-[07:18:50] - U: first Compare after the instance was stopped took 7.4 s; the window says: 
-[07:18:50] - **FAIL** U: the first Compare after the instance was stopped connects: 7.4 s; 
-[07:18:50] - shot U-after-stopped-instance.png: 1040x736 colors=188 printwindow=True (the window is mirrored, the picture was flipped back)
-[07:18:50] inline image U-after-stopped-instance.png 56644 bytes
-[07:18:50] - U: the instance state after that Compare: Running
-[07:18:52] - U: sqllocaldb start took 0.02 s and says: LocalDB instance "MSSQLLocalDB" started.
-[07:18:52] - window appeared: title "ICS COMPARE" 460x190 at 400ms
-[07:18:52] - shot splash-4.png: 460x190 colors=1 printwindow=True
-[07:18:53] inline image splash-4.png 892 bytes
-[07:18:53] - window appeared: title "ICS COMPARE - Databases" 1040x736 at 600ms
-[07:18:53] - shot splash-6.png: 1040x736 colors=9 printwindow=True (the window is mirrored, the picture was flipped back)
-[07:18:53] inline image splash-6.png 9995 bytes
-[07:18:54] - window appeared: title "" 256x26 at 1600ms
-[07:18:54] - shot splash-16.png: 256x26 colors=8 printwindow=True
-[07:18:54] inline image splash-16.png 1524 bytes
-[07:18:57] - main window found by fallback: title "ICS COMPARE - Databases" 1040x736 class "HwndWrapper[IcsCompare.Databases;;85f3fa6e-1dda-43bd-9966-5d855f65fc42]"
-[07:19:10] - U: the idle-stop poll was skipped on this run at main request; the deliberately stopped case above is the same code path
-[07:19:10] ## Phase V: the two copy controls, and the pair kept when the window closes
-[07:19:13] - window appeared: title "ICS COMPARE" 460x190 at 400ms
-[07:19:13] - shot splash-4.png: 460x190 colors=1 printwindow=True
-[07:19:13] inline image splash-4.png 892 bytes
-[07:19:13] - window appeared: title "ICS COMPARE - Databases" 1000x696 at 600ms
-[07:19:13] - shot splash-6.png: 1000x696 colors=9 printwindow=True (the window is mirrored, the picture was flipped back)
-[07:19:13] inline image splash-6.png 9529 bytes
-[07:19:17] - main window found by fallback: title "ICS COMPARE - Databases" 1000x696 class "HwndWrapper[IcsCompare.Databases;;11974a6b-aef7-4e6a-b471-dc4b68947dc2]"
-[07:19:20] - V: copy controls with both sides the same: 2 -> id="CopyTargetToSource" name="??????? ? ??????" enabled=True | id="CopySourceToTarget" name="?????? ? ???????" enabled=True
-[07:19:21] - V: every button on the window: SourcePill="Source database" | TargetPill="Target database" | CopySourceToTarget="?????? ? ???????" | CopyTargetToSource="??????? ? ??????" | SwapSides="Swap source and target" | Compare="Compare" | ToggleTheme="Switch between the light and dark theme" | MoreMenu="??? ?????????? ??????????? ?? ????????" | TypeFilter="Filter by object type" | RunOnTarget="???? ??? ???????…" | SaveScript="???? ???????? ?? ???"
-[07:19:21] - **PASS** V: there are two copy controls: found 2
-[07:19:21] - **FAIL** V: both copy controls are disabled when the two sides are the same database: enabled states: True, True
-[07:19:21] - shot V-copy-disabled.png: 1000x696 colors=188 printwindow=True (the window is mirrored, the picture was flipped back)
-[07:19:24] - window appeared: title "ICS COMPARE" 460x190 at 400ms
-[07:19:24] - shot splash-4.png: 460x190 colors=1 printwindow=True
-[07:19:24] inline image splash-4.png 892 bytes
-[07:19:25] - window appeared: title "ICS COMPARE - Databases" 1000x696 at 600ms
-[07:19:25] - shot splash-6.png: 1000x696 colors=9 printwindow=True (the window is mirrored, the picture was flipped back)
-[07:19:25] inline image splash-6.png 9529 bytes
-[07:19:29] - main window found by fallback: title "ICS COMPARE - Databases" 1000x696 class "HwndWrapper[IcsCompare.Databases;;20a8bfc8-ffe3-4f00-8936-fd74d757ceb8]"
-[07:19:32] - V: before any copy: source pill "Source database", target pill "Target database"
-[07:19:32] - V: copy controls with different sides: 2 -> id="CopyTargetToSource" name="??????? ? ??????" enabled=True | id="CopySourceToTarget" name="?????? ? ???????" enabled=True
-[07:19:32] - **PASS** V: both copy controls are enabled when the two sides differ: enabled states: True, True
-[07:19:34] - V: after copy control 1 (id="CopyTargetToSource" name="??????? ? ??????"): source "Source database" -> "Source database", target "Target database" -> "Target database"
-[07:19:34] - **FAIL** V: a copy control changes one side and leaves the other as it was: source Source database->Source database, target Target database->Target database
-[07:19:34] - shot V-copy-1.png: 1000x696 colors=107 printwindow=True (the window is mirrored, the picture was flipped back)
-[07:19:37] - V: after copy control 2 (id="CopySourceToTarget" name="?????? ? ???????"): source "Source database" -> "Source database", target "Target database" -> "Target database"
-[07:19:37] - shot V-copy-2.png: 1000x696 colors=107 printwindow=True (the window is mirrored, the picture was flipped back)
-[07:19:37] - **PASS** V target: pill is present: 
-[07:19:37] - **PASS** V target: popover opens: 
-[07:19:38] - **PASS** V target: popover has a close button: id="CloseTargetPopover" name="Close"
-[07:19:39] - **PASS** V target: database picker is present: 
-[07:19:39] - **PASS** V target: database list opens: 
-[07:19:42] - V target: database list text: ????? ???????? ??? ??????? | LocalDB: start MSSQLLocalDB exit 0, state Running. | CompareA | CompareB | master | model | msdb | tempdb
-[07:19:42] - **PASS** V target: database list shows no exception: exception text: 
-[07:19:42] - shot V target-database-list.png: 280x244 colors=33 printwindow=True
-[07:19:42] inline image V target-database-list.png 5681 bytes
-[07:19:42] - **PASS** V target: database list shows master: names: CompareA, CompareB, master, model, msdb, tempdb
-[07:19:42] - V target: clicked the row "master" at 252,394
-[07:19:42] - **PASS** V target: a database row can be clicked: 
-[07:19:43] - **PASS** V target: the clicked row is selected: selected: master
-[07:19:45] - **PASS** V target: the pill shows the chosen database: window texts: ICS | ICS COMPARE 3.1.1 | CompareB | (localdb)\MSSQLLocalDB · Windows login | ? | ? | master | (localdb)\MSSQLLocalDB · Windows login | ? | ?????? ? ??????? | ??????? ? ?????? | ?
-[07:19:46] - V: after picking master for the target: source "Source database", target "Target database"
-[07:19:49] - V: the settings file after the window closed: target=Data Source=(localdb)\\MSSQLLocalDB;Initial Catalog=master;Integrated Security=True;Connect Timeout=15;Trust Server Certificate=True;Application Name="ICS COMPARE"
-[07:19:49] - **PASS** V: the target picked before the window closed is saved without pressing Compare: saved line: target=Data Source=(localdb)\\MSSQLLocalDB;Initial Catalog=master;Integrated Security=True;Connect Timeout=15;Trust Server Certificate=True;Application Name="ICS COMPARE"
-[07:19:49] - window appeared: title "ICS COMPARE" 460x190 at 400ms
-[07:19:49] - shot splash-4.png: 460x190 colors=1 printwindow=True
-[07:19:50] inline image splash-4.png 892 bytes
-[07:19:50] - window appeared: title "ICS COMPARE - Databases" 1000x696 at 600ms
-[07:19:50] - shot splash-6.png: 1000x696 colors=9 printwindow=True (the window is mirrored, the picture was flipped back)
-[07:19:50] inline image splash-6.png 9529 bytes
-[07:19:54] - main window found by fallback: title "ICS COMPARE - Databases" 1000x696 class "HwndWrapper[IcsCompare.Databases;;dc6661b7-b93d-4fa4-aa77-7c49e5f3fb22]"
-[07:19:57] - V: on the next launch the pills say source "Source database", target "Target database"
-[07:19:57] - **FAIL** V: the next launch shows the target picked before the close: target pill: Target database
-[07:19:57] - shot V-relaunch.png: 1000x696 colors=185 printwindow=True (the window is mirrored, the picture was flipped back)
-[07:20:00] ## The app own logs
-[07:20:00] ### log startup.log (1968 bytes)
-[07:20:00] ```
-[07:20:00] splash shown at 1145 ms from process start (3844 ms from the process being created)
-main window shown at 2047 ms from process start (4731 ms from the process being created)
-splash shown at 289 ms from process start (530 ms from the process being created)
-main window shown at 649 ms from process start (886 ms from the process being created)
-splash shown at 510 ms from process start (804 ms from the process being created)
-main window shown at 1187 ms from process start (1473 ms from the process being created)
-splash shown at 311 ms from process start (501 ms from the process being created)
-main window shown at 683 ms from process start (869 ms from the process being created)
-read databases: source server='(localdb)\MSSQLLocalDB' database='CompareA' login='Windows login'
+[07:28:37] ```
+[07:28:37] - the instance is not contacted here on purpose: the first launch of the app has to start it, and a sqlcmd here would start it first
+[07:28:37] - LocalDB state just before the first app launch: Stopped
+[07:28:37] ## Phase V: the two copy controls, and the pair kept when the window closes
+[07:28:46] - main window found by fallback: title "ICS COMPARE - Databases" 1040x736 class "HwndWrapper[IcsCompare.Databases;;77c2fca5-ac85-4c08-94f5-465cedd766bb]"
+[07:28:50] - **PASS** V source: pill is present: 
+[07:28:50] - **PASS** V source: popover opens: 
+[07:28:51] - **PASS** V source: popover has a close button: id="CloseSourcePopover" name="Close"
+[07:28:52] - **PASS** V source: database picker is present: 
+[07:28:52] - **PASS** V source: database list opens: 
+[07:28:55] - V source: database list text: ????? ???????? ??? ??????? | LocalDB: start MSSQLLocalDB exit 0, state Running. | CompareA | CompareB | master | model | msdb | tempdb
+[07:28:55] - **PASS** V source: database list shows no exception: exception text: 
+[07:28:56] - shot V source-database-list.png: 280x244 colors=32 printwindow=True
+[07:28:56] inline image V source-database-list.png 5505 bytes
+[07:28:56] - **PASS** V source: database list shows CompareA: names: CompareA, CompareB, master, model, msdb, tempdb
+[07:28:56] - V source: clicked the row "CompareA" at 599,314
+[07:28:56] - **PASS** V source: a database row can be clicked: 
+[07:28:57] - **PASS** V source: the clicked row is selected: selected: CompareA
+[07:28:59] - **PASS** V source: the pill shows the chosen database: window texts: ICS | ICS COMPARE 3.1.1 | CompareA | (localdb)\MSSQLLocalDB · Windows login | ? | ? | (pick a database) | no server yet · Windows login | ? | ?????? ? ??????? | ??????? ? ?????? | ?
+[07:28:59] - **PASS** V target: pill is present: 
+[07:28:59] - **PASS** V target: popover opens: 
+[07:29:00] - **PASS** V target: popover has a close button: id="CloseTargetPopover" name="Close"
+[07:29:01] - **PASS** V target: database picker is present: 
+[07:29:01] - **PASS** V target: database list opens: 
+[07:29:04] - V target: database list text: ????? ???????? ??? ??????? | LocalDB: start MSSQLLocalDB exit 0, state Running. | CompareA | CompareB | master | model | msdb | tempdb
+[07:29:04] - **PASS** V target: database list shows no exception: exception text: 
+[07:29:04] - shot V target-database-list.png: 280x244 colors=30 printwindow=True
+[07:29:04] inline image V target-database-list.png 5273 bytes
+[07:29:04] - **PASS** V target: database list shows CompareB: names: CompareA, CompareB, master, model, msdb, tempdb
+[07:29:04] - V target: clicked the row "CompareB" at 252,344
+[07:29:04] - **PASS** V target: a database row can be clicked: 
+[07:29:06] - **PASS** V target: the clicked row is selected: selected: CompareB
+[07:29:07] - **PASS** V target: the pill shows the chosen database: window texts: ICS | ICS COMPARE 3.1.1 | CompareA | (localdb)\MSSQLLocalDB · Windows login | ? | ? | CompareB | (localdb)\MSSQLLocalDB · Windows login | ? | ?????? ? ??????? | ??????? ? ?????? | ?
+[07:29:07] - V: the pills after picking: source "CompareA (localdb)\MSSQLLocalDB · Windows login ? ?", target "CompareB (localdb)\MSSQLLocalDB · Windows login ?"
+[07:29:07] - **PASS** V: the pills name the two picked databases: source "CompareA (localdb)\MSSQLLocalDB · Windows login ? ?", target "CompareB (localdb)\MSSQLLocalDB · Windows login ?"
+[07:29:11] - compare dialog: seen=True, closed after 3.6 s
+[07:29:12] - V: object list rows after the compare: 5
+[07:29:13] - V: the pills after the compare: source "CompareA (localdb)\MSSQLLocalDB · Windows login ? ?", target "CompareB (localdb)\MSSQLLocalDB · Windows login ?"
+[07:29:13] - V: copy controls on a real pair: 2 -> id="CopyTargetToSource" name="??????? ? ??????" enabled=True at 487 | id="CopySourceToTarget" name="?????? ? ???????" enabled=True at 598
+[07:29:13] - **PASS** V: there are two copy controls: found 2
+[07:29:14] - **PASS** V: both copy controls are enabled when the two sides differ: enabled states: True, True
+[07:29:14] - shot V-pair-before-copy.png: 1040x736 colors=180 printwindow=True (the window is mirrored, the picture was flipped back)
+[07:29:17] - V: copy control 1 (id="CopyTargetToSource" name="??????? ? ??????" clicked=True): source "CompareA (localdb)\MSSQLLocalDB · Windows login ? ?" -> "CompareB (localdb)\MSSQLLocalDB · Windows login ? ?", target "CompareB (localdb)\MSSQLLocalDB · Windows login ?" -> "CompareB (localdb)\MSSQLLocalDB · Windows login ?"
+[07:29:17] - **PASS** V: one copy control moves exactly one side and leaves the other: source CompareA (localdb)\MSSQLLocalDB · Windows login ? ?->CompareB (localdb)\MSSQLLocalDB · Windows login ? ?, target CompareB (localdb)\MSSQLLocalDB · Windows login ?->CompareB (localdb)\MSSQLLocalDB · Windows login ?
+[07:29:17] - shot V-after-copy-1.png: 1040x736 colors=122 printwindow=True (the window is mirrored, the picture was flipped back)
+[07:29:19] - V: copy control 2 (id="CopySourceToTarget" name="?????? ? ???????" clicked=True): source "CompareB (localdb)\MSSQLLocalDB · Windows login ? ?" -> "CompareB (localdb)\MSSQLLocalDB · Windows login ? ?", target "CompareB (localdb)\MSSQLLocalDB · Windows login ?" -> "CompareB (localdb)\MSSQLLocalDB · Windows login ?"
+[07:29:20] - shot V-after-copy-2.png: 1040x736 colors=119 printwindow=True (the window is mirrored, the picture was flipped back)
+[07:29:23] - window appeared: title "ICS COMPARE" 460x190 at 400ms
+[07:29:23] - shot splash-4.png: 460x190 colors=1 printwindow=True
+[07:29:23] inline image splash-4.png 892 bytes
+[07:29:23] - window appeared: title "ICS COMPARE - Databases" 1000x696 at 600ms
+[07:29:24] - shot splash-6.png: 1000x696 colors=8 printwindow=True (the window is mirrored, the picture was flipped back)
+[07:29:24] inline image splash-6.png 8588 bytes
+[07:29:25] - window appeared: title "" 332x26 at 1000ms
+[07:29:25] - shot splash-10.png: 332x26 colors=1 printwindow=True
+[07:29:25] inline image splash-10.png 210 bytes
+[07:29:28] - main window found by fallback: title "ICS COMPARE - Databases" 1040x736 class "HwndWrapper[IcsCompare.Databases;;d3d16188-704f-469f-bc1c-6f74dc4b2002]"
+[07:29:31] - **PASS** V same source: pill is present: 
+[07:29:31] - **PASS** V same source: popover opens: 
+[07:29:32] - **PASS** V same source: popover has a close button: id="CloseSourcePopover" name="Close"
+[07:29:33] - **PASS** V same source: database picker is present: 
+[07:29:33] - **PASS** V same source: database list opens: 
+[07:29:36] - V same source: database list text: ????? ???????? ??? ??????? | LocalDB: start MSSQLLocalDB exit 0, state Running. | CompareA | CompareB | master | model | msdb | tempdb
+[07:29:36] - **PASS** V same source: database list shows no exception: exception text: 
+[07:29:36] - shot V same source-database-list.png: 280x244 colors=33 printwindow=True
+[07:29:36] inline image V same source-database-list.png 5681 bytes
+[07:29:36] - **PASS** V same source: database list shows CompareA: names: CompareA, CompareB, master, model, msdb, tempdb
+[07:29:37] - V same source: clicked the row "CompareA" at 599,314
+[07:29:37] - **PASS** V same source: a database row can be clicked: 
+[07:29:38] - **PASS** V same source: the clicked row is selected: selected: CompareA
+[07:29:39] - **PASS** V same source: the pill shows the chosen database: window texts: ICS | ICS COMPARE 3.1.1 | CompareA | (localdb)\MSSQLLocalDB · Windows login | ? | ? | CompareB | (localdb)\MSSQLLocalDB · Windows login | ? | ?????? ? ??????? | ??????? ? ?????? | ?
+[07:29:39] - **PASS** V same target: pill is present: 
+[07:29:39] - **PASS** V same target: popover opens: 
+[07:29:41] - **PASS** V same target: popover has a close button: id="CloseTargetPopover" name="Close"
+[07:29:41] - **PASS** V same target: database picker is present: 
+[07:29:42] - **PASS** V same target: database list opens: 
+[07:29:45] - V same target: database list text: ????? ???????? ??? ??????? | LocalDB: start MSSQLLocalDB exit 0, state Running. | CompareA | CompareB | master | model | msdb | tempdb
+[07:29:45] - **PASS** V same target: database list shows no exception: exception text: 
+[07:29:45] - shot V same target-database-list.png: 280x244 colors=33 printwindow=True
+[07:29:45] inline image V same target-database-list.png 5681 bytes
+[07:29:45] - **PASS** V same target: database list shows CompareA: names: CompareA, CompareB, master, model, msdb, tempdb
+[07:29:46] - V same target: clicked the row "CompareA" at 252,314
+[07:29:46] - **PASS** V same target: a database row can be clicked: 
+[07:29:47] - **PASS** V same target: the clicked row is selected: selected: CompareA
+[07:29:48] - **PASS** V same target: the pill shows the chosen database: window texts: ICS | ICS COMPARE 3.1.1 | CompareA | (localdb)\MSSQLLocalDB · Windows login | ? | ? | CompareA | (localdb)\MSSQLLocalDB · Windows login | ? | ?????? ? ??????? | ??????? ? ?????? | ?
+[07:29:49] - V: the pills with one database on both sides: source "CompareA (localdb)\MSSQLLocalDB · Windows login ? ?", target "CompareA (localdb)\MSSQLLocalDB · Windows login ?"
+[07:29:49] - **PASS** V: both sides really show the same database: source "CompareA (localdb)\MSSQLLocalDB · Windows login ? ?", target "CompareA (localdb)\MSSQLLocalDB · Windows login ?"
+[07:29:54] - compare dialog: seen=False, closed after 5.4 s
+[07:29:55] - V: copy controls with one database on both sides: 2 -> id="CopyTargetToSource" enabled=False | id="CopySourceToTarget" enabled=False
+[07:29:55] - **PASS** V: both copy controls are disabled when the two sides are the same database: enabled states: False, False
+[07:29:55] - shot V-same-database.png: 1040x736 colors=139 printwindow=True (the window is mirrored, the picture was flipped back)
+[07:29:58] ## The app own logs
+[07:29:58] ### log startup.log (894 bytes)
+[07:29:58] ```
+[07:29:58] splash shown at 1282 ms from process start (4751 ms from the process being created)
+main window shown at 2213 ms from process start (5673 ms from the process being created)
+read databases: source server='(localdb)\MSSQLLocalDB' database='' login='Windows login'
+read databases: source returned 6 name(s)
+read databases: target server='(localdb)\MSSQLLocalDB' database='' login='Windows login'
+read databases: target returned 6 name(s)
+splash shown at 279 ms from process start (466 ms from the process being created)
+main window shown at 623 ms from process start (806 ms from the process being created)
+read databases: source server='(localdb)\MSSQLLocalDB' database='CompareB' login='Windows login'
 read databases: source returned 6 name(s)
 read databases: target server='(localdb)\MSSQLLocalDB' database='CompareB' login='Windows login'
 read databases: target returned 6 name(s)
-splash shown at 242 ms from process start (426 ms from the process being created)
-main window shown at 577 ms from process start (757 ms from the process being created)
-splash shown at 286 ms from process start (467 ms from the process being created)
-main window shown at 614 ms from process start (790 ms from the process being created)
-splash shown at 265 ms from process start (451 ms from the process being created)
-main window shown at 612 ms from process start (793 ms from the process being created)
-splash shown at 277 ms from process start (457 ms from the process being created)
-main window shown at 594 ms from process start (770 ms from the process being created)
-read databases: target server='(localdb)\MSSQLLocalDB' database='CompareB' login='Windows login'
-read databases: target returned 6 name(s)
-splash shown at 279 ms from process start (460 ms from the process being created)
-main window shown at 599 ms from process start (777 ms from the process being created)
 
-[07:20:00] ```
-[07:20:01] RESULT: 77 checks, 8 failed
+[07:29:58] ```
+[07:29:59] RESULT: 46 checks, 0 failed

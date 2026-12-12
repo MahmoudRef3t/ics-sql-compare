@@ -1,35 +1,35 @@
-PASS | Q: the window opens maximised when the settings say so | style 0x17CF0000
-PASS | Q: the window is still maximised after a restart | style 0x17CF0000
-FAIL | R: nothing English is left on the window in Arabic mode | Latin-only strings: CompareA | CompareB | English
-FAIL | R: nothing Arabic is left on the window in English mode | Arabic strings left: ????
-PASS | A: main window opens | title: ICS COMPARE - Databases
-PASS | A source: pill is present | 
-PASS | A source: popover opens | 
-PASS | A source: popover has a close button | id="CloseSourcePopover" name="Close"
-PASS | A source: database picker is present | 
-PASS | A source: database list opens | 
-PASS | A source: database list shows no exception | exception text: 
-PASS | A source: database list shows CompareA | names: CompareA, CompareB, master, model, msdb, tempdb
-PASS | A source: a database row can be clicked | 
-PASS | A source: the clicked row is selected | selected: CompareA
-PASS | A source: the pill shows the chosen database | window texts: ICS | ICS COMPARE 3.1.1 | CompareA | (localdb)\MSSQLLocalDB · Windows login | ? | ? | CompareB | (localdb)MSSQLLocalDB · Windows login | ? | ?????? ? ??????? | ??????? ? ?????? | ?
-PASS | A target: pill is present | 
-PASS | A target: popover opens | 
-PASS | A target: popover has a close button | id="CloseTargetPopover" name="Close"
-PASS | A target: database picker is present | 
-PASS | A target: database list opens | 
-PASS | A target: database list shows no exception | exception text: 
-PASS | A target: database list shows CompareB | names: CompareA, CompareB, master, model, msdb, tempdb
-PASS | A target: a database row can be clicked | 
-PASS | A target: the clicked row is selected | selected: CompareB
-PASS | A target: the pill shows the chosen database | window texts: ICS | ICS COMPARE 3.1.1 | CompareA | (localdb)\MSSQLLocalDB · Windows login | ? | ? | CompareB | (localdb)\MSSQLLocalDB · Windows login | ? | ?????? ? ??????? | ??????? ? ?????? | ?
-PASS | A: Compare is present | 
-PASS | A: Save script is disabled with no statements | IsEnabled=False
-FAIL | A: Copy is disabled with no statements | IsEnabled=missing
-PASS | A: Cancel is enabled during the read | IsEnabled=True id="CancelRead"
-PASS | A: pressing Cancel stops the read | card still up: False
-PASS | A: the window is clean after Cancel | rows: 0
-PASS | A: the comparing card Cancel carries the id CancelRead | id="CancelRead" name="Cancel the read"
-PASS | A: Save script is enabled once there are statements | IsEnabled=True
-PASS | A: Compare fills the object list | rows: 5
-PASS | A: no exception text on the window after Compare | found: 
+PASS | V source: pill is present | 
+PASS | V source: popover opens | 
+PASS | V source: popover has a close button | id="CloseSourcePopover" name="Close"
+PASS | V source: database picker is present | 
+PASS | V source: database list opens | 
+PASS | V source: database list shows no exception | exception text: 
+PASS | V source: database list shows CompareA | names: CompareA, CompareB, master, model, msdb, tempdb
+PASS | V source: a database row can be clicked | 
+PASS | V source: the clicked row is selected | selected: CompareA
+PASS | V source: the pill shows the chosen database | window texts: ICS | ICS COMPARE 3.1.1 | CompareA | (localdb)\MSSQLLocalDB · Windows login | ? | ? | (pick a database) | no server yet · Windows login | ? | ?????? ? ??????? | ??????? ? ?????? | ?
+PASS | V target: pill is present | 
+PASS | V target: popover opens | 
+PASS | V target: popover has a close button | id="CloseTargetPopover" name="Close"
+PASS | V target: database picker is present | 
+PASS | V target: database list opens | 
+PASS | V target: database list shows no exception | exception text: 
+PASS | V target: database list shows CompareB | names: CompareA, CompareB, master, model, msdb, tempdb
+PASS | V target: a database row can be clicked | 
+PASS | V target: the clicked row is selected | selected: CompareB
+PASS | V target: the pill shows the chosen database | window texts: ICS | ICS COMPARE 3.1.1 | CompareA | (localdb)\MSSQLLocalDB · Windows login | ? | ? | CompareB | (localdb)\MSSQLLocalDB · Windows login | ? | ?????? ? ??????? | ??????? ? ?????? | ?
+PASS | V: the pills name the two picked databases | source "CompareA (localdb)\MSSQLLocalDB · Windows login ? ?", target "CompareB (localdb)\MSSQLLocalDB · Windows login ?"
+PASS | V: there are two copy controls | found 2
+PASS | V: both copy controls are enabled when the two sides differ | enabled states: True, True
+PASS | V: one copy control moves exactly one side and leaves the other | source CompareA (localdb)\MSSQLLocalDB · Windows login ? ?->CompareB (localdb)\MSSQLLocalDB · Windows login ? ?, target CompareB (localdb)\MSSQLLocalDB · Windows login ?->CompareB (localdb)\MSSQLLocalDB · Windows login ?
+PASS | V same source: pill is present | 
+PASS | V same source: popover opens | 
+PASS | V same source: popover has a close button | id="CloseSourcePopover" name="Close"
+PASS | V same source: database picker is present | 
+PASS | V same source: database list opens | 
+PASS | V same source: database list shows no exception | exception text: 
+PASS | V same source: database list shows CompareA | names: CompareA, CompareB, master, model, msdb, tempdb
+PASS | V same source: a database row can be clicked | 
+PASS | V same source: the clicked row is selected | selected: CompareA
+PASS | V same source: the pill shows the chosen database | window texts: ICS | ICS COMPARE 3.1.1 | CompareA | (localdb)\MSSQLLocalDB · Windows login | ? | ? | CompareB | (localdb)\MSSQLLocalDB · Windows login | ? | ?????? ? ??????? | ??????? ? ?????? | ?
+PASS | V same target: pill is present | 
