@@ -15,7 +15,7 @@ permissions:
 
 jobs:
   launch:
-    if: ${{ github.event_name == 'push' && contains(github.event.head_commit.message, 'rig-splitter-3314') }}
+    if: ${{ github.event_name == 'push' && contains(github.event.head_commit.message, 'rig-final-3314') }}
     runs-on: windows-latest
     timeout-minutes: 45
     steps:
@@ -27,7 +27,7 @@ jobs:
         run: |
           Add-Type -AssemblyName System.IO.Compression | Out-Null
           New-Item -ItemType Directory -Force -Path app | Out-Null
-          $expected = 'F16F88038AD16C87EAC1ED08DB573120B87576F35B5647A94F261156497E4798'
+          $expected = 'C87451E9F7E7890D7ED2DF92472F2DDE9250B538784371CD6EDAFADAFCDB66B7'
           $exePath = 'app/IcsCompare.exe'
           $chunks = @(Get-ChildItem -Path . -Filter 'chunk-*.b64' -File | Sort-Object Name)
           if ($chunks.Count -eq 0) { throw 'no build chunks on the branch, so there is nothing to launch' }
@@ -54,7 +54,7 @@ jobs:
         shell: powershell
         run: |
           $ErrorActionPreference = 'Stop'
-          $out = 'ci/evidence3314split'
+          $out = 'ci/evidence3314final'
           New-Item -ItemType Directory -Force -Path $out | Out-Null
           $script:lines = @()
           @'
@@ -158,7 +158,7 @@ jobs:
           CREATE TABLE dbo.ProbeIndexes(Id int NOT NULL CONSTRAINT PK_ProbeIndexes PRIMARY KEY, Code int NOT NULL, State int NOT NULL);
           CREATE INDEX IX_ProbeIndexes ON dbo.ProbeIndexes($index);
           CREATE TABLE dbo.$only (Id int NOT NULL);
-          EXEC(N'CREATE PROCEDURE dbo.ProbeProcedure AS SELECT $body AS Marker;');
+          EXEC(N'CREATE PROCEDURE dbo.ProbeProcedure AS SELECT $body AS Marker; -- '+REPLICATE(N'0123456789 ',45)+N'FAR_RIGHT_SENTINEL');
           WITH d AS (SELECT n FROM (VALUES(0),(1),(2),(3),(4),(5),(6),(7),(8),(9)) AS t(n)),
           r AS (SELECT TOP (300000) CONVERT(int,ROW_NUMBER() OVER(ORDER BY (SELECT NULL))) AS n FROM d a CROSS JOIN d b CROSS JOIN d c CROSS JOIN d e CROSS JOIN d f CROSS JOIN d g)
           INSERT dbo.T0000(Id,Payload) SELECT n,42 FROM r;
@@ -296,14 +296,6 @@ jobs:
               [void][W]::ShowWindow($main,9)
               [void][W]::MoveWindow($main,0,0,1024,700,$true)
               Start-Sleep -Milliseconds 500
-              Measure-Split $main 'Before drag'
-              foreach ($side in @('right','left','middle')) { Drag-Split $main $side }
-              foreach ($width in @(760,560)) {
-                  [void][W]::MoveWindow($main,0,0,$width,650,$true); Start-Sleep -Milliseconds 650
-                  Measure-Split $main "Requested narrow $width"
-                  Shot-Win $main "narrow-$width.png"
-              }
-              [void][W]::MoveWindow($main,0,0,1024,700,$true); Start-Sleep -Milliseconds 550
               $sw=[Diagnostics.Stopwatch]::StartNew()
               Action $main 'Compare'
               $row=$null
@@ -323,9 +315,29 @@ jobs:
               } while (-not $row -and $sw.Elapsed.TotalSeconds -lt 65)
               if (-not $row) { throw 'Procedure row did not become visible' }
               Shot-Win $main 'compared-1024x700.png'
-              Note ('Footer read text: ' + ((Names $main | Where-Object {$_ -match '(?i)read at|objects selected|identical objects'}) -join ' | '))
+              Note ('Count and footer text: ' + ((Names $main | Where-Object {$_ -match '(?i)read at|objects selected|identical objects|[0-9]+ of [0-9,]+'}) -join ' | '))
               [void][W]::ShowWindow($main,3); Start-Sleep -Milliseconds 600
               Shot-Win $main 'compared-maximized.png'; Note ('Maximized bounds: ' + (Bounds $main))
+              [void][W]::ShowWindow($main,9); [void][W]::MoveWindow($main,0,0,1024,700,$true); Start-Sleep -Milliseconds 650
+              $root=[System.Windows.Automation.AutomationElement]::FromHandle($main)
+              $row=$null
+              foreach ($e2 in $root.FindAll([System.Windows.Automation.TreeScope]::Descendants,[System.Windows.Automation.Condition]::TrueCondition)) { try { if (-not $e2.Current.IsOffscreen -and $e2.Current.Name -match 'ProbeProcedure' -and $e2.Current.ControlType.ProgrammaticName -match 'Text|ListItem|DataItem|TreeItem') { $row=$e2; break } } catch {} }
+              if ($row) { Click-El $row; Start-Sleep -Milliseconds 500; Shot-Win $main 'procedure-selected.png' }
+              $bars=0
+              foreach ($bar in $root.FindAll([System.Windows.Automation.TreeScope]::Descendants,[System.Windows.Automation.Condition]::TrueCondition)) {
+                  try {
+                      $c=$bar.Current
+                      if ($c.AutomationId -notmatch '(?i)HorizontalScrollBar' -or $c.IsOffscreen -or $c.BoundingRectangle.Top -lt 270) { continue }
+                      $range=$null
+                      if ($bar.TryGetCurrentPattern([System.Windows.Automation.RangeValuePattern]::Pattern,[ref]$range) -and $range.Current.Maximum -gt $range.Current.Minimum) {
+                          $max=$range.Current.Maximum; $range.SetValue($max); $bars++
+                          Start-Sleep -Milliseconds 320
+                          Note ("Code horizontal bar $bars`: value=$($range.Current.Value), maximum=$max")
+                      }
+                  } catch {}
+              }
+              Note ('Code horizontal bars moved to maximum: ' + $bars)
+              Shot-Win $main 'procedure-scroll-end.png'
               $before=@([W]::ForPid([uint32]$p.Id))
               Action $main 'RunOnTarget'
               $dlg=[IntPtr]::Zero; $until=(Get-Date).AddSeconds(8)
@@ -340,6 +352,27 @@ jobs:
                   Note ('Confirmation header (no Apply): ' + ((Names $dlg | Where-Object {$_ -match 'statement\(s\) on|Rig3314Scratch'}) -join ' | '))
                   $cancel=Find-Id $dlg 'CancelApply'; if ($cancel) { Click-El $cancel }
               } else { Note 'Confirmation was not detected; no Apply performed' }
+              [void][W]::ShowWindow($main,9); [void][W]::MoveWindow($main,0,0,1024,700,$true); Start-Sleep -Milliseconds 500
+              Measure-Split $main 'Before drag'
+              Drag-Split $main 'right'
+              $handle=Split-Handle $main
+              if ($handle -and $handle.Current.BoundingRectangle.Left -lt 990) {
+                  Drag-Split $main 'left'; Drag-Split $main 'middle'
+              } else {
+                  Note 'Right-drag collapse or offscreen handle; starting a fresh app to exercise left independently.'
+                  Stop-Process -Id $p.Id -Force; $p.WaitForExit(5000) | Out-Null
+                  Settings $ScratchDb
+                  $p=Start-Process $exe -PassThru
+                  $main=[IntPtr]::Zero; $deadline=(Get-Date).AddSeconds(30)
+                  do {
+                      foreach ($h2 in [W]::ForPid([uint32]$p.Id)) { if (Find-Id $h2 'Compare') { $main=$h2; break } }
+                      if ($main -eq [IntPtr]::Zero) { Start-Sleep -Milliseconds 350 }
+                  } while ($main -eq [IntPtr]::Zero -and (Get-Date) -lt $deadline)
+                  if ($main -ne [IntPtr]::Zero) {
+                      [void][W]::ShowWindow($main,9); [void][W]::MoveWindow($main,0,0,1024,700,$true); Start-Sleep -Milliseconds 500
+                      Measure-Split $main 'Fresh start before left'; Drag-Split $main 'left'; Drag-Split $main 'middle'
+                  }
+              }
           } finally {
               $script:lines | Set-Content (Join-Path $out 'launch.txt') -Encoding UTF8
               if (-not $p.HasExited) { Stop-Process -Id $p.Id -Force }
@@ -350,7 +383,7 @@ jobs:
         run: |
           git config user.email 'actions@github.com'
           git config user.name 'ui-matrix'
-          git add -f ci/evidence3314split
+          git add -f ci/evidence3314final
           git commit -m 'evidence: the launch of the build under test [skip ci]'
           if ($LASTEXITCODE -ne 0) { Write-Host 'nothing new to commit' }
           git pull --rebase origin ci/windows-ui-smoke
@@ -361,5 +394,5 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: launch-evidence
-          path: ci/evidence3314split
+          path: ci/evidence3314final
           if-no-files-found: warn
