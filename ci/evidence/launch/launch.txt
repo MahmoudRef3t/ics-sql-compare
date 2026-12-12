@@ -1,31 +1,9 @@
 ﻿FILEVERSION: 3.3.2.0 / product 3.3.2
-PROCESS-ID: 8076
+PROCESS-ID: 8252
 WINDOW-OPENED: yes
-WINDOW-TITLE: 
-- could not read the bounds of Z-0-window-opened.png
+WINDOW-TITLE: ICS COMPARE - Databases
+- photographed Z-0-window-opened.png at 1040x736, PrintWindow True, RTL flipped True
 EXCEPTION-TEXT: 0
-ARABIC-TEXTS-ON-WINDOW: 0
-WINDOW-TEXT: 
-OTHER-WINDOW: ICS COMPARE - Databases
-- photographed Z-0-other-1.png at 1040x736, PrintWindow True
-  OTHER-TEXT: ICS
-  OTHER-TEXT: ICS COMPARE 3.3.2
-  OTHER-TEXT: Source database
-  OTHER-TEXT: (pick a database)
-  OTHER-TEXT: no server yet · Windows login
-  OTHER-TEXT: ▾
-  OTHER-TEXT: →
-  OTHER-TEXT: Target database
-  OTHER-TEXT: (pick a database)
-  OTHER-TEXT: no server yet · Windows login
-  OTHER-TEXT: ▾
-  OTHER-TEXT: السورس ← التارجت
-  OTHER-TEXT: السورس ← التارجت
-  OTHER-TEXT: التارجت ← السورس
-  OTHER-TEXT: التارجت ← السورس
-  OTHER-TEXT: Swap source and target
-  OTHER-TEXT: ⇆
-  OTHER-TEXT: Compare
-  OTHER-TEXT: مقارنة
-  OTHER-TEXT: Switch between the light and dark theme
+ARABIC-TEXTS-ON-WINDOW: 34
+WINDOW-TEXT: ICS | ICS COMPARE 3.3.2 | Source database | (pick a database) | no server yet · Windows login | ▾ | → | Target database | (pick a database) | no server yet · Windows login | ▾ | السورس ← التارجت | السورس ← التارجت | التارجت ← السورس | التارجت ← السورس | Swap source and target | ⇆ | Compare | مقارنة | Switch between the light and dark theme | آخر المقارنات، السنابشوتس، عن البرنامج | … | عربي | عربي | English | English | دور بالاسم أو النوع | اللي اتغير | اللي اتغير | في السورس بس | في السورس بس | في التارجت بس | في التارجت بس | 0 / 0 | فلترة حسب نوع الأوبجكت | كل الأنواع | ▾ | جاهز | النوع | الاسم
 PROCESS-ALIVE: yes
