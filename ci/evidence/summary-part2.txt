@@ -1,26 +1,4 @@
-PASS | X target: database picker is present | 
-PASS | X target: database list opens | 
-PASS | X target: database list shows no exception | exception text: 
-PASS | X target: database list shows CompareB | names: CompareA, CompareB, master, model, msdb, tempdb
-PASS | X target: a database row can be clicked | 
-PASS | X target: the clicked row is selected | selected: CompareB
-PASS | X target: the pill shows the chosen database | window texts: ICS | ICS COMPARE 3.1.7 | CompareA | (localdb)\MSSQLLocalDB · Windows login | ? | ? | CompareB | (localdb)\MSSQLLocalDB · Windows login | ? | ?????? ? ??????? | ??????? ? ?????? | ?
-PASS | X: tables appear in the object list | rows: dbo.Customers, ????? (Table)
-PASS | X: the tables card carries a change line | parts: 6; numbers: 4, 2, 6; worded: False
-PASS | X: stored procedures appear in the object list | rows: dbo.GetCustomer, ????? (Stored Procedure)
-PASS | X: the stored procedures card carries a change line | parts: 6; numbers: ; worded: True
-PASS | X: views appear in the object list | rows: dbo.CustomerView, ????? (View)
-PASS | X: the views card carries a change line | parts: 6; numbers: ; worded: True
-PASS | X: functions appear in the object list | rows: dbo.TotalFor, ????? (Scalar Function)
-PASS | X: the functions card carries a change line | parts: 6; numbers: ; worded: True
-PASS | X: triggers appear in the object list | rows: dbo.trgCustomer, ????? (Trigger)
-PASS | X: the triggers card carries a change line | parts: 6; numbers: ; worded: True
-PASS | X: every card carries a line under its name | cards with a subtitle: 8 of 8
-PASS | X: no index is listed as an object row of its own | index-named rows: 
-PASS | X: the card text no longer uses the old Latin words | hits: 
-FAIL | X: no Latin letters are left in the card text outside the object name | hits: dbo.Customers, ????? (Table) :: Customers | dbo.Orders, ????? (Table) :: Orders | dbo.Wide, ????? (Table) :: Wide | dbo.CustomerView, ????? (View) :: CustomerView | dbo.BigProc, ????? (Stored Procedure) :: BigProc | dbo.GetCustomer, ????? (Stored Procedure) :: GetCustomer | dbo.TotalFor, ????? (Scalar Function) :: TotalFor | dbo.trgCustomer, ????? (Trigger) :: trgCustomer
-FAIL | X: the header count equals the rows on the list | header numbers: 10,1,7; rows: 8
-FAIL | X: the footer agrees with the rows on the list | footer numbers: 9,10; rows: 8
+FAIL | X: the footer agrees with the rows on the list | footer numbers: 1,3214,79225,6,4; rows: 330
 PASS | X: the type filter carries no number while every type is in | combo texts: 
 FAIL | X: the generated script carries a statement for tables | looked for ALTER TABLE in 0 characters
 FAIL | X: the generated script carries a statement for stored procedures | looked for PROCEDURE in 0 characters
@@ -28,3 +6,26 @@ FAIL | X: the generated script carries a statement for views | looked for VIEW i
 FAIL | X: the generated script carries a statement for indexes | looked for INDEX in 0 characters
 FAIL | X: the generated script carries a statement for functions | looked for FUNCTION in 0 characters
 FAIL | X: the generated script carries a statement for triggers | looked for TRIGGER in 0 characters
+PASS | Y source: pill is present | 
+PASS | Y source: popover opens | 
+PASS | Y source: popover has a close button | id="CloseSourcePopover" name="Close"
+PASS | Y source: database picker is present | 
+PASS | Y source: database list opens | 
+PASS | Y source: database list shows no exception | exception text: 
+PASS | Y source: database list shows CompareA | names: CompareA, CompareB, master, model, msdb, tempdb
+PASS | Y source: a database row can be clicked | 
+PASS | Y source: the clicked row is selected | selected: CompareA
+PASS | Y source: the pill shows the chosen database | window texts: ICS | ICS COMPARE 3.2.0 | CompareA | (localdb)\MSSQLLocalDB · Windows login | ? | ? | (pick a database) | no server yet · Windows login | ? | ?????? ? ??????? | ??????? ? ?????? | ?
+PASS | Y target: pill is present | 
+PASS | Y target: popover opens | 
+PASS | Y target: popover has a close button | id="CloseTargetPopover" name="Close"
+PASS | Y target: database picker is present | 
+PASS | Y target: database list opens | 
+PASS | Y target: database list shows no exception | exception text: 
+PASS | Y target: database list shows CompareB | names: CompareA, CompareB, master, model, msdb, tempdb
+PASS | Y target: a database row can be clicked | 
+PASS | Y target: the clicked row is selected | selected: CompareB
+PASS | Y target: the pill shows the chosen database | window texts: ICS | ICS COMPARE 3.2.0 | CompareA | (localdb)\MSSQLLocalDB · Windows login | ? | ? | CompareB | (localdb)\MSSQLLocalDB · Windows login | ? | ?????? ? ??????? | ??????? ? ?????? | ?
+FAIL | Y: a grouping control exists | none found by name
+PASS | Y: a large pair produces at least 200 rows | rows: 330
+PASS | Y: the window switches to English | Compare found: True

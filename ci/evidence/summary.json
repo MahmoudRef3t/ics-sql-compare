@@ -1,57 +1,332 @@
 [
     {
-        "check":  "S: the two form files are on the runner",
+        "check":  "X source: pill is present",
         "result":  "PASS",
-        "detail":  "before=True after=True"
-    },
-    {
-        "check":  "S: the window is the screens app",
-        "result":  "PASS",
-        "detail":  "title: \"ICS COMPARE - Screens\""
-    },
-    {
-        "check":  "S: the window is in English so the control names are readable",
-        "result":  "FAIL",
-        "detail":  "Compare found after the switch: False"
-    },
-    {
-        "check":  "S: the before file came from the command line",
-        "result":  "FAIL",
-        "detail":  "before pill: \"Before: the older screen file\""
-    },
-    {
-        "check":  "S: the after file came from the command line",
-        "result":  "FAIL",
-        "detail":  "after pill: \"After: the newer screen file\""
-    },
-    {
-        "check":  "S: the command line pair compares on start",
-        "result":  "PASS",
-        "detail":  "rows on start: 3"
-    },
-    {
-        "check":  "S: Compare is present",
-        "result":  "FAIL",
         "detail":  ""
     },
     {
-        "check":  "S: comparing two forms produces change rows",
+        "check":  "X source: popover opens",
         "result":  "PASS",
-        "detail":  "rows: 3 -\u003e SchemaCompare.Screens.ScreenChangeRow | SchemaCompare.Screens.ScreenChangeRow | SchemaCompare.Screens.ScreenChangeRow"
+        "detail":  ""
     },
     {
-        "check":  "S: no screen design is drawn",
+        "check":  "X source: popover has a close button",
         "result":  "PASS",
-        "detail":  "image controls: 0; "
+        "detail":  "id=\"CloseSourcePopover\" name=\"Close\""
     },
     {
-        "check":  "S: clicking a change shows its details underneath",
+        "check":  "X source: database picker is present",
         "result":  "PASS",
-        "detail":  "details lines: 0; new text elements: 3 -\u003e 1. ??? ?????? | Code before | Code after"
+        "detail":  ""
     },
     {
-        "check":  "S: a second change shows its own details",
+        "check":  "X source: database list opens",
+        "result":  "PASS",
+        "detail":  ""
+    },
+    {
+        "check":  "X source: database list shows no exception",
+        "result":  "PASS",
+        "detail":  "exception text: "
+    },
+    {
+        "check":  "X source: database list shows CompareA",
+        "result":  "PASS",
+        "detail":  "names: CompareA, CompareB, master, model, msdb, tempdb"
+    },
+    {
+        "check":  "X source: a database row can be clicked",
+        "result":  "PASS",
+        "detail":  ""
+    },
+    {
+        "check":  "X source: the clicked row is selected",
+        "result":  "PASS",
+        "detail":  "selected: CompareA"
+    },
+    {
+        "check":  "X source: the pill shows the chosen database",
+        "result":  "PASS",
+        "detail":  "window texts: ICS | ICS COMPARE 3.2.0 | CompareA | (localdb)\\MSSQLLocalDB · Windows login | ? | ? | (pick a database) | no server yet · Windows login | ? | ?????? ? ??????? | ??????? ? ?????? | ?"
+    },
+    {
+        "check":  "X target: pill is present",
+        "result":  "PASS",
+        "detail":  ""
+    },
+    {
+        "check":  "X target: popover opens",
+        "result":  "PASS",
+        "detail":  ""
+    },
+    {
+        "check":  "X target: popover has a close button",
+        "result":  "PASS",
+        "detail":  "id=\"CloseTargetPopover\" name=\"Close\""
+    },
+    {
+        "check":  "X target: database picker is present",
+        "result":  "PASS",
+        "detail":  ""
+    },
+    {
+        "check":  "X target: database list opens",
+        "result":  "PASS",
+        "detail":  ""
+    },
+    {
+        "check":  "X target: database list shows no exception",
+        "result":  "PASS",
+        "detail":  "exception text: "
+    },
+    {
+        "check":  "X target: database list shows CompareB",
+        "result":  "PASS",
+        "detail":  "names: CompareA, CompareB, master, model, msdb, tempdb"
+    },
+    {
+        "check":  "X target: a database row can be clicked",
+        "result":  "PASS",
+        "detail":  ""
+    },
+    {
+        "check":  "X target: the clicked row is selected",
+        "result":  "PASS",
+        "detail":  "selected: CompareB"
+    },
+    {
+        "check":  "X target: the pill shows the chosen database",
+        "result":  "PASS",
+        "detail":  "window texts: ICS | ICS COMPARE 3.2.0 | CompareA | (localdb)\\MSSQLLocalDB · Windows login | ? | ? | CompareB | (localdb)\\MSSQLLocalDB · Windows login | ? | ?????? ? ??????? | ??????? ? ?????? | ?"
+    },
+    {
+        "check":  "X: tables appear in the object list",
+        "result":  "PASS",
+        "detail":  "rows: dbo.Customers, ????? (Table)"
+    },
+    {
+        "check":  "X: the tables card carries a change line",
+        "result":  "PASS",
+        "detail":  "parts: 6; numbers: 4, 2, 6; worded: False"
+    },
+    {
+        "check":  "X: stored procedures appear in the object list",
+        "result":  "PASS",
+        "detail":  "rows: dbo.GetCustomer, ????? (Stored Procedure)"
+    },
+    {
+        "check":  "X: the stored procedures card carries a change line",
+        "result":  "PASS",
+        "detail":  "parts: 6; numbers: ; worded: True"
+    },
+    {
+        "check":  "X: views appear in the object list",
+        "result":  "PASS",
+        "detail":  "rows: dbo.CustomerView, ????? (View)"
+    },
+    {
+        "check":  "X: the views card carries a change line",
+        "result":  "PASS",
+        "detail":  "parts: 6; numbers: ; worded: True"
+    },
+    {
+        "check":  "X: functions appear in the object list",
+        "result":  "PASS",
+        "detail":  "rows: dbo.TotalFor, ????? (Scalar Function)"
+    },
+    {
+        "check":  "X: the functions card carries a change line",
+        "result":  "PASS",
+        "detail":  "parts: 6; numbers: ; worded: True"
+    },
+    {
+        "check":  "X: triggers appear in the object list",
+        "result":  "PASS",
+        "detail":  "rows: dbo.trgCustomer, ????? (Trigger)"
+    },
+    {
+        "check":  "X: the triggers card carries a change line",
+        "result":  "PASS",
+        "detail":  "parts: 6; numbers: ; worded: True"
+    },
+    {
+        "check":  "X: every card carries a line under its name",
+        "result":  "PASS",
+        "detail":  "cards with a subtitle: 330 of 330"
+    },
+    {
+        "check":  "X: no index is listed as an object row of its own",
+        "result":  "PASS",
+        "detail":  "index-named rows: "
+    },
+    {
+        "check":  "X: the card text no longer uses the old Latin words",
+        "result":  "PASS",
+        "detail":  "hits: "
+    },
+    {
+        "check":  "X: no Latin letters are left in the card text outside the object name",
         "result":  "FAIL",
-        "detail":  "lines: 0"
+        "detail":  "hits: dbo.Bulk000, ????? (Table) :: Bulk000 | dbo.Bulk001, ????? (Table) :: Bulk001 | dbo.Bulk002, ????? (Table) :: Bulk002 | dbo.Bulk003, ????? (Table) :: Bulk003 | dbo.Bulk004, ????? (Table) :: Bulk004 | dbo.Bulk005, ????? (Table) :: Bulk005 | dbo.Bulk006, ????? (Table) :: Bulk006 | dbo.Bulk007, ????? (Table) :: Bulk007"
+    },
+    {
+        "check":  "X: the header count equals the rows on the list",
+        "result":  "PASS",
+        "detail":  "header numbers: 330,2,0; rows: 330"
+    },
+    {
+        "check":  "X: the footer agrees with the rows on the list",
+        "result":  "FAIL",
+        "detail":  "footer numbers: 1,3214,79225,6,4; rows: 330"
+    },
+    {
+        "check":  "X: the type filter carries no number while every type is in",
+        "result":  "PASS",
+        "detail":  "combo texts: "
+    },
+    {
+        "check":  "X: the generated script carries a statement for tables",
+        "result":  "FAIL",
+        "detail":  "looked for ALTER TABLE in 0 characters"
+    },
+    {
+        "check":  "X: the generated script carries a statement for stored procedures",
+        "result":  "FAIL",
+        "detail":  "looked for PROCEDURE in 0 characters"
+    },
+    {
+        "check":  "X: the generated script carries a statement for views",
+        "result":  "FAIL",
+        "detail":  "looked for VIEW in 0 characters"
+    },
+    {
+        "check":  "X: the generated script carries a statement for indexes",
+        "result":  "FAIL",
+        "detail":  "looked for INDEX in 0 characters"
+    },
+    {
+        "check":  "X: the generated script carries a statement for functions",
+        "result":  "FAIL",
+        "detail":  "looked for FUNCTION in 0 characters"
+    },
+    {
+        "check":  "X: the generated script carries a statement for triggers",
+        "result":  "FAIL",
+        "detail":  "looked for TRIGGER in 0 characters"
+    },
+    {
+        "check":  "Y source: pill is present",
+        "result":  "PASS",
+        "detail":  ""
+    },
+    {
+        "check":  "Y source: popover opens",
+        "result":  "PASS",
+        "detail":  ""
+    },
+    {
+        "check":  "Y source: popover has a close button",
+        "result":  "PASS",
+        "detail":  "id=\"CloseSourcePopover\" name=\"Close\""
+    },
+    {
+        "check":  "Y source: database picker is present",
+        "result":  "PASS",
+        "detail":  ""
+    },
+    {
+        "check":  "Y source: database list opens",
+        "result":  "PASS",
+        "detail":  ""
+    },
+    {
+        "check":  "Y source: database list shows no exception",
+        "result":  "PASS",
+        "detail":  "exception text: "
+    },
+    {
+        "check":  "Y source: database list shows CompareA",
+        "result":  "PASS",
+        "detail":  "names: CompareA, CompareB, master, model, msdb, tempdb"
+    },
+    {
+        "check":  "Y source: a database row can be clicked",
+        "result":  "PASS",
+        "detail":  ""
+    },
+    {
+        "check":  "Y source: the clicked row is selected",
+        "result":  "PASS",
+        "detail":  "selected: CompareA"
+    },
+    {
+        "check":  "Y source: the pill shows the chosen database",
+        "result":  "PASS",
+        "detail":  "window texts: ICS | ICS COMPARE 3.2.0 | CompareA | (localdb)\\MSSQLLocalDB · Windows login | ? | ? | (pick a database) | no server yet · Windows login | ? | ?????? ? ??????? | ??????? ? ?????? | ?"
+    },
+    {
+        "check":  "Y target: pill is present",
+        "result":  "PASS",
+        "detail":  ""
+    },
+    {
+        "check":  "Y target: popover opens",
+        "result":  "PASS",
+        "detail":  ""
+    },
+    {
+        "check":  "Y target: popover has a close button",
+        "result":  "PASS",
+        "detail":  "id=\"CloseTargetPopover\" name=\"Close\""
+    },
+    {
+        "check":  "Y target: database picker is present",
+        "result":  "PASS",
+        "detail":  ""
+    },
+    {
+        "check":  "Y target: database list opens",
+        "result":  "PASS",
+        "detail":  ""
+    },
+    {
+        "check":  "Y target: database list shows no exception",
+        "result":  "PASS",
+        "detail":  "exception text: "
+    },
+    {
+        "check":  "Y target: database list shows CompareB",
+        "result":  "PASS",
+        "detail":  "names: CompareA, CompareB, master, model, msdb, tempdb"
+    },
+    {
+        "check":  "Y target: a database row can be clicked",
+        "result":  "PASS",
+        "detail":  ""
+    },
+    {
+        "check":  "Y target: the clicked row is selected",
+        "result":  "PASS",
+        "detail":  "selected: CompareB"
+    },
+    {
+        "check":  "Y target: the pill shows the chosen database",
+        "result":  "PASS",
+        "detail":  "window texts: ICS | ICS COMPARE 3.2.0 | CompareA | (localdb)\\MSSQLLocalDB · Windows login | ? | ? | CompareB | (localdb)\\MSSQLLocalDB · Windows login | ? | ?????? ? ??????? | ??????? ? ?????? | ?"
+    },
+    {
+        "check":  "Y: a grouping control exists",
+        "result":  "FAIL",
+        "detail":  "none found by name"
+    },
+    {
+        "check":  "Y: a large pair produces at least 200 rows",
+        "result":  "PASS",
+        "detail":  "rows: 330"
+    },
+    {
+        "check":  "Y: the window switches to English",
+        "result":  "PASS",
+        "detail":  "Compare found: True"
     }
 ]

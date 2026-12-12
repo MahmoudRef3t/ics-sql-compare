@@ -1,11 +1,11 @@
-[11:38:09] ## UI matrix run
-[11:38:09] - build under test: file version 3.1.8.0, product 3.1.8
-[11:38:09] - screen 1024x768, session 2
-[11:38:09] ## The LocalDB instance at the start of the matrix
-[11:38:09] ```
-[11:38:09] MSSQLLocalDB
-[11:38:09] ---
-[11:38:09] Name:               MSSQLLocalDB
+[12:03:14] ## UI matrix run
+[12:03:14] - build under test: file version 3.2.0.0, product 3.2.0
+[12:03:14] - screen 1024x768, session 2
+[12:03:14] ## The LocalDB instance at the start of the matrix
+[12:03:14] ```
+[12:03:14] MSSQLLocalDB
+[12:03:14] ---
+[12:03:14] Name:               MSSQLLocalDB
 
 Version:            17.0.4025.3
 
@@ -17,12 +17,12 @@ Auto-create:        Yes
 
 State:              Stopped
 
-Last start time:    12/12/2026 11:38:03 AM
+Last start time:    12/12/2026 12:02:52 PM
 
 Instance pipe name: 
 
-[11:38:09] ---
-[11:38:09] Name:               MSSQLLocalDB
+[12:03:14] ---
+[12:03:14] Name:               MSSQLLocalDB
 
 Version:            17.0.4025.3
 
@@ -34,308 +34,150 @@ Auto-create:        Yes
 
 State:              Stopped
 
-Last start time:    12/12/2026 11:38:03 AM
+Last start time:    12/12/2026 12:02:52 PM
 
 Instance pipe name: 
 
 
-[11:38:09] ```
-[11:38:09] - the instance is not contacted here on purpose: the first launch of the app has to start it, and a sqlcmd here would start it first
-[11:38:09] - LocalDB state just before the first app launch: Stopped
-[11:38:09] ## Phase S: two real forms (ST_ISSUE before and after)
-[11:38:09] - **PASS** S: the two form files are on the runner: before=True after=True
-[11:38:13] - window appeared: title "ICS COMPARE - Screens" 1044x760 at 3300ms
-[11:38:13] - shot splash-33.png: 1044x760 colors=7 printwindow=True
-[11:38:13] inline image splash-33.png 10411 bytes
-[11:38:14] - main window found by fallback: title "ICS COMPARE - Screens" 1044x760 class "HwndWrapper[IcsCompare.Screens;;6caa0a59-4d4d-4ff2-9dc5-f8f6b77f6f5f]"
-[11:38:17] - S: window title: "ICS COMPARE - Screens"
-[11:38:17] - **PASS** S: the window is the screens app: title: "ICS COMPARE - Screens"
-[11:38:17] - shot S-0-arabic.png: 1044x760 colors=76 printwindow=True
-[11:38:18] - S: text on the Arabic window carrying Latin letters: 9 of 32 -> S | ST_ISSUE.frm | ST_ISSUE.frm | English | ???? ?ST_ISSUE? · 330 ?????? | ????? ???? (declarations) ????? | btnCTempGrid_Click | ????? ???? btnCTempGrid_Click ?????
-[11:38:20] - **FAIL** S: the window is in English so the control names are readable: Compare found after the switch: False
-[11:38:20] - shot S-1-launch.png: 1044x760 colors=81 printwindow=True
-[11:38:20] - S: button names after launch: Before: the older screen file | After: the newer screen file | Compare again | About ICS COMPARE - Screens
-[11:38:20] - S: before pill: "Before: the older screen file" / after pill: "After: the newer screen file"
-[11:38:20] - **FAIL** S: the before file came from the command line: before pill: "Before: the older screen file"
-[11:38:20] - **FAIL** S: the after file came from the command line: after pill: "After: the newer screen file"
-[11:38:20] - shot S-2-picked.png: 1044x760 colors=81 printwindow=True
-[11:38:20] - S: change rows present without pressing Compare: 3
-[11:38:20] - **PASS** S: the command line pair compares on start: rows on start: 3
-[11:38:20] - **FAIL** S: Compare is present: 
-[11:38:20] - S: after Compare the window says: S | ST_ISSUE.frm | Before file | ? | ST_ISSUE.frm | After file | Compare again | … | ???? | English | 3 | changes | 2 | Code | 1 | Design | In reading order, top to bottom | ???? ?ST_ISSUE? · 330 ?????? | 1 | Code | ??? ?????? | ????? ???? (declarations) ????? | 2 | Code
-[11:38:20] - S: change rows: 3 -> SchemaCompare.Screens.ScreenChangeRow | SchemaCompare.Screens.ScreenChangeRow | SchemaCompare.Screens.ScreenChangeRow
-[11:38:20] - **PASS** S: comparing two forms produces change rows: rows: 3 -> SchemaCompare.Screens.ScreenChangeRow | SchemaCompare.Screens.ScreenChangeRow | SchemaCompare.Screens.ScreenChangeRow
-[11:38:20] - shot S-3-compared.png: 1044x760 colors=81 printwindow=True
-[11:38:21] - S: image controls on the window: 0; drawing-ish classes: 
-[11:38:21] - **PASS** S: no screen design is drawn: image controls: 0; 
-[11:38:23] - S: clicking the first change added 3 text elements: 1. ??? ?????? | Code before | Code after
-[11:38:23] - S: the details area holds 0 lines: 
-[11:38:23] - **PASS** S: clicking a change shows its details underneath: details lines: 0; new text elements: 3 -> 1. ??? ?????? | Code before | Code after
-[11:38:23] - shot S-4-change-details.png: 1044x760 colors=81 printwindow=True
-[11:38:26] - S: the second change shows: 
-[11:38:26] - **FAIL** S: a second change shows its own details: lines: 0
-[11:38:26] - shot S-5-second-change.png: 1044x760 colors=102 printwindow=True
-[11:38:26] <details><summary>tree: screens window after the compare (57)</summary>
-[11:38:26] ```
-[11:38:26] ControlType.Text | id="" | name="S" | enabled=True | off=False
-[11:38:26] ControlType.Button | id="BeforeScreenFile" | name="Before: the older screen file" | enabled=True | off=False
-[11:38:26] ControlType.Text | id="" | name="ST_ISSUE.frm" | enabled=True | off=False
-[11:38:26] ControlType.Text | id="" | name="Before file" | enabled=True | off=False
-[11:38:26] ControlType.Text | id="ScreenDirection" | name="?" | enabled=True | off=False
-[11:38:26] ControlType.Button | id="AfterScreenFile" | name="After: the newer screen file" | enabled=True | off=False
-[11:38:26] ControlType.Text | id="" | name="ST_ISSUE.frm" | enabled=True | off=False
-[11:38:26] ControlType.Text | id="" | name="After file" | enabled=True | off=False
-[11:38:26] ControlType.Button | id="CompareScreens" | name="Compare again" | enabled=True | off=False
-[11:38:26] ControlType.Text | id="" | name="Compare again" | enabled=True | off=False
-[11:38:26] ControlType.Button | id="AboutScreens" | name="About ICS COMPARE - Screens" | enabled=True | off=False
-[11:38:26] ControlType.Text | id="" | name="…" | enabled=True | off=False
-[11:38:26] ControlType.RadioButton | id="LanguageArabic" | name="Arabic" | enabled=True | off=False
-[11:38:26] ControlType.Text | id="" | name="????" | enabled=True | off=False
-[11:38:26] ControlType.RadioButton | id="LanguageEnglish" | name="English" | enabled=True | off=False
-[11:38:26] ControlType.Text | id="" | name="English" | enabled=True | off=False
-[11:38:26] ControlType.Text | id="" | name="3" | enabled=True | off=False
-[11:38:26] ControlType.Text | id="" | name="changes" | enabled=True | off=False
-[11:38:26] ControlType.Text | id="" | name="2" | enabled=True | off=False
-[11:38:26] ControlType.Text | id="" | name="Code" | enabled=True | off=False
-[11:38:26] ControlType.Text | id="" | name="1" | enabled=True | off=False
-[11:38:26] ControlType.Text | id="" | name="Design" | enabled=True | off=False
-[11:38:26] ControlType.Text | id="" | name="In reading order, top to bottom" | enabled=True | off=False
-[11:38:26] ControlType.Text | id="" | name="???? ?ST_ISSUE? · 330 ??????" | enabled=True | off=False
-[11:38:26] ControlType.List | id="ScreenChanges" | name="Screen changes" | enabled=True | off=False
-[11:38:26] ControlType.ListItem | id="" | name="SchemaCompare.Screens.ScreenChangeRow" | enabled=True | off=False
-[11:38:26] ControlType.Text | id="" | name="1" | enabled=True | off=False
-[11:38:26] ControlType.Text | id="" | name="Code" | enabled=True | off=False
-[11:38:26] ControlType.Text | id="" | name="??? ??????" | enabled=True | off=False
-[11:38:26] ControlType.Text | id="" | name="????? ???? (declarations) ?????" | enabled=True | off=False
-[11:38:26] ControlType.ListItem | id="" | name="SchemaCompare.Screens.ScreenChangeRow" | enabled=True | off=False
-[11:38:26] ControlType.Text | id="" | name="2" | enabled=True | off=False
-[11:38:26] ControlType.Text | id="" | name="Code" | enabled=True | off=False
-[11:38:26] ControlType.Text | id="" | name="btnCTempGrid_Click" | enabled=True | off=False
-[11:38:26] ControlType.Text | id="" | name="????? ???? btnCTempGrid_Click ?????" | enabled=True | off=False
-[11:38:26] ControlType.ListItem | id="" | name="SchemaCompare.Screens.ScreenChangeRow" | enabled=True | off=False
-[11:38:26] ControlType.Text | id="" | name="3" | enabled=True | off=False
-[11:38:26] ControlType.Text | id="" | name="Design" | enabled=True | off=False
-[11:38:26] ControlType.Text | id="" | name="btnCTempGrid" | enabled=True | off=False
-[11:38:26] ControlType.Text | id="" | name="??? 20 ???? ?? ?????" | enabled=True | off=False
-[11:38:26] ControlType.Thumb | id="" | name="" | enabled=True | off=False
-[11:38:26] ControlType.Text | id="" | name="2. btnCTempGrid_Click" | enabled=True | off=False
-[11:38:26] ControlType.Text | id="" | name="Details of the selected change" | enabled=True | off=False
-[11:38:26] ControlType.Text | id="" | name="Code before" | enabled=True | off=False
-[11:38:26] ControlType.Pane | id="" | name="'*--*--*--*--*--*--* 3022_20210420 *--*--*--*--*--*--* START
-   On Error Resume Next
-   Dim MysetTEMP As New ADODB.Recordset
-   Dim R
-   If SERVER_PATH = "" Then DBN = App.Path Else DBN = SERVER_PATH   'DBN = App.Path
-   TEMPO = "TEMP_TRANS_ISSUE_NEW"
-   MysetTEMP.Open TEMPO, DBYS, adOpenDynamic, adLockOptimistic
-   Spread1.Row = 1
-   Spread1.Col = 7
-   If Spread1.Text = "" Then Exit Sub
-TEMPO:
-   DBYS.Execute "DELETE FROM TEMP_TRANS_ISSUE_NEW WHERE USERCODE =  '" & USER_CODE & "'"
-   linm = 0
-   Spread1.Row = 1
-   Spread1.Col = 7
-   Do Until Spread1.Text = ""
-      linm = linm + 1
-      MysetTEMP.AddNew
-      Spread1.Col = 8
-      MysetTEMP("COST_VALUE_GRID") = VAL(Spread1.Text)
-      Spread1.Col = 7
-      MysetTEMP("STORE_NO") = Mid(Trim(Spread1.Text), 1, 3)
-      MysetTEMP("ITEM_NO") = Mid(Trim(Spread1.Text), 5, 19)
-      MysetTEMP("STORE_ITEM") = Trim(Spread1.Text)
-      Spread1.Col = 6
-      MysetTEMP("ITEM_NAME") = Trim(Spread1.Text)
-      Spread1.Col = 5
-      MysetTEMP("ITEM_QTY") = VAL(Spread1.Text)
-      Spread1.Col = 4
-      MysetTEMP("PRICE") = VAL(Spread1.Text)
-      '!!!!!!!!!!!!!!    ESTIRAD_PRICE_ESTHLAK_PRICE    !!!!!!!!!!!!!!
-      Spread1.Col = 15
-      MysetTEMP("ESTHLAK_PRICE") = VAL(Spread1.Text)
-      Spread1.Col = 16
-      MysetTEMP("ESTIRAD_PRICE") = VAL(Spread1.Text)
-      '!!!!!!!!!!!!!!    END_ESTIRAD_PRICE_ESTHLAK_PRICE    !!!!!!!!!!
-      '!!!!!!!!!!!!!!    SPECIAL_QTY_PHARMACY    !!!!!!!!!!!!!!
-      Spread1.Col = 12
-      MysetTEMP("SIZE_0") = VAL(Spread1.Text)
-      Spread1.Col = 13
-      MysetTEMP("SIZE_1") = VAL(Spread1.Text)
-      Spread1.Col = 14
-      MysetTEMP("SIZE_2") = VAL(Spread1.Text)
-      '!!!!!!!!!!!!!!  END_SPECIAL_QTY_PHARMACY  !!!!!!!!!!!!!!
-      ' ************** TMR_20130615_START ****************
-      Spread1.Col = 29
-      MysetTEMP("SIZE_3") = VAL(Spread1.Text)
-      Spread1.Col = 30
-      MysetTEMP("SIZE_4") = VAL(Spread1.Text)
-      Spread1.Col = 31
-      MysetTEMP("OLD_GRID_KEY") = Trim(Spread1.Text)
-      ' ************** TMR_20130615_END ****************
-      '!!!!!!!!!!!!!!    SPECIAL_DISCOUNT_PHARMACY    !!!!!!!!!!!!!!
-      Spread1.Col = 9
-      MysetTEMP("DISCOUNT_1") = Trim(Spread1.Text)
-      Spread1.Col = 10
-      MysetTEMP("DISCOUNT_2") = Trim(Spread1.Text)
-      Spread1.Col = 11
-      MysetTEMP("DISCOUNT_3") = Trim(Spread1.Text)
-      Spread1.Col = 3
-      MysetTEMP("DISCOUNT") = Trim(Spread1.Text)
-      Spread1.Col = 2
-      MysetTEMP("VALUE") = Trim(Spread1.Text)
-      Spread1.Col = 1
-      MysetTEMP("EXPIRE_DATE") = Trim(Spread1.Text)
-      Spread1.Col = 7
-      MysetTEMP("GRID_KEY") = Trim(Spread1.Text) & "_" & "3" & "_" & VAL(Trim(Text1.Text)) & "_" & linm
-      MysetTEMP("LINNO") = linm
-      MysetTEMP("USERCODE") = USER_CODE   'SAVE
-      '!!!!!!!!!!!!!!!!WWW\/BARCODE\SYSTEM2008/12/16!!!!!!!!!!!!!!!!!!!!!!!!
-      Spread1.Col = 17
-      MysetTEMP("REF01") = Spread1.Text
-      Spread1.Col = 18
-      MysetTEMP("REF02") = Spread1.Text
-      Spread1.Col = 19
-      MysetTEMP("REF03") = Spread1.Text
-      Spread1.Col = 20
-      MysetTEMP("REF04") = Spread1.Text
-      Spread1.Col = 21
-      MysetTEMP("REF05") = Spread1.Text
-      Spread1.Col = 22
-      MysetTEMP("REF06") = Spread1.Text
-      Spread1.Col = 23
-      MysetTEMP("REF07") = Spread1.Text
-      Spread1.Col = 24
-      MysetTEMP("REF08") = Spread1.Text
-      Spread1.Col = 25
-      MysetTEMP("REF09") = Spread1.Text
-      Spread1.Col = 26
-      MysetTEMP("REF10") = Spread1.Text
-      '!!!!!!!!!!!!!!!!WWW\/BARCODE\SYSTEM2008/12/16!!!!!!!!!!!!!!!!!!!!!!!!
-      '******************* TMR_20121008 ***********************
-      Spread1.Col = 28
-      MysetTEMP("ISSUE_QTY") = VAL(Spread1.Text)
-      '******************* TMR_20121008 ***********************
-      Spread1.Col = 7
-      MysetTEMP.Update
-      Spread1.Row = Spread1.Row + 1
-   Loop
-MsgBox "Done"
-'*--*--*--*--*--*--* 3022_20210420 *--*--*--*--*--*--*  END" | enabled=True | off=False
-[11:38:26] ControlType.Edit | id="CodeBefore" | name="" | enabled=True | off=False
-[11:38:26] ControlType.ScrollBar | id="VerticalScrollBar" | name="" | enabled=True | off=False
-[11:38:26] ControlType.Thumb | id="" | name="" | enabled=True | off=False
-[11:38:26] ControlType.ScrollBar | id="HorizontalScrollBar" | name="" | enabled=True | off=False
-[11:38:26] ControlType.Thumb | id="" | name="" | enabled=True | off=False
-[11:38:26] ControlType.Text | id="" | name="Code after" | enabled=True | off=False
-[11:38:26] ControlType.Pane | id="" | name="'*--*--*--*--*--*--* 3022_20210420 *--*--*--*--*--*--* START
-   On Error Resume Next
-   Dim MysetTEMP As New ADODB.Recordset
-   Dim R
-   If SERVER_PATH = "" Then DBN = App.Path Else DBN = SERVER_PATH   'DBN = App.Path
-   TEMPO = "TEMP_TRANS_ISSUE_NEW"
-   MysetTEMP.Open TEMPO, DBYS, adOpenDynamic, adLockOptimistic
-   Spread1.Row = 2
-   Spread1.Col = 7
-   If Spread1.Text = "" Then Exit Sub
-TEMPO:
-   DBYS.Execute "DELETE FROM TEMP_TRANS_ISSUE_NEW WHERE USERCODE =  '" & USER_CODE & "'"
-   linm = 0
-   Spread1.Row = 1
-   Spread1.Col = 7
-   Do Until Spread1.Text = ""
-      linm = linm + 1
-      MysetTEMP.AddNew
-      Spread1.Col = 8
-      MysetTEMP("COST_VALUE_GRID") = VAL(Spread1.Text)
-      Spread1.Col = 7
-      MysetTEMP("STORE_NO") = Mid(Trim(Spread1.Text), 1, 3)
-      MysetTEMP("ITEM_NO") = Mid(Trim(Spread1.Text), 5, 19)
-      MysetTEMP("STORE_ITEM") = Trim(Spread1.Text)
-      Spread1.Col = 6
-      MysetTEMP("ITEM_NAME") = Trim(Spread1.Text)
-      Spread1.Col = 5
-      MysetTEMP("ITEM_QTY") = VAL(Spread1.Text)
-      Spread1.Col = 4
-      MysetTEMP("PRICE") = VAL(Spread1.Text)
-      '!!!!!!!!!!!!!!    ESTIRAD_PRICE_ESTHLAK_PRICE    !!!!!!!!!!!!!!
-      Spread1.Col = 15
-      MysetTEMP("ESTHLAK_PRICE") = VAL(Spread1.Text)
-      Spread1.Col = 16
-      MysetTEMP("ESTIRAD_PRICE") = VAL(Spread1.Text)
-      '!!!!!!!!!!!!!!    END_ESTIRAD_PRICE_ESTHLAK_PRICE    !!!!!!!!!!
-      '!!!!!!!!!!!!!!    SPECIAL_QTY_PHARMACY    !!!!!!!!!!!!!!
-      Spread1.Col = 12
-      MysetTEMP("SIZE_0") = VAL(Spread1.Text)
-      Spread1.Col = 13
-      MysetTEMP("SIZE_1") = VAL(Spread1.Text)
-      Spread1.Col = 14
-      MysetTEMP("SIZE_2") = VAL(Spread1.Text)
-      '!!!!!!!!!!!!!!  END_SPECIAL_QTY_PHARMACY  !!!!!!!!!!!!!!
-      ' ************** TMR_20130615_START ****************
-      Spread1.Col = 29
-      MysetTEMP("SIZE_3") = VAL(Spread1.Text)
-      Spread1.Col = 30
-      MysetTEMP("SIZE_4") = VAL(Spread1.Text)
-      Spread1.Col = 31
-      MysetTEMP("OLD_GRID_KEY") = Trim(Spread1.Text)
-      ' ************** TMR_20130615_END ****************
-      '!!!!!!!!!!!!!!    SPECIAL_DISCOUNT_PHARMACY    !!!!!!!!!!!!!!
-      Spread1.Col = 9
-      MysetTEMP("DISCOUNT_1") = Trim(Spread1.Text)
-      Spread1.Col = 10
-      MysetTEMP("DISCOUNT_2") = Trim(Spread1.Text)
-      Spread1.Col = 11
-      MysetTEMP("DISCOUNT_3") = Trim(Spread1.Text)
-      Spread1.Col = 3
-      MysetTEMP("DISCOUNT") = Trim(Spread1.Text)
-      Spread1.Col = 2
-      MysetTEMP("VALUE") = Trim(Spread1.Text)
-      Spread1.Col = 1
-      MysetTEMP("EXPIRE_DATE") = Trim(Spread1.Text)
-      Spread1.Col = 7
-      MysetTEMP("GRID_KEY") = Trim(Spread1.Text) & "_" & "3" & "_" & VAL(Trim(Text1.Text)) & "_" & linm
-      MysetTEMP("LINNO") = linm
-      MysetTEMP("USERCODE") = USER_CODE   'SAVE
-      '!!!!!!!!!!!!!!!!WWW\/BARCODE\SYSTEM2008/12/16!!!!!!!!!!!!!!!!!!!!!!!!
-      Spread1.Col = 17
-      MysetTEMP("REF01") = Spread1.Text
-      Spread1.Col = 18
-      MysetTEMP("REF02") = Spread1.Text
-      Spread1.Col = 19
-      MysetTEMP("REF03") = Spread1.Text
-      Spread1.Col = 20
-      MysetTEMP("REF04") = Spread1.Text
-      Spread1.Col = 21
-      MysetTEMP("REF05") = Spread1.Text
-      Spread1.Col = 22
-      MysetTEMP("REF06") = Spread1.Text
-      Spread1.Col = 23
-      MysetTEMP("REF07") = Spread1.Text
-      Spread1.Col = 24
-      MysetTEMP("REF08") = Spread1.Text
-      Spread1.Col = 25
-      MysetTEMP("REF09") = Spread1.Text
-      Spread1.Col = 26
-      MysetTEMP("REF10") = Spread1.Text
-      '!!!!!!!!!!!!!!!!WWW\/BARCODE\SYSTEM2008/12/16!!!!!!!!!!!!!!!!!!!!!!!!
-      '******************* TMR_20121008 ***********************
-      Spread1.Col = 28
-      MysetTEMP("ISSUE_QTY") = VAL(Spread1.Text)
-      '******************* TMR_20121008 ***********************
-      Spread1.Col = 7
-      MysetTEMP.Update
-      Spread1.Row = Spread1.Row + 1
-   Loop
-MsgBox "Done"
-'*--*--*--*--*--*--* 3022_20210420 *--*--*--*--*--*--*  END" | enabled=True | off=False
-[11:38:26] ControlType.Edit | id="CodeAfter" | name="" | enabled=True | off=False
-[11:38:26] ControlType.ScrollBar | id="VerticalScrollBar" | name="" | enabled=True | off=False
-[11:38:26] ControlType.Thumb | id="" | name="" | enabled=True | off=False
-[11:38:26] ControlType.ScrollBar | id="HorizontalScrollBar" | name="" | enabled=True | off=False
-[11:38:26] ControlType.Thumb | id="" | name="" | enabled=True | off=False
-[11:38:26] ```
-[11:38:26] </details>
-[11:38:29] ## The app own logs
-[11:38:29] - no logs folder at C:\Users\runneradmin\AppData\Roaming\ICS COMPARE\logs
-[11:38:29] RESULT: 11 checks, 5 failed
+[12:03:14] ```
+[12:03:14] - the instance is not contacted here on purpose: the first launch of the app has to start it, and a sqlcmd here would start it first
+[12:03:14] - LocalDB state just before the first app launch: Stopped
+[12:03:14] ## Phase X: the cards with a count on each, six object kinds
+[12:03:17] - X: app profile cleared before the cards: True
+[12:03:23] - main window found by fallback: title "ICS COMPARE - Databases" 1040x736 class "HwndWrapper[IcsCompare.Databases;;cf927962-5abf-4787-bded-78afa20d7cc2]"
+[12:03:26] - **PASS** X source: pill is present: 
+[12:03:26] - **PASS** X source: popover opens: 
+[12:03:28] - **PASS** X source: popover has a close button: id="CloseSourcePopover" name="Close"
+[12:03:29] - **PASS** X source: database picker is present: 
+[12:03:29] - **PASS** X source: database list opens: 
+[12:03:32] - X source: database list text: LocalDB: start MSSQLLocalDB exit 0, state Running. | CompareA | CompareB | master | model | msdb | tempdb
+[12:03:32] - **PASS** X source: database list shows no exception: exception text: 
+[12:03:32] - shot X source-database-list.png: 300x250 colors=22 printwindow=True
+[12:03:32] inline image X source-database-list.png 5139 bytes
+[12:03:32] - **PASS** X source: database list shows CompareA: names: CompareA, CompareB, master, model, msdb, tempdb
+[12:03:32] - X source: clicked the row "CompareA" at 585,320
+[12:03:32] - **PASS** X source: a database row can be clicked: 
+[12:03:33] - **PASS** X source: the clicked row is selected: selected: CompareA
+[12:03:35] - **PASS** X source: the pill shows the chosen database: window texts: ICS | ICS COMPARE 3.2.0 | CompareA | (localdb)\MSSQLLocalDB · Windows login | ? | ? | (pick a database) | no server yet · Windows login | ? | ?????? ? ??????? | ??????? ? ?????? | ?
+[12:03:35] - **PASS** X target: pill is present: 
+[12:03:35] - **PASS** X target: popover opens: 
+[12:03:36] - **PASS** X target: popover has a close button: id="CloseTargetPopover" name="Close"
+[12:03:37] - **PASS** X target: database picker is present: 
+[12:03:37] - **PASS** X target: database list opens: 
+[12:03:40] - X target: database list text: LocalDB: start MSSQLLocalDB exit 0, state Running. | CompareA | CompareB | master | model | msdb | tempdb
+[12:03:40] - **PASS** X target: database list shows no exception: exception text: 
+[12:03:40] - shot X target-database-list.png: 300x250 colors=20 printwindow=True
+[12:03:40] inline image X target-database-list.png 4898 bytes
+[12:03:40] - **PASS** X target: database list shows CompareB: names: CompareA, CompareB, master, model, msdb, tempdb
+[12:03:40] - X target: clicked the row "CompareB" at 240,350
+[12:03:40] - **PASS** X target: a database row can be clicked: 
+[12:03:42] - **PASS** X target: the clicked row is selected: selected: CompareB
+[12:03:43] - **PASS** X target: the pill shows the chosen database: window texts: ICS | ICS COMPARE 3.2.0 | CompareA | (localdb)\MSSQLLocalDB · Windows login | ? | ? | CompareB | (localdb)\MSSQLLocalDB · Windows login | ? | ?????? ? ??????? | ??????? ? ?????? | ?
+[12:03:54] - compare dialog: seen=True, closed after 10.9 s
+[12:04:01] - X: object rows: 330 -> dbo.Bulk000, ????? (Table) | dbo.Bulk001, ????? (Table) | dbo.Bulk002, ????? (Table) | dbo.Bulk003, ????? (Table) | dbo.Bulk004, ????? (Table) | dbo.Bulk005, ????? (Table) | dbo.Bulk006, ????? (Table) | dbo.Bulk007, ????? (Table) | dbo.Bulk008, ????? (Table) | dbo.Bulk009, ????? (Table) | dbo.Bulk010, ????? (Table) | dbo.Bulk011, ????? (Table) | dbo.Bulk012, ????? (Table) | dbo.Bulk013, ????? (Table) | dbo.Bulk014, ????? (Table) | dbo.Bulk015, ????? (Table) | dbo.Bulk016, ????? (Table) | dbo.Bulk017, ????? (Table) | dbo.Bulk018, ????? (Table) | dbo.Bulk019, ????? (Table) | dbo.Bulk020, ????? (Table) | dbo.Bulk021, ????? (Table) | dbo.Bulk022, ????? (Table) | dbo.Bulk023, ????? (Table) | dbo.Bulk024, ????? (Table) | dbo.Bulk025, ????? (Table) | dbo.Bulk026, ????? (Table) | dbo.Bulk027, ????? (Table) | dbo.Bulk028, ????? (Table) | dbo.Bulk029, ????? (Table)
+[12:04:01] - shot X-1-cards.png: 1040x736 colors=190 printwindow=True (the window is mirrored, the picture was flipped back)
+[12:04:01] - **PASS** X: tables appear in the object list: rows: dbo.Customers, ????? (Table)
+[12:04:01] - X: tables card "dbo.Customers, ????? (Table)"; parts 6; text inside: "dbo.Customers | Customers | Table | ????? | 4 ?????? 2 ????? | 6 ???????"
+[12:04:01] - **PASS** X: the tables card carries a change line: parts: 6; numbers: 4, 2, 6; worded: False
+[12:04:01] - **PASS** X: stored procedures appear in the object list: rows: dbo.GetCustomer, ????? (Stored Procedure)
+[12:04:01] - X: stored procedures card "dbo.GetCustomer, ????? (Stored Procedure)"; parts 6; text inside: "dbo.GetCustomer | GetCustomer | Stored Procedure | ????? | ??????? ????? | ????? ????"
+[12:04:01] - **PASS** X: the stored procedures card carries a change line: parts: 6; numbers: ; worded: True
+[12:04:01] - **PASS** X: views appear in the object list: rows: dbo.CustomerView, ????? (View)
+[12:04:01] - X: views card "dbo.CustomerView, ????? (View)"; parts 6; text inside: "dbo.CustomerView | CustomerView | View | ????? | ??????? ????? | ????? ????"
+[12:04:01] - **PASS** X: the views card carries a change line: parts: 6; numbers: ; worded: True
+[12:04:01] - **PASS** X: functions appear in the object list: rows: dbo.TotalFor, ????? (Scalar Function)
+[12:04:01] - X: functions card "dbo.TotalFor, ????? (Scalar Function)"; parts 6; text inside: "dbo.TotalFor | TotalFor | Scalar Function | ????? | ??????? ????? | ????? ????"
+[12:04:01] - **PASS** X: the functions card carries a change line: parts: 6; numbers: ; worded: True
+[12:04:01] - **PASS** X: triggers appear in the object list: rows: dbo.trgCustomer, ????? (Trigger)
+[12:04:01] - X: triggers card "dbo.trgCustomer, ????? (Trigger)"; parts 6; text inside: "dbo.trgCustomer | trgCustomer | Trigger | ????? | ??????? ????? | ????? ????"
+[12:04:01] - **PASS** X: the triggers card carries a change line: parts: 6; numbers: ; worded: True
+[12:04:01] - X: the Orders card text, where the index count used to sit: "dbo.Orders | Orders | Table | ????? | 1 ????? 3 ????? | 4 ???????"
+[12:04:04] - X: the line under each name: dbo.Bulk000, ????? (Table) => Table || dbo.Bulk001, ????? (Table) => Table || dbo.Bulk002, ????? (Table) => Table || dbo.Bulk003, ????? (Table) => Table || dbo.Bulk004, ????? (Table) => Table || dbo.Bulk005, ????? (Table) => Table || dbo.Bulk006, ????? (Table) => Table || dbo.Bulk007, ????? (Table) => Table || dbo.Bulk008, ????? (Table) => Table || dbo.Bulk009, ????? (Table) => Table || dbo.Bulk010, ????? (Table) => Table || dbo.Bulk011, ????? (Table) => Table || dbo.Bulk012, ????? (Table) => Table || dbo.Bulk013, ????? (Table) => Table || dbo.Bulk014, ????? (Table) => Table || dbo.Bulk015, ????? (Table) => Table || dbo.Bulk016, ????? (Table) => Table || dbo.Bulk017, ????? (Table) => Table || dbo.Bulk018, ????? (Table) => Table || dbo.Bulk019, ????? (Table) => Table || dbo.Bulk020, ????? (Table) => Table || dbo.Bulk021, ????? (Table) => Table || dbo.Bulk022, ????? (Table) => Table || dbo.Bulk023, ????? (Table) => Table || dbo.Bulk024, ????? (Table) => Table || dbo.Bulk025, ????? (Table) => Table || dbo.Bulk026, ????? (Table) => Table || dbo.Bulk027, ????? (Table) => Table || dbo.Bulk028, ????? (Table) => Table || dbo.Bulk029, ????? (Table) => Table || dbo.Bulk030, ????? (Table) => Table || dbo.Bulk031, ????? (Table) => Table || dbo.Bulk032, ????? (Table) => Table || dbo.Bulk033, ????? (Table) => Table || dbo.Bulk034, ????? (Table) => Table || dbo.Bulk035, ????? (Table) => Table || dbo.Bulk036, ????? (Table) => Table || dbo.Bulk037, ????? (Table) => Table || dbo.Bulk038, ????? (Table) => Table || dbo.Bulk039, ????? (Table) => Table || dbo.Bulk040, ????? (Table) => Table || dbo.Bulk041, ????? (Table) => Table || dbo.Bulk042, ????? (Table) => Table || dbo.Bulk043, ????? (Table) => Table || dbo.Bulk044, ????? (Table) => Table || dbo.Bulk045, ????? (Table) => Table || dbo.Bulk046, ????? (Table) => Table || dbo.Bulk047, ????? (Table) => Table || dbo.Bulk048, ????? (Table) => Table || dbo.Bulk049, ????? (Table) => Table || dbo.Bulk050, ????? (Table) => Table || dbo.Bulk051, ????? (Table) => Table || dbo.Bulk052, ????? (Table) => Table || dbo.Bulk053, ????? (Table) => Table || dbo.Bulk054, ????? (Table) => Table || dbo.Bulk055, ????? (Table) => Table || dbo.Bulk056, ????? (Table) => Table || dbo.Bulk057, ????? (Table) => Table || dbo.Bulk058, ????? (Table) => Table || dbo.Bulk059, ????? (Table) => Table || dbo.Bulk060, ????? (Table) => Table || dbo.Bulk061, ????? (Table) => Table || dbo.Bulk062, ????? (Table) => Table || dbo.Bulk063, ????? (Table) => Table || dbo.Bulk064, ????? (Table) => Table || dbo.Bulk065, ????? (Table) => Table || dbo.Bulk066, ????? (Table) => Table || dbo.Bulk067, ????? (Table) => Table || dbo.Bulk068, ????? (Table) => Table || dbo.Bulk069, ????? (Table) => Table || dbo.Bulk070, ????? (Table) => Table || dbo.Bulk071, ????? (Table) => Table || dbo.Bulk072, ????? (Table) => Table || dbo.Bulk073, ????? (Table) => Table || dbo.Bulk074, ????? (Table) => Table || dbo.Bulk075, ????? (Table) => Table || dbo.Bulk076, ????? (Table) => Table || dbo.Bulk077, ????? (Table) => Table || dbo.Bulk078, ????? (Table) => Table || dbo.Bulk079, ????? (Table) => Table || dbo.Bulk080, ????? (Table) => Table || dbo.Bulk081, ????? (Table) => Table || dbo.Bulk082, ????? (Table) => Table || dbo.Bulk083, ????? (Table) => Table || dbo.Bulk084, ????? (Table) => Table || dbo.Bulk085, ????? (Table) => Table || dbo.Bulk086, ????? (Table) => Table || dbo.Bulk087, ????? (Table) => Table || dbo.Bulk088, ????? (Table) => Table || dbo.Bulk089, ????? (Table) => Table || dbo.Bulk090, ????? (Table) => Table || dbo.Bulk091, ????? (Table) => Table || dbo.Bulk092, ????? (Table) => Table || dbo.Bulk093, ????? (Table) => Table || dbo.Bulk094, ????? (Table) => Table || dbo.Bulk095, ????? (Table) => Table || dbo.Bulk096, ????? (Table) => Table || dbo.Bulk097, ????? (Table) => Table || dbo.Bulk098, ????? (Table) => Table || dbo.Bulk099, ????? (Table) => Table || dbo.Bulk100, ????? (Table) => Table || dbo.Bulk101, ????? (Table) => Table || dbo.Bulk102, ????? (Table) => Table || dbo.Bulk103, ????? (Table) => Table || dbo.Bulk104, ????? (Table) => Table || dbo.Bulk105, ????? (Table) => Table || dbo.Bulk106, ????? (Table) => Table || dbo.Bulk107, ????? (Table) => Table || dbo.Bulk108, ????? (Table) => Table || dbo.Bulk109, ????? (Table) => Table || dbo.Bulk110, ????? (Table) => Table || dbo.Bulk111, ????? (Table) => Table || dbo.Bulk112, ????? (Table) => Table || dbo.Bulk113, ????? (Table) => Table || dbo.Bulk114, ????? (Table) => Table || dbo.Bulk115, ????? (Table) => Table || dbo.Bulk116, ????? (Table) => Table || dbo.Bulk117, ????? (Table) => Table || dbo.Bulk118, ????? (Table) => Table || dbo.Bulk119, ????? (Table) => Table || dbo.Bulk120, ????? (Table) => Table || dbo.Bulk121, ????? (Table) => Table || dbo.Bulk122, ????? (Table) => Table || dbo.Bulk123, ????? (Table) => Table || dbo.Bulk124, ????? (Table) => Table || dbo.Bulk125, ????? (Table) => Table || dbo.Bulk126, ????? (Table) => Table || dbo.Bulk127, ????? (Table) => Table || dbo.Bulk128, ????? (Table) => Table || dbo.Bulk129, ????? (Table) => Table || dbo.Bulk130, ????? (Table) => Table || dbo.Bulk131, ????? (Table) => Table || dbo.Bulk132, ????? (Table) => Table || dbo.Bulk133, ????? (Table) => Table || dbo.Bulk134, ????? (Table) => Table || dbo.Bulk135, ????? (Table) => Table || dbo.Bulk136, ????? (Table) => Table || dbo.Bulk137, ????? (Table) => Table || dbo.Bulk138, ????? (Table) => Table || dbo.Bulk139, ????? (Table) => Table || dbo.Bulk140, ????? (Table) => Table || dbo.Bulk141, ????? (Table) => Table || dbo.Bulk142, ????? (Table) => Table || dbo.Bulk143, ????? (Table) => Table || dbo.Bulk144, ????? (Table) => Table || dbo.Bulk145, ????? (Table) => Table || dbo.Bulk146, ????? (Table) => Table || dbo.Bulk147, ????? (Table) => Table || dbo.Bulk148, ????? (Table) => Table || dbo.Bulk149, ????? (Table) => Table || dbo.Bulk150, ????? (Table) => Table || dbo.Bulk151, ????? (Table) => Table || dbo.Bulk152, ????? (Table) => Table || dbo.Bulk153, ????? (Table) => Table || dbo.Bulk154, ????? (Table) => Table || dbo.Bulk155, ????? (Table) => Table || dbo.Bulk156, ????? (Table) => Table || dbo.Bulk157, ????? (Table) => Table || dbo.Bulk158, ????? (Table) => Table || dbo.Bulk159, ????? (Table) => Table || dbo.Bulk160, ????? (Table) => Table || dbo.Bulk161, ????? (Table) => Table || dbo.Bulk162, ????? (Table) => Table || dbo.Bulk163, ????? (Table) => Table || dbo.Bulk164, ????? (Table) => Table || dbo.Bulk165, ????? (Table) => Table || dbo.Bulk166, ????? (Table) => Table || dbo.Bulk167, ????? (Table) => Table || dbo.Bulk168, ????? (Table) => Table || dbo.Bulk169, ????? (Table) => Table || dbo.Bulk170, ????? (Table) => Table || dbo.Bulk171, ????? (Table) => Table || dbo.Bulk172, ????? (Table) => Table || dbo.Bulk173, ????? (Table) => Table || dbo.Bulk174, ????? (Table) => Table || dbo.Bulk175, ????? (Table) => Table || dbo.Bulk176, ????? (Table) => Table || dbo.Bulk177, ????? (Table) => Table || dbo.Bulk178, ????? (Table) => Table || dbo.Bulk179, ????? (Table) => Table || dbo.Bulk180, ????? (Table) => Table || dbo.Bulk181, ????? (Table) => Table || dbo.Bulk182, ????? (Table) => Table || dbo.Bulk183, ????? (Table) => Table || dbo.Bulk184, ????? (Table) => Table || dbo.Bulk185, ????? (Table) => Table || dbo.Bulk186, ????? (Table) => Table || dbo.Bulk187, ????? (Table) => Table || dbo.Bulk188, ????? (Table) => Table || dbo.Bulk189, ????? (Table) => Table || dbo.Bulk190, ????? (Table) => Table || dbo.Bulk191, ????? (Table) => Table || dbo.Bulk192, ????? (Table) => Table || dbo.Bulk193, ????? (Table) => Table || dbo.Bulk194, ????? (Table) => Table || dbo.Bulk195, ????? (Table) => Table || dbo.Bulk196, ????? (Table) => Table || dbo.Bulk197, ????? (Table) => Table || dbo.Bulk198, ????? (Table) => Table || dbo.Bulk199, ????? (Table) => Table || dbo.Bulk200, ????? (Table) => Table || dbo.Bulk201, ????? (Table) => Table || dbo.Bulk202, ????? (Table) => Table || dbo.Bulk203, ????? (Table) => Table || dbo.Bulk204, ????? (Table) => Table || dbo.Bulk205, ????? (Table) => Table || dbo.Bulk206, ????? (Table) => Table || dbo.Bulk207, ????? (Table) => Table || dbo.Bulk208, ????? (Table) => Table || dbo.Bulk209, ????? (Table) => Table || dbo.Bulk210, ????? (Table) => Table || dbo.Bulk211, ????? (Table) => Table || dbo.Bulk212, ????? (Table) => Table || dbo.Bulk213, ????? (Table) => Table || dbo.Bulk214, ????? (Table) => Table || dbo.Bulk215, ????? (Table) => Table || dbo.Bulk216, ????? (Table) => Table || dbo.Bulk217, ????? (Table) => Table || dbo.Bulk218, ????? (Table) => Table || dbo.Bulk219, ????? (Table) => Table || dbo.Bulk220, ????? (Table) => Table || dbo.Bulk221, ????? (Table) => Table || dbo.Bulk222, ????? (Table) => Table || dbo.Bulk223, ????? (Table) => Table || dbo.Bulk224, ????? (Table) => Table || dbo.Bulk225, ????? (Table) => Table || dbo.Bulk226, ????? (Table) => Table || dbo.Bulk227, ????? (Table) => Table || dbo.Bulk228, ????? (Table) => Table || dbo.Bulk229, ????? (Table) => Table || dbo.Bulk230, ????? (Table) => Table || dbo.Bulk231, ????? (Table) => Table || dbo.Bulk232, ????? (Table) => Table || dbo.Bulk233, ????? (Table) => Table || dbo.Bulk234, ????? (Table) => Table || dbo.Bulk235, ????? (Table) => Table || dbo.Bulk236, ????? (Table) => Table || dbo.Bulk237, ????? (Table) => Table || dbo.Bulk238, ????? (Table) => Table || dbo.Bulk239, ????? (Table) => Table || dbo.Bulk240, ????? (Table) => Table || dbo.Bulk241, ????? (Table) => Table || dbo.Bulk242, ????? (Table) => Table || dbo.Bulk243, ????? (Table) => Table || dbo.Bulk244, ????? (Table) => Table || dbo.Bulk245, ????? (Table) => Table || dbo.Bulk246, ????? (Table) => Table || dbo.Bulk247, ????? (Table) => Table || dbo.Bulk248, ????? (Table) => Table || dbo.Bulk249, ????? (Table) => Table || dbo.Bulk250, ????? (Table) => Table || dbo.Bulk251, ????? (Table) => Table || dbo.Bulk252, ????? (Table) => Table || dbo.Bulk253, ????? (Table) => Table || dbo.Bulk254, ????? (Table) => Table || dbo.Bulk255, ????? (Table) => Table || dbo.Bulk256, ????? (Table) => Table || dbo.Bulk257, ????? (Table) => Table || dbo.Bulk258, ????? (Table) => Table || dbo.Bulk259, ????? (Table) => Table || dbo.Bulk260, ????? (Table) => Table || dbo.Bulk261, ????? (Table) => Table || dbo.Bulk262, ????? (Table) => Table || dbo.Bulk263, ????? (Table) => Table || dbo.Bulk264, ????? (Table) => Table || dbo.Bulk265, ????? (Table) => Table || dbo.Bulk266, ????? (Table) => Table || dbo.Bulk267, ????? (Table) => Table || dbo.Bulk268, ????? (Table) => Table || dbo.Bulk269, ????? (Table) => Table || dbo.Bulk270, ????? (Table) => Table || dbo.Bulk271, ????? (Table) => Table || dbo.Bulk272, ????? (Table) => Table || dbo.Bulk273, ????? (Table) => Table || dbo.Bulk274, ????? (Table) => Table || dbo.Bulk275, ????? (Table) => Table || dbo.Bulk276, ????? (Table) => Table || dbo.Bulk277, ????? (Table) => Table || dbo.Bulk278, ????? (Table) => Table || dbo.Bulk279, ????? (Table) => Table || dbo.Bulk280, ????? (Table) => Table || dbo.Bulk281, ????? (Table) => Table || dbo.Bulk282, ????? (Table) => Table || dbo.Bulk283, ????? (Table) => Table || dbo.Bulk284, ????? (Table) => Table || dbo.Bulk285, ????? (Table) => Table || dbo.Bulk286, ????? (Table) => Table || dbo.Bulk287, ????? (Table) => Table || dbo.Bulk288, ????? (Table) => Table || dbo.Bulk289, ????? (Table) => Table || dbo.Bulk290, ????? (Table) => Table || dbo.Bulk291, ????? (Table) => Table || dbo.Bulk292, ????? (Table) => Table || dbo.Bulk293, ????? (Table) => Table || dbo.Bulk294, ????? (Table) => Table || dbo.Bulk295, ????? (Table) => Table || dbo.Bulk296, ????? (Table) => Table || dbo.Bulk297, ????? (Table) => Table || dbo.Bulk298, ????? (Table) => Table || dbo.Bulk299, ????? (Table) => Table || dbo.Bulk300, ????? (Table) => Table || dbo.Bulk301, ????? (Table) => Table || dbo.Bulk302, ????? (Table) => Table || dbo.Bulk303, ????? (Table) => Table || dbo.Bulk304, ????? (Table) => Table || dbo.Bulk305, ????? (Table) => Table || dbo.Bulk306, ????? (Table) => Table || dbo.Bulk307, ????? (Table) => Table || dbo.Bulk308, ????? (Table) => Table || dbo.Bulk309, ????? (Table) => Table || dbo.Bulk310, ????? (Table) => Table || dbo.Bulk311, ????? (Table) => Table || dbo.Bulk312, ????? (Table) => Table || dbo.Bulk313, ????? (Table) => Table || dbo.Bulk314, ????? (Table) => Table || dbo.Bulk315, ????? (Table) => Table || dbo.Bulk316, ????? (Table) => Table || dbo.Bulk317, ????? (Table) => Table || dbo.Bulk318, ????? (Table) => Table || dbo.Bulk319, ????? (Table) => Table || dbo.Customers, ????? (Table) => Table || dbo.Orders, ????? (Table) => Table || dbo.Wide, ????? (Table) => Table || dbo.CustomerView, ????? (View) => View || dbo.BigProc, ????? (Stored Procedure) => Stored Procedure || dbo.GetCustomer, ????? (Stored Procedure) => Stored Procedure || dbo.TotalFor, ????? (Scalar Function) => Scalar Function || dbo.trgCustomer, ????? (Trigger) => Trigger || dbo.OldTable, ????? (Table) => Table || dbo.NewTable, ??? (Table) => Table
+[12:04:04] - **PASS** X: every card carries a line under its name: cards with a subtitle: 330 of 330
+[12:04:04] - **PASS** X: no index is listed as an object row of its own: index-named rows: 
+[12:04:26] - X: text carrying the old Latin card words: 0 -> 
+[12:04:26] - **PASS** X: the card text no longer uses the old Latin words: hits: 
+[12:04:29] - X: card text outside the object name that still carries Latin letters: 330 -> dbo.Bulk000, ????? (Table) :: Bulk000 | dbo.Bulk001, ????? (Table) :: Bulk001 | dbo.Bulk002, ????? (Table) :: Bulk002 | dbo.Bulk003, ????? (Table) :: Bulk003 | dbo.Bulk004, ????? (Table) :: Bulk004 | dbo.Bulk005, ????? (Table) :: Bulk005 | dbo.Bulk006, ????? (Table) :: Bulk006 | dbo.Bulk007, ????? (Table) :: Bulk007
+[12:04:29] - **FAIL** X: no Latin letters are left in the card text outside the object name: hits: dbo.Bulk000, ????? (Table) :: Bulk000 | dbo.Bulk001, ????? (Table) :: Bulk001 | dbo.Bulk002, ????? (Table) :: Bulk002 | dbo.Bulk003, ????? (Table) :: Bulk003 | dbo.Bulk004, ????? (Table) :: Bulk004 | dbo.Bulk005, ????? (Table) :: Bulk005 | dbo.Bulk006, ????? (Table) :: Bulk006 | dbo.Bulk007, ????? (Table) :: Bulk007
+[12:04:29] - X: topmost line carrying a number: "?????? 330 ?????? · 2.0 s"
+[12:04:29] - X: bottom-most line carrying a number: "????? ???? [PK__Bulk001__3214EC079225F6A4]"
+[12:04:29] - **PASS** X: the header count equals the rows on the list: header numbers: 330,2,0; rows: 330
+[12:04:29] - **FAIL** X: the footer agrees with the rows on the list: footer numbers: 1,3214,79225,6,4; rows: 330
+[12:04:33] - X: combo boxes on the window: 
+[12:04:33] - **PASS** X: the type filter carries no number while every type is in: combo texts: 
+[12:04:46] - X: tab candidates found by position: 0
+[12:04:46] - X: tabs on the window: 
+[12:04:55] - X: a text document holds 0 characters
+[12:04:55] - X: the script text read is 0 characters
+[12:04:55] - **FAIL** X: the generated script carries a statement for tables: looked for ALTER TABLE in 0 characters
+[12:04:55] - **FAIL** X: the generated script carries a statement for stored procedures: looked for PROCEDURE in 0 characters
+[12:04:55] - **FAIL** X: the generated script carries a statement for views: looked for VIEW in 0 characters
+[12:04:55] - **FAIL** X: the generated script carries a statement for indexes: looked for INDEX in 0 characters
+[12:04:55] - **FAIL** X: the generated script carries a statement for functions: looked for FUNCTION in 0 characters
+[12:04:55] - **FAIL** X: the generated script carries a statement for triggers: looked for TRIGGER in 0 characters
+[12:04:59] - X: no collapse control on the window, so the list keeps its size
+[12:04:59] - shot X-2-cards-top.png: 1040x736 colors=190 printwindow=True (the window is mirrored, the picture was flipped back)
+[12:05:00] - X: scrolled the object list to its end
+[12:05:01] - X: rows fully inside the window after the scroll: dbo.CustomerView, ????? (View) | dbo.BigProc, ????? (Stored Procedure) | dbo.GetCustomer, ????? (Stored Procedure) | dbo.TotalFor, ????? (Scalar Function) | dbo.trgCustomer, ????? (Trigger) | dbo.OldTable, ????? (Table) | dbo.NewTable, ??? (Table)
+[12:05:01] - shot X-3-cards-end.png: 1040x736 colors=189 printwindow=True (the window is mirrored, the picture was flipped back)
+[12:05:04] ## Phase Y: the object list on a large pair, grouping on, Arabic then English
+[12:05:07] - window appeared: title "ICS COMPARE" 460x190 at 400ms
+[12:05:07] - shot splash-4.png: 460x190 colors=1 printwindow=True
+[12:05:07] inline image splash-4.png 728 bytes
+[12:05:07] - window appeared: title "ICS COMPARE - Databases" 1040x736 at 500ms
+[12:05:07] - shot splash-5.png: 1040x736 colors=114 printwindow=True (the window is mirrored, the picture was flipped back)
+[12:05:07] inline image splash-5.png 36083 bytes
+[12:05:11] - main window found by fallback: title "ICS COMPARE - Databases" 1040x736 class "HwndWrapper[IcsCompare.Databases;;871211cb-593e-4583-bcef-75d4ea03297f]"
+[12:05:14] - **PASS** Y source: pill is present: 
+[12:05:14] - **PASS** Y source: popover opens: 
+[12:05:15] - **PASS** Y source: popover has a close button: id="CloseSourcePopover" name="Close"
+[12:05:16] - **PASS** Y source: database picker is present: 
+[12:05:16] - **PASS** Y source: database list opens: 
+[12:05:19] - Y source: database list text: LocalDB: start MSSQLLocalDB exit 0, state Running. | CompareA | CompareB | master | model | msdb | tempdb
+[12:05:19] - **PASS** Y source: database list shows no exception: exception text: 
+[12:05:19] - shot Y source-database-list.png: 300x250 colors=20 printwindow=True
+[12:05:19] inline image Y source-database-list.png 4898 bytes
+[12:05:19] - **PASS** Y source: database list shows CompareA: names: CompareA, CompareB, master, model, msdb, tempdb
+[12:05:20] - Y source: clicked the row "CompareA" at 585,320
+[12:05:20] - **PASS** Y source: a database row can be clicked: 
+[12:05:21] - **PASS** Y source: the clicked row is selected: selected: CompareA
+[12:05:22] - **PASS** Y source: the pill shows the chosen database: window texts: ICS | ICS COMPARE 3.2.0 | CompareA | (localdb)\MSSQLLocalDB · Windows login | ? | ? | (pick a database) | no server yet · Windows login | ? | ?????? ? ??????? | ??????? ? ?????? | ?
+[12:05:22] - **PASS** Y target: pill is present: 
+[12:05:22] - **PASS** Y target: popover opens: 
+[12:05:24] - **PASS** Y target: popover has a close button: id="CloseTargetPopover" name="Close"
+[12:05:24] - **PASS** Y target: database picker is present: 
+[12:05:24] - **PASS** Y target: database list opens: 
+[12:05:27] - Y target: database list text: LocalDB: start MSSQLLocalDB exit 0, state Running. | CompareA | CompareB | master | model | msdb | tempdb
+[12:05:27] - **PASS** Y target: database list shows no exception: exception text: 
+[12:05:27] - shot Y target-database-list.png: 300x250 colors=20 printwindow=True
+[12:05:27] inline image Y target-database-list.png 4898 bytes
+[12:05:27] - **PASS** Y target: database list shows CompareB: names: CompareA, CompareB, master, model, msdb, tempdb
+[12:05:28] - Y target: clicked the row "CompareB" at 240,350
+[12:05:28] - **PASS** Y target: a database row can be clicked: 
+[12:05:29] - **PASS** Y target: the clicked row is selected: selected: CompareB
+[12:05:30] - **PASS** Y target: the pill shows the chosen database: window texts: ICS | ICS COMPARE 3.2.0 | CompareA | (localdb)\MSSQLLocalDB · Windows login | ? | ? | CompareB | (localdb)\MSSQLLocalDB · Windows login | ? | ?????? ? ??????? | ??????? ? ?????? | ?
+[12:05:31] - Y: no grouping control found on the window
+[12:05:31] - **FAIL** Y: a grouping control exists: none found by name
+[12:05:40] - compare dialog: seen=True, closed after 9.1 s
+[12:05:47] - Y: object rows on the list: 330
+[12:05:47] - **PASS** Y: a large pair produces at least 200 rows: rows: 330
+[12:05:55] - Y: text on the window: ICS | ICS COMPARE 3.2.0 | CompareA | (localdb)\MSSQLLocalDB · Windows login | ? | ? | CompareB | (localdb)\MSSQLLocalDB · Windows login | ? | ?????? ? ??????? | ??????? ? ?????? | ? | ?????? | … | ???? | English | ??? ?????? ?? ????? | ?? ??????? | ? | ?????? 330 ?????? · 2.1 s | ????? | ????? | ??????? | ??? ???? ?????? | Bulk000 | Table | ????? | 1 ????? 2 ????? | 3 ??????? | Bulk001
+[12:05:55] - Y: text carrying Latin letters on the Arabic window: 1982 -> ICS | ICS COMPARE 3.2.0 | CompareA | (localdb)\MSSQLLocalDB · Windows login | CompareB | (localdb)\MSSQLLocalDB · Windows login | English | ?????? 330 ?????? · 2.1 s | Bulk000 | Table
+[12:05:55] - shot Y-1-list-arabic.png: 1040x736 colors=190 printwindow=True (the window is mirrored, the picture was flipped back)
+[12:05:58] - shot Y-2-list-english.png: 1040x736 colors=189 printwindow=True
+[12:06:06] - Y: text on the English window: ICS | ICS COMPARE 3.2.0 | CompareA | (localdb)\MSSQLLocalDB · Windows login | ? | ? | CompareB | (localdb)\MSSQLLocalDB · Windows login | ? | Source to target | Target to source | ? | Compare | … | ???? | English | Search by name or type | All types | ? | Compared 330 objects · 2.1 s | Type | Name | Change | What changes | Bulk000 | Table | Update | 1 column? 2 indexes | 3 ??????? | Bulk001
+[12:06:06] - **PASS** Y: the window switches to English: Compare found: True
+[12:06:06] - Y: the first rows read: dbo.Bulk000, ????? (Table) | dbo.Bulk001, ????? (Table) | dbo.Bulk002, ????? (Table) | dbo.Bulk003, ????? (Table) | dbo.Bulk004, ????? (Table) | dbo.Bulk005, ????? (Table) | dbo.Bulk006, ????? (Table) | dbo.Bulk007, ????? (Table)
+[12:06:06] - shot Y-3-list-english-top.png: 1040x736 colors=189 printwindow=True
+[12:06:09] ## The app own logs
+[12:06:09] ### log startup.log (437 bytes)
+[12:06:09] ```
+[12:06:09] splash shown at 221 ms from process start (401 ms from the process being created)
+main window shown at 491 ms from process start (667 ms from the process being created)
+read databases: source server='(localdb)\MSSQLLocalDB' database='' login='Windows login'
+read databases: source returned 6 name(s)
+read databases: target server='(localdb)\MSSQLLocalDB' database='' login='Windows login'
+read databases: target returned 6 name(s)
+
+[12:06:09] ```
+[12:06:09] RESULT: 66 checks, 9 failed
