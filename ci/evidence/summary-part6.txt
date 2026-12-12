@@ -1,23 +1,33 @@
+PASS | E target: database list shows no exception | exception text: 
+PASS | E target: database list shows CompareB | names: CompareA, CompareB, master, model, msdb, tempdb
+PASS | E target: a database row can be clicked | 
+PASS | E target: the clicked row is selected | selected: CompareB
+PASS | E target: the pill shows the chosen database | window texts: ICS | ICS COMPARE 3.0.34 | ?????? ????? ???????? | ?????? ??????? | CompareA | (localdb)\MSSQLLocalDB � Windows login | ? | ? | CompareB | (localdb)\MSSQLLocalDB � Windows login | ? | ?
+FAIL | E: Compare replaces the stale line with a real result | status: ""
+PASS | E: the stale-comparison line is gone after Compare | 
+PASS | E: both pane headers name a database after Compare | runnervm97w80\LOCALDB#5C73EBE4 / CompareA | runnervm97w80\LOCALDB#5C73EBE4 / CompareB
+PASS | G: the renamed build starts | title: ICS COMPARE 3.0.34
+PASS | G: the migrated settings carry the pair into the new build | ICS | ICS COMPARE 3.0.34 | ?????? ????? ???????? | ?????? ??????? | CompareA | (localdb)MSSQLLocalDB � Windows login | ? | ?
 PASS | G: the new settings folder exists | C:\Users\runneradmin\AppData\Roaming\ICS COMPARE
 PASS | G: settings.ini was migrated | 
 PASS | G: projects.json was migrated | 
-PASS | G: the migrated projects file is present and non-empty | sha E654D7CB1B07, seeded DF8DE77E9E3F
+PASS | G: the migrated projects file is present and non-empty | sha EC98BBB74545, seeded DF8DE77E9E3F
 PASS | G: the old settings folder is gone | still there: False
-PASS | G: the second launch starts | title: ICS COMPARE 3.0.33
+PASS | G: the second launch starts | title: ICS COMPARE 3.0.34
 PASS | G: the old folder is still gone after a second launch | 
-PASS | G: the second launch did not touch the projects file it found | after the first launch E654D7CB1B07, after the second E654D7CB1B07
+PASS | G: the second launch did not touch the projects file it found | after the first launch EC98BBB74545, after the second EC98BBB74545
 PASS | G: the second launch kept the same pair | before CompareA|CompareB, after CompareA|CompareB
-PASS | H: the app starts for the About check | title: ICS COMPARE 3.0.33
+PASS | H: the app starts for the About check | title: ICS COMPARE 3.0.34
 PASS | H: the menu button is present | 
 PASS | H: the menu opens | 
 PASS | H: the About entry is in the menu | 
 PASS | H: the About window opens | 
-PASS | H: About is the app own window, not a message box | class "HwndWrapper[IcsCompare;;32689123-8d24-46ac-b53e-98fc280b97fb]"
+PASS | H: About is the app own window, not a message box | class "HwndWrapper[IcsCompare;;250913a1-2e14-4812-b5b0-3fad7c7d5c7f]"
 PASS | H: the About window belongs to the app process | 
-PASS | H: the About window names the product | ICS | ICS COMPARE | Version 3.0.33 | Compares the schemas of two SQL Server databases and writes the script that makes the target match the source.
+PASS | H: the About window names the product | ICS | ICS COMPARE | Version 3.0.34 | Compares the schemas of two SQL Server databases and writes the script that makes the target match the source.
 
 Nothing is read until you press Compare, and nothing is written to a database unless you choose Run on target and confirm. | Close
-PASS | H: the About window shows the same version as the exe file properties | About "3.0.33", FileVersion "3.0.33.0", ProductVersion "3.0.33"
+PASS | H: the About window shows the same version as the exe file properties | About "3.0.34", FileVersion "3.0.34.0", ProductVersion "3.0.34"
 PASS | I: "ICS SQL COMPARE" appears nowhere on screen | 
 PASS | H: the About window has a close button | name "Close" id "CloseAbout"
 PASS | H: the close button closes the About window | still visible: False
@@ -25,13 +35,3 @@ PASS | P: the exe carries a signature | status UnknownError, signer OU=Code Sign
 FAIL | P: the signature is valid | status UnknownError, message A certificate chain processed, but terminated in a root certificate which is not trusted by the trust provider
 PASS | P: the menu has no history entry | Recent pairs | CompareA  ?  CompareB | ???????? | ?? ICS COMPARE | CompareA  ?  CompareB | Snapshots | About ICS COMPARE
 PASS | P: no history screen or history control is left anywhere on screen | 
-PASS | I: the main window title carries the new name | title: ICS COMPARE 3.0.33
-PASS | K: the app starts for the changes tab | title: ICS COMPARE 3.0.33
-FAIL | K: the Arabic changes tab is on the main window | tabs: ; التغييرات seen 0 times
-FAIL | K: the changes tab shows the إضافة badge | count 0
-FAIL | K: the changes tab shows the حذف badge | count 0
-FAIL | K: the changes tab shows the تعديل badge | count 0
-FAIL | K: the changes tab lists grouped changes | rows 0
-FAIL | K: the Customers row is in the list | no list row whose name contains Customers
-FAIL | K: the Wide row with fifty-three changed columns is in the list | no list row whose name contains Wide
-PASS | J: the app starts for the picker check | title: ICS COMPARE 3.0.33
