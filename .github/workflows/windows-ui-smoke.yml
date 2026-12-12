@@ -1,4 +1,4 @@
-# run marker: 3.3.6 design A - photographed for comparison with the approved render: the padding table panes, the Arabic procedure body, the footer number, the timed compare on the fixed pair
+# run marker: 3.3.6 design A - photographed for comparison with the approved render: the padding table panes, the Arabic procedure body, the footer number, the timed compare on the fixed pair - published as v3.3.7
 # Full UI matrix for an ICS SQL COMPARE build on a real Windows runner.
 # The build under test is the zip committed next to this workflow (ci/3.0.2), sha256 checked first.
 name: windows-ui-matrix
