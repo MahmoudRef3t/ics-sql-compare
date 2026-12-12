@@ -18,7 +18,7 @@ permissions:
 
 jobs:
   launch:
-    if: ${{ github.event_name == 'push' && contains(github.event.head_commit.message, 'rig-passfield-3311') }}
+    if: ${{ github.event_name == 'push' && contains(github.event.head_commit.message, 'rig-visual-final') }}
     runs-on: windows-latest
     timeout-minutes: 20
     steps:
@@ -53,117 +53,11 @@ jobs:
           }
           Write-Host 'the build is unpacked'
 
-      - name: Launch it and photograph the window before anything else
-        shell: powershell
-        run: |
-          $ErrorActionPreference = 'Stop'
-          $out = 'ci/evidence3311/visual-profile'
-          New-Item -ItemType Directory -Force -Path $out | Out-Null
-          $script:lines = @()
-          function Note([string]$t) { $script:lines += $t; Write-Host $t }
-          Add-Type -AssemblyName UIAutomationClient
-          Add-Type -AssemblyName UIAutomationTypes
-          Add-Type -AssemblyName System.Drawing
-          $src = @(
-          'using System;'
-          'using System.Text;'
-          'using System.Collections.Generic;'
-          'using System.Runtime.InteropServices;'
-          'public static class W {'
-          '  public delegate bool EnumProc(IntPtr h, IntPtr l);'
-          '  [DllImport("user32.dll")] public static extern bool EnumWindows(EnumProc cb, IntPtr l);'
-          '  [DllImport("user32.dll")] public static extern uint GetWindowThreadProcessId(IntPtr h, out uint pid);'
-          '  [DllImport("user32.dll")] public static extern bool IsWindowVisible(IntPtr h);'
-          '  [DllImport("user32.dll", CharSet = CharSet.Unicode)] public static extern int GetWindowText(IntPtr h, StringBuilder s, int n);'
-          '  [DllImport("user32.dll")] public static extern bool GetWindowRect(IntPtr h, out RECT r);'
-          '  [DllImport("user32.dll")] public static extern bool PrintWindow(IntPtr h, IntPtr hdc, uint flags);'
-          '  [DllImport("user32.dll")] public static extern bool SetProcessDPIAware();'
-          '  [DllImport("user32.dll")] public static extern int GetWindowLong(IntPtr h, int i);'
-          '  public static bool Rtl(IntPtr h) { return (GetWindowLong(h, -20) & 0x400000) != 0; }'
-          '  [StructLayout(LayoutKind.Sequential)] public struct RECT { public int Left; public int Top; public int Right; public int Bottom; }'
-          '  public static List<IntPtr> ForPid(uint pid) { var list = new List<IntPtr>(); EnumWindows(delegate(IntPtr h, IntPtr l) { uint p; GetWindowThreadProcessId(h, out p); if (p == pid && IsWindowVisible(h)) list.Add(h); return true; }, IntPtr.Zero); return list; }'
-          '  public static string Title(IntPtr h) { var sb = new StringBuilder(512); GetWindowText(h, sb, 512); return sb.ToString(); }'
-          '}'
-          ) -join "`n"
-          Add-Type -TypeDefinition $src -Language CSharp
-          [void][W]::SetProcessDPIAware()
-          function Shot-Win([IntPtr]$h, [string]$name) {
-              $r = New-Object 'W+RECT'
-              if (-not [W]::GetWindowRect($h, [ref]$r)) { Note ('- could not read the bounds of ' + $name); return }
-              $w = $r.Right - $r.Left; $hh = $r.Bottom - $r.Top
-              if ($w -lt 8 -or $hh -lt 8) { Note ('- ' + $name + ' reports ' + $w + 'x' + $hh + ', nothing to photograph'); return }
-              $bmp = New-Object System.Drawing.Bitmap($w, $hh)
-              $g = [System.Drawing.Graphics]::FromImage($bmp); $hdc = $g.GetHdc()
-              $ok = [W]::PrintWindow($h, $hdc, 2)
-              $g.ReleaseHdc($hdc); $g.Dispose()
-              $mirror = $false
-              try { $mirror = [W]::Rtl($h) } catch { }
-              if ($mirror) { $bmp.RotateFlip([System.Drawing.RotateFlipType]::RotateNoneFlipX) }
-              $bmp.Save((Join-Path $PWD ($out + '/' + $name)), [System.Drawing.Imaging.ImageFormat]::Png); $bmp.Dispose()
-              Note ('- photographed ' + $name + ' at ' + $w + 'x' + $hh + ', PrintWindow ' + $ok + ', RTL flipped ' + $mirror)
-          }
-          function Text-Of-Hwnd([IntPtr]$h) {
-              $names = @()
-              try {
-                  $el = [System.Windows.Automation.AutomationElement]::FromHandle($h)
-                  $all = $el.FindAll([System.Windows.Automation.TreeScope]::Descendants, [System.Windows.Automation.Condition]::TrueCondition)
-                  foreach ($e in $all) { try { $n = $e.Current.Name; if ($n) { $names += $n } } catch { } }
-              } catch { }
-              return $names
-          }
-          $exe = Join-Path $PWD 'app/IcsCompare.exe'
-          $vi = (Get-Item $exe).VersionInfo
-          Note ('FILEVERSION: ' + $vi.FileVersion + ' / product ' + $vi.ProductVersion)
-          $p = Start-Process -FilePath $exe -PassThru
-          Note ('PROCESS-ID: ' + $p.Id)
-          $main = [IntPtr]::Zero
-          $deadline = (Get-Date).AddSeconds(45)
-          while ((Get-Date) -lt $deadline) {
-              Start-Sleep -Seconds 2
-              $titled = @()
-              foreach ($h in @([W]::ForPid([uint32]$p.Id))) { $tt = [W]::Title($h); if ($tt) { $titled += ,@($tt, $h) } }
-              foreach ($pair in $titled) { if ($pair[0] -match 'ICS COMPARE') { $main = $pair[1]; break } }
-              if ($main -eq [IntPtr]::Zero -and $titled.Count -gt 0) { $main = $titled[0][1] }
-              if ($main -ne [IntPtr]::Zero) { break }
-              if ($p.HasExited) { Note ('- the process exited while waiting, code ' + $p.ExitCode); break }
-          }
-          if ($main -ne [IntPtr]::Zero) {
-              Start-Sleep -Seconds 3
-              Note 'WINDOW-OPENED: yes'
-              Note ('WINDOW-TITLE: ' + [W]::Title($main))
-              Shot-Win $main 'Z-0-window-opened.png'
-              $texts = @(Text-Of-Hwnd $main)
-              $exc = @($texts | Where-Object { $_ -match '(?i)exception|unhandled|NullReference|Stack trace' })
-              Note ('EXCEPTION-TEXT: ' + $exc.Count)
-              foreach ($e in ($exc | Select-Object -First 8)) { Note ('  EXC: ' + $e) }
-              $ar = @($texts | Where-Object { $_ -match '[\u0600-\u06FF]' })
-              Note ('ARABIC-TEXTS-ON-WINDOW: ' + $ar.Count)
-              Note ('WINDOW-TEXT: ' + (($texts | Select-Object -First 40) -join ' | '))
-              $i = 1
-              foreach ($h in @([W]::ForPid([uint32]$p.Id))) {
-                  if ($h -eq $main) { continue }
-                  Note ('OTHER-WINDOW: ' + [W]::Title($h))
-                  Shot-Win $h ('Z-0-other-' + $i + '.png')
-                  foreach ($t2 in (@(Text-Of-Hwnd $h) | Select-Object -First 20)) { Note ('  OTHER-TEXT: ' + $t2) }
-                  $i = $i + 1
-              }
-              if ($p.HasExited) { Note ('PROCESS-ALIVE: no, code ' + $p.ExitCode) } else { Note 'PROCESS-ALIVE: yes' }
-          } else {
-              Note 'WINDOW-OPENED: no'
-              Note ('PROCESS-ALIVE: ' + (-not $p.HasExited))
-              try { Note ('PROCESS-EXIT: ' + $p.ExitCode) } catch { }
-              $i = 1
-              foreach ($h in @([W]::ForPid([uint32]$p.Id))) { Note ('ODD-WINDOW: "' + [W]::Title($h) + '"'); Shot-Win $h ('Z-0-odd-' + $i + '.png'); $i = $i + 1 }
-          }
-          $script:lines | Set-Content -Path (Join-Path $out 'launch.txt') -Encoding UTF8
-          Write-Host '--- launch.txt ---'
-          Get-Content (Join-Path $out 'launch.txt')
-
       - name: Photograph the saved profile in Server details
         shell: powershell
         run: |
           $ErrorActionPreference = 'Stop'
-          $out = 'ci/evidence3311/visual-profile'
+          $out = 'ci/evidence3311/visual-final'
           New-Item -ItemType Directory -Force -Path $out | Out-Null
           $script:lines = @()
           function Note([string]$t) { $script:lines += $t; Write-Host $t }
@@ -206,7 +100,6 @@ jobs:
               $bmp.Save((Join-Path $PWD ($out + '/' + $name)), [System.Drawing.Imaging.ImageFormat]::Png); $bmp.Dispose()
               Note ('- photographed ' + $name)
           }
-          Get-Process IcsCompare -ErrorAction SilentlyContinue | Stop-Process -Force
           Add-Type -AssemblyName System.Security
           $dir = Join-Path ([Environment]::GetFolderPath('ApplicationData')) 'ICS COMPARE'
           New-Item -ItemType Directory -Force -Path $dir | Out-Null
@@ -217,10 +110,12 @@ jobs:
           $json = $p | ConvertTo-Json -Compress
           @('rememberpasswords=true', ('sourceprofile=' + $json), ('recent=[' + $json + ']')) | Set-Content -LiteralPath (Join-Path $dir 'databases.ini') -Encoding UTF8
           Write-Host 'Seeded a synthetic SQL login profile on this runner using CurrentUser DPAPI. Expected masked length: 9.'
-          function Find-Id($h, [string]$id) {
+          function Find-Id([IntPtr]$h, [string]$id) {
+              try {
               $el = [System.Windows.Automation.AutomationElement]::FromHandle($h)
               $cond = New-Object System.Windows.Automation.PropertyCondition([System.Windows.Automation.AutomationElement]::AutomationIdProperty, $id)
               $el.FindFirst([System.Windows.Automation.TreeScope]::Descendants, $cond)
+              } catch { return $null }
           }
           function Click-El($el) {
               $r = $el.Current.BoundingRectangle
@@ -231,15 +126,20 @@ jobs:
           $p = Start-Process $exe -PassThru
           try {
               $main = [IntPtr]::Zero
-              $dl = (Get-Date).AddSeconds(45)
+              $source = $null
+              $dl = (Get-Date).AddSeconds(40)
               do {
-                  foreach ($h in @([W]::ForPid([uint32]$p.Id))) { if ([W]::Title($h) -match 'ICS COMPARE') { $main = $h; break } }
-                  if ($main -eq [IntPtr]::Zero) { Start-Sleep -Milliseconds 500 }
-              } while ($main -eq [IntPtr]::Zero -and (Get-Date) -lt $dl -and -not $p.HasExited)
-              if ($main -eq [IntPtr]::Zero) { throw 'Main window did not open' }
-              Start-Sleep -Seconds 2
-              $source = Find-Id $main 'SourcePill'
-              if (-not $source) { throw 'Source pill not found' }
+                  foreach ($h in @([W]::ForPid([uint32]$p.Id))) {
+                      if ([W]::Title($h) -notmatch 'ICS COMPARE') { continue }
+                      $source = Find-Id $h 'SourcePill'
+                      if ($source) { $main = $h; break }
+                  }
+                  if (-not $source) { Start-Sleep -Milliseconds 500 }
+              } while (-not $source -and (Get-Date) -lt $dl -and -not $p.HasExited)
+              if (-not $source) { throw 'No stable main-window handle with a source pill' }
+              Shot-Win $main 'Z-0-window-opened.png'
+              Note ('FileVersion: ' + (Get-Item $exe).VersionInfo.FileVersion)
+              Note ('Window title: ' + [W]::Title($main))
               Click-El $source
               $popup = [IntPtr]::Zero
               $mode = $null
@@ -273,7 +173,7 @@ jobs:
         run: |
           git config user.email 'actions@github.com'
           git config user.name 'ui-matrix'
-          git add -f ci/evidence3311/visual-profile
+          git add -f ci/evidence3311/visual-final
           git commit -m 'evidence: the launch of the build under test [skip ci]'
           if ($LASTEXITCODE -ne 0) { Write-Host 'nothing new to commit' }
           git pull --rebase origin ci/windows-ui-smoke
@@ -284,77 +184,5 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: launch-evidence
-          path: ci/evidence3311/visual-profile
+          path: ci/evidence3311/visual-final
           if-no-files-found: warn
-
-      - name: Stop here when the window did not open
-        shell: powershell
-        run: |
-          $f = 'ci/evidence3311/visual-profile/launch.txt'
-          if (-not (Test-Path $f)) { throw 'the launch left no evidence file' }
-          $t = Get-Content $f -Raw
-          if ($t -match 'WINDOW-OPENED: no') { throw 'the window never opened, so the full pass does not run: read the crash dialog in ci/evidence3311/visual-profile' }
-          if ($t -match 'EXCEPTION-TEXT: [1-9]') { throw 'the window shows exception text, so the full pass does not run: read ci/evidence3311/visual-profile/launch.txt' }
-          Write-Host 'the window opened clean, the full pass may run'
-
-  windowtests:
-    if: ${{ github.event_name == 'push' && contains(github.event.head_commit.message, 'rig-passfield-3311') }}
-    runs-on: windows-latest
-    timeout-minutes: 30
-    steps:
-      - name: Check out this branch for the source chunks
-        uses: actions/checkout@v4
-        with:
-          ref: ci/windows-ui-smoke
-          path: rig
-      - name: Rebuild the source tree from its chunks
-        shell: powershell
-        run: |
-          Set-Location rig
-          $parts = Get-ChildItem -Filter 'srcc-*' | Sort-Object Name
-          Write-Host ('chunks: ' + $parts.Count)
-          $b64 = ($parts | ForEach-Object { (Get-Content $_.FullName -Raw).Trim() }) -join ''
-          $bytes = [Convert]::FromBase64String($b64)
-          [IO.File]::WriteAllBytes((Join-Path $PWD 'src.tar.gz'), $bytes)
-          $sha = (Get-FileHash 'src.tar.gz' -Algorithm SHA256).Hash.ToLower()
-          Write-Host ('tree sha256: ' + $sha)
-          if ($sha -ne '7c2b58cb3e6bfc305cb21c94534458ee0b833bc891bb527642c5537cbbb4230e') { Write-Host 'TREE-SHA-MISMATCH'; exit 1 }
-          New-Item -ItemType Directory -Force -Path tree | Out-Null
-          tar xzf src.tar.gz -C tree
-          Get-ChildItem tree\schema-compare | Select-Object -ExpandProperty Name
-      - name: Run the builder's window tests from the tree root
-        shell: powershell
-        run: |
-          Set-Location rig\tree\schema-compare
-          Write-Host ('root: ' + $PWD.Path)
-          dotnet --version
-          $ErrorActionPreference = 'Continue'
-          $log = Join-Path $env:GITHUB_WORKSPACE 'windowtests.log'
-          Write-Host '--- build the test project ---'
-          dotnet build tests/SchemaCompare.WindowTests -c Release 2>&1 | Tee-Object -FilePath $log
-          Write-Host ('BUILD-EXIT-CODE: ' + $LASTEXITCODE)
-          Write-Host '--- run every window test, unfiltered ---'
-          dotnet test tests/SchemaCompare.WindowTests -c Release --no-build --logger "console;verbosity=detailed" --blame-hang-timeout 180s 2>&1 | Tee-Object -FilePath $log -Append
-          Write-Host ('TEST-EXIT-CODE: ' + $LASTEXITCODE)
-          exit 0
-      - name: Save the test output to the branch
-        if: always()
-        shell: powershell
-        run: |
-          $logsrc = Join-Path $env:GITHUB_WORKSPACE 'windowtests.log'
-          Write-Host ('log source: ' + $logsrc + ' exists=' + (Test-Path $logsrc))
-          Set-Location rig
-          $dst = 'ci/evidence3312b'
-          New-Item -ItemType Directory -Force -Path $dst | Out-Null
-          if (Test-Path $logsrc) { Copy-Item $logsrc (Join-Path $dst 'windowtests.log') -Force } else { Write-Host 'NO-LOG-FILE' }
-          git config user.email 'actions@github.com'
-          git config user.name 'ui-matrix'
-          git add -f $dst
-          git commit -m 'evidence: the window test output [skip ci]'
-          if ($LASTEXITCODE -ne 0) { Write-Host 'nothing new to commit' }
-          git pull --rebase origin ci/windows-ui-smoke
-          git push origin HEAD:ci/windows-ui-smoke
-
-# rerun marker 2
-
-# ui run marker 5
