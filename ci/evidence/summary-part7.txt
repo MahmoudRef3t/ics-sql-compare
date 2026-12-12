@@ -10,8 +10,8 @@ FAIL | K: the Wide row with fifty-three changed columns is in the list | no list
 PASS | J: the app starts for the picker check | title: ICS COMPARE 3.0.31
 FAIL | J: the source picker lists databases on all five attempts | item counts: 0, -2, 0, -2, 0
 FAIL | J: the target picker lists databases on all five attempts | item counts: 0, -2, 0, -2, 0
-PASS | L: the app starts for the startup picker check | main window at 711ms
-PASS | L: the source popover opens while the first read is still running | at 1175ms
+PASS | L: the app starts for the startup picker check | main window at 738ms
+PASS | L: the source popover opens while the first read is still running | at 1185ms
 FAIL | L: the picker fills even when it is opened during the first read | items 0
 FAIL | L: the type dropdown is beside the search box | no combo box was found on the main window
 PASS | C source: pill is present | 
@@ -26,4 +26,4 @@ PASS | C target: database picker is present |
 PASS | C target: database list opens | 
 FAIL | C target: the row CompareB can be clicked | 
 PASS | C target: Done is present | 
-PASS | C: the frame burst produced at least 100 frames | frames: 209
+PASS | C: the frame burst produced at least 100 frames | frames: 211

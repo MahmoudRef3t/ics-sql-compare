@@ -31,5 +31,5 @@ PASS | A: Save script is enabled once there are statements | IsEnabled=True
 PASS | A: Compare fills the object list | rows: 5
 PASS | A: no exception text on the window after Compare | found: 
 PASS | A: the object list fills after Compare | rows: 5
-PASS | A: the compared count matches the number of rows | status says 5, list has 5 rows ("Compared 5 objects · 4.0 s")
+PASS | A: the compared count matches the number of rows | status says 5, list has 5 rows ("Compared 5 objects · 3.2 s")
 PASS | A: the list carries the expected differences | looking for NewTable and OldTable in: dbo.Customers, Update (Table) dbo.Orders, Update (Table) dbo.Wide, Update (Table) dbo.OldTable, Add (Table) dbo.NewTable, Remove (Table)

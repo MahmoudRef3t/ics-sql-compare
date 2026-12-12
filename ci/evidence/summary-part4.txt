@@ -15,12 +15,12 @@ PASS | the gap from TargetPill to Compare is 14px | measured 14px
 PASS | the gap from Compare to ToggleTheme is 14px | measured 14px
 PASS | the gap from ToggleTheme to MoreMenu is 8px | measured 8px
 PASS | B: the object list fills after Compare | rows: 5
-PASS | B: the compared count matches the number of rows | status says 5, list has 5 rows ("Compared 5 objects · 5.4 s")
+PASS | B: the compared count matches the number of rows | status says 5, list has 5 rows ("Compared 5 objects · 2.9 s")
 PASS | B: the list carries the expected differences | looking for NewTable and OldTable in: dbo.Customers, Update (Table) dbo.Orders, Update (Table) dbo.Wide, Update (Table) dbo.OldTable, Add (Table) dbo.NewTable, Remove (Table)
 PASS | B: the list carries the changed table | looking for Customers
 PASS | B: both definition panes have an accessible name and id | id="SourceDefinition" name="Source definition" ; id="TargetDefinition" name="Target definition"
 PASS | B: Definitions shows DDL for the selected object | longest definition text: 266 chars, starts: CREATE TABLE [dbo].[Customers] ( [Id] int NOT NULL, [Name] nvarchar(80) NOT NULL, [City] nvarchar(60) NULL, 
-PASS | B: Script tab produces a script | script text: 7383 chars, starts: -- ============================================================ -- ICS COMPARE 3.0.31 - sync script -- Source : runnervm97w80\LOCALDB#54BE2BA4 / CompareA --
+PASS | B: Script tab produces a script | script text: 7383 chars, starts: -- ============================================================ -- ICS COMPARE 3.0.31 - sync script -- Source : runnervm97w80\LOCALDB#8BE2079D / CompareA --
 PASS | B: search box is present | 
 PASS | B: search by name filters the list | rows now: 1 of 5 -> dbo.Customers, Update (Table)
 PASS | B: a search with no match empties the list | rows: 0

@@ -1,8 +1,8 @@
 -- ============================================================
 -- ICS COMPARE 3.0.31 - sync script
--- Source  : runnervm97w80\LOCALDB#54BE2BA4 / CompareA
--- Target  : runnervm97w80\LOCALDB#54BE2BA4 / CompareB
--- Created : 2026-12-12 01:34:51 UTC
+-- Source  : runnervm97w80\LOCALDB#8BE2079D / CompareA
+-- Target  : runnervm97w80\LOCALDB#8BE2079D / CompareB
+-- Created : 2026-12-12 02:13:46 UTC
 -- Statements: 65 (5 destructive, 0 manual)
 -- Review every line before running. DROP statements destroy data.
 -- ============================================================
@@ -12,22 +12,22 @@ GO
 BEGIN TRANSACTION;
 GO
 
--- [1] drop constraint PK__Customer__3214EC07A3D3EBDC on dbo.Customers   (DESTRUCTIVE)
-ALTER TABLE [dbo].[Customers] DROP CONSTRAINT [PK__Customer__3214EC07A3D3EBDC];
+-- [1] drop constraint PK__Customer__3214EC07808BE088 on dbo.Customers   (DESTRUCTIVE)
+ALTER TABLE [dbo].[Customers] DROP CONSTRAINT [PK__Customer__3214EC07808BE088];
 GO
 
--- [2] drop constraint PK__Orders__3214EC072853C724 on dbo.Orders   (DESTRUCTIVE)
-ALTER TABLE [dbo].[Orders] DROP CONSTRAINT [PK__Orders__3214EC072853C724];
+-- [2] drop constraint PK__Orders__3214EC07DB365891 on dbo.Orders   (DESTRUCTIVE)
+ALTER TABLE [dbo].[Orders] DROP CONSTRAINT [PK__Orders__3214EC07DB365891];
 GO
 
--- [3] drop constraint PK__Wide__3214EC07188CAEA8 on dbo.Wide   (DESTRUCTIVE)
-ALTER TABLE [dbo].[Wide] DROP CONSTRAINT [PK__Wide__3214EC07188CAEA8];
+-- [3] drop constraint PK__Wide__3214EC0714734863 on dbo.Wide   (DESTRUCTIVE)
+ALTER TABLE [dbo].[Wide] DROP CONSTRAINT [PK__Wide__3214EC0714734863];
 GO
 
 -- [4] create table dbo.OldTable
 CREATE TABLE [dbo].[OldTable] (
     [Id] int NOT NULL,
-    CONSTRAINT [PK__OldTable__3214EC07BAFDFE3B] PRIMARY KEY CLUSTERED ([Id] ASC)
+    CONSTRAINT [PK__OldTable__3214EC0775B0714D] PRIMARY KEY CLUSTERED ([Id] ASC)
 );
 GO
 
@@ -263,16 +263,16 @@ GO
 ALTER TABLE [dbo].[Wide] ALTER COLUMN [c53] int NULL;
 GO
 
--- [63] add primary key PK__Customer__3214EC0744870231 on dbo.Customers
-ALTER TABLE [dbo].[Customers] ADD CONSTRAINT [PK__Customer__3214EC0744870231] PRIMARY KEY CLUSTERED ([Id] ASC);
+-- [63] add primary key PK__Customer__3214EC07680C2D39 on dbo.Customers
+ALTER TABLE [dbo].[Customers] ADD CONSTRAINT [PK__Customer__3214EC07680C2D39] PRIMARY KEY CLUSTERED ([Id] ASC);
 GO
 
--- [64] add primary key PK__Orders__3214EC071D0DA360 on dbo.Orders
-ALTER TABLE [dbo].[Orders] ADD CONSTRAINT [PK__Orders__3214EC071D0DA360] PRIMARY KEY CLUSTERED ([Id] ASC);
+-- [64] add primary key PK__Orders__3214EC0748DDC4D5 on dbo.Orders
+ALTER TABLE [dbo].[Orders] ADD CONSTRAINT [PK__Orders__3214EC0748DDC4D5] PRIMARY KEY CLUSTERED ([Id] ASC);
 GO
 
--- [65] add primary key PK__Wide__3214EC075D1AA399 on dbo.Wide
-ALTER TABLE [dbo].[Wide] ADD CONSTRAINT [PK__Wide__3214EC075D1AA399] PRIMARY KEY CLUSTERED ([Id] ASC);
+-- [65] add primary key PK__Wide__3214EC074A80ECBA on dbo.Wide
+ALTER TABLE [dbo].[Wide] ADD CONSTRAINT [PK__Wide__3214EC074A80ECBA] PRIMARY KEY CLUSTERED ([Id] ASC);
 GO
 COMMIT TRANSACTION;
 GO

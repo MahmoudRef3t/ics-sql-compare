@@ -22,14 +22,14 @@ FAIL | R: nothing English is left on the window in Arabic mode | Latin-only stri
 FAIL | R: nothing Arabic is left on the window in English mode | Arabic strings left: ???? | ?? ??????? 8
 FAIL | N: the pair build lists databases | items -1
 FAIL | N: the single file lists databases | items -1
-PASS | M: the single file starts after its extraction folder was deleted | after deleting %TEMP%\.net: splash shown at 240 ms from process start (435 ms from the process being created) | main window shown at 556 ms from process start (747 ms from the process being created)
-PASS | F: cold 1 reaches a painted, responsive main window | main painted 840ms, responsive 858ms
-PASS | F: cold 2 reaches a painted, responsive main window | main painted 908ms, responsive 949ms
-PASS | F: cold 3 reaches a painted, responsive main window | main painted 832ms, responsive 845ms
-PASS | F: cold 4 reaches a painted, responsive main window | main painted 777ms, responsive 788ms
-PASS | F: cold 5 reaches a painted, responsive main window | main painted 816ms, responsive 829ms
-PASS | F: warm 1 reaches a painted, responsive main window | main painted 803ms, responsive 816ms
-PASS | F: warm 2 reaches a painted, responsive main window | main painted 801ms, responsive 813ms
-PASS | F: warm 3 reaches a painted, responsive main window | main painted 785ms, responsive 799ms
-PASS | F: warm 4 reaches a painted, responsive main window | main painted 804ms, responsive 818ms
-PASS | F: warm 5 reaches a painted, responsive main window | main painted 788ms, responsive 801ms
+PASS | M: the single file starts after its extraction folder was deleted | after deleting %TEMP%\.net: splash shown at 219 ms from process start (400 ms from the process being created) | main window shown at 502 ms from process start (679 ms from the process being created)
+PASS | F: cold 1 reaches a painted, responsive main window | main painted 787ms, responsive 871ms
+PASS | F: cold 2 reaches a painted, responsive main window | main painted 877ms, responsive 950ms
+PASS | F: cold 3 reaches a painted, responsive main window | main painted 876ms, responsive 888ms
+PASS | F: cold 4 reaches a painted, responsive main window | main painted 729ms, responsive 833ms
+PASS | F: cold 5 reaches a painted, responsive main window | main painted 760ms, responsive 836ms
+PASS | F: warm 1 reaches a painted, responsive main window | main painted 795ms, responsive 848ms
+PASS | F: warm 2 reaches a painted, responsive main window | main painted 791ms, responsive 804ms
+PASS | F: warm 3 reaches a painted, responsive main window | main painted 796ms, responsive 808ms
+PASS | F: warm 4 reaches a painted, responsive main window | main painted 819ms, responsive 901ms
+PASS | F: warm 5 reaches a painted, responsive main window | main painted 847ms, responsive 863ms

@@ -15,9 +15,9 @@ FAIL | D: the pane headers match the pills at launch with the restored pair | so
 FAIL | D: the pane headers match the pills after changing the source through the picker | source pane says "" for pill "CompareA"; target pane says "" for pill "CompareA"
 FAIL | D: the pane headers match the pills after changing the target through the picker | source pane says "" for pill "CompareB"; target pane says "" for pill "CompareA"
 FAIL | D: the pane headers match the pills after Compare | source pane says "" for pill "CompareB"; target pane says "" for pill "CompareA"
-PASS | D: the pane headers match the pills after opening the Definitions tab | source pane says "runnervm97w80\LOCALDB#54BE2BA4 / CompareB" for pill "CompareB"; target pane says "runnervm97w80\LOCALDB#54BE2BA4 / CompareA" for pill "CompareA"
+PASS | D: the pane headers match the pills after opening the Definitions tab | source pane says "runnervm97w80\LOCALDB#8BE2079D / CompareB" for pill "CompareB"; target pane says "runnervm97w80\LOCALDB#8BE2079D / CompareA" for pill "CompareA"
 PASS | E: the app starts | title: ICS COMPARE 3.0.31
-PASS | E: the launch status line says a previous comparison is shown and nothing was read | status: "Showing the comparison from 01:36. Nothing was read from either database. Press Compare to refresh it."
+PASS | E: the launch status line says a previous comparison is shown and nothing was read | status: "Showing the comparison from 02:15. Nothing was read from either database. Press Compare to refresh it."
 PASS | E source: pill is present | 
 PASS | E source: popover opens | 
 PASS | E source: popover has a close button | id="CloseSourcePopover" name="Close"

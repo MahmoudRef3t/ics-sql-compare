@@ -1,7 +1,7 @@
 PASS | A: the list carries the changed table | looking for Customers
 PASS | A: both definition panes have an accessible name and id | id="SourceDefinition" name="Source definition" ; id="TargetDefinition" name="Target definition"
 PASS | A: Definitions shows DDL for the selected object | longest definition text: 266 chars, starts: CREATE TABLE [dbo].[Customers] ( [Id] int NOT NULL, [Name] nvarchar(80) NOT NULL, [City] nvarchar(60) NULL, 
-PASS | A: Script tab produces a script | script text: 7383 chars, starts: -- ============================================================ -- ICS COMPARE 3.0.31 - sync script -- Source : runnervm97w80\LOCALDB#54BE2BA4 / CompareA --
+PASS | A: Script tab produces a script | script text: 7383 chars, starts: -- ============================================================ -- ICS COMPARE 3.0.31 - sync script -- Source : runnervm97w80\LOCALDB#8BE2079D / CompareA --
 PASS | A: search box is present | 
 PASS | A: search by name filters the list | rows now: 1 of 5 -> dbo.Customers, Update (Table)
 PASS | A: a search with no match empties the list | rows: 0

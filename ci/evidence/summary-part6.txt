@@ -3,26 +3,26 @@ PASS | E target: database list shows CompareB | names: CompareA, CompareB, maste
 PASS | E target: a database row can be clicked | 
 PASS | E target: the clicked row is selected | selected: CompareB
 PASS | E target: the pill shows the chosen database | window texts: ICS | ICS COMPARE 3.0.31 | ?????? ????? ???????? | ?????? ??????? | CompareA | (localdb)\MSSQLLocalDB · Windows login | ? | ? | CompareB | (localdb)\MSSQLLocalDB · Windows login | ? | ?
-PASS | E: Compare replaces the stale line with a real result | status: "Compared 5 objects · 3.0 s"
+PASS | E: Compare replaces the stale line with a real result | status: "Compared 5 objects · 2.6 s"
 PASS | E: the stale-comparison line is gone after Compare | 
-PASS | E: both pane headers name a database after Compare | runnervm97w80\LOCALDB#54BE2BA4 / CompareA | runnervm97w80\LOCALDB#54BE2BA4 / CompareB
+PASS | E: both pane headers name a database after Compare | runnervm97w80\LOCALDB#8BE2079D / CompareA | runnervm97w80\LOCALDB#8BE2079D / CompareB
 PASS | G: the renamed build starts | title: ICS COMPARE 3.0.31
 PASS | G: the migrated settings carry the pair into the new build | ICS | ICS COMPARE 3.0.31 | ?????? ????? ???????? | ?????? ??????? | CompareA | (localdb)MSSQLLocalDB · Windows login | ? | ?
 PASS | G: the new settings folder exists | C:\Users\runneradmin\AppData\Roaming\ICS COMPARE
 PASS | G: settings.ini was migrated | 
 PASS | G: projects.json was migrated | 
-PASS | G: the migrated projects file is present and non-empty | sha 3718BE887FEB, seeded DF8DE77E9E3F
+PASS | G: the migrated projects file is present and non-empty | sha 72720C6ADEAF, seeded DF8DE77E9E3F
 PASS | G: the old settings folder is gone | still there: False
 PASS | G: the second launch starts | title: ICS COMPARE 3.0.31
 PASS | G: the old folder is still gone after a second launch | 
-PASS | G: the second launch did not touch the projects file it found | after the first launch 3718BE887FEB, after the second 3718BE887FEB
+PASS | G: the second launch did not touch the projects file it found | after the first launch 72720C6ADEAF, after the second 72720C6ADEAF
 PASS | G: the second launch kept the same pair | before CompareA|CompareB, after CompareA|CompareB
 PASS | H: the app starts for the About check | title: ICS COMPARE 3.0.31
 PASS | H: the menu button is present | 
 PASS | H: the menu opens | 
 PASS | H: the About entry is in the menu | 
 PASS | H: the About window opens | 
-PASS | H: About is the app own window, not a message box | class "HwndWrapper[IcsCompare;;09360a7f-1a74-45b9-9ddf-4a39d4d38b87]"
+PASS | H: About is the app own window, not a message box | class "HwndWrapper[IcsCompare;;c85d7d54-913b-453e-ac08-c4fcc37a336b]"
 PASS | H: the About window belongs to the app process | 
 PASS | H: the About window names the product | ICS | ICS COMPARE | Version 3.0.31 | Compares the schemas of two SQL Server databases and writes the script that makes the target match the source.
 
