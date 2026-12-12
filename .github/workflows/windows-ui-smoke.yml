@@ -164,7 +164,7 @@ jobs:
         shell: powershell
         run: |
           $ErrorActionPreference = 'Stop'
-          $out = 'ci/evidence338bb/launch'
+          $out = 'ci/evidence338b/launch'
           New-Item -ItemType Directory -Force -Path $out | Out-Null
           $script:lines = @()
           function Note([string]$t) { $script:lines += $t; Write-Host $t }
