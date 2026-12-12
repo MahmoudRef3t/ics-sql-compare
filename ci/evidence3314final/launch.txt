@@ -1,0 +1,68 @@
+﻿SQL facts before app launch: Rig3314Source
+objects|FN|50
+objects|P |51
+objects|TR|10
+objects|U |2003
+objects|V |50
+rows|T0000|300000
+rows|T0001|50000
+rows|T0002|25000
+column|ProbeColumns.Name|160
+index|IX_ProbeIndexes|1|Code
+index|IX_ProbeIndexes|2|State
+procedure|CREATE PROCEDURE dbo.ProbeProcedure AS SELECT 11 AS Marker; -- 0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 012345
+presence|SourceOnlyObject|1
+presence|TargetOnlyObject|0
+SQL facts before app launch: Rig3314Peer
+objects|FN|50
+objects|P |51
+objects|TR|10
+objects|U |2003
+objects|V |50
+rows|T0000|300000
+rows|T0001|50000
+rows|T0002|25000
+column|ProbeColumns.Name|80
+index|IX_ProbeIndexes|1|Code
+procedure|CREATE PROCEDURE dbo.ProbeProcedure AS SELECT 22 AS Marker; -- 0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 012345
+presence|SourceOnlyObject|0
+presence|TargetOnlyObject|1
+SQL facts before app launch: Rig3314Scratch
+objects|FN|50
+objects|P |51
+objects|TR|10
+objects|U |2003
+objects|V |50
+rows|T0000|300000
+rows|T0001|50000
+rows|T0002|25000
+column|ProbeColumns.Name|80
+index|IX_ProbeIndexes|1|Code
+procedure|CREATE PROCEDURE dbo.ProbeProcedure AS SELECT 22 AS Marker; -- 0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 012345
+presence|SourceOnlyObject|0
+presence|TargetOnlyObject|1
+- photographed 01-native.png
+FileVersion: 3.3.14.0
+Window title: ICS COMPARE - Databases
+Window version text: ICS COMPARE 3.3.14
+Exception-text matches: 0
+- photographed compared-1024x700.png
+Count and footer text: 4 of 2,164 | Read at 22:24:05. | 4 of 4 objects selected | 2160 identical objects are hidden. Nothing has been run.
+- photographed compared-maximized.png
+Maximized bounds: 1040x736
+- photographed procedure-selected.png
+Code horizontal bar 1: value=99730, maximum=99730
+Code horizontal bar 2: value=99730, maximum=99730
+Code horizontal bars moved to maximum: 2
+- photographed procedure-scroll-end.png
+- photographed apply-confirmation.png
+Confirmation header (no Apply): 5 statement(s) on  runnervm97w80\LOCALDB#2F3573E0 / Rig3314Scratch
+Before drag: window 1024x700; splitter x=405, w=9, h=505; pixels left/right=405/610
+Drag right: window 1024x700; splitter x=1015, w=9, h=505; pixels left/right=1015/0
+- photographed splitter-right.png
+Right-drag collapse or offscreen handle; starting a fresh app to exercise left independently.
+Fresh start before left: window 1024x700; splitter x=405, w=9, h=505; pixels left/right=405/610
+Drag left: window 1024x700; splitter x=325, w=9, h=505; pixels left/right=325/690
+- photographed splitter-left.png
+Drag middle: window 1024x700; splitter x=507, w=9, h=505; pixels left/right=507/508
+- photographed splitter-middle.png
