@@ -1,0 +1,118 @@
+﻿SQL facts before app launch: Rig3314Source
+objects|FN|50
+objects|P |51
+objects|TR|10
+objects|U |2003
+objects|V |50
+rows|T0000|300000
+rows|T0001|50000
+rows|T0002|25000
+column|ProbeColumns.Name|160
+index|IX_ProbeIndexes|1|Code
+index|IX_ProbeIndexes|2|State
+procedure|CREATE PROCEDURE dbo.ProbeProcedure AS SELECT 11 AS Marker;
+presence|SourceOnlyObject|1
+presence|TargetOnlyObject|0
+SQL facts before app launch: Rig3314Peer
+objects|FN|50
+objects|P |51
+objects|TR|10
+objects|U |2003
+objects|V |50
+rows|T0000|300000
+rows|T0001|50000
+rows|T0002|25000
+column|ProbeColumns.Name|80
+index|IX_ProbeIndexes|1|Code
+procedure|CREATE PROCEDURE dbo.ProbeProcedure AS SELECT 22 AS Marker;
+presence|SourceOnlyObject|0
+presence|TargetOnlyObject|1
+SQL facts before app launch: Rig3314Scratch
+objects|FN|50
+objects|P |51
+objects|TR|10
+objects|U |2003
+objects|V |50
+rows|T0000|300000
+rows|T0001|50000
+rows|T0002|25000
+column|ProbeColumns.Name|80
+index|IX_ProbeIndexes|1|Code
+procedure|CREATE PROCEDURE dbo.ProbeProcedure AS SELECT 22 AS Marker;
+presence|SourceOnlyObject|0
+presence|TargetOnlyObject|1
+- photographed 01-native.png
+FileVersion: 3.3.14.0
+Window title: ICS COMPARE - Databases
+Window version text: ICS COMPARE 3.3.14
+Exception-text matches: 0
+Desktop bounds: {Width=1024, Height=768}
+Native bounds: 1040x736
+- photographed 02-maximized.png
+Maximized bounds: 1040x736
+- photographed 03-requested-1024x700.png
+1024x700 requested, observed bounds: 1024x700
+Round 1 progress at 0.345 s: COMPARING | Starting…
+- photographed busy-compare-1.png
+Round 1 progress at 1.118 s: COMPARING | Reading target: tables and columns…
+Round 1 progress at 1.808 s: COMPARING | Reading source: indexes…
+Round 1 progress at 2.482 s: COMPARING | Reading target: keys and constraints…
+Round 1 progress at 2.904 s: COMPARING | Reading source: sequences…
+Round 1 progress at 3.683 s: COMPARING | Reading target: bodies of the objects that differ…
+Round 1 progress at 4.024 s: 
+Compare 1: observed completion=False; elapsed=70.21s; initial working set=208605184; peak sampled working set=307535872; final working set=307605504; private=210251776 bytes; message probes answered=188; missed=0; 
+- photographed compare-incomplete.png
+SQL facts after app operations, Rig3314Source
+objects|FN|50
+objects|P |51
+objects|TR|10
+objects|U |2003
+objects|V |50
+rows|T0000|300000
+rows|T0001|50000
+rows|T0002|25000
+column|ProbeColumns.Name|160
+index|IX_ProbeIndexes|1|Code
+index|IX_ProbeIndexes|2|State
+procedure|CREATE PROCEDURE dbo.ProbeProcedure AS SELECT 11 AS Marker;
+presence|SourceOnlyObject|1
+presence|TargetOnlyObject|0
+SQL facts after app operations, Rig3314Peer
+objects|FN|50
+objects|P |51
+objects|TR|10
+objects|U |2003
+objects|V |50
+rows|T0000|300000
+rows|T0001|50000
+rows|T0002|25000
+column|ProbeColumns.Name|80
+index|IX_ProbeIndexes|1|Code
+procedure|CREATE PROCEDURE dbo.ProbeProcedure AS SELECT 22 AS Marker;
+presence|SourceOnlyObject|0
+presence|TargetOnlyObject|1
+SQL facts after app operations, Rig3314Scratch
+objects|FN|50
+objects|P |51
+objects|TR|10
+objects|U |2003
+objects|V |50
+rows|T0000|300000
+rows|T0001|50000
+rows|T0002|25000
+column|ProbeColumns.Name|80
+index|IX_ProbeIndexes|1|Code
+procedure|CREATE PROCEDURE dbo.ProbeProcedure AS SELECT 22 AS Marker;
+presence|SourceOnlyObject|0
+presence|TargetOnlyObject|1
+Matrix stopped: Compare 1 could not be confirmed as a fresh completed run
+- photographed fault-unreachable.png
+Fault unreachable: not confirmed; busy observed=True; injection confirmed=False; message probes 187 answered/0 missed; Compare enabled after=True; 
+- photographed fault-wrong-sql-credentials.png
+Fault wrong-sql-credentials: not confirmed; busy observed=True; injection confirmed=False; message probes 189 answered/0 missed; Compare enabled after=True; 
+SQL authentication uses a nonexistent dummy login on the test instance. This is not proof of a bad password against a known valid SQL login.
+- photographed fault-connection-drop.png
+Fault connection-drop: not confirmed; busy observed=True; injection confirmed=True; message probes 9 answered/0 missed; Compare enabled after=True; 
+- photographed fault-alter-mid-run.png
+Fault alter-mid-run: not confirmed; busy observed=False; injection confirmed=False; message probes 177 answered/0 missed; Compare enabled after=True; 
+Concurrent column after run: 0
