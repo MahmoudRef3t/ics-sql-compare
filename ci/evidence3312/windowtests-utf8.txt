@@ -1,0 +1,136 @@
+﻿  Determining projects to restore...
+  Restored D:\a\ics-sql-compare\ics-sql-compare\rig\tree\schema-compare\tests\SchemaCompare.WindowTests\SchemaCompare.WindowTests.csproj (in 21.21 sec).
+  Restored D:\a\ics-sql-compare\ics-sql-compare\rig\tree\schema-compare\src\SchemaCompare.Database.Core\SchemaCompare.Database.Core.csproj (in 21.21 sec).
+  Restored D:\a\ics-sql-compare\ics-sql-compare\rig\tree\schema-compare\src\SchemaCompare.Data.SqlServer\SchemaCompare.Data.SqlServer.csproj (in 21.21 sec).
+  Restored D:\a\ics-sql-compare\ics-sql-compare\rig\tree\schema-compare\src\SchemaCompare.Desktop.Core\SchemaCompare.Desktop.Core.csproj (in 7 ms).
+  Restored D:\a\ics-sql-compare\ics-sql-compare\rig\tree\schema-compare\src\SchemaCompare.Core\SchemaCompare.Core.csproj (in 7 ms).
+  Restored D:\a\ics-sql-compare\ics-sql-compare\rig\tree\schema-compare\src\SchemaCompare.App\SchemaCompare.App.csproj (in 23.19 sec).
+  SchemaCompare.Core -> D:\a\ics-sql-compare\ics-sql-compare\rig\tree\schema-compare\src\SchemaCompare.Core\bin\Release\netstandard2.0\SchemaCompare.Core.dll
+  SchemaCompare.Desktop.Core -> D:\a\ics-sql-compare\ics-sql-compare\rig\tree\schema-compare\src\SchemaCompare.Desktop.Core\bin\Release\netstandard2.0\SchemaCompare.Desktop.Core.dll
+  SchemaCompare.Data.SqlServer -> D:\a\ics-sql-compare\ics-sql-compare\rig\tree\schema-compare\src\SchemaCompare.Data.SqlServer\bin\Release\netstandard2.0\SchemaCompare.Data.SqlServer.dll
+  SchemaCompare.Database.Core -> D:\a\ics-sql-compare\ics-sql-compare\rig\tree\schema-compare\src\SchemaCompare.Database.Core\bin\Release\netstandard2.0\SchemaCompare.Database.Core.dll
+  SchemaCompare.App -> D:\a\ics-sql-compare\ics-sql-compare\rig\tree\schema-compare\src\SchemaCompare.App\bin\Release\net8.0-windows\IcsCompare.Databases.dll
+  SchemaCompare.WindowTests -> D:\a\ics-sql-compare\ics-sql-compare\rig\tree\schema-compare\tests\SchemaCompare.WindowTests\bin\Release\net8.0-windows\SchemaCompare.WindowTests.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:43.54
+Test run for D:\a\ics-sql-compare\ics-sql-compare\rig\tree\schema-compare\tests\SchemaCompare.WindowTests\bin\Release\net8.0-windows\SchemaCompare.WindowTests.dll (.NETCoreApp,Version=v8.0)
+A total of 1 test files matched the specified pattern.
+D:\a\ics-sql-compare\ics-sql-compare\rig\tree\schema-compare\tests\SchemaCompare.WindowTests\bin\Release\net8.0-windows\SchemaCompare.WindowTests.dll
+[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v2.8.2+699d445a1a (64-bit .NET 8.0.34)
+[xUnit.net 00:00:00.22]   Discovering: SchemaCompare.WindowTests
+[xUnit.net 00:00:00.50]   Discovered:  SchemaCompare.WindowTests
+[xUnit.net 00:00:00.50]   Starting:    SchemaCompare.WindowTests
+  Passed SchemaCompare.WindowTests.WindowOpensTests.TheMainWindowIsBuiltWithoutThrowing [2 s]
+dotnet : [xUnit.net 00:00:32.78]     
+SchemaCompare.WindowTests.WindowOpensTests.TheMainWindowOpensAndItsLoadedHandlersRun [FAIL]
+At D:\a\_temp\45a8c073-3a7b-4ade-af27-1fc66c0afb5e.ps1:11 char:1
++ dotnet test tests/SchemaCompare.WindowTests -c Release --no-build --l ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ([xUnit.net 00:0...dlersRun [FAIL]:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+[xUnit.net 00:00:32.78]       System.TimeoutException : 'TheMainWindowOpensAndItsLoadedHandlersRun' did not finish within 30 seconds. Last step reached: showing the window. Something on the window's thread is blocking: a modal dialog, an open popup holding a mouse capture, or a loop that never lets the dispatcher go. The test is abandoned; the window is left to the process ending.
+[xUnit.net 00:00:32.78]       Stack Trace:
+[xUnit.net 00:00:32.78]         D:\a\ics-sql-compare\ics-sql-compare\rig\tree\schema-compare\tests\SchemaCompare.WindowTests\WpfTestHost.cs(124,0): at SchemaCompare.WindowTests.WpfTestHost.Run(String name, Action action)
+[xUnit.net 00:00:32.78]         D:\a\ics-sql-compare\ics-sql-compare\rig\tree\schema-compare\tests\SchemaCompare.WindowTests\WindowOpensTests.cs(59,0): at SchemaCompare.WindowTests.WindowOpensTests.TheMainWindowOpensAndItsLoadedHandlersRun()
+[xUnit.net 00:00:32.78]            at System.RuntimeMethodHandle.InvokeMethod(Object target, Void** arguments, Signature sig, Boolean isConstructor)
+[xUnit.net 00:00:32.78]            at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+  Failed SchemaCompare.WindowTests.WindowOpensTests.TheMainWindowOpensAndItsLoadedHandlersRun [30 s]
+  Error Message:
+   System.TimeoutException : 'TheMainWindowOpensAndItsLoadedHandlersRun' did not finish within 30 seconds. Last step reached: showing the window. Something on the window's thread is blocking: a modal dialog, an open popup holding a mouse capture, or a loop that never lets the dispatcher go. The test is abandoned; the window is left to the process ending.
+  Stack Trace:
+     at SchemaCompare.WindowTests.WpfTestHost.Run(String name, Action action) in D:\a\ics-sql-compare\ics-sql-compare\rig\tree\schema-compare\tests\SchemaCompare.WindowTests\WpfTestHost.cs:line 124
+   at SchemaCompare.WindowTests.WindowOpensTests.TheMainWindowOpensAndItsLoadedHandlersRun() in D:\a\ics-sql-compare\ics-sql-compare\rig\tree\schema-compare\tests\SchemaCompare.WindowTests\WindowOpensTests.cs:line 59
+   at System.RuntimeMethodHandle.InvokeMethod(Object target, Void** arguments, Signature sig, Boolean isConstructor)
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+[xUnit.net 00:01:02.77]     SchemaCompare.WindowTests.WpfTestHostTests.TheTestHostHasTheProgramsResources [FAIL]
+[xUnit.net 00:01:02.77]       System.TimeoutException : 'TheTestHostHasTheProgramsResources' did not finish within 30 seconds. Last step reached: none. Something on the window's thread is blocking: a modal dialog, an open popup holding a mouse capture, or a loop that never lets the dispatcher go. The test is abandoned; the window is left to the process ending.
+[xUnit.net 00:01:02.77]       Stack Trace:
+[xUnit.net 00:01:02.77]         D:\a\ics-sql-compare\ics-sql-compare\rig\tree\schema-compare\tests\SchemaCompare.WindowTests\WpfTestHost.cs(124,0): at SchemaCompare.WindowTests.WpfTestHost.Run(String name, Action action)
+[xUnit.net 00:01:02.77]         D:\a\ics-sql-compare\ics-sql-compare\rig\tree\schema-compare\tests\SchemaCompare.WindowTests\WpfTestHostTests.cs(15,0): at SchemaCompare.WindowTests.WpfTestHostTests.TheTestHostHasTheProgramsResources()
+[xUnit.net 00:01:02.77]            at System.RuntimeMethodHandle.InvokeMethod(Object target, Void** arguments, Signature sig, Boolean isConstructor)
+[xUnit.net 00:01:02.77]            at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+  Failed SchemaCompare.WindowTests.WpfTestHostTests.TheTestHostHasTheProgramsResources [30 s]
+  Error Message:
+   System.TimeoutException : 'TheTestHostHasTheProgramsResources' did not finish within 30 seconds. Last step reached: none. Something on the window's thread is blocking: a modal dialog, an open popup holding a mouse capture, or a loop that never lets the dispatcher go. The test is abandoned; the window is left to the process ending.
+  Stack Trace:
+     at SchemaCompare.WindowTests.WpfTestHost.Run(String name, Action action) in D:\a\ics-sql-compare\ics-sql-compare\rig\tree\schema-compare\tests\SchemaCompare.WindowTests\WpfTestHost.cs:line 124
+   at SchemaCompare.WindowTests.WpfTestHostTests.TheTestHostHasTheProgramsResources() in D:\a\ics-sql-compare\ics-sql-compare\rig\tree\schema-compare\tests\SchemaCompare.WindowTests\WpfTestHostTests.cs:line 15
+   at System.RuntimeMethodHandle.InvokeMethod(Object target, Void** arguments, Signature sig, Boolean isConstructor)
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+[xUnit.net 00:01:32.77]     
+SchemaCompare.WindowTests.PasswordBoxCarriesTheSavedPasswordTests.SwitchingModesKeepsTheSavedPasswordInTheField [FAIL]
+[xUnit.net 00:01:32.77]       System.TimeoutException : 'SwitchingModesKeepsTheSavedPasswordInTheField' did not finish within 30 seconds. Last step reached: none. Something on the window's thread is blocking: a modal dialog, an open popup holding a mouse capture, or a loop that never lets the dispatcher go. The test is abandoned; the window is left to the process ending.
+[xUnit.net 00:01:32.77]       Stack Trace:
+[xUnit.net 00:01:32.77]         D:\a\ics-sql-compare\ics-sql-compare\rig\tree\schema-compare\tests\SchemaCompare.WindowTests\WpfTestHost.cs(124,0): at SchemaCompare.WindowTests.WpfTestHost.Run(String name, Action action)
+[xUnit.net 00:01:32.77]         D:\a\ics-sql-compare\ics-sql-compare\rig\tree\schema-compare\tests\SchemaCompare.WindowTests\PasswordBoxCarriesTheSavedPasswordTests.cs(165,0): at SchemaCompare.WindowTests.PasswordBoxCarriesTheSavedPasswordTests.SwitchingModesKeepsTheSavedPasswordInTheField()
+[xUnit.net 00:01:32.77]            at System.RuntimeMethodHandle.InvokeMethod(Object target, Void** arguments, Signature sig, Boolean isConstructor)
+[xUnit.net 00:01:32.77]            at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+  Failed SchemaCompare.WindowTests.PasswordBoxCarriesTheSavedPasswordTests.SwitchingModesKeepsTheSavedPasswordInTheField [30 s]
+  Error Message:
+   System.TimeoutException : 'SwitchingModesKeepsTheSavedPasswordInTheField' did not finish within 30 seconds. Last step reached: none. Something on the window's thread is blocking: a modal dialog, an open popup holding a mouse capture, or a loop that never lets the dispatcher go. The test is abandoned; the window is left to the process ending.
+  Stack Trace:
+     at SchemaCompare.WindowTests.WpfTestHost.Run(String name, Action action) in D:\a\ics-sql-compare\ics-sql-compare\rig\tree\schema-compare\tests\SchemaCompare.WindowTests\WpfTestHost.cs:line 124
+   at SchemaCompare.WindowTests.PasswordBoxCarriesTheSavedPasswordTests.SwitchingModesKeepsTheSavedPasswordInTheField() in D:\a\ics-sql-compare\ics-sql-compare\rig\tree\schema-compare\tests\SchemaCompare.WindowTests\PasswordBoxCarriesTheSavedPasswordTests.cs:line 165
+   at System.RuntimeMethodHandle.InvokeMethod(Object target, Void** arguments, Signature sig, Boolean isConstructor)
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+[xUnit.net 00:02:02.77]     
+SchemaCompare.WindowTests.PasswordBoxCarriesTheSavedPasswordTests.TheSavedPasswordIsInTheFieldBeforeAnyClick [FAIL]
+[xUnit.net 00:02:02.78]       System.TimeoutException : 'TheSavedPasswordIsInTheFieldBeforeAnyClick' did not finish within 30 seconds. Last step reached: none. Something on the window's thread is blocking: a modal dialog, an open popup holding a mouse capture, or a loop that never lets the dispatcher go. The test is abandoned; the window is left to the process ending.
+[xUnit.net 00:02:02.78]       Stack Trace:
+[xUnit.net 00:02:02.78]         D:\a\ics-sql-compare\ics-sql-compare\rig\tree\schema-compare\tests\SchemaCompare.WindowTests\WpfTestHost.cs(124,0): at SchemaCompare.WindowTests.WpfTestHost.Run(String name, Action action)
+[xUnit.net 00:02:02.78]         D:\a\ics-sql-compare\ics-sql-compare\rig\tree\schema-compare\tests\SchemaCompare.WindowTests\PasswordBoxCarriesTheSavedPasswordTests.cs(118,0): at SchemaCompare.WindowTests.PasswordBoxCarriesTheSavedPasswordTests.TheSavedPasswordIsInTheFieldBeforeAnyClick()
+[xUnit.net 00:02:02.78]            at System.RuntimeMethodHandle.InvokeMethod(Object target, Void** arguments, Signature sig, Boolean isConstructor)
+[xUnit.net 00:02:02.78]            at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+  Failed SchemaCompare.WindowTests.PasswordBoxCarriesTheSavedPasswordTests.TheSavedPasswordIsInTheFieldBeforeAnyClick [30 s]
+  Error Message:
+   System.TimeoutException : 'TheSavedPasswordIsInTheFieldBeforeAnyClick' did not finish within 30 seconds. Last step reached: none. Something on the window's thread is blocking: a modal dialog, an open popup holding a mouse capture, or a loop that never lets the dispatcher go. The test is abandoned; the window is left to the process ending.
+  Stack Trace:
+     at SchemaCompare.WindowTests.WpfTestHost.Run(String name, Action action) in D:\a\ics-sql-compare\ics-sql-compare\rig\tree\schema-compare\tests\SchemaCompare.WindowTests\WpfTestHost.cs:line 124
+   at SchemaCompare.WindowTests.PasswordBoxCarriesTheSavedPasswordTests.TheSavedPasswordIsInTheFieldBeforeAnyClick() in D:\a\ics-sql-compare\ics-sql-compare\rig\tree\schema-compare\tests\SchemaCompare.WindowTests\PasswordBoxCarriesTheSavedPasswordTests.cs:line 118
+   at System.RuntimeMethodHandle.InvokeMethod(Object target, Void** arguments, Signature sig, Boolean isConstructor)
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+[xUnit.net 00:02:32.78]     
+SchemaCompare.WindowTests.PasswordBoxCarriesTheSavedPasswordTests.APasswordBoxTakesThePasswordItIsGiven [FAIL]
+[xUnit.net 00:02:32.78]       System.TimeoutException : 'APasswordBoxTakesThePasswordItIsGiven' did not finish within 30 seconds. Last step reached: none. Something on the window's thread is blocking: a modal dialog, an open popup holding a mouse capture, or a loop that never lets the dispatcher go. The test is abandoned; the window is left to the process ending.
+[xUnit.net 00:02:32.78]       Stack Trace:
+[xUnit.net 00:02:32.78]         D:\a\ics-sql-compare\ics-sql-compare\rig\tree\schema-compare\tests\SchemaCompare.WindowTests\WpfTestHost.cs(124,0): at SchemaCompare.WindowTests.WpfTestHost.Run(String name, Action action)
+[xUnit.net 00:02:32.78]         D:\a\ics-sql-compare\ics-sql-compare\rig\tree\schema-compare\tests\SchemaCompare.WindowTests\PasswordBoxCarriesTheSavedPasswordTests.cs(102,0): at SchemaCompare.WindowTests.PasswordBoxCarriesTheSavedPasswordTests.APasswordBoxTakesThePasswordItIsGiven()
+[xUnit.net 00:02:32.78]            at System.RuntimeMethodHandle.InvokeMethod(Object target, Void** arguments, Signature sig, Boolean isConstructor)
+[xUnit.net 00:02:32.78]            at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+  Failed SchemaCompare.WindowTests.PasswordBoxCarriesTheSavedPasswordTests.APasswordBoxTakesThePasswordItIsGiven [30 s]
+  Error Message:
+   System.TimeoutException : 'APasswordBoxTakesThePasswordItIsGiven' did not finish within 30 seconds. Last step reached: none. Something on the window's thread is blocking: a modal dialog, an open popup holding a mouse capture, or a loop that never lets the dispatcher go. The test is abandoned; the window is left to the process ending.
+  Stack Trace:
+     at SchemaCompare.WindowTests.WpfTestHost.Run(String name, Action action) in D:\a\ics-sql-compare\ics-sql-compare\rig\tree\schema-compare\tests\SchemaCompare.WindowTests\WpfTestHost.cs:line 124
+   at SchemaCompare.WindowTests.PasswordBoxCarriesTheSavedPasswordTests.APasswordBoxTakesThePasswordItIsGiven() in D:\a\ics-sql-compare\ics-sql-compare\rig\tree\schema-compare\tests\SchemaCompare.WindowTests\PasswordBoxCarriesTheSavedPasswordTests.cs:line 102
+   at System.RuntimeMethodHandle.InvokeMethod(Object target, Void** arguments, Signature sig, Boolean isConstructor)
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+[xUnit.net 00:03:02.78]     
+SchemaCompare.WindowTests.PasswordBoxCarriesTheSavedPasswordTests.ThePillClickKeepsTheSavedPassword [FAIL]
+[xUnit.net 00:03:02.78]       System.TimeoutException : 'ThePillClickKeepsTheSavedPassword' did not finish within 30 seconds. Last step reached: none. Something on the window's thread is blocking: a modal dialog, an open popup holding a mouse capture, or a loop that never lets the dispatcher go. The test is abandoned; the window is left to the process ending.
+[xUnit.net 00:03:02.78]       Stack Trace:
+[xUnit.net 00:03:02.78]         D:\a\ics-sql-compare\ics-sql-compare\rig\tree\schema-compare\tests\SchemaCompare.WindowTests\WpfTestHost.cs(124,0): at SchemaCompare.WindowTests.WpfTestHost.Run(String name, Action action)
+[xUnit.net 00:03:02.78]         D:\a\ics-sql-compare\ics-sql-compare\rig\tree\schema-compare\tests\SchemaCompare.WindowTests\PasswordBoxCarriesTheSavedPasswordTests.cs(212,0): at SchemaCompare.WindowTests.PasswordBoxCarriesTheSavedPasswordTests.ThePillClickKeepsTheSavedPassword()
+[xUnit.net 00:03:02.78]            at System.RuntimeMethodHandle.InvokeMethod(Object target, Void** arguments, Signature sig, Boolean isConstructor)
+[xUnit.net 00:03:02.78]            at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+[xUnit.net 00:03:02.78]   Finished:    SchemaCompare.WindowTests
+  Failed SchemaCompare.WindowTests.PasswordBoxCarriesTheSavedPasswordTests.ThePillClickKeepsTheSavedPassword [30 s]
+  Error Message:
+   System.TimeoutException : 'ThePillClickKeepsTheSavedPassword' did not finish within 30 seconds. Last step reached: none. Something on the window's thread is blocking: a modal dialog, an open popup holding a mouse capture, or a loop that never lets the dispatcher go. The test is abandoned; the window is left to the process ending.
+  Stack Trace:
+     at SchemaCompare.WindowTests.WpfTestHost.Run(String name, Action action) in D:\a\ics-sql-compare\ics-sql-compare\rig\tree\schema-compare\tests\SchemaCompare.WindowTests\WpfTestHost.cs:line 124
+   at SchemaCompare.WindowTests.PasswordBoxCarriesTheSavedPasswordTests.ThePillClickKeepsTheSavedPassword() in D:\a\ics-sql-compare\ics-sql-compare\rig\tree\schema-compare\tests\SchemaCompare.WindowTests\PasswordBoxCarriesTheSavedPasswordTests.cs:line 212
+   at System.RuntimeMethodHandle.InvokeMethod(Object target, Void** arguments, Signature sig, Boolean isConstructor)
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+Data collector 'Blame' message: All tests finished running, Sequence file will not be generated.
+
+Test Run Failed.
+Total tests: 7
+     Passed: 1
+     Failed: 6
+ Total time: 3.0983 Minutes
