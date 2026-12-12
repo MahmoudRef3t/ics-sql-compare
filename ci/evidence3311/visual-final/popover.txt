@@ -1,0 +1,3 @@
+﻿- photographed Z-0-window-opened.png
+FileVersion: 3.3.11.0
+Window title: ICS COMPARE - Databases
