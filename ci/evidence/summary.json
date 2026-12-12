@@ -230,19 +230,124 @@
         "detail":  "enabled states: False, False"
     },
     {
-        "check":  "W: the source pill is present",
+        "check":  "W source: pill is present",
         "result":  "PASS",
         "detail":  ""
     },
     {
-        "check":  "W: the source popover opens",
+        "check":  "W source: popover opens",
         "result":  "PASS",
         "detail":  ""
+    },
+    {
+        "check":  "W source: popover has a close button",
+        "result":  "PASS",
+        "detail":  "id=\"CloseSourcePopover\" name=\"Close\""
+    },
+    {
+        "check":  "W source: database picker is present",
+        "result":  "PASS",
+        "detail":  ""
+    },
+    {
+        "check":  "W source: database list opens",
+        "result":  "PASS",
+        "detail":  ""
+    },
+    {
+        "check":  "W source: database list shows no exception",
+        "result":  "PASS",
+        "detail":  "exception text: "
+    },
+    {
+        "check":  "W source: database list shows CompareA",
+        "result":  "PASS",
+        "detail":  "names: CompareA, CompareB, master, model, msdb, tempdb"
+    },
+    {
+        "check":  "W source: a database row can be clicked",
+        "result":  "PASS",
+        "detail":  ""
+    },
+    {
+        "check":  "W source: the clicked row is selected",
+        "result":  "PASS",
+        "detail":  "selected: CompareA"
+    },
+    {
+        "check":  "W source: the pill shows the chosen database",
+        "result":  "PASS",
+        "detail":  "window texts: ICS | ICS COMPARE 3.1.2 | CompareA | (localdb)\\MSSQLLocalDB · Windows login | ? | ? | CompareA | (localdb)\\MSSQLLocalDB · Windows login | ? | ?????? ? ??????? | ??????? ? ?????? | ?"
+    },
+    {
+        "check":  "W target: pill is present",
+        "result":  "PASS",
+        "detail":  ""
+    },
+    {
+        "check":  "W target: popover opens",
+        "result":  "PASS",
+        "detail":  ""
+    },
+    {
+        "check":  "W target: popover has a close button",
+        "result":  "PASS",
+        "detail":  "id=\"CloseTargetPopover\" name=\"Close\""
+    },
+    {
+        "check":  "W target: database picker is present",
+        "result":  "PASS",
+        "detail":  ""
+    },
+    {
+        "check":  "W target: database list opens",
+        "result":  "PASS",
+        "detail":  ""
+    },
+    {
+        "check":  "W target: database list shows no exception",
+        "result":  "PASS",
+        "detail":  "exception text: "
+    },
+    {
+        "check":  "W target: database list shows CompareB",
+        "result":  "PASS",
+        "detail":  "names: CompareA, CompareB, master, model, msdb, tempdb"
+    },
+    {
+        "check":  "W target: a database row can be clicked",
+        "result":  "PASS",
+        "detail":  ""
+    },
+    {
+        "check":  "W target: the clicked row is selected",
+        "result":  "PASS",
+        "detail":  "selected: CompareB"
+    },
+    {
+        "check":  "W target: the pill shows the chosen database",
+        "result":  "PASS",
+        "detail":  "window texts: ICS | ICS COMPARE 3.1.2 | CompareA | (localdb)\\MSSQLLocalDB · Windows login | ? | ? | CompareB | (localdb)\\MSSQLLocalDB · Windows login | ? | ?????? ? ??????? | ??????? ? ?????? | ?"
+    },
+    {
+        "check":  "W: a Windows-auth pair compares on its own",
+        "result":  "PASS",
+        "detail":  "rows: 5; status: ; notice: "
+    },
+    {
+        "check":  "W: the source popover opens for the password",
+        "result":  "PASS",
+        "detail":  ""
+    },
+    {
+        "check":  "W: a user name field is available for the SQL login",
+        "result":  "FAIL",
+        "detail":  "no edit whose id mentions user or login"
     },
     {
         "check":  "W: the popover has a password field",
         "result":  "PASS",
-        "detail":  "field index 2"
+        "detail":  "id=\"SourcePasswordBox\""
     },
     {
         "check":  "W: the password is not written in clear in databases.ini",
@@ -250,13 +355,23 @@
         "detail":  "file length 1005; password present in clear: False"
     },
     {
-        "check":  "W: the settings file records the source connection",
-        "result":  "PASS",
-        "detail":  "source line present: True"
+        "check":  "W: the profile stores a protected password",
+        "result":  "FAIL",
+        "detail":  "ProtectedPassword: \"\""
     },
     {
-        "check":  "W: the comparison still connects on the restored profile",
-        "result":  "PASS",
-        "detail":  "rows: 5; status: "
+        "check":  "W: the saved profile records the SQL login",
+        "result":  "FAIL",
+        "detail":  "profile: sourceprofile={\"Server\":\"(localdb)\\\\\\\\MSSQLLocalDB\",\"Database\":\"CompareA\",\"IntegratedSecurity\":true,\"UserName\":\"\",\"ProtectedPassword\":null,\"Caption\":\"(localdb)\\\\\\\\MSSQLLocalDB / CompareA  (Windows auth)\",\"ShortCaption\":\"CompareA \\\\u00B7 Windows\"}\r"
+    },
+    {
+        "check":  "W: the saved profile comes back on the next launch",
+        "result":  "FAIL",
+        "detail":  "source pill: \"Source database\""
+    },
+    {
+        "check":  "W: the password field comes back non-empty after the restart",
+        "result":  "FAIL",
+        "detail":  "characters in the field: 0"
     }
 ]

@@ -1,11 +1,11 @@
-[08:22:33] ## UI matrix run
-[08:22:33] - build under test: file version 3.1.2.0, product 3.1.2
-[08:22:33] - screen 1024x768, session 2
-[08:22:33] ## The LocalDB instance at the start of the matrix
-[08:22:33] ```
-[08:22:33] MSSQLLocalDB
-[08:22:33] ---
-[08:22:33] Name:               MSSQLLocalDB
+[08:29:03] ## UI matrix run
+[08:29:03] - build under test: file version 3.1.2.0, product 3.1.2
+[08:29:03] - screen 1024x768, session 2
+[08:29:03] ## The LocalDB instance at the start of the matrix
+[08:29:03] ```
+[08:29:03] MSSQLLocalDB
+[08:29:03] ---
+[08:29:03] Name:               MSSQLLocalDB
 
 Version:            17.0.4025.3
 
@@ -17,12 +17,12 @@ Auto-create:        Yes
 
 State:              Stopped
 
-Last start time:    12/12/2026 8:22:24 AM
+Last start time:    12/12/2026 8:28:54 AM
 
 Instance pipe name: 
 
-[08:22:33] ---
-[08:22:33] Name:               MSSQLLocalDB
+[08:29:03] ---
+[08:29:03] Name:               MSSQLLocalDB
 
 Version:            17.0.4025.3
 
@@ -34,184 +34,269 @@ Auto-create:        Yes
 
 State:              Stopped
 
-Last start time:    12/12/2026 8:22:24 AM
+Last start time:    12/12/2026 8:28:54 AM
 
 Instance pipe name: 
 
 
-[08:22:33] ```
-[08:22:33] - the instance is not contacted here on purpose: the first launch of the app has to start it, and a sqlcmd here would start it first
-[08:22:33] - LocalDB state just before the first app launch: Stopped
-[08:22:33] ## Phase V: the two copy controls, and the pair kept when the window closes
-[08:22:41] - window appeared: title "ICS COMPARE" 460x190 at 3800ms
-[08:22:41] - shot splash-38.png: 460x190 colors=1 printwindow=True
-[08:22:42] inline image splash-38.png 728 bytes
-[08:22:42] - window appeared: title "ICS COMPARE - Databases" 1040x736 at 3900ms
-[08:22:42] - shot splash-39.png: 1040x736 colors=119 printwindow=True (the window is mirrored, the picture was flipped back)
-[08:22:42] inline image splash-39.png 36370 bytes
-[08:22:42] - main window found by fallback: title "ICS COMPARE - Databases" 1040x736 class "HwndWrapper[IcsCompare.Databases;;b0d330e7-0ea2-4518-bd06-e9b976e4c61c]"
-[08:22:46] - **PASS** V source: pill is present: 
-[08:22:46] - **PASS** V source: popover opens: 
-[08:22:47] - **PASS** V source: popover has a close button: id="CloseSourcePopover" name="Close"
-[08:22:48] - **PASS** V source: database picker is present: 
-[08:22:48] - **PASS** V source: database list opens: 
-[08:22:51] - V source: database list text: ????? ???????? ??? ??????? | LocalDB: start MSSQLLocalDB exit 0, state Running. | CompareA | CompareB | master | model | msdb | tempdb
-[08:22:51] - **PASS** V source: database list shows no exception: exception text: 
-[08:22:51] - shot V source-database-list.png: 280x244 colors=32 printwindow=True
-[08:22:51] inline image V source-database-list.png 5505 bytes
-[08:22:51] - **PASS** V source: database list shows CompareA: names: CompareA, CompareB, master, model, msdb, tempdb
-[08:22:51] - V source: clicked the row "CompareA" at 597,314
-[08:22:51] - **PASS** V source: a database row can be clicked: 
-[08:22:52] - **PASS** V source: the clicked row is selected: selected: CompareA
-[08:22:54] - **PASS** V source: the pill shows the chosen database: window texts: ICS | ICS COMPARE 3.1.2 | CompareA | (localdb)\MSSQLLocalDB · Windows login | ? | ? | (pick a database) | no server yet · Windows login | ? | ?????? ? ??????? | ??????? ? ?????? | ?
-[08:22:54] - **PASS** V target: pill is present: 
-[08:22:54] - **PASS** V target: popover opens: 
-[08:22:55] - **PASS** V target: popover has a close button: id="CloseTargetPopover" name="Close"
-[08:22:56] - **PASS** V target: database picker is present: 
-[08:22:56] - **PASS** V target: database list opens: 
-[08:22:59] - V target: database list text: ????? ???????? ??? ??????? | LocalDB: start MSSQLLocalDB exit 0, state Running. | CompareA | CompareB | master | model | msdb | tempdb
-[08:22:59] - **PASS** V target: database list shows no exception: exception text: 
-[08:22:59] - shot V target-database-list.png: 280x244 colors=30 printwindow=True
-[08:22:59] inline image V target-database-list.png 5273 bytes
-[08:22:59] - **PASS** V target: database list shows CompareB: names: CompareA, CompareB, master, model, msdb, tempdb
-[08:22:59] - V target: clicked the row "CompareB" at 251,344
-[08:22:59] - **PASS** V target: a database row can be clicked: 
-[08:23:00] - **PASS** V target: the clicked row is selected: selected: CompareB
-[08:23:02] - **PASS** V target: the pill shows the chosen database: window texts: ICS | ICS COMPARE 3.1.2 | CompareA | (localdb)\MSSQLLocalDB · Windows login | ? | ? | CompareB | (localdb)\MSSQLLocalDB · Windows login | ? | ?????? ? ??????? | ??????? ? ?????? | ?
-[08:23:02] - V: the pills after picking: source "CompareA (localdb)\MSSQLLocalDB · Windows login ? ?", target "CompareB (localdb)\MSSQLLocalDB · Windows login ?"
-[08:23:02] - **PASS** V: the pills name the two picked databases: source "CompareA (localdb)\MSSQLLocalDB · Windows login ? ?", target "CompareB (localdb)\MSSQLLocalDB · Windows login ?"
-[08:23:05] - compare dialog: seen=True, closed after 2.6 s
-[08:23:06] - V: object list rows after the compare: 5
-[08:23:06] - V: the pills after the compare: source "CompareA (localdb)\MSSQLLocalDB · Windows login ? ?", target "CompareB (localdb)\MSSQLLocalDB · Windows login ?"
-[08:23:07] - V: copy controls on a real pair: 2 -> id="CopyTargetToSource" name="??????? ? ??????" enabled=True at 486 | id="CopySourceToTarget" name="?????? ? ???????" enabled=True at 597
-[08:23:07] - **PASS** V: there are two copy controls: found 2
-[08:23:07] - **PASS** V: both copy controls are enabled when the two sides differ: enabled states: True, True
-[08:23:07] - shot V-pair-before-copy.png: 1040x736 colors=182 printwindow=True (the window is mirrored, the picture was flipped back)
-[08:23:09] - V: copy control 1 (id="CopyTargetToSource" name="??????? ? ??????" clicked=True): source "CompareA (localdb)\MSSQLLocalDB · Windows login ? ?" -> "CompareB (localdb)\MSSQLLocalDB · Windows login ? ?", target "CompareB (localdb)\MSSQLLocalDB · Windows login ?" -> "CompareB (localdb)\MSSQLLocalDB · Windows login ?"
-[08:23:09] - **PASS** V: one copy control moves exactly one side and leaves the other: source CompareA (localdb)\MSSQLLocalDB · Windows login ? ?->CompareB (localdb)\MSSQLLocalDB · Windows login ? ?, target CompareB (localdb)\MSSQLLocalDB · Windows login ?->CompareB (localdb)\MSSQLLocalDB · Windows login ?
-[08:23:09] - shot V-after-copy-1.png: 1040x736 colors=122 printwindow=True (the window is mirrored, the picture was flipped back)
-[08:23:12] - V: copy control 2 (id="CopySourceToTarget" name="?????? ? ???????" clicked=True): source "CompareB (localdb)\MSSQLLocalDB · Windows login ? ?" -> "CompareB (localdb)\MSSQLLocalDB · Windows login ? ?", target "CompareB (localdb)\MSSQLLocalDB · Windows login ?" -> "CompareB (localdb)\MSSQLLocalDB · Windows login ?"
-[08:23:12] - shot V-after-copy-2.png: 1040x736 colors=119 printwindow=True (the window is mirrored, the picture was flipped back)
-[08:23:15] - window appeared: title "ICS COMPARE" 460x190 at 200ms
-[08:23:15] - shot splash-2.png: 460x190 colors=1 printwindow=True
-[08:23:15] inline image splash-2.png 892 bytes
-[08:23:15] - window appeared: title "ICS COMPARE - Databases" 1040x736 at 400ms
-[08:23:16] - shot splash-4.png: 1040x736 colors=9 printwindow=True (the window is mirrored, the picture was flipped back)
-[08:23:16] inline image splash-4.png 9995 bytes
-[08:23:17] - window appeared: title "" 332x26 at 1300ms
-[08:23:17] - shot splash-13.png: 332x26 colors=22 printwindow=True
-[08:23:17] inline image splash-13.png 2115 bytes
-[08:23:20] - main window found by fallback: title "ICS COMPARE - Databases" 1040x736 class "HwndWrapper[IcsCompare.Databases;;aa6a4798-4da9-4b0a-a681-55bef8cd980c]"
-[08:23:23] - **PASS** V same source: pill is present: 
-[08:23:23] - **PASS** V same source: popover opens: 
-[08:23:24] - **PASS** V same source: popover has a close button: id="CloseSourcePopover" name="Close"
-[08:23:25] - **PASS** V same source: database picker is present: 
-[08:23:25] - **PASS** V same source: database list opens: 
-[08:23:28] - V same source: database list text: ????? ???????? ??? ??????? | LocalDB: start MSSQLLocalDB exit 0, state Running. | CompareA | CompareB | master | model | msdb | tempdb
-[08:23:28] - **PASS** V same source: database list shows no exception: exception text: 
-[08:23:28] - shot V same source-database-list.png: 280x244 colors=33 printwindow=True
-[08:23:28] inline image V same source-database-list.png 5681 bytes
-[08:23:28] - **PASS** V same source: database list shows CompareA: names: CompareA, CompareB, master, model, msdb, tempdb
-[08:23:28] - V same source: clicked the row "CompareA" at 597,314
-[08:23:28] - **PASS** V same source: a database row can be clicked: 
-[08:23:29] - **PASS** V same source: the clicked row is selected: selected: CompareA
-[08:23:31] - **PASS** V same source: the pill shows the chosen database: window texts: ICS | ICS COMPARE 3.1.2 | CompareA | (localdb)\MSSQLLocalDB · Windows login | ? | ? | CompareB | (localdb)\MSSQLLocalDB · Windows login | ? | ?????? ? ??????? | ??????? ? ?????? | ?
-[08:23:31] - **PASS** V same target: pill is present: 
-[08:23:31] - **PASS** V same target: popover opens: 
-[08:23:32] - **PASS** V same target: popover has a close button: id="CloseTargetPopover" name="Close"
-[08:23:33] - **PASS** V same target: database picker is present: 
-[08:23:33] - **PASS** V same target: database list opens: 
-[08:23:36] - V same target: database list text: ????? ???????? ??? ??????? | LocalDB: start MSSQLLocalDB exit 0, state Running. | CompareA | CompareB | master | model | msdb | tempdb
-[08:23:36] - **PASS** V same target: database list shows no exception: exception text: 
-[08:23:36] - shot V same target-database-list.png: 280x244 colors=33 printwindow=True
-[08:23:36] inline image V same target-database-list.png 5681 bytes
-[08:23:36] - **PASS** V same target: database list shows CompareA: names: CompareA, CompareB, master, model, msdb, tempdb
-[08:23:37] - V same target: clicked the row "CompareA" at 251,314
-[08:23:37] - **PASS** V same target: a database row can be clicked: 
-[08:23:38] - **PASS** V same target: the clicked row is selected: selected: CompareA
-[08:23:39] - **PASS** V same target: the pill shows the chosen database: window texts: ICS | ICS COMPARE 3.1.2 | CompareA | (localdb)\MSSQLLocalDB · Windows login | ? | ? | CompareA | (localdb)\MSSQLLocalDB · Windows login | ? | ?????? ? ??????? | ??????? ? ?????? | ?
-[08:23:39] - V: the pills with one database on both sides: source "CompareA (localdb)\MSSQLLocalDB · Windows login ? ?", target "CompareA (localdb)\MSSQLLocalDB · Windows login ?"
-[08:23:39] - **PASS** V: both sides really show the same database: source "CompareA (localdb)\MSSQLLocalDB · Windows login ? ?", target "CompareA (localdb)\MSSQLLocalDB · Windows login ?"
-[08:23:45] - compare dialog: seen=False, closed after 5.4 s
-[08:23:46] - V: copy controls with one database on both sides: 2 -> id="CopyTargetToSource" enabled=False | id="CopySourceToTarget" enabled=False
-[08:23:46] - **PASS** V: both copy controls are disabled when the two sides are the same database: enabled states: False, False
-[08:23:46] - shot V-same-database.png: 1040x736 colors=140 printwindow=True (the window is mirrored, the picture was flipped back)
-[08:23:49] ## Phase W: the saved profile carries the password
-[08:23:51] - window appeared: title "ICS COMPARE" 460x190 at 300ms
-[08:23:51] - shot splash-3.png: 460x190 colors=1 printwindow=True
-[08:23:51] inline image splash-3.png 728 bytes
-[08:23:52] - window appeared: title "ICS COMPARE - Databases" 1040x736 at 400ms
-[08:23:52] - shot splash-4.png: 1040x736 colors=117 printwindow=True (the window is mirrored, the picture was flipped back)
-[08:23:52] inline image splash-4.png 36451 bytes
-[08:23:57] - main window found by fallback: title "ICS COMPARE - Databases" 1040x736 class "HwndWrapper[IcsCompare.Databases;;eeb7c574-2914-4c26-a9d6-2b0d554e461b]"
-[08:24:00] - **PASS** W: the source pill is present: 
-[08:24:00] - **PASS** W: the source popover opens: 
-[08:24:02] <details><summary>tree: the source popover (23)</summary>
-[08:24:02] ```
-[08:24:02] ControlType.Text | id="" | name="??????" | enabled=True | off=False
-[08:24:02] ControlType.Button | id="CloseSourcePopover" | name="Close" | enabled=True | off=False
-[08:24:02] ControlType.Text | id="" | name="?" | enabled=True | off=False
-[08:24:02] ControlType.Text | id="" | name="??? ???????" | enabled=True | off=False
-[08:24:02] ControlType.Text | id="" | name="SQL Server" | enabled=True | off=False
-[08:24:02] ControlType.Text | id="" | name="???????" | enabled=True | off=False
-[08:24:02] ControlType.Edit | id="" | name="" | enabled=True | off=False
-[08:24:02] ControlType.Text | id="" | name="??????" | enabled=True | off=False
-[08:24:02] ControlType.RadioButton | id="" | name="Windows login" | enabled=True | off=False
-[08:24:02] ControlType.Text | id="" | name="Windows" | enabled=True | off=False
-[08:24:02] ControlType.RadioButton | id="" | name="SQL Server login" | enabled=True | off=False
-[08:24:02] ControlType.Text | id="" | name="SQL Server" | enabled=True | off=False
-[08:24:02] ControlType.Text | id="" | name="??? ????????" | enabled=True | off=False
-[08:24:02] ControlType.Edit | id="" | name="" | enabled=True | off=False
-[08:24:02] ControlType.Text | id="" | name="???? ????" | enabled=True | off=False
-[08:24:02] ControlType.Edit | id="SourcePasswordBox" | name="" | enabled=True | off=False
-[08:24:02] ControlType.Text | id="" | name="????? ????????" | enabled=True | off=False
-[08:24:02] ControlType.Button | id="SourceDatabasePicker" | name="Pick a database" | enabled=True | off=False
-[08:24:02] ControlType.Text | id="" | name="CompareA" | enabled=True | off=False
-[08:24:02] ControlType.Text | id="" | name="?" | enabled=True | off=False
-[08:24:02] ControlType.Text | id="" | name="??? ???? ??????? ?????? ????? ???????? ???? ???? ???????. ???? ?????? ??? ?? ???? ????." | enabled=True | off=False
-[08:24:02] ControlType.Button | id="SourceConnectionDone" | name="Done" | enabled=True | off=False
-[08:24:02] ControlType.Text | id="" | name="??" | enabled=True | off=False
-[08:24:02] ```
-[08:24:02] </details>
-[08:24:02] - W: edit fields in the source popover: [0] id="" name="" | [1] id="" name="" | [2] id="SourcePasswordBox" name=""
-[08:24:02] - **PASS** W: the popover has a password field: field index 2
-[08:24:03] - W: applied the connection: True
-[08:24:06] - shot W-1-profile-set.png: 1040x736 colors=197 printwindow=True (the window is mirrored, the picture was flipped back)
-[08:24:10] - W: the settings file after the close: source=Data Source=(localdb)\\MSSQLLocalDB;Initial Catalog=CompareA;Integrated Security=True;Connect Timeout=15;Trust Server Certificate=True;Application Name="ICS COMPARE" | target=Data Source=(localdb)\\MSSQLLocalDB;Initial Catalog=CompareA;Integrated Security=True;Connect Timeout=15;Trust Server Certificate=True;Application Name="ICS COMPARE" | sourceprofile={"Server":"(localdb)\\\\MSSQLLocalDB","Database":"CompareA","IntegratedSecurity":true,"UserName":"","ProtectedPassword":null,"Caption":"(localdb)\\\\MSSQLLocalDB / CompareA  (Windows auth)","ShortCaption":"CompareA \\u00B7 Windows"} | targetprofile={"Server":"(localdb)\\\\MSSQLLocalDB","Database":"CompareA","IntegratedSecurity":true,"UserName":"","ProtectedPassword":null,"Caption":"(localdb)\\\\MSSQLLocalDB / CompareA  (Windows auth)","ShortCaption":"CompareA \\u00B7 Windows"} | rememberpasswords=true
-[08:24:10] - W: the settings file holds the password in clear: False
-[08:24:10] - **PASS** W: the password is not written in clear in databases.ini: file length 1005; password present in clear: False
-[08:24:10] - **PASS** W: the settings file records the source connection: source line present: True
-[08:24:10] - window appeared: title "ICS COMPARE" 460x190 at 300ms
-[08:24:10] - shot splash-3.png: 460x190 colors=1 printwindow=True
-[08:24:10] inline image splash-3.png 728 bytes
-[08:24:10] - window appeared: title "ICS COMPARE - Databases" 1040x736 at 400ms
-[08:24:11] - shot splash-4.png: 1040x736 colors=117 printwindow=True (the window is mirrored, the picture was flipped back)
-[08:24:11] inline image splash-4.png 36451 bytes
-[08:24:15] - main window found by fallback: title "ICS COMPARE - Databases" 1040x736 class "HwndWrapper[IcsCompare.Databases;;a21a3267-d469-409d-b5d8-3138f6a38f67]"
-[08:24:18] - W: on the next launch the source pill reads "Source database"
-[08:24:23] - compare dialog: seen=False, closed after 5.1 s
-[08:24:25] - W: after Compare on the restored profile: 5 rows; the window says: 
-[08:24:25] - **PASS** W: the comparison still connects on the restored profile: rows: 5; status: 
-[08:24:25] - shot W-2-restored-profile.png: 1040x736 colors=199 printwindow=True (the window is mirrored, the picture was flipped back)
-[08:24:28] ## The app own logs
-[08:24:28] ### log startup.log (1236 bytes)
-[08:24:28] ```
-[08:24:28] splash shown at 1096 ms from process start (4186 ms from the process being created)
-main window shown at 1784 ms from process start (4870 ms from the process being created)
+[08:29:03] ```
+[08:29:03] - the instance is not contacted here on purpose: the first launch of the app has to start it, and a sqlcmd here would start it first
+[08:29:03] - LocalDB state just before the first app launch: Stopped
+[08:29:03] ## Phase V: the two copy controls, and the pair kept when the window closes
+[08:29:12] - main window found by fallback: title "ICS COMPARE - Databases" 1040x736 class "HwndWrapper[IcsCompare.Databases;;79f9fe00-6d23-4edf-a623-221cf283c1e8]"
+[08:29:16] - **PASS** V source: pill is present: 
+[08:29:16] - **PASS** V source: popover opens: 
+[08:29:17] - **PASS** V source: popover has a close button: id="CloseSourcePopover" name="Close"
+[08:29:18] - **PASS** V source: database picker is present: 
+[08:29:18] - **PASS** V source: database list opens: 
+[08:29:21] - V source: database list text: ????? ???????? ??? ??????? | LocalDB: start MSSQLLocalDB exit 0, state Running. | CompareA | CompareB | master | model | msdb | tempdb
+[08:29:21] - **PASS** V source: database list shows no exception: exception text: 
+[08:29:21] - shot V source-database-list.png: 280x244 colors=32 printwindow=True
+[08:29:21] inline image V source-database-list.png 5505 bytes
+[08:29:21] - **PASS** V source: database list shows CompareA: names: CompareA, CompareB, master, model, msdb, tempdb
+[08:29:21] - V source: clicked the row "CompareA" at 597,314
+[08:29:21] - **PASS** V source: a database row can be clicked: 
+[08:29:23] - **PASS** V source: the clicked row is selected: selected: CompareA
+[08:29:24] - **PASS** V source: the pill shows the chosen database: window texts: ICS | ICS COMPARE 3.1.2 | CompareA | (localdb)\MSSQLLocalDB · Windows login | ? | ? | (pick a database) | no server yet · Windows login | ? | ?????? ? ??????? | ??????? ? ?????? | ?
+[08:29:24] - **PASS** V target: pill is present: 
+[08:29:24] - **PASS** V target: popover opens: 
+[08:29:26] - **PASS** V target: popover has a close button: id="CloseTargetPopover" name="Close"
+[08:29:26] - **PASS** V target: database picker is present: 
+[08:29:26] - **PASS** V target: database list opens: 
+[08:29:29] - V target: database list text: ????? ???????? ??? ??????? | LocalDB: start MSSQLLocalDB exit 0, state Running. | CompareA | CompareB | master | model | msdb | tempdb
+[08:29:29] - **PASS** V target: database list shows no exception: exception text: 
+[08:29:30] - shot V target-database-list.png: 280x244 colors=30 printwindow=True
+[08:29:30] inline image V target-database-list.png 5273 bytes
+[08:29:30] - **PASS** V target: database list shows CompareB: names: CompareA, CompareB, master, model, msdb, tempdb
+[08:29:30] - V target: clicked the row "CompareB" at 251,344
+[08:29:30] - **PASS** V target: a database row can be clicked: 
+[08:29:31] - **PASS** V target: the clicked row is selected: selected: CompareB
+[08:29:33] - **PASS** V target: the pill shows the chosen database: window texts: ICS | ICS COMPARE 3.1.2 | CompareA | (localdb)\MSSQLLocalDB · Windows login | ? | ? | CompareB | (localdb)\MSSQLLocalDB · Windows login | ? | ?????? ? ??????? | ??????? ? ?????? | ?
+[08:29:33] - V: the pills after picking: source "CompareA (localdb)\MSSQLLocalDB · Windows login ? ?", target "CompareB (localdb)\MSSQLLocalDB · Windows login ?"
+[08:29:33] - **PASS** V: the pills name the two picked databases: source "CompareA (localdb)\MSSQLLocalDB · Windows login ? ?", target "CompareB (localdb)\MSSQLLocalDB · Windows login ?"
+[08:29:37] - compare dialog: seen=True, closed after 4.1 s
+[08:29:38] - V: object list rows after the compare: 5
+[08:29:40] - V: the pills after the compare: source "CompareA (localdb)\MSSQLLocalDB · Windows login ? ?", target "CompareB (localdb)\MSSQLLocalDB · Windows login ?"
+[08:29:40] - V: copy controls on a real pair: 2 -> id="CopyTargetToSource" name="??????? ? ??????" enabled=True at 486 | id="CopySourceToTarget" name="?????? ? ???????" enabled=True at 597
+[08:29:40] - **PASS** V: there are two copy controls: found 2
+[08:29:40] - **PASS** V: both copy controls are enabled when the two sides differ: enabled states: True, True
+[08:29:40] - shot V-pair-before-copy.png: 1040x736 colors=182 printwindow=True (the window is mirrored, the picture was flipped back)
+[08:29:44] - V: copy control 1 (id="CopyTargetToSource" name="??????? ? ??????" clicked=True): source "CompareA (localdb)\MSSQLLocalDB · Windows login ? ?" -> "CompareB (localdb)\MSSQLLocalDB · Windows login ? ?", target "CompareB (localdb)\MSSQLLocalDB · Windows login ?" -> "CompareB (localdb)\MSSQLLocalDB · Windows login ?"
+[08:29:44] - **PASS** V: one copy control moves exactly one side and leaves the other: source CompareA (localdb)\MSSQLLocalDB · Windows login ? ?->CompareB (localdb)\MSSQLLocalDB · Windows login ? ?, target CompareB (localdb)\MSSQLLocalDB · Windows login ?->CompareB (localdb)\MSSQLLocalDB · Windows login ?
+[08:29:44] - shot V-after-copy-1.png: 1040x736 colors=122 printwindow=True (the window is mirrored, the picture was flipped back)
+[08:29:47] - V: copy control 2 (id="CopySourceToTarget" name="?????? ? ???????" clicked=True): source "CompareB (localdb)\MSSQLLocalDB · Windows login ? ?" -> "CompareB (localdb)\MSSQLLocalDB · Windows login ? ?", target "CompareB (localdb)\MSSQLLocalDB · Windows login ?" -> "CompareB (localdb)\MSSQLLocalDB · Windows login ?"
+[08:29:47] - shot V-after-copy-2.png: 1040x736 colors=119 printwindow=True (the window is mirrored, the picture was flipped back)
+[08:29:51] - window appeared: title "ICS COMPARE" 460x190 at 400ms
+[08:29:51] - shot splash-4.png: 460x190 colors=1 printwindow=True
+[08:29:51] inline image splash-4.png 892 bytes
+[08:29:51] - window appeared: title "ICS COMPARE - Databases" 1000x696 at 600ms
+[08:29:51] - shot splash-6.png: 1000x696 colors=8 printwindow=True (the window is mirrored, the picture was flipped back)
+[08:29:51] inline image splash-6.png 8345 bytes
+[08:29:53] - window appeared: title "" 332x26 at 1800ms
+[08:29:53] - shot splash-18.png: 332x26 colors=22 printwindow=True
+[08:29:53] inline image splash-18.png 2115 bytes
+[08:29:55] - main window found by fallback: title "ICS COMPARE - Databases" 1040x736 class "HwndWrapper[IcsCompare.Databases;;01fc3922-fe33-498b-bf12-638643c663ab]"
+[08:29:58] - **PASS** V same source: pill is present: 
+[08:29:58] - **PASS** V same source: popover opens: 
+[08:29:59] - **PASS** V same source: popover has a close button: id="CloseSourcePopover" name="Close"
+[08:30:00] - **PASS** V same source: database picker is present: 
+[08:30:00] - **PASS** V same source: database list opens: 
+[08:30:03] - V same source: database list text: ????? ???????? ??? ??????? | LocalDB: start MSSQLLocalDB exit 0, state Running. | CompareA | CompareB | master | model | msdb | tempdb
+[08:30:03] - **PASS** V same source: database list shows no exception: exception text: 
+[08:30:03] - shot V same source-database-list.png: 280x244 colors=33 printwindow=True
+[08:30:03] inline image V same source-database-list.png 5681 bytes
+[08:30:03] - **PASS** V same source: database list shows CompareA: names: CompareA, CompareB, master, model, msdb, tempdb
+[08:30:03] - V same source: clicked the row "CompareA" at 597,314
+[08:30:03] - **PASS** V same source: a database row can be clicked: 
+[08:30:05] - **PASS** V same source: the clicked row is selected: selected: CompareA
+[08:30:06] - **PASS** V same source: the pill shows the chosen database: window texts: ICS | ICS COMPARE 3.1.2 | CompareA | (localdb)\MSSQLLocalDB · Windows login | ? | ? | CompareB | (localdb)\MSSQLLocalDB · Windows login | ? | ?????? ? ??????? | ??????? ? ?????? | ?
+[08:30:06] - **PASS** V same target: pill is present: 
+[08:30:06] - **PASS** V same target: popover opens: 
+[08:30:08] - **PASS** V same target: popover has a close button: id="CloseTargetPopover" name="Close"
+[08:30:08] - **PASS** V same target: database picker is present: 
+[08:30:08] - **PASS** V same target: database list opens: 
+[08:30:12] - V same target: database list text: ????? ???????? ??? ??????? | LocalDB: start MSSQLLocalDB exit 0, state Running. | CompareA | CompareB | master | model | msdb | tempdb
+[08:30:12] - **PASS** V same target: database list shows no exception: exception text: 
+[08:30:12] - shot V same target-database-list.png: 280x244 colors=33 printwindow=True
+[08:30:12] inline image V same target-database-list.png 5681 bytes
+[08:30:12] - **PASS** V same target: database list shows CompareA: names: CompareA, CompareB, master, model, msdb, tempdb
+[08:30:12] - V same target: clicked the row "CompareA" at 251,314
+[08:30:12] - **PASS** V same target: a database row can be clicked: 
+[08:30:13] - **PASS** V same target: the clicked row is selected: selected: CompareA
+[08:30:15] - **PASS** V same target: the pill shows the chosen database: window texts: ICS | ICS COMPARE 3.1.2 | CompareA | (localdb)\MSSQLLocalDB · Windows login | ? | ? | CompareA | (localdb)\MSSQLLocalDB · Windows login | ? | ?????? ? ??????? | ??????? ? ?????? | ?
+[08:30:15] - V: the pills with one database on both sides: source "CompareA (localdb)\MSSQLLocalDB · Windows login ? ?", target "CompareA (localdb)\MSSQLLocalDB · Windows login ?"
+[08:30:15] - **PASS** V: both sides really show the same database: source "CompareA (localdb)\MSSQLLocalDB · Windows login ? ?", target "CompareA (localdb)\MSSQLLocalDB · Windows login ?"
+[08:30:20] - compare dialog: seen=False, closed after 5.2 s
+[08:30:21] - V: copy controls with one database on both sides: 2 -> id="CopyTargetToSource" enabled=False | id="CopySourceToTarget" enabled=False
+[08:30:21] - **PASS** V: both copy controls are disabled when the two sides are the same database: enabled states: False, False
+[08:30:21] - shot V-same-database.png: 1040x736 colors=140 printwindow=True (the window is mirrored, the picture was flipped back)
+[08:30:24] ## Phase W: the saved profile carries the password
+[08:30:27] - window appeared: title "ICS COMPARE" 460x190 at 400ms
+[08:30:27] - shot splash-4.png: 460x190 colors=1 printwindow=True
+[08:30:27] inline image splash-4.png 728 bytes
+[08:30:27] - window appeared: title "ICS COMPARE - Databases" 1040x736 at 500ms
+[08:30:28] - shot splash-5.png: 1040x736 colors=69 printwindow=True (the window is mirrored, the picture was flipped back)
+[08:30:28] inline image splash-5.png 26190 bytes
+[08:30:32] - main window found by fallback: title "ICS COMPARE - Databases" 1040x736 class "HwndWrapper[IcsCompare.Databases;;9afc12d3-c8be-44ef-b78a-18734e20e793]"
+[08:30:35] - **PASS** W source: pill is present: 
+[08:30:35] - **PASS** W source: popover opens: 
+[08:30:36] - **PASS** W source: popover has a close button: id="CloseSourcePopover" name="Close"
+[08:30:37] - **PASS** W source: database picker is present: 
+[08:30:37] - **PASS** W source: database list opens: 
+[08:30:40] - W source: database list text: ????? ???????? ??? ??????? | LocalDB: start MSSQLLocalDB exit 0, state Running. | CompareA | CompareB | master | model | msdb | tempdb
+[08:30:40] - **PASS** W source: database list shows no exception: exception text: 
+[08:30:40] - shot W source-database-list.png: 280x244 colors=34 printwindow=True
+[08:30:40] inline image W source-database-list.png 5683 bytes
+[08:30:40] - **PASS** W source: database list shows CompareA: names: CompareA, CompareB, master, model, msdb, tempdb
+[08:30:40] - W source: clicked the row "CompareA" at 597,314
+[08:30:40] - **PASS** W source: a database row can be clicked: 
+[08:30:41] - **PASS** W source: the clicked row is selected: selected: CompareA
+[08:30:43] - **PASS** W source: the pill shows the chosen database: window texts: ICS | ICS COMPARE 3.1.2 | CompareA | (localdb)\MSSQLLocalDB · Windows login | ? | ? | CompareA | (localdb)\MSSQLLocalDB · Windows login | ? | ?????? ? ??????? | ??????? ? ?????? | ?
+[08:30:43] - **PASS** W target: pill is present: 
+[08:30:44] - **PASS** W target: popover opens: 
+[08:30:45] - **PASS** W target: popover has a close button: id="CloseTargetPopover" name="Close"
+[08:30:46] - **PASS** W target: database picker is present: 
+[08:30:46] - **PASS** W target: database list opens: 
+[08:30:49] - W target: database list text: ????? ???????? ??? ??????? | LocalDB: start MSSQLLocalDB exit 0, state Running. | CompareA | CompareB | master | model | msdb | tempdb
+[08:30:49] - **PASS** W target: database list shows no exception: exception text: 
+[08:30:49] - shot W target-database-list.png: 280x244 colors=34 printwindow=True
+[08:30:49] inline image W target-database-list.png 5683 bytes
+[08:30:49] - **PASS** W target: database list shows CompareB: names: CompareA, CompareB, master, model, msdb, tempdb
+[08:30:49] - W target: clicked the row "CompareB" at 251,344
+[08:30:49] - **PASS** W target: a database row can be clicked: 
+[08:30:50] - **PASS** W target: the clicked row is selected: selected: CompareB
+[08:30:52] - **PASS** W target: the pill shows the chosen database: window texts: ICS | ICS COMPARE 3.1.2 | CompareA | (localdb)\MSSQLLocalDB · Windows login | ? | ? | CompareB | (localdb)\MSSQLLocalDB · Windows login | ? | ?????? ? ??????? | ??????? ? ?????? | ?
+[08:30:55] - compare dialog: seen=True, closed after 3.1 s
+[08:30:58] - W: the Windows-auth pair compared: rows=5; status=""; nothing-to-compare notice=""
+[08:30:58] - **PASS** W: a Windows-auth pair compares on its own: rows: 5; status: ; notice: 
+[08:30:58] - shot W-2-restored-connected.png: 1040x736 colors=184 printwindow=True (the window is mirrored, the picture was flipped back)
+[08:30:58] - **PASS** W: the source popover opens for the password: 
+[08:30:59] <details><summary>tree: the source popover, Windows auth (23)</summary>
+[08:30:59] ```
+[08:30:59] ControlType.Text | id="" | name="??????" | enabled=True | off=False
+[08:30:59] ControlType.Button | id="CloseSourcePopover" | name="Close" | enabled=True | off=False
+[08:30:59] ControlType.Text | id="" | name="?" | enabled=True | off=False
+[08:30:59] ControlType.Text | id="" | name="??? ???????" | enabled=True | off=False
+[08:30:59] ControlType.Text | id="" | name="SQL Server" | enabled=True | off=False
+[08:30:59] ControlType.Text | id="" | name="???????" | enabled=True | off=False
+[08:30:59] ControlType.Edit | id="" | name="" | enabled=True | off=False
+[08:30:59] ControlType.Text | id="" | name="??????" | enabled=True | off=False
+[08:30:59] ControlType.RadioButton | id="" | name="Windows login" | enabled=True | off=False
+[08:30:59] ControlType.Text | id="" | name="Windows" | enabled=True | off=False
+[08:30:59] ControlType.RadioButton | id="" | name="SQL Server login" | enabled=True | off=False
+[08:30:59] ControlType.Text | id="" | name="SQL Server" | enabled=True | off=False
+[08:30:59] ControlType.Text | id="" | name="??? ????????" | enabled=True | off=False
+[08:30:59] ControlType.Edit | id="" | name="" | enabled=True | off=False
+[08:30:59] ControlType.Text | id="" | name="???? ????" | enabled=True | off=False
+[08:30:59] ControlType.Edit | id="SourcePasswordBox" | name="" | enabled=True | off=False
+[08:30:59] ControlType.Text | id="" | name="????? ????????" | enabled=True | off=False
+[08:30:59] ControlType.Button | id="SourceDatabasePicker" | name="Pick a database" | enabled=True | off=False
+[08:30:59] ControlType.Text | id="" | name="CompareA" | enabled=True | off=False
+[08:30:59] ControlType.Text | id="" | name="?" | enabled=True | off=False
+[08:31:00] ControlType.Text | id="" | name="??? ???? ??????? ?????? ????? ???????? ???? ???? ???????. ???? ?????? ??? ?? ???? ????." | enabled=True | off=False
+[08:31:00] ControlType.Button | id="SourceConnectionDone" | name="Done" | enabled=True | off=False
+[08:31:00] ControlType.Text | id="" | name="??" | enabled=True | off=False
+[08:31:00] ```
+[08:31:00] </details>
+[08:31:00] - W: the authentication control found: id="" name="Windows login" type=ControlType.RadioButton
+[08:31:01] <details><summary>tree: the source popover, after the auth switch (23)</summary>
+[08:31:01] ```
+[08:31:01] ControlType.Text | id="" | name="??????" | enabled=True | off=False
+[08:31:01] ControlType.Button | id="CloseSourcePopover" | name="Close" | enabled=True | off=False
+[08:31:01] ControlType.Text | id="" | name="?" | enabled=True | off=False
+[08:31:01] ControlType.Text | id="" | name="??? ???????" | enabled=True | off=False
+[08:31:01] ControlType.Text | id="" | name="SQL Server" | enabled=True | off=False
+[08:31:01] ControlType.Text | id="" | name="???????" | enabled=True | off=False
+[08:31:01] ControlType.Edit | id="" | name="" | enabled=True | off=False
+[08:31:01] ControlType.Text | id="" | name="??????" | enabled=True | off=False
+[08:31:01] ControlType.RadioButton | id="" | name="Windows login" | enabled=True | off=False
+[08:31:01] ControlType.Text | id="" | name="Windows" | enabled=True | off=False
+[08:31:01] ControlType.RadioButton | id="" | name="SQL Server login" | enabled=True | off=False
+[08:31:01] ControlType.Text | id="" | name="SQL Server" | enabled=True | off=False
+[08:31:01] ControlType.Text | id="" | name="??? ????????" | enabled=True | off=False
+[08:31:01] ControlType.Edit | id="" | name="" | enabled=True | off=False
+[08:31:01] ControlType.Text | id="" | name="???? ????" | enabled=True | off=False
+[08:31:01] ControlType.Edit | id="SourcePasswordBox" | name="" | enabled=True | off=False
+[08:31:01] ControlType.Text | id="" | name="????? ????????" | enabled=True | off=False
+[08:31:01] ControlType.Button | id="SourceDatabasePicker" | name="Pick a database" | enabled=True | off=False
+[08:31:01] ControlType.Text | id="" | name="CompareA" | enabled=True | off=False
+[08:31:01] ControlType.Text | id="" | name="?" | enabled=True | off=False
+[08:31:01] ControlType.Text | id="" | name="??? ???? ??????? ?????? ????? ???????? ???? ???? ???????. ???? ?????? ??? ?? ???? ????." | enabled=True | off=False
+[08:31:01] ControlType.Button | id="SourceConnectionDone" | name="Done" | enabled=True | off=False
+[08:31:01] ControlType.Text | id="" | name="??" | enabled=True | off=False
+[08:31:01] ```
+[08:31:01] </details>
+[08:31:01] - W: edit fields after the switch: [0] id="" | [1] id="" | [2] id="SourcePasswordBox"
+[08:31:01] - **FAIL** W: a user name field is available for the SQL login: no edit whose id mentions user or login
+[08:31:01] - **PASS** W: the popover has a password field: id="SourcePasswordBox"
+[08:31:01] - W: applied the SQL profile: True (auth switched: True)
+[08:31:06] - W: the saved source profile: sourceprofile={"Server":"(localdb)\\\\MSSQLLocalDB","Database":"CompareA","IntegratedSecurity":true,"UserName":"","ProtectedPassword":null,"Caption":"(localdb)\\\\MSSQLLocalDB / CompareA  (Windows auth)","ShortCaption":"CompareA \\u00B7 Windows"}
+[08:31:06] - **PASS** W: the password is not written in clear in databases.ini: file length 1005; password present in clear: False
+[08:31:06] - W: ProtectedPassword in the profile: ""
+[08:31:06] - **FAIL** W: the profile stores a protected password: ProtectedPassword: ""
+[08:31:06] - **FAIL** W: the saved profile records the SQL login: profile: sourceprofile={"Server":"(localdb)\\\\MSSQLLocalDB","Database":"CompareA","IntegratedSecurity":true,"UserName":"","ProtectedPassword":null,"Caption":"(localdb)\\\\MSSQLLocalDB / CompareA  (Windows auth)","ShortCaption":"CompareA \\u00B7 Windows"}
+[08:31:07] - window appeared: title "ICS COMPARE" 460x190 at 400ms
+[08:31:07] - shot splash-4.png: 460x190 colors=1 printwindow=True
+[08:31:07] inline image splash-4.png 892 bytes
+[08:31:07] - window appeared: title "ICS COMPARE - Databases" 1040x736 at 600ms
+[08:31:07] - shot splash-6.png: 1040x736 colors=9 printwindow=True (the window is mirrored, the picture was flipped back)
+[08:31:08] inline image splash-6.png 9995 bytes
+[08:31:11] - main window found by fallback: title "ICS COMPARE - Databases" 1040x736 class "HwndWrapper[IcsCompare.Databases;;a119f835-9020-4cab-8d12-f29bbde9c538]"
+[08:31:14] - W: on the next launch the source pill reads "Source database"
+[08:31:14] - **FAIL** W: the saved profile comes back on the next launch: source pill: "Source database"
+[08:31:16] <details><summary>tree: the source popover after the restart (23)</summary>
+[08:31:16] ```
+[08:31:16] ControlType.Text | id="" | name="??????" | enabled=True | off=False
+[08:31:16] ControlType.Button | id="CloseSourcePopover" | name="Close" | enabled=True | off=False
+[08:31:16] ControlType.Text | id="" | name="?" | enabled=True | off=False
+[08:31:16] ControlType.Text | id="" | name="??? ???????" | enabled=True | off=False
+[08:31:16] ControlType.Text | id="" | name="SQL Server" | enabled=True | off=False
+[08:31:16] ControlType.Text | id="" | name="???????" | enabled=True | off=False
+[08:31:16] ControlType.Edit | id="" | name="" | enabled=True | off=False
+[08:31:16] ControlType.Text | id="" | name="??????" | enabled=True | off=False
+[08:31:16] ControlType.RadioButton | id="" | name="Windows login" | enabled=True | off=False
+[08:31:16] ControlType.Text | id="" | name="Windows" | enabled=True | off=False
+[08:31:16] ControlType.RadioButton | id="" | name="SQL Server login" | enabled=True | off=False
+[08:31:16] ControlType.Text | id="" | name="SQL Server" | enabled=True | off=False
+[08:31:16] ControlType.Text | id="" | name="??? ????????" | enabled=True | off=False
+[08:31:16] ControlType.Edit | id="" | name="" | enabled=True | off=False
+[08:31:16] ControlType.Text | id="" | name="???? ????" | enabled=True | off=False
+[08:31:16] ControlType.Edit | id="SourcePasswordBox" | name="" | enabled=True | off=False
+[08:31:16] ControlType.Text | id="" | name="????? ????????" | enabled=True | off=False
+[08:31:16] ControlType.Button | id="SourceDatabasePicker" | name="Pick a database" | enabled=True | off=False
+[08:31:16] ControlType.Text | id="" | name="CompareA" | enabled=True | off=False
+[08:31:16] ControlType.Text | id="" | name="?" | enabled=True | off=False
+[08:31:16] ControlType.Text | id="" | name="??? ???? ??????? ?????? ????? ???????? ???? ???? ???????. ???? ?????? ??? ?? ???? ????." | enabled=True | off=False
+[08:31:16] ControlType.Button | id="SourceConnectionDone" | name="Done" | enabled=True | off=False
+[08:31:16] ControlType.Text | id="" | name="??" | enabled=True | off=False
+[08:31:16] ```
+[08:31:16] </details>
+[08:31:16] - W: the password field after the restart holds 0 characters
+[08:31:16] - shot W-3-password-back.png: 1040x736 colors=199 printwindow=True (the window is mirrored, the picture was flipped back)
+[08:31:17] - **FAIL** W: the password field comes back non-empty after the restart: characters in the field: 0
+[08:31:20] ## The app own logs
+[08:31:20] ### log startup.log (1518 bytes)
+[08:31:20] ```
+[08:31:20] splash shown at 1296 ms from process start (4703 ms from the process being created)
+main window shown at 2179 ms from process start (5578 ms from the process being created)
 read databases: source server='(localdb)\MSSQLLocalDB' database='' login='Windows login'
 read databases: source returned 6 name(s)
 read databases: target server='(localdb)\MSSQLLocalDB' database='' login='Windows login'
 read databases: target returned 6 name(s)
-splash shown at 149 ms from process start (260 ms from the process being created)
-main window shown at 341 ms from process start (450 ms from the process being created)
+splash shown at 280 ms from process start (459 ms from the process being created)
+main window shown at 613 ms from process start (789 ms from the process being created)
 read databases: source server='(localdb)\MSSQLLocalDB' database='CompareB' login='Windows login'
 read databases: source returned 6 name(s)
 read databases: target server='(localdb)\MSSQLLocalDB' database='CompareB' login='Windows login'
 read databases: target returned 6 name(s)
-splash shown at 152 ms from process start (268 ms from the process being created)
-main window shown at 344 ms from process start (457 ms from the process being created)
-splash shown at 161 ms from process start (276 ms from the process being created)
-main window shown at 352 ms from process start (468 ms from the process being created)
+splash shown at 237 ms from process start (419 ms from the process being created)
+main window shown at 562 ms from process start (741 ms from the process being created)
+read databases: source server='(localdb)\MSSQLLocalDB' database='CompareA' login='Windows login'
+read databases: source returned 6 name(s)
+read databases: target server='(localdb)\MSSQLLocalDB' database='CompareA' login='Windows login'
+read databases: target returned 6 name(s)
+splash shown at 234 ms from process start (419 ms from the process being created)
+main window shown at 574 ms from process start (755 ms from the process being created)
 
-[08:24:28] ```
-[08:24:29] RESULT: 52 checks, 0 failed
+[08:31:20] ```
+[08:31:20] RESULT: 75 checks, 5 failed

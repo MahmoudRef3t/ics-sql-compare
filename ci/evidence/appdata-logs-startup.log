@@ -1,16 +1,20 @@
-splash shown at 1096 ms from process start (4186 ms from the process being created)
-main window shown at 1784 ms from process start (4870 ms from the process being created)
+splash shown at 1296 ms from process start (4703 ms from the process being created)
+main window shown at 2179 ms from process start (5578 ms from the process being created)
 read databases: source server='(localdb)\MSSQLLocalDB' database='' login='Windows login'
 read databases: source returned 6 name(s)
 read databases: target server='(localdb)\MSSQLLocalDB' database='' login='Windows login'
 read databases: target returned 6 name(s)
-splash shown at 149 ms from process start (260 ms from the process being created)
-main window shown at 341 ms from process start (450 ms from the process being created)
+splash shown at 280 ms from process start (459 ms from the process being created)
+main window shown at 613 ms from process start (789 ms from the process being created)
 read databases: source server='(localdb)\MSSQLLocalDB' database='CompareB' login='Windows login'
 read databases: source returned 6 name(s)
 read databases: target server='(localdb)\MSSQLLocalDB' database='CompareB' login='Windows login'
 read databases: target returned 6 name(s)
-splash shown at 152 ms from process start (268 ms from the process being created)
-main window shown at 344 ms from process start (457 ms from the process being created)
-splash shown at 161 ms from process start (276 ms from the process being created)
-main window shown at 352 ms from process start (468 ms from the process being created)
+splash shown at 237 ms from process start (419 ms from the process being created)
+main window shown at 562 ms from process start (741 ms from the process being created)
+read databases: source server='(localdb)\MSSQLLocalDB' database='CompareA' login='Windows login'
+read databases: source returned 6 name(s)
+read databases: target server='(localdb)\MSSQLLocalDB' database='CompareA' login='Windows login'
+read databases: target returned 6 name(s)
+splash shown at 234 ms from process start (419 ms from the process being created)
+main window shown at 574 ms from process start (755 ms from the process being created)
