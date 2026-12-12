@@ -1883,13 +1883,28 @@ jobs:
                       if (-not $searchQ -and $editsQ -and $editsQ.Count -gt 0) { $searchQ = $editsQ[0] }
                       Check 'Q: the popover has a search field' ($null -ne $searchQ) (($idsQ | Select-Object -First 6) -join ' ; ')
                       if ($searchQ) {
-                          $itemsQ = Find-Type $popQ ([System.Windows.Automation.ControlType]::ListItem)
+                          $itemsQ = @()
+                          for ($wq = 0; $wq -lt 8; $wq++) {
+                              $lq = Find-Type $popQ ([System.Windows.Automation.ControlType]::ListItem)
+                              $dq = Find-Type $popQ ([System.Windows.Automation.ControlType]::DataItem)
+                              $acc = @()
+                              if ($lq) { $acc += @($lq) }
+                              if ($dq) { $acc += @($dq) }
+                              $itemsQ = $acc
+                              if (@($itemsQ).Count -ge 2) { break }
+                              Start-Sleep -Milliseconds 700
+                          }
                           $rowsBefore = 0
                           if ($itemsQ) { $rowsBefore = @($itemsQ).Count }
+                          Sum ('- Q: rows counted before typing (ListItem plus DataItem, after waiting): ' + $rowsBefore)
                           Sum ('- Q: rows in the popover before typing: ' + $rowsBefore)
                           try { $searchQ.GetCurrentPattern([System.Windows.Automation.ValuePattern]::Pattern).SetValue('Co') } catch { Sum ('- Q: setting the search text threw: ' + $_.Exception.Message) }
                           Start-Sleep -Seconds 2
-                          $itemsQ2 = Find-Type $popQ ([System.Windows.Automation.ControlType]::ListItem)
+                          $lq2 = Find-Type $popQ ([System.Windows.Automation.ControlType]::ListItem)
+                          $dq2 = Find-Type $popQ ([System.Windows.Automation.ControlType]::DataItem)
+                          $itemsQ2 = @()
+                          if ($lq2) { $itemsQ2 += @($lq2) }
+                          if ($dq2) { $itemsQ2 += @($dq2) }
                           $rowsAfter = 0
                           $namesQ = @()
                           if ($itemsQ2) { foreach ($it in $itemsQ2) { try { $rowsAfter = $rowsAfter + 1; $namesQ += $it.Current.Name } catch { } } }
@@ -2077,4 +2092,4 @@ jobs:
 
 # rerun marker 2
 
-# ui run marker
+# ui run marker 2
