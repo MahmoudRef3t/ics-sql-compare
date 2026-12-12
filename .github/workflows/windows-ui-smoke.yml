@@ -15,7 +15,7 @@ permissions:
 
 jobs:
   launch:
-    if: ${{ github.event_name == 'push' && contains(github.event.head_commit.message, 'rig-isolate-next-r3') }}
+    if: ${{ github.event_name == 'push' && contains(github.event.head_commit.message, 'rig-isolate-final') }}
     runs-on: windows-latest
     timeout-minutes: 45
     steps:
@@ -27,7 +27,7 @@ jobs:
         run: |
           Add-Type -AssemblyName System.IO.Compression | Out-Null
           New-Item -ItemType Directory -Force -Path app | Out-Null
-          $expected = '8A1AE5747CDB8D5E1B445EB56254899DD722553F631E6F678EDC37746BEDED66'
+          $expected = '5F93D330AD316F98BEF43779C21077756832FB24A95EE5ACE0757894BD40AD18'
           $exePath = 'app/IcsCompare.exe'
           $chunks = @(Get-ChildItem -Path . -Filter 'chunk-*.b64' -File | Sort-Object Name)
           if ($chunks.Count -eq 0) { throw 'no build chunks on the branch, so there is nothing to launch' }
@@ -54,7 +54,7 @@ jobs:
         shell: powershell
         run: |
           $ErrorActionPreference = 'Stop'
-          $out = 'ci/evidence3314next-r3'
+          $out = 'ci/evidence3314final'
           New-Item -ItemType Directory -Force -Path $out | Out-Null
           $script:lines = @()
           @'
@@ -351,6 +351,31 @@ jobs:
               Note ('Compare {0}: observed completion={1}; elapsed={2:N2}s; initial working set={3}; peak sampled working set={4}; final working set={5}; private={6} bytes; message probes answered={7}; missed={8}; {9}' -f $Round,[bool]$done,$sw.Elapsed.TotalSeconds,$startWorking,$peak,$proc.WorkingSet64,$proc.PrivateMemorySize64,$responsive,$missed,$done)
               return $done
           }
+              function Cards([IntPtr]$w,[string]$tag) {
+                  $hits=@()
+                  try {
+                      foreach ($el in [System.Windows.Automation.AutomationElement]::FromHandle($w).FindAll([System.Windows.Automation.TreeScope]::Descendants,[System.Windows.Automation.Condition]::TrueCondition)) {
+                          try {
+                              $n=$el.Current.Name
+                              if (-not $n) { continue }
+                              if ($n -match '(?i)^(changed objects|different|only in source|only in target|objects$|[0-9,]+ of [0-9,]+$)') { $hits+=$n }
+                          } catch {}
+                      }
+                  } catch {}
+                  Note ("$tag card text: " + (($hits | Select-Object -Unique) -join ' | '))
+              }
+              function Header([IntPtr]$w,[string]$tag) {
+                  try {
+                      foreach ($el in [System.Windows.Automation.AutomationElement]::FromHandle($w).FindAll([System.Windows.Automation.TreeScope]::Descendants,[System.Windows.Automation.Condition]::TrueCondition)) {
+                          try {
+                              if ($el.Current.ControlType.ProgrammaticName -ne 'ControlType.Button') { continue }
+                              $r=$el.Current.BoundingRectangle
+                              if ($r.Top -gt 175) { continue }
+                              Note ("$tag header button: id=$($el.Current.AutomationId) name=$($el.Current.Name) x=$([int]$r.Left) y=$([int]$r.Top) w=$([int]$r.Width) h=$([int]$r.Height)")
+                          } catch {}
+                      }
+                  } catch {}
+              }
               function Wait-Popup([System.Diagnostics.Process]$proc,[object[]]$prior,[string]$Pattern) {
                   $until=(Get-Date).AddSeconds(12)
                   do {
@@ -509,7 +534,7 @@ jobs:
                       $left=Probe $main -5 'Five-pixel probe left'
                       if ([Math]::Abs($right) -le 2 -and [Math]::Abs($left) -le 2) { Note 'Grip verdict from the probes: unproven, neither 5 px move took' } else { Note 'Grip verdict from the probes: confirmed, at least one 5 px move took' }
                       Drag-Center $main ([int]$win.Left+300+5); Geometry $main 'Dragged toward objects 300 px'; Shot-Win $main 'splitter-300.png'
-                      Drag-Center $main ([int][Math]::Min($win.Right-4,$desk.Right-4)); Geometry $main 'Right extreme'; Shot-Win $main 'splitter-right.png'
+                      Drag-Center $main ([int][Math]::Min($win.Right-4,$desk.Right-4)); Geometry $main 'Right extreme'; Shot-Win $main 'splitter-right.png'; Cards $main 'Right extreme'; Header $main 'Right extreme'
                       $h2=Split-Handle $main
                       if ($h2 -and $h2.Current.BoundingRectangle.Left -lt ($win.Right-20)) {
                           Drag-Center $main ([int](($win.Left+$win.Right)/2)); Geometry $main 'Dragged back toward the middle in the same session'; Shot-Win $main 'right-recovered.png'
@@ -550,7 +575,7 @@ jobs:
                       }
                   }
                   elseif ($scenario -eq 'left') { Drag-Split $main 'left'; Geometry $main 'Left extreme' }
-                  else { Shot-Win $main "fresh-$scenario.png" }
+                  else { Shot-Win $main "fresh-$scenario.png"; Cards $main "Fresh $scenario"; Header $main "Fresh $scenario" }
               }
               if (-not $p.HasExited) { Stop-Process -Id $p.Id -Force; $p.WaitForExit(5000) | Out-Null }
               Sql master "IF DB_ID('$ApplyDb') IS NOT NULL THROW 50002, 'Apply rig database already exists, refusing to overwrite', 1;" | Out-Null
@@ -669,7 +694,7 @@ jobs:
         run: |
           git config user.email 'actions@github.com'
           git config user.name 'ui-matrix'
-          git add -f ci/evidence3314next-r3
+          git add -f ci/evidence3314final
           git commit -m 'evidence: the launch of the build under test [skip ci]'
           if ($LASTEXITCODE -ne 0) { Write-Host 'nothing new to commit' }
           git pull --rebase origin ci/windows-ui-smoke
@@ -679,6 +704,6 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: launch-evidence-next-r3
-          path: ci/evidence3314next-r3
+          name: launch-evidence-final
+          path: ci/evidence3314final
           if-no-files-found: warn
