@@ -1,0 +1,188 @@
+﻿SQL facts before app launch: Rig3314Source
+objects|FN|50
+objects|P |51
+objects|TR|10
+objects|U |2003
+objects|V |50
+rows|T0000|300000
+rows|T0001|50000
+rows|T0002|25000
+column|ProbeColumns.Name|160
+index|IX_ProbeIndexes|1|Code
+index|IX_ProbeIndexes|2|State
+procedure|CREATE PROCEDURE dbo.ProbeProcedure AS SELECT 11 AS Marker; -- 0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 012345
+presence|SourceOnlyObject|1
+presence|TargetOnlyObject|0
+SQL facts before app launch: Rig3314Peer
+objects|FN|50
+objects|P |51
+objects|TR|10
+objects|U |2003
+objects|V |50
+rows|T0000|300000
+rows|T0001|50000
+rows|T0002|25000
+column|ProbeColumns.Name|80
+index|IX_ProbeIndexes|1|Code
+procedure|CREATE PROCEDURE dbo.ProbeProcedure AS SELECT 22 AS Marker; -- 0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 012345
+presence|SourceOnlyObject|0
+presence|TargetOnlyObject|1
+SQL facts before app launch: Rig3314Scratch
+objects|FN|50
+objects|P |51
+objects|TR|10
+objects|U |2003
+objects|V |50
+rows|T0000|300000
+rows|T0001|50000
+rows|T0002|25000
+column|ProbeColumns.Name|80
+index|IX_ProbeIndexes|1|Code
+procedure|CREATE PROCEDURE dbo.ProbeProcedure AS SELECT 22 AS Marker; -- 0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 012345
+presence|SourceOnlyObject|0
+presence|TargetOnlyObject|1
+- photographed 01-native.png
+FileVersion: 3.3.14.0
+Window title: ICS COMPARE - Databases
+Window version text: ICS COMPARE 3.3.14
+Exception-text matches: 0
+Round 1 progress at 0.378 s: COMPARING | Starting…
+- photographed busy-compare-1.png
+Round 1 progress at 1.224 s: COMPARING | Reading source: tables and columns…
+Round 1 progress at 2.029 s: COMPARING | Reading target: indexes…
+Round 1 progress at 2.793 s: COMPARING | Reading source: views, procedures and functions…
+Round 1 progress at 3.205 s: COMPARING | Reading source: permissions…
+Round 1 progress at 3.899 s: 
+Compare 1: observed completion=True; elapsed=3.94s; initial working set=192884736; peak sampled working set=223141888; final working set=240971776; private=146104320 bytes; message probes answered=9; missed=0; 4 of 4 objects selected
+- photographed compared-1024x700.png
+Count and footer text: 4 of 2,164 | Read at 23:01:12. | 4 of 4 objects selected | 2160 identical objects are hidden. Nothing has been run.
+- photographed compared-maximized.png
+Maximized bounds: 1040x736
+- photographed procedure-selected.png
+SQL length/newlines/marker Rig3314Source: 576|0|559
+SQL length/newlines/marker Rig3314Scratch: 576|0|559
+SourceDefinition text length=576; LF=0; CR=0; marker=True
+SourceDefinition scroll min=0, current=0, max=3773.4
+TargetDefinition text length=576; LF=0; CR=0; marker=True
+TargetDefinition scroll min=0, current=0, max=3774.4
+Long-line code view before scrolling: SourceDefinition text length=576; LF=0; CR=0; farMarker=True; endMarker=False; head=CREATE PROCEDURE dbo.ProbeProcedure AS SELECT 11 AS Marker; 
+Long-line code view before scrolling: TargetDefinition text length=576; LF=0; CR=0; farMarker=True; endMarker=False; head=CREATE PROCEDURE dbo.ProbeProcedure AS SELECT 22 AS Marker; 
+Scroll fraction 0 actual 0
+Scroll fraction 0 actual 0
+- photographed scroll-0.png
+Scroll fraction 0.025 actual 94.335
+Scroll fraction 0.025 actual 94.36
+- photographed scroll-0.025.png
+Scroll fraction 0.5 actual 1886.7
+Scroll fraction 0.5 actual 1887.2
+- photographed scroll-0.5.png
+Scroll fraction 0.75 actual 2830.05
+Scroll fraction 0.75 actual 2830.8
+- photographed scroll-0.75.png
+Scroll fraction 0.95 actual 3584.73
+Scroll fraction 0.95 actual 3585.68
+- photographed scroll-0.95.png
+Scroll fraction 1 actual 3773.4
+Scroll fraction 1 actual 3774.4
+- photographed scroll-1.png
+Pointer hit test before right-and-recover: type=ControlType.Thumb; id=PaneSplitter; name=Drag to give the objects or the definitions more room
+Splitter transform CanMove=True
+Fresh right-and-recover, requested 1024: window 1024x700; splitter x=409, w=9, h=505; pixels left/right=409/606
+Fresh right-and-recover, requested 1024: SourceDefinition x=430 width=260
+Fresh right-and-recover, requested 1024: TargetDefinition x=700 width=259
+Five-pixel probe right: asked 5 px; left before=409 after=415 delta=6
+Five-pixel probe left: asked -5 px; left before=415 after=413 delta=-2
+Grip verdict from the probes: confirmed, at least one 5 px move took
+Dragged toward objects 300 px: window 1024x700; splitter x=327, w=9, h=505; pixels left/right=327/688
+Dragged toward objects 300 px: SourceDefinition x=348 width=261
+Dragged toward objects 300 px: TargetDefinition x=619 width=260
+- photographed splitter-300.png
+Right extreme: window 1024x700; splitter x=1015, w=9, h=505; pixels left/right=1015/0
+Right extreme: SourceDefinition x=1035 width=261
+Right extreme: TargetDefinition x=1306 width=260
+- photographed splitter-right.png
+The grip is not inside the window after the right drag, so a return drag cannot start
+Focus after request: id=PaneSplitter; type=ControlType.Thumb; hasKeyboardFocus=True
+Keyboard after one Right: window 1024x700; splitter x=1025, w=9, h=505; pixels left/right=1025/-10
+Keyboard after 200 Right: window 1024x700; splitter x=3025, w=9, h=505; pixels left/right=3025/-2010
+- photographed keyboard-right.png
+Keyboard after 200 Left: window 1024x700; splitter x=1025, w=9, h=505; pixels left/right=1025/-10
+- photographed keyboard-left.png
+Pointer hit test before left: type=ControlType.Thumb; id=PaneSplitter; name=Drag to give the objects or the definitions more room
+Splitter transform CanMove=True
+Fresh left, requested 1024: window 1024x700; splitter x=409, w=9, h=505; pixels left/right=409/606
+Fresh left, requested 1024: SourceDefinition x=430 width=260
+Fresh left, requested 1024: TargetDefinition x=700 width=259
+Drag left: window 1024x700; splitter x=327, w=9, h=505; pixels left/right=327/688
+- photographed splitter-left.png
+Left extreme: window 1024x700; splitter x=327, w=9, h=505; pixels left/right=327/688
+Left extreme: SourceDefinition x=348 width=260
+Left extreme: TargetDefinition x=618 width=260
+Pointer hit test before 940: type=ControlType.Thumb; id=PaneSplitter; name=Drag to give the objects or the definitions more room
+Splitter transform CanMove=True
+Fresh 940, requested 940: window 940x700; splitter x=407, w=9, h=505; pixels left/right=407/524
+Fresh 940, requested 940: SourceDefinition x=427 width=259
+Fresh 940, requested 940: TargetDefinition x=696 width=258
+- photographed fresh-940.png
+Pointer hit test before below-minimum: type=ControlType.Thumb; id=PaneSplitter; name=Drag to give the objects or the definitions more room
+Splitter transform CanMove=True
+Fresh below-minimum, requested 600: window 940x700; splitter x=407, w=9, h=505; pixels left/right=407/524
+Fresh below-minimum, requested 600: SourceDefinition x=427 width=259
+Fresh below-minimum, requested 600: TargetDefinition x=696 width=258
+- photographed fresh-below-minimum.png
+End-to-end pass starts on a fresh copy Rig3314Apply seeded from the same definition as the scratch target
+End-to-end pills: Rig3314Source | Rig3314Apply | (localdb)\MSSQLLocalDB / Rig3314Source | (localdb)\MSSQLLocalDB / Rig3314Apply
+Round 1 progress at 0.472 s: COMPARING | Starting…
+- photographed busy-compare-1.png
+Round 1 progress at 1.07 s: COMPARING | Reading target: tables and columns…
+Round 1 progress at 1.584 s: COMPARING | Reading target: indexes…
+Round 1 progress at 2.563 s: COMPARING | Reading source: views, procedures and functions…
+Round 1 progress at 2.952 s: COMPARING | Reading target: views, procedures and functions…
+Round 1 progress at 3.583 s: 
+Compare 1: observed completion=True; elapsed=3.62s; initial working set=209571840; peak sampled working set=229175296; final working set=240861184; private=154853376 bytes; message probes answered=7; missed=0; 4 of 4 objects selected
+- photographed apply-01-compared.png
+End-to-end footer: 4 of 2,164 | Read at 23:02:04. | 4 of 4 objects selected | 2160 identical objects are hidden. Nothing has been run.
+Tickable box at 60,312 state=On
+Tickable box at 60,361 state=On
+Tickable box at 60,410 state=On
+Tickable box at 60,459 state=On
+Tickable boxes found=4; not On=0
+- photographed apply-03-preview.png
+Apply preview text: RUN THESE STATEMENTS? ~ 5 statement(s) on  runnervm97w80\LOCALDB#69B0F88A / Rig3314Apply ~ rename dbo.TargetOnlyObject to SourceOnlyObject ~ • ~ rename dbo.TargetOnlyObject to SourceOnlyObject ~ drop index IX_ProbeIndexes on dbo.ProbeIndexes ~ • ~ drop index IX_ProbeIndexes on dbo.ProbeIndexes ~ alter column Name to nvarchar(80) ~ • ~ alter column Name to nvarchar(80) ~ create index IX_ProbeIndexes on dbo.ProbeIndexes ~ • ~ create index IX_ProbeIndexes on dbo.ProbeIndexes ~ create or alter stored procedure dbo.ProbeProcedure ~ • ~ create or alter stored procedure dbo.ProbeProcedure ~ 1 of these drop objects and cannot be undone by re-running the comparison. ~ Everything runs inside one transaction: if a statement fails, the whole script is rolled back. A rollback script is saved next to the log. ~ Cancel ~ Cancel ~ Apply the statements ~ Apply  5  statements
+Confirmed disposable destination: 5 statement(s) on  runnervm97w80\LOCALDB#69B0F88A / Rig3314Apply
+Save script saved-script.sql: no save dialog appeared
+Script saved before Apply: no saved script to compare
+Apply status probes: 1 answered, 0 missed; status: One transaction. If a statement fails, everything is rolled back.
+- photographed apply-04-applied.png
+Save script saved-script-after-apply.sql: no save dialog appeared
+Script saved after Apply: no saved script to compare
+Apply copy after the run: objects|FN|50
+Apply copy after the run: objects|P |51
+Apply copy after the run: objects|TR|10
+Apply copy after the run: objects|U |2003
+Apply copy after the run: objects|V |50
+Apply copy after the run: rows|T0000|300000
+Apply copy after the run: rows|T0001|50000
+Apply copy after the run: rows|T0002|25000
+Apply copy after the run: column|ProbeColumns.Name|160
+Apply copy after the run: index|IX_ProbeIndexes|1|Code
+Apply copy after the run: index|IX_ProbeIndexes|2|State
+Apply copy after the run: procedure|CREATE   PROCEDURE dbo.ProbeProcedure AS SELECT 11 AS Marker; -- 0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 0123
+Apply copy after the run: presence|SourceOnlyObject|1
+Apply copy after the run: presence|TargetOnlyObject|0
+Apply copy definition lines: 578|0
+Multiline definition Rig3314Source: 387|14|361
+Multiline definition Rig3314Scratch: 387|14|361
+Round 1 progress at 0.481 s: COMPARING | Starting…
+- photographed busy-compare-1.png
+Round 1 progress at 0.977 s: COMPARING | Reading target: tables and columns…
+Round 1 progress at 1.394 s: COMPARING | Reading target: indexes…
+Round 1 progress at 2.219 s: COMPARING | Reading source: keys and constraints…
+Round 1 progress at 2.576 s: COMPARING | Reading target: views, procedures and functions…
+Round 1 progress at 3.078 s: COMPARING | Reading target: bodies of the objects that differ…
+Round 1 progress at 3.56 s: 
+Compare 1: observed completion=True; elapsed=3.60s; initial working set=195227648; peak sampled working set=221941760; final working set=233771008; private=148623360 bytes; message probes answered=8; missed=0; 4 of 4 objects selected
+- photographed multiline-selected.png
+Multiline count text: 4 of 2,164 | Read at 23:02:38. | 4 of 4 objects selected | 2160 identical objects are hidden. Nothing has been run.
+Multiline code view: SourceDefinition text length=119; LF=6; CR=0; farMarker=False; endMarker=False; head=⋯ 1 lines BEGIN SET NOCOUNT ON; DECLARE @a int = 1;
+Multiline code view: TargetDefinition text length=119; LF=6; CR=0; farMarker=False; endMarker=False; head=⋯ 1 lines BEGIN SET NOCOUNT ON; DECLARE @a int = 9;
