@@ -1,4 +1,4 @@
-# run marker: 3.0.37 connection pool fix, delivery candidate
+# run marker: 3.0.38 LocalDB start fix, delivery candidate
 # Full UI matrix for an ICS SQL COMPARE build on a real Windows runner.
 # The build under test is the zip committed next to this workflow (ci/3.0.2), sha256 checked first.
 name: windows-ui-matrix
@@ -32,8 +32,8 @@ jobs:
         run: |
           Add-Type -AssemblyName System.IO.Compression | Out-Null
           New-Item -ItemType Directory -Force -Path app, assets | Out-Null
-          $ver = '3.0.37'
-          $expected = '8053A2BEDA4A718A94573C980E4E8053F49F9CA935367B5269978FA2A8B7261D'
+          $ver = '3.0.38'
+          $expected = '3343E4C16DE9E06243AE4DBC5FAB8A395EEA1795D5F7D987B5AA4233905A9E63'
           $exePath = 'app/IcsCompare.exe'
           $chunks = @(Get-ChildItem -Path . -Filter 'chunk-*.b64' -File | Sort-Object Name)
           if ($chunks.Count -gt 0) {
@@ -94,7 +94,7 @@ jobs:
       - name: Publish the build to the branch so it has a download link
         shell: powershell
         run: |
-          $target = 'ics-compare-3.0.37-single-767eb23d.exe'
+          $target = 'ics-compare-3.0.38-single-f9f7ba3f.exe'
           if (Test-Path $target) { Write-Host ('the build is already on the branch: ' + $target); exit 0 }
           Copy-Item 'app/IcsCompare.exe' $target -Force
           git config user.name 'github-actions[bot]'
@@ -162,7 +162,7 @@ jobs:
           UISMOKE_SERVER: '(localdb)\MSSQLLocalDB'
           UISMOKE_DB_A: 'CompareA'
           UISMOKE_DB_B: 'CompareB'
-          PRODUCT_VERSION: '3.0.37'
+          PRODUCT_VERSION: '3.0.38'
         run: |
           # Full UI matrix for an ICS SQL COMPARE build on a real Windows runner.
           # Phase A: set both sides the way a person would (popovers + database picker), then Compare.
