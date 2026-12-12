@@ -20,7 +20,6 @@ permissions:
 jobs:
   ui:
     if: ${{ !contains(github.event.head_commit.message, 'publish-release') }}
-    timeout-minutes: 25
     runs-on: windows-latest
     timeout-minutes: 45
     steps:
