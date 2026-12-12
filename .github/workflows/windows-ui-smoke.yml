@@ -15,7 +15,7 @@ permissions:
 
 jobs:
   launch:
-    if: ${{ github.event_name == 'push' && contains(github.event.head_commit.message, 'rig-final-3314') }}
+    if: ${{ github.event_name == 'push' && contains(github.event.head_commit.message, 'rig-split-delta-579d') }}
     runs-on: windows-latest
     timeout-minutes: 45
     steps:
@@ -27,7 +27,7 @@ jobs:
         run: |
           Add-Type -AssemblyName System.IO.Compression | Out-Null
           New-Item -ItemType Directory -Force -Path app | Out-Null
-          $expected = 'C87451E9F7E7890D7ED2DF92472F2DDE9250B538784371CD6EDAFADAFCDB66B7'
+          $expected = '579D07998D8AA08B019F68682090A7F7DD650AF6FDF1AE4C762A8D01FD259E20'
           $exePath = 'app/IcsCompare.exe'
           $chunks = @(Get-ChildItem -Path . -Filter 'chunk-*.b64' -File | Sort-Object Name)
           if ($chunks.Count -eq 0) { throw 'no build chunks on the branch, so there is nothing to launch' }
@@ -54,7 +54,7 @@ jobs:
         shell: powershell
         run: |
           $ErrorActionPreference = 'Stop'
-          $out = 'ci/evidence3314final'
+          $out = 'ci/evidence3314delta'
           New-Item -ItemType Directory -Force -Path $out | Out-Null
           $script:lines = @()
           @'
@@ -324,6 +324,7 @@ jobs:
               foreach ($e2 in $root.FindAll([System.Windows.Automation.TreeScope]::Descendants,[System.Windows.Automation.Condition]::TrueCondition)) { try { if (-not $e2.Current.IsOffscreen -and $e2.Current.Name -match 'ProbeProcedure' -and $e2.Current.ControlType.ProgrammaticName -match 'Text|ListItem|DataItem|TreeItem') { $row=$e2; break } } catch {} }
               if ($row) { Click-El $row; Start-Sleep -Milliseconds 500; Shot-Win $main 'procedure-selected.png' }
               $bars=0
+              $root=[System.Windows.Automation.AutomationElement]::FromHandle($main)
               foreach ($bar in $root.FindAll([System.Windows.Automation.TreeScope]::Descendants,[System.Windows.Automation.Condition]::TrueCondition)) {
                   try {
                       $c=$bar.Current
@@ -336,8 +337,26 @@ jobs:
                       }
                   } catch {}
               }
+              if ($bars -eq 0) {
+                  foreach ($bar2 in $root.FindAll([System.Windows.Automation.TreeScope]::Descendants,[System.Windows.Automation.Condition]::TrueCondition)) {
+                      try {
+                          $c2=$bar2.Current; $rr=$c2.BoundingRectangle
+                          if ($c2.AutomationId -notmatch '(?i)HorizontalScrollBar' -or $rr.Top -lt 270 -or $rr.Width -lt 80 -or $rr.Height -gt 24) { continue }
+                          $thumbCondition=[System.Windows.Automation.PropertyCondition]::new([System.Windows.Automation.AutomationElement]::ControlTypeProperty,[System.Windows.Automation.ControlType]::Thumb)
+                          $thumb2=$bar2.FindFirst([System.Windows.Automation.TreeScope]::Descendants,$thumbCondition)
+                          if (-not $thumb2) { continue }
+                          $r2=$thumb2.Current.BoundingRectangle
+                          if ($r2.IsEmpty -or $r2.Width -ge $rr.Width-20) { continue }
+                          [W]::DragTo([int]($r2.Left+$r2.Width/2),[int]($r2.Top+$r2.Height/2),[int]($rr.Right-12))
+                          $bars++; Start-Sleep -Milliseconds 250
+                          Note ("Dragged code scrollbar $bars to right edge")
+                      } catch {}
+                  }
+              }
               Note ('Code horizontal bars moved to maximum: ' + $bars)
               Shot-Win $main 'procedure-scroll-end.png'
+              [void][W]::ShowWindow($main,9); [void][W]::MoveWindow($main,0,0,940,700,$true); Start-Sleep -Milliseconds 650
+              Shot-Win $main 'compared-940.png'
               $before=@([W]::ForPid([uint32]$p.Id))
               Action $main 'RunOnTarget'
               $dlg=[IntPtr]::Zero; $until=(Get-Date).AddSeconds(8)
@@ -352,15 +371,15 @@ jobs:
                   Note ('Confirmation header (no Apply): ' + ((Names $dlg | Where-Object {$_ -match 'statement\(s\) on|Rig3314Scratch'}) -join ' | '))
                   $cancel=Find-Id $dlg 'CancelApply'; if ($cancel) { Click-El $cancel }
               } else { Note 'Confirmation was not detected; no Apply performed' }
-              [void][W]::ShowWindow($main,9); [void][W]::MoveWindow($main,0,0,1024,700,$true); Start-Sleep -Milliseconds 500
-              Measure-Split $main 'Before drag'
-              Drag-Split $main 'right'
-              $handle=Split-Handle $main
-              if ($handle -and $handle.Current.BoundingRectangle.Left -lt 990) {
-                  Drag-Split $main 'left'; Drag-Split $main 'middle'
-              } else {
-                  Note 'Right-drag collapse or offscreen handle; starting a fresh app to exercise left independently.'
-                  Stop-Process -Id $p.Id -Force; $p.WaitForExit(5000) | Out-Null
+              function Geometry([IntPtr]$w,[string]$tag) {
+                  Measure-Split $w $tag
+                  $el=Find-Id $w 'SourceDefinition'
+                  if ($el) { $rr=$el.Current.BoundingRectangle; Note ("$tag`: SourceDefinition x=$($rr.Left) width=$($rr.Width)") }
+                  $el=Find-Id $w 'TargetDefinition'
+                  if ($el) { $rr=$el.Current.BoundingRectangle; Note ("$tag`: TargetDefinition x=$($rr.Left) width=$($rr.Width)") }
+              }
+              foreach ($scenario in @('right-and-recover','left','940','below-minimum')) {
+                  if (-not $p.HasExited) { Stop-Process -Id $p.Id -Force; $p.WaitForExit(5000) | Out-Null }
                   Settings $ScratchDb
                   $p=Start-Process $exe -PassThru
                   $main=[IntPtr]::Zero; $deadline=(Get-Date).AddSeconds(30)
@@ -368,9 +387,22 @@ jobs:
                       foreach ($h2 in [W]::ForPid([uint32]$p.Id)) { if (Find-Id $h2 'Compare') { $main=$h2; break } }
                       if ($main -eq [IntPtr]::Zero) { Start-Sleep -Milliseconds 350 }
                   } while ($main -eq [IntPtr]::Zero -and (Get-Date) -lt $deadline)
-                  if ($main -ne [IntPtr]::Zero) {
-                      [void][W]::ShowWindow($main,9); [void][W]::MoveWindow($main,0,0,1024,700,$true); Start-Sleep -Milliseconds 500
-                      Measure-Split $main 'Fresh start before left'; Drag-Split $main 'left'; Drag-Split $main 'middle'
+                  if ($main -eq [IntPtr]::Zero) { Note "$scenario`: no main window"; continue }
+                  [void][W]::ShowWindow($main,9)
+                  $width=switch ($scenario) { '940' {940} 'below-minimum' {600} default {1024} }
+                  [void][W]::MoveWindow($main,0,0,$width,700,$true); Start-Sleep -Milliseconds 650
+                  Geometry $main "Fresh $scenario, requested $width"
+                  switch ($scenario) {
+                      'right-and-recover' {
+                          Drag-Split $main 'right'; Geometry $main 'Right extreme'
+                          $handle=Split-Handle $main
+                          $win=New-Object 'W+RECT'; [void][W]::GetWindowRect($main,[ref]$win)
+                          if ($handle -and $handle.Current.BoundingRectangle.Right -lt ($win.Right-15)) {
+                              Drag-Split $main 'middle'; Geometry $main 'Recovered in same session'; Shot-Win $main 'right-recovered.png'
+                          } else { Note 'Right extreme put the grip at the edge or out of reach; no false recovery attempt' }
+                      }
+                      'left' { Drag-Split $main 'left'; Geometry $main 'Left extreme' }
+                      default { Shot-Win $main "fresh-$scenario.png" }
                   }
               }
           } finally {
@@ -383,7 +415,7 @@ jobs:
         run: |
           git config user.email 'actions@github.com'
           git config user.name 'ui-matrix'
-          git add -f ci/evidence3314final
+          git add -f ci/evidence3314delta
           git commit -m 'evidence: the launch of the build under test [skip ci]'
           if ($LASTEXITCODE -ne 0) { Write-Host 'nothing new to commit' }
           git pull --rebase origin ci/windows-ui-smoke
@@ -394,5 +426,5 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: launch-evidence
-          path: ci/evidence3314final
+          path: ci/evidence3314delta
           if-no-files-found: warn
