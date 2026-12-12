@@ -1,4 +1,4 @@
-# run marker: 3.3.5 - padding rows no longer tinted: the panes are photographed and zoomed first, then the type filter cards, the timed compare on a pair with named primary keys, the row dump and the Arabic data
+# run marker: 3.3.5b - the same build with a table that has an extra column on one side, so the padding fix is proven: panes zoomed and read, the Arabic procedure selected through the search box, timed compare, row dump
 # Full UI matrix for an ICS SQL COMPARE build on a real Windows runner.
 # The build under test is the zip committed next to this workflow (ci/3.0.2), sha256 checked first.
 name: windows-ui-matrix
@@ -58,7 +58,7 @@ jobs:
         shell: powershell
         run: |
           $ErrorActionPreference = 'Stop'
-          $out = 'ci/evidence335/launch'
+          $out = 'ci/evidence335b/launch'
           New-Item -ItemType Directory -Force -Path $out | Out-Null
           $script:lines = @()
           function Note([string]$t) { $script:lines += $t; Write-Host $t }
@@ -166,7 +166,7 @@ jobs:
         run: |
           git config user.email 'actions@github.com'
           git config user.name 'ui-matrix'
-          git add -f ci/evidence335/launch
+          git add -f ci/evidence335b/launch
           git commit -m 'evidence: the launch of the build under test [skip ci]'
           if ($LASTEXITCODE -ne 0) { Write-Host 'nothing new to commit' }
           git pull --rebase origin ci/windows-ui-smoke
@@ -177,17 +177,17 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: launch-evidence
-          path: ci/evidence335/launch
+          path: ci/evidence335b/launch
           if-no-files-found: warn
 
       - name: Stop here when the window did not open
         shell: powershell
         run: |
-          $f = 'ci/evidence335/launch/launch.txt'
+          $f = 'ci/evidence335b/launch/launch.txt'
           if (-not (Test-Path $f)) { throw 'the launch left no evidence file' }
           $t = Get-Content $f -Raw
-          if ($t -match 'WINDOW-OPENED: no') { throw 'the window never opened, so the full pass does not run: read the crash dialog in ci/evidence335/launch' }
-          if ($t -match 'EXCEPTION-TEXT: [1-9]') { throw 'the window shows exception text, so the full pass does not run: read ci/evidence335/launch/launch.txt' }
+          if ($t -match 'WINDOW-OPENED: no') { throw 'the window never opened, so the full pass does not run: read the crash dialog in ci/evidence335b/launch' }
+          if ($t -match 'EXCEPTION-TEXT: [1-9]') { throw 'the window shows exception text, so the full pass does not run: read ci/evidence335b/launch/launch.txt' }
           Write-Host 'the window opened clean, the full pass may run'
 
   ui:
@@ -318,7 +318,8 @@ jobs:
           while ($n -lt 3600) {
             $name = 'T' + $n.ToString('0000')
             $a = "IF OBJECT_ID('dbo.$name') IS NULL CREATE TABLE dbo.$name (Id int NOT NULL CONSTRAINT PK_$name PRIMARY KEY, A nvarchar(50) NULL, B int NULL);"
-            if (($n % 10) -eq 0) { $b = "IF OBJECT_ID('dbo.$name') IS NULL CREATE TABLE dbo.$name (Id int NOT NULL CONSTRAINT PK_$name PRIMARY KEY, A nvarchar(120) NULL, B int NULL);" }
+            if ($n -eq 5) { $b = "IF OBJECT_ID('dbo.$name') IS NULL CREATE TABLE dbo.$name (Id int NOT NULL CONSTRAINT PK_$name PRIMARY KEY, A nvarchar(120) NULL, B int NULL, C nvarchar(20) NULL, D datetime NULL);" }
+            elseif (($n % 10) -eq 0) { $b = "IF OBJECT_ID('dbo.$name') IS NULL CREATE TABLE dbo.$name (Id int NOT NULL CONSTRAINT PK_$name PRIMARY KEY, A nvarchar(120) NULL, B int NULL);" }
             else { $b = $a }
             $tables += $a; $tablesB += $b
             $n = $n + 1
@@ -1430,6 +1431,13 @@ jobs:
               $base = Count-List $main
               $swR.Stop()
               $mc0 = Id-Text $main 'MatchCount'
+              $wrF = New-Object 'W+RECT'; [void][W]::GetWindowRect($main, [ref]$wrF)
+              $lowF = $wrF.Top + [int](($wrF.Bottom - $wrF.Top) * 0.85)
+              $allF = All-Of $main
+              $footTexts = @()
+              if ($allF) { foreach ($e in $allF) { try { $c = $e.Current; $rr = $c.BoundingRectangle; if ($c.Name -and ($rr.Top -ge $lowF)) { $footTexts += ($c.Name + ' [' + $c.ControlType.ProgrammaticName.Replace('ControlType.','') + ' @' + [int]$rr.Left + ',' + [int]$rr.Top + ']') } } catch { } } }
+              Sum ('- Y: FOOTER-SWEEP: every string in the bottom band of the window with its position: ' + (($footTexts | Select-Object -First 20) -join ' | '))
+              Sum ('- Y: FOOTER-IDS: MatchCount reads "' + (Id-Text $main 'MatchCount') + '"; ObjectCount reads "' + (Id-Text $main 'ObjectCount') + '"; ChangedCount reads "' + (Id-Text $main 'ChangedCount') + '"; StatusLine reads "' + (Id-Text $main 'StatusLine') + '"')
               Sum ('- Y: COMPARE-TIMING: the compare took ' + [Math]::Round($swC.Elapsed.TotalSeconds, 1) + ' s from the click until the app stopped working, wait returned ' + $waited + '; reading the list count of ' + $base + ' took ' + [Math]::Round($swR.Elapsed.TotalSeconds, 2) + ' s')
               Check 'Y: the compare on the seeded pair finishes inside two minutes' ($swC.Elapsed.TotalSeconds -lt 120) ('took ' + [Math]::Round($swC.Elapsed.TotalSeconds, 1) + ' s')
               $rowNames = @()
@@ -1510,8 +1518,10 @@ jobs:
               $itemsY = Find-Type $main ([System.Windows.Automation.ControlType]::ListItem)
               if ($itemsY) { foreach ($it in $itemsY) { try { $nmY = $it.Current.Name; if ($nmY) { $rowsY += $it } } catch { } } }
               $target = $null
-              foreach ($r in $rowsY) { try { if ($r.Current.Name -match '^P00') { $target = $r; break } } catch { } }
+              foreach ($r in $rowsY) { try { if ($r.Current.Name -match 'T0005') { $target = $r; break } } catch { } }
+              if (-not $target) { foreach ($r in $rowsY) { try { if ($r.Current.Name -match 'T0000') { $target = $r; break } } catch { } } }
               if (-not $target -and $rowsY.Count -gt 0) { $target = $rowsY[0] }
+              if ($target) { try { Sum ('- Y: the object chosen for the pane capture is "' + $target.Current.Name + '"') } catch { } }
               if ($target) {
                   try {
                       $rr = $target.Current.BoundingRectangle
@@ -1610,12 +1620,23 @@ jobs:
                   Start-Sleep -Seconds 2
               }
               $procRow = $null
+              if ($searchBox) {
+                  try { $searchBox.GetCurrentPattern([System.Windows.Automation.ValuePattern]::Pattern).SetValue($arProc) } catch { }
+                  Start-Sleep -Seconds 3
+                  $foundP = -1; try { $foundP = Count-List $main } catch { }
+                  Sum ('- Y: searching for the Arabic procedure name left ' + $foundP + ' rows of ' + $base)
+              }
               $itemsAr2 = Find-Type $main ([System.Windows.Automation.ControlType]::ListItem)
               if ($itemsAr2) { foreach ($it in $itemsAr2) { try { if ($it.Current.Name -like ('*' + $arProc + '*')) { $procRow = $it; break } } catch { } } }
+              if (-not $procRow -and $itemsAr2) { foreach ($it in $itemsAr2) { try { if ($it.Current.Name -and ($it.Current.Name -match '[\u0600-\u06FF]')) { $procRow = $it; break } } catch { } } }
               if ($procRow) {
                   try { $rr2 = $procRow.Current.BoundingRectangle; [W]::Click([int]($rr2.Left + ($rr2.Width / 2)), [int]($rr2.Top + ($rr2.Height / 2))) } catch { }
                   Start-Sleep -Seconds 3
                   Shot $main 'Y-9-arabic-code.png' $false
+                  $hdrTexts = @(Text-Names $main ([System.Windows.Automation.ControlType]::Text))
+                  $hdrHit = @($hdrTexts | Where-Object { $_.Contains($arProc) }).Count
+                  Sum ('- Y: the pane header carries the Arabic procedure name: ' + ($hdrHit -gt 0) + ' (' + $hdrHit + ' elements name it)')
+                  Check 'Y: the Arabic procedure is the object selected in the panes' ($hdrHit -ge 1) ('elements naming it: ' + $hdrHit + '; first texts: ' + (($hdrTexts | Select-Object -First 12) -join ' | '))
                   $corpus = @()
                   foreach ($ct in @([System.Windows.Automation.ControlType]::Text, [System.Windows.Automation.ControlType]::Edit, [System.Windows.Automation.ControlType]::Document)) {
                       $elsAr = Find-Type $main $ct
@@ -1751,12 +1772,12 @@ jobs:
         if: always()
         shell: powershell
         run: |
-          New-Item -ItemType Directory -Force -Path ci/evidence335 | Out-Null
-          Copy-Item artifacts\* ci/evidence335 -Recurse -Force -ErrorAction SilentlyContinue
-          if (Test-Path matrix.mp4) { Copy-Item matrix.mp4 ci/evidence335 -Force }
+          New-Item -ItemType Directory -Force -Path ci/evidence335b | Out-Null
+          Copy-Item artifacts\* ci/evidence335b -Recurse -Force -ErrorAction SilentlyContinue
+          if (Test-Path matrix.mp4) { Copy-Item matrix.mp4 ci/evidence335b -Force }
           git config user.email 'actions@github.com'
           git config user.name 'ui-matrix'
-          git add -f ci/evidence335
+          git add -f ci/evidence335b
           git commit -m 'evidence from the UI matrix run [skip ci]'
           if ($LASTEXITCODE -ne 0) { Write-Host 'nothing new to commit' }
           git pull --rebase origin ci/windows-ui-smoke
