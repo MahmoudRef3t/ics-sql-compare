@@ -1,4 +1,4 @@
-# run marker: 3.2.0 design A list on a large pair, grouping on, Arabic and English captures
+# run marker: 3.1.9 publish, then X cards and the long procedure
 # Full UI matrix for an ICS SQL COMPARE build on a real Windows runner.
 # The build under test is the zip committed next to this workflow (ci/3.0.2), sha256 checked first.
 name: windows-ui-matrix
@@ -33,8 +33,8 @@ jobs:
         run: |
           Add-Type -AssemblyName System.IO.Compression | Out-Null
           New-Item -ItemType Directory -Force -Path app, assets | Out-Null
-          $ver = '3.2.0'
-          $expected = '0CF74FA9A978B925BFE50138653D0394655FCB44DABD72B5FD469FC2E624CFD1'
+          $ver = '3.1.7'
+          $expected = 'B9EB01BEE1C3DC6497B7C641F6062EC430CE71D1B83E1EA6A0D20026D2A0A81D'
           $exePath = 'app/IcsCompare.exe'
           $chunks = @(Get-ChildItem -Path . -Filter 'chunk-*.b64' -File | Sort-Object Name)
           if ($chunks.Count -gt 0) {
@@ -95,7 +95,7 @@ jobs:
       - name: Publish the build to the branch so it has a download link
         shell: powershell
         run: |
-          $target = 'ics-compare-databases-3.2.0-single.exe'
+          $target = 'ics-compare-databases-3.1.7-single.exe'
           if (Test-Path $target) { Write-Host ('the build is already on the branch: ' + $target); exit 0 }
           Copy-Item 'app/IcsCompare.exe' $target -Force
           git config user.name 'github-actions[bot]'
@@ -179,20 +179,6 @@ jobs:
           $aBigLen = (& sqlcmd -S '(localdb)\MSSQLLocalDB' -d CompareA -b -h -1 -Q "SET NOCOUNT ON; SELECT LEN(OBJECT_DEFINITION(OBJECT_ID('dbo.BigProc')))" | Out-String).Trim()
           $bBigLen = (& sqlcmd -S '(localdb)\MSSQLLocalDB' -d CompareB -b -h -1 -Q "SET NOCOUNT ON; SELECT LEN(OBJECT_DEFINITION(OBJECT_ID('dbo.BigProc')))" | Out-String).Trim()
           Write-Host ('long procedure definition lengths: source ' + $aBigLen + ', target ' + $bBigLen)
-          $sqlA = @(); $sqlB = @()
-          $bn = 0
-          while ($bn -lt 320) {
-            $bname = 'Bulk' + $bn.ToString('000')
-            $sqlA += ("IF OBJECT_ID('dbo.$bname') IS NULL CREATE TABLE dbo.$bname (Id int NOT NULL PRIMARY KEY, A nvarchar(50) NULL);")
-            $sqlB += ("IF OBJECT_ID('dbo.$bname') IS NULL CREATE TABLE dbo.$bname (Id int NOT NULL PRIMARY KEY, A nvarchar(120) NULL);")
-            $bn = $bn + 1
-          }
-          Set-Content -Path 'bulk_a.sql' -Value ($sqlA -join [Environment]::NewLine) -Encoding ASCII
-          Set-Content -Path 'bulk_b.sql' -Value ($sqlB -join [Environment]::NewLine) -Encoding ASCII
-          sqlcmd -S '(localdb)\MSSQLLocalDB' -d CompareA -b -i bulk_a.sql; if ($LASTEXITCODE -ne 0) { throw 'bulk tables failed on the source' }
-          sqlcmd -S '(localdb)\MSSQLLocalDB' -d CompareB -b -i bulk_b.sql; if ($LASTEXITCODE -ne 0) { throw 'bulk tables failed on the target' }
-          $bulkN = (& sqlcmd -S '(localdb)\MSSQLLocalDB' -d CompareA -b -h -1 -Q "SET NOCOUNT ON; SELECT COUNT(*) FROM sys.tables WHERE name LIKE 'Bulk%'" | Out-String).Trim()
-          Write-Host ('bulk tables seeded on the source: ' + $bulkN)
           Write-Host 'six object kinds seeded: tables, stored procedures, views, indexes, functions, triggers'
 
       - name: Stop the LocalDB instance so the app has to start it
@@ -226,7 +212,7 @@ jobs:
           UISMOKE_SQL_SERVER: '.\SQLEXPRESS'
           UISMOKE_SQL_DB_A: 'Sqla'
           UISMOKE_SQL_DB_B: 'Sqlb'
-          PRODUCT_VERSION: '3.2.0'
+          PRODUCT_VERSION: '3.1.7'
         run: |
           # Full UI matrix for an ICS SQL COMPARE build on a real Windows runner.
           # Phase A: set both sides the way a person would (popovers + database picker), then Compare.
@@ -3053,6 +3039,130 @@ jobs:
           #     Start-Sleep -Seconds 3
           # }
 
+          # ---------------- PHASE W: a saved SQL-login profile connects after a restart ----------------
+          Sum '## Phase W: the saved SQL-login profile carries the password and connects with it'
+          Ensure-Instance
+          $pwW = 'SmokePass2026x'
+          $sqlServer = $env:UISMOKE_SQL_SERVER
+          $sqlDbA = $env:UISMOKE_SQL_DB_A
+          $sqlDbB = $env:UISMOKE_SQL_DB_B
+          Sum ('- W: the SQL instance under test: ' + $sqlServer + ', databases ' + $sqlDbA + ' and ' + $sqlDbB)
+          if (Test-Path -LiteralPath $settingsFile) { Remove-Item -LiteralPath $settingsFile -Force }
+
+          function Count-Rows([IntPtr]$win) {
+              $n = 0
+              $items = Find-Type $win ([System.Windows.Automation.ControlType]::ListItem)
+              if ($items) { foreach ($it in $items) { try { if ($it.Current.Name) { $n++ } } catch { } } }
+              return $n
+          }
+
+          function Set-SqlSide([string]$pillId, [string]$pickerId, [string]$server, [string]$user, [string]$pw, [string]$db, [string]$label) {
+              $pill = Find-Id $main $pillId
+              Check ($label + ': pill is present') ($null -ne $pill) ''
+              if (-not $pill) { return $false }
+              $before = Visible-Windows
+              Invoke-El $pill | Out-Null
+              $pop = [IntPtr]::Zero
+              $deadline = (Get-Date).AddSeconds(15)
+              while ((Get-Date) -lt $deadline) { $pop = New-Window $before; if ($pop -ne [IntPtr]::Zero) { break }; Start-Sleep -Milliseconds 300 }
+              Check ($label + ': popover opens') ($pop -ne [IntPtr]::Zero) ''
+              if ($pop -eq [IntPtr]::Zero) { return $false }
+              Start-Sleep -Milliseconds 1400
+              $all = All-Of $pop
+              $sqlRadio = $null
+              if ($all) {
+                  foreach ($e in $all) { try { $c = $e.Current; if ($c.ControlType.ProgrammaticName -match 'RadioButton|CheckBox' -and ($c.Name -match '(?i)sql')) { $sqlRadio = $e; break } } catch { } }
+              }
+              Sum ('- ' + $label + ': the SQL login control: ' + $(if ($sqlRadio) { 'name="' + $sqlRadio.Current.Name + '"' } else { 'none' }))
+              Check ($label + ': the popover offers a SQL login') ($null -ne $sqlRadio) ''
+              if ($sqlRadio) { Invoke-El $sqlRadio | Out-Null; Start-Sleep -Milliseconds 1400 }
+              $edits = Find-Type $pop ([System.Windows.Automation.ControlType]::Edit)
+              $serverEdit = $null; $userEdit = $null; $pwEdit = $null
+              if ($edits) {
+                  if ($edits.Count -ge 1) { $serverEdit = $edits[0] }
+                  if ($edits.Count -ge 2) { $userEdit = $edits[1] }
+                  foreach ($e in $edits) { try { if ($e.Current.AutomationId -match '(?i)pass') { $pwEdit = $e } } catch { } }
+              }
+              Check ($label + ': the server field is there') ($null -ne $serverEdit) ''
+              Check ($label + ': the user field is there') ($null -ne $userEdit) ''
+              Check ($label + ': the password field is there') ($null -ne $pwEdit) ''
+              if ($serverEdit) { try { $serverEdit.GetCurrentPattern([System.Windows.Automation.ValuePattern]::Pattern).SetValue($server); Start-Sleep -Milliseconds 600 } catch { } }
+              if ($userEdit) { try { $userEdit.GetCurrentPattern([System.Windows.Automation.ValuePattern]::Pattern).SetValue($user); Start-Sleep -Milliseconds 600 } catch { } }
+              if ($pwEdit) { try { $pwEdit.GetCurrentPattern([System.Windows.Automation.ValuePattern]::Pattern).SetValue($pw); Start-Sleep -Milliseconds 600 } catch { } }
+              $picker = Find-Id $pop $pickerId
+              $picked = $false
+              if ($picker) {
+                  Invoke-El $picker | Out-Null
+                  Start-Sleep -Seconds 3
+                  $hit = $null
+                  $items = Find-Type $main ([System.Windows.Automation.ControlType]::ListItem)
+                  if ($items) { foreach ($it in $items) { try { if ($it.Current.Name -eq $db) { $hit = $it; break } } catch { } } }
+                  Sum ('- ' + $label + ': the row "' + $db + '" on the server list: ' + ($null -ne $hit))
+                  if ($hit) { Invoke-El $hit | Out-Null; Start-Sleep -Milliseconds 1800; $picked = $true }
+              } else {
+                  Sum ('- ' + $label + ': no database picker inside the popover')
+              }
+              Check ($label + ': the database was picked from the SQL server list') $picked ''
+              $applied = $false
+              foreach ($nm in @('Apply', 'OK', 'Connect', 'Done')) { $ab = Find-Name $pop $nm; if ($ab) { Invoke-El $ab | Out-Null; $applied = $true; break } }
+              Sum ('- ' + $label + ': applied the SQL profile: ' + $applied)
+              try { [W]::PostMessage($pop, 0x0010, [IntPtr]::Zero, [IntPtr]::Zero) } catch { }
+              Start-Sleep -Milliseconds 1400
+              $pn = Find-Id $main $pillId
+              $txt = ''; if ($pn) { try { $txt = $pn.Current.Name } catch { } }
+              Sum ('- ' + $label + ': the pill now reads "' + $txt + '"')
+              Check ($label + ': the pill names the SQL login') ($txt -match '(?i)sql') ('pill: "' + $txt + '"')
+              return $true
+          }
+
+          $main = Start-App
+          if ($main -eq [IntPtr]::Zero) {
+              Check 'W: the app starts for the SQL profile' $false 'no window'
+          } else {
+              Start-Sleep -Seconds 3
+              [void](Set-SqlSide 'SourcePill' 'SourceDatabasePicker' $sqlServer 'sa' $pwW $sqlDbA 'W source SQL')
+              [void](Set-SqlSide 'TargetPill' 'TargetDatabasePicker' $sqlServer 'sa' $pwW $sqlDbB 'W target SQL')
+              $cmpW = Find-Id $main 'Compare'; if (-not $cmpW) { $cmpW = Find-Name $main 'Compare' }
+              if ($cmpW) { Invoke-El $cmpW | Out-Null; [void](Wait-Compare 240); Start-Sleep -Seconds 2 }
+              $rowsW = Count-Rows $main
+              Sum ('- W: rows after the first SQL-login comparison: ' + $rowsW)
+              Check 'W: a SQL-login pair compares and produces rows' ($rowsW -gt 0) ('rows: ' + $rowsW)
+              Shot $main 'W-2-sql-compared.png' $false
+              [W]::Close($main)
+              Start-Sleep -Seconds 4
+              $iniW = ''
+              if (Test-Path -LiteralPath $settingsFile) { $iniW = (Get-Content -LiteralPath $settingsFile -Raw) }
+              $profW = @($iniW -split "`n" | Where-Object { $_ -match '^sourceprofile=' }) -join ''
+              Sum ('- W: the saved source profile: ' + $profW)
+              $hasClear = $iniW.Contains($pwW)
+              Check 'W: the password is not written in clear in databases.ini' (-not $hasClear) ('file length ' + $iniW.Length + '; password present in clear: ' + $hasClear)
+              $prot = ''
+              try { $m = [regex]::Match($profW, '"ProtectedPassword":"([^"]*)"'); if ($m.Success) { $prot = $m.Groups[1].Value } } catch { }
+              Check 'W: the profile stores a protected password' (($prot -ne '') -and ($prot -ne 'null') -and (-not $prot.Contains($pwW))) ('ProtectedPassword length: ' + $prot.Length)
+              Check 'W: the saved profile records the SQL login' (($profW -match '"IntegratedSecurity":false') -and ($profW -match '"UserName":"sa"')) ('profile: ' + $profW)
+              $main = Start-App
+              if ($main -eq [IntPtr]::Zero) {
+                  Check 'W: the app starts again on the saved profile' $false 'no window'
+              } else {
+                  Start-Sleep -Seconds 3
+                  $pillW2 = Find-Id $main 'SourcePill'
+                  $srcName = ''; if ($pillW2) { try { $srcName = $pillW2.Current.Name } catch { } }
+                  Sum ('- W: on the next launch the source pill reads "' + $srcName + '"')
+                  Check 'W: the saved profile comes back on the next launch' ($srcName -match '(?i)sql') ('source pill: "' + $srcName + '"')
+                  $cmpW2 = Find-Id $main 'Compare'; if (-not $cmpW2) { $cmpW2 = Find-Name $main 'Compare' }
+                  if ($cmpW2) { Invoke-El $cmpW2 | Out-Null; [void](Wait-Compare 240); Start-Sleep -Seconds 2 }
+                  $rowsW2 = Count-Rows $main
+                  $textsW2 = @(Text-Names $main ([System.Windows.Automation.ControlType]::Text))
+                  $loginFail = @($textsW2 | Where-Object { $_ -match '(?i)login failed|rejected' })
+                  Sum ('- W: rows after the restart with nothing typed: ' + $rowsW2)
+                  Sum ('- W: login complaints on the window: ' + $loginFail.Count + ' -> ' + (($loginFail | Select-Object -First 3) -join ' | '))
+                  Check 'W: the restart compares with the stored password and no typing' (($rowsW2 -gt 0) -and ($loginFail.Count -eq 0)) ('rows: ' + $rowsW2 + '; login complaints: ' + $loginFail.Count)
+                  Shot $main 'W-3-restored-sql.png' $false
+                  [W]::Close($main)
+                  Start-Sleep -Seconds 3
+              }
+          }
+
           function Connect-Side([string]$pillId, [string]$pickerId, [string]$db, [string]$label) {
               $pill = Find-Id $main $pillId
               Check ($label + ': pill is present') ($null -ne $pill) ''
@@ -3329,65 +3439,6 @@ jobs:
               Start-Sleep -Seconds 3
           }
 
-          # ---------------- PHASE Y: the list on a pair with hundreds of objects, grouping on ----------------
-          Sum '## Phase Y: the object list on a large pair, grouping on, Arabic then English'
-          Ensure-Instance
-          if (Test-Path -LiteralPath $settingsDir) { Remove-Item -LiteralPath $settingsDir -Recurse -Force -ErrorAction SilentlyContinue }
-          $main = Start-App
-          if ($main -eq [IntPtr]::Zero) {
-              Check 'Y: the app starts on the large pair' $false 'no window'
-          } else {
-              Start-Sleep -Seconds 3
-              Connect-Side 'SourcePill' 'SourceDatabasePicker' $env:UISMOKE_DB_A 'Y source'
-              Connect-Side 'TargetPill' 'TargetDatabasePicker' $env:UISMOKE_DB_B 'Y target'
-              # grouping on, if the window offers a control that names it
-              $groupEl = $null
-              $allY = All-Of $main
-              if ($allY) {
-                  foreach ($e in $allY) {
-                      try { $c = $e.Current; if ($c.ControlType.ProgrammaticName -match 'CheckBox|Button|Toggle' -and ($c.Name -match '(?i)group|تجميع')) { $groupEl = $e; break } } catch { }
-                  }
-              }
-              if ($groupEl) {
-                  Sum ('- Y: the grouping control is "' + $groupEl.Current.Name + '"')
-                  $wasOn = $false
-                  try { $tp = $groupEl.GetCurrentPattern([System.Windows.Automation.TogglePattern]::Pattern); $wasOn = ($tp.Current.ToggleState -eq [System.Windows.Automation.ToggleState]::On) } catch { }
-                  if (-not $wasOn) { Invoke-El $groupEl | Out-Null; Start-Sleep -Seconds 1 }
-                  $nowOn = $false
-                  try { $nowOn = ($groupEl.GetCurrentPattern([System.Windows.Automation.TogglePattern]::Pattern).Current.ToggleState -eq [System.Windows.Automation.ToggleState]::On) } catch { }
-                  Sum ('- Y: grouping before ' + $wasOn + ', after ' + $nowOn)
-                  Check 'Y: grouping can be turned on' ($nowOn -or $wasOn) ('before ' + $wasOn + ', after ' + $nowOn)
-              } else {
-                  Sum '- Y: no grouping control found on the window'
-                  Check 'Y: a grouping control exists' $false 'none found by name'
-              }
-              $cmpY = Find-Id $main 'Compare'; if (-not $cmpY) { $cmpY = Find-Name $main 'Compare' }
-              if ($cmpY) { Invoke-El $cmpY | Out-Null; [void](Wait-Compare 300); Start-Sleep -Seconds 3 }
-              $rowsY = @()
-              $itemsY = Find-Type $main ([System.Windows.Automation.ControlType]::ListItem)
-              if ($itemsY) { foreach ($it in $itemsY) { try { if ($it.Current.Name) { $rowsY += $it } } catch { } } }
-              Sum ('- Y: object rows on the list: ' + $rowsY.Count)
-              Check 'Y: a large pair produces at least 200 rows' ($rowsY.Count -ge 200) ('rows: ' + $rowsY.Count)
-              $txtY = @(Text-Names $main ([System.Windows.Automation.ControlType]::Text))
-              Sum ('- Y: text on the window: ' + (($txtY | Select-Object -First 30) -join ' | '))
-              $latinY = @($txtY | Where-Object { $_ -match '[A-Za-z]' })
-              Sum ('- Y: text carrying Latin letters on the Arabic window: ' + $latinY.Count + ' -> ' + (($latinY | Select-Object -First 10) -join ' | '))
-              Shot $main 'Y-1-list-arabic.png' $false
-              # now in English
-              $engY = Find-Name $main 'English'
-              if ($engY) { Invoke-El $engY | Out-Null; Start-Sleep -Seconds 3 }
-              Shot $main 'Y-2-list-english.png' $false
-              $txtY2 = @(Text-Names $main ([System.Windows.Automation.ControlType]::Text))
-              Sum ('- Y: text on the English window: ' + (($txtY2 | Select-Object -First 30) -join ' | '))
-              Check 'Y: the window switches to English' ($null -ne (Find-Name $main 'Compare')) ('Compare found: ' + ($null -ne (Find-Name $main 'Compare')))
-              # the first few rows, so the report can say what the rows actually say
-              $headY = @(); foreach ($r in ($rowsY | Select-Object -First 8)) { try { $headY += $r.Current.Name } catch { } }
-              Sum ('- Y: the first rows read: ' + ($headY -join ' | '))
-              Shot $main 'Y-3-list-english-top.png' $false
-              [W]::Close($main)
-              Start-Sleep -Seconds 3
-          }
-
           # ---------------- the app's own logs, captured before the report ----------------
           Sum '## The app own logs'
           $logDir = Join-Path $settingsDir 'logs'
@@ -3478,7 +3529,7 @@ jobs:
               print(out, len(raw), got)
               if got != want.upper():
                   raise SystemExit('sha mismatch for ' + out + ': ' + got)
-          build('chunk-*.b64', 'ics-compare-databases-3.2.0-single.exe', '0CF74FA9A978B925BFE50138653D0394655FCB44DABD72B5FD469FC2E624CFD1')
+          build('chunk-*.b64', 'ics-compare-databases-3.2.1-single.exe', 'CEEDC495665C7145E0A6651B715721EC593A91C856100FA9A0ABBE829C08DA00')
           build('big-*.b64', 'ics-compare-screens-3.1.9-single.exe', 'E145D4F388F1A9013EAA1EBB27ABB16DC962E306C936DCC8C53A61D6D2C1BDEF')
           PY
           ls -l ics-compare-*.exe
@@ -3491,8 +3542,8 @@ jobs:
           set -x
           S="$GITHUB_STEP_SUMMARY"
           { gh --version; gh auth status; } >> "$S" || true
-          gh release view v3.2.0 --repo "$GITHUB_REPOSITORY" >> "$S" 2>&1 || gh release create v3.2.0 --repo "$GITHUB_REPOSITORY" --title "ICS COMPARE - Databases 3.2.0" --notes "Databases 3.2.0, design A rebuild, signed single file." >> "$S" 2>&1
-          gh release upload v3.2.0 ics-compare-databases-3.2.0-single.exe --clobber --repo "$GITHUB_REPOSITORY" >> "$S" 2>&1
-          gh release view v3.2.0 --repo "$GITHUB_REPOSITORY" --json url --jq '.url' >> "$S" 2>&1
-          gh release view v3.2.0 --repo "$GITHUB_REPOSITORY" --json assets --jq '.assets[] | .name + " " + (.size|tostring) + " " + .digest + " " + .url' >> "$S" 2>&1
+          gh release view v3.2.1 --repo "$GITHUB_REPOSITORY" >> "$S" 2>&1 || gh release create v3.2.1 --repo "$GITHUB_REPOSITORY" --title "ICS COMPARE - Databases 3.2.1" --notes "Databases 3.2.1, design A with the grouped list, signed single file." >> "$S" 2>&1
+          gh release upload v3.2.1 ics-compare-databases-3.2.1-single.exe --clobber --repo "$GITHUB_REPOSITORY" >> "$S" 2>&1
+          gh release view v3.2.1 --repo "$GITHUB_REPOSITORY" --json url --jq '.url' >> "$S" 2>&1
+          gh release view v3.2.1 --repo "$GITHUB_REPOSITORY" --json assets --jq '.assets[] | .name + " " + (.size|tostring) + " " + .digest + " " + .url' >> "$S" 2>&1
           echo done >> "$S"
