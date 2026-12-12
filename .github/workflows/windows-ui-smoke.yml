@@ -1,4 +1,4 @@
-# run marker: 3.0.33 language, maximised, stopped instance, pane headings, resolution
+# run marker: 3.0.33 chunks restored, language, maximised, stopped instance, pane headings, resolution
 # Full UI matrix for an ICS SQL COMPARE build on a real Windows runner.
 # The build under test is the zip committed next to this workflow (ci/3.0.2), sha256 checked first.
 name: windows-ui-matrix
@@ -35,7 +35,7 @@ jobs:
           $ver = '3.0.33'
           $expected = '6A95D79A788B822B5A3B456B377881929C1D462AE79FB2A5F330305F1996C875'
           $exePath = 'app/IcsCompare.exe'
-          $chunks = @(Get-ChildItem -Path . -Filter 'zzz-*.b64' -File | Sort-Object Name)
+          $chunks = @(Get-ChildItem -Path . -Filter 'chunk-*.b64' -File | Sort-Object Name)
           if ($chunks.Count -gt 0) {
             Write-Host ('build under test: assembled from ' + $chunks.Count + ' base64 chunks committed to the branch')
             $b64 = (($chunks | ForEach-Object { (Get-Content -LiteralPath $_.FullName -Raw) }) -join '') -replace '\s', ''
