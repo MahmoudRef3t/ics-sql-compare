@@ -1909,7 +1909,7 @@ jobs:
                       if ($editsP3) { foreach ($e in $editsP3) { try { $v = $e.GetCurrentPattern([System.Windows.Automation.ValuePattern]::Pattern).Current.Value; $vals += ('id=' + $e.Current.AutomationId + ' name=' + $e.Current.Name + ' value=' + $v) } catch { $vals += ('id=' + $e.Current.AutomationId + ' name=' + $e.Current.Name + ' value=<unreadable>') } } }
                       Sum ('- P: the form fields and what they hold: ' + (($vals | Select-Object -First 10) -join ' | '))
                       $pwFilled = @($vals | Where-Object { $_ -match '(?i)pass' -and $_ -notmatch 'value=$' }).Count
-                      Check 'P: the password field already holds the saved password' ($pwFilled -ge 1) (($vals | Select-Object -First 10) -join ' | '))
+                      Check 'P: the password field already holds the saved password' ($pwFilled -ge 1) (($vals | Select-Object -First 10) -join ' | ')
                   } else {
                       Check 'P: the server details switch is there' $false 'no element named server details on the window'
                   }
