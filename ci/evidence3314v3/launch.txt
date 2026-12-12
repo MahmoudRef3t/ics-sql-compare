@@ -1,0 +1,139 @@
+﻿SQL facts before app launch: Rig3314Source
+objects|FN|50
+objects|P |51
+objects|TR|10
+objects|U |2003
+objects|V |50
+rows|T0000|300000
+rows|T0001|50000
+rows|T0002|25000
+column|ProbeColumns.Name|160
+index|IX_ProbeIndexes|1|Code
+index|IX_ProbeIndexes|2|State
+procedure|CREATE PROCEDURE dbo.ProbeProcedure AS SELECT 11 AS Marker;
+presence|SourceOnlyObject|1
+presence|TargetOnlyObject|0
+SQL facts before app launch: Rig3314Peer
+objects|FN|50
+objects|P |51
+objects|TR|10
+objects|U |2003
+objects|V |50
+rows|T0000|300000
+rows|T0001|50000
+rows|T0002|25000
+column|ProbeColumns.Name|80
+index|IX_ProbeIndexes|1|Code
+procedure|CREATE PROCEDURE dbo.ProbeProcedure AS SELECT 22 AS Marker;
+presence|SourceOnlyObject|0
+presence|TargetOnlyObject|1
+SQL facts before app launch: Rig3314Scratch
+objects|FN|50
+objects|P |51
+objects|TR|10
+objects|U |2003
+objects|V |50
+rows|T0000|300000
+rows|T0001|50000
+rows|T0002|25000
+column|ProbeColumns.Name|80
+index|IX_ProbeIndexes|1|Code
+procedure|CREATE PROCEDURE dbo.ProbeProcedure AS SELECT 22 AS Marker;
+presence|SourceOnlyObject|0
+presence|TargetOnlyObject|1
+- photographed 01-native.png
+FileVersion: 3.3.14.0
+Window title: ICS COMPARE - Databases
+Window version text: ICS COMPARE 3.3.14
+Exception-text matches: 0
+Desktop bounds: {Width=1024, Height=768}
+Native bounds: 1040x736
+- photographed 02-maximized.png
+Maximized bounds: 1040x736
+- photographed 03-requested-1024x700.png
+1024x700 requested, observed bounds: 1024x700
+Round 1 progress at 0.37 s: COMPARING | Starting…
+- photographed busy-compare-1.png
+Round 1 progress at 1.079 s: COMPARING | Reading target: tables and columns…
+Round 1 progress at 1.781 s: COMPARING | Reading target: indexes…
+Round 1 progress at 2.841 s: COMPARING | Reading target: keys and constraints…
+Round 1 progress at 3.22 s: COMPARING | Reading source: views, procedures and functions…
+Round 1 progress at 3.549 s: COMPARING | Reading source: permissions…
+Round 1 progress at 4.066 s: COMPARING
+Compare 1: observed completion=True; elapsed=4.11s; initial working set=207056896; peak sampled working set=276811776; final working set=287907840; private=194633728 bytes; message probes answered=11; missed=0; 4 of 4 objects selected
+- photographed 04-compared.png
+Expected changed object ProbeColumns visible: True
+Expected changed object ProbeIndexes visible: True
+Expected changed object ProbeProcedure visible: True
+Expected changed object SourceOnlyObject visible: True
+Expected changed object TargetOnlyObject visible: False
+Compare 2: observed completion=True; elapsed=3.74s; initial working set=295407616; peak sampled working set=313171968; final working set=319860736; private=220676096 bytes; message probes answered=10; missed=0; 4 of 4 objects selected
+Compare 3: observed completion=True; elapsed=2.95s; initial working set=323645440; peak sampled working set=354320384; final working set=361476096; private=262782976 bytes; message probes answered=8; missed=0; 4 of 4 objects selected
+Compare 4: observed completion=True; elapsed=3.10s; initial working set=362328064; peak sampled working set=371068928; final working set=356814848; private=255324160 bytes; message probes answered=8; missed=0; 4 of 4 objects selected
+Compare 5: observed completion=True; elapsed=2.93s; initial working set=357064704; peak sampled working set=363233280; final working set=363106304; private=260804608 bytes; message probes answered=8; missed=0; 4 of 4 objects selected
+Compare 6: observed completion=True; elapsed=3.33s; initial working set=363454464; peak sampled working set=363864064; final working set=355393536; private=251985920 bytes; message probes answered=9; missed=0; 4 of 4 objects selected
+Compare 7: observed completion=True; elapsed=2.75s; initial working set=356454400; peak sampled working set=364290048; final working set=356634624; private=252727296 bytes; message probes answered=7; missed=0; 4 of 4 objects selected
+Compare 8: observed completion=True; elapsed=2.69s; initial working set=357142528; peak sampled working set=357625856; final working set=360853504; private=256872448 bytes; message probes answered=7; missed=0; 4 of 4 objects selected
+Compare 9: observed completion=True; elapsed=2.83s; initial working set=360935424; peak sampled working set=370024448; final working set=370724864; private=267743232 bytes; message probes answered=8; missed=0; 4 of 4 objects selected
+Round 10 progress at 0.266 s: COMPARING | Starting…
+- photographed busy-compare-10.png
+Round 10 progress at 0.749 s: COMPARING | Reading source: tables and columns…
+Round 10 progress at 1.537 s: COMPARING | Reading source: indexes…
+Round 10 progress at 1.854 s: COMPARING | Reading source: keys and constraints…
+Round 10 progress at 2.287 s: COMPARING | Reading target: synonyms…
+Round 10 progress at 2.705 s: 
+Compare 10: observed completion=True; elapsed=2.78s; initial working set=371187712; peak sampled working set=371195904; final working set=363499520; private=258818048 bytes; message probes answered=7; missed=0; 4 of 4 objects selected
+Opened saved script: 1243 bytes, sha256 AB4CD9B8E25109E22C41FFF9654057937A8FAAA31AF3F705DEE537844C315EF7
+Saved script mentions ProbeColumns: True
+Saved script mentions ProbeIndexes: True
+Saved script mentions ProbeProcedure: True
+Saved script mentions SourceOnlyObject: True
+Saved script mentions TargetOnlyObject: True
+- photographed 05-apply-confirmation.png
+Confirmed disposable destination: RUN THESE STATEMENTS? | 5 statement(s) on  runnervm97w80\LOCALDB#780C8A95 / Rig3314Scratch |  | rename dbo.TargetOnlyObject to SourceOnlyObject | • | rename dbo.TargetOnlyObject to SourceOnlyObject | drop index IX_ProbeIndexes on dbo.ProbeIndexes | • | drop index IX_ProbeIndexes on dbo.ProbeIndexes | alter column Name to nvarchar(80) | • | alter column Name to nvarchar(80) | create index IX_ProbeIndexes on dbo.ProbeIndexes | • | create index IX_ProbeIndexes on dbo.ProbeIndexes | create or alter stored procedure dbo.ProbeProcedure | • | create or alter stored procedure dbo.ProbeProcedure |  | 1 of these drop objects and cannot be undone by re-running the comparison. | Everything runs inside one transaction: if a statement fails, the whole script is rolled back. A rollback script is saved next to the log. | Cancel | Cancel | Apply the statements | Apply  5  statements
+Apply window message probes: 1 answered, 0 missed; status: One transaction. If a statement fails, everything is rolled back.
+- photographed 06-after-apply.png
+SQL facts after app operations, Rig3314Source
+objects|FN|50
+objects|P |51
+objects|TR|10
+objects|U |2003
+objects|V |50
+rows|T0000|300000
+rows|T0001|50000
+rows|T0002|25000
+column|ProbeColumns.Name|160
+index|IX_ProbeIndexes|1|Code
+index|IX_ProbeIndexes|2|State
+procedure|CREATE PROCEDURE dbo.ProbeProcedure AS SELECT 11 AS Marker;
+presence|SourceOnlyObject|1
+presence|TargetOnlyObject|0
+SQL facts after app operations, Rig3314Peer
+objects|FN|50
+objects|P |51
+objects|TR|10
+objects|U |2003
+objects|V |50
+rows|T0000|300000
+rows|T0001|50000
+rows|T0002|25000
+column|ProbeColumns.Name|80
+index|IX_ProbeIndexes|1|Code
+procedure|CREATE PROCEDURE dbo.ProbeProcedure AS SELECT 22 AS Marker;
+presence|SourceOnlyObject|0
+presence|TargetOnlyObject|1
+SQL facts after app operations, Rig3314Scratch
+objects|FN|50
+objects|P |51
+objects|TR|10
+objects|U |2003
+objects|V |50
+rows|T0000|300000
+rows|T0001|50000
+rows|T0002|25000
+column|ProbeColumns.Name|160
+index|IX_ProbeIndexes|1|Code
+index|IX_ProbeIndexes|2|State
+procedure|CREATE   PROCEDURE dbo.ProbeProcedure AS SELECT 11 AS Marker;
+presence|SourceOnlyObject|1
+presence|TargetOnlyObject|0
