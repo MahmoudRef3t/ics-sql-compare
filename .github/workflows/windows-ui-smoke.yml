@@ -29,8 +29,8 @@ jobs:
         run: |
           Add-Type -AssemblyName System.IO.Compression | Out-Null
           New-Item -ItemType Directory -Force -Path app, assets | Out-Null
-          $ver = '3.0.29'
-          $expected = 'AC9075B0B4B4361E12B8F230AE8246002A9D1510A18971A71A6C08CEF2DB873D'
+          $ver = '3.0.30'
+          $expected = '3AC15BD0EDB9AC9AC63C13AC58F6A1B6B12CCC03621F455652DA813F89E464FB'
           $exePath = 'app/IcsCompare.exe'
           $chunks = @(Get-ChildItem -Path . -Filter 'chunk-*.b64' -File | Sort-Object Name)
           if ($chunks.Count -gt 0) {
@@ -91,7 +91,7 @@ jobs:
       - name: Publish the build to the branch so it has a download link
         shell: powershell
         run: |
-          $target = 'ics-compare-3.0.29-single-2fa70b59.exe'
+          $target = 'ics-compare-3.0.30-single-8836e414.exe'
           if (Test-Path $target) { Write-Host ('the build is already on the branch: ' + $target); exit 0 }
           Copy-Item 'app/IcsCompare.exe' $target -Force
           git config user.name 'github-actions[bot]'
@@ -159,7 +159,7 @@ jobs:
           UISMOKE_SERVER: '(localdb)\MSSQLLocalDB'
           UISMOKE_DB_A: 'CompareA'
           UISMOKE_DB_B: 'CompareB'
-          PRODUCT_VERSION: '3.0.29'
+          PRODUCT_VERSION: '3.0.30'
         run: |
           # Full UI matrix for an ICS SQL COMPARE build on a real Windows runner.
           # Phase A: set both sides the way a person would (popovers + database picker), then Compare.
@@ -904,7 +904,8 @@ jobs:
                       Check ('O: the mode switch actually moved to screen mode at ' + $w + 'x' + $h) ($scrSel -eq $true) ('ModeDatabase selected=' + $dbSel + ', ModeScreen selected=' + $scrSel)
                       Start-Sleep -Seconds 2
                       # screen mode with a real comparison in it, so the mode content can build
-                      $cmpO = Find-Name $main 'Compare'
+                      $cmpO = Find-Id $main 'Compare'
+                      if (-not $cmpO) { $cmpO = Find-Name $main 'Compare' }
                       if ($cmpO) {
                           Sum ('- O ' + $w + 'x' + $h + ': pressing Compare while in screen mode')
                           Invoke-El $cmpO | Out-Null
