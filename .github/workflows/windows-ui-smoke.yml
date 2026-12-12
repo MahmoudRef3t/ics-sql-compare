@@ -1,4 +1,4 @@
-# run marker: 3.1.5 Databases, W on a real SQL Express login and X cards with the probe fixes
+# run marker: 3.1.7 Databases, X cards on a six-kind pair plus a procedure body over 8000 characters
 # Full UI matrix for an ICS SQL COMPARE build on a real Windows runner.
 # The build under test is the zip committed next to this workflow (ci/3.0.2), sha256 checked first.
 name: windows-ui-matrix
@@ -33,8 +33,8 @@ jobs:
         run: |
           Add-Type -AssemblyName System.IO.Compression | Out-Null
           New-Item -ItemType Directory -Force -Path app, assets | Out-Null
-          $ver = '3.1.5'
-          $expected = 'CF73A562D5DCB8F03741CEE2C1FBECF5B080F9DACA81CF06D76B2896ACA43AC9'
+          $ver = '3.1.7'
+          $expected = 'B9EB01BEE1C3DC6497B7C641F6062EC430CE71D1B83E1EA6A0D20026D2A0A81D'
           $exePath = 'app/IcsCompare.exe'
           $chunks = @(Get-ChildItem -Path . -Filter 'chunk-*.b64' -File | Sort-Object Name)
           if ($chunks.Count -gt 0) {
@@ -95,7 +95,7 @@ jobs:
       - name: Publish the build to the branch so it has a download link
         shell: powershell
         run: |
-          $target = 'ics-compare-databases-3.1.5-single.exe'
+          $target = 'ics-compare-databases-3.1.7-single.exe'
           if (Test-Path $target) { Write-Host ('the build is already on the branch: ' + $target); exit 0 }
           Copy-Item 'app/IcsCompare.exe' $target -Force
           git config user.name 'github-actions[bot]'
@@ -172,6 +172,13 @@ jobs:
             "IF EXISTS (SELECT 1 FROM sys.indexes WHERE name = 'IX_Orders_Customer') DROP INDEX IX_Orders_Customer ON dbo.Orders; CREATE INDEX IX_Orders_Customer ON dbo.Orders (CustomerId, Id);"
           )
           foreach ($s in $bObjects) { sqlcmd -S '(localdb)\MSSQLLocalDB' -d CompareB -b -Q $s; if ($LASTEXITCODE -ne 0) { throw ('target object failed: ' + $s) } }
+          $aBig = "CREATE OR ALTER PROCEDURE dbo.BigProc AS BEGIN /* " + ('x' * 9000) + " */ SET NOCOUNT ON; SELECT Id, Name FROM dbo.Customers; END"
+          $bBig = "CREATE OR ALTER PROCEDURE dbo.BigProc AS BEGIN /* " + ('y' * 9000) + " */ SET NOCOUNT ON; SELECT Id, Name, City FROM dbo.Customers; END"
+          sqlcmd -S '(localdb)\MSSQLLocalDB' -d CompareA -b -Q $aBig; if ($LASTEXITCODE -ne 0) { throw 'the long procedure failed on the source' }
+          sqlcmd -S '(localdb)\MSSQLLocalDB' -d CompareB -b -Q $bBig; if ($LASTEXITCODE -ne 0) { throw 'the long procedure failed on the target' }
+          $aBigLen = (& sqlcmd -S '(localdb)\MSSQLLocalDB' -d CompareA -b -h -1 -Q "SET NOCOUNT ON; SELECT LEN(OBJECT_DEFINITION(OBJECT_ID('dbo.BigProc')))" | Out-String).Trim()
+          $bBigLen = (& sqlcmd -S '(localdb)\MSSQLLocalDB' -d CompareB -b -h -1 -Q "SET NOCOUNT ON; SELECT LEN(OBJECT_DEFINITION(OBJECT_ID('dbo.BigProc')))" | Out-String).Trim()
+          Write-Host ('long procedure definition lengths: source ' + $aBigLen + ', target ' + $bBigLen)
           Write-Host 'six object kinds seeded: tables, stored procedures, views, indexes, functions, triggers'
 
       - name: Stop the LocalDB instance so the app has to start it
@@ -205,7 +212,7 @@ jobs:
           UISMOKE_SQL_SERVER: '.\SQLEXPRESS'
           UISMOKE_SQL_DB_A: 'Sqla'
           UISMOKE_SQL_DB_B: 'Sqlb'
-          PRODUCT_VERSION: '3.1.5'
+          PRODUCT_VERSION: '3.1.7'
         run: |
           # Full UI matrix for an ICS SQL COMPARE build on a real Windows runner.
           # Phase A: set both sides the way a person would (popovers + database picker), then Compare.
@@ -3226,6 +3233,9 @@ jobs:
           Sum '## Phase X: the cards with a count on each, six object kinds'
           Ensure-Instance
           if (Test-Path -LiteralPath $settingsFile) { Remove-Item -LiteralPath $settingsFile -Force }
+          # the W phase leaves a SQL-login profile behind, and LocalDB rejects it: wipe the whole app profile first
+          if (Test-Path -LiteralPath $settingsDir) { Remove-Item -LiteralPath $settingsDir -Recurse -Force -ErrorAction SilentlyContinue }
+          Sum ('- X: app profile cleared before the cards: ' + (-not (Test-Path -LiteralPath $settingsDir)))
           $main = Start-App
           if ($main -eq [IntPtr]::Zero) {
               Check 'X: the app starts for the cards' $false 'no window'
