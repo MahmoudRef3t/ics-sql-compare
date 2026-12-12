@@ -1856,6 +1856,69 @@ jobs:
               Start-Sleep -Seconds 3
           }
 
+          Sum '## Phase P: the connection popover, clicked with the mouse'
+          $mainP = Start-App
+          if ($mainP -eq [IntPtr]::Zero) {
+              Check 'P: the window opens for the popover test' $false 'no window appeared'
+          } else {
+              Start-Sleep -Seconds 3
+              $pillP = Find-Id $mainP 'SourcePill'
+              Check 'P: the source pill is there' ($null -ne $pillP) ''
+              if ($pillP) {
+                  $beforeP = Visible-Windows
+                  Invoke-El $pillP | Out-Null
+                  $popP = [IntPtr]::Zero
+                  $dl = (Get-Date).AddSeconds(15)
+                  while ((Get-Date) -lt $dl) { $popP = New-Window $beforeP; if ($popP -ne [IntPtr]::Zero) { break }; Start-Sleep -Milliseconds 300 }
+                  Start-Sleep -Seconds 2
+                  Sum ('- P: a new window appeared after clicking the pill: ' + ($popP -ne [IntPtr]::Zero))
+                  Shot $mainP 'P-1-popover-list-mode.png' $false
+                  $txtP = @(Text-Names $mainP ([System.Windows.Automation.ControlType]::Text))
+                  Sum ('- P: what the window shows after opening the pill: ' + (($txtP | Select-Object -First 34) -join ' | '))
+                  $editsP = Find-Type $mainP ([System.Windows.Automation.ControlType]::Edit)
+                  $editP = $null
+                  if ($editsP) { foreach ($e in $editsP) { try { if ($e.Current.AutomationId -match '(?i)search|filter' -or $e.Current.Name -match '(?i)search') { $editP = $e; break } } catch { } } }
+                  Sum ('- P: a search field inside the popover: ' + ($null -ne $editP) + ' id=' + $(if ($editP) { $editP.Current.AutomationId } else { 'none' }))
+                  if ($editP) {
+                      $rr = $editP.Current.BoundingRectangle
+                      [W]::Click([int]($rr.Left + ($rr.Width / 2)), [int]($rr.Top + ($rr.Height / 2)))
+                      Start-Sleep -Milliseconds 600
+                      [System.Windows.Forms.SendKeys]::SendWait('Co')
+                      Start-Sleep -Seconds 2
+                      Shot $mainP 'P-2-popover-filtered.png' $false
+                      $txtP2 = @(Text-Names $mainP ([System.Windows.Automation.ControlType]::Text))
+                      Sum ('- P: after typing two letters: ' + (($txtP2 | Select-Object -First 34) -join ' | '))
+                      $itemsP = Find-Type $mainP ([System.Windows.Automation.ControlType]::ListItem)
+                      $rowP = @()
+                      if ($itemsP) { foreach ($it in $itemsP) { try { if ($it.Current.Name) { $rowP += $it.Current.Name } } catch { } } }
+                      Sum ('- P: rows on the filtered list: ' + $rowP.Count + ' -> ' + (($rowP | Select-Object -First 6) -join ' | '))
+                      Check 'P: typing two letters narrows the list' ($rowP.Count -ge 1 -and $rowP.Count -lt 6) ('rows: ' + $rowP.Count)
+                  }
+                  $sdP = $null
+                  $allP = All-Of $mainP
+                  if ($allP) { foreach ($e in $allP) { try { if ($e.Current.Name -match '(?i)server details') { $sdP = $e; break } } catch { } } }
+                  if ($sdP) {
+                      Sum ('- P: the server details switch is there: ' + $sdP.Current.ControlType.ProgrammaticName)
+                      Invoke-El $sdP | Out-Null
+                      Start-Sleep -Seconds 2
+                      Shot $mainP 'P-3-server-details.png' $false
+                      $txtP3 = @(Text-Names $mainP ([System.Windows.Automation.ControlType]::Text))
+                      Sum ('- P: server details shows: ' + (($txtP3 | Select-Object -First 34) -join ' | '))
+                      $vals = @()
+                      $editsP3 = Find-Type $mainP ([System.Windows.Automation.ControlType]::Edit)
+                      if ($editsP3) { foreach ($e in $editsP3) { try { $v = $e.GetCurrentPattern([System.Windows.Automation.ValuePattern]::Pattern).Current.Value; $vals += ('id=' + $e.Current.AutomationId + ' name=' + $e.Current.Name + ' value=' + $v) } catch { $vals += ('id=' + $e.Current.AutomationId + ' name=' + $e.Current.Name + ' value=<unreadable>') } } }
+                      Sum ('- P: the form fields and what they hold: ' + (($vals | Select-Object -First 10) -join ' | '))
+                      $pwFilled = @($vals | Where-Object { $_ -match '(?i)pass' -and $_ -notmatch 'value=$' }).Count
+                      Check 'P: the password field already holds the saved password' ($pwFilled -ge 1) (($vals | Select-Object -First 10) -join ' | '))
+                  } else {
+                      Check 'P: the server details switch is there' $false 'no element named server details on the window'
+                  }
+                  try { [System.Windows.Forms.SendKeys]::SendWait('{ESC}') } catch { }
+              }
+              try { [W]::Close($mainP) } catch { }
+              Start-Sleep -Seconds 2
+          }
+
           Sum '## The app own logs'
           $logDir = Join-Path $settingsDir 'logs'
           if (Test-Path $logDir) {
