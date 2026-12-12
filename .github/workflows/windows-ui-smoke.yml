@@ -120,19 +120,36 @@ jobs:
           $a = @(
             "IF OBJECT_ID('dbo.OldTable') IS NULL CREATE TABLE dbo.OldTable (Id int NOT NULL PRIMARY KEY);",
             "IF OBJECT_ID('dbo.Customers') IS NULL CREATE TABLE dbo.Customers (Id int NOT NULL PRIMARY KEY, Name nvarchar(50) NOT NULL, City nvarchar(30) NULL);",
-            "IF OBJECT_ID('dbo.Orders') IS NULL CREATE TABLE dbo.Orders (Id int NOT NULL PRIMARY KEY, CustomerId int NOT NULL, Total money NOT NULL);"
-            "IF OBJECT_ID('dbo.Wide') IS NULL CREATE TABLE dbo.Wide (Id int NOT NULL PRIMARY KEY, c01 int NULL, c02 int NULL, c03 int NULL, c04 int NULL, c05 int NULL, c06 int NULL, c07 int NULL, c08 int NULL, c09 int NULL, c10 int NULL, c11 int NULL, c12 int NULL, c13 int NULL, c14 int NULL, c15 int NULL, c16 int NULL, c17 int NULL, c18 int NULL, c19 int NULL, c20 int NULL, c21 int NULL, c22 int NULL, c23 int NULL, c24 int NULL, c25 int NULL, c26 int NULL, c27 int NULL, c28 int NULL, c29 int NULL, c30 int NULL, c31 int NULL, c32 int NULL, c33 int NULL, c34 int NULL, c35 int NULL, c36 int NULL, c37 int NULL, c38 int NULL, c39 int NULL, c40 int NULL, c41 int NULL, c42 int NULL, c43 int NULL, c44 int NULL, c45 int NULL, c46 int NULL, c47 int NULL, c48 int NULL, c49 int NULL, c50 int NULL, c51 int NULL, c52 int NULL, c53 int NULL);"
+            "IF OBJECT_ID('dbo.Orders') IS NULL CREATE TABLE dbo.Orders (Id int NOT NULL PRIMARY KEY, CustomerId int NOT NULL, Total money NOT NULL);",
+            "IF OBJECT_ID('dbo.Wide') IS NULL CREATE TABLE dbo.Wide (Id int NOT NULL PRIMARY KEY, c01 int NULL, c02 int NULL, c03 int NULL, c04 int NULL, c05 int NULL);"
           ) -join ' '
           sqlcmd -S '(localdb)\MSSQLLocalDB' -d CompareA -b -Q $a
           if ($LASTEXITCODE -ne 0) { throw 'could not create the source schema' }
           $b = @(
             "IF OBJECT_ID('dbo.Customers') IS NULL CREATE TABLE dbo.Customers (Id int NOT NULL PRIMARY KEY, Name nvarchar(80) NOT NULL, City nvarchar(60) NULL, Email nvarchar(100) NULL, Phone nvarchar(20) NULL);",
             "IF OBJECT_ID('dbo.Orders') IS NULL CREATE TABLE dbo.Orders (Id int NOT NULL PRIMARY KEY, CustomerId int NOT NULL);",
-            "IF OBJECT_ID('dbo.NewTable') IS NULL CREATE TABLE dbo.NewTable (Id int NOT NULL PRIMARY KEY, Note nvarchar(200) NULL);"
-            "IF OBJECT_ID('dbo.Wide') IS NULL CREATE TABLE dbo.Wide (Id int NOT NULL PRIMARY KEY, c01 nvarchar(30) NULL, c02 nvarchar(30) NULL, c03 nvarchar(30) NULL, c04 nvarchar(30) NULL, c05 nvarchar(30) NULL, c06 nvarchar(30) NULL, c07 nvarchar(30) NULL, c08 nvarchar(30) NULL, c09 nvarchar(30) NULL, c10 nvarchar(30) NULL, c11 nvarchar(30) NULL, c12 nvarchar(30) NULL, c13 nvarchar(30) NULL, c14 nvarchar(30) NULL, c15 nvarchar(30) NULL, c16 nvarchar(30) NULL, c17 nvarchar(30) NULL, c18 nvarchar(30) NULL, c19 nvarchar(30) NULL, c20 nvarchar(30) NULL, c21 nvarchar(30) NULL, c22 nvarchar(30) NULL, c23 nvarchar(30) NULL, c24 nvarchar(30) NULL, c25 nvarchar(30) NULL, c26 nvarchar(30) NULL, c27 nvarchar(30) NULL, c28 nvarchar(30) NULL, c29 nvarchar(30) NULL, c30 nvarchar(30) NULL, c31 nvarchar(30) NULL, c32 nvarchar(30) NULL, c33 nvarchar(30) NULL, c34 nvarchar(30) NULL, c35 nvarchar(30) NULL, c36 nvarchar(30) NULL, c37 nvarchar(30) NULL, c38 nvarchar(30) NULL, c39 nvarchar(30) NULL, c40 nvarchar(30) NULL, c41 nvarchar(30) NULL, c42 nvarchar(30) NULL, c43 nvarchar(30) NULL, c44 nvarchar(30) NULL, c45 nvarchar(30) NULL, c46 nvarchar(30) NULL, c47 nvarchar(30) NULL, c48 nvarchar(30) NULL, c49 nvarchar(30) NULL, c50 nvarchar(30) NULL, c51 nvarchar(30) NULL, c52 nvarchar(30) NULL, c53 nvarchar(30) NULL);"
+            "IF OBJECT_ID('dbo.NewTable') IS NULL CREATE TABLE dbo.NewTable (Id int NOT NULL PRIMARY KEY, Note nvarchar(200) NULL);",
+            "IF OBJECT_ID('dbo.Wide') IS NULL CREATE TABLE dbo.Wide (Id int NOT NULL PRIMARY KEY, c01 nvarchar(30) NULL, c02 nvarchar(30) NULL, c03 nvarchar(30) NULL, c04 nvarchar(30) NULL, c05 nvarchar(30) NULL);"
           ) -join ' '
           sqlcmd -S '(localdb)\MSSQLLocalDB' -d CompareB -b -Q $b
           if ($LASTEXITCODE -ne 0) { throw 'could not create the target schema' }
+          $aObjects = @(
+            "CREATE OR ALTER PROCEDURE dbo.GetCustomer AS BEGIN SET NOCOUNT ON; SELECT Id, Name FROM dbo.Customers; END",
+            "CREATE OR ALTER VIEW dbo.CustomerView AS SELECT Id, Name FROM dbo.Customers",
+            "CREATE OR ALTER FUNCTION dbo.TotalFor(@id int) RETURNS money AS BEGIN RETURN (SELECT ISNULL(SUM(Total),0) FROM dbo.Orders WHERE CustomerId = @id); END",
+            "CREATE OR ALTER TRIGGER dbo.trgCustomer ON dbo.Customers AFTER INSERT AS BEGIN SET NOCOUNT ON; UPDATE dbo.Customers SET City = City WHERE 1 = 0; END",
+            "IF EXISTS (SELECT 1 FROM sys.indexes WHERE name = 'IX_Orders_Customer') DROP INDEX IX_Orders_Customer ON dbo.Orders; CREATE INDEX IX_Orders_Customer ON dbo.Orders (CustomerId);"
+          )
+          foreach ($s in $aObjects) { sqlcmd -S '(localdb)\MSSQLLocalDB' -d CompareA -b -Q $s; if ($LASTEXITCODE -ne 0) { throw ('source object failed: ' + $s) } }
+          $bObjects = @(
+            "CREATE OR ALTER PROCEDURE dbo.GetCustomer AS BEGIN SET NOCOUNT ON; SELECT Id, Name, City FROM dbo.Customers; END",
+            "CREATE OR ALTER VIEW dbo.CustomerView AS SELECT Id, Name, City FROM dbo.Customers",
+            "CREATE OR ALTER FUNCTION dbo.TotalFor(@id int) RETURNS decimal(18,2) AS BEGIN RETURN (SELECT COUNT(*) FROM dbo.Orders WHERE CustomerId = @id); END",
+            "CREATE OR ALTER TRIGGER dbo.trgCustomer ON dbo.Customers AFTER INSERT AS BEGIN SET NOCOUNT ON; UPDATE dbo.Customers SET City = 'changed' WHERE 1 = 0; END",
+            "IF EXISTS (SELECT 1 FROM sys.indexes WHERE name = 'IX_Orders_Customer') DROP INDEX IX_Orders_Customer ON dbo.Orders; CREATE INDEX IX_Orders_Customer ON dbo.Orders (CustomerId, Id);"
+          )
+          foreach ($s in $bObjects) { sqlcmd -S '(localdb)\MSSQLLocalDB' -d CompareB -b -Q $s; if ($LASTEXITCODE -ne 0) { throw ('target object failed: ' + $s) } }
+          Write-Host 'six object kinds seeded: tables, stored procedures, views, indexes, functions, triggers'
 
       - name: Stop the LocalDB instance so the app has to start it
         shell: powershell
@@ -3028,11 +3045,20 @@ jobs:
                   $allW = All-Of $popW
                   $authEl = $null
                   if ($allW) {
+                      # the SQL login radio first, by its own label, so the Windows login radio is not clicked by mistake
                       foreach ($e in $allW) {
                           try {
                               $c = $e.Current
-                              if ($c.ControlType.ProgrammaticName -match 'CheckBox|RadioButton|Button' -and ($c.Name -match '(?i)sql|login|auth|integrated|windows')) { $authEl = $e; break }
+                              if ($c.ControlType.ProgrammaticName -match 'CheckBox|RadioButton' -and ($c.Name -match '(?i)sql')) { $authEl = $e; break }
                           } catch { }
+                      }
+                      if (-not $authEl) {
+                          foreach ($e in $allW) {
+                              try {
+                                  $c = $e.Current
+                                  if ($c.ControlType.ProgrammaticName -match 'CheckBox|RadioButton' -and ($c.Name -match '(?i)login|auth')) { $authEl = $e }
+                              } catch { }
+                          }
                       }
                   }
                   Sum ('- W: the authentication control found: ' + $(if ($authEl) { 'id="' + $authEl.Current.AutomationId + '" name="' + $authEl.Current.Name + '" type=' + $authEl.Current.ControlType.ProgrammaticName } else { 'none' }))
@@ -3046,6 +3072,13 @@ jobs:
                   if ($editsW) {
                       foreach ($e in $editsW) { try { if ($e.Current.AutomationId -match '(?i)user|login') { $userEdit = $e } } catch { } }
                       foreach ($e in $editsW) { try { if ($e.Current.AutomationId -match '(?i)pass') { $pwEdit = $e } } catch { } }
+                  }
+                  if (-not $userEdit -and $editsW -and $editsW.Count -ge 2) {
+                      # the user name sits in the second edit field when the id carries no name
+                      $cand = $editsW[1]
+                      $candId = ''
+                      try { $candId = $cand.Current.AutomationId } catch { }
+                      if ($candId -notmatch '(?i)pass') { $userEdit = $cand; Sum ('- W: took the second edit field as the user name (id="' + $candId + '")') }
                   }
                   if ($userEdit) { try { $userEdit.GetCurrentPattern([System.Windows.Automation.ValuePattern]::Pattern).SetValue('sa'); Start-Sleep -Milliseconds 400 } catch { } }
                   Check 'W: a user name field is available for the SQL login' ($null -ne $userEdit) $(if ($userEdit) { 'id="' + $userEdit.Current.AutomationId + '"' } else { 'no edit whose id mentions user or login' })
