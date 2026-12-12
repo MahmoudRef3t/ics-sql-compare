@@ -1,7 +1,35 @@
-PASS | S: the two form files are on the runner | before=True after=True
-PASS | S: the window is the screens app | title: "ICS COMPARE - Screens"
-FAIL | S: the window is in English so the control names are readable | Compare found after the switch: False
-FAIL | S: both form files were picked | picked 0 of 2
-FAIL | S: Compare is present | 
-FAIL | S: comparing two forms produces change rows | rows: 0 -> 
-PASS | S: no screen design is drawn | image controls: 0; 
+PASS | X source: pill is present | 
+PASS | X source: popover opens | 
+PASS | X source: popover has a close button | id="CloseSourcePopover" name="Close"
+PASS | X source: database picker is present | 
+PASS | X source: database list opens | 
+PASS | X source: database list shows no exception | exception text: 
+PASS | X source: database list shows CompareA | names: CompareA, CompareB, master, model, msdb, tempdb
+PASS | X source: a database row can be clicked | 
+PASS | X source: the clicked row is selected | selected: CompareA
+PASS | X source: the pill shows the chosen database | window texts: ICS | ICS COMPARE 3.1.3 | CompareA | (localdb)\MSSQLLocalDB · Windows login | ? | ? | (pick a database) | no server yet · Windows login | ? | ?????? ? ??????? | ??????? ? ?????? | ?
+PASS | X target: pill is present | 
+PASS | X target: popover opens | 
+PASS | X target: popover has a close button | id="CloseTargetPopover" name="Close"
+PASS | X target: database picker is present | 
+PASS | X target: database list opens | 
+PASS | X target: database list shows no exception | exception text: 
+PASS | X target: database list shows CompareB | names: CompareA, CompareB, master, model, msdb, tempdb
+PASS | X target: a database row can be clicked | 
+PASS | X target: the clicked row is selected | selected: CompareB
+PASS | X target: the pill shows the chosen database | window texts: ICS | ICS COMPARE 3.1.3 | CompareA | (localdb)\MSSQLLocalDB · Windows login | ? | ? | CompareB | (localdb)\MSSQLLocalDB · Windows login | ? | ?????? ? ??????? | ??????? ? ?????? | ?
+PASS | X: tables appear in the object list | rows: dbo.Customers, ????? (Table)
+FAIL | X: the tables card shows a count | row "dbo.Customers, ????? (Table)"; numbers: 
+PASS | X: stored procedures appear in the object list | rows: dbo.GetCustomer, ????? (Stored Procedure)
+FAIL | X: the stored procedures card shows a count | row "dbo.GetCustomer, ????? (Stored Procedure)"; numbers: 
+PASS | X: views appear in the object list | rows: dbo.CustomerView, ????? (View)
+FAIL | X: the views card shows a count | row "dbo.CustomerView, ????? (View)"; numbers: 
+FAIL | X: indexes appear in the object list | rows: 
+PASS | X: functions appear in the object list | rows: dbo.TotalFor, ????? (Scalar Function)
+FAIL | X: the functions card shows a count | row "dbo.TotalFor, ????? (Scalar Function)"; numbers: 
+PASS | X: triggers appear in the object list | rows: dbo.trgCustomer, ????? (Trigger)
+FAIL | X: the triggers card shows a count | row "dbo.trgCustomer, ????? (Trigger)"; numbers: 
+FAIL | X: the generated script carries a statement for tables | looked for ALTER TABLE in 61 characters
+FAIL | X: the generated script carries a statement for stored procedures | looked for PROCEDURE in 61 characters
+FAIL | X: the generated script carries a statement for views | looked for VIEW in 61 characters
+FAIL | X: the generated script carries a statement for indexes | looked for INDEX in 61 characters
