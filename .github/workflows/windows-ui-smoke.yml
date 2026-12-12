@@ -158,7 +158,7 @@ jobs:
           CREATE TABLE dbo.ProbeIndexes(Id int NOT NULL CONSTRAINT PK_ProbeIndexes PRIMARY KEY, Code int NOT NULL, State int NOT NULL);
           CREATE INDEX IX_ProbeIndexes ON dbo.ProbeIndexes($index);
           CREATE TABLE dbo.$only (Id int NOT NULL);
-          EXEC(N'CREATE PROCEDURE dbo.ProbeProcedure AS SELECT $body AS Marker; -- '+REPLICATE(N'0123456789 ',45)+N'FAR_RIGHT_SENTINEL');
+          SET @ddl=N'CREATE PROCEDURE dbo.ProbeProcedure AS SELECT $body AS Marker; -- '+REPLICATE(N'0123456789 ',45)+N'FAR_RIGHT_SENTINEL'; EXEC(@ddl);
           WITH d AS (SELECT n FROM (VALUES(0),(1),(2),(3),(4),(5),(6),(7),(8),(9)) AS t(n)),
           r AS (SELECT TOP (300000) CONVERT(int,ROW_NUMBER() OVER(ORDER BY (SELECT NULL))) AS n FROM d a CROSS JOIN d b CROSS JOIN d c CROSS JOIN d e CROSS JOIN d f CROSS JOIN d g)
           INSERT dbo.T0000(Id,Payload) SELECT n,42 FROM r;
