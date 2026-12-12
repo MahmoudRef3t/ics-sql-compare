@@ -1,17 +1,17 @@
-PASS | O: the window opens at 1280x720 | title: ICS COMPARE 3.0.34
-PASS | the gap from SourcePill to SwapSides is 10px | measured 10px
-PASS | the gap from SwapSides to TargetPill is 10px | measured 10px
-PASS | the gap from TargetPill to Compare is 14px | measured 14px
-PASS | the gap from Compare to ToggleTheme is 14px | measured 14px
+PASS | O: the window opens at 1280x720 | title: ICS COMPARE 3.0.36
+FAIL | the gap from SourcePill to SwapSides is 10px | missing element: SourcePill
+FAIL | the gap from SwapSides to TargetPill is 10px | missing element: TargetPill
+FAIL | the gap from TargetPill to Compare is 14px | missing element: TargetPill
+FAIL | the gap from Compare to ToggleTheme is 14px | measured -37px
 PASS | the gap from ToggleTheme to MoreMenu is 8px | measured 8px
 PASS | O: there is a way into screen mode at 1280x720 | ModeScreen found as ControlType.RadioButton; control types: ControlType.Button,ControlType.Edit,ControlType.List,ControlType.Pane,ControlType.RadioButton,ControlType.Text,ControlType.Thumb
 PASS | O: the mode switch actually moved to screen mode at 1280x720 | ModeDatabase selected=False, ModeScreen selected=True
 PASS | O: screen mode is a change list with a details pane and no drawing at 1280x720 | lists 2; image controls 0; type filter present False; database-mode pills 0; the pane says: Pick two versions of the same screen.
-PASS | O: the window opens at 1920x1080 | title: ICS COMPARE 3.0.34
-PASS | the gap from SourcePill to SwapSides is 10px | measured 10px
-PASS | the gap from SwapSides to TargetPill is 10px | measured 10px
-PASS | the gap from TargetPill to Compare is 14px | measured 14px
-PASS | the gap from Compare to ToggleTheme is 14px | measured 14px
+PASS | O: the window opens at 1920x1080 | title: ICS COMPARE 3.0.36
+FAIL | the gap from SourcePill to SwapSides is 10px | missing element: SourcePill
+FAIL | the gap from SwapSides to TargetPill is 10px | missing element: TargetPill
+FAIL | the gap from TargetPill to Compare is 14px | missing element: TargetPill
+FAIL | the gap from Compare to ToggleTheme is 14px | measured -37px
 PASS | the gap from ToggleTheme to MoreMenu is 8px | measured 8px
 PASS | O: there is a way into screen mode at 1920x1080 | ModeScreen found as ControlType.RadioButton; control types: ControlType.Button,ControlType.Edit,ControlType.List,ControlType.Pane,ControlType.RadioButton,ControlType.Text,ControlType.Thumb
 PASS | O: the mode switch actually moved to screen mode at 1920x1080 | ModeDatabase selected=False, ModeScreen selected=True
@@ -22,14 +22,14 @@ FAIL | R: nothing English is left on the window in Arabic mode | Latin-only stri
 FAIL | R: nothing Arabic is left on the window in English mode | Arabic strings left: ????
 FAIL | N: the pair build lists databases | items -1
 FAIL | N: the single file lists databases | items -1
-PASS | M: the single file starts after its extraction folder was deleted | after deleting %TEMP%\.net: splash shown at 253 ms from process start (460 ms from the process being created) | main window shown at 591 ms from process start (795 ms from the process being created)
-PASS | F: cold 1 reaches a painted, responsive main window | main painted 1262ms, responsive 1274ms
-PASS | F: cold 2 reaches a painted, responsive main window | main painted 1221ms, responsive 1231ms
-PASS | F: cold 3 reaches a painted, responsive main window | main painted 894ms, responsive 964ms
-PASS | F: cold 4 reaches a painted, responsive main window | main painted 824ms, responsive 842ms
-PASS | F: cold 5 reaches a painted, responsive main window | main painted 1125ms, responsive 1135ms
-PASS | F: warm 1 reaches a painted, responsive main window | main painted 1140ms, responsive 1150ms
-PASS | F: warm 2 reaches a painted, responsive main window | main painted 844ms, responsive 866ms
-PASS | F: warm 3 reaches a painted, responsive main window | main painted 1157ms, responsive 1166ms
-PASS | F: warm 4 reaches a painted, responsive main window | main painted 1154ms, responsive 1165ms
-PASS | F: warm 5 reaches a painted, responsive main window | main painted 1154ms, responsive 1164ms
+PASS | M: the single file starts after its extraction folder was deleted | after deleting %TEMP%\.net: splash shown at 239 ms from process start (438 ms from the process being created) | main window shown at 554 ms from process start (749 ms from the process being created)
+PASS | F: cold 1 reaches a painted, responsive main window | main painted 1148ms, responsive 1159ms
+PASS | F: cold 2 reaches a painted, responsive main window | main painted 926ms, responsive 965ms
+PASS | F: cold 3 reaches a painted, responsive main window | main painted 808ms, responsive 829ms
+PASS | F: cold 4 reaches a painted, responsive main window | main painted 775ms, responsive 798ms
+PASS | F: cold 5 reaches a painted, responsive main window | main painted 1106ms, responsive 1115ms
+PASS | F: warm 1 reaches a painted, responsive main window | main painted 1138ms, responsive 1148ms
+PASS | F: warm 2 reaches a painted, responsive main window | main painted 812ms, responsive 824ms
+PASS | F: warm 3 reaches a painted, responsive main window | main painted 800ms, responsive 816ms
+PASS | F: warm 4 reaches a painted, responsive main window | main painted 802ms, responsive 826ms
+PASS | F: warm 5 reaches a painted, responsive main window | main painted 1100ms, responsive 1109ms

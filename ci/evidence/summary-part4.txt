@@ -5,22 +5,22 @@ PASS | B target: database list shows no exception | exception text:
 PASS | B target: database list shows CompareB | names: CompareA, CompareB, master, model, msdb, tempdb
 PASS | B target: a database row can be clicked | 
 PASS | B target: the clicked row is selected | selected: CompareB
-PASS | B target: the pill shows the chosen database | window texts: ICS | ICS COMPARE 3.0.34 | ?????? ????? ???????? | ?????? ??????? | CompareA | (localdb)\MSSQLLocalDB · Windows login | ? | ? | CompareB | (localdb)\MSSQLLocalDB · Windows login | ? | ?
+PASS | B target: the pill shows the chosen database | window texts: ICS | ICS COMPARE 3.0.36 | ?????? ????? ???????? | ?????? ??????? | CompareA | (localdb)\MSSQLLocalDB · Windows login | ? | ? | CompareB | (localdb)\MSSQLLocalDB · Windows login | ? | ?????? ? ???????
 PASS | B: the window is at the fitted size 1000x696 | actual: 1000x696
 PASS | no header control is clipped at 1000x696 | outside or offscreen:  (window x 0..1000)
 PASS | no two header controls overlap at 1000x696 | 
-PASS | the gap from SourcePill to SwapSides is 10px | measured 10px
-PASS | the gap from SwapSides to TargetPill is 10px | measured 10px
-PASS | the gap from TargetPill to Compare is 14px | measured 14px
-PASS | the gap from Compare to ToggleTheme is 14px | measured 14px
+FAIL | the gap from SourcePill to SwapSides is 10px | missing element: SourcePill
+FAIL | the gap from SwapSides to TargetPill is 10px | missing element: TargetPill
+FAIL | the gap from TargetPill to Compare is 14px | missing element: TargetPill
+FAIL | the gap from Compare to ToggleTheme is 14px | measured -37px
 PASS | the gap from ToggleTheme to MoreMenu is 8px | measured 8px
 PASS | B: the object list fills after Compare | rows: 5
-FAIL | B: the compared count matches the number of rows | no "Compared N objects" status line; texts: ICS | ICS COMPARE 3.0.34 | ?????? ????? ???????? | ?????? ??????? | CompareA | (localdb)\MSSQLLocalDB · Windows login | ? | ?
+FAIL | B: the compared count matches the number of rows | no "Compared N objects" status line; texts: ICS | ICS COMPARE 3.0.36 | ?????? ????? ???????? | ?????? ??????? | CompareA | (localdb)\MSSQLLocalDB · Windows login | ? | ?
 PASS | B: the list carries the expected differences | looking for NewTable and OldTable in: dbo.Customers, ????? (Table) dbo.Orders, ????? (Table) dbo.Wide, ????? (Table) dbo.OldTable, ????? (Table) dbo.NewTable, ??? (Table)
 PASS | B: the list carries the changed table | looking for Customers
 PASS | B: both definition panes have an accessible name and id | id="SourceDefinition" name="Source definition" ; id="TargetDefinition" name="Target definition"
 PASS | B: Definitions shows DDL for the selected object | longest definition text: 266 chars, starts: CREATE TABLE [dbo].[Customers] ( [Id] int NOT NULL, [Name] nvarchar(80) NOT NULL, [City] nvarchar(60) NULL, 
-PASS | B: Script tab produces a script | script text: 7383 chars, starts: -- ============================================================ -- ICS COMPARE 3.0.34 - sync script -- Source : runnervm97w80\LOCALDB#5C73EBE4 / CompareA --
+PASS | B: Script tab produces a script | script text: 7383 chars, starts: -- ============================================================ -- ICS COMPARE 3.0.36 - sync script -- Source : runnervm97w80\LOCALDB#A84EF0E1 / CompareA --
 PASS | B: search box is present | 
 PASS | B: search by name filters the list | rows now: 1 of 5 -> dbo.Customers, ????? (Table)
 PASS | B: a search with no match empties the list | rows: 0
