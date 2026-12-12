@@ -1,4 +1,4 @@
-# run marker: 3.0.31 chunks refreshed
+# run marker: 3.0.33 language, maximised, stopped instance, pane headings, resolution
 # Full UI matrix for an ICS SQL COMPARE build on a real Windows runner.
 # The build under test is the zip committed next to this workflow (ci/3.0.2), sha256 checked first.
 name: windows-ui-matrix
@@ -9,7 +9,9 @@ on:
       - ci/windows-ui-smoke
     paths-ignore:
       - 'chunk-*.b64'
+      - 'big-*.b64'
       - 'pairchunk-*.b64'
+      - 'formpair-*.b64'
   workflow_dispatch:
 
 permissions:
@@ -30,10 +32,10 @@ jobs:
         run: |
           Add-Type -AssemblyName System.IO.Compression | Out-Null
           New-Item -ItemType Directory -Force -Path app, assets | Out-Null
-          $ver = '3.0.31'
-          $expected = '341DA5B5CC3092FD0A7FF1FD4191E8D2ED68EB40796009DD8F5198C84C64EF67'
+          $ver = '3.0.33'
+          $expected = '6A95D79A788B822B5A3B456B377881929C1D462AE79FB2A5F330305F1996C875'
           $exePath = 'app/IcsCompare.exe'
-          $chunks = @(Get-ChildItem -Path . -Filter 'chunk-*.b64' -File | Sort-Object Name)
+          $chunks = @(Get-ChildItem -Path . -Filter 'zzz-*.b64' -File | Sort-Object Name)
           if ($chunks.Count -gt 0) {
             Write-Host ('build under test: assembled from ' + $chunks.Count + ' base64 chunks committed to the branch')
             $b64 = (($chunks | ForEach-Object { (Get-Content -LiteralPath $_.FullName -Raw) }) -join '') -replace '\s', ''
@@ -92,7 +94,7 @@ jobs:
       - name: Publish the build to the branch so it has a download link
         shell: powershell
         run: |
-          $target = 'ics-compare-3.0.31-single-0838eaf3.exe'
+          $target = 'ics-compare-3.0.33-single-ea82e1b3.exe'
           if (Test-Path $target) { Write-Host ('the build is already on the branch: ' + $target); exit 0 }
           Copy-Item 'app/IcsCompare.exe' $target -Force
           git config user.name 'github-actions[bot]'
@@ -160,7 +162,7 @@ jobs:
           UISMOKE_SERVER: '(localdb)\MSSQLLocalDB'
           UISMOKE_DB_A: 'CompareA'
           UISMOKE_DB_B: 'CompareB'
-          PRODUCT_VERSION: '3.0.31'
+          PRODUCT_VERSION: '3.0.33'
         run: |
           # Full UI matrix for an ICS SQL COMPARE build on a real Windows runner.
           # Phase A: set both sides the way a person would (popovers + database picker), then Compare.
@@ -317,6 +319,12 @@ jobs:
               return $null
           }
 
+          function Text-Rows([IntPtr]$h) {
+              $out = @()
+              $els = Find-Type $h ([System.Windows.Automation.ControlType]::Text)
+              if ($els) { foreach ($e in $els) { try { $c = $e.Current; $r = $c.BoundingRectangle; $out += ('"{0}" at {1},{2} {3}x{4}' -f $c.Name, [int]$r.Left, [int]$r.Top, [int]$r.Width, [int]$r.Height) } catch { } } }
+              return $out
+          }
           function Wait-Compare([int]$timeoutSeconds) {
               $sw = [System.Diagnostics.Stopwatch]::StartNew()
               $seenBusy = $false
@@ -990,13 +998,14 @@ jobs:
           )
           New-Item -ItemType Directory -Force -Path $settingsDir | Out-Null
           Set-Content -LiteralPath $settingsFile -Value $qLines -Encoding ASCII
+          $waQ = [System.Windows.Forms.Screen]::PrimaryScreen.WorkingArea
           $mainQ = Start-App
           if ($mainQ -ne [IntPtr]::Zero) {
               Start-Sleep -Seconds 3
               $styleQ = [W]::GetWindowLong($mainQ, -16)
               $maxQ = (($styleQ -band 0x01000000) -ne 0)
               $rQ = New-Object 'W+RECT'; [void][W]::GetWindowRect($mainQ, [ref]$rQ)
-              Sum ('- Q: window style 0x{0:X} maximised={1}, rect {2}x{3} at {4},{5}, desktop {6}x{7}' -f $styleQ, $maxQ, ($rQ.Right - $rQ.Left), ($rQ.Bottom - $rQ.Top), $rQ.Left, $rQ.Top, $scr.Width, $scr.Height)
+              Sum ('- Q: window style 0x{0:X} maximised={1}, rect {2}x{3} at {4},{5}, desktop {6}x{7}, work area {8}x{9} at {10},{11}' -f $styleQ, $maxQ, ($rQ.Right - $rQ.Left), ($rQ.Bottom - $rQ.Top), $rQ.Left, $rQ.Top, $scr.Width, $scr.Height, $waQ.Width, $waQ.Height, $waQ.Left, $waQ.Top)
               Check 'Q: the window opens maximised when the settings say so' $maxQ ('style 0x' + $styleQ.ToString('X'))
               Shot $mainQ 'Q-maximised.png' $true
               [W]::Close($mainQ)
@@ -1014,6 +1023,7 @@ jobs:
           } else { Check 'Q: the window opens for the maximised check' $false 'no window' }
 
           # ---------------- PHASE R: the language switch ----------------
+
           Sum '## Phase R: the language switch'
           $arabicPattern = '[' + [char]0x0600 + '-' + [char]0x06FF + ']'
           $mainR = Start-App
@@ -1029,6 +1039,7 @@ jobs:
                   $latinR = @($textsR | Where-Object { $_ -match '^[A-Za-z][A-Za-z0-9 ,.:;()/''-]{4,}$' -and $_ -notmatch 'ICS COMPARE' })
                   $arCountR = @($textsR | Where-Object { $_ -match $arabicPattern }).Count
                   Sum ('- R: in Arabic mode, text elements ' + $textsR.Count + ', with Arabic ' + $arCountR + ', Latin-only ' + $latinR.Count + ' -> ' + (($latinR | Select-Object -First 10) -join ' | '))
+                  Sum ('- R: every text element in Arabic mode with its place on screen: ' + ((Text-Rows $mainR) -join ' | '))
                   Check 'R: nothing English is left on the window in Arabic mode' ($latinR.Count -eq 0) ('Latin-only strings: ' + (($latinR | Select-Object -First 8) -join ' | '))
                   Shot $mainR 'R-arabic.png' $true
               }
@@ -1039,12 +1050,14 @@ jobs:
                   $arabicLeft = @($textsE | Where-Object { $_ -match $arabicPattern })
                   $latinE = @($textsE | Where-Object { $_ -match '^[A-Za-z][A-Za-z0-9 ,.:;()/''-]{4,}$' })
                   Sum ('- R: in English mode, text elements ' + $textsE.Count + ', Latin-only ' + $latinE.Count + ', still Arabic ' + $arabicLeft.Count + ' -> ' + (($arabicLeft | Select-Object -First 10) -join ' | '))
+                  Sum ('- R: every text element in English mode with its place on screen: ' + ((Text-Rows $mainR) -join ' | '))
                   Check 'R: nothing Arabic is left on the window in English mode' ($arabicLeft.Count -eq 0) ('Arabic strings left: ' + (($arabicLeft | Select-Object -First 8) -join ' | '))
                   Shot $mainR 'R-english.png' $true
               }
               [W]::Close($mainR)
               Start-Sleep -Seconds 3
           } else { Check 'R: the window opens for the language check' $false 'no window' }
+
 
           # ---------------- PHASE N: which packaging can connect ----------------
           Sum '## Phase N: the pair build against the single file, same saved pair, connection test'
@@ -2413,6 +2426,312 @@ jobs:
               $fs = @(Get-ChildItem -Path $script:framesDir -Filter 'frame-*.png' -File | Measure-Object -Property Length -Sum)
               Sum ('- C: frames ' + $frameCount + ', total ' + [Math]::Round($fs.Sum / 1MB, 1) + ' MB')
           }
+
+
+          function Set-FormFile([int]$thePid, [string]$path) {
+              $dlg = [IntPtr]::Zero
+              $deadline = (Get-Date).AddSeconds(12)
+              while ((Get-Date) -lt $deadline) {
+                  foreach ($h in [W]::ForPid($thePid)) {
+                      if (-not [W]::IsWindowVisible($h)) { continue }
+                      if ([W]::Cls($h) -eq '#32770') { $dlg = $h; break }
+                  }
+                  if ($dlg -ne [IntPtr]::Zero) { break }
+                  Start-Sleep -Milliseconds 400
+              }
+              if ($dlg -eq [IntPtr]::Zero) {
+                  $br = $null
+                  $bs = Find-Type $main ([System.Windows.Automation.ControlType]::Button)
+                  if ($bs) { foreach ($b in $bs) { try { if ($b.Current.Name -match '(?i)browse|pick|choose|select|open') { $br = $b; break } } catch { } } }
+                  if ($br) {
+                      $rr2 = $br.Current.BoundingRectangle
+                      try { [W]::Click([int]($rr2.Left + [int]($rr2.Width / 2)), [int]($rr2.Top + [int]($rr2.Height / 2))) } catch { }
+                      Start-Sleep -Milliseconds 1500
+                      $deadline = (Get-Date).AddSeconds(10)
+                      while ((Get-Date) -lt $deadline) {
+                          foreach ($h in [W]::ForPid($thePid)) {
+                              if (-not [W]::IsWindowVisible($h)) { continue }
+                              if ([W]::Cls($h) -eq '#32770') { $dlg = $h; break }
+                          }
+                          if ($dlg -ne [IntPtr]::Zero) { break }
+                          Start-Sleep -Milliseconds 400
+                      }
+                  }
+              }
+              if ($dlg -eq [IntPtr]::Zero) { return 'no file dialog appeared' }
+              Start-Sleep -Milliseconds 900
+              $root = [System.Windows.Automation.AutomationElement]::FromHandle($dlg)
+              $edit = $null
+              try {
+                  $c = [System.Windows.Automation.PropertyCondition]::new([System.Windows.Automation.AutomationElement]::AutomationIdProperty, '1148')
+                  $edit = $root.FindFirst([System.Windows.Automation.TreeScope]::Descendants, $c)
+              } catch { }
+              if (-not $edit) {
+                  try {
+                      $c2 = [System.Windows.Automation.PropertyCondition]::new([System.Windows.Automation.AutomationElement]::ControlTypeProperty, [System.Windows.Automation.ControlType]::Edit)
+                      $edit = $root.FindFirst([System.Windows.Automation.TreeScope]::Descendants, $c2)
+                  } catch { }
+              }
+              if (-not $edit) { try { [W]::PostMessage($dlg, 0x0010, [IntPtr]::Zero, [IntPtr]::Zero) } catch { }; return 'the dialog has no file name field' }
+              try { $edit.GetCurrentPattern([System.Windows.Automation.ValuePattern]::Pattern).SetValue($path) } catch { return 'the file name field refused the path' }
+              Start-Sleep -Milliseconds 700
+              $btn = $null
+              try {
+                  $c3 = [System.Windows.Automation.PropertyCondition]::new([System.Windows.Automation.AutomationElement]::AutomationIdProperty, '1')
+                  $btn = $root.FindFirst([System.Windows.Automation.TreeScope]::Descendants, $c3)
+              } catch { }
+              if ($btn) { try { $btn.GetCurrentPattern([System.Windows.Automation.InvokePattern]::Pattern).Invoke(); return 'ok' } catch { } }
+              try { $root.SetFocus() } catch { }
+              try { [System.Windows.Forms.SendKeys]::SendWait('{ENTER}') } catch { }
+              return 'typed and pressed enter'
+          }
+
+          # ---------------- PHASE S: screen mode with two real forms ----------------
+          if ($false) {
+
+          Sum '## Phase S: screen mode with two real forms (ST_ISSUE before and after)'
+          $pairRoot = Join-Path $art 'screens'
+          $frmBefore = Join-Path $pairRoot 'before\ST_ISSUE.frm'
+          $frmAfter = Join-Path $pairRoot 'after\ST_ISSUE.frm'
+          Sum ('- S: the two form files are there: before=' + (Test-Path -LiteralPath $frmBefore) + ' after=' + (Test-Path -LiteralPath $frmAfter) + ' (each one has its frx beside it)')
+          if ((Test-Path -LiteralPath $frmBefore) -and (Test-Path -LiteralPath $frmAfter)) {
+              $mainS = Start-App
+              if ($mainS -ne [IntPtr]::Zero) {
+                  $main = $mainS
+                  Start-Sleep -Seconds 3
+                  $radS = Find-Id $main 'ModeScreen'
+                  if ($radS) { Invoke-El $radS | Out-Null; Start-Sleep -Seconds 2 }
+                  $selS = $false
+                  $radS2 = Find-Id $main 'ModeScreen'
+                  if ($radS2) { try { $selS = $radS2.GetCurrentPattern([System.Windows.Automation.SelectionItemPattern]::Pattern).Current.IsSelected } catch { } }
+                  Check 'S: the mode switch moved to screen mode' $selS ('ModeScreen selected=' + $selS)
+                  $btnsS = Find-Type $main ([System.Windows.Automation.ControlType]::Button)
+                  $bd = @()
+                  if ($btnsS) { foreach ($b in $btnsS) { try { $bd += ('id="' + $b.Current.AutomationId + '" name="' + $b.Current.Name + '"') } catch { } } }
+                  Sum ('- S: buttons in screen mode: ' + ($bd -join ' | '))
+                  $paths = @($frmBefore, $frmAfter)
+                  for ($pi = 0; $pi -lt 2; $pi++) {
+                      $cand = $null
+                      $btnsS = Find-Type $main ([System.Windows.Automation.ControlType]::Button)
+                      if ($btnsS) {
+                          foreach ($b in $btnsS) {
+                              try { if ($b.Current.Name -match '\(no file\)') { $cand = $b; break } } catch { }
+                          }
+                      }
+                      if (-not $cand) { Sum ('- S: no file button left before pick ' + $pi); break }
+                      $rc = $cand.Current.BoundingRectangle
+                      Sum ('- S: clicking the file pill "' + $cand.Current.Name + '" at ' + [int]$rc.Left + ',' + [int]$rc.Top + ' ' + [int]$rc.Width + 'x' + [int]$rc.Height)
+                      try { [W]::Click([int]($rc.Left + [int]($rc.Width / 2)), [int]($rc.Top + [int]($rc.Height / 2))) } catch { }
+                      Start-Sleep -Milliseconds 1500
+                      $res = Set-FormFile $procId $paths[$pi]
+                      Sum ('- S: pick ' + $pi + ' of "' + $paths[$pi] + '" -> ' + $res)
+                      Start-Sleep -Milliseconds 1200
+                  }
+                  $afterPills = @()
+                  $btnsS = Find-Type $main ([System.Windows.Automation.ControlType]::Button)
+                  if ($btnsS) { foreach ($b in $btnsS) { try { $nm = $b.Current.Name; if ($nm -notmatch '^$') { $afterPills += $nm } } catch { } } }
+                  Sum ('- S: button names after the two picks: ' + ($afterPills -join ' | '))
+                  Shot $main 'S-screen-mode-picked.png' $true
+                  $cmpS = Find-Id $main 'Compare'
+                  if (-not $cmpS) { $cmpS = Find-Name $main 'Compare' }
+                  if ($cmpS) {
+                      Sum '- S: pressing Compare on the two forms'
+                      Invoke-El $cmpS | Out-Null
+                      $deadS = (Get-Date).AddSeconds(120)
+                      while ((Get-Date) -lt $deadS) {
+                          Start-Sleep -Milliseconds 700
+                          $busyS = Find-Name $main 'COMPARING'
+                          if (-not $busyS) { break }
+                      }
+                      Start-Sleep -Seconds 2
+                      $textsS = @(Text-Names $main ([System.Windows.Automation.ControlType]::Text))
+                      Sum ('- S: after Compare the window says: ' + (($textsS | Select-Object -First 26) -join ' | '))
+                      $listS = Find-Id $main 'ScreenChanges'
+                      $itemsS = @()
+                      if ($listS) {
+                          try {
+                              $cnd = [System.Windows.Automation.PropertyCondition]::new([System.Windows.Automation.AutomationElement]::ControlTypeProperty, [System.Windows.Automation.ControlType]::ListItem)
+                              $found = $listS.FindAll([System.Windows.Automation.TreeScope]::Descendants, $cnd)
+                              foreach ($f in $found) { try { $itemsS += $f } catch { } }
+                          } catch { }
+                      }
+                      $itemNames = @()
+                      foreach ($it in $itemsS) { try { $itemNames += $it.Current.Name } catch { } }
+                      Sum ('- S: change rows: ' + $itemsS.Count + ' -> ' + (($itemNames | Select-Object -First 20) -join ' | '))
+                      Check 'S: comparing two forms produces change rows' ($itemsS.Count -gt 0) ('rows: ' + $itemsS.Count + ' -> ' + (($itemNames | Select-Object -First 8) -join ' | '))
+                      if ($itemsS.Count -gt 0) {
+                          $detBefore = @(Text-Names $main ([System.Windows.Automation.ControlType]::Text))
+                          $rr = $itemsS[0].Current.BoundingRectangle
+                          try { [W]::Click([int]($rr.Left + 20), [int]($rr.Top + [int]($rr.Height / 2))) } catch { }
+                          Start-Sleep -Seconds 2
+                          $detAfter = @(Text-Names $main ([System.Windows.Automation.ControlType]::Text))
+                          $newDet = @($detAfter | Where-Object { $detBefore -notcontains $_ })
+                          Sum ('- S: clicking the first change added ' + $newDet.Count + ' text elements: ' + (($newDet | Select-Object -First 16) -join ' | '))
+                          $detList = Find-Id $main 'ScreenDetails'
+                          $detRows = @()
+                          if ($detList) {
+                              try {
+                                  $cnd2 = [System.Windows.Automation.PropertyCondition]::new([System.Windows.Automation.AutomationElement]::ControlTypeProperty, [System.Windows.Automation.ControlType]::ListItem)
+                                  $f2 = $detList.FindAll([System.Windows.Automation.TreeScope]::Descendants, $cnd2)
+                                  foreach ($x in $f2) { try { $detRows += $x.Current.Name } catch { } }
+                              } catch { }
+                          }
+                          Sum ('- S: the details pane holds ' + $detRows.Count + ' lines: ' + ($detRows -join ' | '))
+                          Check 'S: clicking a change shows its details underneath' ($detRows.Count -gt 0) ('details lines: ' + $detRows.Count + ' -> ' + (($detRows | Select-Object -First 10) -join ' | '))
+                          Shot $main 'S-screen-mode-change-clicked.png' $true
+                          $designRow = $null
+                          foreach ($it in $itemsS) { try { if ($it.Current.Name -match '(?i)width|caption|property|design') { $designRow = $it; break } } catch { } }
+                          if ($designRow) {
+                              $r2 = $designRow.Current.BoundingRectangle
+                              try { [W]::Click([int]($r2.Left + 20), [int]($r2.Top + [int]($r2.Height / 2))) } catch { }
+                              Start-Sleep -Seconds 2
+                              $detRows2 = @()
+                              if ($detList) {
+                                  try {
+                                      $cnd3 = [System.Windows.Automation.PropertyCondition]::new([System.Windows.Automation.AutomationElement]::ControlTypeProperty, [System.Windows.Automation.ControlType]::ListItem)
+                                      $f3 = $detList.FindAll([System.Windows.Automation.TreeScope]::Descendants, $cnd3)
+                                      foreach ($x in $f3) { try { $detRows2 += $x.Current.Name } catch { } }
+                                  } catch { }
+                              }
+                              Sum ('- S: the design row "' + $designRow.Current.Name + '" shows: ' + ($detRows2 -join ' | '))
+                              Shot $main 'S-screen-mode-design-details.png' $true
+                          } else { Sum '- S: no row name mentions width or caption' }
+                      }
+                  } else { Check 'S: Compare is present in screen mode' $false 'no Compare button' }
+                  [W]::Close($main)
+                  Start-Sleep -Seconds 3
+              } else { Check 'S: the app starts for the screen pair' $false 'no window' }
+          } else {
+              Check 'S: the two form files are on the runner' $false ('missing: ' + $frmBefore + ' / ' + $frmAfter)
+          }
+
+          }
+
+          # ---------------- PHASE T: can the desktop be forced to another size ----------------
+          Sum '## Phase T: forcing the desktop resolution'
+          $dispSrc = @(
+          'using System;'
+          'using System.Runtime.InteropServices;'
+          'public static class D {'
+          '  [StructLayout(LayoutKind.Sequential, CharSet = CharSet.Ansi)]'
+          '  public struct DEVMODE {'
+          '    [MarshalAs(UnmanagedType.ByValTStr, SizeConst = 32)] public string dmDeviceName;'
+          '    public short dmSpecVersion; public short dmDriverVersion; public short dmSize; public short dmDriverExtra;'
+          '    public int dmFields; public int dmPositionX; public int dmPositionY; public int dmDisplayOrientation; public int dmDisplayFixedOutput;'
+          '    public short dmColor; public short dmDuplex; public short dmYResolution; public short dmTTOption; public short dmCollate;'
+          '    [MarshalAs(UnmanagedType.ByValTStr, SizeConst = 32)] public string dmFormName;'
+          '    public short dmLogPixels; public int dmBitsPerPel; public int dmPelsWidth; public int dmPelsHeight;'
+          '    public int dmDisplayFlags; public int dmDisplayFrequency;'
+          '    public int dmICMMethod; public int dmICMIntent; public int dmMediaType; public int dmDitherType;'
+          '    public int dmReserved1; public int dmReserved2; public int dmPanningWidth; public int dmPanningHeight;'
+          '  }'
+          '  [DllImport("user32.dll", CharSet = CharSet.Ansi)] public static extern bool EnumDisplaySettings(string dev, int mode, ref DEVMODE dm);'
+          '  [DllImport("user32.dll", CharSet = CharSet.Ansi)] public static extern int ChangeDisplaySettings(ref DEVMODE dm, int flags);'
+          '  public static string ForceSize(int w, int h) {'
+          '    DEVMODE dm = new DEVMODE(); dm.dmSize = (short)Marshal.SizeOf(typeof(DEVMODE));'
+          '    int mode = 0;'
+          '    while (EnumDisplaySettings(null, mode, ref dm)) {'
+          '      if (dm.dmPelsWidth == w && dm.dmPelsHeight == h) {'
+          '        dm.dmFields = 0x80000 | 0x100000;'
+          '        int r = ChangeDisplaySettings(ref dm, 0);'
+          '        return "code " + r + " for " + w + "x" + h + " at " + dm.dmDisplayFrequency + " Hz";'
+          '      }'
+          '      mode++;'
+          '      dm = new DEVMODE(); dm.dmSize = (short)Marshal.SizeOf(typeof(DEVMODE));'
+          '    }'
+          '    return "the adapter does not offer " + w + "x" + h;'
+          '  }'
+          '}'
+          ) -join "`n"
+          Add-Type -TypeDefinition $dispSrc -Language CSharp
+          $force = [D]::ForceSize(1920, 1080)
+          Start-Sleep -Seconds 2
+          $scrT = [System.Windows.Forms.Screen]::PrimaryScreen.Bounds
+          Sum ('- T: ' + $force + '; desktop now ' + $scrT.Width + 'x' + $scrT.Height)
+          Check 'T: the desktop can be forced to 1920x1080' ($scrT.Width -eq 1920 -and $scrT.Height -eq 1080) ('desktop now ' + $scrT.Width + 'x' + $scrT.Height + ' after ' + $force)
+          if ($scrT.Width -eq 1920 -and $scrT.Height -eq 1080) {
+              $mainT = Start-App
+              if ($mainT -ne [IntPtr]::Zero) {
+                  $main = $mainT
+                  Start-Sleep -Seconds 3
+                  [void](Resize $main 1900 1040)
+                  Start-Sleep -Seconds 1
+                  Header-Check '1920x1080'
+                  Header-Gaps
+                  Shot $main 'T-main-1920x1080.png' $true
+                  [W]::Close($main)
+                  Start-Sleep -Seconds 2
+              }
+              $back = [D]::ForceSize(1024, 768)
+              Start-Sleep -Seconds 2
+              $scrT2 = [System.Windows.Forms.Screen]::PrimaryScreen.Bounds
+              Sum ('- T: put back to 1024x768: ' + $back + '; desktop now ' + $scrT2.Width + 'x' + $scrT2.Height)
+          }
+
+          # ---------------- PHASE U: the stopped instance, the start cost, the idle stop ----------------
+          Sum '## Phase U: a stopped LocalDB instance, how long a start takes, how long idle takes to stop it'
+          $uStop = (& sqllocaldb stop MSSQLLocalDB 2>&1 | Out-String).Trim()
+          Sum ('- U: sqllocaldb stop says: ' + $uStop)
+          $uInfo = (& sqllocaldb info MSSQLLocalDB 2>&1 | Out-String)
+          $uState = ''
+          foreach ($ln in ($uInfo -split "`n")) { if ($ln -match '^\s*State:\s*(.+)$') { $uState = $Matches[1].Trim() } }
+          Sum ('- U: the instance state after the stop: ' + $uState)
+          $mainU = Start-App
+          if ($mainU -ne [IntPtr]::Zero) {
+              $main = $mainU
+              Start-Sleep -Seconds 3
+              $cmpU = Find-Id $main 'Compare'
+              if (-not $cmpU) { $cmpU = Find-Name $main 'Compare' }
+              if ($cmpU) {
+                  $swU = [System.Diagnostics.Stopwatch]::StartNew()
+                  Invoke-El $cmpU | Out-Null
+                  $deadU = (Get-Date).AddSeconds(120)
+                  while ((Get-Date) -lt $deadU) {
+                      Start-Sleep -Milliseconds 500
+                      $busyU = Find-Name $main 'COMPARING'
+                      if (-not $busyU -and $swU.Elapsed.TotalSeconds -gt 2) { break }
+                  }
+                  Start-Sleep -Seconds 2
+                  $swU.Stop()
+                  $textsU = @(Text-Names $main ([System.Windows.Automation.ControlType]::Text))
+                  $statusU = ($textsU | Where-Object { $_ -match 'Compared|Compare failed|error 40|Could not open|Nothing has been read' }) -join ' | '
+                  Sum ('- U: first Compare after the instance was stopped took ' + [Math]::Round($swU.Elapsed.TotalSeconds, 1) + ' s; the window says: ' + $statusU)
+                  $okU = ($statusU -match 'Compared')
+                  Check 'U: the first Compare after the instance was stopped connects' $okU ([Math]::Round($swU.Elapsed.TotalSeconds, 1).ToString() + ' s; ' + $statusU)
+                  Shot $main 'U-after-stopped-instance.png' $true
+                  $uInfo2 = (& sqllocaldb info MSSQLLocalDB 2>&1 | Out-String)
+                  foreach ($ln in ($uInfo2 -split "`n")) { if ($ln -match '^\s*State:\s*(.+)$') { $uState = $Matches[1].Trim() } }
+                  Sum ('- U: the instance state after that Compare: ' + $uState)
+              }
+              [W]::Close($main)
+              Start-Sleep -Seconds 2
+          }
+          $swStart = [System.Diagnostics.Stopwatch]::StartNew()
+          $uStartOut = (& sqllocaldb start MSSQLLocalDB 2>&1 | Out-String).Trim()
+          $swStart.Stop()
+          Sum ('- U: sqllocaldb start took ' + [Math]::Round($swStart.Elapsed.TotalSeconds, 2) + ' s and says: ' + $uStartOut)
+          $mainU2 = Start-App
+          if ($mainU2 -ne [IntPtr]::Zero) {
+              $main = $mainU2
+              Start-Sleep -Seconds 3
+              $cmpU2 = Find-Id $main 'Compare'
+              if ($cmpU2) { Invoke-El $cmpU2 | Out-Null; Start-Sleep -Seconds 8 }
+              [W]::Close($main)
+              Start-Sleep -Seconds 2
+          }
+          $swIdle = [System.Diagnostics.Stopwatch]::StartNew()
+          $idleState = ''
+          $idlePolls = @()
+          while ($swIdle.Elapsed.TotalSeconds -lt 420) {
+              $ii = (& sqllocaldb info MSSQLLocalDB 2>&1 | Out-String)
+              foreach ($ln in ($ii -split "`n")) { if ($ln -match '^\s*State:\s*(.+)$') { $idleState = $Matches[1].Trim() } }
+              $idlePolls += ([Math]::Round($swIdle.Elapsed.TotalSeconds, 0).ToString() + 's:' + $idleState)
+              if ($idleState -eq 'Stopped') { break }
+              Start-Sleep -Seconds 20
+          }
+          $swIdle.Stop()
+          Sum ('- U: idle states seen: ' + ($idlePolls -join ' '))
+          Check 'U: the instance stops itself when idle' ($idleState -eq 'Stopped') ('state ' + $idleState + ' after ' + [Math]::Round($swIdle.Elapsed.TotalSeconds, 0) + ' s of no use; start took ' + [Math]::Round($swStart.Elapsed.TotalSeconds, 2) + ' s')
 
           # ---------------- the app's own logs, captured before the report ----------------
           Sum '## The app own logs'
