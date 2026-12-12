@@ -1,0 +1,825 @@
+﻿A2 select-all fixture: 350 additional changed tables in the disposable target
+SQL facts before app launch: Rig3314Source
+objects|FN|50
+objects|P |51
+objects|TR|10
+objects|U |2003
+objects|V |50
+rows|T0000|300000
+rows|T0001|50000
+rows|T0002|25000
+column|ProbeColumns.Name|160
+index|IX_ProbeIndexes|1|Code
+index|IX_ProbeIndexes|2|State
+procedure|CREATE PROCEDURE dbo.ProbeProcedure AS SELECT 11 AS Marker;
+presence|SourceOnlyObject|1
+presence|TargetOnlyObject|0
+SQL facts before app launch: Rig3314Peer
+objects|FN|50
+objects|P |51
+objects|TR|10
+objects|U |2003
+objects|V |50
+rows|T0000|300000
+rows|T0001|50000
+rows|T0002|25000
+column|ProbeColumns.Name|80
+index|IX_ProbeIndexes|1|Code
+procedure|CREATE PROCEDURE dbo.ProbeProcedure AS SELECT 22 AS Marker;
+presence|SourceOnlyObject|0
+presence|TargetOnlyObject|1
+SQL facts before app launch: Rig3314Scratch
+objects|FN|50
+objects|P |51
+objects|TR|10
+objects|U |2003
+objects|V |50
+rows|T0000|300000
+rows|T0001|50000
+rows|T0002|25000
+column|ProbeColumns.Name|80
+index|IX_ProbeIndexes|1|Code
+procedure|CREATE PROCEDURE dbo.ProbeProcedure AS SELECT 22 AS Marker;
+presence|SourceOnlyObject|0
+presence|TargetOnlyObject|1
+- photographed 01-native.png
+FileVersion: 3.3.14.0
+Window title: ICS COMPARE - Databases
+Window version text: ICS COMPARE 3.3.14
+Exception-text matches: 0
+Desktop bounds: {Width=1024, Height=768}
+Native bounds: 1040x736
+- photographed 02-maximized.png
+Maximized bounds: 1040x736
+- photographed 03-requested-1024x700.png
+1024x700 requested, observed bounds: 1024x700
+Round 1 progress at 0.439 s: COMPARING | Starting…
+- photographed busy-compare-1.png
+Round 1 progress at 1.205 s: COMPARING | Reading source: tables and columns…
+Round 1 progress at 1.869 s: COMPARING | Reading source: indexes…
+Round 1 progress at 2.549 s: COMPARING | Reading source: keys and constraints…
+Round 1 progress at 2.883 s: COMPARING | Reading source: sequences…
+Round 1 progress at 8.73 s: 
+Compare 1: observed completion=True; elapsed=8.81s; initial working set=204935168; peak sampled working set=283316224; final working set=332472320; private=234594304 bytes; message probes answered=9; missed=0; 354 of 354 objects selected
+- photographed A2-compared.png
+Controls at initial comparison
+ ControlType.Button: Source database id=SourcePill x=224 y=39 w=168 h=48
+ ControlType.Button: Target database id=TargetPill x=600 y=39 w=167 h=48
+ ControlType.Button: Source to target id=CopySourceToTarget x=402 y=39 w=96 h=48
+ ControlType.Button: Target to source id=CopyTargetToSource x=504 y=39 w=96 h=48
+ ControlType.Button: Swap source and target id=SwapSides x=402 y=39 w=188 h=48
+ ControlType.Button: Compare id=Compare x=781 y=39 w=96 h=48
+ ControlType.Button: Switch between the light and dark theme id=ToggleTheme x=891 y=46 w=51 h=33
+ ControlType.Button: Recent pairs, snapshots, about the program id=MoreMenu x=950 y=46 w=42 h=33
+ ControlType.Button: Filter by object type id=TypeFilter x=235 y=120 w=120 h=34
+ ControlType.Text: 0 of 0 id=ListCount x=365 y=130 w=28 h=13
+ ControlType.List:  id=TypeChips x=39 y=162 w=354 h=72
+ ControlType.Button: All, 0 id=TypeChip x=39 y=162 w=112 h=30
+ ControlType.Button: Tables, 0 id=TypeChip x=157 y=162 w=112 h=30
+ ControlType.Button: Views, 0 id=TypeChip x=275 y=162 w=112 h=30
+ ControlType.Button: Procedures, 0 id=TypeChip x=39 y=198 w=112 h=30
+ ControlType.Button: Functions, 0 id=TypeChip x=157 y=198 w=112 h=30
+ ControlType.Button: Triggers, 0 id=TypeChip x=275 y=198 w=112 h=30
+ ControlType.List:  id=DifferenceList x=25 y=271 w=380 h=352
+ ControlType.CheckBox: dbo.ProbeColumns id=TickObject x=60 y=348 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=347 w=47 h=15
+ ControlType.CheckBox: dbo.ProbeIndexes id=TickObject x=60 y=397 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=396 w=47 h=15
+ ControlType.CheckBox: dbo.SourceOnlyObject id=TickObject x=60 y=446 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=343 y=445 w=47 h=15
+ ControlType.CheckBox: dbo.T0000 id=TickObject x=60 y=495 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=494 w=47 h=15
+ ControlType.CheckBox: dbo.T0001 id=TickObject x=60 y=544 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=543 w=47 h=15
+ ControlType.CheckBox: dbo.T0002 id=TickObject x=60 y=593 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=592 w=47 h=15
+ ControlType.CheckBox: dbo.T0003 id=TickObject x=60 y=642 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=641 w=47 h=15
+ ControlType.CheckBox: dbo.T0004 id=TickObject x=60 y=691 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=690 w=47 h=15
+ ControlType.CheckBox: dbo.T0005 id=TickObject x=60 y=740 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=739 w=47 h=15
+ ControlType.CheckBox: dbo.T0006 id=TickObject x=60 y=789 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=788 w=47 h=15
+ ControlType.CheckBox: dbo.T0007 id=TickObject x=60 y=838 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=837 w=47 h=15
+ ControlType.CheckBox: dbo.T0008 id=TickObject x=60 y=887 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=886 w=47 h=15
+ ControlType.CheckBox: dbo.T0009 id=TickObject x=60 y=936 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=935 w=47 h=15
+ ControlType.CheckBox: dbo.T0010 id=TickObject x=60 y=985 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=984 w=47 h=15
+ ControlType.CheckBox: dbo.T0011 id=TickObject x=60 y=1034 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=1033 w=47 h=15
+ ControlType.CheckBox: dbo.T0012 id=TickObject x=60 y=1083 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=1082 w=47 h=15
+ ControlType.CheckBox: dbo.T0013 id=TickObject x=60 y=1132 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=1131 w=47 h=15
+ ControlType.CheckBox: dbo.T0014 id=TickObject x=60 y=1181 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=1180 w=47 h=15
+ ControlType.CheckBox: dbo.T0015 id=TickObject x=60 y=1230 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=1229 w=47 h=15
+ ControlType.CheckBox: dbo.T0016 id=TickObject x=60 y=1279 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=1278 w=47 h=15
+ ControlType.CheckBox: dbo.T0017 id=TickObject x=60 y=1328 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=1327 w=47 h=15
+ ControlType.CheckBox: dbo.T0018 id=TickObject x=60 y=1377 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=1376 w=47 h=15
+ ControlType.CheckBox: dbo.T0019 id=TickObject x=60 y=1426 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=1425 w=47 h=15
+ ControlType.CheckBox: dbo.T0020 id=TickObject x=60 y=1475 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=1474 w=47 h=15
+ ControlType.CheckBox: dbo.T0021 id=TickObject x=60 y=1524 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=1523 w=47 h=15
+ ControlType.CheckBox: dbo.T0022 id=TickObject x=60 y=1573 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=1572 w=47 h=15
+ ControlType.CheckBox: dbo.T0023 id=TickObject x=60 y=1622 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=1621 w=47 h=15
+ ControlType.CheckBox: dbo.T0024 id=TickObject x=60 y=1671 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=1670 w=47 h=15
+ ControlType.CheckBox: dbo.T0025 id=TickObject x=60 y=1720 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=1719 w=47 h=15
+ ControlType.CheckBox: dbo.T0026 id=TickObject x=60 y=1769 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=1768 w=47 h=15
+ ControlType.CheckBox: dbo.T0027 id=TickObject x=60 y=1818 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=1817 w=47 h=15
+ ControlType.CheckBox: dbo.T0028 id=TickObject x=60 y=1867 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=1866 w=47 h=15
+ ControlType.CheckBox: dbo.T0029 id=TickObject x=60 y=1916 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=1915 w=47 h=15
+ ControlType.CheckBox: dbo.T0030 id=TickObject x=60 y=1965 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=1964 w=47 h=15
+ ControlType.CheckBox: dbo.T0031 id=TickObject x=60 y=2014 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=2013 w=47 h=15
+ ControlType.CheckBox: dbo.T0032 id=TickObject x=60 y=2063 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=2062 w=47 h=15
+ ControlType.CheckBox: dbo.T0033 id=TickObject x=60 y=2112 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=2111 w=47 h=15
+ ControlType.CheckBox: dbo.T0034 id=TickObject x=60 y=2161 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=2160 w=47 h=15
+ ControlType.CheckBox: dbo.T0035 id=TickObject x=60 y=2210 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=2209 w=47 h=15
+ ControlType.CheckBox: dbo.T0036 id=TickObject x=60 y=2259 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=2258 w=47 h=15
+ ControlType.CheckBox: dbo.T0037 id=TickObject x=60 y=2308 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=2307 w=47 h=15
+ ControlType.CheckBox: dbo.T0038 id=TickObject x=60 y=2357 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=2356 w=47 h=15
+ ControlType.CheckBox: dbo.T0039 id=TickObject x=60 y=2406 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=2405 w=47 h=15
+ ControlType.CheckBox: dbo.T0040 id=TickObject x=60 y=2455 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=2454 w=47 h=15
+ ControlType.CheckBox: dbo.T0041 id=TickObject x=60 y=2504 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=2503 w=47 h=15
+ ControlType.CheckBox: dbo.T0042 id=TickObject x=60 y=2553 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=2552 w=47 h=15
+ ControlType.CheckBox: dbo.T0043 id=TickObject x=60 y=2602 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=2601 w=47 h=15
+ ControlType.CheckBox: dbo.T0044 id=TickObject x=60 y=2651 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=2650 w=47 h=15
+ ControlType.CheckBox: dbo.T0045 id=TickObject x=60 y=2700 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=2699 w=47 h=15
+ ControlType.CheckBox: dbo.T0046 id=TickObject x=60 y=2749 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=2748 w=47 h=15
+ ControlType.CheckBox: dbo.T0047 id=TickObject x=60 y=2798 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=2797 w=47 h=15
+ ControlType.CheckBox: dbo.T0048 id=TickObject x=60 y=2847 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=2846 w=47 h=15
+ ControlType.CheckBox: dbo.T0049 id=TickObject x=60 y=2896 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=2895 w=47 h=15
+ ControlType.CheckBox: dbo.T0050 id=TickObject x=60 y=2945 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=2944 w=47 h=15
+ ControlType.CheckBox: dbo.T0051 id=TickObject x=60 y=2994 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=2993 w=47 h=15
+ ControlType.CheckBox: dbo.T0052 id=TickObject x=60 y=3043 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=3042 w=47 h=15
+ ControlType.CheckBox: dbo.T0053 id=TickObject x=60 y=3092 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=3091 w=47 h=15
+ ControlType.CheckBox: dbo.T0054 id=TickObject x=60 y=3141 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=3140 w=47 h=15
+ ControlType.CheckBox: dbo.T0055 id=TickObject x=60 y=3190 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=3189 w=47 h=15
+ ControlType.CheckBox: dbo.T0056 id=TickObject x=60 y=3239 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=3238 w=47 h=15
+ ControlType.CheckBox: dbo.T0057 id=TickObject x=60 y=3288 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=3287 w=47 h=15
+ ControlType.CheckBox: dbo.T0058 id=TickObject x=60 y=3337 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=3336 w=47 h=15
+ ControlType.CheckBox: dbo.T0059 id=TickObject x=60 y=3386 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=3385 w=47 h=15
+ ControlType.CheckBox: dbo.T0060 id=TickObject x=60 y=3435 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=3434 w=47 h=15
+ ControlType.CheckBox: dbo.T0061 id=TickObject x=60 y=3484 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=3483 w=47 h=15
+ ControlType.CheckBox: dbo.T0062 id=TickObject x=60 y=3533 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=3532 w=47 h=15
+ ControlType.CheckBox: dbo.T0063 id=TickObject x=60 y=3582 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=3581 w=47 h=15
+ ControlType.CheckBox: dbo.T0064 id=TickObject x=60 y=3631 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=3630 w=47 h=15
+ ControlType.CheckBox: dbo.T0065 id=TickObject x=60 y=3680 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=3679 w=47 h=15
+ ControlType.CheckBox: dbo.T0066 id=TickObject x=60 y=3729 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=3728 w=47 h=15
+ ControlType.CheckBox: dbo.T0067 id=TickObject x=60 y=3778 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=3777 w=47 h=15
+ ControlType.CheckBox: dbo.T0068 id=TickObject x=60 y=3827 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=3826 w=47 h=15
+ ControlType.CheckBox: dbo.T0069 id=TickObject x=60 y=3876 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=3875 w=47 h=15
+ ControlType.CheckBox: dbo.T0070 id=TickObject x=60 y=3925 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=3924 w=47 h=15
+ ControlType.CheckBox: dbo.T0071 id=TickObject x=60 y=3974 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=3973 w=47 h=15
+ ControlType.CheckBox: dbo.T0072 id=TickObject x=60 y=4023 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=4022 w=47 h=15
+ ControlType.CheckBox: dbo.T0073 id=TickObject x=60 y=4072 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=4071 w=47 h=15
+ ControlType.CheckBox: dbo.T0074 id=TickObject x=60 y=4121 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=4120 w=47 h=15
+ ControlType.CheckBox: dbo.T0075 id=TickObject x=60 y=4170 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=4169 w=47 h=15
+ ControlType.CheckBox: dbo.T0076 id=TickObject x=60 y=4219 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=4218 w=47 h=15
+ ControlType.CheckBox: dbo.T0077 id=TickObject x=60 y=4268 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=4267 w=47 h=15
+ ControlType.CheckBox: dbo.T0078 id=TickObject x=60 y=4317 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=4316 w=47 h=15
+ ControlType.CheckBox: dbo.T0079 id=TickObject x=60 y=4366 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=4365 w=47 h=15
+ ControlType.CheckBox: dbo.T0080 id=TickObject x=60 y=4415 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=4414 w=47 h=15
+ ControlType.CheckBox: dbo.T0081 id=TickObject x=60 y=4464 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=4463 w=47 h=15
+ ControlType.CheckBox: dbo.T0082 id=TickObject x=60 y=4513 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=4512 w=47 h=15
+ ControlType.CheckBox: dbo.T0083 id=TickObject x=60 y=4562 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=4561 w=47 h=15
+ ControlType.CheckBox: dbo.T0084 id=TickObject x=60 y=4611 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=4610 w=47 h=15
+ ControlType.CheckBox: dbo.T0085 id=TickObject x=60 y=4660 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=4659 w=47 h=15
+ ControlType.CheckBox: dbo.T0086 id=TickObject x=60 y=4709 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=4708 w=47 h=15
+ ControlType.CheckBox: dbo.T0087 id=TickObject x=60 y=4758 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=4757 w=47 h=15
+ ControlType.CheckBox: dbo.T0088 id=TickObject x=60 y=4807 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=4806 w=47 h=15
+ ControlType.CheckBox: dbo.T0089 id=TickObject x=60 y=4856 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=4855 w=47 h=15
+ ControlType.CheckBox: dbo.T0090 id=TickObject x=60 y=4905 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=4904 w=47 h=15
+ ControlType.CheckBox: dbo.T0091 id=TickObject x=60 y=4954 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=4953 w=47 h=15
+ ControlType.CheckBox: dbo.T0092 id=TickObject x=60 y=5003 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=5002 w=47 h=15
+ ControlType.CheckBox: dbo.T0093 id=TickObject x=60 y=5052 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=5051 w=47 h=15
+ ControlType.CheckBox: dbo.T0094 id=TickObject x=60 y=5101 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=5100 w=47 h=15
+ ControlType.CheckBox: dbo.T0095 id=TickObject x=60 y=5150 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=5149 w=47 h=15
+ ControlType.CheckBox: dbo.T0096 id=TickObject x=60 y=5199 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=5198 w=47 h=15
+ ControlType.CheckBox: dbo.T0097 id=TickObject x=60 y=5248 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=5247 w=47 h=15
+ ControlType.CheckBox: dbo.T0098 id=TickObject x=60 y=5297 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=5296 w=47 h=15
+ ControlType.CheckBox: dbo.T0099 id=TickObject x=60 y=5346 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=5345 w=47 h=15
+ ControlType.CheckBox: dbo.T0100 id=TickObject x=60 y=5395 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=5394 w=47 h=15
+ ControlType.CheckBox: dbo.T0101 id=TickObject x=60 y=5444 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=5443 w=47 h=15
+ ControlType.CheckBox: dbo.T0102 id=TickObject x=60 y=5493 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=5492 w=47 h=15
+ ControlType.CheckBox: dbo.T0103 id=TickObject x=60 y=5542 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=5541 w=47 h=15
+ ControlType.CheckBox: dbo.T0104 id=TickObject x=60 y=5591 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=5590 w=47 h=15
+ ControlType.CheckBox: dbo.T0105 id=TickObject x=60 y=5640 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=5639 w=47 h=15
+ ControlType.CheckBox: dbo.T0106 id=TickObject x=60 y=5689 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=5688 w=47 h=15
+ ControlType.CheckBox: dbo.T0107 id=TickObject x=60 y=5738 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=5737 w=47 h=15
+ ControlType.CheckBox: dbo.T0108 id=TickObject x=60 y=5787 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=5786 w=47 h=15
+ ControlType.CheckBox: dbo.T0109 id=TickObject x=60 y=5836 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=5835 w=47 h=15
+ ControlType.CheckBox: dbo.T0110 id=TickObject x=60 y=5885 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=5884 w=47 h=15
+ ControlType.CheckBox: dbo.T0111 id=TickObject x=60 y=5934 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=5933 w=47 h=15
+ ControlType.CheckBox: dbo.T0112 id=TickObject x=60 y=5983 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=5982 w=47 h=15
+ ControlType.CheckBox: dbo.T0113 id=TickObject x=60 y=6032 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=6031 w=47 h=15
+ ControlType.CheckBox: dbo.T0114 id=TickObject x=60 y=6081 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=6080 w=47 h=15
+ ControlType.CheckBox: dbo.T0115 id=TickObject x=60 y=6130 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=6129 w=47 h=15
+ ControlType.CheckBox: dbo.T0116 id=TickObject x=60 y=6179 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=6178 w=47 h=15
+ ControlType.CheckBox: dbo.T0117 id=TickObject x=60 y=6228 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=6227 w=47 h=15
+ ControlType.CheckBox: dbo.T0118 id=TickObject x=60 y=6277 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=6276 w=47 h=15
+ ControlType.CheckBox: dbo.T0119 id=TickObject x=60 y=6326 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=6325 w=47 h=15
+ ControlType.CheckBox: dbo.T0120 id=TickObject x=60 y=6375 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=6374 w=47 h=15
+ ControlType.CheckBox: dbo.T0121 id=TickObject x=60 y=6424 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=6423 w=47 h=15
+ ControlType.CheckBox: dbo.T0122 id=TickObject x=60 y=6473 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=6472 w=47 h=15
+ ControlType.CheckBox: dbo.T0123 id=TickObject x=60 y=6522 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=6521 w=47 h=15
+ ControlType.CheckBox: dbo.T0124 id=TickObject x=60 y=6571 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=6570 w=47 h=15
+ ControlType.CheckBox: dbo.T0125 id=TickObject x=60 y=6620 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=6619 w=47 h=15
+ ControlType.CheckBox: dbo.T0126 id=TickObject x=60 y=6669 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=6668 w=47 h=15
+ ControlType.CheckBox: dbo.T0127 id=TickObject x=60 y=6718 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=6717 w=47 h=15
+ ControlType.CheckBox: dbo.T0128 id=TickObject x=60 y=6767 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=6766 w=47 h=15
+ ControlType.CheckBox: dbo.T0129 id=TickObject x=60 y=6816 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=6815 w=47 h=15
+ ControlType.CheckBox: dbo.T0130 id=TickObject x=60 y=6865 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=6864 w=47 h=15
+ ControlType.CheckBox: dbo.T0131 id=TickObject x=60 y=6914 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=6913 w=47 h=15
+ ControlType.CheckBox: dbo.T0132 id=TickObject x=60 y=6963 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=6962 w=47 h=15
+ ControlType.CheckBox: dbo.T0133 id=TickObject x=60 y=7012 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=7011 w=47 h=15
+ ControlType.CheckBox: dbo.T0134 id=TickObject x=60 y=7061 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=7060 w=47 h=15
+ ControlType.CheckBox: dbo.T0135 id=TickObject x=60 y=7110 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=7109 w=47 h=15
+ ControlType.CheckBox: dbo.T0136 id=TickObject x=60 y=7159 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=7158 w=47 h=15
+ ControlType.CheckBox: dbo.T0137 id=TickObject x=60 y=7208 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=7207 w=47 h=15
+ ControlType.CheckBox: dbo.T0138 id=TickObject x=60 y=7257 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=7256 w=47 h=15
+ ControlType.CheckBox: dbo.T0139 id=TickObject x=60 y=7306 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=7305 w=47 h=15
+ ControlType.CheckBox: dbo.T0140 id=TickObject x=60 y=7355 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=7354 w=47 h=15
+ ControlType.CheckBox: dbo.T0141 id=TickObject x=60 y=7404 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=7403 w=47 h=15
+ ControlType.CheckBox: dbo.T0142 id=TickObject x=60 y=7453 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=7452 w=47 h=15
+ ControlType.CheckBox: dbo.T0143 id=TickObject x=60 y=7502 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=7501 w=47 h=15
+ ControlType.CheckBox: dbo.T0144 id=TickObject x=60 y=7551 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=7550 w=47 h=15
+ ControlType.CheckBox: dbo.T0145 id=TickObject x=60 y=7600 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=7599 w=47 h=15
+ ControlType.CheckBox: dbo.T0146 id=TickObject x=60 y=7649 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=7648 w=47 h=15
+ ControlType.CheckBox: dbo.T0147 id=TickObject x=60 y=7698 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=7697 w=47 h=15
+ ControlType.CheckBox: dbo.T0148 id=TickObject x=60 y=7747 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=7746 w=47 h=15
+ ControlType.CheckBox: dbo.T0149 id=TickObject x=60 y=7796 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=7795 w=47 h=15
+ ControlType.CheckBox: dbo.T0150 id=TickObject x=60 y=7845 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=7844 w=47 h=15
+ ControlType.CheckBox: dbo.T0151 id=TickObject x=60 y=7894 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=7893 w=47 h=15
+ ControlType.CheckBox: dbo.T0152 id=TickObject x=60 y=7943 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=7942 w=47 h=15
+ ControlType.CheckBox: dbo.T0153 id=TickObject x=60 y=7992 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=7991 w=47 h=15
+ ControlType.CheckBox: dbo.T0154 id=TickObject x=60 y=8041 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=8040 w=47 h=15
+ ControlType.CheckBox: dbo.T0155 id=TickObject x=60 y=8090 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=8089 w=47 h=15
+ ControlType.CheckBox: dbo.T0156 id=TickObject x=60 y=8139 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=8138 w=47 h=15
+ ControlType.CheckBox: dbo.T0157 id=TickObject x=60 y=8188 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=8187 w=47 h=15
+ ControlType.CheckBox: dbo.T0158 id=TickObject x=60 y=8237 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=8236 w=47 h=15
+ ControlType.CheckBox: dbo.T0159 id=TickObject x=60 y=8286 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=8285 w=47 h=15
+ ControlType.CheckBox: dbo.T0160 id=TickObject x=60 y=8335 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=8334 w=47 h=15
+ ControlType.CheckBox: dbo.T0161 id=TickObject x=60 y=8384 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=8383 w=47 h=15
+ ControlType.CheckBox: dbo.T0162 id=TickObject x=60 y=8433 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=8432 w=47 h=15
+ ControlType.CheckBox: dbo.T0163 id=TickObject x=60 y=8482 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=8481 w=47 h=15
+ ControlType.CheckBox: dbo.T0164 id=TickObject x=60 y=8531 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=8530 w=47 h=15
+ ControlType.CheckBox: dbo.T0165 id=TickObject x=60 y=8580 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=8579 w=47 h=15
+ ControlType.CheckBox: dbo.T0166 id=TickObject x=60 y=8629 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=8628 w=47 h=15
+ ControlType.CheckBox: dbo.T0167 id=TickObject x=60 y=8678 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=8677 w=47 h=15
+ ControlType.CheckBox: dbo.T0168 id=TickObject x=60 y=8727 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=8726 w=47 h=15
+ ControlType.CheckBox: dbo.T0169 id=TickObject x=60 y=8776 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=8775 w=47 h=15
+ ControlType.CheckBox: dbo.T0170 id=TickObject x=60 y=8825 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=8824 w=47 h=15
+ ControlType.CheckBox: dbo.T0171 id=TickObject x=60 y=8874 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=8873 w=47 h=15
+ ControlType.CheckBox: dbo.T0172 id=TickObject x=60 y=8923 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=8922 w=47 h=15
+ ControlType.CheckBox: dbo.T0173 id=TickObject x=60 y=8972 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=8971 w=47 h=15
+ ControlType.CheckBox: dbo.T0174 id=TickObject x=60 y=9021 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=9020 w=47 h=15
+ ControlType.CheckBox: dbo.T0175 id=TickObject x=60 y=9070 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=9069 w=47 h=15
+ ControlType.CheckBox: dbo.T0176 id=TickObject x=60 y=9119 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=9118 w=47 h=15
+ ControlType.CheckBox: dbo.T0177 id=TickObject x=60 y=9168 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=9167 w=47 h=15
+ ControlType.CheckBox: dbo.T0178 id=TickObject x=60 y=9217 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=9216 w=47 h=15
+ ControlType.CheckBox: dbo.T0179 id=TickObject x=60 y=9266 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=9265 w=47 h=15
+ ControlType.CheckBox: dbo.T0180 id=TickObject x=60 y=9315 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=9314 w=47 h=15
+ ControlType.CheckBox: dbo.T0181 id=TickObject x=60 y=9364 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=9363 w=47 h=15
+ ControlType.CheckBox: dbo.T0182 id=TickObject x=60 y=9413 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=9412 w=47 h=15
+ ControlType.CheckBox: dbo.T0183 id=TickObject x=60 y=9462 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=9461 w=47 h=15
+ ControlType.CheckBox: dbo.T0184 id=TickObject x=60 y=9511 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=9510 w=47 h=15
+ ControlType.CheckBox: dbo.T0185 id=TickObject x=60 y=9560 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=9559 w=47 h=15
+ ControlType.CheckBox: dbo.T0186 id=TickObject x=60 y=9609 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=9608 w=47 h=15
+ ControlType.CheckBox: dbo.T0187 id=TickObject x=60 y=9658 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=9657 w=47 h=15
+ ControlType.CheckBox: dbo.T0188 id=TickObject x=60 y=9707 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=9706 w=47 h=15
+ ControlType.CheckBox: dbo.T0189 id=TickObject x=60 y=9756 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=9755 w=47 h=15
+ ControlType.CheckBox: dbo.T0190 id=TickObject x=60 y=9805 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=9804 w=47 h=15
+ ControlType.CheckBox: dbo.T0191 id=TickObject x=60 y=9854 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=9853 w=47 h=15
+ ControlType.CheckBox: dbo.T0192 id=TickObject x=60 y=9903 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=9902 w=47 h=15
+ ControlType.CheckBox: dbo.T0193 id=TickObject x=60 y=9952 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=9951 w=47 h=15
+ ControlType.CheckBox: dbo.T0194 id=TickObject x=60 y=10001 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=10000 w=47 h=15
+ ControlType.CheckBox: dbo.T0195 id=TickObject x=60 y=10050 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=10049 w=47 h=15
+ ControlType.CheckBox: dbo.T0196 id=TickObject x=60 y=10099 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=10098 w=47 h=15
+ ControlType.CheckBox: dbo.T0197 id=TickObject x=60 y=10148 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=10147 w=47 h=15
+ ControlType.CheckBox: dbo.T0198 id=TickObject x=60 y=10197 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=10196 w=47 h=15
+ ControlType.CheckBox: dbo.T0199 id=TickObject x=60 y=10246 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=10245 w=47 h=15
+ ControlType.CheckBox: dbo.T0200 id=TickObject x=60 y=10295 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=10294 w=47 h=15
+ ControlType.CheckBox: dbo.T0201 id=TickObject x=60 y=10344 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=10343 w=47 h=15
+ ControlType.CheckBox: dbo.T0202 id=TickObject x=60 y=10393 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=10392 w=47 h=15
+ ControlType.CheckBox: dbo.T0203 id=TickObject x=60 y=10442 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=10441 w=47 h=15
+ ControlType.CheckBox: dbo.T0204 id=TickObject x=60 y=10491 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=10490 w=47 h=15
+ ControlType.CheckBox: dbo.T0205 id=TickObject x=60 y=10540 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=10539 w=47 h=15
+ ControlType.CheckBox: dbo.T0206 id=TickObject x=60 y=10589 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=10588 w=47 h=15
+ ControlType.CheckBox: dbo.T0207 id=TickObject x=60 y=10638 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=10637 w=47 h=15
+ ControlType.CheckBox: dbo.T0208 id=TickObject x=60 y=10687 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=10686 w=47 h=15
+ ControlType.CheckBox: dbo.T0209 id=TickObject x=60 y=10736 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=10735 w=47 h=15
+ ControlType.CheckBox: dbo.T0210 id=TickObject x=60 y=10785 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=10784 w=47 h=15
+ ControlType.CheckBox: dbo.T0211 id=TickObject x=60 y=10834 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=10833 w=47 h=15
+ ControlType.CheckBox: dbo.T0212 id=TickObject x=60 y=10883 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=10882 w=47 h=15
+ ControlType.CheckBox: dbo.T0213 id=TickObject x=60 y=10932 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=10931 w=47 h=15
+ ControlType.CheckBox: dbo.T0214 id=TickObject x=60 y=10981 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=10980 w=47 h=15
+ ControlType.CheckBox: dbo.T0215 id=TickObject x=60 y=11030 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=11029 w=47 h=15
+ ControlType.CheckBox: dbo.T0216 id=TickObject x=60 y=11079 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=11078 w=47 h=15
+ ControlType.CheckBox: dbo.T0217 id=TickObject x=60 y=11128 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=11127 w=47 h=15
+ ControlType.CheckBox: dbo.T0218 id=TickObject x=60 y=11177 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=11176 w=47 h=15
+ ControlType.CheckBox: dbo.T0219 id=TickObject x=60 y=11226 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=11225 w=47 h=15
+ ControlType.CheckBox: dbo.T0220 id=TickObject x=60 y=11275 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=11274 w=47 h=15
+ ControlType.CheckBox: dbo.T0221 id=TickObject x=60 y=11324 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=11323 w=47 h=15
+ ControlType.CheckBox: dbo.T0222 id=TickObject x=60 y=11373 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=11372 w=47 h=15
+ ControlType.CheckBox: dbo.T0223 id=TickObject x=60 y=11422 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=11421 w=47 h=15
+ ControlType.CheckBox: dbo.T0224 id=TickObject x=60 y=11471 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=11470 w=47 h=15
+ ControlType.CheckBox: dbo.T0225 id=TickObject x=60 y=11520 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=11519 w=47 h=15
+ ControlType.CheckBox: dbo.T0226 id=TickObject x=60 y=11569 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=11568 w=47 h=15
+ ControlType.CheckBox: dbo.T0227 id=TickObject x=60 y=11618 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=11617 w=47 h=15
+ ControlType.CheckBox: dbo.T0228 id=TickObject x=60 y=11667 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=11666 w=47 h=15
+ ControlType.CheckBox: dbo.T0229 id=TickObject x=60 y=11716 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=11715 w=47 h=15
+ ControlType.CheckBox: dbo.T0230 id=TickObject x=60 y=11765 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=11764 w=47 h=15
+ ControlType.CheckBox: dbo.T0231 id=TickObject x=60 y=11814 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=11813 w=47 h=15
+ ControlType.CheckBox: dbo.T0232 id=TickObject x=60 y=11863 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=11862 w=47 h=15
+ ControlType.CheckBox: dbo.T0233 id=TickObject x=60 y=11912 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=11911 w=47 h=15
+ ControlType.CheckBox: dbo.T0234 id=TickObject x=60 y=11961 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=11960 w=47 h=15
+ ControlType.CheckBox: dbo.T0235 id=TickObject x=60 y=12010 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=12009 w=47 h=15
+ ControlType.CheckBox: dbo.T0236 id=TickObject x=60 y=12059 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=12058 w=47 h=15
+ ControlType.CheckBox: dbo.T0237 id=TickObject x=60 y=12108 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=12107 w=47 h=15
+ ControlType.CheckBox: dbo.T0238 id=TickObject x=60 y=12157 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=12156 w=47 h=15
+ ControlType.CheckBox: dbo.T0239 id=TickObject x=60 y=12206 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=12205 w=47 h=15
+ ControlType.CheckBox: dbo.T0240 id=TickObject x=60 y=12255 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=12254 w=47 h=15
+ ControlType.CheckBox: dbo.T0241 id=TickObject x=60 y=12304 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=12303 w=47 h=15
+ ControlType.CheckBox: dbo.T0242 id=TickObject x=60 y=12353 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=12352 w=47 h=15
+ ControlType.CheckBox: dbo.T0243 id=TickObject x=60 y=12402 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=12401 w=47 h=15
+ ControlType.CheckBox: dbo.T0244 id=TickObject x=60 y=12451 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=12450 w=47 h=15
+ ControlType.CheckBox: dbo.T0245 id=TickObject x=60 y=12500 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=12499 w=47 h=15
+ ControlType.CheckBox: dbo.T0246 id=TickObject x=60 y=12549 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=12548 w=47 h=15
+ ControlType.CheckBox: dbo.T0247 id=TickObject x=60 y=12598 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=12597 w=47 h=15
+ ControlType.CheckBox: dbo.T0248 id=TickObject x=60 y=12647 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=12646 w=47 h=15
+ ControlType.CheckBox: dbo.T0249 id=TickObject x=60 y=12696 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=12695 w=47 h=15
+ ControlType.CheckBox: dbo.T0250 id=TickObject x=60 y=12745 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=12744 w=47 h=15
+ ControlType.CheckBox: dbo.T0251 id=TickObject x=60 y=12794 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=12793 w=47 h=15
+ ControlType.CheckBox: dbo.T0252 id=TickObject x=60 y=12843 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=12842 w=47 h=15
+ ControlType.CheckBox: dbo.T0253 id=TickObject x=60 y=12892 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=12891 w=47 h=15
+ ControlType.CheckBox: dbo.T0254 id=TickObject x=60 y=12941 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=12940 w=47 h=15
+ ControlType.CheckBox: dbo.T0255 id=TickObject x=60 y=12990 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=12989 w=47 h=15
+ ControlType.CheckBox: dbo.T0256 id=TickObject x=60 y=13039 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=13038 w=47 h=15
+ ControlType.CheckBox: dbo.T0257 id=TickObject x=60 y=13088 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=13087 w=47 h=15
+ ControlType.CheckBox: dbo.T0258 id=TickObject x=60 y=13137 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=13136 w=47 h=15
+ ControlType.CheckBox: dbo.T0259 id=TickObject x=60 y=13186 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=13185 w=47 h=15
+ ControlType.CheckBox: dbo.T0260 id=TickObject x=60 y=13235 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=13234 w=47 h=15
+ ControlType.CheckBox: dbo.T0261 id=TickObject x=60 y=13284 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=13283 w=47 h=15
+ ControlType.CheckBox: dbo.T0262 id=TickObject x=60 y=13333 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=13332 w=47 h=15
+ ControlType.CheckBox: dbo.T0263 id=TickObject x=60 y=13382 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=13381 w=47 h=15
+ ControlType.CheckBox: dbo.T0264 id=TickObject x=60 y=13431 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=13430 w=47 h=15
+ ControlType.CheckBox: dbo.T0265 id=TickObject x=60 y=13480 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=13479 w=47 h=15
+ ControlType.CheckBox: dbo.T0266 id=TickObject x=60 y=13529 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=13528 w=47 h=15
+ ControlType.CheckBox: dbo.T0267 id=TickObject x=60 y=13578 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=13577 w=47 h=15
+ ControlType.CheckBox: dbo.T0268 id=TickObject x=60 y=13627 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=13626 w=47 h=15
+ ControlType.CheckBox: dbo.T0269 id=TickObject x=60 y=13676 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=13675 w=47 h=15
+ ControlType.CheckBox: dbo.T0270 id=TickObject x=60 y=13725 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=13724 w=47 h=15
+ ControlType.CheckBox: dbo.T0271 id=TickObject x=60 y=13774 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=13773 w=47 h=15
+ ControlType.CheckBox: dbo.T0272 id=TickObject x=60 y=13823 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=13822 w=47 h=15
+ ControlType.CheckBox: dbo.T0273 id=TickObject x=60 y=13872 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=13871 w=47 h=15
+ ControlType.CheckBox: dbo.T0274 id=TickObject x=60 y=13921 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=13920 w=47 h=15
+ ControlType.CheckBox: dbo.T0275 id=TickObject x=60 y=13970 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=13969 w=47 h=15
+ ControlType.CheckBox: dbo.T0276 id=TickObject x=60 y=14019 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=14018 w=47 h=15
+ ControlType.CheckBox: dbo.T0277 id=TickObject x=60 y=14068 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=14067 w=47 h=15
+ ControlType.CheckBox: dbo.T0278 id=TickObject x=60 y=14117 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=14116 w=47 h=15
+ ControlType.CheckBox: dbo.T0279 id=TickObject x=60 y=14166 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=14165 w=47 h=15
+ ControlType.CheckBox: dbo.T0280 id=TickObject x=60 y=14215 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=14214 w=47 h=15
+ ControlType.CheckBox: dbo.T0281 id=TickObject x=60 y=14264 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=14263 w=47 h=15
+ ControlType.CheckBox: dbo.T0282 id=TickObject x=60 y=14313 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=14312 w=47 h=15
+ ControlType.CheckBox: dbo.T0283 id=TickObject x=60 y=14362 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=14361 w=47 h=15
+ ControlType.CheckBox: dbo.T0284 id=TickObject x=60 y=14411 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=14410 w=47 h=15
+ ControlType.CheckBox: dbo.T0285 id=TickObject x=60 y=14460 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=14459 w=47 h=15
+ ControlType.CheckBox: dbo.T0286 id=TickObject x=60 y=14509 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=14508 w=47 h=15
+ ControlType.CheckBox: dbo.T0287 id=TickObject x=60 y=14558 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=14557 w=47 h=15
+ ControlType.CheckBox: dbo.T0288 id=TickObject x=60 y=14607 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=14606 w=47 h=15
+ ControlType.CheckBox: dbo.T0289 id=TickObject x=60 y=14656 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=14655 w=47 h=15
+ ControlType.CheckBox: dbo.T0290 id=TickObject x=60 y=14705 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=14704 w=47 h=15
+ ControlType.CheckBox: dbo.T0291 id=TickObject x=60 y=14754 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=14753 w=47 h=15
+ ControlType.CheckBox: dbo.T0292 id=TickObject x=60 y=14803 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=14802 w=47 h=15
+ ControlType.CheckBox: dbo.T0293 id=TickObject x=60 y=14852 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=14851 w=47 h=15
+ ControlType.CheckBox: dbo.T0294 id=TickObject x=60 y=14901 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=14900 w=47 h=15
+ ControlType.CheckBox: dbo.T0295 id=TickObject x=60 y=14950 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=14949 w=47 h=15
+ ControlType.CheckBox: dbo.T0296 id=TickObject x=60 y=14999 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=14998 w=47 h=15
+ ControlType.CheckBox: dbo.T0297 id=TickObject x=60 y=15048 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=15047 w=47 h=15
+ ControlType.CheckBox: dbo.T0298 id=TickObject x=60 y=15097 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=15096 w=47 h=15
+ ControlType.CheckBox: dbo.T0299 id=TickObject x=60 y=15146 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=15145 w=47 h=15
+ ControlType.CheckBox: dbo.T0300 id=TickObject x=60 y=15195 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=15194 w=47 h=15
+ ControlType.CheckBox: dbo.T0301 id=TickObject x=60 y=15244 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=15243 w=47 h=15
+ ControlType.CheckBox: dbo.T0302 id=TickObject x=60 y=15293 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=15292 w=47 h=15
+ ControlType.CheckBox: dbo.T0303 id=TickObject x=60 y=15342 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=15341 w=47 h=15
+ ControlType.CheckBox: dbo.T0304 id=TickObject x=60 y=15391 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=15390 w=47 h=15
+ ControlType.CheckBox: dbo.T0305 id=TickObject x=60 y=15440 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=15439 w=47 h=15
+ ControlType.CheckBox: dbo.T0306 id=TickObject x=60 y=15489 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=15488 w=47 h=15
+ ControlType.CheckBox: dbo.T0307 id=TickObject x=60 y=15538 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=15537 w=47 h=15
+ ControlType.CheckBox: dbo.T0308 id=TickObject x=60 y=15587 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=15586 w=47 h=15
+ ControlType.CheckBox: dbo.T0309 id=TickObject x=60 y=15636 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=15635 w=47 h=15
+ ControlType.CheckBox: dbo.T0310 id=TickObject x=60 y=15685 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=15684 w=47 h=15
+ ControlType.CheckBox: dbo.T0311 id=TickObject x=60 y=15734 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=15733 w=47 h=15
+ ControlType.CheckBox: dbo.T0312 id=TickObject x=60 y=15783 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=15782 w=47 h=15
+ ControlType.CheckBox: dbo.T0313 id=TickObject x=60 y=15832 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=15831 w=47 h=15
+ ControlType.CheckBox: dbo.T0314 id=TickObject x=60 y=15881 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=15880 w=47 h=15
+ ControlType.CheckBox: dbo.T0315 id=TickObject x=60 y=15930 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=15929 w=47 h=15
+ ControlType.CheckBox: dbo.T0316 id=TickObject x=60 y=15979 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=15978 w=47 h=15
+ ControlType.CheckBox: dbo.T0317 id=TickObject x=60 y=16028 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=16027 w=47 h=15
+ ControlType.CheckBox: dbo.T0318 id=TickObject x=60 y=16077 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=16076 w=47 h=15
+ ControlType.CheckBox: dbo.T0319 id=TickObject x=60 y=16126 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=16125 w=47 h=15
+ ControlType.CheckBox: dbo.T0320 id=TickObject x=60 y=16175 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=16174 w=47 h=15
+ ControlType.CheckBox: dbo.T0321 id=TickObject x=60 y=16224 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=16223 w=47 h=15
+ ControlType.CheckBox: dbo.T0322 id=TickObject x=60 y=16273 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=16272 w=47 h=15
+ ControlType.CheckBox: dbo.T0323 id=TickObject x=60 y=16322 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=16321 w=47 h=15
+ ControlType.CheckBox: dbo.T0324 id=TickObject x=60 y=16371 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=16370 w=47 h=15
+ ControlType.CheckBox: dbo.T0325 id=TickObject x=60 y=16420 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=16419 w=47 h=15
+ ControlType.CheckBox: dbo.T0326 id=TickObject x=60 y=16469 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=16468 w=47 h=15
+ ControlType.CheckBox: dbo.T0327 id=TickObject x=60 y=16518 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=16517 w=47 h=15
+ ControlType.CheckBox: dbo.T0328 id=TickObject x=60 y=16567 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=16566 w=47 h=15
+ ControlType.CheckBox: dbo.T0329 id=TickObject x=60 y=16616 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=16615 w=47 h=15
+ ControlType.CheckBox: dbo.T0330 id=TickObject x=60 y=16665 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=16664 w=47 h=15
+ ControlType.CheckBox: dbo.T0331 id=TickObject x=60 y=16714 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=16713 w=47 h=15
+ ControlType.CheckBox: dbo.T0332 id=TickObject x=60 y=16763 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=16762 w=47 h=15
+ ControlType.CheckBox: dbo.T0333 id=TickObject x=60 y=16812 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=16811 w=47 h=15
+ ControlType.CheckBox: dbo.T0334 id=TickObject x=60 y=16861 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=16860 w=47 h=15
+ ControlType.CheckBox: dbo.T0335 id=TickObject x=60 y=16910 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=16909 w=47 h=15
+ ControlType.CheckBox: dbo.T0336 id=TickObject x=60 y=16959 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=16958 w=47 h=15
+ ControlType.CheckBox: dbo.T0337 id=TickObject x=60 y=17008 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=17007 w=47 h=15
+ ControlType.CheckBox: dbo.T0338 id=TickObject x=60 y=17057 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=17056 w=47 h=15
+ ControlType.CheckBox: dbo.T0339 id=TickObject x=60 y=17106 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=17105 w=47 h=15
+ ControlType.CheckBox: dbo.T0340 id=TickObject x=60 y=17155 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=17154 w=47 h=15
+ ControlType.CheckBox: dbo.T0341 id=TickObject x=60 y=17204 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=17203 w=47 h=15
+ ControlType.CheckBox: dbo.T0342 id=TickObject x=60 y=17253 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=17252 w=47 h=15
+ ControlType.CheckBox: dbo.T0343 id=TickObject x=60 y=17302 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=17301 w=47 h=15
+ ControlType.CheckBox: dbo.T0344 id=TickObject x=60 y=17351 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=17350 w=47 h=15
+ ControlType.CheckBox: dbo.T0345 id=TickObject x=60 y=17400 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=17399 w=47 h=15
+ ControlType.CheckBox: dbo.T0346 id=TickObject x=60 y=17449 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=17448 w=47 h=15
+ ControlType.CheckBox: dbo.T0347 id=TickObject x=60 y=17498 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=17497 w=47 h=15
+ ControlType.CheckBox: dbo.T0348 id=TickObject x=60 y=17547 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=17546 w=47 h=15
+ ControlType.CheckBox: dbo.T0349 id=TickObject x=60 y=17596 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=17595 w=47 h=15
+ ControlType.CheckBox: dbo.ProbeProcedure id=TickObject x=60 y=17645 w=28 h=13
+ ControlType.Text: 1 change id=ObjectChangeCount x=557 y=17644 w=47 h=15
+ ControlType.Thumb: Drag to give the objects or the definitions more room id=PaneSplitter x=405 y=108 w=9 h=519
+ ControlType.Button: Changed objects id=StatusChangedObjects x=414 y=120 w=135 h=63
+ ControlType.Button: Different id=StatusDifferent x=557 y=120 w=135 h=63
+ ControlType.Button: Only in source id=StatusOnlyInSource x=700 y=120 w=135 h=63
+ ControlType.Button: Only in target id=StatusOnlyInTarget x=843 y=120 w=142 h=63
+ ControlType.RadioButton: Definitions id=DefinitionsTab x=424 y=204 w=77 h=21
+ ControlType.RadioButton: Script id=ScriptTab x=505 y=204 w=49 h=21
+ ControlType.Button: Show all id=ShowAllDefinition x=692 y=239 w=57 h=18
+ ControlType.Document: Source definition id=SourceDefinition x=425 y=261 w=270 h=343
+ ControlType.ScrollBar:  id=HorizontalScrollBar x=425 y=594 w=270 h=10
+ ControlType.Thumb:  id= x=425 y=594 w=8 h=10
+ ControlType.Document: Target definition id=TargetDefinition x=705 y=261 w=270 h=343
+ ControlType.ScrollBar:  id=HorizontalScrollBar x=705 y=594 w=270 h=10
+ ControlType.Thumb:  id= x=705 y=594 w=8 h=10
+ ControlType.Button: Run on target... id=RunOnTarget x=775 y=647 w=118 h=35
+ ControlType.Button: Save the script to a file id=SaveScript x=903 y=647 w=97 h=35
+Splitter left: x 410 to actual 325; approximate left and right widths 325/690 pixels
+- photographed splitter-left.png
+Splitter right: x 330 to actual 1015; approximate left and right widths 1015/0 pixels
+- photographed splitter-right.png
+status-changed clicked; WM_NULL answered=True, click + first probe time=280 ms; before: 0 of 0 | 354 of 354 objects selected; after: 0 of 0 | 354 of 354 objects selected
+- photographed status-changed.png
+status-plus-tables clicked; WM_NULL answered=True, click + first probe time=242 ms; before: 0 of 0 | 354 of 354 objects selected; after: 0 of 0 | 354 of 354 objects selected
+- photographed status-plus-tables.png
+type-reset clicked; WM_NULL answered=True, click + first probe time=220 ms; before: 0 of 0 | 354 of 354 objects selected; after: 0 of 0 | 354 of 354 objects selected
+- photographed type-reset.png
+status-reset clicked; WM_NULL answered=True, click + first probe time=218 ms; before: 0 of 0 | 354 of 354 objects selected; after: 0 of 0 | 354 of 354 objects selected
+- photographed status-reset.png
+open-script clicked; WM_NULL answered=True, click + first probe time=229 ms; before: 0 of 0 | 354 of 354 objects selected; after: 0 of 0 | 354 of 354 objects selected
+- photographed open-script.png
+Select-all not exercised: no matching enabled control located
+scope-click clicked; WM_NULL answered=True, click + first probe time=219 ms; before: 0 of 0 | 354 of 354 objects selected; after: 0 of 0 | 354 of 354 objects selected
+- photographed scope-click.png
+Main scope status after interaction: 
