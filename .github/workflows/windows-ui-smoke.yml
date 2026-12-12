@@ -1,4 +1,4 @@
-# run marker: screens app 3.1.2 rerun, English first, Before and After buttons, rows and details
+# run marker: screens app 3.1.2 rerun 3, picker edit and success-only counting
 # Full UI matrix for an ICS SQL COMPARE build on a real Windows runner.
 # The build under test is the zip committed next to this workflow (ci/3.0.2), sha256 checked first.
 name: windows-ui-matrix
@@ -2503,7 +2503,10 @@ jobs:
           #         } catch { }
           #     }
           #     if (-not $edit) { try { [W]::PostMessage($dlg, 0x0010, [IntPtr]::Zero, [IntPtr]::Zero) } catch { }; return 'the dialog has no file name field' }
-          #     try { $edit.GetCurrentPattern([System.Windows.Automation.ValuePattern]::Pattern).SetValue($path) } catch { return 'the file name field refused the path' }
+          #     $typed = $false
+          #     try { $edit.GetCurrentPattern([System.Windows.Automation.ValuePattern]::Pattern).SetValue($path); $typed = $true } catch { }
+          #     if (-not $typed) { try { $edit.SetFocus(); Start-Sleep -Milliseconds 400; [System.Windows.Forms.SendKeys]::SendWait($path); Start-Sleep -Milliseconds 500; $typed = $true } catch { } }
+          #     if (-not $typed) { return 'the file name field refused the path and the keystrokes too' }
           #     Start-Sleep -Milliseconds 700
           #     $btn = $null
           #     try {
@@ -2563,7 +2566,10 @@ jobs:
                   } catch { }
               }
               if (-not $edit) { try { [W]::PostMessage($dlg, 0x0010, [IntPtr]::Zero, [IntPtr]::Zero) } catch { }; return 'the dialog has no file name field' }
-              try { $edit.GetCurrentPattern([System.Windows.Automation.ValuePattern]::Pattern).SetValue($path) } catch { return 'the file name field refused the path' }
+              $typed = $false
+              try { $edit.GetCurrentPattern([System.Windows.Automation.ValuePattern]::Pattern).SetValue($path); $typed = $true } catch { }
+              if (-not $typed) { try { $edit.SetFocus(); Start-Sleep -Milliseconds 400; [System.Windows.Forms.SendKeys]::SendWait($path); Start-Sleep -Milliseconds 500; $typed = $true } catch { } }
+              if (-not $typed) { return 'the file name field refused the path and the keystrokes too' }
               Start-Sleep -Milliseconds 700
               $btn = $null
               try {
@@ -2609,7 +2615,11 @@ jobs:
                   $res = Set-FormFile $procId $paths[$pi]
                   Sum ('- S: pick ' + $pi + ' "' + $paths[$pi] + '" -> ' + $res)
                   Start-Sleep -Milliseconds 1200
-                  $picked++
+                  $nm2 = ''
+                  $bs2 = Find-Type $main ([System.Windows.Automation.ControlType]::Button)
+                  if ($bs2) { foreach ($b in $bs2) { try { if ($b.Current.Name -match $wantS) { $nm2 = $b.Current.Name; break } } catch { } } }
+                  Sum ('- S: the pill now reads "' + $nm2 + '"')
+                  if ($nm2 -match '(?i)\.frm') { $picked++ }
               }
               Check 'S: both form files were picked' ($picked -eq 2) ('picked ' + $picked + ' of 2')
               $pillNames = @()
