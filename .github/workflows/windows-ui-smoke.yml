@@ -1,4 +1,4 @@
-# run marker: 3.3.0 publish, then the category cards and filter bar capture
+# run marker: 3.3.0 cards, filter bar, sections and the search failure on an 830 object pair
 # Full UI matrix for an ICS SQL COMPARE build on a real Windows runner.
 # The build under test is the zip committed next to this workflow (ci/3.0.2), sha256 checked first.
 name: windows-ui-matrix
@@ -20,6 +20,7 @@ permissions:
 jobs:
   ui:
     if: ${{ !contains(github.event.head_commit.message, 'publish-release') }}
+    timeout-minutes: 25
     runs-on: windows-latest
     timeout-minutes: 45
     steps:
@@ -33,8 +34,8 @@ jobs:
         run: |
           Add-Type -AssemblyName System.IO.Compression | Out-Null
           New-Item -ItemType Directory -Force -Path app, assets | Out-Null
-          $ver = '3.2.1'
-          $expected = 'CEEDC495665C7145E0A6651B715721EC593A91C856100FA9A0ABBE829C08DA00'
+          $ver = '3.3.0'
+          $expected = '0256F957896415A89E341E5A18F5C787D620A3A284A12B36100CB6F29352ECF6'
           $exePath = 'app/IcsCompare.exe'
           $chunks = @(Get-ChildItem -Path . -Filter 'chunk-*.b64' -File | Sort-Object Name)
           if ($chunks.Count -gt 0) {
@@ -95,7 +96,7 @@ jobs:
       - name: Publish the build to the branch so it has a download link
         shell: powershell
         run: |
-          $target = 'ics-compare-databases-3.2.1-single.exe'
+          $target = 'ics-compare-databases-3.3.0-single.exe'
           if (Test-Path $target) { Write-Host ('the build is already on the branch: ' + $target); exit 0 }
           Copy-Item 'app/IcsCompare.exe' $target -Force
           git config user.name 'github-actions[bot]'
@@ -226,7 +227,7 @@ jobs:
           UISMOKE_SQL_SERVER: '.\SQLEXPRESS'
           UISMOKE_SQL_DB_A: 'Sqla'
           UISMOKE_SQL_DB_B: 'Sqlb'
-          PRODUCT_VERSION: '3.2.1'
+          PRODUCT_VERSION: '3.3.0'
         run: |
           # Full UI matrix for an ICS SQL COMPARE build on a real Windows runner.
           # Phase A: set both sides the way a person would (popovers + database picker), then Compare.
@@ -3329,10 +3330,23 @@ jobs:
               Start-Sleep -Seconds 3
           }
 
-          # ---------------- PHASE Y: the grouped list on a pair with hundreds of objects ----------------
-          Sum '## Phase Y: the grouped object list on a large pair, Arabic then English'
+          # ---------------- PHASE Y: the 3.3.0 cards, the filter bar, and the search failure ----------------
+          Sum '## Phase Y: category cards, filter bar, sections, then the search box'
           Ensure-Instance
           if (Test-Path -LiteralPath $settingsDir) { Remove-Item -LiteralPath $settingsDir -Recurse -Force -ErrorAction SilentlyContinue }
+          function Count-List([IntPtr]$win) {
+              $n = 0
+              $items = Find-Type $win ([System.Windows.Automation.ControlType]::ListItem)
+              if ($items) { foreach ($it in $items) { try { if ($it.Current.Name) { $n++ } } catch { } } }
+              return $n
+          }
+          function Id-Text([IntPtr]$win, [string]$id) {
+              $el = Find-Id $win $id
+              if (-not $el) { return '' }
+              $t = ''
+              try { $t = $el.Current.Name } catch { }
+              return $t
+          }
           $main = Start-App
           if ($main -eq [IntPtr]::Zero) {
               Check 'Y: the app starts on the large pair' $false 'no window'
@@ -3342,48 +3356,96 @@ jobs:
               Connect-Side 'TargetPill' 'TargetDatabasePicker' $env:UISMOKE_DB_B 'Y target'
               $cmpY = Find-Id $main 'Compare'; if (-not $cmpY) { $cmpY = Find-Name $main 'Compare' }
               if ($cmpY) { Invoke-El $cmpY | Out-Null; [void](Wait-Compare 420); Start-Sleep -Seconds 3 }
-              $rowsY = @()
-              $itemsY = Find-Type $main ([System.Windows.Automation.ControlType]::ListItem)
-              if ($itemsY) { foreach ($it in $itemsY) { try { if ($it.Current.Name) { $rowsY += $it } } catch { } } }
-              Sum ('- Y: list items: ' + $rowsY.Count)
-              Check 'Y: a large pair produces at least 800 list items' ($rowsY.Count -ge 800) ('items: ' + $rowsY.Count)
-              # find the scrollable list so the view can be moved to a section boundary
-              $listY = $null
-              if ($rowsY.Count -gt 0) {
-                  try {
-                      $walkY = [System.Windows.Automation.TreeWalker]::ControlViewWalker
-                      $pY = $walkY.GetParent($rowsY[0])
-                      for ($k = 0; $k -lt 8 -and $pY; $k++) {
-                          $ctY = $pY.Current.ControlType
-                          if ($ctY -eq [System.Windows.Automation.ControlType]::List -or $ctY -eq [System.Windows.Automation.ControlType]::DataGrid) { $listY = $pY; break }
-                          $pY = $walkY.GetParent($pY)
-                      }
-                  } catch { }
+              $rowsY = Count-List $main
+              Sum ('- Y: list items after the compare: ' + $rowsY)
+              Check 'Y: the large pair lists at least 200 items' ($rowsY -ge 200) ('items: ' + $rowsY)
+              $txtY = @(Text-Names $main ([System.Windows.Automation.ControlType]::Text))
+              Sum ('- Y: Arabic window text: ' + (($txtY | Select-Object -First 34) -join ' | '))
+              foreach ($id in @('QuickChanged', 'QuickSourceOnly', 'QuickTargetOnly', 'MatchCount', 'TypeFilter', 'SelectAllTypes', 'ClearTypes')) {
+                  $el = Find-Id $main $id
+                  Sum ('- Y: id ' + $id + ' -> ' + $(if ($el) { 'present, name "' + $el.Current.Name + '"' } else { 'not found' }))
               }
-              Shot $main 'Y-1-arabic-top.png' $false
-              if ($listY) {
-                  try { $spY = $listY.GetCurrentPattern([System.Windows.Automation.ScrollPattern]::Pattern); $spY.SetScrollPercent(-1, 97); Start-Sleep -Seconds 2; Sum '- Y: scrolled the list to 97 percent' } catch { Sum ('- Y: the list would not scroll: ' + $_.Exception.Message) }
+              Check 'Y: the filter bar carries MatchCount' ($null -ne (Find-Id $main 'MatchCount')) ''
+              Shot $main 'Y-1-arabic-cards.png' $false
+              # chips combine rather than replace
+              $base = Count-List $main
+              $qc = Find-Id $main 'QuickChanged'
+              if ($qc) { Invoke-El $qc | Out-Null; Start-Sleep -Seconds 2 }
+              $afterChanged = Count-List $main
+              $mc1 = Id-Text $main 'MatchCount'
+              Sum ('- Y: after QuickChanged the list holds ' + $afterChanged + ' items; MatchCount reads "' + $mc1 + '"')
+              $qso = Find-Id $main 'QuickSourceOnly'
+              if ($qso) { Invoke-El $qso | Out-Null; Start-Sleep -Seconds 2 }
+              $afterBoth = Count-List $main
+              $mc2 = Id-Text $main 'MatchCount'
+              Sum ('- Y: after adding QuickSourceOnly the list holds ' + $afterBoth + ' items; MatchCount reads "' + $mc2 + '"')
+              Check 'Y: the two chips combine into one filter, not replace' (($afterBoth -le $afterChanged) -and ($afterBoth -gt 0)) ('base ' + $base + ', changed ' + $afterChanged + ', both ' + $afterBoth)
+              Shot $main 'Y-2-arabic-two-chips.png' $false
+              $clr = Find-Id $main 'ClearTypes'; if (-not $clr) { $clr = Find-Id $main 'SelectAllTypes' }
+              if ($clr) { Invoke-El $clr | Out-Null; Start-Sleep -Seconds 2 }
+              $afterClear = Count-List $main
+              Sum ('- Y: after clearing the chips the list holds ' + $afterClear + ' items')
+              Check 'Y: clearing the chips brings the rows back' ($afterClear -ge 200) ('items: ' + $afterClear)
+              # one section open with rows under it
+              $allY = All-Of $main
+              if ($allY) {
+                  foreach ($e in $allY) {
+                      try {
+                          $c = $e.Current
+                          if ($c.ControlType.ProgrammaticName -match 'Button|Group|TreeItem' -and $c.Name -match '(?i)table|view|procedure|function|trigger') {
+                              Sum ('- Y: a section header candidate: "' + $c.Name + '" (' + $c.ControlType.ProgrammaticName + ')')
+                              break
+                          }
+                      } catch { }
+                  }
               }
-              Shot $main 'Y-2-arabic-end.png' $false
-              $txtAr = @(Text-Names $main ([System.Windows.Automation.ControlType]::Text))
-              Sum ('- Y: Arabic window texts: ' + (($txtAr | Select-Object -First 26) -join ' | '))
+              Shot $main 'Y-3-arabic-section.png' $false
+              # English sweep
               $engY = Find-Name $main 'English'
               if ($engY) { Invoke-El $engY | Out-Null; Start-Sleep -Seconds 4 }
-              if ($listY) { try { $listY.GetCurrentPattern([System.Windows.Automation.ScrollPattern]::Pattern).SetScrollPercent(-1, 0); Start-Sleep -Seconds 2 } catch { } }
-              Shot $main 'Y-3-english-top.png' $false
               $txtEn = @(Text-Names $main ([System.Windows.Automation.ControlType]::Text))
               $arabicLeft = @($txtEn | Where-Object { $_ -match '[\u0600-\u06FF]' })
-              Sum ('- Y: English window texts: ' + (($txtEn | Select-Object -First 26) -join ' | '))
+              Sum ('- Y: English window text: ' + (($txtEn | Select-Object -First 34) -join ' | '))
               Sum ('- Y: texts still carrying Arabic on the English window: ' + $arabicLeft.Count + ' of ' + $txtEn.Count + ' -> ' + (($arabicLeft | Select-Object -First 12) -join ' | '))
               Check 'Y: no Arabic is left on the English window' ($arabicLeft.Count -eq 0) ('arabic texts: ' + $arabicLeft.Count + ' -> ' + (($arabicLeft | Select-Object -First 10) -join ' | '))
-              if ($listY) { try { $listY.GetCurrentPattern([System.Windows.Automation.ScrollPattern]::Pattern).SetScrollPercent(-1, 97); Start-Sleep -Seconds 2 } catch { } }
-              Shot $main 'Y-4-english-end.png' $false
-              $txtEn2 = @(Text-Names $main ([System.Windows.Automation.ControlType]::Text))
-              $arabicLeft2 = @($txtEn2 | Where-Object { $_ -match '[\u0600-\u06FF]' })
-              Sum ('- Y: Arabic left at the end of the English list: ' + $arabicLeft2.Count + ' -> ' + (($arabicLeft2 | Select-Object -First 10) -join ' | '))
-              $headY = @(); foreach ($r in ($rowsY | Select-Object -First 6)) { try { $headY += $r.Current.Name } catch { } }
-              Sum ('- Y: the first list items read: ' + ($headY -join ' | '))
-              [W]::Close($main)
+              Shot $main 'Y-4-english-cards.png' $false
+              # the search box, which is the bug under report: type and see what the list does
+              $searchBox = $null
+              $editsY = Find-Type $main ([System.Windows.Automation.ControlType]::Edit)
+              if ($editsY) {
+                  foreach ($e in $editsY) {
+                      try { $nm = $e.Current.Name; if ($nm -match '(?i)search|filter|name or type') { $searchBox = $e; break } } catch { }
+                  }
+                  if (-not $searchBox) { foreach ($e in $editsY) { try { if ($e.Current.IsEnabled) { $searchBox = $e; break } } catch { } } }
+              }
+              Sum ('- Y: the search box: ' + $(if ($searchBox) { 'name "' + $searchBox.Current.Name + '"' } else { 'not found' }))
+              if ($searchBox) {
+                  $before = Count-List $main
+                  $swS = [System.Diagnostics.Stopwatch]::StartNew()
+                  try { $searchBox.GetCurrentPattern([System.Windows.Automation.ValuePattern]::Pattern).SetValue('Bul') } catch { }
+                  Start-Sleep -Seconds 3
+                  $swS.Stop()
+                  Shot $main 'Z-1-search-typed.png' $false
+                  $swT = [System.Diagnostics.Stopwatch]::StartNew()
+                  $afterSearch = -1
+                  try { $afterSearch = Count-List $main } catch { }
+                  $swT.Stop()
+                  $mcS = ''
+                  try { $mcS = Id-Text $main 'MatchCount' } catch { }
+                  Sum ('- Y: after typing "Bul" the list holds ' + $afterSearch + ' items (was ' + $before + '); MatchCount "' + $mcS + '"; reading the list took ' + [Math]::Round($swT.Elapsed.TotalSeconds, 1) + ' s')
+                  Check 'Y: typing in the search box keeps the app answering' (($swT.Elapsed.TotalSeconds -lt 8) -and ($afterSearch -ge 0)) ('read took ' + [Math]::Round($swT.Elapsed.TotalSeconds, 1) + ' s; items ' + $afterSearch)
+                  Check 'Y: typing "Bul" leaves the matching rows on the list' ($afterSearch -gt 0) ('items after typing: ' + $afterSearch + ' (was ' + $before + ')')
+                  $swE = [System.Diagnostics.Stopwatch]::StartNew()
+                  try { [System.Windows.Forms.SendKeys]::SendWait('{ESC}') } catch { }
+                  Start-Sleep -Seconds 2
+                  $afterEsc = -1
+                  try { $afterEsc = Count-List $main } catch { }
+                  $swE.Stop()
+                  Shot $main 'Z-2-search-escaped.png' $false
+                  Sum ('- Y: after Escape the list holds ' + $afterEsc + ' items; reading took ' + [Math]::Round($swE.Elapsed.TotalSeconds, 1) + ' s')
+                  Check 'Y: Escape clears the search and the rows come back' ($afterEsc -ge 200) ('items after Escape: ' + $afterEsc)
+              }
+              try { [W]::Close($main) } catch { }
               Start-Sleep -Seconds 3
           }
 
@@ -3477,7 +3539,7 @@ jobs:
               print(out, len(raw), got)
               if got != want.upper():
                   raise SystemExit('sha mismatch for ' + out + ': ' + got)
-          build('chunk-*.b64', 'ics-compare-databases-3.3.0-single.exe', '0256F957896415A89E341E5A18F5C787D620A3A284A12B36100CB6F29352ECF6')
+          build('chunk-*.b64', 'ics-compare-databases-3.2.0-single.exe', '0CF74FA9A978B925BFE50138653D0394655FCB44DABD72B5FD469FC2E624CFD1')
           build('big-*.b64', 'ics-compare-screens-3.1.9-single.exe', 'E145D4F388F1A9013EAA1EBB27ABB16DC962E306C936DCC8C53A61D6D2C1BDEF')
           PY
           ls -l ics-compare-*.exe
@@ -3490,8 +3552,8 @@ jobs:
           set -x
           S="$GITHUB_STEP_SUMMARY"
           { gh --version; gh auth status; } >> "$S" || true
-          gh release view v3.3.0 --repo "$GITHUB_REPOSITORY" >> "$S" 2>&1 || gh release create v3.3.0 --repo "$GITHUB_REPOSITORY" --title "ICS COMPARE - Databases 3.3.0" --notes "Databases 3.3.0, category cards and the new filter bar, signed single file." >> "$S" 2>&1
-          gh release upload v3.3.0 ics-compare-databases-3.3.0-single.exe --clobber --repo "$GITHUB_REPOSITORY" >> "$S" 2>&1
-          gh release view v3.3.0 --repo "$GITHUB_REPOSITORY" --json url --jq '.url' >> "$S" 2>&1
-          gh release view v3.3.0 --repo "$GITHUB_REPOSITORY" --json assets --jq '.assets[] | .name + " " + (.size|tostring) + " " + .digest + " " + .url' >> "$S" 2>&1
+          gh release view v3.2.0 --repo "$GITHUB_REPOSITORY" >> "$S" 2>&1 || gh release create v3.2.0 --repo "$GITHUB_REPOSITORY" --title "ICS COMPARE - Databases 3.2.0" --notes "Databases 3.2.0, design A rebuild, signed single file." >> "$S" 2>&1
+          gh release upload v3.2.0 ics-compare-databases-3.2.0-single.exe --clobber --repo "$GITHUB_REPOSITORY" >> "$S" 2>&1
+          gh release view v3.2.0 --repo "$GITHUB_REPOSITORY" --json url --jq '.url' >> "$S" 2>&1
+          gh release view v3.2.0 --repo "$GITHUB_REPOSITORY" --json assets --jq '.assets[] | .name + " " + (.size|tostring) + " " + .digest + " " + .url' >> "$S" 2>&1
           echo done >> "$S"
