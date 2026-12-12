@@ -1,4 +1,4 @@
-# run marker: 3.2.1 grouped list on an 830 object pair, Arabic and English captures
+# run marker: 3.2.2 publish, then the two-tab strip capture
 # Full UI matrix for an ICS SQL COMPARE build on a real Windows runner.
 # The build under test is the zip committed next to this workflow (ci/3.0.2), sha256 checked first.
 name: windows-ui-matrix
@@ -3477,7 +3477,7 @@ jobs:
               print(out, len(raw), got)
               if got != want.upper():
                   raise SystemExit('sha mismatch for ' + out + ': ' + got)
-          build('chunk-*.b64', 'ics-compare-databases-3.2.0-single.exe', '0CF74FA9A978B925BFE50138653D0394655FCB44DABD72B5FD469FC2E624CFD1')
+          build('chunk-*.b64', 'ics-compare-databases-3.2.2-single.exe', 'AE57349D91366C750F05199F659D01DE594656360F60B3795892DDE4A889E8C8')
           build('big-*.b64', 'ics-compare-screens-3.1.9-single.exe', 'E145D4F388F1A9013EAA1EBB27ABB16DC962E306C936DCC8C53A61D6D2C1BDEF')
           PY
           ls -l ics-compare-*.exe
@@ -3490,8 +3490,8 @@ jobs:
           set -x
           S="$GITHUB_STEP_SUMMARY"
           { gh --version; gh auth status; } >> "$S" || true
-          gh release view v3.2.0 --repo "$GITHUB_REPOSITORY" >> "$S" 2>&1 || gh release create v3.2.0 --repo "$GITHUB_REPOSITORY" --title "ICS COMPARE - Databases 3.2.0" --notes "Databases 3.2.0, design A rebuild, signed single file." >> "$S" 2>&1
-          gh release upload v3.2.0 ics-compare-databases-3.2.0-single.exe --clobber --repo "$GITHUB_REPOSITORY" >> "$S" 2>&1
-          gh release view v3.2.0 --repo "$GITHUB_REPOSITORY" --json url --jq '.url' >> "$S" 2>&1
-          gh release view v3.2.0 --repo "$GITHUB_REPOSITORY" --json assets --jq '.assets[] | .name + " " + (.size|tostring) + " " + .digest + " " + .url' >> "$S" 2>&1
+          gh release view v3.2.2 --repo "$GITHUB_REPOSITORY" >> "$S" 2>&1 || gh release create v3.2.2 --repo "$GITHUB_REPOSITORY" --title "ICS COMPARE - Databases 3.2.2" --notes "Databases 3.2.2, two tabs, signed single file." >> "$S" 2>&1
+          gh release upload v3.2.2 ics-compare-databases-3.2.2-single.exe --clobber --repo "$GITHUB_REPOSITORY" >> "$S" 2>&1
+          gh release view v3.2.2 --repo "$GITHUB_REPOSITORY" --json url --jq '.url' >> "$S" 2>&1
+          gh release view v3.2.2 --repo "$GITHUB_REPOSITORY" --json assets --jq '.assets[] | .name + " " + (.size|tostring) + " " + .digest + " " + .url' >> "$S" 2>&1
           echo done >> "$S"
