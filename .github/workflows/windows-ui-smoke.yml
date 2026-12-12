@@ -2072,9 +2072,16 @@ jobs:
           Write-Host '--- build the test project ---'
           dotnet build tests/SchemaCompare.WindowTests -c Release 2>&1 | Tee-Object -FilePath $log
           Write-Host ('BUILD-EXIT-CODE: ' + $LASTEXITCODE)
-          Write-Host '--- run the tests, no restore, hang guard 180s ---'
-          dotnet test tests/SchemaCompare.WindowTests -c Release --no-build --logger "console;verbosity=normal" --blame-hang-timeout 180s 2>&1 | Tee-Object -FilePath $log -Append
-          Write-Host ('TEST-EXIT-CODE: ' + $LASTEXITCODE)
+          Write-Host '--- list the tests ---'
+          $listed = & dotnet test tests/SchemaCompare.WindowTests -c Release --no-build --list-tests 2>&1
+          $names = @($listed | Where-Object { $_ -match '^\s+SchemaCompare\.WindowTests\.' } | ForEach-Object { $_.Trim() })
+          Write-Host ('tests found: ' + $names.Count)
+          foreach ($n in $names) { Write-Host ('  ' + $n) }
+          foreach ($n in $names) {
+              Write-Host ('=== TEST: ' + $n + ' ===')
+              & dotnet test tests/SchemaCompare.WindowTests -c Release --no-build --filter ('FullyQualifiedName=' + $n) --blame-hang-timeout 90s 2>&1 | Tee-Object -FilePath $log -Append
+              Write-Host ('EXIT-CODE: ' + $LASTEXITCODE)
+          }
           exit 0
       - name: Save the test output to the branch
         if: always()
@@ -2096,4 +2103,4 @@ jobs:
 
 # rerun marker 2
 
-# ui run marker 3
+# ui run marker 4
