@@ -312,7 +312,7 @@
     {
         "check":  "Y: the compare on the seeded pair finishes inside two minutes",
         "result":  "PASS",
-        "detail":  "took 7.9 s"
+        "detail":  "took 7.7 s"
     },
     {
         "check":  "Y: the group header shows its count",
@@ -400,18 +400,28 @@
         "detail":  "found 0 elements named that way"
     },
     {
-        "check":  "P: the source pill is there",
+        "check":  "Q: the source pill is there",
         "result":  "PASS",
         "detail":  ""
     },
     {
-        "check":  "P: typing two letters narrows the list",
-        "result":  "FAIL",
-        "detail":  "rows: 421"
+        "check":  "Q: the popover opens",
+        "result":  "PASS",
+        "detail":  ""
     },
     {
-        "check":  "P: the password field already holds the saved password",
+        "check":  "Q: the popover has a search field",
+        "result":  "PASS",
+        "detail":  "SourceListSearchBoxAutomation|Search the databases on this server"
+    },
+    {
+        "check":  "Q: setting the search text narrows the list",
         "result":  "FAIL",
-        "detail":  "id= name= value=(localdb)\\MSSQLLocalDB | id= name= value= | id=SourcePasswordBox name= value= | id=ObjectSearchBox name= value="
+        "detail":  "before 1, after 1"
+    },
+    {
+        "check":  "Q: picking the filtered row sets that database on the side",
+        "result":  "PASS",
+        "detail":  "picked CompareA"
     }
 ]

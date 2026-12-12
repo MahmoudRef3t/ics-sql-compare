@@ -8,6 +8,8 @@ PASS | Y: his Arabic body text renders intact in the code panes, both sides | so
 PASS | Y: the Arabic text is not turned into question marks or replacement boxes | question marks: False; replacement characters: False
 PASS | Y: no Arabic chrome anywhere on the window, accessible names included | hits: 0 -> 
 PASS | Y: the language toggle is gone | found 0 elements named that way
-PASS | P: the source pill is there | 
-FAIL | P: typing two letters narrows the list | rows: 421
-FAIL | P: the password field already holds the saved password | id= name= value=(localdb)\MSSQLLocalDB | id= name= value= | id=SourcePasswordBox name= value= | id=ObjectSearchBox name= value=
+PASS | Q: the source pill is there | 
+PASS | Q: the popover opens | 
+PASS | Q: the popover has a search field | SourceListSearchBoxAutomation|Search the databases on this server
+FAIL | Q: setting the search text narrows the list | before 1, after 1
+PASS | Q: picking the filtered row sets that database on the side | picked CompareA

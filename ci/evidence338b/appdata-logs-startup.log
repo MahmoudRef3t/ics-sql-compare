@@ -1,8 +1,8 @@
-splash shown at 228 ms from process start (414 ms from the process being created)
-main window shown at 565 ms from process start (747 ms from the process being created)
+splash shown at 245 ms from process start (435 ms from the process being created)
+main window shown at 622 ms from process start (808 ms from the process being created)
 read databases: source server='(localdb)\MSSQLLocalDB' database='' login='Windows login'
 read databases: source returned 6 name(s)
 read databases: target server='(localdb)\MSSQLLocalDB' database='' login='Windows login'
 read databases: target returned 6 name(s)
-splash shown at 232 ms from process start (419 ms from the process being created)
-main window shown at 606 ms from process start (789 ms from the process being created)
+splash shown at 266 ms from process start (453 ms from the process being created)
+main window shown at 645 ms from process start (827 ms from the process being created)
