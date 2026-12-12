@@ -3496,3 +3496,37 @@ jobs:
           if ($LASTEXITCODE -ne 0) { Write-Host 'nothing new to commit' }
           git pull --rebase origin ci/windows-ui-smoke
           git push origin HEAD:ci/windows-ui-smoke
+
+  release315:
+    if: contains(github.event.head_commit.message, 'publish-release')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Reassemble both builds and check their sha256
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import glob, gzip, base64, hashlib
+          def build(pattern, out, want):
+              b = ''.join(open(f).read() for f in sorted(glob.glob(pattern)))
+              b = ''.join(b.split())
+              raw = gzip.decompress(base64.b64decode(b))
+              open(out, 'wb').write(raw)
+              got = hashlib.sha256(raw).hexdigest().upper()
+              print(out, len(raw), got)
+              if got != want.upper():
+                  raise SystemExit('sha mismatch for ' + out + ': ' + got)
+          build('chunk-*.b64', 'ics-compare-databases-3.1.5-single.exe', 'CF73A562D5DCB8F03741CEE2C1FBECF5B080F9DACA81CF06D76B2896ACA43AC9')
+          build('big-*.b64', 'ics-compare-screens-3.1.5-single.exe', '2F178E1ED19DC0DBA388E0C9FBBDA87409B8F3ECAEB6FEC8F60F195BD932DB80')
+          PY
+      - name: Publish the release with both assets
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          gh release view v3.1.5 >/dev/null 2>&1 || gh release create v3.1.5 --title "ICS COMPARE 3.1.5" --notes "Databases and Screens 3.1.5, signed single-file builds. Both assets below carry their sha256."
+          gh release upload v3.1.5 ics-compare-databases-3.1.5-single.exe ics-compare-screens-3.1.5-single.exe --clobber
+          gh release view v3.1.5 --json url,tagName --jq '"release " + .url + " tag " + .tagName'
+          gh release view v3.1.5 --json assets --jq '.assets[] | .name + " " + (.size|tostring) + " " + .digest + " " + .url'
