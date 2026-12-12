@@ -25,11 +25,11 @@ PASS | Y target: database list shows CompareB | names: CompareA, CompareB, maste
 PASS | Y target: a database row can be clicked | 
 PASS | Y target: the clicked row is selected | selected: CompareB
 PASS | Y target: the pill shows the chosen database | window texts: ICS | ICS COMPARE 3.3.8 | CompareA | (localdb)\MSSQLLocalDB · Windows login | ? | ? | CompareB | (localdb)\MSSQLLocalDB · Windows login | ? | Source to target | Target to source | ?
-PASS | Y: the compare on the seeded pair finishes inside two minutes | took 5.7 s
+PASS | Y: the compare on the seeded pair finishes inside two minutes | took 7.9 s
 FAIL | Y: the group header shows its count | numeric strings in the badge area: 0 -> 
 FAIL | Y: the search count sits inside the search field | count inside field: False
 FAIL | Y: the large pair lists at least 500 rows | rows: 420
 PASS | Y: the window carries no Arabic chrome after the compare | chrome hits: 0 -> 
 PASS | Y: the search box is there | name ""
-PASS | Y: a matching search keeps its rows and the app answers | rows: 12; read 0.1 s
+PASS | Y: a matching search keeps its rows and the app answers | rows: 12; read 0.2 s
 PASS | Y: Escape brings every row back | rows: 420 of 420

@@ -312,7 +312,7 @@
     {
         "check":  "Y: the compare on the seeded pair finishes inside two minutes",
         "result":  "PASS",
-        "detail":  "took 5.7 s"
+        "detail":  "took 7.9 s"
     },
     {
         "check":  "Y: the group header shows its count",
@@ -342,7 +342,7 @@
     {
         "check":  "Y: a matching search keeps its rows and the app answers",
         "result":  "PASS",
-        "detail":  "rows: 12; read 0.1 s"
+        "detail":  "rows: 12; read 0.2 s"
     },
     {
         "check":  "Y: Escape brings every row back",
@@ -398,5 +398,20 @@
         "check":  "Y: the language toggle is gone",
         "result":  "PASS",
         "detail":  "found 0 elements named that way"
+    },
+    {
+        "check":  "P: the source pill is there",
+        "result":  "PASS",
+        "detail":  ""
+    },
+    {
+        "check":  "P: typing two letters narrows the list",
+        "result":  "FAIL",
+        "detail":  "rows: 421"
+    },
+    {
+        "check":  "P: the password field already holds the saved password",
+        "result":  "FAIL",
+        "detail":  "id= name= value=(localdb)\\MSSQLLocalDB | id= name= value= | id=SourcePasswordBox name= value= | id=ObjectSearchBox name= value="
     }
 ]
