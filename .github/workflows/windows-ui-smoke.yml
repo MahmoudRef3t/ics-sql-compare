@@ -15,7 +15,7 @@ permissions:
 
 jobs:
   launch:
-    if: ${{ github.event_name == 'push' && contains(github.event.head_commit.message, 'rig-isolate-1b3d394a') }}
+    if: ${{ github.event_name == 'push' && contains(github.event.head_commit.message, 'rig-isolate-1b3d-r2') }}
     runs-on: windows-latest
     timeout-minutes: 45
     steps:
@@ -54,7 +54,7 @@ jobs:
         shell: powershell
         run: |
           $ErrorActionPreference = 'Stop'
-          $out = 'ci/evidence3314iso1b3d'
+          $out = 'ci/evidence3314iso1b3d-r2'
           New-Item -ItemType Directory -Force -Path $out | Out-Null
           $script:lines = @()
           @'
@@ -324,6 +324,33 @@ jobs:
                       } catch { Note "$tag`: $id2 TextPattern unavailable" }
                   }
               }
+          function Invoke-RigCompare([IntPtr]$h,[System.Diagnostics.Process]$proc,[int]$Round) {
+              $baseline=(Names $h | Where-Object { $_ -match '^Compared |^[0-9,]+ of [0-9,]+ objects selected' } | Select-Object -First 1)
+              $proc.Refresh()
+              $sw=[Diagnostics.Stopwatch]::StartNew()
+              Action $h 'Compare'
+              $busy=$false; $responsive=0; $missed=0; $done=$null; $freshDone=$false; $shotBusy=$false
+              $peak=0L; $startWorking=$proc.WorkingSet64; $lastPhase=""
+              do {
+                  if ($proc.HasExited) { throw "Process exited during compare $Round" }
+                  $proc.Refresh(); $peak=[Math]::Max($peak,$proc.WorkingSet64)
+                  if (Pump $h) { $responsive++ } else { $missed++; Start-Sleep -Milliseconds 150; continue }
+                  $n=@(Names $h)
+                  if ($Round -in @(1,10)) {
+                      $phase=($n | Where-Object { $_ -match '(?i)^(COMPARING|Starting[.…]?|Reading (source|target)|Read (source|target)|Comparing schemas|Comparing objects|Building (the )?script|Planning)' } | Select-Object -Unique) -join ' | '
+                      if ($phase -ne $lastPhase) { Note ("Round $Round progress at $([Math]::Round($sw.Elapsed.TotalSeconds,3)) s: $phase"); $lastPhase=$phase }
+                  }
+                  if (($n -match '(?i)^(COMPARING|Starting|Reading source|Reading target)') -or ((Find-Id $h 'Compare') -and -not (Find-Id $h 'Compare').Current.IsEnabled)) { $busy=$true }
+                  $done=$n | Where-Object { $_ -match '^Compared |^[0-9,]+ of [0-9,]+ objects selected' } | Select-Object -First 1
+                  if ($done -and ($busy -or $done -ne $baseline) -and ((Find-Id $h 'Compare').Current.IsEnabled)) { $freshDone=$true; break }
+                  if ($busy -and -not $shotBusy -and $Round -in @(1,10)) { Shot-Win $h ("busy-compare-$Round.png"); $shotBusy=$true }
+                  Start-Sleep -Milliseconds 120
+              } while ($sw.Elapsed.TotalSeconds -lt 70)
+              if (-not $freshDone) { $done=$null }
+              $proc.Refresh()
+              Note ('Compare {0}: observed completion={1}; elapsed={2:N2}s; initial working set={3}; peak sampled working set={4}; final working set={5}; private={6} bytes; message probes answered={7}; missed={8}; {9}' -f $Round,[bool]$done,$sw.Elapsed.TotalSeconds,$startWorking,$peak,$proc.WorkingSet64,$proc.PrivateMemorySize64,$responsive,$missed,$done)
+              return $done
+          }
               function Wait-Popup([System.Diagnostics.Process]$proc,[object[]]$prior,[string]$Pattern) {
                   $until=(Get-Date).AddSeconds(12)
                   do {
@@ -400,23 +427,8 @@ jobs:
               [void][W]::MoveWindow($main,0,0,1024,700,$true)
               Start-Sleep -Milliseconds 500
               $sw=[Diagnostics.Stopwatch]::StartNew()
-              Action $main 'Compare'
-              $row=$null
-              do {
-                  if (Pump $main) {
-                      $root=[System.Windows.Automation.AutomationElement]::FromHandle($main)
-                      $all=$root.FindAll([System.Windows.Automation.TreeScope]::Descendants,[System.Windows.Automation.Condition]::TrueCondition)
-                      foreach ($el in $all) {
-                          try {
-                              if ($el.Current.IsOffscreen -or $el.Current.Name -notmatch 'ProbeProcedure') { continue }
-                              if ($el.Current.ControlType.ProgrammaticName -match 'ListItem|DataItem|TreeItem') { $row=$el; break }
-                              if (-not $row -and $el.Current.ControlType.ProgrammaticName -match 'Text') { $row=$el }
-                          } catch {}
-                      }
-                  }
-                  if (-not $row) { Start-Sleep -Milliseconds 250 }
-              } while (-not $row -and $sw.Elapsed.TotalSeconds -lt 65)
-              if (-not $row) { throw 'Procedure row did not become visible' }
+              $st=Invoke-RigCompare $main $p 1
+              if (-not $st) { throw 'The comparison was not confirmed as a fresh completed run' }
               Shot-Win $main 'compared-1024x700.png'
               Note ('Count and footer text: ' + ((Names $main | Where-Object {$_ -match '(?i)read at|objects selected|identical objects|[0-9]+ of [0-9,]+'}) -join ' | '))
               [void][W]::ShowWindow($main,3); Start-Sleep -Milliseconds 600
@@ -452,7 +464,7 @@ jobs:
                   }
               }
               CodeText $main 'Long-line code view before scrolling'
-              foreach ($stop in @(0,0.025,0.5,0.75,1)) {
+              foreach ($stop in @(0,0.025,0.5,0.75,0.95,1)) {
                   foreach ($rng in $ranges) { try { $rng.SetValue($rng.Current.Minimum + $stop*($rng.Current.Maximum-$rng.Current.Minimum)); Note ("Scroll fraction $stop actual $($rng.Current.Value)") } catch {} }
                   Start-Sleep -Milliseconds 450
                   Shot-Win $main ("scroll-$stop.png")
@@ -491,9 +503,10 @@ jobs:
                       Drag-Center $main ([int]$win.Left+300+5); Geometry $main 'Dragged toward objects 300 px'; Shot-Win $main 'splitter-300.png'
                       Drag-Center $main ([int][Math]::Min($win.Right-4,$desk.Right-4)); Geometry $main 'Right extreme'; Shot-Win $main 'splitter-right.png'
                       $h2=Split-Handle $main
-                      if ($h2 -and $h2.Current.BoundingRectangle.Right -lt ($win.Right-15)) {
-                          Drag-Center $main ([int](($win.Left+$win.Right)/2)); Geometry $main 'Recovered in same session'; Shot-Win $main 'right-recovered.png'
-                      } else { Note 'Right extreme put the grip at the edge or out of reach; no false recovery attempt' }
+                      if ($h2 -and $h2.Current.BoundingRectangle.Left -lt ($win.Right-20)) {
+                          Drag-Center $main ([int](($win.Left+$win.Right)/2)); Geometry $main 'Dragged back toward the middle in the same session'; Shot-Win $main 'right-recovered.png'
+                          Drag-Center $main ([int]($win.Left+4)); Geometry $main 'Dragged back to the left extreme in the same session'; Shot-Win $main 'right-recovered-left.png'
+                      } else { Note 'The grip is not inside the window after the right drag, so a return drag cannot start' }
                       Keyboard-Travel $main
                   }
                   elseif ($scenario -eq 'left') { Drag-Split $main 'left'; Geometry $main 'Left extreme' }
@@ -514,17 +527,8 @@ jobs:
               else {
                   [void][W]::ShowWindow($main,9); [void][W]::MoveWindow($main,0,0,1024,700,$true); Start-Sleep -Milliseconds 700
                   Note ('End-to-end pills: ' + ((Names $main | Where-Object {$_ -match 'Rig3314'}) -join ' | '))
-                  Action $main 'Compare'
-                  $erow=$null; $esw=[Diagnostics.Stopwatch]::StartNew()
-                  do {
-                      if (Pump $main) {
-                          foreach ($e4 in [System.Windows.Automation.AutomationElement]::FromHandle($main).FindAll([System.Windows.Automation.TreeScope]::Descendants,[System.Windows.Automation.Condition]::TrueCondition)) {
-                              try { if (-not $e4.Current.IsOffscreen -and $e4.Current.Name -match 'ProbeProcedure' -and $e4.Current.ControlType.ProgrammaticName -match 'Text|ListItem|DataItem|TreeItem') { $erow=$e4; break } } catch {}
-                          }
-                      }
-                      if (-not $erow) { Start-Sleep -Milliseconds 250 }
-                  } while (-not $erow -and $esw.Elapsed.TotalSeconds -lt 70)
-                  if (-not $erow) { Note 'End-to-end: the comparison never completed' }
+                  $est=Invoke-RigCompare $main $p 1
+                  if (-not $est) { Note 'End-to-end: the comparison was not confirmed as a fresh completed run' }
                   else {
                       Start-Sleep -Milliseconds 700
                       Shot-Win $main 'apply-01-compared.png'
@@ -592,16 +596,14 @@ jobs:
               } while ($main -eq [IntPtr]::Zero -and (Get-Date) -lt $deadline)
               if ($main -ne [IntPtr]::Zero) {
                   [void][W]::ShowWindow($main,9); [void][W]::MoveWindow($main,0,0,1024,700,$true); Start-Sleep -Milliseconds 650
-                  Action $main 'Compare'
-                  $mrow=$null; $msw=[Diagnostics.Stopwatch]::StartNew()
-                  do {
-                      if (Pump $main) {
-                          foreach ($e3 in [System.Windows.Automation.AutomationElement]::FromHandle($main).FindAll([System.Windows.Automation.TreeScope]::Descendants,[System.Windows.Automation.Condition]::TrueCondition)) {
-                              try { if (-not $e3.Current.IsOffscreen -and $e3.Current.Name -match 'ProbeProcedure' -and $e3.Current.ControlType.ProgrammaticName -match 'ListItem|DataItem|TreeItem|Text') { $mrow=$e3; break } } catch {}
-                          }
+                  $mst=Invoke-RigCompare $main $p 1
+                  if (-not $mst) { Note 'Multiline: the re-comparison was not confirmed as a fresh completed run' }
+                  $mrow=$null
+                  if ($mst) {
+                      foreach ($e3 in [System.Windows.Automation.AutomationElement]::FromHandle($main).FindAll([System.Windows.Automation.TreeScope]::Descendants,[System.Windows.Automation.Condition]::TrueCondition)) {
+                          try { if (-not $e3.Current.IsOffscreen -and $e3.Current.ControlType.ProgrammaticName -match 'ListItem|DataItem' -and $e3.Current.Name -match 'ProbeProcedure') { $mrow=$e3; break } } catch {}
                       }
-                      if (-not $mrow) { Start-Sleep -Milliseconds 250 }
-                  } while (-not $mrow -and $msw.Elapsed.TotalSeconds -lt 65)
+                  }
                   if ($mrow) {
                       Click-El $mrow; Start-Sleep -Milliseconds 700
                       Shot-Win $main 'multiline-selected.png'
@@ -627,7 +629,7 @@ jobs:
         run: |
           git config user.email 'actions@github.com'
           git config user.name 'ui-matrix'
-          git add -f ci/evidence3314iso1b3d
+          git add -f ci/evidence3314iso1b3d-r2
           git commit -m 'evidence: the launch of the build under test [skip ci]'
           if ($LASTEXITCODE -ne 0) { Write-Host 'nothing new to commit' }
           git pull --rebase origin ci/windows-ui-smoke
@@ -637,6 +639,6 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: launch-evidence
-          path: ci/evidence3314iso1b3d
+          name: launch-evidence-r2
+          path: ci/evidence3314iso1b3d-r2
           if-no-files-found: warn
