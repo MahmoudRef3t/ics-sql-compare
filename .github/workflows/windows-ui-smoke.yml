@@ -15,7 +15,7 @@ permissions:
 
 jobs:
   launch:
-    if: ${{ github.event_name == 'push' && contains(github.event.head_commit.message, 'rig-a2-3314') }}
+    if: ${{ github.event_name == 'push' && contains(github.event.head_commit.message, 'rig-corrected-3314') }}
     runs-on: windows-latest
     timeout-minutes: 45
     steps:
@@ -54,7 +54,437 @@ jobs:
         shell: powershell
         run: |
           $ErrorActionPreference = 'Stop'
-          $out = 'ci/evidence3314a2'
+          $out = 'ci/evidence3314v2'
+          New-Item -ItemType Directory -Force -Path $out | Out-Null
+          $script:lines = @()
+          @'
+          Oracle written before running the app. Synthetic SQL Server LocalDB; no CityLand data.
+          Both sides: 2,003 user tables, 50 views, 51 procedures, 50 functions, 10 triggers (2,164 total catalog objects across those types per database); data rows in T0000=300,000, T0001=50,000, T0002=25,000. Schema comparison is not a scan of those data rows.
+          Expected changed object names: dbo.ProbeColumns (Name nvarchar(80) source vs nvarchar(40) target; COL_LENGTH 160 vs 80 bytes); dbo.ProbeProcedure (exec result 11 vs 22); dbo.ProbeIndexes (IX_ProbeIndexes key Code,State vs Code); dbo.SourceOnlyObject (source only); dbo.TargetOnlyObject (target only). Expected five object-level diff rows if the UI groups by object. A script may contain multiple statements per object; do not compare statement count to changed object count.
+          Only the disposable Rig3314Scratch receives an Apply; its starting schema is seeded from the exact same definition as Rig3314Peer. After one successful Apply: same width, index and procedure as source, SourceOnlyObject present, TargetOnlyObject absent (if the UI plan selects and confirms a drop); source and peer remain untouched. Compare before/after catalogs and saved script, and do not retry an uncertain Apply on the same copy. Fresh job reseeds scratch; no overwrite of pre-existing databases.
+          '@ | Set-Content -LiteralPath (Join-Path $out 'expected-before.txt') -Encoding UTF8
+          function Note([string]$t) { $script:lines += $t; Write-Host $t }
+          Add-Type -AssemblyName UIAutomationClient
+          Add-Type -AssemblyName UIAutomationTypes
+          Add-Type -AssemblyName System.Drawing
+          Add-Type -AssemblyName System.Windows.Forms
+          $src = @(
+          'using System;'
+          'using System.Text;'
+          'using System.Collections.Generic;'
+          'using System.Runtime.InteropServices;'
+          'public static class W {'
+          '  public delegate bool EnumProc(IntPtr h, IntPtr l);'
+          '  [DllImport("user32.dll")] public static extern bool EnumWindows(EnumProc cb, IntPtr l);'
+          '  [DllImport("user32.dll")] public static extern uint GetWindowThreadProcessId(IntPtr h, out uint pid);'
+          '  [DllImport("user32.dll")] public static extern bool IsWindowVisible(IntPtr h);'
+          '  [DllImport("user32.dll", CharSet = CharSet.Unicode)] public static extern int GetWindowText(IntPtr h, StringBuilder s, int n);'
+          '  [DllImport("user32.dll")] public static extern bool GetWindowRect(IntPtr h, out RECT r);'
+          '  [DllImport("user32.dll")] public static extern bool PrintWindow(IntPtr h, IntPtr hdc, uint flags);'
+          '  [DllImport("user32.dll")] public static extern bool SetProcessDPIAware();'
+          '  [DllImport("user32.dll")] public static extern bool MoveWindow(IntPtr h, int x, int y, int w, int hh, bool repaint);'
+          '  [DllImport("user32.dll")] public static extern bool ShowWindow(IntPtr h, int command);'
+          '  [DllImport("user32.dll")] public static extern IntPtr SendMessageTimeout(IntPtr h, uint m, IntPtr wp, IntPtr lp, uint flags, uint timeout, out IntPtr result);'
+          '  [DllImport("user32.dll")] public static extern bool SetCursorPos(int x, int y);'
+          '  [DllImport("user32.dll")] public static extern void mouse_event(uint f, uint x, uint y, uint d, IntPtr e);'
+          '  [StructLayout(LayoutKind.Sequential)] public struct RECT { public int Left; public int Top; public int Right; public int Bottom; }'
+          '  public static List<IntPtr> ForPid(uint pid) { var list = new List<IntPtr>(); EnumWindows(delegate(IntPtr h, IntPtr l) { uint p; GetWindowThreadProcessId(h, out p); if (p == pid && IsWindowVisible(h)) list.Add(h); return true; }, IntPtr.Zero); return list; }'
+          '  public static string Title(IntPtr h) { var sb = new StringBuilder(512); GetWindowText(h, sb, 512); return sb.ToString(); }'
+          '  public static void Click(int x, int y) { SetCursorPos(x, y); System.Threading.Thread.Sleep(150); mouse_event(0x0002, 0, 0, 0, IntPtr.Zero); System.Threading.Thread.Sleep(60); mouse_event(0x0004, 0, 0, 0, IntPtr.Zero); }'
+          '}'
+          ) -join "`n"
+          Add-Type -TypeDefinition $src -Language CSharp
+          [void][W]::SetProcessDPIAware()
+          function Shot-Win([IntPtr]$h, [string]$name) {
+              $r = New-Object 'W+RECT'
+              if (-not [W]::GetWindowRect($h, [ref]$r)) { Note ('- no bounds for ' + $name); return }
+              $w = $r.Right - $r.Left; $hh = $r.Bottom - $r.Top
+              if ($w -lt 8 -or $hh -lt 8) { return }
+              $bmp = New-Object System.Drawing.Bitmap($w, $hh)
+              $g = [System.Drawing.Graphics]::FromImage($bmp); $hdc = $g.GetHdc()
+              [void][W]::PrintWindow($h, $hdc, 2)
+              $g.ReleaseHdc($hdc); $g.Dispose()
+              $bmp.Save((Join-Path $PWD ($out + '/' + $name)), [System.Drawing.Imaging.ImageFormat]::Png); $bmp.Dispose()
+              Note ('- photographed ' + $name)
+          }
+          function Find-Id([IntPtr]$h, [string]$id) {
+              try {
+              $el = [System.Windows.Automation.AutomationElement]::FromHandle($h)
+              $cond = New-Object System.Windows.Automation.PropertyCondition([System.Windows.Automation.AutomationElement]::AutomationIdProperty, $id)
+              $el.FindFirst([System.Windows.Automation.TreeScope]::Descendants, $cond)
+              } catch { return $null }
+          }
+          function Click-El($el) {
+              $r = $el.Current.BoundingRectangle
+              if ($r.IsEmpty) { throw 'Control has no visible bounds' }
+              [W]::Click([int]($r.Left+$r.Width/2),[int]($r.Top+$r.Height/2))
+          }
+          $ErrorActionPreference = 'Stop'
+          $Server = '(localdb)\MSSQLLocalDB'
+          $SourceDb = 'Rig3314Source'
+          $PeerDb = 'Rig3314Peer'
+          $ScratchDb = 'Rig3314Scratch'
+          function Sql([string]$Db,[string]$Text) {
+              $res = & sqlcmd -S $Server -d $Db -b -l 45 -t 180 -W -h -1 -s '|' -Q ('SET NOCOUNT ON; ' + $Text)
+              if ($LASTEXITCODE -ne 0) { throw "sqlcmd failed on disposable database $Db ($LASTEXITCODE): $res" }
+              @($res | Where-Object { $_.Trim() })
+          }
+          function Seed([string]$Db,[bool]$IsSource) {
+              if ($Db -notin @($SourceDb,$PeerDb,$ScratchDb)) { throw 'Not a rig database' }
+              Sql master "IF DB_ID('$Db') IS NOT NULL THROW 50001, 'Existing rig database, refusing to overwrite', 1;" | Out-Null
+              Sql master "CREATE DATABASE [$Db];" | Out-Null
+              $width = if ($IsSource) { 80 } else { 40 }
+              $body = if ($IsSource) { 11 } else { 22 }
+              $only = if ($IsSource) { 'SourceOnlyObject' } else { 'TargetOnlyObject' }
+              $index = if ($IsSource) { 'Code, State' } else { 'Code' }
+              Sql $Db @"
+          DECLARE @i int=0, @n nvarchar(8), @ddl nvarchar(max);
+          WHILE @i < 2000 BEGIN
+            SET @n=RIGHT('0000'+CONVERT(varchar(4),@i),4);
+            SET @ddl=N'CREATE TABLE dbo.T'+@n+N' (Id int NOT NULL CONSTRAINT PK_T'+@n+N' PRIMARY KEY, Payload int NULL);';
+            EXEC(@ddl);
+            IF @i < 50 BEGIN
+              SET @ddl=N'CREATE VIEW dbo.V'+@n+N' AS SELECT Id, Payload FROM dbo.T'+@n+N';'; EXEC(@ddl);
+              SET @ddl=N'CREATE PROCEDURE dbo.P'+@n+N' AS SELECT '+CONVERT(nvarchar(10),@i)+N' AS Value;'; EXEC(@ddl);
+              SET @ddl=N'CREATE FUNCTION dbo.F'+@n+N'() RETURNS int AS BEGIN RETURN '+CONVERT(nvarchar(10),@i)+N'; END;'; EXEC(@ddl);
+              IF @i < 10 BEGIN
+                SET @ddl=N'CREATE TRIGGER dbo.TR'+@n+N' ON dbo.T'+@n+N' AFTER UPDATE AS BEGIN SET NOCOUNT ON; END;'; EXEC(@ddl);
+              END;
+            END;
+            SET @i+=1;
+          END;
+          CREATE TABLE dbo.ProbeColumns(Id int NOT NULL CONSTRAINT PK_ProbeColumns PRIMARY KEY, Name nvarchar($width) NULL, Quantity decimal(12,2) NULL);
+          CREATE TABLE dbo.ProbeIndexes(Id int NOT NULL CONSTRAINT PK_ProbeIndexes PRIMARY KEY, Code int NOT NULL, State int NOT NULL);
+          CREATE INDEX IX_ProbeIndexes ON dbo.ProbeIndexes($index);
+          CREATE TABLE dbo.$only (Id int NOT NULL);
+          EXEC(N'CREATE PROCEDURE dbo.ProbeProcedure AS SELECT $body AS Marker;');
+          WITH d AS (SELECT n FROM (VALUES(0),(1),(2),(3),(4),(5),(6),(7),(8),(9)) AS t(n)),
+          r AS (SELECT TOP (300000) CONVERT(int,ROW_NUMBER() OVER(ORDER BY (SELECT NULL))) AS n FROM d a CROSS JOIN d b CROSS JOIN d c CROSS JOIN d e CROSS JOIN d f CROSS JOIN d g)
+          INSERT dbo.T0000(Id,Payload) SELECT n,42 FROM r;
+          INSERT dbo.T0001(Id,Payload) SELECT TOP (50000) Id,Payload FROM dbo.T0000 ORDER BY Id;
+          INSERT dbo.T0002(Id,Payload) SELECT TOP (25000) Id,Payload FROM dbo.T0000 ORDER BY Id;
+          "@ | Out-Null
+          }
+          function Facts([string]$Db) {
+              Sql $Db @"
+          SELECT 'objects',type,COUNT(*) FROM sys.objects WHERE is_ms_shipped=0 AND type IN ('U','V','P','FN','TR') GROUP BY type ORDER BY type;
+          SELECT 'rows', 'T0000',COUNT_BIG(*) FROM dbo.T0000 UNION ALL SELECT 'rows','T0001',COUNT_BIG(*) FROM dbo.T0001 UNION ALL SELECT 'rows','T0002',COUNT_BIG(*) FROM dbo.T0002;
+          SELECT 'column','ProbeColumns.Name',COL_LENGTH('dbo.ProbeColumns','Name');
+          SELECT 'index',i.name,ic.key_ordinal,c.name FROM sys.indexes i JOIN sys.index_columns ic ON i.object_id=ic.object_id AND i.index_id=ic.index_id JOIN sys.columns c ON c.object_id=ic.object_id AND c.column_id=ic.column_id WHERE i.object_id=OBJECT_ID('dbo.ProbeIndexes') AND i.name='IX_ProbeIndexes' ORDER BY ic.key_ordinal;
+          SELECT 'procedure', REPLACE(REPLACE(OBJECT_DEFINITION(OBJECT_ID('dbo.ProbeProcedure')),CHAR(13),' '),CHAR(10),' ');
+          SELECT 'presence','SourceOnlyObject',CASE WHEN OBJECT_ID('dbo.SourceOnlyObject','U') IS NULL THEN 0 ELSE 1 END;
+          SELECT 'presence','TargetOnlyObject',CASE WHEN OBJECT_ID('dbo.TargetOnlyObject','U') IS NULL THEN 0 ELSE 1 END;
+          "@
+          }
+          sqllocaldb start MSSQLLocalDB | Out-Null
+          for ($a=0;$a -lt 4;$a++) {
+              try { Sql master 'SELECT 1;' | Out-Null; break } catch { if ($a -eq 3) { throw }; Start-Sleep -Seconds 3; sqllocaldb start MSSQLLocalDB | Out-Null }
+          }
+          Seed $SourceDb $true
+          Seed $PeerDb $false
+          Seed $ScratchDb $false
+          foreach ($d in @($SourceDb,$PeerDb,$ScratchDb)) {
+              Note "SQL facts before app launch: $d"; foreach ($f in (Facts $d)) { Note $f }
+          }
+          
+          function Settings([string]$Target,[string]$Address=$Server,[bool]$BadLogin=$false) {
+              $dir = Join-Path ([Environment]::GetFolderPath('ApplicationData')) 'ICS COMPARE'
+              New-Item -ItemType Directory -Force -Path $dir | Out-Null
+              $s = @{Server=$Server; Database=$SourceDb; IntegratedSecurity=$true; UserName=''} | ConvertTo-Json -Compress
+              $tp = @{Server=$Address; Database=$Target; IntegratedSecurity=(-not $BadLogin); UserName=$(if ($BadLogin) {'nonexistent-rig-login'} else {''})}
+              if ($BadLogin) {
+                  Add-Type -AssemblyName System.Security
+                  $codec=[Text.Encoding]::UTF8
+                  $sample=[Guid]::NewGuid().ToString('N')
+                  $protected=[Security.Cryptography.ProtectedData]::Protect($codec.GetBytes($sample),$codec.GetBytes('ICS SQL COMPARE 1.1'),[Security.Cryptography.DataProtectionScope]::CurrentUser)
+                  $tp.ProtectedPassword=[Convert]::ToBase64String($protected)
+              }
+              $t=$tp | ConvertTo-Json -Compress
+              # SettingsFileStore escapes backslash before parsing the JSON values.
+              @('language=English','rememberpasswords=false',('sourceprofile=' + $s.Replace('\','\\')),('targetprofile=' + $t.Replace('\','\\'))) | Set-Content -LiteralPath (Join-Path $dir 'databases.ini') -Encoding UTF8
+          }
+          function Names([IntPtr]$h) {
+              try {
+                  $r=[System.Windows.Automation.AutomationElement]::FromHandle($h)
+                  @($r.FindAll([System.Windows.Automation.TreeScope]::Descendants,[System.Windows.Automation.Condition]::TrueCondition) | ForEach-Object { try { $_.Current.Name } catch {} })
+              } catch { @() }
+          }
+          function Bounds([IntPtr]$h) {
+              $r=New-Object 'W+RECT'; [void][W]::GetWindowRect($h,[ref]$r); '{0}x{1}' -f ($r.Right-$r.Left),($r.Bottom-$r.Top)
+          }
+          function Capture-Sizes([IntPtr]$h) {
+              Note ('Desktop bounds: ' + [System.Windows.Forms.Screen]::PrimaryScreen.Bounds.Size)
+              Note ('Native bounds: ' + (Bounds $h))
+              [void][W]::ShowWindow($h,3); Start-Sleep -Milliseconds 650
+              Shot-Win $h '02-maximized.png'; Note ('Maximized bounds: ' + (Bounds $h))
+              [void][W]::ShowWindow($h,9); Start-Sleep -Milliseconds 300
+              [void][W]::MoveWindow($h,0,0,1024,700,$true); Start-Sleep -Milliseconds 600
+              Shot-Win $h '03-requested-1024x700.png'; Note ('1024x700 requested, observed bounds: ' + (Bounds $h))
+          }
+          function Action([IntPtr]$h,[string]$id) {
+              $control=Find-Id $h $id
+              if (-not $control) { throw "Control not found: $id" }
+              if (-not $control.Current.IsEnabled) { throw "Control disabled: $id" }
+              if ($id -eq 'Compare') {
+                  $invoke=$null
+                  if ($control.TryGetCurrentPattern([System.Windows.Automation.InvokePattern]::Pattern,[ref]$invoke)) { $invoke.Invoke(); return }
+              }
+              # Mouse input returns without waiting for any modal dialog to close.
+              Click-El $control
+          }
+          function Pump([IntPtr]$h) {
+              $r=[IntPtr]::Zero
+              [W]::SendMessageTimeout($h,0,[IntPtr]::Zero,[IntPtr]::Zero,2,350,[ref]$r) -ne [IntPtr]::Zero
+          }
+          function Invoke-RigCompare([IntPtr]$h,[System.Diagnostics.Process]$proc,[int]$Round) {
+              $baseline=(Names $h | Where-Object { $_ -match '^Compared ' } | Select-Object -First 1)
+              $proc.Refresh()
+              $sw=[Diagnostics.Stopwatch]::StartNew()
+              Action $h 'Compare'
+              $busy=$false; $responsive=0; $missed=0; $done=$null; $freshDone=$false; $shotBusy=$false
+              $peak=0L; $startWorking=$proc.WorkingSet64; $lastPhase=""
+              do {
+                  if ($proc.HasExited) { throw "Process exited during compare $Round" }
+                  $proc.Refresh(); $peak=[Math]::Max($peak,$proc.WorkingSet64)
+                  if (Pump $h) { $responsive++ } else { $missed++; Start-Sleep -Milliseconds 150; continue }
+                  $n=@(Names $h)
+                  if ($Round -in @(1,10)) {
+                      $phase=($n | Where-Object { $_ -match '(?i)^(COMPARING|Starting[.…]?|Reading (source|target)|Read (source|target)|Comparing schemas|Comparing objects|Building (the )?script|Planning)' } | Select-Object -Unique) -join ' | '
+                      if ($phase -ne $lastPhase) { Note ("Round $Round progress at $([Math]::Round($sw.Elapsed.TotalSeconds,3)) s: $phase"); $lastPhase=$phase }
+                  }
+                  if (($n -match '(?i)^(COMPARING|Starting|Reading source|Reading target)') -or ((Find-Id $h 'Compare') -and -not (Find-Id $h 'Compare').Current.IsEnabled)) { $busy=$true }
+                  $done=$n | Where-Object { $_ -match '^Compared ' } | Select-Object -First 1
+                  if ($done -and ($busy -or $done -ne $baseline) -and ((Find-Id $h 'Compare').Current.IsEnabled)) { $freshDone=$true; break }
+                  if ($busy -and -not $shotBusy -and $Round -in @(1,10)) { Shot-Win $h ("busy-compare-$Round.png"); $shotBusy=$true }
+                  Start-Sleep -Milliseconds 120
+              } while ($sw.Elapsed.TotalSeconds -lt 70)
+              if (-not $freshDone) { $done=$null }
+              $proc.Refresh()
+              Note ('Compare {0}: observed completion={1}; elapsed={2:N2}s; initial working set={3}; peak sampled working set={4}; final working set={5}; private={6} bytes; message probes answered={7}; missed={8}; {9}' -f $Round,[bool]$done,$sw.Elapsed.TotalSeconds,$startWorking,$peak,$proc.WorkingSet64,$proc.PrivateMemorySize64,$responsive,$missed,$done)
+              return $done
+          }
+          function Wait-Popup([System.Diagnostics.Process]$proc,[object[]]$prior,[string]$Pattern) {
+              $until=(Get-Date).AddSeconds(10)
+              do {
+                  foreach ($h in [W]::ForPid([uint32]$proc.Id)) { if ($h -notin $prior -and [W]::Title($h) -match $Pattern) { return $h } }
+                  Start-Sleep -Milliseconds 300
+              } while ((Get-Date) -lt $until)
+              return [IntPtr]::Zero
+          }
+          function Run-Matrix([IntPtr]$h,[System.Diagnostics.Process]$proc) {
+              $start=@(Names $h) -join ' | '
+              if ($start -notmatch 'Rig3314Source' -or $start -notmatch 'Rig3314Scratch') { throw 'Disposable pair not visible in the app. No compare or Apply.' }
+              try {
+                  for ($i=1;$i -le 10;$i++) {
+                      $status=Invoke-RigCompare $h $proc $i
+                      if (-not $status) { Shot-Win $h 'compare-incomplete.png'; throw "Compare $i could not be confirmed as a fresh completed run" }
+                      if ($i -eq 1) {
+                          Shot-Win $h '04-compared.png'
+                          $all=Names $h
+                          foreach ($name in @('ProbeColumns','ProbeIndexes','ProbeProcedure','SourceOnlyObject','TargetOnlyObject')) {
+                              Note ("Expected changed object $name visible: " + [bool]($all | Where-Object {$_ -like "*$name*"} | Select-Object -First 1))
+                          }
+                      }
+                  }
+                  $before=@([W]::ForPid([uint32]$proc.Id))
+                  Action $h 'SaveScript'
+                  $save=Wait-Popup $proc $before '(?i)save'
+                  if ($save -eq [IntPtr]::Zero) { throw 'Save dialog not detected' }
+                  $file=Join-Path $PWD "$out/saved-script.sql"
+                  [System.Windows.Forms.SendKeys]::SendWait($file)
+                  [System.Windows.Forms.SendKeys]::SendWait('{ENTER}')
+                  Start-Sleep -Seconds 2
+                  if (-not (Test-Path -LiteralPath $file)) { throw 'Save script did not write a file' }
+                  $text=Get-Content -LiteralPath $file -Raw
+                  Note ('Opened saved script: ' + (Get-Item $file).Length + ' bytes, sha256 ' + (Get-FileHash $file).Hash)
+                  foreach ($name in @('ProbeColumns','ProbeIndexes','ProbeProcedure','SourceOnlyObject','TargetOnlyObject')) { Note ("Saved script mentions $name`: " + ($text -match $name)) }
+                  $before=@([W]::ForPid([uint32]$proc.Id))
+                  Action $h 'RunOnTarget'
+                  $confirm=Wait-Popup $proc $before '(?i)Apply to target|Run on target'
+                  if ($confirm -eq [IntPtr]::Zero) { throw 'Apply confirmation not detected' }
+                  $confirmNames=@(Names $confirm) -join ' | '
+                  Shot-Win $confirm '05-apply-confirmation.png'
+                  if ($confirmNames -notmatch '\bRig3314Scratch\b' -or $confirmNames -match '(?i)CityLand|Rig3314Peer|Rig3314Source') { throw 'Unsafe or unverifiable apply destination: not confirmed as scratch alone' }
+                  Note ('Confirmed disposable destination: ' + $confirmNames)
+                  Action $confirm 'ApplyScript'
+                  $until=(Get-Date).AddSeconds(20); $hits=0; $misses=0; $applied=@()
+                  do {
+                      if (Pump $h) { $hits++; $applied=@(Names $h | Where-Object { $_ -match '(?i)applied|rolled back|failed|complete' }); if ($applied -match 'applied|rolled back|failed') { break } }
+                      else { $misses++ }
+                      Start-Sleep -Milliseconds 450
+                  } while ((Get-Date) -lt $until)
+                  Note ("Apply window message probes: $hits answered, $misses missed; status: $applied")
+                  Shot-Win $h '06-after-apply.png'
+              } finally {
+                  foreach ($d in @($SourceDb,$PeerDb,$ScratchDb)) { Note "SQL facts after app operations, $d"; foreach ($f in (Facts $d)) { Note $f } }
+              }
+          }
+          Settings $ScratchDb
+          
+          function Open-TestWindow([System.Diagnostics.Process]$proc) {
+              $until=(Get-Date).AddSeconds(35)
+              do {
+                  foreach ($h in [W]::ForPid([uint32]$proc.Id)) { if (Find-Id $h 'Compare') { return $h } }
+                  Start-Sleep -Milliseconds 300
+              } while ((Get-Date) -lt $until -and -not $proc.HasExited)
+              throw 'Test window did not open'
+          }
+          function Bad-Case([string]$case,[string]$Address=$Server,[bool]$BadLogin=$false,[string]$Target=$PeerDb) {
+              Settings $Target $Address $BadLogin
+              $proc=Start-Process $exe -PassThru
+              try {
+                  $h=Open-TestWindow $proc
+                  $before=@([W]::ForPid([uint32]$proc.Id))
+                  $seenBusy=$false; $injected=$false; $answer=0; $miss=0; $state=@(); $outcome='not confirmed'; $message=''
+                  $sw=[Diagnostics.Stopwatch]::StartNew()
+                  Action $h 'Compare'
+                  do {
+                      if ($proc.HasExited) { $outcome='process exited'; break }
+                      if (Pump $h) { $answer++ } else { $miss++; Start-Sleep -Milliseconds 100; continue }
+                      $compareButton=Find-Id $h 'Compare'
+                      $state=@(Names $h)
+                      if ($compareButton -and -not $compareButton.Current.IsEnabled) { $seenBusy=$true }
+                      if (-not $injected -and $case -in @('connection-drop','alter-mid-run') -and $seenBusy) {
+                          $pidNumber=[int]$proc.Id
+                          # Verify this exact client PID has an active request against a disposable DB before injecting.
+                          $sessions=@(Sql master "SELECT r.session_id FROM sys.dm_exec_requests r JOIN sys.dm_exec_sessions s ON s.session_id=r.session_id WHERE s.host_process_id=$pidNumber AND s.is_user_process=1 AND DB_NAME(r.database_id) IN ('Rig3314Source','Rig3314Peer');")
+                          if ($sessions.Count -ge 1 -and $sessions[0] -match '^\d+$') {
+                              $sid=[int]$sessions[0]
+                              if ($case -eq 'connection-drop') {
+                                  Sql master "IF EXISTS (SELECT 1 FROM sys.dm_exec_requests r JOIN sys.dm_exec_sessions s ON s.session_id=r.session_id WHERE r.session_id=$sid AND s.host_process_id=$pidNumber AND DB_NAME(r.database_id) IN ('Rig3314Source','Rig3314Peer')) BEGIN KILL $sid; SELECT 'killed'; END;" | ForEach-Object { if ($_ -eq 'killed') { $script:dropWasConfirmed=$true } }
+                                  $injected=[bool]$script:dropWasConfirmed
+                              } else {
+                                  $mark=@(Sql $PeerDb "SET LOCK_TIMEOUT 2000; IF EXISTS (SELECT 1 FROM sys.dm_exec_requests r JOIN sys.dm_exec_sessions s ON s.session_id=r.session_id WHERE r.session_id=$sid AND s.host_process_id=$pidNumber AND DB_NAME(r.database_id) IN ('Rig3314Source','Rig3314Peer')) BEGIN ALTER TABLE dbo.ProbeColumns ADD ConcurrentProbe int NULL; SELECT 'altered'; END;")
+                                  $injected=($mark -contains 'altered')
+                              }
+                          }
+                      }
+                      foreach ($x in [W]::ForPid([uint32]$proc.Id)) {
+                          if ($x -notin $before) { $state+=Names $x }
+                      }
+                      $message=($state | Where-Object { $_ -match '(?i)compare failed|login failed|logon failed|cannot connect|server was not found|network-related|could not open|transport-level|connection.*(closed|failed|error)|\btimeout\b' } | Select-Object -Unique) -join ' | '
+                      if ($message) { $outcome='error reported'; break }
+                      if ($compareButton -and $compareButton.Current.IsEnabled -and ($state -match '^Compared ')) { $outcome='compare completed'; break }
+                      Start-Sleep -Milliseconds 100
+                  } while ($sw.Elapsed.TotalSeconds -lt 65)
+                  Shot-Win $h ("fault-" + $case + '.png')
+                  $after=Find-Id $h 'Compare'
+                  Note ("Fault $case`: $outcome; busy observed=$seenBusy; injection confirmed=$injected; message probes $answer answered/$miss missed; Compare enabled after=$([bool]($after -and $after.Current.IsEnabled)); $message")
+                  if ($case -eq 'wrong-sql-credentials') { Note 'SQL authentication uses a nonexistent dummy login on the test instance. This is not proof of a bad password against a known valid SQL login.' }
+                  if ($case -eq 'alter-mid-run') { Note ('Concurrent column after run: ' + (Sql $PeerDb "SELECT ISNULL(COL_LENGTH('dbo.ProbeColumns','ConcurrentProbe'),0);")) }
+              } catch { Note ("Fault $case did not finish: " + $_.Exception.Message) }
+              finally { if (-not $proc.HasExited) { Stop-Process -Id $proc.Id -Force -ErrorAction SilentlyContinue } }
+          }
+          function Fault-Matrix {
+              Bad-Case 'unreachable' '127.0.0.1,1'
+              Bad-Case 'wrong-sql-credentials' $Server $true
+              $script:dropWasConfirmed=$false
+              Bad-Case 'connection-drop'
+              Bad-Case 'alter-mid-run'
+          }
+          $exe = Join-Path $PWD 'app/IcsCompare.exe'
+          $p = Start-Process $exe -PassThru
+          try {
+              $main = [IntPtr]::Zero
+              $source = $null
+              $dl = (Get-Date).AddSeconds(40)
+              do {
+                  foreach ($h in @([W]::ForPid([uint32]$p.Id))) {
+                      if ([W]::Title($h) -notmatch 'ICS COMPARE') { continue }
+                      $source = Find-Id $h 'SourcePill'
+                      if ($source) { $main = $h; break }
+                  }
+                  if (-not $source) { Start-Sleep -Milliseconds 500 }
+              } while (-not $source -and (Get-Date) -lt $dl -and -not $p.HasExited)
+              if (-not $source) { throw 'No stable main-window handle with a source pill' }
+              Start-Sleep -Seconds 2
+              Shot-Win $main '01-native.png'
+              Note ('FileVersion: ' + (Get-Item $exe).VersionInfo.FileVersion)
+              Note ('Window title: ' + [W]::Title($main))
+              $root = [System.Windows.Automation.AutomationElement]::FromHandle($main)
+              $names = @($root.FindAll([System.Windows.Automation.TreeScope]::Descendants, [System.Windows.Automation.Condition]::TrueCondition) | ForEach-Object { try { $_.Current.Name } catch {} })
+              $v = @($names | Where-Object { $_ -match 'ICS COMPARE\s+3\.3\.14(?![0-9])' })
+              $e = @($names | Where-Object { $_ -match '(?i)exception|unhandled|NullReference|stack trace' })
+              Note ('Window version text: ' + ($v -join ' | '))
+              Note ('Exception-text matches: ' + $e.Count)
+              if (-not $v.Count -or $e.Count) { throw 'Window acceptance check did not pass' }
+              Capture-Sizes $main
+              $script:lines | Set-Content (Join-Path $out "launch-early.txt") -Encoding UTF8
+              git config user.email actions@github.com
+              git config user.name ui-matrix
+              git add -f $out
+              git commit -m "evidence: early 3.3.14 launch photos [skip ci]"
+              if ($LASTEXITCODE -eq 0) { git push origin HEAD:ci/windows-ui-smoke }
+              try { Run-Matrix $main $p } catch { Note ("Matrix stopped: " + $_.Exception.Message) }
+              if (-not $p.HasExited) { Stop-Process -Id $p.Id -Force }; $p.WaitForExit(5000) | Out-Null
+              Fault-Matrix
+
+          } finally {
+              $script:lines | Set-Content (Join-Path $out 'launch.txt') -Encoding UTF8
+              if (-not $p.HasExited) { Stop-Process -Id $p.Id -Force }
+          }
+      - name: Save the launch evidence to the branch
+        if: always()
+        shell: powershell
+        run: |
+          git config user.email 'actions@github.com'
+          git config user.name 'ui-matrix'
+          git add -f ci/evidence3314v2
+          git commit -m 'evidence: the launch of the build under test [skip ci]'
+          if ($LASTEXITCODE -ne 0) { Write-Host 'nothing new to commit' }
+          git pull --rebase origin ci/windows-ui-smoke
+          git push origin HEAD:ci/windows-ui-smoke
+
+      - name: Upload the launch evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: launch-evidence
+          path: ci/evidence3314v2
+          if-no-files-found: warn
+
+
+  a2:
+    if: ${{ github.event_name == 'push' && contains(github.event.head_commit.message, 'rig-corrected-3314') }}
+    runs-on: windows-latest
+    timeout-minutes: 45
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Unpack the build under test
+        shell: powershell
+        run: |
+          Add-Type -AssemblyName System.IO.Compression | Out-Null
+          New-Item -ItemType Directory -Force -Path app | Out-Null
+          $expected = '901EDA6571547D957D5DF5CBC6D0CCF833A8BD3A8458AC1F0CCD1434F7417B11'
+          $exePath = 'app/IcsCompare.exe'
+          $chunks = @(Get-ChildItem -Path . -Filter 'chunk-*.b64' -File | Sort-Object Name)
+          if ($chunks.Count -eq 0) { throw 'no build chunks on the branch, so there is nothing to launch' }
+          Write-Host ('assembling the build from ' + $chunks.Count + ' base64 chunks')
+          $b64 = (($chunks | ForEach-Object { (Get-Content -LiteralPath $_.FullName -Raw) }) -join '') -replace '\s', ''
+          $gz = [Convert]::FromBase64String($b64)
+          $ms = New-Object System.IO.MemoryStream(,$gz)
+          $gzs = New-Object System.IO.Compression.GZipStream($ms, [System.IO.Compression.CompressionMode]::Decompress)
+          $fs = [System.IO.File]::Create((Join-Path $PWD $exePath))
+          $gzs.CopyTo($fs); $fs.Close(); $gzs.Close()
+          $hash = (Get-FileHash -LiteralPath $exePath -Algorithm SHA256).Hash
+          Write-Host ('sha256: ' + $hash + ' expected: ' + $expected)
+          if ($hash -ne $expected) { throw 'sha256 does not match the expected build' }
+          (Get-Item $exePath).VersionInfo | Format-List FileVersion, ProductVersion
+          $desktop8 = @(dotnet --list-runtimes | Where-Object { $_ -match 'Microsoft\.WindowsDesktop\.App 8\.' })
+          if ($desktop8.Count -eq 0) {
+            Write-Host 'Microsoft.WindowsDesktop.App 8.x is missing, installing the .NET Desktop Runtime 8 x64'
+            Invoke-WebRequest -Uri 'https://aka.ms/dotnet/8.0/windowsdesktop-runtime-win-x64.exe' -OutFile (Join-Path $env:TEMP 'dotnet-desktop-8.exe')
+            Start-Process -FilePath (Join-Path $env:TEMP 'dotnet-desktop-8.exe') -ArgumentList '/install','/quiet','/norestart' -Wait
+          }
+          Write-Host 'the build is unpacked'
+
+      - name: Run the synthetic comparison matrix
+        shell: powershell
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $out = 'ci/evidence3314a2v2'
           New-Item -ItemType Directory -Force -Path $out | Out-Null
           $script:lines = @()
           @'
@@ -246,7 +676,7 @@ jobs:
               $r=[IntPtr]::Zero
               [W]::SendMessageTimeout($h,0,[IntPtr]::Zero,[IntPtr]::Zero,2,350,[ref]$r) -ne [IntPtr]::Zero
           }
-          function Compare([IntPtr]$h,[System.Diagnostics.Process]$proc,[int]$Round) {
+          function Invoke-RigCompare([IntPtr]$h,[System.Diagnostics.Process]$proc,[int]$Round) {
               $baseline=(Names $h | Where-Object { $_ -match '^Compared ' } | Select-Object -First 1)
               $proc.Refresh()
               $sw=[Diagnostics.Stopwatch]::StartNew()
@@ -286,7 +716,7 @@ jobs:
               if ($start -notmatch 'Rig3314Source' -or $start -notmatch 'Rig3314Scratch') { throw 'Disposable pair not visible in the app. No compare or Apply.' }
               try {
                   for ($i=1;$i -le 10;$i++) {
-                      $status=Compare $h $proc $i
+                      $status=Invoke-RigCompare $h $proc $i
                       if (-not $status) { Shot-Win $h 'compare-incomplete.png'; throw "Compare $i could not be confirmed as a fresh completed run" }
                       if ($i -eq 1) {
                           Shot-Win $h '04-compared.png'
@@ -444,7 +874,7 @@ jobs:
               Shot-Win $h ("splitter-$tag.png")
           }
           function A2-Matrix([IntPtr]$h,[System.Diagnostics.Process]$proc) {
-              $status=Compare $h $proc 1
+              $status=Invoke-RigCompare $h $proc 1
               if (-not $status) { Shot-Win $h 'compare-incomplete.png'; throw 'Cannot confirm a completed comparison for A2 interactions' }
               Shot-Win $h 'A2-compared.png'; Dump-UI $h 'initial comparison'
               Drag-Extreme $h $true; Drag-Extreme $h $false
@@ -506,7 +936,7 @@ jobs:
         run: |
           git config user.email 'actions@github.com'
           git config user.name 'ui-matrix'
-          git add -f ci/evidence3314a2
+          git add -f ci/evidence3314a2v2
           git commit -m 'evidence: the launch of the build under test [skip ci]'
           if ($LASTEXITCODE -ne 0) { Write-Host 'nothing new to commit' }
           git pull --rebase origin ci/windows-ui-smoke
@@ -516,6 +946,6 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: launch-evidence
-          path: ci/evidence3314a2
+          name: a2-evidence
+          path: ci/evidence3314a2v2
           if-no-files-found: warn
