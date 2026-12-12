@@ -15,7 +15,7 @@ permissions:
 
 jobs:
   launch:
-    if: ${{ github.event_name == 'push' && contains(github.event.head_commit.message, 'rig-visual-recut') }}
+    if: ${{ github.event_name == 'push' && contains(github.event.head_commit.message, 'rig-splitter-3314') }}
     runs-on: windows-latest
     timeout-minutes: 45
     steps:
@@ -27,7 +27,7 @@ jobs:
         run: |
           Add-Type -AssemblyName System.IO.Compression | Out-Null
           New-Item -ItemType Directory -Force -Path app | Out-Null
-          $expected = 'E28CD7963F9F084766A54EC41DE43896A7C33704F798F3C0BD03C96E985F5AE6'
+          $expected = 'F16F88038AD16C87EAC1ED08DB573120B87576F35B5647A94F261156497E4798'
           $exePath = 'app/IcsCompare.exe'
           $chunks = @(Get-ChildItem -Path . -Filter 'chunk-*.b64' -File | Sort-Object Name)
           if ($chunks.Count -eq 0) { throw 'no build chunks on the branch, so there is nothing to launch' }
@@ -54,7 +54,7 @@ jobs:
         shell: powershell
         run: |
           $ErrorActionPreference = 'Stop'
-          $out = 'ci/evidence3314recut'
+          $out = 'ci/evidence3314split'
           New-Item -ItemType Directory -Force -Path $out | Out-Null
           $script:lines = @()
           @'
@@ -90,6 +90,7 @@ jobs:
           '  [StructLayout(LayoutKind.Sequential)] public struct RECT { public int Left; public int Top; public int Right; public int Bottom; }'
           '  public static List<IntPtr> ForPid(uint pid) { var list = new List<IntPtr>(); EnumWindows(delegate(IntPtr h, IntPtr l) { uint p; GetWindowThreadProcessId(h, out p); if (p == pid && IsWindowVisible(h)) list.Add(h); return true; }, IntPtr.Zero); return list; }'
           '  public static string Title(IntPtr h) { var sb = new StringBuilder(512); GetWindowText(h, sb, 512); return sb.ToString(); }'
+          '  public static void DragTo(int x, int y, int dest) { SetCursorPos(x,y); System.Threading.Thread.Sleep(100); mouse_event(2,0,0,0,IntPtr.Zero); for (int i=1;i<=15;i++) { SetCursorPos(x+(dest-x)*i/15,y); System.Threading.Thread.Sleep(30); } mouse_event(4,0,0,0,IntPtr.Zero); }'
           '  public static void Click(int x, int y) { SetCursorPos(x, y); System.Threading.Thread.Sleep(150); mouse_event(0x0002, 0, 0, 0, IntPtr.Zero); System.Threading.Thread.Sleep(60); mouse_event(0x0004, 0, 0, 0, IntPtr.Zero); }'
           '}'
           ) -join "`n"
@@ -236,6 +237,34 @@ jobs:
               $r=[IntPtr]::Zero
               [W]::SendMessageTimeout($h,0,[IntPtr]::Zero,[IntPtr]::Zero,2,350,[ref]$r) -ne [IntPtr]::Zero
           }
+          function Split-Handle([IntPtr]$h) {
+              $el=Find-Id $h 'PaneSplitter'
+              if ($el) {return $el}
+              $root=[System.Windows.Automation.AutomationElement]::FromHandle($h)
+              foreach ($opt in $root.FindAll([System.Windows.Automation.TreeScope]::Descendants,[System.Windows.Automation.Condition]::TrueCondition)) {
+                  try { $c=$opt.Current; $r=$c.BoundingRectangle; if ($c.ControlType.ProgrammaticName -eq 'ControlType.Thumb' -and $r.Width -le 28 -and $r.Height -ge 100) { return $opt } } catch {}
+              }
+          }
+          function Measure-Split([IntPtr]$h,[string]$tag) {
+              $win=New-Object 'W+RECT'; [void][W]::GetWindowRect($h,[ref]$win)
+              $split=Split-Handle $h
+              if (-not $split) { Note "$tag`: splitter not located"; return }
+              $r=$split.Current.BoundingRectangle
+              Note ("$tag`: window $(Bounds $h); splitter x=$($r.Left), w=$($r.Width), h=$($r.Height); pixels left/right=$([int]($r.Left-$win.Left))/$([int]($win.Right-$r.Right))")
+          }
+          function Drag-Split([IntPtr]$h,[string]$side) {
+              $el=Split-Handle $h
+              if (-not $el) { Note 'Splitter has no verified automation element'; return }
+              $r=$el.Current.BoundingRectangle
+              if ($r.IsEmpty -or $r.Width -gt 28 -or $r.Height -lt 90) { Note ('Not dragging a non-vertical splitter: ' + $r); return }
+              $win=New-Object 'W+RECT'; [void][W]::GetWindowRect($h,[ref]$win)
+              $desk=[Windows.Forms.Screen]::PrimaryScreen.Bounds
+              $dest=switch ($side) { 'right' {[Math]::Min($win.Right-4,$desk.Right-4)} 'left' {[Math]::Max($win.Left+4,$desk.Left+4)} default {[int](($win.Left+$win.Right)/2)} }
+              [W]::DragTo([int]($r.Left+$r.Width/2),[int]($r.Top+$r.Height/2),$dest)
+              Start-Sleep -Milliseconds 600
+              Measure-Split $h "Drag $side"
+              Shot-Win $h "splitter-$side.png"
+          }
           Settings $ScratchDb
           $exe = Join-Path $PWD 'app/IcsCompare.exe'
           $p = Start-Process $exe -PassThru
@@ -264,6 +293,17 @@ jobs:
               Note ('Exception-text matches: ' + $e.Count)
               if (-not $v.Count -or $e.Count) { throw 'Window acceptance check did not pass' }
               $script:lines | Set-Content (Join-Path $out "launch-early.txt") -Encoding UTF8
+              [void][W]::ShowWindow($main,9)
+              [void][W]::MoveWindow($main,0,0,1024,700,$true)
+              Start-Sleep -Milliseconds 500
+              Measure-Split $main 'Before drag'
+              foreach ($side in @('right','left','middle')) { Drag-Split $main $side }
+              foreach ($width in @(760,560)) {
+                  [void][W]::MoveWindow($main,0,0,$width,650,$true); Start-Sleep -Milliseconds 650
+                  Measure-Split $main "Requested narrow $width"
+                  Shot-Win $main "narrow-$width.png"
+              }
+              [void][W]::MoveWindow($main,0,0,1024,700,$true); Start-Sleep -Milliseconds 550
               $sw=[Diagnostics.Stopwatch]::StartNew()
               Action $main 'Compare'
               $row=$null
@@ -282,16 +322,24 @@ jobs:
                   if (-not $row) { Start-Sleep -Milliseconds 250 }
               } while (-not $row -and $sw.Elapsed.TotalSeconds -lt 65)
               if (-not $row) { throw 'Procedure row did not become visible' }
-              Capture-Sizes $main
-              Shot-Win $main '04-populated.png'
-              Note ('Populated header/accessibility text: ' + ((Names $main | Where-Object {$_ -match 'Changed objects|Different|Only in (source|target)|selected|[0-9]+ of [0-9]+|Rename|ProbeProcedure'}) -join ' | '))
-              Note ('Procedure became visible at ' + [Math]::Round($sw.Elapsed.TotalSeconds,2) + ' s')
-              $row=$null
-              foreach ($e2 in $root.FindAll([System.Windows.Automation.TreeScope]::Descendants,[System.Windows.Automation.Condition]::TrueCondition)) { try { if (-not $e2.Current.IsOffscreen -and $e2.Current.Name -match 'ProbeProcedure' -and $e2.Current.ControlType.ProgrammaticName -match 'Text|ListItem|DataItem|TreeItem') { $row=$e2; break } } catch {} }
-              if (-not $row) { throw 'Procedure not visible after resize' }; Click-El $row
-              Start-Sleep -Milliseconds 600
-              Shot-Win $main '05-procedure-code.png'
-              Note ('Selected names: ' + ((Names $main | Where-Object {$_ -match 'ProbeProcedure|CREATE PROCEDURE|SELECT 11|SELECT 22'}) -join ' | '))
+              Shot-Win $main 'compared-1024x700.png'
+              Note ('Footer read text: ' + ((Names $main | Where-Object {$_ -match '(?i)read at|objects selected|identical objects'}) -join ' | '))
+              [void][W]::ShowWindow($main,3); Start-Sleep -Milliseconds 600
+              Shot-Win $main 'compared-maximized.png'; Note ('Maximized bounds: ' + (Bounds $main))
+              $before=@([W]::ForPid([uint32]$p.Id))
+              Action $main 'RunOnTarget'
+              $dlg=[IntPtr]::Zero; $until=(Get-Date).AddSeconds(8)
+              do {
+                  foreach ($item in [W]::ForPid([uint32]$p.Id)) {
+                      if ($item -notin $before -and (([W]::Title($item) -match 'Apply to target|Run on target') -or (Find-Id $item 'CancelApply'))) { $dlg=$item; break }
+                  }
+                  if ($dlg -eq [IntPtr]::Zero) { Start-Sleep -Milliseconds 260 }
+              } while ($dlg -eq [IntPtr]::Zero -and (Get-Date) -lt $until)
+              if ($dlg -ne [IntPtr]::Zero) {
+                  Shot-Win $dlg 'apply-confirmation.png'
+                  Note ('Confirmation header (no Apply): ' + ((Names $dlg | Where-Object {$_ -match 'statement\(s\) on|Rig3314Scratch'}) -join ' | '))
+                  $cancel=Find-Id $dlg 'CancelApply'; if ($cancel) { Click-El $cancel }
+              } else { Note 'Confirmation was not detected; no Apply performed' }
           } finally {
               $script:lines | Set-Content (Join-Path $out 'launch.txt') -Encoding UTF8
               if (-not $p.HasExited) { Stop-Process -Id $p.Id -Force }
@@ -302,7 +350,7 @@ jobs:
         run: |
           git config user.email 'actions@github.com'
           git config user.name 'ui-matrix'
-          git add -f ci/evidence3314recut
+          git add -f ci/evidence3314split
           git commit -m 'evidence: the launch of the build under test [skip ci]'
           if ($LASTEXITCODE -ne 0) { Write-Host 'nothing new to commit' }
           git pull --rebase origin ci/windows-ui-smoke
@@ -313,5 +361,5 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: launch-evidence
-          path: ci/evidence3314recut
+          path: ci/evidence3314split
           if-no-files-found: warn
