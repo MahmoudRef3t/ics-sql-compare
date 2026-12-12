@@ -1,0 +1,83 @@
+﻿  Determining projects to restore...
+  Restored D:\a\ics-sql-compare\ics-sql-compare\rig\tree\schema-compare\src\SchemaCompare.Desktop.Core\SchemaCompare.Desktop.Core.csproj (in 12.43 sec).
+  Restored D:\a\ics-sql-compare\ics-sql-compare\rig\tree\schema-compare\src\SchemaCompare.Core\SchemaCompare.Core.csproj (in 12.43 sec).
+  Restored D:\a\ics-sql-compare\ics-sql-compare\rig\tree\schema-compare\src\SchemaCompare.Data.SqlServer\SchemaCompare.Data.SqlServer.csproj (in 24.95 sec).
+  Restored D:\a\ics-sql-compare\ics-sql-compare\rig\tree\schema-compare\src\SchemaCompare.Database.Core\SchemaCompare.Database.Core.csproj (in 11.64 sec).
+  Restored D:\a\ics-sql-compare\ics-sql-compare\rig\tree\schema-compare\tests\SchemaCompare.WindowTests\SchemaCompare.WindowTests.csproj (in 13.38 sec).
+  Restored D:\a\ics-sql-compare\ics-sql-compare\rig\tree\schema-compare\src\SchemaCompare.App\SchemaCompare.App.csproj (in 28.13 sec).
+  SchemaCompare.Core -> D:\a\ics-sql-compare\ics-sql-compare\rig\tree\schema-compare\src\SchemaCompare.Core\bin\Release\netstandard2.0\SchemaCompare.Core.dll
+  SchemaCompare.Desktop.Core -> D:\a\ics-sql-compare\ics-sql-compare\rig\tree\schema-compare\src\SchemaCompare.Desktop.Core\bin\Release\netstandard2.0\SchemaCompare.Desktop.Core.dll
+  SchemaCompare.Data.SqlServer -> D:\a\ics-sql-compare\ics-sql-compare\rig\tree\schema-compare\src\SchemaCompare.Data.SqlServer\bin\Release\netstandard2.0\SchemaCompare.Data.SqlServer.dll
+  SchemaCompare.Database.Core -> D:\a\ics-sql-compare\ics-sql-compare\rig\tree\schema-compare\src\SchemaCompare.Database.Core\bin\Release\netstandard2.0\SchemaCompare.Database.Core.dll
+  SchemaCompare.App -> D:\a\ics-sql-compare\ics-sql-compare\rig\tree\schema-compare\src\SchemaCompare.App\bin\Release\net8.0-windows\IcsCompare.Databases.dll
+  SchemaCompare.WindowTests -> D:\a\ics-sql-compare\ics-sql-compare\rig\tree\schema-compare\tests\SchemaCompare.WindowTests\bin\Release\net8.0-windows\SchemaCompare.WindowTests.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:43.34
+Test run for D:\a\ics-sql-compare\ics-sql-compare\rig\tree\schema-compare\tests\SchemaCompare.WindowTests\bin\Release\net8.0-windows\SchemaCompare.WindowTests.dll (.NETCoreApp,Version=v8.0)
+A total of 1 test files matched the specified pattern.
+Data collector 'Blame' message: All tests finished running, Sequence file will not be generated.
+
+Passed!  - Failed:     0, Passed:     1, Skipped:     0, Total:     1, Duration: 1 s - SchemaCompare.WindowTests.dll (net8.0)
+Test run for D:\a\ics-sql-compare\ics-sql-compare\rig\tree\schema-compare\tests\SchemaCompare.WindowTests\bin\Release\net8.0-windows\SchemaCompare.WindowTests.dll (.NETCoreApp,Version=v8.0)
+A total of 1 test files matched the specified pattern.
+dotnet.exe : The active test run was aborted. Reason: Test host process crashed : Process path: D:\a\ics-sql-compare\ic
+s-sql-compare\rig\tree\schema-compare\tests\SchemaCompare.WindowTests\bin\Release\net8.0-windows\testhost.exe
+At D:\a\_temp\1307570c-402a-4d52-a6a9-edebb022257a.ps1:17 char:5
++     & dotnet test tests/SchemaCompare.WindowTests -c Release --no-bui ...
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (The active test...ws\testhost.exe:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+Data collector 'Blame' message: The specified inactivity time of 90 seconds has elapsed. Collecting hang dumps from testhost and its child processes.
+
+Test Run Aborted.
+
+The active Test Run was aborted because the host process exited unexpectedly. Please inspect the call stack above, if 
+available, to get more information about where the exception originated from.
+The test running when the crash occurred: 
+SchemaCompare.WindowTests.PasswordBoxCarriesTheSavedPasswordTests.TheSavedPasswordIsInTheFieldBeforeAnyClickAndSurvives
+TheModes
+
+This test may, or may not be the source of the crash.
+
+Attachments:
+  D:\a\ics-sql-compare\ics-sql-compare\rig\tree\schema-compare\tests\SchemaCompare.WindowTests\TestResults\30b02872-13f8-435f-822c-9be48a112ac7\Sequence_eaa809809d5647879c382a44ab893560.xml
+  D:\a\ics-sql-compare\ics-sql-compare\rig\tree\schema-compare\tests\SchemaCompare.WindowTests\TestResults\30b02872-13f8-435f-822c-9be48a112ac7\testhost_6776_20261212T175224_hangdump.dmp
+Test run for D:\a\ics-sql-compare\ics-sql-compare\rig\tree\schema-compare\tests\SchemaCompare.WindowTests\bin\Release\net8.0-windows\SchemaCompare.WindowTests.dll (.NETCoreApp,Version=v8.0)
+A total of 1 test files matched the specified pattern.
+Data collector 'Blame' message: All tests finished running, Sequence file will not be generated.
+
+Passed!  - Failed:     0, Passed:     1, Skipped:     0, Total:     1, Duration: 263 ms - SchemaCompare.WindowTests.dll (net8.0)
+Test run for D:\a\ics-sql-compare\ics-sql-compare\rig\tree\schema-compare\tests\SchemaCompare.WindowTests\bin\Release\net8.0-windows\SchemaCompare.WindowTests.dll (.NETCoreApp,Version=v8.0)
+A total of 1 test files matched the specified pattern.
+dotnet.exe : The active test run was aborted. Reason: Test host process crashed : Process path: D:\a\ics-sql-compare\ic
+s-sql-compare\rig\tree\schema-compare\tests\SchemaCompare.WindowTests\bin\Release\net8.0-windows\testhost.exe
+At D:\a\_temp\1307570c-402a-4d52-a6a9-edebb022257a.ps1:17 char:5
++     & dotnet test tests/SchemaCompare.WindowTests -c Release --no-bui ...
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (The active test...ws\testhost.exe:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+Data collector 'Blame' message: The specified inactivity time of 90 seconds has elapsed. Collecting hang dumps from testhost and its child processes.
+
+Test Run Aborted.
+
+The active Test Run was aborted because the host process exited unexpectedly. Please inspect the call stack above, if 
+available, to get more information about where the exception originated from.
+The test running when the crash occurred: 
+SchemaCompare.WindowTests.WindowOpensTests.TheMainWindowOpensAndItsLoadedHandlersRun
+
+This test may, or may not be the source of the crash.
+
+Attachments:
+  D:\a\ics-sql-compare\ics-sql-compare\rig\tree\schema-compare\tests\SchemaCompare.WindowTests\TestResults\94ebb120-caf8-4438-b4cb-11148687cf0f\Sequence_e61a456d8bd148abbd997c2b7c4cc1a2.xml
+  D:\a\ics-sql-compare\ics-sql-compare\rig\tree\schema-compare\tests\SchemaCompare.WindowTests\TestResults\94ebb120-caf8-4438-b4cb-11148687cf0f\testhost_9428_20261212T175404_hangdump.dmp
+Test run for D:\a\ics-sql-compare\ics-sql-compare\rig\tree\schema-compare\tests\SchemaCompare.WindowTests\bin\Release\net8.0-windows\SchemaCompare.WindowTests.dll (.NETCoreApp,Version=v8.0)
+A total of 1 test files matched the specified pattern.
+Data collector 'Blame' message: All tests finished running, Sequence file will not be generated.
+
+Passed!  - Failed:     0, Passed:     1, Skipped:     0, Total:     1, Duration: 57 ms - SchemaCompare.WindowTests.dll (net8.0)
