@@ -1,11 +1,11 @@
-[09:25:00] ## UI matrix run
-[09:25:00] - build under test: file version 3.1.3.0, product 3.1.3
-[09:25:00] - screen 1024x768, session 2
-[09:25:00] ## The LocalDB instance at the start of the matrix
-[09:25:00] ```
-[09:25:00] MSSQLLocalDB
-[09:25:00] ---
-[09:25:00] Name:               MSSQLLocalDB
+[10:27:13] ## UI matrix run
+[10:27:13] - build under test: file version 3.1.3.0, product 3.1.3
+[10:27:13] - screen 1024x768, session 2
+[10:27:13] ## The LocalDB instance at the start of the matrix
+[10:27:13] ```
+[10:27:13] MSSQLLocalDB
+[10:27:13] ---
+[10:27:13] Name:               MSSQLLocalDB
 
 Version:            17.0.4025.3
 
@@ -17,12 +17,12 @@ Auto-create:        Yes
 
 State:              Stopped
 
-Last start time:    12/12/2026 9:24:51 AM
+Last start time:    12/12/2026 10:27:05 AM
 
 Instance pipe name: 
 
-[09:25:00] ---
-[09:25:00] Name:               MSSQLLocalDB
+[10:27:13] ---
+[10:27:13] Name:               MSSQLLocalDB
 
 Version:            17.0.4025.3
 
@@ -34,83 +34,89 @@ Auto-create:        Yes
 
 State:              Stopped
 
-Last start time:    12/12/2026 9:24:51 AM
+Last start time:    12/12/2026 10:27:05 AM
 
 Instance pipe name: 
 
 
-[09:25:00] ```
-[09:25:00] - the instance is not contacted here on purpose: the first launch of the app has to start it, and a sqlcmd here would start it first
-[09:25:00] - LocalDB state just before the first app launch: Stopped
-[09:25:00] ## Phase X: the cards with a count on each, six object kinds
-[09:25:07] - window appeared: title "ICS COMPARE" 460x190 at 3900ms
-[09:25:08] - shot splash-39.png: 460x190 colors=1 printwindow=True
-[09:25:08] inline image splash-39.png 728 bytes
-[09:25:08] - main window found by fallback: title "ICS COMPARE - Databases" 1040x736 class "HwndWrapper[IcsCompare.Databases;;589e7ea0-75cb-4753-942c-16c22fb3afdb]"
-[09:25:12] - **PASS** X source: pill is present: 
-[09:25:12] - **PASS** X source: popover opens: 
-[09:25:13] - **PASS** X source: popover has a close button: id="CloseSourcePopover" name="Close"
-[09:25:14] - **PASS** X source: database picker is present: 
-[09:25:14] - **PASS** X source: database list opens: 
-[09:25:17] - X source: database list text: ????? ???????? ??? ??????? | LocalDB: start MSSQLLocalDB exit 0, state Running. | CompareA | CompareB | master | model | msdb | tempdb
-[09:25:17] - **PASS** X source: database list shows no exception: exception text: 
-[09:25:17] - shot X source-database-list.png: 280x244 colors=32 printwindow=True
-[09:25:17] inline image X source-database-list.png 5505 bytes
-[09:25:17] - **PASS** X source: database list shows CompareA: names: CompareA, CompareB, master, model, msdb, tempdb
-[09:25:17] - X source: clicked the row "CompareA" at 597,314
-[09:25:17] - **PASS** X source: a database row can be clicked: 
-[09:25:19] - **PASS** X source: the clicked row is selected: selected: CompareA
-[09:25:20] - **PASS** X source: the pill shows the chosen database: window texts: ICS | ICS COMPARE 3.1.3 | CompareA | (localdb)\MSSQLLocalDB · Windows login | ? | ? | (pick a database) | no server yet · Windows login | ? | ?????? ? ??????? | ??????? ? ?????? | ?
-[09:25:20] - **PASS** X target: pill is present: 
-[09:25:20] - **PASS** X target: popover opens: 
-[09:25:21] - **PASS** X target: popover has a close button: id="CloseTargetPopover" name="Close"
-[09:25:22] - **PASS** X target: database picker is present: 
-[09:25:22] - **PASS** X target: database list opens: 
-[09:25:25] - X target: database list text: ????? ???????? ??? ??????? | LocalDB: start MSSQLLocalDB exit 0, state Running. | CompareA | CompareB | master | model | msdb | tempdb
-[09:25:25] - **PASS** X target: database list shows no exception: exception text: 
-[09:25:25] - shot X target-database-list.png: 280x244 colors=30 printwindow=True
-[09:25:25] inline image X target-database-list.png 5273 bytes
-[09:25:25] - **PASS** X target: database list shows CompareB: names: CompareA, CompareB, master, model, msdb, tempdb
-[09:25:26] - X target: clicked the row "CompareB" at 251,344
-[09:25:26] - **PASS** X target: a database row can be clicked: 
-[09:25:27] - **PASS** X target: the clicked row is selected: selected: CompareB
-[09:25:28] - **PASS** X target: the pill shows the chosen database: window texts: ICS | ICS COMPARE 3.1.3 | CompareA | (localdb)\MSSQLLocalDB · Windows login | ? | ? | CompareB | (localdb)\MSSQLLocalDB · Windows login | ? | ?????? ? ??????? | ??????? ? ?????? | ?
-[09:25:30] - compare dialog: seen=True, closed after 2.2 s
-[09:25:33] - X: object rows: 9 -> dbo.Customers, ????? (Table) | dbo.Orders, ????? (Table) | dbo.Wide, ????? (Table) | dbo.CustomerView, ????? (View) | dbo.GetCustomer, ????? (Stored Procedure) | dbo.TotalFor, ????? (Scalar Function) | dbo.trgCustomer, ????? (Trigger) | dbo.OldTable, ????? (Table) | dbo.NewTable, ??? (Table)
-[09:25:33] - shot X-1-cards.png: 1040x736 colors=175 printwindow=True (the window is mirrored, the picture was flipped back)
-[09:25:33] - **PASS** X: tables appear in the object list: rows: dbo.Customers, ????? (Table)
-[09:25:33] - X: tables row "dbo.Customers, ????? (Table)"; numbers inside the card: 
-[09:25:33] - **FAIL** X: the tables card shows a count: row "dbo.Customers, ????? (Table)"; numbers: 
-[09:25:33] - **PASS** X: stored procedures appear in the object list: rows: dbo.GetCustomer, ????? (Stored Procedure)
-[09:25:33] - X: stored procedures row "dbo.GetCustomer, ????? (Stored Procedure)"; numbers inside the card: 
-[09:25:33] - **FAIL** X: the stored procedures card shows a count: row "dbo.GetCustomer, ????? (Stored Procedure)"; numbers: 
-[09:25:33] - **PASS** X: views appear in the object list: rows: dbo.CustomerView, ????? (View)
-[09:25:33] - X: views row "dbo.CustomerView, ????? (View)"; numbers inside the card: 
-[09:25:33] - **FAIL** X: the views card shows a count: row "dbo.CustomerView, ????? (View)"; numbers: 
-[09:25:33] - **FAIL** X: indexes appear in the object list: rows: 
-[09:25:33] - **PASS** X: functions appear in the object list: rows: dbo.TotalFor, ????? (Scalar Function)
-[09:25:33] - X: functions row "dbo.TotalFor, ????? (Scalar Function)"; numbers inside the card: 
-[09:25:33] - **FAIL** X: the functions card shows a count: row "dbo.TotalFor, ????? (Scalar Function)"; numbers: 
-[09:25:33] - **PASS** X: triggers appear in the object list: rows: dbo.trgCustomer, ????? (Trigger)
-[09:25:33] - X: triggers row "dbo.trgCustomer, ????? (Trigger)"; numbers inside the card: 
-[09:25:33] - **FAIL** X: the triggers card shows a count: row "dbo.trgCustomer, ????? (Trigger)"; numbers: 
-[09:25:35] - X: the longest text on the script tab is 61 characters
-[09:25:35] - **FAIL** X: the generated script carries a statement for tables: looked for ALTER TABLE in 61 characters
-[09:25:35] - **FAIL** X: the generated script carries a statement for stored procedures: looked for PROCEDURE in 61 characters
-[09:25:35] - **FAIL** X: the generated script carries a statement for views: looked for VIEW in 61 characters
-[09:25:35] - **FAIL** X: the generated script carries a statement for indexes: looked for INDEX in 61 characters
-[09:25:35] - **FAIL** X: the generated script carries a statement for functions: looked for FUNCTION in 61 characters
-[09:25:35] - **FAIL** X: the generated script carries a statement for triggers: looked for TRIGGER in 61 characters
-[09:25:36] - shot X-2-cards-six-types.png: 1040x736 colors=177 printwindow=True (the window is mirrored, the picture was flipped back)
-[09:25:39] ## The app own logs
-[09:25:39] ### log startup.log (441 bytes)
-[09:25:39] ```
-[09:25:39] splash shown at 1160 ms from process start (4307 ms from the process being created)
-main window shown at 1907 ms from process start (5048 ms from the process being created)
-read databases: source server='(localdb)\MSSQLLocalDB' database='' login='Windows login'
-read databases: source returned 6 name(s)
-read databases: target server='(localdb)\MSSQLLocalDB' database='' login='Windows login'
-read databases: target returned 6 name(s)
-
-[09:25:39] ```
-[09:25:40] RESULT: 37 checks, 12 failed
+[10:27:13] ```
+[10:27:13] - the instance is not contacted here on purpose: the first launch of the app has to start it, and a sqlcmd here would start it first
+[10:27:14] - LocalDB state just before the first app launch: Stopped
+[10:27:14] ## Phase S: two real forms (ST_ISSUE before and after)
+[10:27:14] - **PASS** S: the two form files are on the runner: before=True after=True
+[10:27:19] - main window found by fallback: title "ICS COMPARE - Screens" 1044x760 class "HwndWrapper[IcsCompare.Screens;;dbda68be-2a62-4963-ba9a-c143d8190317]"
+[10:27:22] - S: window title: "ICS COMPARE - Screens"
+[10:27:22] - **PASS** S: the window is the screens app: title: "ICS COMPARE - Screens"
+[10:27:24] - **FAIL** S: the window is in English so the control names are readable: Compare found after the switch: False
+[10:27:25] - shot S-1-launch.png: 1044x760 colors=75 printwindow=True
+[10:27:25] - S: button names after launch: Before: the older screen file | After: the newer screen file | About ICS COMPARE - Screens
+[10:27:25] - S: before pill: "Before: the older screen file" / after pill: "After: the newer screen file"
+[10:27:25] - **FAIL** S: the before file came from the command line: before pill: "Before: the older screen file"
+[10:27:25] - **FAIL** S: the after file came from the command line: after pill: "After: the newer screen file"
+[10:27:25] - shot S-2-picked.png: 1044x760 colors=75 printwindow=True
+[10:27:25] - S: change rows present without pressing Compare: 2
+[10:27:25] - **PASS** S: the command line pair compares on start: rows on start: 2
+[10:27:25] - **FAIL** S: Compare is present: 
+[10:27:25] - S: after Compare the window says: S | ST_ISSUE.frm | Before file | ? | ST_ISSUE.frm | After file | … | ???? | English | 2 ??????? · 1 ????? · 1 ???? | In reading order, top to bottom | ???? ST_ISSUE · 330 ?????? | 1 | btnCTempGrid_Click | ????? ???? btnCTempGrid_Click ????? | 2 | btnCTempGrid | ??? 20 ???? ?? ????? | 1. btnCTempGrid_Click | Details of the selected change | ?????? | btnCTempGrid_Click | ??????? | btnCTempGrid_Click
+[10:27:25] - S: change rows: 2 -> SchemaCompare.Screens.ScreenChangeRow | SchemaCompare.Screens.ScreenChangeRow
+[10:27:25] - **PASS** S: comparing two forms produces change rows: rows: 2 -> SchemaCompare.Screens.ScreenChangeRow | SchemaCompare.Screens.ScreenChangeRow
+[10:27:25] - shot S-3-compared.png: 1044x760 colors=75 printwindow=True
+[10:27:25] - S: image controls on the window: 0; drawing-ish classes: 
+[10:27:25] - **PASS** S: no screen design is drawn: image controls: 0; 
+[10:27:28] - S: clicking the first change added 0 text elements: 
+[10:27:28] - S: the details area holds 0 lines: 
+[10:27:28] - **FAIL** S: clicking a change shows its details underneath: details lines: 0; new text elements: 0 -> 
+[10:27:28] - shot S-4-change-details.png: 1044x760 colors=75 printwindow=True
+[10:27:30] - S: the second change shows: 
+[10:27:30] - **FAIL** S: a second change shows its own details: lines: 0
+[10:27:30] - shot S-5-second-change.png: 1044x760 colors=80 printwindow=True
+[10:27:30] <details><summary>tree: screens window after the compare (43)</summary>
+[10:27:30] ```
+[10:27:30] ControlType.Text | id="" | name="S" | enabled=True | off=False
+[10:27:30] ControlType.Button | id="BeforeScreenFile" | name="Before: the older screen file" | enabled=True | off=False
+[10:27:30] ControlType.Text | id="" | name="ST_ISSUE.frm" | enabled=True | off=False
+[10:27:30] ControlType.Text | id="" | name="Before file" | enabled=True | off=False
+[10:27:30] ControlType.Text | id="ScreenDirection" | name="?" | enabled=True | off=False
+[10:27:30] ControlType.Button | id="AfterScreenFile" | name="After: the newer screen file" | enabled=True | off=False
+[10:27:30] ControlType.Text | id="" | name="ST_ISSUE.frm" | enabled=True | off=False
+[10:27:30] ControlType.Text | id="" | name="After file" | enabled=True | off=False
+[10:27:30] ControlType.Button | id="AboutScreens" | name="About ICS COMPARE - Screens" | enabled=True | off=False
+[10:27:30] ControlType.Text | id="" | name="…" | enabled=True | off=False
+[10:27:30] ControlType.RadioButton | id="LanguageArabic" | name="Arabic" | enabled=True | off=False
+[10:27:30] ControlType.Text | id="" | name="????" | enabled=True | off=False
+[10:27:30] ControlType.RadioButton | id="LanguageEnglish" | name="English" | enabled=True | off=False
+[10:27:30] ControlType.Text | id="" | name="English" | enabled=True | off=False
+[10:27:30] ControlType.Text | id="" | name="2 ??????? · 1 ????? · 1 ????" | enabled=True | off=False
+[10:27:30] ControlType.Text | id="" | name="In reading order, top to bottom" | enabled=True | off=False
+[10:27:30] ControlType.Text | id="" | name="???? ST_ISSUE · 330 ??????" | enabled=True | off=False
+[10:27:30] ControlType.List | id="ScreenChanges" | name="Screen changes" | enabled=True | off=False
+[10:27:30] ControlType.ListItem | id="" | name="SchemaCompare.Screens.ScreenChangeRow" | enabled=True | off=False
+[10:27:30] ControlType.Text | id="" | name="1" | enabled=True | off=False
+[10:27:30] ControlType.Text | id="" | name="btnCTempGrid_Click" | enabled=True | off=False
+[10:27:30] ControlType.Text | id="" | name="????? ???? btnCTempGrid_Click ?????" | enabled=True | off=False
+[10:27:30] ControlType.ListItem | id="" | name="SchemaCompare.Screens.ScreenChangeRow" | enabled=True | off=False
+[10:27:30] ControlType.Text | id="" | name="2" | enabled=True | off=False
+[10:27:30] ControlType.Text | id="" | name="btnCTempGrid" | enabled=True | off=False
+[10:27:30] ControlType.Text | id="" | name="??? 20 ???? ?? ?????" | enabled=True | off=False
+[10:27:30] ControlType.Thumb | id="" | name="" | enabled=True | off=False
+[10:27:30] ControlType.Text | id="" | name="1. btnCTempGrid_Click" | enabled=True | off=False
+[10:27:30] ControlType.Text | id="" | name="Details of the selected change" | enabled=True | off=False
+[10:27:30] ControlType.Pane | id="" | name="" | enabled=True | off=False
+[10:27:30] ControlType.List | id="ScreenDetails" | name="" | enabled=True | off=False
+[10:27:30] ControlType.DataItem | id="" | name="SchemaCompare.Screens.ScreenDetailLine" | enabled=True | off=False
+[10:27:30] ControlType.Text | id="" | name="??????" | enabled=True | off=False
+[10:27:30] ControlType.Text | id="" | name="ST_ISSUE/btnCTempGrid" | enabled=True | off=False
+[10:27:30] ControlType.DataItem | id="" | name="SchemaCompare.Screens.ScreenDetailLine" | enabled=True | off=False
+[10:27:30] ControlType.Text | id="" | name="??? ?????" | enabled=True | off=False
+[10:27:30] ControlType.Text | id="" | name="+20 ????" | enabled=True | off=False
+[10:27:30] ControlType.DataItem | id="" | name="SchemaCompare.Screens.ScreenDetailLine" | enabled=True | off=False
+[10:27:30] ControlType.Text | id="" | name="??? ?????" | enabled=True | off=False
+[10:27:30] ControlType.Text | id="" | name="????" | enabled=True | off=False
+[10:27:30] ControlType.DataItem | id="" | name="SchemaCompare.Screens.ScreenDetailLine" | enabled=True | off=False
+[10:27:30] ControlType.Text | id="" | name="????? ?? ?????" | enabled=True | off=False
+[10:27:30] ControlType.Text | id="" | name="662" | enabled=True | off=False
+[10:27:30] ```
+[10:27:30] </details>
+[10:27:33] ## The app own logs
+[10:27:33] - no logs folder at C:\Users\runneradmin\AppData\Roaming\ICS COMPARE\logs
+[10:27:34] RESULT: 11 checks, 6 failed

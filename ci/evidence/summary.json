@@ -1,187 +1,57 @@
 [
     {
-        "check":  "X source: pill is present",
+        "check":  "S: the two form files are on the runner",
         "result":  "PASS",
+        "detail":  "before=True after=True"
+    },
+    {
+        "check":  "S: the window is the screens app",
+        "result":  "PASS",
+        "detail":  "title: \"ICS COMPARE - Screens\""
+    },
+    {
+        "check":  "S: the window is in English so the control names are readable",
+        "result":  "FAIL",
+        "detail":  "Compare found after the switch: False"
+    },
+    {
+        "check":  "S: the before file came from the command line",
+        "result":  "FAIL",
+        "detail":  "before pill: \"Before: the older screen file\""
+    },
+    {
+        "check":  "S: the after file came from the command line",
+        "result":  "FAIL",
+        "detail":  "after pill: \"After: the newer screen file\""
+    },
+    {
+        "check":  "S: the command line pair compares on start",
+        "result":  "PASS",
+        "detail":  "rows on start: 2"
+    },
+    {
+        "check":  "S: Compare is present",
+        "result":  "FAIL",
         "detail":  ""
     },
     {
-        "check":  "X source: popover opens",
+        "check":  "S: comparing two forms produces change rows",
         "result":  "PASS",
-        "detail":  ""
+        "detail":  "rows: 2 -\u003e SchemaCompare.Screens.ScreenChangeRow | SchemaCompare.Screens.ScreenChangeRow"
     },
     {
-        "check":  "X source: popover has a close button",
+        "check":  "S: no screen design is drawn",
         "result":  "PASS",
-        "detail":  "id=\"CloseSourcePopover\" name=\"Close\""
+        "detail":  "image controls: 0; "
     },
     {
-        "check":  "X source: database picker is present",
-        "result":  "PASS",
-        "detail":  ""
-    },
-    {
-        "check":  "X source: database list opens",
-        "result":  "PASS",
-        "detail":  ""
-    },
-    {
-        "check":  "X source: database list shows no exception",
-        "result":  "PASS",
-        "detail":  "exception text: "
-    },
-    {
-        "check":  "X source: database list shows CompareA",
-        "result":  "PASS",
-        "detail":  "names: CompareA, CompareB, master, model, msdb, tempdb"
-    },
-    {
-        "check":  "X source: a database row can be clicked",
-        "result":  "PASS",
-        "detail":  ""
-    },
-    {
-        "check":  "X source: the clicked row is selected",
-        "result":  "PASS",
-        "detail":  "selected: CompareA"
-    },
-    {
-        "check":  "X source: the pill shows the chosen database",
-        "result":  "PASS",
-        "detail":  "window texts: ICS | ICS COMPARE 3.1.3 | CompareA | (localdb)\\MSSQLLocalDB · Windows login | ? | ? | (pick a database) | no server yet · Windows login | ? | ?????? ? ??????? | ??????? ? ?????? | ?"
-    },
-    {
-        "check":  "X target: pill is present",
-        "result":  "PASS",
-        "detail":  ""
-    },
-    {
-        "check":  "X target: popover opens",
-        "result":  "PASS",
-        "detail":  ""
-    },
-    {
-        "check":  "X target: popover has a close button",
-        "result":  "PASS",
-        "detail":  "id=\"CloseTargetPopover\" name=\"Close\""
-    },
-    {
-        "check":  "X target: database picker is present",
-        "result":  "PASS",
-        "detail":  ""
-    },
-    {
-        "check":  "X target: database list opens",
-        "result":  "PASS",
-        "detail":  ""
-    },
-    {
-        "check":  "X target: database list shows no exception",
-        "result":  "PASS",
-        "detail":  "exception text: "
-    },
-    {
-        "check":  "X target: database list shows CompareB",
-        "result":  "PASS",
-        "detail":  "names: CompareA, CompareB, master, model, msdb, tempdb"
-    },
-    {
-        "check":  "X target: a database row can be clicked",
-        "result":  "PASS",
-        "detail":  ""
-    },
-    {
-        "check":  "X target: the clicked row is selected",
-        "result":  "PASS",
-        "detail":  "selected: CompareB"
-    },
-    {
-        "check":  "X target: the pill shows the chosen database",
-        "result":  "PASS",
-        "detail":  "window texts: ICS | ICS COMPARE 3.1.3 | CompareA | (localdb)\\MSSQLLocalDB · Windows login | ? | ? | CompareB | (localdb)\\MSSQLLocalDB · Windows login | ? | ?????? ? ??????? | ??????? ? ?????? | ?"
-    },
-    {
-        "check":  "X: tables appear in the object list",
-        "result":  "PASS",
-        "detail":  "rows: dbo.Customers, ????? (Table)"
-    },
-    {
-        "check":  "X: the tables card shows a count",
+        "check":  "S: clicking a change shows its details underneath",
         "result":  "FAIL",
-        "detail":  "row \"dbo.Customers, ????? (Table)\"; numbers: "
+        "detail":  "details lines: 0; new text elements: 0 -\u003e "
     },
     {
-        "check":  "X: stored procedures appear in the object list",
-        "result":  "PASS",
-        "detail":  "rows: dbo.GetCustomer, ????? (Stored Procedure)"
-    },
-    {
-        "check":  "X: the stored procedures card shows a count",
+        "check":  "S: a second change shows its own details",
         "result":  "FAIL",
-        "detail":  "row \"dbo.GetCustomer, ????? (Stored Procedure)\"; numbers: "
-    },
-    {
-        "check":  "X: views appear in the object list",
-        "result":  "PASS",
-        "detail":  "rows: dbo.CustomerView, ????? (View)"
-    },
-    {
-        "check":  "X: the views card shows a count",
-        "result":  "FAIL",
-        "detail":  "row \"dbo.CustomerView, ????? (View)\"; numbers: "
-    },
-    {
-        "check":  "X: indexes appear in the object list",
-        "result":  "FAIL",
-        "detail":  "rows: "
-    },
-    {
-        "check":  "X: functions appear in the object list",
-        "result":  "PASS",
-        "detail":  "rows: dbo.TotalFor, ????? (Scalar Function)"
-    },
-    {
-        "check":  "X: the functions card shows a count",
-        "result":  "FAIL",
-        "detail":  "row \"dbo.TotalFor, ????? (Scalar Function)\"; numbers: "
-    },
-    {
-        "check":  "X: triggers appear in the object list",
-        "result":  "PASS",
-        "detail":  "rows: dbo.trgCustomer, ????? (Trigger)"
-    },
-    {
-        "check":  "X: the triggers card shows a count",
-        "result":  "FAIL",
-        "detail":  "row \"dbo.trgCustomer, ????? (Trigger)\"; numbers: "
-    },
-    {
-        "check":  "X: the generated script carries a statement for tables",
-        "result":  "FAIL",
-        "detail":  "looked for ALTER TABLE in 61 characters"
-    },
-    {
-        "check":  "X: the generated script carries a statement for stored procedures",
-        "result":  "FAIL",
-        "detail":  "looked for PROCEDURE in 61 characters"
-    },
-    {
-        "check":  "X: the generated script carries a statement for views",
-        "result":  "FAIL",
-        "detail":  "looked for VIEW in 61 characters"
-    },
-    {
-        "check":  "X: the generated script carries a statement for indexes",
-        "result":  "FAIL",
-        "detail":  "looked for INDEX in 61 characters"
-    },
-    {
-        "check":  "X: the generated script carries a statement for functions",
-        "result":  "FAIL",
-        "detail":  "looked for FUNCTION in 61 characters"
-    },
-    {
-        "check":  "X: the generated script carries a statement for triggers",
-        "result":  "FAIL",
-        "detail":  "looked for TRIGGER in 61 characters"
+        "detail":  "lines: 0"
     }
 ]
