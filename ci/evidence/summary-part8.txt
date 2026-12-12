@@ -4,6 +4,6 @@ PASS | V target: database list shows no exception | exception text:
 PASS | V target: database list shows master | names: CompareA, CompareB, master, model, msdb, tempdb
 PASS | V target: a database row can be clicked | 
 PASS | V target: the clicked row is selected | selected: master
-PASS | V target: the pill shows the chosen database | window texts: ICS | ICS COMPARE 3.0.37 | ?????? ????? ???????? | ?????? ??????? | CompareB | (localdb)MSSQLLocalDB · Windows login | ? | ? | master | (localdb)\MSSQLLocalDB · Windows login | ? | ?????? ? ???????
+PASS | V target: the pill shows the chosen database | window texts: ICS | ICS COMPARE 3.0.38 | ?????? ????? ???????? | ?????? ??????? | CompareB | (localdb)MSSQLLocalDB · Windows login | ? | ? | master | (localdb)\MSSQLLocalDB · Windows login | ? | ?????? ? ???????
 PASS | V: the target picked before the window closed is saved without pressing Compare | saved line: target=Data Source=(localdb)\\MSSQLLocalDB;Initial Catalog=master;Integrated Security=True;Connect Timeout=15;Trust Server Certificate=True;Application Name="ICS COMPARE"
 FAIL | V: the next launch shows the target picked before the close | target pill: Target database

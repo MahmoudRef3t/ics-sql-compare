@@ -1,14 +1,14 @@
-PASS | I: the main window title carries the new name | title: ICS COMPARE 3.0.37
-PASS | K: the app starts for the changes tab | title: ICS COMPARE 3.0.37
+PASS | I: the main window title carries the new name | title: ICS COMPARE 3.0.38
+PASS | K: the app starts for the changes tab | title: ICS COMPARE 3.0.38
 PASS | K: the Arabic changes tab is on the main window | tabs: ????????? / Definitions / Script; التغييرات seen 0 times
 FAIL | K: the changes tab lists grouped changes | rows 0
 FAIL | K: the Customers row is in the list | no list row whose name contains Customers
 FAIL | K: the Wide row with fifty-three changed columns is in the list | no list row whose name contains Wide
-PASS | J: the app starts for the picker check | title: ICS COMPARE 3.0.37
+PASS | J: the app starts for the picker check | title: ICS COMPARE 3.0.38
 FAIL | J: the source picker lists databases on all five attempts | item counts: 0, -2, 0, -2, 0
 FAIL | J: the target picker lists databases on all five attempts | item counts: 0, -2, 0, -2, 0
-PASS | L: the app starts for the startup picker check | main window at 709ms
-PASS | L: the source popover opens while the first read is still running | at 1168ms
+PASS | L: the app starts for the startup picker check | main window at 617ms
+PASS | L: the source popover opens while the first read is still running | at 991ms
 FAIL | L: the picker fills even when it is opened during the first read | items 0
 FAIL | L: the type dropdown is beside the search box | no combo box was found on the main window
 PASS | C source: pill is present | 
@@ -23,9 +23,9 @@ PASS | C target: database picker is present |
 PASS | C target: database list opens | 
 FAIL | C target: the row CompareB can be clicked | 
 PASS | C target: Done is present | 
-PASS | C: the frame burst produced at least 100 frames | frames: 378
+PASS | C: the frame burst produced at least 100 frames | frames: 401
 FAIL | T: the desktop can be forced to 1920x1080 | desktop now 1024x768 after code 0 for 1920x1080 at 64 Hz
-FAIL | U: the first Compare after the instance was stopped connects | 73.6 s; ???????? ????: A network-related or instance-specific error occurred while establishing a connection to SQL Server. The server was not found or was not accessible. Verify that the instance name is correct and that SQL Server is configured to allow remote connections. (provider: Named Pipes Provider, error: 40 - Could not open a connection to SQL Server) | A network-related or instance-specific error occurred while establishing a connection to SQL Server. The server was not found or was not accessible. Verify that the instance name is correct and that SQL Server is configured to allow remote connections. (provider: Named Pipes Provider, error: 40 - Could not open a connection to SQL Server)   (full details: C:\Users\runneradmin\AppData\Roaming\ICS COMPARE\logs\error-20261212-042942.log) | ???????? ????: A network-related or instance-specific error occurred while establishing a connection to SQL Server. The server was not found or was not accessible. Verify that the instance name is correct and that SQL Server is configured to allow remote connections. (provider: Named Pipes Provider, error: 40 - Could not open a connection to SQL Server) ??????? ????? ???.
+FAIL | U: the first Compare after the instance was stopped connects | 77 s; ???????? ????: A network-related or instance-specific error occurred while establishing a connection to SQL Server. The server was not found or was not accessible. Verify that the instance name is correct and that SQL Server is configured to allow remote connections. (provider: Named Pipes Provider, error: 40 - Could not open a connection to SQL Server) | A network-related or instance-specific error occurred while establishing a connection to SQL Server. The server was not found or was not accessible. Verify that the instance name is correct and that SQL Server is configured to allow remote connections. (provider: Named Pipes Provider, error: 40 - Could not open a connection to SQL Server)   (full details: C:\Users\runneradmin\AppData\Roaming\ICS COMPARE\logs\error-20261212-051232.log) | ???????? ????: A network-related or instance-specific error occurred while establishing a connection to SQL Server. The server was not found or was not accessible. Verify that the instance name is correct and that SQL Server is configured to allow remote connections. (provider: Named Pipes Provider, error: 40 - Could not open a connection to SQL Server) ??????? ????? ???.
 PASS | V: there are two copy controls | found 2
 FAIL | V: both copy controls are disabled when the two sides are the same database | enabled states: True, True
 PASS | V: both copy controls are enabled when the two sides differ | enabled states: True, True

@@ -1,23 +1,23 @@
-PASS | B: the script header version matches the build | header says "3.0.37", build is 3.0.37
-PASS | B: the script header does not carry the old product name | header line: -- ICS COMPARE 3.0.37 - sync script
+PASS | B: the script header version matches the build | header says "3.0.38", build is 3.0.38
+PASS | B: the script header does not carry the old product name | header line: -- ICS COMPARE 3.0.38 - sync script
 PASS | B: the statement numbers are contiguous from 1 | header declares 65, numbers found: 1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65
 FAIL | every header control in main window has a label and sits inside the window | ?????? ? ???????/CopySourceToTarget; ??????? ? ??????/CopyTargetToSource; Filter by object type/TypeFilter; ?????????/ChangesTab; Definitions/DefinitionsTab; Script/ScriptTab; Run on target.../RunOnTarget; Save the script to a file/SaveScript
 PASS | every control in main window has an accessible name | 
 PASS | every header control in menu has a label and sits inside the window | 
 PASS | every control in menu has an accessible name | 
 PASS | theme switch is present | 
-PASS | the window answers a UIA call after the hammer | responsive=True in 3ms
+PASS | the window answers a UIA call after the hammer | responsive=True in 4ms
 PASS | no exception text on the window after the hammer | found: 
 PASS | the process is still running | exited=False
 PASS | no new crash in the event log | before 0 after 0
-PASS | D: the app starts for the header pass | title: ICS COMPARE 3.0.37
+PASS | D: the app starts for the header pass | title: ICS COMPARE 3.0.38
 FAIL | D: the pane headers match the pills at launch with the restored pair | source pane says "" for pill "CompareA"; target pane says "" for pill "CompareA"
 FAIL | D: the pane headers match the pills after changing the source through the picker | source pane says "" for pill "CompareA"; target pane says "" for pill "CompareA"
 FAIL | D: the pane headers match the pills after changing the target through the picker | source pane says "" for pill "CompareB"; target pane says "" for pill "CompareA"
 FAIL | D: the pane headers match the pills after Compare | source pane says "" for pill "CompareB"; target pane says "" for pill "CompareA"
-PASS | D: the pane headers match the pills after opening the Definitions tab | source pane says "runnervm97w80\LOCALDB#6AA45C7B / CompareB" for pill "CompareB"; target pane says "runnervm97w80\LOCALDB#6AA45C7B / CompareA" for pill "CompareA"
-PASS | E: the app starts | title: ICS COMPARE 3.0.37
-PASS | E: the launch status line says a previous comparison is shown and nothing was read | status: "Showing the comparison from 04:20. Nothing was read from either database. Press Compare to refresh it."
+PASS | D: the pane headers match the pills after opening the Definitions tab | source pane says "runnervm97w80\LOCALDB#381E1A0C / CompareB" for pill "CompareB"; target pane says "runnervm97w80\LOCALDB#381E1A0C / CompareA" for pill "CompareA"
+PASS | E: the app starts | title: ICS COMPARE 3.0.38
+PASS | E: the launch status line says a previous comparison is shown and nothing was read | status: "Showing the comparison from 05:03. Nothing was read from either database. Press Compare to refresh it."
 PASS | E source: pill is present | 
 PASS | E source: popover opens | 
 PASS | E source: popover has a close button | id="CloseSourcePopover" name="Close"
@@ -27,7 +27,7 @@ PASS | E source: database list shows no exception | exception text:
 PASS | E source: database list shows CompareA | names: CompareA, CompareB, master, model, msdb, tempdb
 PASS | E source: a database row can be clicked | 
 PASS | E source: the clicked row is selected | selected: CompareA
-PASS | E source: the pill shows the chosen database | window texts: ICS | ICS COMPARE 3.0.37 | ?????? ????? ???????? | ?????? ??????? | CompareA | (localdb)\MSSQLLocalDB · Windows login | ? | ? | CompareB | (localdb)\MSSQLLocalDB · Windows login | ? | ?????? ? ???????
+PASS | E source: the pill shows the chosen database | window texts: ICS | ICS COMPARE 3.0.38 | ?????? ????? ???????? | ?????? ??????? | CompareA | (localdb)\MSSQLLocalDB · Windows login | ? | ? | CompareB | (localdb)\MSSQLLocalDB · Windows login | ? | ?????? ? ???????
 PASS | E target: pill is present | 
 PASS | E target: popover opens | 
 PASS | E target: popover has a close button | id="CloseTargetPopover" name="Close"

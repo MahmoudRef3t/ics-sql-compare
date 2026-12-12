@@ -1,7 +1,7 @@
 PASS | A: the list carries the changed table | looking for Customers
 PASS | A: both definition panes have an accessible name and id | id="SourceDefinition" name="Source definition" ; id="TargetDefinition" name="Target definition"
 PASS | A: Definitions shows DDL for the selected object | longest definition text: 266 chars, starts: CREATE TABLE [dbo].[Customers] ( [Id] int NOT NULL, [Name] nvarchar(80) NOT NULL, [City] nvarchar(60) NULL, 
-PASS | A: Script tab produces a script | script text: 7383 chars, starts: -- ============================================================ -- ICS COMPARE 3.0.37 - sync script -- Source : runnervm97w80\LOCALDB#6AA45C7B / CompareA --
+PASS | A: Script tab produces a script | script text: 7383 chars, starts: -- ============================================================ -- ICS COMPARE 3.0.38 - sync script -- Source : runnervm97w80\LOCALDB#381E1A0C / CompareA --
 PASS | A: search box is present | 
 PASS | A: search by name filters the list | rows now: 1 of 5 -> dbo.Customers, ????? (Table)
 PASS | A: a search with no match empties the list | rows: 0
@@ -14,13 +14,13 @@ PASS | A: the splitter can be dragged | top before 415 after 365
 PASS | A: Save script is present | 
 PASS | A: Save script opens a save dialog | dialog: Save sync script
 PASS | A: the script is written to disk | file: D:\a\ics-sql-compare\ics-sql-compare\artifacts\saved-script.sql
-PASS | A: the script header version matches the build | header says "3.0.37", build is 3.0.37
-PASS | A: the script header does not carry the old product name | header line: -- ICS COMPARE 3.0.37 - sync script
+PASS | A: the script header version matches the build | header says "3.0.38", build is 3.0.38
+PASS | A: the script header does not carry the old product name | header line: -- ICS COMPARE 3.0.38 - sync script
 PASS | A: the statement numbers are contiguous from 1 | header declares 65, numbers found: 1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65
 PASS | A: the app closes cleanly with Alt+F4 | exited=True
 PASS | A: the picked source database is saved in the connection string | saved: source=Data Source=(localdb)\\MSSQLLocalDB;Initial Catalog=CompareA;Integrated Security=True;Connect Timeout=15;Trust Server Certificate=True;Application Name="ICS COMPARE"
 PASS | A: the picked target database is saved in the connection string | saved: target=Data Source=(localdb)\\MSSQLLocalDB;Initial Catalog=CompareB;Integrated Security=True;Connect Timeout=15;Trust Server Certificate=True;Application Name="ICS COMPARE"
-PASS | B: main window opens | title: ICS COMPARE 3.0.37
+PASS | B: main window opens | title: ICS COMPARE 3.0.38
 PASS | B source: pill is present | 
 PASS | B source: popover opens | 
 PASS | B source: popover has a close button | id="CloseSourcePopover" name="Close"
@@ -30,6 +30,6 @@ PASS | B source: database list shows no exception | exception text:
 PASS | B source: database list shows CompareA | names: CompareA, CompareB, master, model, msdb, tempdb
 PASS | B source: a database row can be clicked | 
 PASS | B source: the clicked row is selected | selected: CompareA
-PASS | B source: the pill shows the chosen database | window texts: ICS | ICS COMPARE 3.0.37 | ?????? ????? ???????? | ?????? ??????? | CompareA | (localdb)\MSSQLLocalDB · Windows login | ? | ? | CompareB | (localdb)\MSSQLLocalDB · Windows login | ? | ?????? ? ???????
+PASS | B source: the pill shows the chosen database | window texts: ICS | ICS COMPARE 3.0.38 | ?????? ????? ???????? | ?????? ??????? | CompareA | (localdb)\MSSQLLocalDB · Windows login | ? | ? | CompareB | (localdb)\MSSQLLocalDB · Windows login | ? | ?????? ? ???????
 PASS | B target: pill is present | 
 PASS | B target: popover opens | 

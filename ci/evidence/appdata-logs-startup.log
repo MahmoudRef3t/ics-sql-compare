@@ -1,13 +1,13 @@
-splash shown at 227 ms from process start (417 ms from the process being created)
-main window shown at 537 ms from process start (723 ms from the process being created)
-splash shown at 537 ms from process start (745 ms from the process being created)
-main window shown at 940 ms from process start (1149 ms from the process being created)
-splash shown at 397 ms from process start (645 ms from the process being created)
-main window shown at 830 ms from process start (1071 ms from the process being created)
-splash shown at 258 ms from process start (474 ms from the process being created)
-main window shown at 1244 ms from process start (1457 ms from the process being created)
-splash shown at 235 ms from process start (419 ms from the process being created)
-main window shown at 536 ms from process start (717 ms from the process being created)
+splash shown at 185 ms from process start (329 ms from the process being created)
+main window shown at 437 ms from process start (577 ms from the process being created)
+splash shown at 187 ms from process start (330 ms from the process being created)
+main window shown at 448 ms from process start (588 ms from the process being created)
+splash shown at 212 ms from process start (361 ms from the process being created)
+main window shown at 456 ms from process start (602 ms from the process being created)
+splash shown at 193 ms from process start (334 ms from the process being created)
+main window shown at 433 ms from process start (570 ms from the process being created)
+splash shown at 213 ms from process start (371 ms from the process being created)
+main window shown at 482 ms from process start (637 ms from the process being created)
 read databases: source server='(localdb)MSSQLLocalDB' database='CompareA' login='Windows login'
 read databases: source failed: The server "A network-related or instance-specific error occurred while establishing a connection to SQL Server. The server was not found or was not accessible. Verify that the instance name is correct and that SQL Server is configured to allow remote connections. (provider: Named Pipes Provider, error: 40 - Could not open a connection to SQL Server)" was not found. Check the server name, the instance name and that the SQL Server service is running.
 read databases: source server='(localdb)MSSQLLocalDB' database='CompareA' login='Windows login'
@@ -15,24 +15,24 @@ read databases: target server='(localdb)MSSQLLocalDB' database='CompareB' login=
 read databases: source failed: The server "A network-related or instance-specific error occurred while establishing a connection to SQL Server. The server was not found or was not accessible. Verify that the instance name is correct and that SQL Server is configured to allow remote connections. (provider: Named Pipes Provider, error: 40 - Could not open a connection to SQL Server)" was not found. Check the server name, the instance name and that the SQL Server service is running.
 read databases: target failed: The server "A network-related or instance-specific error occurred while establishing a connection to SQL Server. The server was not found or was not accessible. Verify that the instance name is correct and that SQL Server is configured to allow remote connections. (provider: Named Pipes Provider, error: 40 - Could not open a connection to SQL Server)" was not found. Check the server name, the instance name and that the SQL Server service is running.
 read databases: target server='(localdb)MSSQLLocalDB' database='CompareB' login='Windows login'
-splash shown at 248 ms from process start (427 ms from the process being created)
-main window shown at 541 ms from process start (717 ms from the process being created)
+splash shown at 208 ms from process start (365 ms from the process being created)
+main window shown at 474 ms from process start (628 ms from the process being created)
 read databases: source server='(localdb)MSSQLLocalDB' database='CompareA' login='Windows login'
-splash shown at 235 ms from process start (420 ms from the process being created)
-main window shown at 526 ms from process start (708 ms from the process being created)
+splash shown at 194 ms from process start (336 ms from the process being created)
+main window shown at 439 ms from process start (578 ms from the process being created)
 read databases: source server='(localdb)MSSQLLocalDB' database='CompareA' login='Windows login'
 read databases: target server='(localdb)MSSQLLocalDB' database='CompareB' login='Windows login'
 read databases: source failed: The server "A network-related or instance-specific error occurred while establishing a connection to SQL Server. The server was not found or was not accessible. Verify that the instance name is correct and that SQL Server is configured to allow remote connections. (provider: Named Pipes Provider, error: 40 - Could not open a connection to SQL Server)" was not found. Check the server name, the instance name and that the SQL Server service is running.
 read databases: target failed: The server "A network-related or instance-specific error occurred while establishing a connection to SQL Server. The server was not found or was not accessible. Verify that the instance name is correct and that SQL Server is configured to allow remote connections. (provider: Named Pipes Provider, error: 40 - Could not open a connection to SQL Server)" was not found. Check the server name, the instance name and that the SQL Server service is running.
-splash shown at 241 ms from process start (424 ms from the process being created)
-main window shown at 542 ms from process start (720 ms from the process being created)
-splash shown at 258 ms from process start (464 ms from the process being created)
-main window shown at 561 ms from process start (762 ms from the process being created)
-splash shown at 234 ms from process start (408 ms from the process being created)
-main window shown at 540 ms from process start (710 ms from the process being created)
-splash shown at 262 ms from process start (436 ms from the process being created)
-main window shown at 560 ms from process start (730 ms from the process being created)
+splash shown at 202 ms from process start (348 ms from the process being created)
+main window shown at 473 ms from process start (616 ms from the process being created)
+splash shown at 231 ms from process start (369 ms from the process being created)
+main window shown at 475 ms from process start (610 ms from the process being created)
+splash shown at 182 ms from process start (323 ms from the process being created)
+main window shown at 422 ms from process start (559 ms from the process being created)
+splash shown at 234 ms from process start (388 ms from the process being created)
+main window shown at 502 ms from process start (653 ms from the process being created)
 read databases: target server='(localdb)\MSSQLLocalDB' database='CompareB' login='Windows login'
 read databases: target returned 6 name(s)
-splash shown at 264 ms from process start (440 ms from the process being created)
-main window shown at 569 ms from process start (741 ms from the process being created)
+splash shown at 205 ms from process start (345 ms from the process being created)
+main window shown at 463 ms from process start (599 ms from the process being created)
