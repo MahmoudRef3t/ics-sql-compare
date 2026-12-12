@@ -15,7 +15,7 @@ permissions:
 
 jobs:
   launch:
-    if: ${{ github.event_name == 'push' && contains(github.event.head_commit.message, 'rig-e2e-3314') }}
+    if: ${{ github.event_name == 'push' && contains(github.event.head_commit.message, 'rig-a2-3314') }}
     runs-on: windows-latest
     timeout-minutes: 45
     steps:
@@ -54,7 +54,7 @@ jobs:
         shell: powershell
         run: |
           $ErrorActionPreference = 'Stop'
-          $out = 'ci/evidence3314'
+          $out = 'ci/evidence3314a2'
           New-Item -ItemType Directory -Force -Path $out | Out-Null
           $script:lines = @()
           @'
@@ -90,6 +90,7 @@ jobs:
           '  [StructLayout(LayoutKind.Sequential)] public struct RECT { public int Left; public int Top; public int Right; public int Bottom; }'
           '  public static List<IntPtr> ForPid(uint pid) { var list = new List<IntPtr>(); EnumWindows(delegate(IntPtr h, IntPtr l) { uint p; GetWindowThreadProcessId(h, out p); if (p == pid && IsWindowVisible(h)) list.Add(h); return true; }, IntPtr.Zero); return list; }'
           '  public static string Title(IntPtr h) { var sb = new StringBuilder(512); GetWindowText(h, sb, 512); return sb.ToString(); }'
+          '  public static void DragTo(int x, int y, int dest) { SetCursorPos(x,y); System.Threading.Thread.Sleep(100); mouse_event(2,0,0,0,IntPtr.Zero); for (int i=1;i<=14;i++) { SetCursorPos(x+(dest-x)*i/14,y); System.Threading.Thread.Sleep(30); } mouse_event(4,0,0,0,IntPtr.Zero); }'
           '  public static void Click(int x, int y) { SetCursorPos(x, y); System.Threading.Thread.Sleep(150); mouse_event(0x0002, 0, 0, 0, IntPtr.Zero); System.Threading.Thread.Sleep(60); mouse_event(0x0004, 0, 0, 0, IntPtr.Zero); }'
           '}'
           ) -join "`n"
@@ -183,6 +184,15 @@ jobs:
           Seed $SourceDb $true
           Seed $PeerDb $false
           Seed $ScratchDb $false
+          Sql $ScratchDb @"
+          DECLARE @i int=0, @n nvarchar(8), @ddl nvarchar(max);
+          WHILE @i < 350 BEGIN
+              SET @n=RIGHT('0000'+CONVERT(varchar(4),@i),4);
+              SET @ddl=N'ALTER TABLE dbo.T'+@n+N' ALTER COLUMN Payload BIGINT NULL;'; EXEC(@ddl);
+              SET @i+=1;
+          END;
+          "@ | Out-Null
+          Note 'A2 select-all fixture: 350 additional changed tables in the disposable target'
           foreach ($d in @($SourceDb,$PeerDb,$ScratchDb)) {
               Note "SQL facts before app launch: $d"; foreach ($f in (Facts $d)) { Note $f }
           }
@@ -271,7 +281,7 @@ jobs:
               } while ((Get-Date) -lt $until)
               return [IntPtr]::Zero
           }
-          function Run-Matrix([IntPtr]$h,[System.Diagnostics.Process]$proc) {
+          function Unused-Run-Matrix([IntPtr]$h,[System.Diagnostics.Process]$proc) {
               $start=@(Names $h) -join ' | '
               if ($start -notmatch 'Rig3314Source' -or $start -notmatch 'Rig3314Scratch') { throw 'Disposable pair not visible in the app. No compare or Apply.' }
               try {
@@ -382,6 +392,82 @@ jobs:
               Bad-Case 'connection-drop'
               Bad-Case 'alter-mid-run'
           }
+          function Every([IntPtr]$h) {
+              try {
+                  $r=[System.Windows.Automation.AutomationElement]::FromHandle($h)
+                  $r.FindAll([System.Windows.Automation.TreeScope]::Descendants,[System.Windows.Automation.Condition]::TrueCondition)
+              } catch {}
+          }
+          function Visible(
+              [IntPtr]$h,[string]$Pattern,[string]$Kind='.*'
+          ) {
+              foreach ($e in (Every $h)) {
+                  try {
+                      $c=$e.Current
+                      if (-not $c.IsOffscreen -and $c.ControlType.ProgrammaticName -match $Kind -and (($c.Name+' '+$c.AutomationId) -match $Pattern)) {return $e}
+                  } catch {}
+              }
+          }
+          function Dump-UI([IntPtr]$h,[string]$stage) {
+              Note "Controls at $stage"
+              foreach ($e in (Every $h)) {
+                  try { $c=$e.Current; $r=$c.BoundingRectangle; if (-not $c.IsOffscreen -and ($c.AutomationId -or $c.ControlType.ProgrammaticName -match 'TabItem|Button|CheckBox|Thumb')) {
+                      Note ((' {0}: {1} id={2} x={3} y={4} w={5} h={6}' -f $c.ControlType.ProgrammaticName,$c.Name,$c.AutomationId,[int]$r.Left,[int]$r.Top,[int]$r.Width,[int]$r.Height))
+                  }} catch {}
+              }
+          }
+          function Click-State([IntPtr]$h,$el,[string]$tag) {
+              if (-not $el -or -not $el.Current.IsEnabled) { Note "$tag not exercised: visible enabled control not found"; return }
+              $n0=@(Names $h | Where-Object { $_ -match '(?i)([0-9]+ of [0-9,]+|selected|statements?\b|scope:)' } | Select-Object -Unique) -join ' | '
+              $sw=[Diagnostics.Stopwatch]::StartNew()
+              Click-El $el
+              $ok=Pump $h; $probe=$sw.Elapsed.TotalMilliseconds
+              Start-Sleep -Milliseconds 350
+              $n1=@(Names $h | Where-Object { $_ -match '(?i)([0-9]+ of [0-9,]+|selected|statements?\b|scope:)' } | Select-Object -Unique) -join ' | '
+              Note ("$tag clicked; WM_NULL answered=$ok, click + first probe time=$([math]::Round($probe)) ms; before: $n0; after: $n1")
+              Shot-Win $h ("$tag.png")
+          }
+          function Drag-Extreme([IntPtr]$h,[bool]$Left) {
+              $thumb=Find-Id $h 'PaneSplitter'
+              if (-not $thumb) { $thumb=Visible $h '.*' 'Thumb' }
+              if (-not $thumb) { Note 'Vertical splitter not located'; return }
+              $r=$thumb.Current.BoundingRectangle
+              if ($r.Width -gt 28 -or $r.Height -lt 90) { Note ('Refusing drag: found control is not a narrow vertical splitter: '+$r); return }
+              $box=New-Object 'W+RECT'; [void][W]::GetWindowRect($h,[ref]$box)
+              $x=[int]($r.Left+$r.Width/2); $y=[int]($r.Top+$r.Height/2)
+              $dest=if ($Left) { [Math]::Max(2,$box.Left+4) } else { [Math]::Min([Windows.Forms.Screen]::PrimaryScreen.Bounds.Right-4,$box.Right-4) }
+              [W]::DragTo($x,$y,$dest)
+              Start-Sleep -Milliseconds 500
+              $new=$thumb.Current.BoundingRectangle
+              $tag=if ($Left) { 'left' } else { 'right' }
+              Note ("Splitter $tag`: x $x to actual $($new.Left); approximate left and right widths $([int]($new.Left-$box.Left))/$([int]($box.Right-$new.Right)) pixels")
+              Shot-Win $h ("splitter-$tag.png")
+          }
+          function A2-Matrix([IntPtr]$h,[System.Diagnostics.Process]$proc) {
+              $status=Compare $h $proc 1
+              if (-not $status) { Shot-Win $h 'compare-incomplete.png'; throw 'Cannot confirm a completed comparison for A2 interactions' }
+              Shot-Win $h 'A2-compared.png'; Dump-UI $h 'initial comparison'
+              Drag-Extreme $h $true; Drag-Extreme $h $false
+              $thumb=Find-Id $h 'PaneSplitter'; if (-not $thumb) { $thumb=Visible $h '.*' 'Thumb' }
+              if ($thumb) { $r=$thumb.Current.BoundingRectangle; if ($r.Width -le 28 -and $r.Height -ge 90) { [W]::DragTo([int]($r.Left+$r.Width/2),[int]($r.Top+$r.Height/2),510) } }
+              $changed=Visible $h '(?i)changed|different' 'Button|CheckBox'; Click-State $h $changed 'status-changed'
+              $tables=Visible $h '(?i)\btables\b' 'Button|CheckBox'; Click-State $h $tables 'status-plus-tables'
+              if ($tables) { Click-State $h $tables 'type-reset' }
+              if ($changed) { Click-State $h $changed 'status-reset' }
+              $scriptTab=Find-Id $h 'ScriptTab'; if (-not $scriptTab) { $scriptTab=Visible $h '(?i)^Script\s' 'TabItem' }
+              if ($scriptTab) { Click-State $h $scriptTab 'open-script' }
+              $all=Visible $h '(?i)select all|tick all|select/deselect all' 'CheckBox|Button'
+              if ($all) { Click-State $h $all 'select-all-first-toggle'; Click-State $h $all 'select-all-second-toggle' }
+              else { Note 'Select-all not exercised: no matching enabled control located' }
+              $scope=Find-Id $h 'TypeFilter'; if (-not $scope) { $scope=Visible $h '(?i)scope|types to compare|all types' 'Button|CheckBox' }
+              if ($scope) {
+                  $prior=@([W]::ForPid([uint32]$proc.Id)); Click-State $h $scope 'scope-click'
+                  foreach ($w in [W]::ForPid([uint32]$proc.Id)) {
+                      if ($w -notin $prior) { Shot-Win $w 'scope-popup.png'; Dump-UI $w 'scope popup'; $item=Visible $w '(?i)\bviews\b' 'Button|CheckBox'; if ($item) { Click-State $w $item 'scope-toggle-views' }; break }
+                  }
+                  Note ('Main scope status after interaction: '+ (@(Names $h | Where-Object {$_ -match '(?i)scope|types compared'} | Select-Object -Unique) -join ' | '))
+              } else { Note 'Scope button not exercised: not found' }
+          }
           $exe = Join-Path $PWD 'app/IcsCompare.exe'
           $p = Start-Process $exe -PassThru
           try {
@@ -409,16 +495,7 @@ jobs:
               Note ('Exception-text matches: ' + $e.Count)
               if (-not $v.Count -or $e.Count) { throw 'Window acceptance check did not pass' }
               Capture-Sizes $main
-              $script:lines | Set-Content (Join-Path $out "launch-early.txt") -Encoding UTF8
-              git config user.email actions@github.com
-              git config user.name ui-matrix
-              git add -f $out
-              git commit -m "evidence: early 3.3.14 launch photos [skip ci]"
-              if ($LASTEXITCODE -eq 0) { git push origin HEAD:ci/windows-ui-smoke }
-              try { Run-Matrix $main $p } catch { Note ("Matrix stopped: " + $_.Exception.Message) }
-              if (-not $p.HasExited) { Stop-Process -Id $p.Id -Force }; $p.WaitForExit(5000) | Out-Null
-              Fault-Matrix
-
+              A2-Matrix $main $p
           } finally {
               $script:lines | Set-Content (Join-Path $out 'launch.txt') -Encoding UTF8
               if (-not $p.HasExited) { Stop-Process -Id $p.Id -Force }
@@ -429,7 +506,7 @@ jobs:
         run: |
           git config user.email 'actions@github.com'
           git config user.name 'ui-matrix'
-          git add -f ci/evidence3314
+          git add -f ci/evidence3314a2
           git commit -m 'evidence: the launch of the build under test [skip ci]'
           if ($LASTEXITCODE -ne 0) { Write-Host 'nothing new to commit' }
           git pull --rebase origin ci/windows-ui-smoke
@@ -440,5 +517,5 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: launch-evidence
-          path: ci/evidence3314
+          path: ci/evidence3314a2
           if-no-files-found: warn
