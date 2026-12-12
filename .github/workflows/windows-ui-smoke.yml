@@ -15,7 +15,7 @@ permissions:
 
 jobs:
   launch:
-    if: ${{ github.event_name == 'push' && contains(github.event.head_commit.message, 'rig-isolate-1b3d-r2') }}
+    if: ${{ github.event_name == 'push' && contains(github.event.head_commit.message, 'rig-isolate-next') }}
     runs-on: windows-latest
     timeout-minutes: 45
     steps:
@@ -27,7 +27,7 @@ jobs:
         run: |
           Add-Type -AssemblyName System.IO.Compression | Out-Null
           New-Item -ItemType Directory -Force -Path app | Out-Null
-          $expected = 'BFC9D286C1D5C58CC022D6C14CB74C58ED428D9C0A39CFF0A0F273D6F7925933'
+          $expected = '8A1AE5747CDB8D5E1B445EB56254899DD722553F631E6F678EDC37746BEDED66'
           $exePath = 'app/IcsCompare.exe'
           $chunks = @(Get-ChildItem -Path . -Filter 'chunk-*.b64' -File | Sort-Object Name)
           if ($chunks.Count -eq 0) { throw 'no build chunks on the branch, so there is nothing to launch' }
@@ -54,7 +54,7 @@ jobs:
         shell: powershell
         run: |
           $ErrorActionPreference = 'Stop'
-          $out = 'ci/evidence3314iso1b3d-r2'
+          $out = 'ci/evidence3314next'
           New-Item -ItemType Directory -Force -Path $out | Out-Null
           $script:lines = @()
           @'
@@ -469,7 +469,7 @@ jobs:
                   Start-Sleep -Milliseconds 450
                   Shot-Win $main ("scroll-$stop.png")
               }
-              foreach ($scenario in @('right-and-recover','left','940','below-minimum')) {
+              foreach ($scenario in @('right-and-recover','keyboard-max','persist','left','940','below-minimum')) {
                   if (-not $p.HasExited) { Stop-Process -Id $p.Id -Force; $p.WaitForExit(5000) | Out-Null }
                   Settings $ScratchDb
                   $p=Start-Process $exe -PassThru
@@ -506,8 +506,40 @@ jobs:
                       if ($h2 -and $h2.Current.BoundingRectangle.Left -lt ($win.Right-20)) {
                           Drag-Center $main ([int](($win.Left+$win.Right)/2)); Geometry $main 'Dragged back toward the middle in the same session'; Shot-Win $main 'right-recovered.png'
                           Drag-Center $main ([int]($win.Left+4)); Geometry $main 'Dragged back to the left extreme in the same session'; Shot-Win $main 'right-recovered-left.png'
-                      } else { Note 'The grip is not inside the window after the right drag, so a return drag cannot start' }
+                      } else {
+                          Note 'The grip is not inside the window after the right drag, so the return is driven by keyboard'
+                          [void][W]::SetForegroundWindow($main); Start-Sleep -Milliseconds 200
+                          $g3=Split-Handle $main
+                          if ($g3) { try { $g3.SetFocus(); Start-Sleep -Milliseconds 250 } catch {} }
+                          [System.Windows.Forms.SendKeys]::SendWait('{LEFT 100}'); Start-Sleep -Milliseconds 600
+                          Measure-Split $main 'Keyboard recovery after the right extreme'; Shot-Win $main 'keyboard-recovery.png'
+                      }
                       Keyboard-Travel $main
+                  }
+                  elseif ($scenario -eq 'keyboard-max') {
+                      [void][W]::SetForegroundWindow($main); Start-Sleep -Milliseconds 200
+                      $k1=Split-Handle $main
+                      if ($k1) { try { $k1.SetFocus(); Start-Sleep -Milliseconds 250 } catch {} }
+                      for ($k=1; $k -le 6; $k++) { [System.Windows.Forms.SendKeys]::SendWait('{RIGHT 100}'); Start-Sleep -Milliseconds 500; Measure-Split $main "Keyboard right batch $k" }
+                      Shot-Win $main 'keyboard-max-right.png'
+                      for ($k=1; $k -le 6; $k++) { [System.Windows.Forms.SendKeys]::SendWait('{LEFT 100}'); Start-Sleep -Milliseconds 500; Measure-Split $main "Keyboard left batch $k" }
+                      Shot-Win $main 'keyboard-max-left.png'
+                  }
+                  elseif ($scenario -eq 'persist') {
+                      $win=New-Object 'W+RECT'; [void][W]::GetWindowRect($main,[ref]$win)
+                      Drag-Center $main ([int]$win.Left+600+5); Geometry $main 'Persist: dragged to objects about 600 px'; Shot-Win $main 'persist-before.png'
+                      $closed=$p.CloseMainWindow()
+                      if (-not $p.WaitForExit(8000)) { Note 'Persist: the app did not close on its own, so the share may not have been saved'; Stop-Process -Id $p.Id -Force; $p.WaitForExit(5000) | Out-Null }
+                      else { Note ('Persist: the app closed normally after the drag, CloseMainWindow returned ' + $closed) }
+                      Start-Sleep -Milliseconds 900
+                      $p=Start-Process $exe -PassThru
+                      $main=[IntPtr]::Zero; $deadline=(Get-Date).AddSeconds(35)
+                      do { foreach ($h2 in [W]::ForPid([uint32]$p.Id)) { if (Find-Id $h2 'Compare') { $main=$h2; break } }; if ($main -eq [IntPtr]::Zero) { Start-Sleep -Milliseconds 350 } } while ($main -eq [IntPtr]::Zero -and (Get-Date) -lt $deadline)
+                      if ($main -eq [IntPtr]::Zero) { Note 'Persist: no main window after the relaunch' }
+                      else {
+                          [void][W]::ShowWindow($main,9); [void][W]::MoveWindow($main,0,0,1024,700,$true); Start-Sleep -Milliseconds 900
+                          Geometry $main 'Persist: after the relaunch at 1024'; Shot-Win $main 'persist-after.png'
+                      }
                   }
                   elseif ($scenario -eq 'left') { Drag-Split $main 'left'; Geometry $main 'Left extreme' }
                   else { Shot-Win $main "fresh-$scenario.png" }
@@ -629,7 +661,7 @@ jobs:
         run: |
           git config user.email 'actions@github.com'
           git config user.name 'ui-matrix'
-          git add -f ci/evidence3314iso1b3d-r2
+          git add -f ci/evidence3314next
           git commit -m 'evidence: the launch of the build under test [skip ci]'
           if ($LASTEXITCODE -ne 0) { Write-Host 'nothing new to commit' }
           git pull --rebase origin ci/windows-ui-smoke
@@ -639,6 +671,6 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: launch-evidence-r2
-          path: ci/evidence3314iso1b3d-r2
+          name: launch-evidence-next
+          path: ci/evidence3314next
           if-no-files-found: warn
