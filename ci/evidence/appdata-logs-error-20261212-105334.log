@@ -1,0 +1,88 @@
+﻿ICS COMPARE 3.1.4.0
+When:    2026-12-12 10:53:34
+What:    المقارنة فشلت
+Source:  (localdb)\MSSQLLocalDB / Sqla
+Target:  (localdb)\MSSQLLocalDB / Sqlb
+
+
+LocalDB attempts:
+  10:53:18.152  compare against Data Source=(localdb)\MSSQLLocalDB;Initial Catalog=Sqlb;Integrated Security=False;User ID=sa;Connect Timeout=15;Trust Server Certificate=True;Application Name="ICS COMPARE"
+  10:53:18.152  instance name read from the connection string: MSSQLLocalDB
+  10:53:18.152  compare against Data Source=(localdb)\MSSQLLocalDB;Initial Catalog=Sqla;Integrated Security=False;User ID=sa;Connect Timeout=15;Trust Server Certificate=True;Application Name="ICS COMPARE"
+  10:53:18.152  instance name read from the connection string: MSSQLLocalDB
+  10:53:18.252  start: exit 0, state Running, tool C:\Program Files\Microsoft SQL Server\170\Tools\Binn\SqlLocalDB.exe, output LocalDB instance "MSSQLLocalDB" started.
+  10:53:18.268  start: exit 0, state Running, tool C:\Program Files\Microsoft SQL Server\170\Tools\Binn\SqlLocalDB.exe, output LocalDB instance "MSSQLLocalDB" started.
+  10:53:18.360  attempt 1: failed after 0 ms, error number 18456, state Running, Login failed for user 'sa'.
+  10:53:18.377  attempt 1: failed after 0 ms, error number 18456, state Running, Login failed for user 'sa'.
+  10:53:18.407  restart before attempt 2: exit 0, state Running
+  10:53:18.425  restart before attempt 2: exit 0, state Running
+  10:53:19.001  attempt 2: failed after 500 ms, error number 18456, state Running, Login failed for user 'sa'.
+  10:53:19.016  attempt 2: failed after 500 ms, error number 18456, state Running, Login failed for user 'sa'.
+  10:53:19.043  restart before attempt 3: exit 0, state Running
+  10:53:19.056  restart before attempt 3: exit 0, state Running
+  10:53:19.452  attempt 5: failed after 6500 ms, error number 18456, state Running, Login failed for user 'sa'.
+  10:53:19.491  restart before attempt 6: exit 0, state Running
+  10:53:20.129  attempt 3: failed after 1500 ms, error number 18456, state Running, Login failed for user 'sa'.
+  10:53:20.142  attempt 3: failed after 1500 ms, error number 18456, state Running, Login failed for user 'sa'.
+  10:53:20.170  restart before attempt 4: exit 0, state Running
+  10:53:20.181  restart before attempt 4: exit 0, state Running
+  10:53:21.095  attempt 8: failed after 15500 ms, error number 18456, state Running, Login failed for user 'sa'.
+  10:53:21.132  restart before attempt 9: exit 0, state Running
+  10:53:21.132  gave up after 8 attempts and 15500 ms
+  10:53:22.255  attempt 4: failed after 3500 ms, error number 18456, state Running, Login failed for user 'sa'.
+  10:53:22.270  attempt 4: failed after 3500 ms, error number 18456, state Running, Login failed for user 'sa'.
+  10:53:22.296  restart before attempt 5: exit 0, state Running
+  10:53:22.309  restart before attempt 5: exit 0, state Running
+  10:53:22.577  attempt 6: failed after 9500 ms, error number 18456, state Running, Login failed for user 'sa'.
+  10:53:22.615  restart before attempt 7: exit 0, state Running
+  10:53:25.378  attempt 5: failed after 6500 ms, error number 18456, state Running, Login failed for user 'sa'.
+  10:53:25.391  attempt 5: failed after 6500 ms, error number 18456, state Running, Login failed for user 'sa'.
+  10:53:25.418  restart before attempt 6: exit 0, state Running
+  10:53:25.429  restart before attempt 6: exit 0, state Running
+  10:53:25.693  attempt 7: failed after 12500 ms, error number 18456, state Running, Login failed for user 'sa'.
+  10:53:25.730  restart before attempt 8: exit 0, state Running
+  10:53:28.497  attempt 6: failed after 9500 ms, error number 18456, state Running, Login failed for user 'sa'.
+  10:53:28.509  attempt 6: failed after 9500 ms, error number 18456, state Running, Login failed for user 'sa'.
+  10:53:28.537  restart before attempt 7: exit 0, state Running
+  10:53:28.548  restart before attempt 7: exit 0, state Running
+  10:53:28.810  attempt 8: failed after 15500 ms, error number 18456, state Running, Login failed for user 'sa'.
+  10:53:28.848  restart before attempt 9: exit 0, state Running
+  10:53:28.848  gave up after 8 attempts and 15500 ms
+  10:53:31.627  attempt 7: failed after 12500 ms, error number 18456, state Running, Login failed for user 'sa'.
+  10:53:31.646  attempt 7: failed after 12500 ms, error number 18456, state Running, Login failed for user 'sa'.
+  10:53:31.669  restart before attempt 8: exit 0, state Running
+  10:53:31.690  restart before attempt 8: exit 0, state Running
+  10:53:34.765  attempt 8: failed after 15500 ms, error number 18456, state Running, Login failed for user 'sa'.
+  10:53:34.793  attempt 8: failed after 15500 ms, error number 18456, state Running, Login failed for user 'sa'.
+  10:53:34.809  restart before attempt 9: exit 0, state Running
+  10:53:34.809  gave up after 8 attempts and 15500 ms
+  10:53:34.829  restart before attempt 9: exit 0, state Running
+  10:53:34.830  gave up after 8 attempts and 15500 ms
+
+Microsoft.Data.SqlClient.SqlException (0x80131904): Login failed for user 'sa'.
+   at SchemaCompare.Data.SqlServer.LocalDb.OpenWithRetry(String connectionString, Action`1 open)
+   at SchemaCompare.Data.SqlServer.SqlConnectionQueryProvider.GetConnection()
+   at SchemaCompare.Data.SqlServer.SqlConnectionQueryProvider.Query(String sql, CancellationToken token)
+   at SchemaCompare.Core.Sql.SqlServerSchemaReader.Query(String sql, CancellationToken token)
+   at SchemaCompare.Core.Sql.SqlServerSchemaReader.ReadDigests(SchemaScope scope, Action`1 onPhase, CancellationToken token)
+   at SchemaCompare.Core.Sql.PairedSchemaReader.<>c__DisplayClass3_0.<Read>b__0()
+   at System.Threading.Tasks.Task`1.InnerInvoke()
+   at System.Threading.ExecutionContext.RunFromThreadPoolDispatchLoop(Thread threadPoolThread, ExecutionContext executionContext, ContextCallback callback, Object state)
+--- End of stack trace from previous location ---
+   at System.Threading.ExecutionContext.RunFromThreadPoolDispatchLoop(Thread threadPoolThread, ExecutionContext executionContext, ContextCallback callback, Object state)
+   at System.Threading.Tasks.Task.ExecuteWithThreadLocal(Task& currentTaskSlot, Thread threadPoolThread)
+--- End of stack trace from previous location ---
+   at SchemaCompare.Core.Sql.PairedSchemaReader.Read(SchemaScope scope, Action`2 onPhase, CancellationToken token)
+   at SchemaCompare.Data.SqlServer.SqlServerSchemaSource.ReadPair(String sourceConnectionString, String targetConnectionString, SchemaScope scope, Action`2 onPhase, CancellationToken token)
+   at SchemaCompare.Desktop.Schema.SqlSchemaProvider.ReadPair(String sourceConnectionString, String targetConnectionString, SchemaScope scope, Action`2 onPhase, CancellationToken token)
+   at SchemaCompare.Desktop.ViewModels.MainViewModel.<>c__DisplayClass218_0.<ReadPairWithOneRetry>b__0()
+   at System.Threading.Tasks.Task`1.InnerInvoke()
+   at System.Threading.ExecutionContext.RunFromThreadPoolDispatchLoop(Thread threadPoolThread, ExecutionContext executionContext, ContextCallback callback, Object state)
+--- End of stack trace from previous location ---
+   at System.Threading.ExecutionContext.RunFromThreadPoolDispatchLoop(Thread threadPoolThread, ExecutionContext executionContext, ContextCallback callback, Object state)
+   at System.Threading.Tasks.Task.ExecuteWithThreadLocal(Task& currentTaskSlot, Thread threadPoolThread)
+--- End of stack trace from previous location ---
+   at SchemaCompare.Desktop.ViewModels.MainViewModel.ReadPairWithOneRetry(IPairedSchemaReader paired, String sourceConnection, String targetConnection, SchemaScope scope, CancellationToken token)
+   at SchemaCompare.Desktop.ViewModels.MainViewModel.CompareAsync()
+ClientConnectionId:67763e60-221e-4ed5-974d-916e4a8ed941
+Error Number:18456,State:1,Class:14

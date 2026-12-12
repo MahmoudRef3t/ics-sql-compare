@@ -1,138 +1,103 @@
 [
     {
-        "check":  "W source: pill is present",
+        "check":  "W source SQL: pill is present",
         "result":  "PASS",
         "detail":  ""
     },
     {
-        "check":  "W source: popover opens",
+        "check":  "W source SQL: popover opens",
         "result":  "PASS",
         "detail":  ""
     },
     {
-        "check":  "W source: popover has a close button",
-        "result":  "PASS",
-        "detail":  "id=\"CloseSourcePopover\" name=\"Close\""
-    },
-    {
-        "check":  "W source: database picker is present",
+        "check":  "W source SQL: the popover offers a SQL login",
         "result":  "PASS",
         "detail":  ""
     },
     {
-        "check":  "W source: database list opens",
+        "check":  "W source SQL: the server field is there",
         "result":  "PASS",
         "detail":  ""
     },
     {
-        "check":  "W source: database list shows no exception",
-        "result":  "PASS",
-        "detail":  "exception text: "
-    },
-    {
-        "check":  "W source: database list shows CompareA",
-        "result":  "PASS",
-        "detail":  "names: CompareA, CompareB, master, model, msdb, tempdb"
-    },
-    {
-        "check":  "W source: a database row can be clicked",
+        "check":  "W source SQL: the user field is there",
         "result":  "PASS",
         "detail":  ""
     },
     {
-        "check":  "W source: the clicked row is selected",
-        "result":  "PASS",
-        "detail":  "selected: CompareA"
-    },
-    {
-        "check":  "W source: the pill shows the chosen database",
-        "result":  "PASS",
-        "detail":  "window texts: ICS | ICS COMPARE 3.1.4 | CompareA | (localdb)\\MSSQLLocalDB · Windows login | ? | ? | (pick a database) | no server yet · Windows login | ? | ?????? ? ??????? | ??????? ? ?????? | ?"
-    },
-    {
-        "check":  "W target: pill is present",
+        "check":  "W source SQL: the password field is there",
         "result":  "PASS",
         "detail":  ""
     },
     {
-        "check":  "W target: popover opens",
+        "check":  "W source SQL: the database was picked from the SQL server list",
         "result":  "PASS",
         "detail":  ""
     },
     {
-        "check":  "W target: popover has a close button",
-        "result":  "PASS",
-        "detail":  "id=\"CloseTargetPopover\" name=\"Close\""
+        "check":  "W source SQL: the pill names the SQL login",
+        "result":  "FAIL",
+        "detail":  "pill: \"Source database\""
     },
     {
-        "check":  "W target: database picker is present",
+        "check":  "W target SQL: pill is present",
         "result":  "PASS",
         "detail":  ""
     },
     {
-        "check":  "W target: database list opens",
+        "check":  "W target SQL: popover opens",
         "result":  "PASS",
         "detail":  ""
     },
     {
-        "check":  "W target: database list shows no exception",
-        "result":  "PASS",
-        "detail":  "exception text: "
-    },
-    {
-        "check":  "W target: database list shows CompareB",
-        "result":  "PASS",
-        "detail":  "names: CompareA, CompareB, master, model, msdb, tempdb"
-    },
-    {
-        "check":  "W target: a database row can be clicked",
+        "check":  "W target SQL: the popover offers a SQL login",
         "result":  "PASS",
         "detail":  ""
     },
     {
-        "check":  "W target: the clicked row is selected",
-        "result":  "PASS",
-        "detail":  "selected: CompareB"
-    },
-    {
-        "check":  "W target: the pill shows the chosen database",
-        "result":  "PASS",
-        "detail":  "window texts: ICS | ICS COMPARE 3.1.4 | CompareA | (localdb)\\MSSQLLocalDB · Windows login | ? | ? | CompareB | (localdb)\\MSSQLLocalDB · Windows login | ? | ?????? ? ??????? | ??????? ? ?????? | ?"
-    },
-    {
-        "check":  "W: a Windows-auth pair compares on its own",
-        "result":  "PASS",
-        "detail":  "rows: 9; status: ; notice: "
-    },
-    {
-        "check":  "W: the source popover opens for the password",
+        "check":  "W target SQL: the server field is there",
         "result":  "PASS",
         "detail":  ""
     },
     {
-        "check":  "W: a user name field is available for the SQL login",
+        "check":  "W target SQL: the user field is there",
         "result":  "PASS",
-        "detail":  "id=\"\""
+        "detail":  ""
     },
     {
-        "check":  "W: the popover has a password field",
+        "check":  "W target SQL: the password field is there",
         "result":  "PASS",
-        "detail":  "id=\"SourcePasswordBox\""
+        "detail":  ""
+    },
+    {
+        "check":  "W target SQL: the database was picked from the SQL server list",
+        "result":  "PASS",
+        "detail":  ""
+    },
+    {
+        "check":  "W target SQL: the pill names the SQL login",
+        "result":  "FAIL",
+        "detail":  "pill: \"Target database\""
+    },
+    {
+        "check":  "W: a SQL-login pair compares and produces rows",
+        "result":  "PASS",
+        "detail":  "rows: 2"
     },
     {
         "check":  "W: the password is not written in clear in databases.ini",
         "result":  "PASS",
-        "detail":  "file length 1329; password present in clear: False"
+        "detail":  "file length 1567; password present in clear: False"
     },
     {
         "check":  "W: the profile stores a protected password",
         "result":  "PASS",
-        "detail":  "ProtectedPassword: \"AQAAANCMnd8BFdERjHoAwE/Cl\\\\u002BsBAAAA2aMm8usK8UatIo2J/I7nqwAAAAACAAAAAAAQZgAAAAEAACAAAACorpi/0fIjsFL7SRXeMfUh0pKGmmngikiQJjFADBaTNgAAAAAOgAAAAAIAACAAAABhosJAtuN4QwQYddkbF\\\\u002B302pA1GU9q7BIP20cHZXeeExAAAACJJG1hpCXui3QGeoca02kBQAAAAHrgSrGdMoJm7kUcV53CSTnBCGQig7iFjtsyql9rWunc9y8onM/n33xKjH2K\\\\u002B2QIJLBZumwFk0Q8b8u9GbxPQSw=\""
+        "detail":  "ProtectedPassword length: 326"
     },
     {
         "check":  "W: the saved profile records the SQL login",
         "result":  "PASS",
-        "detail":  "profile: sourceprofile={\"Server\":\"(localdb)\\\\\\\\MSSQLLocalDB\",\"Database\":\"CompareA\",\"IntegratedSecurity\":false,\"UserName\":\"sa\",\"ProtectedPassword\":\"AQAAANCMnd8BFdERjHoAwE/Cl\\\\u002BsBAAAA2aMm8usK8UatIo2J/I7nqwAAAAACAAAAAAAQZgAAAAEAACAAAACorpi/0fIjsFL7SRXeMfUh0pKGmmngikiQJjFADBaTNgAAAAAOgAAAAAIAACAAAABhosJAtuN4QwQYddkbF\\\\u002B302pA1GU9q7BIP20cHZXeeExAAAACJJG1hpCXui3QGeoca02kBQAAAAHrgSrGdMoJm7kUcV53CSTnBCGQig7iFjtsyql9rWunc9y8onM/n33xKjH2K\\\\u002B2QIJLBZumwFk0Q8b8u9GbxPQSw=\",\"Caption\":\"(localdb)\\\\\\\\MSSQLLocalDB / CompareA  (sa)\",\"ShortCaption\":\"CompareA \\\\u00B7 sa\"}\r"
+        "detail":  "profile: sourceprofile={\"Server\":\".\\\\\\\\SQLEXPRESS\",\"Database\":\"Sqla\",\"IntegratedSecurity\":false,\"UserName\":\"sa\",\"ProtectedPassword\":\"AQAAANCMnd8BFdERjHoAwE/Cl\\\\u002BsBAAAA7E3\\\\u002BiWmNRECQvEQZOcrJTAAAAAACAAAAAAAQZgAAAAEAACAAAABSXOeFSB3d0Yr35hawzT6Hki7RFsvJZTJ3JFk7G8i8cAAAAAAOgAAAAAIAACAAAADf3BmmuYMg8Jy4GHpjju7/9xvpW9Mdfiv8bfPAnTmfehAAAABsnK/whiKCEnw4Ibxw6BQYQAAAAPE26HB7skMZBGN0VPTYo1rbpTIVKNRuNEAFtPArvmmHwfSodObiRq/ry83PhSpu5UkTb\\\\u002BytOqYMj2I4RaKucuU=\",\"Caption\":\".\\\\\\\\SQLEXPRESS / Sqla  (sa)\",\"ShortCaption\":\"Sqla \\\\u00B7 sa\"}\r"
     },
     {
         "check":  "W: the saved profile comes back on the next launch",
@@ -140,9 +105,9 @@
         "detail":  "source pill: \"Source database\""
     },
     {
-        "check":  "W: the password field comes back non-empty after the restart",
-        "result":  "FAIL",
-        "detail":  "characters in the field: 0"
+        "check":  "W: the restart compares with the stored password and no typing",
+        "result":  "PASS",
+        "detail":  "rows: 2; login complaints: 0"
     },
     {
         "check":  "X source: pill is present",
@@ -191,8 +156,8 @@
     },
     {
         "check":  "X source: the pill shows the chosen database",
-        "result":  "PASS",
-        "detail":  "window texts: ICS | ICS COMPARE 3.1.4 | CompareA | (localdb)\\MSSQLLocalDB · SQL Server login | ? | ? | CompareB | (localdb)\\MSSQLLocalDB · Windows login | ? | ?????? ? ??????? | ??????? ? ?????? | ?"
+        "result":  "FAIL",
+        "detail":  "window texts: ICS | ICS COMPARE 3.1.4 | Sqla | (localdb)\\MSSQLLocalDB · SQL Server login | ? | ? | Sqlb | .\\SQLEXPRESS · SQL Server login | ? | ?????? ? ??????? | ??????? ? ?????? | ?"
     },
     {
         "check":  "X target: pill is present",
@@ -226,78 +191,53 @@
     },
     {
         "check":  "X target: database list shows CompareB",
-        "result":  "PASS",
-        "detail":  "names: CompareA, CompareB, master, model, msdb, tempdb"
+        "result":  "FAIL",
+        "detail":  "names: "
     },
     {
         "check":  "X target: a database row can be clicked",
-        "result":  "PASS",
+        "result":  "FAIL",
         "detail":  ""
     },
     {
         "check":  "X target: the clicked row is selected",
-        "result":  "PASS",
-        "detail":  "selected: CompareB"
+        "result":  "FAIL",
+        "detail":  "selected: "
     },
     {
         "check":  "X target: the pill shows the chosen database",
-        "result":  "PASS",
-        "detail":  "window texts: ICS | ICS COMPARE 3.1.4 | CompareA | (localdb)\\MSSQLLocalDB · SQL Server login | ? | ? | CompareB | (localdb)\\MSSQLLocalDB · Windows login | ? | ?????? ? ??????? | ??????? ? ?????? | ?"
+        "result":  "FAIL",
+        "detail":  "window texts: ICS | ICS COMPARE 3.1.4 | Sqla | (localdb)\\MSSQLLocalDB · SQL Server login | ? | ? | Sqlb | (localdb)\\MSSQLLocalDB · SQL Server login | ? | ?????? ? ??????? | ??????? ? ?????? | ?"
     },
     {
         "check":  "X: tables appear in the object list",
-        "result":  "PASS",
-        "detail":  "rows: dbo.Customers, ????? (Table)"
-    },
-    {
-        "check":  "X: the tables card shows a count",
-        "result":  "PASS",
-        "detail":  "card text: \"dbo.Customers | dbo.Customers | Table | ????? | ????? ?????? | 6 ???????\"; numbers: 6"
+        "result":  "FAIL",
+        "detail":  "rows: "
     },
     {
         "check":  "X: stored procedures appear in the object list",
-        "result":  "PASS",
-        "detail":  "rows: dbo.GetCustomer, ????? (Stored Procedure)"
-    },
-    {
-        "check":  "X: the stored procedures card shows a count",
         "result":  "FAIL",
-        "detail":  "card text: \"dbo.GetCustomer | dbo.GetCustomer | Stored Procedure | ????? | ??????? ????? | ????? ????\"; numbers: "
+        "detail":  "rows: "
     },
     {
         "check":  "X: views appear in the object list",
-        "result":  "PASS",
-        "detail":  "rows: dbo.CustomerView, ????? (View)"
-    },
-    {
-        "check":  "X: the views card shows a count",
         "result":  "FAIL",
-        "detail":  "card text: \"dbo.CustomerView | dbo.CustomerView | View | ????? | ??????? ????? | ????? ????\"; numbers: "
+        "detail":  "rows: "
     },
     {
         "check":  "X: functions appear in the object list",
-        "result":  "PASS",
-        "detail":  "rows: dbo.TotalFor, ????? (Scalar Function)"
-    },
-    {
-        "check":  "X: the functions card shows a count",
         "result":  "FAIL",
-        "detail":  "card text: \"dbo.TotalFor | dbo.TotalFor | Scalar Function | ????? | ??????? ????? | ????? ????\"; numbers: "
+        "detail":  "rows: "
     },
     {
         "check":  "X: triggers appear in the object list",
+        "result":  "FAIL",
+        "detail":  "rows: "
+    },
+    {
+        "check":  "X: every card carries a line under its name",
         "result":  "PASS",
-        "detail":  "rows: dbo.trgCustomer, ????? (Trigger)"
-    },
-    {
-        "check":  "X: the triggers card shows a count",
-        "result":  "FAIL",
-        "detail":  "card text: \"dbo.trgCustomer | dbo.trgCustomer | Trigger | ????? | ??????? ????? | ????? ????\"; numbers: "
-    },
-    {
-        "check":  "X: the Orders card counts its indexes",
-        "result":  "FAIL",
-        "detail":  "orders card text: \"dbo.Orders | dbo.Orders | Table | ????? | ????? ?????? | 4 ???????\""
+        "detail":  "cards with a subtitle: 0 of 0"
     },
     {
         "check":  "X: no index is listed as an object row of its own",
@@ -317,12 +257,12 @@
     {
         "check":  "X: the header count equals the rows on the list",
         "result":  "FAIL",
-        "detail":  "header numbers: 3,1,4; rows: 9"
+        "detail":  "header numbers: 20261212,105334; rows: 0"
     },
     {
         "check":  "X: the footer agrees with the rows on the list",
         "result":  "FAIL",
-        "detail":  "footer numbers: 3214,770039; rows: 9"
+        "detail":  "footer numbers: ; rows: 0"
     },
     {
         "check":  "X: the type filter carries no number while every type is in",
@@ -332,31 +272,31 @@
     {
         "check":  "X: the generated script carries a statement for tables",
         "result":  "FAIL",
-        "detail":  "looked for ALTER TABLE in 0 characters"
+        "detail":  "looked for ALTER TABLE in 435 characters"
     },
     {
         "check":  "X: the generated script carries a statement for stored procedures",
         "result":  "FAIL",
-        "detail":  "looked for PROCEDURE in 0 characters"
+        "detail":  "looked for PROCEDURE in 435 characters"
     },
     {
         "check":  "X: the generated script carries a statement for views",
-        "result":  "FAIL",
-        "detail":  "looked for VIEW in 0 characters"
+        "result":  "PASS",
+        "detail":  "looked for VIEW in 435 characters"
     },
     {
         "check":  "X: the generated script carries a statement for indexes",
         "result":  "FAIL",
-        "detail":  "looked for INDEX in 0 characters"
+        "detail":  "looked for INDEX in 435 characters"
     },
     {
         "check":  "X: the generated script carries a statement for functions",
         "result":  "FAIL",
-        "detail":  "looked for FUNCTION in 0 characters"
+        "detail":  "looked for FUNCTION in 435 characters"
     },
     {
         "check":  "X: the generated script carries a statement for triggers",
         "result":  "FAIL",
-        "detail":  "looked for TRIGGER in 0 characters"
+        "detail":  "looked for TRIGGER in 435 characters"
     }
 ]

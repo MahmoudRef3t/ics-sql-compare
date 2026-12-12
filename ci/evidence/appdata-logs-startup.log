@@ -1,14 +1,14 @@
-splash shown at 2103 ms from process start (5999 ms from the process being created)
-main window shown at 4232 ms from process start (8123 ms from the process being created)
-read databases: source server='(localdb)\MSSQLLocalDB' database='' login='Windows login'
+splash shown at 1017 ms from process start (3868 ms from the process being created)
+main window shown at 1642 ms from process start (4487 ms from the process being created)
+read databases: source server='.\SQLEXPRESS' database='' login='SQL Server login'
 read databases: source returned 6 name(s)
-read databases: target server='(localdb)\MSSQLLocalDB' database='' login='Windows login'
+read databases: target server='.\SQLEXPRESS' database='' login='SQL Server login'
 read databases: target returned 6 name(s)
-splash shown at 195 ms from process start (349 ms from the process being created)
-main window shown at 445 ms from process start (596 ms from the process being created)
-splash shown at 194 ms from process start (345 ms from the process being created)
-main window shown at 440 ms from process start (587 ms from the process being created)
-read databases: source server='(localdb)\MSSQLLocalDB' database='CompareA' login='SQL Server login'
-read databases: target server='(localdb)\MSSQLLocalDB' database='CompareB' login='Windows login'
-read databases: target returned 6 name(s)
+splash shown at 166 ms from process start (296 ms from the process being created)
+main window shown at 375 ms from process start (502 ms from the process being created)
+splash shown at 144 ms from process start (257 ms from the process being created)
+main window shown at 319 ms from process start (430 ms from the process being created)
+read databases: source server='(localdb)\MSSQLLocalDB' database='Sqla' login='SQL Server login'
+read databases: target server='(localdb)\MSSQLLocalDB' database='Sqlb' login='SQL Server login'
 read databases: source failed: The login was rejected. Check the user name and password. If the account uses Windows authentication, choose "Windows authentication". If it is a SQL login, make sure the server allows SQL Server authentication (Mixed Mode).
+read databases: target failed: The login was rejected. Check the user name and password. If the account uses Windows authentication, choose "Windows authentication". If it is a SQL login, make sure the server allows SQL Server authentication (Mixed Mode).
