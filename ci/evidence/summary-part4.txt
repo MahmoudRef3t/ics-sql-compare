@@ -1,0 +1,35 @@
+PASS | B target: popover has a close button | id="CloseTargetPopover" name="Close"
+PASS | B target: database picker is present | 
+PASS | B target: database list opens | 
+PASS | B target: database list shows no exception | exception text: 
+PASS | B target: database list shows CompareB | names: CompareA, CompareB, master, model, msdb, tempdb
+PASS | B target: a database row can be clicked | 
+PASS | B target: the clicked row is selected | selected: CompareB
+PASS | B target: the pill shows the chosen database | window texts: ICS | ICS COMPARE 3.0.31 | ?????? ????? ???????? | ?????? ??????? | CompareA | (localdb)\MSSQLLocalDB · Windows login | ? | ? | CompareB | (localdb)\MSSQLLocalDB · Windows login | ? | ?
+PASS | B: the window is at the fitted size 1000x696 | actual: 1000x696
+PASS | no header control is clipped at 1000x696 | outside or offscreen:  (window x 0..1000)
+PASS | no two header controls overlap at 1000x696 | 
+PASS | the gap from SourcePill to SwapSides is 10px | measured 10px
+PASS | the gap from SwapSides to TargetPill is 10px | measured 10px
+PASS | the gap from TargetPill to Compare is 14px | measured 14px
+PASS | the gap from Compare to ToggleTheme is 14px | measured 14px
+PASS | the gap from ToggleTheme to MoreMenu is 8px | measured 8px
+PASS | B: the object list fills after Compare | rows: 5
+PASS | B: the compared count matches the number of rows | status says 5, list has 5 rows ("Compared 5 objects · 5.4 s")
+PASS | B: the list carries the expected differences | looking for NewTable and OldTable in: dbo.Customers, Update (Table) dbo.Orders, Update (Table) dbo.Wide, Update (Table) dbo.OldTable, Add (Table) dbo.NewTable, Remove (Table)
+PASS | B: the list carries the changed table | looking for Customers
+PASS | B: both definition panes have an accessible name and id | id="SourceDefinition" name="Source definition" ; id="TargetDefinition" name="Target definition"
+PASS | B: Definitions shows DDL for the selected object | longest definition text: 266 chars, starts: CREATE TABLE [dbo].[Customers] ( [Id] int NOT NULL, [Name] nvarchar(80) NOT NULL, [City] nvarchar(60) NULL, 
+PASS | B: Script tab produces a script | script text: 7383 chars, starts: -- ============================================================ -- ICS COMPARE 3.0.31 - sync script -- Source : runnervm97w80\LOCALDB#54BE2BA4 / CompareA --
+PASS | B: search box is present | 
+PASS | B: search by name filters the list | rows now: 1 of 5 -> dbo.Customers, Update (Table)
+PASS | B: a search with no match empties the list | rows: 0
+PASS | B: search by type filters the list | rows for "table": 5
+PASS | B: the list has group tick boxes | check boxes: 5
+PASS | B: a group tick toggles | before On after Off
+PASS | B: the group tick toggles back | now On
+PASS | B: Ctrl+F focuses the search box | focused id: ObjectSearchBox
+PASS | B: the splitter can be dragged | top before 385 after 335
+PASS | B: Save script is present | 
+PASS | B: Save script opens a save dialog | dialog: Save sync script
+PASS | B: the script is written to disk | file: D:\a\ics-sql-compare\ics-sql-compare\artifacts\saved-script.sql

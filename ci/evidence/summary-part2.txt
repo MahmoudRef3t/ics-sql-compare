@@ -1,0 +1,35 @@
+PASS | F: the splash window is painted on every launch | missed on 0 runs
+PASS | A: main window opens | title: ICS COMPARE 3.0.31
+PASS | A source: pill is present | 
+PASS | A source: popover opens | 
+PASS | A source: popover has a close button | id="CloseSourcePopover" name="Close"
+PASS | A source: database picker is present | 
+PASS | A source: database list opens | 
+PASS | A source: database list shows no exception | exception text: 
+PASS | A source: database list shows CompareA | names: CompareA, CompareB, master, model, msdb, tempdb
+PASS | A source: a database row can be clicked | 
+PASS | A source: the clicked row is selected | selected: CompareA
+PASS | A source: the pill shows the chosen database | window texts: ICS | ICS COMPARE 3.0.31 | ?????? ????? ???????? | ?????? ??????? | CompareA | (localdb)\MSSQLLocalDB · Windows login | ? | ? | (pick a database) | no server yet · Windows login | ? | ?
+PASS | A target: pill is present | 
+PASS | A target: popover opens | 
+PASS | A target: popover has a close button | id="CloseTargetPopover" name="Close"
+PASS | A target: database picker is present | 
+PASS | A target: database list opens | 
+PASS | A target: database list shows no exception | exception text: 
+PASS | A target: database list shows CompareB | names: CompareA, CompareB, master, model, msdb, tempdb
+PASS | A target: a database row can be clicked | 
+PASS | A target: the clicked row is selected | selected: CompareB
+PASS | A target: the pill shows the chosen database | window texts: ICS | ICS COMPARE 3.0.31 | ?????? ????? ???????? | ?????? ??????? | CompareA | (localdb)\MSSQLLocalDB · Windows login | ? | ? | CompareB | (localdb)\MSSQLLocalDB · Windows login | ? | ?
+PASS | A: Compare is present | 
+PASS | A: Save script is disabled with no statements | IsEnabled=False
+FAIL | A: Copy is disabled with no statements | IsEnabled=missing
+PASS | A: Cancel is enabled during the read | IsEnabled=True id="CancelRead"
+PASS | A: pressing Cancel stops the read | card still up: False
+PASS | A: the window is clean after Cancel | rows: 0
+PASS | A: the comparing card Cancel carries the id CancelRead | id="CancelRead" name="Cancel the read"
+PASS | A: Save script is enabled once there are statements | IsEnabled=True
+PASS | A: Compare fills the object list | rows: 5
+PASS | A: no exception text on the window after Compare | found: 
+PASS | A: the object list fills after Compare | rows: 5
+PASS | A: the compared count matches the number of rows | status says 5, list has 5 rows ("Compared 5 objects · 4.0 s")
+PASS | A: the list carries the expected differences | looking for NewTable and OldTable in: dbo.Customers, Update (Table) dbo.Orders, Update (Table) dbo.Wide, Update (Table) dbo.OldTable, Add (Table) dbo.NewTable, Remove (Table)

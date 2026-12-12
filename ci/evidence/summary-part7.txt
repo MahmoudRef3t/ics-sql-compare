@@ -1,0 +1,29 @@
+PASS | I: the main window title carries the new name | title: ICS COMPARE 3.0.31
+PASS | K: the app starts for the changes tab | title: ICS COMPARE 3.0.31
+FAIL | K: the Arabic changes tab is on the main window | tabs: ; التغييرات seen 0 times
+FAIL | K: the changes tab shows the إضافة badge | count 0
+FAIL | K: the changes tab shows the حذف badge | count 0
+FAIL | K: the changes tab shows the تعديل badge | count 0
+FAIL | K: the changes tab lists grouped changes | rows 0
+FAIL | K: the Customers row is in the list | no list row whose name contains Customers
+FAIL | K: the Wide row with fifty-three changed columns is in the list | no list row whose name contains Wide
+PASS | J: the app starts for the picker check | title: ICS COMPARE 3.0.31
+FAIL | J: the source picker lists databases on all five attempts | item counts: 0, -2, 0, -2, 0
+FAIL | J: the target picker lists databases on all five attempts | item counts: 0, -2, 0, -2, 0
+PASS | L: the app starts for the startup picker check | main window at 711ms
+PASS | L: the source popover opens while the first read is still running | at 1175ms
+FAIL | L: the picker fills even when it is opened during the first read | items 0
+FAIL | L: the type dropdown is beside the search box | no combo box was found on the main window
+PASS | C source: pill is present | 
+PASS | C source: popover opens | 
+PASS | C source: database picker is present | 
+PASS | C source: database list opens | 
+FAIL | C source: the row CompareA can be clicked | 
+PASS | C source: Done is present | 
+PASS | C target: pill is present | 
+PASS | C target: popover opens | 
+PASS | C target: database picker is present | 
+PASS | C target: database list opens | 
+FAIL | C target: the row CompareB can be clicked | 
+PASS | C target: Done is present | 
+PASS | C: the frame burst produced at least 100 frames | frames: 209

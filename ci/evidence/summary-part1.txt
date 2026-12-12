@@ -1,0 +1,35 @@
+PASS | O: the window opens at 1280x720 | title: ICS COMPARE 3.0.31
+PASS | the gap from SourcePill to SwapSides is 10px | measured 10px
+PASS | the gap from SwapSides to TargetPill is 10px | measured 10px
+PASS | the gap from TargetPill to Compare is 14px | measured 14px
+PASS | the gap from Compare to ToggleTheme is 14px | measured 14px
+PASS | the gap from ToggleTheme to MoreMenu is 8px | measured 8px
+PASS | O: there is a way into screen mode at 1280x720 | ModeScreen found as ControlType.RadioButton; control types: ControlType.Button,ControlType.Edit,ControlType.List,ControlType.Pane,ControlType.RadioButton,ControlType.Text,ControlType.Thumb
+PASS | O: the mode switch actually moved to screen mode at 1280x720 | ModeDatabase selected=False, ModeScreen selected=True
+FAIL | O: screen mode after a read shows its own content, not the database object list at 1280x720 | headers:  (0); images: 0; filter present: False; pills: 
+PASS | O: the window opens at 1920x1080 | title: ICS COMPARE 3.0.31
+PASS | the gap from SourcePill to SwapSides is 10px | measured 10px
+PASS | the gap from SwapSides to TargetPill is 10px | measured 10px
+PASS | the gap from TargetPill to Compare is 14px | measured 14px
+PASS | the gap from Compare to ToggleTheme is 14px | measured 14px
+PASS | the gap from ToggleTheme to MoreMenu is 8px | measured 8px
+PASS | O: there is a way into screen mode at 1920x1080 | ModeScreen found as ControlType.RadioButton; control types: ControlType.Button,ControlType.Edit,ControlType.List,ControlType.Pane,ControlType.RadioButton,ControlType.Text,ControlType.Thumb
+PASS | O: the mode switch actually moved to screen mode at 1920x1080 | ModeDatabase selected=False, ModeScreen selected=True
+FAIL | O: screen mode after a read shows its own content, not the database object list at 1920x1080 | headers:  (0); images: 0; filter present: False; pills: 
+PASS | Q: the window opens maximised when the settings say so | style 0x17CF0000
+PASS | Q: the window is still maximised after a restart | style 0x17CF0000
+FAIL | R: nothing English is left on the window in Arabic mode | Latin-only strings: Drag to give the list or the lower pane more room | CompareA | CompareB | English | Search by name or type | Ready | Nothing has been read yet | Press Compare to read both databases. Until then nothing is read and nothing is written.
+FAIL | R: nothing Arabic is left on the window in English mode | Arabic strings left: ???? | ?? ??????? 8
+FAIL | N: the pair build lists databases | items -1
+FAIL | N: the single file lists databases | items -1
+PASS | M: the single file starts after its extraction folder was deleted | after deleting %TEMP%\.net: splash shown at 240 ms from process start (435 ms from the process being created) | main window shown at 556 ms from process start (747 ms from the process being created)
+PASS | F: cold 1 reaches a painted, responsive main window | main painted 840ms, responsive 858ms
+PASS | F: cold 2 reaches a painted, responsive main window | main painted 908ms, responsive 949ms
+PASS | F: cold 3 reaches a painted, responsive main window | main painted 832ms, responsive 845ms
+PASS | F: cold 4 reaches a painted, responsive main window | main painted 777ms, responsive 788ms
+PASS | F: cold 5 reaches a painted, responsive main window | main painted 816ms, responsive 829ms
+PASS | F: warm 1 reaches a painted, responsive main window | main painted 803ms, responsive 816ms
+PASS | F: warm 2 reaches a painted, responsive main window | main painted 801ms, responsive 813ms
+PASS | F: warm 3 reaches a painted, responsive main window | main painted 785ms, responsive 799ms
+PASS | F: warm 4 reaches a painted, responsive main window | main painted 804ms, responsive 818ms
+PASS | F: warm 5 reaches a painted, responsive main window | main painted 788ms, responsive 801ms
