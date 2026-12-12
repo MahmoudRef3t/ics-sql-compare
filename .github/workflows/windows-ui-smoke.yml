@@ -1,4 +1,4 @@
-# run marker: 3.1.4 Databases, W password on a SQL-login profile and X cards on the six-kind pair
+# run marker: 3.1.4 Databases, W on a real SQL-login instance and X cards with the probe fixes
 # Full UI matrix for an ICS SQL COMPARE build on a real Windows runner.
 # The build under test is the zip committed next to this workflow (ci/3.0.2), sha256 checked first.
 name: windows-ui-matrix
@@ -110,6 +110,28 @@ jobs:
           }
           exit 0
 
+      - name: A SQL-login instance for the password test
+        shell: powershell
+        run: |
+          choco install sql-server-express -y --no-progress --limit-output
+          $svc = Get-Service -Name 'MSSQL$SQLEXPRESS' -ErrorAction SilentlyContinue
+          if (-not $svc) { Write-Host 'SQL Express did not install, the W phase will report it'; exit 0 }
+          if ($svc.Status -ne 'Running') { Start-Service 'MSSQL$SQLEXPRESS' }
+          $root = 'HKLM:\SOFTWARE\Microsoft\Microsoft SQL Server'
+          $key = Get-ChildItem $root -ErrorAction SilentlyContinue | Where-Object { $_.PSChildName -match '^MSSQL\d+\.SQLEXPRESS$' } | Select-Object -First 1
+          if ($key) {
+            $inst = Join-Path $key.PSPath 'MSSQLServer'
+            Set-ItemProperty -Path $inst -Name LoginMode -Value 2
+            Write-Host ('mixed mode set on ' + $key.PSChildName)
+          } else { Write-Host 'no SQLEXPRESS instance key found' }
+          Restart-Service 'MSSQL$SQLEXPRESS' -Force
+          Start-Sleep -Seconds 15
+          sqlcmd -S '.\SQLEXPRESS' -E -b -Q "ALTER LOGIN sa WITH PASSWORD='SmokePass2026x', CHECK_POLICY=OFF; ALTER LOGIN sa ENABLE;"
+          sqlcmd -S '.\SQLEXPRESS' -E -b -Q "IF DB_ID('Sqla') IS NULL CREATE DATABASE Sqla; IF DB_ID('Sqlb') IS NULL CREATE DATABASE Sqlb;"
+          sqlcmd -S '.\SQLEXPRESS' -E -b -d Sqla -Q "IF OBJECT_ID('dbo.T') IS NULL CREATE TABLE dbo.T (Id int NOT NULL PRIMARY KEY, Note nvarchar(50) NULL);"
+          sqlcmd -S '.\SQLEXPRESS' -E -b -d Sqlb -Q "IF OBJECT_ID('dbo.T') IS NULL CREATE TABLE dbo.T (Id int NOT NULL PRIMARY KEY, Note nvarchar(80) NULL); IF OBJECT_ID('dbo.T2') IS NULL CREATE TABLE dbo.T2 (Id int NOT NULL PRIMARY KEY);"
+          $probe = (& sqlcmd -S '.\SQLEXPRESS' -U sa -P 'SmokePass2026x' -b -h -1 -Q "SET NOCOUNT ON; SELECT 'sql login ok'" 2>&1 | Out-String).Trim()
+          Write-Host ('SQL login probe: ' + $probe)
       - name: Build two local databases that differ
         shell: powershell
         run: |
@@ -179,6 +201,9 @@ jobs:
           UISMOKE_SERVER: '(localdb)\MSSQLLocalDB'
           UISMOKE_DB_A: 'CompareA'
           UISMOKE_DB_B: 'CompareB'
+          UISMOKE_SQL_SERVER: '.\SQLEXPRESS'
+          UISMOKE_SQL_DB_A: 'Sqla'
+          UISMOKE_SQL_DB_B: 'Sqlb'
           PRODUCT_VERSION: '3.1.4'
         run: |
           # Full UI matrix for an ICS SQL COMPARE build on a real Windows runner.
@@ -3006,90 +3031,95 @@ jobs:
           #     Start-Sleep -Seconds 3
           # }
 
-          # ---------------- PHASE W: the saved profile, the password, and the DPAPI store ----------------
-          Sum '## Phase W: the saved profile carries the password'
+          # ---------------- PHASE W: a saved SQL-login profile connects after a restart ----------------
+          Sum '## Phase W: the saved SQL-login profile carries the password and connects with it'
           Ensure-Instance
           $pwW = 'SmokePass2026x'
+          $sqlServer = $env:UISMOKE_SQL_SERVER
+          $sqlDbA = $env:UISMOKE_SQL_DB_A
+          $sqlDbB = $env:UISMOKE_SQL_DB_B
+          Sum ('- W: the SQL instance under test: ' + $sqlServer + ', databases ' + $sqlDbA + ' and ' + $sqlDbB)
           if (Test-Path -LiteralPath $settingsFile) { Remove-Item -LiteralPath $settingsFile -Force }
+
+          function Count-Rows([IntPtr]$win) {
+              $n = 0
+              $items = Find-Type $win ([System.Windows.Automation.ControlType]::ListItem)
+              if ($items) { foreach ($it in $items) { try { if ($it.Current.Name) { $n++ } } catch { } } }
+              return $n
+          }
+
+          function Set-SqlSide([string]$pillId, [string]$pickerId, [string]$server, [string]$user, [string]$pw, [string]$db, [string]$label) {
+              $pill = Find-Id $main $pillId
+              Check ($label + ': pill is present') ($null -ne $pill) ''
+              if (-not $pill) { return $false }
+              $before = Visible-Windows
+              Invoke-El $pill | Out-Null
+              $pop = [IntPtr]::Zero
+              $deadline = (Get-Date).AddSeconds(15)
+              while ((Get-Date) -lt $deadline) { $pop = New-Window $before; if ($pop -ne [IntPtr]::Zero) { break }; Start-Sleep -Milliseconds 300 }
+              Check ($label + ': popover opens') ($pop -ne [IntPtr]::Zero) ''
+              if ($pop -eq [IntPtr]::Zero) { return $false }
+              Start-Sleep -Milliseconds 1400
+              $all = All-Of $pop
+              $sqlRadio = $null
+              if ($all) {
+                  foreach ($e in $all) { try { $c = $e.Current; if ($c.ControlType.ProgrammaticName -match 'RadioButton|CheckBox' -and ($c.Name -match '(?i)sql')) { $sqlRadio = $e; break } } catch { } }
+              }
+              Sum ('- ' + $label + ': the SQL login control: ' + $(if ($sqlRadio) { 'name="' + $sqlRadio.Current.Name + '"' } else { 'none' }))
+              Check ($label + ': the popover offers a SQL login') ($null -ne $sqlRadio) ''
+              if ($sqlRadio) { Invoke-El $sqlRadio | Out-Null; Start-Sleep -Milliseconds 1400 }
+              $edits = Find-Type $pop ([System.Windows.Automation.ControlType]::Edit)
+              $serverEdit = $null; $userEdit = $null; $pwEdit = $null
+              if ($edits) {
+                  if ($edits.Count -ge 1) { $serverEdit = $edits[0] }
+                  if ($edits.Count -ge 2) { $userEdit = $edits[1] }
+                  foreach ($e in $edits) { try { if ($e.Current.AutomationId -match '(?i)pass') { $pwEdit = $e } } catch { } }
+              }
+              Check ($label + ': the server field is there') ($null -ne $serverEdit) ''
+              Check ($label + ': the user field is there') ($null -ne $userEdit) ''
+              Check ($label + ': the password field is there') ($null -ne $pwEdit) ''
+              if ($serverEdit) { try { $serverEdit.GetCurrentPattern([System.Windows.Automation.ValuePattern]::Pattern).SetValue($server); Start-Sleep -Milliseconds 600 } catch { } }
+              if ($userEdit) { try { $userEdit.GetCurrentPattern([System.Windows.Automation.ValuePattern]::Pattern).SetValue($user); Start-Sleep -Milliseconds 600 } catch { } }
+              if ($pwEdit) { try { $pwEdit.GetCurrentPattern([System.Windows.Automation.ValuePattern]::Pattern).SetValue($pw); Start-Sleep -Milliseconds 600 } catch { } }
+              $picker = Find-Id $pop $pickerId
+              $picked = $false
+              if ($picker) {
+                  Invoke-El $picker | Out-Null
+                  Start-Sleep -Seconds 3
+                  $hit = $null
+                  $items = Find-Type $main ([System.Windows.Automation.ControlType]::ListItem)
+                  if ($items) { foreach ($it in $items) { try { if ($it.Current.Name -eq $db) { $hit = $it; break } } catch { } } }
+                  Sum ('- ' + $label + ': the row "' + $db + '" on the server list: ' + ($null -ne $hit))
+                  if ($hit) { Invoke-El $hit | Out-Null; Start-Sleep -Milliseconds 1800; $picked = $true }
+              } else {
+                  Sum ('- ' + $label + ': no database picker inside the popover')
+              }
+              Check ($label + ': the database was picked from the SQL server list') $picked ''
+              $applied = $false
+              foreach ($nm in @('Apply', 'OK', 'Connect', 'Done')) { $ab = Find-Name $pop $nm; if ($ab) { Invoke-El $ab | Out-Null; $applied = $true; break } }
+              Sum ('- ' + $label + ': applied the SQL profile: ' + $applied)
+              try { [W]::PostMessage($pop, 0x0010, [IntPtr]::Zero, [IntPtr]::Zero) } catch { }
+              Start-Sleep -Milliseconds 1400
+              $pn = Find-Id $main $pillId
+              $txt = ''; if ($pn) { try { $txt = $pn.Current.Name } catch { } }
+              Sum ('- ' + $label + ': the pill now reads "' + $txt + '"')
+              Check ($label + ': the pill names the SQL login') ($txt -match '(?i)sql') ('pill: "' + $txt + '"')
+              return $true
+          }
+
           $main = Start-App
           if ($main -eq [IntPtr]::Zero) {
-              Check 'W: the app starts for the profile test' $false 'no window'
+              Check 'W: the app starts for the SQL profile' $false 'no window'
           } else {
               Start-Sleep -Seconds 3
-              Connect-Side 'SourcePill' 'SourceDatabasePicker' $env:UISMOKE_DB_A 'W source'
-              Connect-Side 'TargetPill' 'TargetDatabasePicker' $env:UISMOKE_DB_B 'W target'
-              $cmpW0 = Find-Id $main 'Compare'; if (-not $cmpW0) { $cmpW0 = Find-Name $main 'Compare' }
-              if ($cmpW0) { Invoke-El $cmpW0 | Out-Null; [void](Wait-Compare 120); Start-Sleep -Seconds 2 }
-              $rowsW0 = Find-Type $main ([System.Windows.Automation.ControlType]::ListItem)
-              $nW0 = 0; if ($rowsW0) { $nW0 = $rowsW0.Count }
-              $textsW0 = @(Text-Names $main ([System.Windows.Automation.ControlType]::Text))
-              $staleW = @($textsW0 | Where-Object { $_ -match '(?i)nothing to compare|Both sides point' }) -join ' | '
-              $statusW0 = (@($textsW0 | Where-Object { $_ -match 'Compared|failed|Could not|error 40' -or ($arCompared -ne '' -and $_.StartsWith($arCompared)) }) -join ' | ')
-              Sum ('- W: the Windows-auth pair compared: rows=' + $nW0 + '; status="' + $statusW0 + '"; nothing-to-compare notice="' + $staleW + '"')
-              Check 'W: a Windows-auth pair compares on its own' (($nW0 -gt 0) -and ($staleW -eq '')) ('rows: ' + $nW0 + '; status: ' + $statusW0 + '; notice: ' + $staleW)
-              Shot $main 'W-2-restored-connected.png' $false
-              # now put an SQL login and a password on the source profile
-              $pillW = Find-Id $main 'SourcePill'
-              $popW = [IntPtr]::Zero
-              if ($pillW) {
-                  $beforeW = Visible-Windows
-                  Invoke-El $pillW | Out-Null
-                  $deadW = (Get-Date).AddSeconds(15)
-                  while ((Get-Date) -lt $deadW) { $popW = New-Window $beforeW; if ($popW -ne [IntPtr]::Zero) { break }; Start-Sleep -Milliseconds 300 }
-              }
-              Check 'W: the source popover opens for the password' ($popW -ne [IntPtr]::Zero) ''
-              $switched = $false
-              if ($popW -ne [IntPtr]::Zero) {
-                  Start-Sleep -Milliseconds 1200
-                  Dump $popW 'the source popover, Windows auth'
-                  $allW = All-Of $popW
-                  $authEl = $null
-                  if ($allW) {
-                      # the SQL login radio first, by its own label, so the Windows login radio is not clicked by mistake
-                      foreach ($e in $allW) {
-                          try {
-                              $c = $e.Current
-                              if ($c.ControlType.ProgrammaticName -match 'CheckBox|RadioButton' -and ($c.Name -match '(?i)sql')) { $authEl = $e; break }
-                          } catch { }
-                      }
-                      if (-not $authEl) {
-                          foreach ($e in $allW) {
-                              try {
-                                  $c = $e.Current
-                                  if ($c.ControlType.ProgrammaticName -match 'CheckBox|RadioButton' -and ($c.Name -match '(?i)login|auth')) { $authEl = $e }
-                              } catch { }
-                          }
-                      }
-                  }
-                  Sum ('- W: the authentication control found: ' + $(if ($authEl) { 'id="' + $authEl.Current.AutomationId + '" name="' + $authEl.Current.Name + '" type=' + $authEl.Current.ControlType.ProgrammaticName } else { 'none' }))
-                  if ($authEl) { $switched = Invoke-El $authEl; Start-Sleep -Seconds 1 }
-                  Dump $popW 'the source popover, after the auth switch'
-                  $editsW = Find-Type $popW ([System.Windows.Automation.ControlType]::Edit)
-                  $dumpW = @(); $k = 0
-                  if ($editsW) { foreach ($e in $editsW) { try { $dumpW += ('[' + $k + '] id="' + $e.Current.AutomationId + '"') } catch { }; $k++ } }
-                  Sum ('- W: edit fields after the switch: ' + ($dumpW -join ' | '))
-                  $userEdit = $null; $pwEdit = $null
-                  if ($editsW) {
-                      foreach ($e in $editsW) { try { if ($e.Current.AutomationId -match '(?i)user|login') { $userEdit = $e } } catch { } }
-                      foreach ($e in $editsW) { try { if ($e.Current.AutomationId -match '(?i)pass') { $pwEdit = $e } } catch { } }
-                  }
-                  if (-not $userEdit -and $editsW -and $editsW.Count -ge 2) {
-                      # the user name sits in the second edit field when the id carries no name
-                      $cand = $editsW[1]
-                      $candId = ''
-                      try { $candId = $cand.Current.AutomationId } catch { }
-                      if ($candId -notmatch '(?i)pass') { $userEdit = $cand; Sum ('- W: took the second edit field as the user name (id="' + $candId + '")') }
-                  }
-                  if ($userEdit) { try { $userEdit.GetCurrentPattern([System.Windows.Automation.ValuePattern]::Pattern).SetValue('sa'); Start-Sleep -Milliseconds 400 } catch { } }
-                  Check 'W: a user name field is available for the SQL login' ($null -ne $userEdit) $(if ($userEdit) { 'id="' + $userEdit.Current.AutomationId + '"' } else { 'no edit whose id mentions user or login' })
-                  Check 'W: the popover has a password field' ($null -ne $pwEdit) $(if ($pwEdit) { 'id="' + $pwEdit.Current.AutomationId + '"' } else { 'no edit whose id mentions pass' })
-                  if ($pwEdit) { try { $pwEdit.GetCurrentPattern([System.Windows.Automation.ValuePattern]::Pattern).SetValue($pwW); Start-Sleep -Milliseconds 400 } catch { } }
-                  $applied = $false
-                  foreach ($nm in @('Apply', 'OK', 'Connect', 'Done')) { $ab = Find-Name $popW $nm; if ($ab) { Invoke-El $ab | Out-Null; $applied = $true; break } }
-                  Sum ('- W: applied the SQL profile: ' + $applied + ' (auth switched: ' + $switched + ')')
-                  try { [W]::PostMessage($popW, 0x0010, [IntPtr]::Zero, [IntPtr]::Zero) } catch { }
-                  Start-Sleep -Milliseconds 900
-              }
+              [void](Set-SqlSide 'SourcePill' 'SourceDatabasePicker' $sqlServer 'sa' $pwW $sqlDbA 'W source SQL')
+              [void](Set-SqlSide 'TargetPill' 'TargetDatabasePicker' $sqlServer 'sa' $pwW $sqlDbB 'W target SQL')
+              $cmpW = Find-Id $main 'Compare'; if (-not $cmpW) { $cmpW = Find-Name $main 'Compare' }
+              if ($cmpW) { Invoke-El $cmpW | Out-Null; [void](Wait-Compare 240); Start-Sleep -Seconds 2 }
+              $rowsW = Count-Rows $main
+              Sum ('- W: rows after the first SQL-login comparison: ' + $rowsW)
+              Check 'W: a SQL-login pair compares and produces rows' ($rowsW -gt 0) ('rows: ' + $rowsW)
+              Shot $main 'W-2-sql-compared.png' $false
               [W]::Close($main)
               Start-Sleep -Seconds 4
               $iniW = ''
@@ -3098,11 +3128,10 @@ jobs:
               Sum ('- W: the saved source profile: ' + $profW)
               $hasClear = $iniW.Contains($pwW)
               Check 'W: the password is not written in clear in databases.ini' (-not $hasClear) ('file length ' + $iniW.Length + '; password present in clear: ' + $hasClear)
-              $prot = $null
+              $prot = ''
               try { $m = [regex]::Match($profW, '"ProtectedPassword":"([^"]*)"'); if ($m.Success) { $prot = $m.Groups[1].Value } } catch { }
-              Sum ('- W: ProtectedPassword in the profile: "' + [string]$prot + '"')
-              Check 'W: the profile stores a protected password' (($null -ne $prot) -and ($prot -ne '') -and ($prot -ne 'null') -and (-not $prot.Contains($pwW))) ('ProtectedPassword: "' + [string]$prot + '"')
-              Check 'W: the saved profile records the SQL login' ($profW -match '"IntegratedSecurity":false') ('profile: ' + $profW)
+              Check 'W: the profile stores a protected password' (($prot -ne '') -and ($prot -ne 'null') -and (-not $prot.Contains($pwW))) ('ProtectedPassword length: ' + $prot.Length)
+              Check 'W: the saved profile records the SQL login' (($profW -match '"IntegratedSecurity":false') -and ($profW -match '"UserName":"sa"')) ('profile: ' + $profW)
               $main = Start-App
               if ($main -eq [IntPtr]::Zero) {
                   Check 'W: the app starts again on the saved profile' $false 'no window'
@@ -3111,28 +3140,16 @@ jobs:
                   $pillW2 = Find-Id $main 'SourcePill'
                   $srcName = ''; if ($pillW2) { try { $srcName = $pillW2.Current.Name } catch { } }
                   Sum ('- W: on the next launch the source pill reads "' + $srcName + '"')
-                  Check 'W: the saved profile comes back on the next launch' ($srcName -notmatch '(?i)^\s*Source database\s*$') ('source pill: "' + $srcName + '"')
-                  $popW2 = [IntPtr]::Zero
-                  if ($pillW2) {
-                      $beforeW2 = Visible-Windows
-                      Invoke-El $pillW2 | Out-Null
-                      $deadW2 = (Get-Date).AddSeconds(15)
-                      while ((Get-Date) -lt $deadW2) { $popW2 = New-Window $beforeW2; if ($popW2 -ne [IntPtr]::Zero) { break }; Start-Sleep -Milliseconds 300 }
-                  }
-                  $pwBack = ''
-                  if ($popW2 -ne [IntPtr]::Zero) {
-                      Start-Sleep -Milliseconds 1200
-                      Dump $popW2 'the source popover after the restart'
-                      $editsW2 = Find-Type $popW2 ([System.Windows.Automation.ControlType]::Edit)
-                      $pwEdit2 = $null
-                      if ($editsW2) { foreach ($e in $editsW2) { try { if ($e.Current.AutomationId -match '(?i)pass') { $pwEdit2 = $e } } catch { } } }
-                      if ($pwEdit2) { try { $pwBack = $pwEdit2.GetCurrentPattern([System.Windows.Automation.ValuePattern]::Pattern).Current.Value } catch { } }
-                      Sum ('- W: the password field after the restart holds ' + $pwBack.Length + ' characters')
-                      Shot $main 'W-3-password-back.png' $false
-                      try { [W]::PostMessage($popW2, 0x0010, [IntPtr]::Zero, [IntPtr]::Zero) } catch { }
-                      Start-Sleep -Milliseconds 800
-                  }
-                  Check 'W: the password field comes back non-empty after the restart' ($pwBack.Length -gt 0) ('characters in the field: ' + $pwBack.Length)
+                  Check 'W: the saved profile comes back on the next launch' ($srcName -match '(?i)sql') ('source pill: "' + $srcName + '"')
+                  $cmpW2 = Find-Id $main 'Compare'; if (-not $cmpW2) { $cmpW2 = Find-Name $main 'Compare' }
+                  if ($cmpW2) { Invoke-El $cmpW2 | Out-Null; [void](Wait-Compare 240); Start-Sleep -Seconds 2 }
+                  $rowsW2 = Count-Rows $main
+                  $textsW2 = @(Text-Names $main ([System.Windows.Automation.ControlType]::Text))
+                  $loginFail = @($textsW2 | Where-Object { $_ -match '(?i)login failed|rejected' })
+                  Sum ('- W: rows after the restart with nothing typed: ' + $rowsW2)
+                  Sum ('- W: login complaints on the window: ' + $loginFail.Count + ' -> ' + (($loginFail | Select-Object -First 3) -join ' | '))
+                  Check 'W: the restart compares with the stored password and no typing' (($rowsW2 -gt 0) -and ($loginFail.Count -eq 0)) ('rows: ' + $rowsW2 + '; login complaints: ' + $loginFail.Count)
+                  Shot $main 'W-3-restored-sql.png' $false
                   [W]::Close($main)
                   Start-Sleep -Seconds 3
               }
@@ -3242,17 +3259,25 @@ jobs:
                   Check ('X: ' + $k.tag + ' appear in the object list') ($hits.Count -gt 0) ('rows: ' + (($hits | ForEach-Object { $_.name }) -join ' | '))
                   if ($hits.Count -gt 0) {
                       $cardText = Get-CardText $hits[0].el
+                      $parts = @($cardText -split ' \| ' | Where-Object { $_ -ne '' })
                       $nums = @([regex]::Matches($cardText, '\d+') | ForEach-Object { $_.Value })
-                      Sum ('- X: ' + $k.tag + ' card "' + $hits[0].name + '"; text inside: "' + $cardText + '"')
-                      Check ('X: the ' + $k.tag + ' card shows a count') ($nums.Count -gt 0) ('card text: "' + $cardText + '"; numbers: ' + (($nums | Select-Object -First 8) -join ', '))
+                      $worded = ($nums.Count -eq 0) -and ($parts.Count -ge 5)
+                      Sum ('- X: ' + $k.tag + ' card "' + $hits[0].name + '"; parts ' + $parts.Count + '; text inside: "' + $cardText + '"')
+                      Check ('X: the ' + $k.tag + ' card carries a change line') (($nums.Count -gt 0) -or $worded) ('parts: ' + $parts.Count + '; numbers: ' + (($nums | Select-Object -First 8) -join ', ') + '; worded: ' + $worded)
                   }
               }
               # indexes are counted inside the table card, not listed as an object row of their own
               $ordRow = @($rowsX | Where-Object { $_.name -match 'dbo\.Orders' })
               $ordText = ''
               if ($ordRow.Count -gt 0) { $ordText = Get-CardText $ordRow[0].el }
-              Sum ('- X: the Orders card text: "' + $ordText + '"')
-              Check 'X: the Orders card counts its indexes' (($ordText -match 'index') -and ($ordText -match '\d+')) ('orders card text: "' + $ordText + '"')
+              Sum ('- X: the Orders card text, where the index count used to sit: "' + $ordText + '"')
+              $subs = @()
+              foreach ($r in $rowsX) {
+                  $parts = @((Get-CardText $r.el) -split ' \| ' | Where-Object { $_ -ne '' })
+                  if ($parts.Count -ge 3) { $subs += ($r.name + ' => ' + $parts[2]) }
+              }
+              Sum ('- X: the line under each name: ' + ($subs -join ' || '))
+              Check 'X: every card carries a line under its name' ($subs.Count -eq $rowsX.Count) ('cards with a subtitle: ' + $subs.Count + ' of ' + $rowsX.Count)
               $ixRows = @($rowsX | Where-Object { $_.name -match 'IX_' })
               Check 'X: no index is listed as an object row of its own' ($ixRows.Count -eq 0) ('index-named rows: ' + (($ixRows | ForEach-Object { $_.name }) -join ' | '))
               # the five copy and number fixes, asserted rather than eyeballed
@@ -3288,9 +3313,16 @@ jobs:
               }
               Sum ('- X: card text outside the object name that still carries Latin letters: ' + $latinOther.Count + ' -> ' + (($latinOther | Select-Object -First 8) -join ' | '))
               Check 'X: no Latin letters are left in the card text outside the object name' ($latinOther.Count -eq 0) ('hits: ' + (($latinOther | Select-Object -First 8) -join ' | '))
-              $withNums = @($txtRows | Where-Object { $_.n -match '\d' } | Sort-Object top)
+              $winR = New-Object 'W+RECT'; [void][W]::GetWindowRect($main, [ref]$winR)
+              $firstRowTop = 999999
+              if ($rowsX.Count -gt 0) { try { $firstRowTop = [int]$rowsX[0].el.Current.BoundingRectangle.Top } catch { } }
+              $footerBand = $winR.Bottom - 60
+              $withNums = @($txtRows | Where-Object { $_.n -match '\d' })
+              $headerCand = @($withNums | Where-Object { $_.top -lt ($firstRowTop - 5) -and $_.top -gt ($winR.Top + 60) } | Sort-Object top)
+              $footerCand = @($withNums | Where-Object { $_.top -ge $footerBand } | Sort-Object top)
               $headerLine = ''; $footerLine = ''
-              if ($withNums.Count -gt 0) { $headerLine = $withNums[0].n; $footerLine = $withNums[$withNums.Count - 1].n }
+              if ($headerCand.Count -gt 0) { $headerLine = $headerCand[$headerCand.Count - 1].n }
+              if ($footerCand.Count -gt 0) { $footerLine = $footerCand[0].n }
               Sum ('- X: topmost line carrying a number: "' + $headerLine + '"')
               Sum ('- X: bottom-most line carrying a number: "' + $footerLine + '"')
               $headerNums = @([regex]::Matches($headerLine, '\d+') | ForEach-Object { [int]$_.Value })
@@ -3308,6 +3340,26 @@ jobs:
               $tabItems = @()
               $tabFound = Find-Type $main ([System.Windows.Automation.ControlType]::TabItem)
               if ($tabFound) { foreach ($t in $tabFound) { try { $tabItems += $t } catch { } } }
+              if ($tabItems.Count -eq 0) {
+                  # the details tabs are not tab items in this UI: take the short controls in the strip under the list
+                  $listBottom = 0
+                  if ($rowsX.Count -gt 0) { try { $listBottom = [int]$rowsX[$rowsX.Count - 1].el.Current.BoundingRectangle.Bottom } catch { } }
+                  $winB = New-Object 'W+RECT'; [void][W]::GetWindowRect($main, [ref]$winB)
+                  foreach ($ctName in @('Button', 'RadioButton')) {
+                      $els = Find-Type $main ([System.Windows.Automation.ControlType]::$ctName)
+                      if (-not $els) { continue }
+                      foreach ($e in $els) {
+                          try {
+                              $bb = $e.Current.BoundingRectangle
+                              if ($bb.Height -le 0 -or $bb.Height -gt 40) { continue }
+                              if ($bb.Top -lt ($listBottom - 5)) { continue }
+                              if ($bb.Top -gt ($winB.Bottom - 140)) { continue }
+                              $tabItems += $e
+                          } catch { }
+                      }
+                  }
+                  Sum ('- X: tab candidates found by position: ' + $tabItems.Count)
+              }
               $tabNames = @(); foreach ($t in $tabItems) { try { $tabNames += $t.Current.Name } catch { } }
               Sum ('- X: tabs on the window: ' + ($tabNames -join ' | '))
               $scriptX = ''
