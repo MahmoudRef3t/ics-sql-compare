@@ -1,4 +1,4 @@
-# run marker: 3.3.8 connection popover - the launch job opens the popover and records every element in both modes, then the ui job runs the pass
+# run marker: 3.3.8 connection popover - a separate step opens the popover and records every element in both modes
 # Full UI matrix for an ICS SQL COMPARE build on a real Windows runner.
 # The build under test is the zip committed next to this workflow (ci/3.0.2), sha256 checked first.
 name: windows-ui-matrix
@@ -81,9 +81,6 @@ jobs:
           '  [DllImport("user32.dll")] public static extern bool SetProcessDPIAware();'
           '  [DllImport("user32.dll")] public static extern int GetWindowLong(IntPtr h, int i);'
           '  public static bool Rtl(IntPtr h) { return (GetWindowLong(h, -20) & 0x400000) != 0; }'
-          '  [DllImport("user32.dll")] public static extern bool SetCursorPos(int x, int y);'
-          '  [DllImport("user32.dll")] public static extern void mouse_event(uint f, uint x, uint y, uint d, IntPtr e);'
-          '  public static void Click(int x, int y) { SetCursorPos(x, y); System.Threading.Thread.Sleep(120); mouse_event(0x0002, 0, 0, 0, IntPtr.Zero); System.Threading.Thread.Sleep(40); mouse_event(0x0004, 0, 0, 0, IntPtr.Zero); }'
           '  [StructLayout(LayoutKind.Sequential)] public struct RECT { public int Left; public int Top; public int Right; public int Bottom; }'
           '  public static List<IntPtr> ForPid(uint pid) { var list = new List<IntPtr>(); EnumWindows(delegate(IntPtr h, IntPtr l) { uint p; GetWindowThreadProcessId(h, out p); if (p == pid && IsWindowVisible(h)) list.Add(h); return true; }, IntPtr.Zero); return list; }'
           '  public static string Title(IntPtr h) { var sb = new StringBuilder(512); GetWindowText(h, sb, 512); return sb.ToString(); }'
@@ -152,54 +149,6 @@ jobs:
                   $i = $i + 1
               }
               if ($p.HasExited) { Note ('PROCESS-ALIVE: no, code ' + $p.ExitCode) } else { Note 'PROCESS-ALIVE: yes' }
-              # the connection popover, opened for discovery: what is in it, in both modes
-              $popBefore = @([W]::ForPid([uint32]$p.Id))
-              $pill = $null
-              $elMain = [System.Windows.Automation.AutomationElement]::FromHandle($main)
-              $allEl = $elMain.FindAll([System.Windows.Automation.TreeScope]::Descendants, [System.Windows.Automation.Condition]::TrueCondition)
-              foreach ($e in $allEl) { try { if ($e.Current.AutomationId -eq 'SourcePill') { $pill = $e; break } } catch { } }
-              if (-not $pill) { foreach ($e in $allEl) { try { if ($e.Current.Name -match '(?i)pick a database|source database') { $pill = $e; break } } catch { } } }
-              if ($pill) {
-                  $pr = $pill.Current.BoundingRectangle
-                      Note ('PILL: id=' + $pill.Current.AutomationId + ' name=' + $pill.Current.Name + ' at ' + [int]$pr.Left + ',' + [int]$pr.Top + ' ' + [int]$pr.Width + 'x' + [int]$pr.Height)
-                      [W]::Click([int]($pr.Left + ($pr.Width / 2)), [int]($pr.Top + ($pr.Height / 2)))
-                      Start-Sleep -Seconds 3
-                      Shot-Win $main 'P-1-popover-open.png'
-                      $pops = @()
-                      foreach ($h in @([W]::ForPid([uint32]$p.Id))) { if ($popBefore -notcontains $h) { $pops += $h } }
-                      Note ('NEW-TOP-LEVEL-WINDOWS: ' + $pops.Count)
-                      $elMain2 = [System.Windows.Automation.AutomationElement]::FromHandle($main)
-                      $now = $elMain2.FindAll([System.Windows.Automation.TreeScope]::Descendants, [System.Windows.Automation.Condition]::TrueCondition)
-                      Note ('ELEMENTS-NOW: ' + $now.Count + ' (was ' + $allEl.Count + ')')
-                      foreach ($e in $now) {
-                          try {
-                              $c = $e.Current
-                              if ($c.Name -or $c.AutomationId) { Note ('  EL: ' + $c.ControlType.ProgrammaticName.Replace('ControlType.','') + ' | id=' + $c.AutomationId + ' | name=' + $c.Name + ' | focus=' + $c.HasKeyboardFocus + ' | at ' + [int]$c.BoundingRectangle.Left + ',' + [int]$c.BoundingRectangle.Top) }
-                          } catch { }
-                      }
-                      foreach ($h in $pops) {
-                          Note ('POPOVER-WINDOW: "' + [W]::Title($h) + '"')
-                          Shot-Win $h 'P-2-popover-window.png'
-                          $pe = [System.Windows.Automation.AutomationElement]::FromHandle($h)
-                          foreach ($e in $pe.FindAll([System.Windows.Automation.TreeScope]::Descendants, [System.Windows.Automation.Condition]::TrueCondition)) { try { $c = $e.Current; Note ('  POP-EL: ' + $c.ControlType.ProgrammaticName.Replace('ControlType.','') + ' | id=' + $c.AutomationId + ' | name=' + $c.Name + ' | focus=' + $c.HasKeyboardFocus) } catch { } }
-                      }
-                      $sd = $null
-                      foreach ($e in $now) { try { if ($e.Current.Name -match '(?i)server details') { $sd = $e; break } } catch { } }
-                      if ($sd) {
-                          $sr = $sd.Current.BoundingRectangle
-                          Note ('SERVER-DETAILS: ' + $sd.Current.ControlType.ProgrammaticName + ' at ' + [int]$sr.Left + ',' + [int]$sr.Top)
-                          [W]::Click([int]($sr.Left + ($sr.Width / 2)), [int]($sr.Top + ($sr.Height / 2)))
-                          Start-Sleep -Seconds 3
-                          Shot-Win $main 'P-3-server-details.png'
-                          $elMain3 = [System.Windows.Automation.AutomationElement]::FromHandle($main)
-                          foreach ($e in $elMain3.FindAll([System.Windows.Automation.TreeScope]::Descendants, [System.Windows.Automation.Condition]::TrueCondition)) {
-                              try {
-                                  $c = $e.Current
-                                  if ($c.Name -or $c.AutomationId) { Note ('  EL3: ' + $c.ControlType.ProgrammaticName.Replace('ControlType.','') + ' | id=' + $c.AutomationId + ' | name=' + $c.Name + ' | focus=' + $c.HasKeyboardFocus) }
-                              } catch { }
-                          }
-                      } else { Note 'no server details element found by name after the click' }
-              } else { Note 'no SourcePill element found at all' }
           } else {
               Note 'WINDOW-OPENED: no'
               Note ('PROCESS-ALIVE: ' + (-not $p.HasExited))
@@ -210,6 +159,109 @@ jobs:
           $script:lines | Set-Content -Path (Join-Path $out 'launch.txt') -Encoding UTF8
           Write-Host '--- launch.txt ---'
           Get-Content (Join-Path $out 'launch.txt')
+
+      - name: Open the connection popover and record what is in it
+        shell: powershell
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $out = 'ci/evidence338bb/launch'
+          New-Item -ItemType Directory -Force -Path $out | Out-Null
+          $script:lines = @()
+          function Note([string]$t) { $script:lines += $t; Write-Host $t }
+          Add-Type -AssemblyName UIAutomationClient
+          Add-Type -AssemblyName UIAutomationTypes
+          Add-Type -AssemblyName System.Drawing
+          $src = @(
+          'using System;'
+          'using System.Text;'
+          'using System.Collections.Generic;'
+          'using System.Runtime.InteropServices;'
+          'public static class W {'
+          '  public delegate bool EnumProc(IntPtr h, IntPtr l);'
+          '  [DllImport("user32.dll")] public static extern bool EnumWindows(EnumProc cb, IntPtr l);'
+          '  [DllImport("user32.dll")] public static extern uint GetWindowThreadProcessId(IntPtr h, out uint pid);'
+          '  [DllImport("user32.dll")] public static extern bool IsWindowVisible(IntPtr h);'
+          '  [DllImport("user32.dll", CharSet = CharSet.Unicode)] public static extern int GetWindowText(IntPtr h, StringBuilder s, int n);'
+          '  [DllImport("user32.dll")] public static extern bool GetWindowRect(IntPtr h, out RECT r);'
+          '  [DllImport("user32.dll")] public static extern bool PrintWindow(IntPtr h, IntPtr hdc, uint flags);'
+          '  [DllImport("user32.dll")] public static extern bool SetProcessDPIAware();'
+          '  [DllImport("user32.dll")] public static extern bool SetCursorPos(int x, int y);'
+          '  [DllImport("user32.dll")] public static extern void mouse_event(uint f, uint x, uint y, uint d, IntPtr e);'
+          '  [StructLayout(LayoutKind.Sequential)] public struct RECT { public int Left; public int Top; public int Right; public int Bottom; }'
+          '  public static List<IntPtr> ForPid(uint pid) { var list = new List<IntPtr>(); EnumWindows(delegate(IntPtr h, IntPtr l) { uint p; GetWindowThreadProcessId(h, out p); if (p == pid && IsWindowVisible(h)) list.Add(h); return true; }, IntPtr.Zero); return list; }'
+          '  public static string Title(IntPtr h) { var sb = new StringBuilder(512); GetWindowText(h, sb, 512); return sb.ToString(); }'
+          '  public static void Click(int x, int y) { SetCursorPos(x, y); System.Threading.Thread.Sleep(150); mouse_event(0x0002, 0, 0, 0, IntPtr.Zero); System.Threading.Thread.Sleep(60); mouse_event(0x0004, 0, 0, 0, IntPtr.Zero); }'
+          '}'
+          ) -join "`n"
+          Add-Type -TypeDefinition $src -Language CSharp
+          [void][W]::SetProcessDPIAware()
+          function Shot-Win([IntPtr]$h, [string]$name) {
+              $r = New-Object 'W+RECT'
+              if (-not [W]::GetWindowRect($h, [ref]$r)) { Note ('- no bounds for ' + $name); return }
+              $w = $r.Right - $r.Left; $hh = $r.Bottom - $r.Top
+              if ($w -lt 8 -or $hh -lt 8) { return }
+              $bmp = New-Object System.Drawing.Bitmap($w, $hh)
+              $g = [System.Drawing.Graphics]::FromImage($bmp); $hdc = $g.GetHdc()
+              [void][W]::PrintWindow($h, $hdc, 2)
+              $g.ReleaseHdc($hdc); $g.Dispose()
+              $bmp.Save((Join-Path $PWD ($out + '/' + $name)), [System.Drawing.Imaging.ImageFormat]::Png); $bmp.Dispose()
+              Note ('- photographed ' + $name)
+          }
+          $exe = Join-Path $PWD 'app/IcsCompare.exe'
+          $p = Start-Process -FilePath $exe -PassThru
+          Note ('POPOVER-RUN PROCESS-ID: ' + $p.Id)
+          $main = [IntPtr]::Zero
+          $deadline = (Get-Date).AddSeconds(45)
+          while ((Get-Date) -lt $deadline) {
+              Start-Sleep -Seconds 2
+              foreach ($h in @([W]::ForPid([uint32]$p.Id))) { if ([W]::Title($h) -match 'ICS COMPARE') { $main = $h; break } }
+              if ($main -ne [IntPtr]::Zero) { break }
+          }
+          Note ('MAIN-WINDOW: ' + ($main -ne [IntPtr]::Zero) + ' "' + [W]::Title($main) + '"')
+          if ($main -ne [IntPtr]::Zero) {
+              Start-Sleep -Seconds 3
+              $root = [System.Windows.Automation.AutomationElement]::FromHandle($main)
+              $all = $root.FindAll([System.Windows.Automation.TreeScope]::Descendants, [System.Windows.Automation.Condition]::TrueCondition)
+              Note ('ELEMENTS-BEFORE: ' + $all.Count)
+              $pill = $null
+              foreach ($e in $all) { try { if ($e.Current.AutomationId -eq 'SourcePill') { $pill = $e; break } } catch { } }
+              if ($pill) {
+                  $pr = $pill.Current.BoundingRectangle
+                  Note ('PILL: id=' + $pill.Current.AutomationId + ' name=' + $pill.Current.Name + ' at ' + [int]$pr.Left + ',' + [int]$pr.Top + ' ' + [int]$pr.Width + 'x' + [int]$pr.Height)
+                  [W]::Click([int]($pr.Left + ($pr.Width / 2)), [int]($pr.Top + ($pr.Height / 2)))
+                  Start-Sleep -Seconds 3
+                  Shot-Win $main 'P-1-popover-open.png'
+                  $root2 = [System.Windows.Automation.AutomationElement]::FromHandle($main)
+                  $now = $root2.FindAll([System.Windows.Automation.TreeScope]::Descendants, [System.Windows.Automation.Condition]::TrueCondition)
+                  Note ('ELEMENTS-AFTER-OPEN: ' + $now.Count)
+                  foreach ($e in $now) {
+                      try {
+                          $c = $e.Current
+                          if ($c.Name -or $c.AutomationId) { Note ('  EL: ' + $c.ControlType.ProgrammaticName.Replace('ControlType.','') + ' | id=' + $c.AutomationId + ' | name=' + $c.Name + ' | focus=' + $c.HasKeyboardFocus + ' | at ' + [int]$c.BoundingRectangle.Left + ',' + [int]$c.BoundingRectangle.Top) }
+                      } catch { }
+                  }
+                  $sd = $null
+                  foreach ($e in $now) { try { if ($e.Current.Name -match '(?i)server details') { $sd = $e; break } } catch { } }
+                  if ($sd) {
+                      $sr = $sd.Current.BoundingRectangle
+                      Note ('SERVER-DETAILS: ' + $sd.Current.ControlType.ProgrammaticName + ' at ' + [int]$sr.Left + ',' + [int]$sr.Top)
+                      [W]::Click([int]($sr.Left + ($sr.Width / 2)), [int]($sr.Top + ($sr.Height / 2)))
+                      Start-Sleep -Seconds 3
+                      Shot-Win $main 'P-2-server-details.png'
+                      $root3 = [System.Windows.Automation.AutomationElement]::FromHandle($main)
+                      foreach ($e in $root3.FindAll([System.Windows.Automation.TreeScope]::Descendants, [System.Windows.Automation.Condition]::TrueCondition)) {
+                          try {
+                              $c = $e.Current
+                              if ($c.Name -or $c.AutomationId) { Note ('  EL2: ' + $c.ControlType.ProgrammaticName.Replace('ControlType.','') + ' | id=' + $c.AutomationId + ' | name=' + $c.Name + ' | focus=' + $c.HasKeyboardFocus) }
+                          } catch { }
+                      }
+                  } else { Note 'no server details element found after the click' }
+              } else { Note 'no SourcePill element found' }
+              try { $p | Stop-Process -Force } catch { }
+          }
+          $script:lines | Set-Content -Path (Join-Path $out 'popover.txt') -Encoding UTF8
+          Write-Host '--- popover.txt ---'
+          Get-Content (Join-Path $out 'popover.txt')
 
       - name: Save the launch evidence to the branch
         if: always()
