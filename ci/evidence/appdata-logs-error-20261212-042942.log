@@ -1,0 +1,74 @@
+﻿ICS COMPARE 3.0.37.0
+When:    2026-12-12 04:29:42
+What:    المقارنة فشلت
+Source:  (localdb)MSSQLLocalDB / CompareA
+Target:  (localdb)MSSQLLocalDB / CompareB
+
+
+LocalDB attempts:
+  04:29:06.410  compare against Data Source=(localdb)MSSQLLocalDB;Initial Catalog=CompareB;Integrated Security=True;Connect Timeout=15;Trust Server Certificate=True;Application Name="ICS COMPARE"
+  04:29:06.410  instance name read from the connection string: (none)
+  04:29:06.410  start: exit 0, state unknown, tool (not found), output 
+  04:29:08.925  attempt 1: failed after 0 ms, error number 53, state unknown, A network-related or instance-specific error occurred while establishing a connection to SQL Server. The server was not found or was not accessible. Verify that
+  04:29:08.925  restart before attempt 2: exit 0, state unknown
+  04:29:08.927  attempt 1: failed after 0 ms, error number 53, state unknown, A network-related or instance-specific error occurred while establishing a connection to SQL Server. The server was not found or was not accessible. Verify that
+  04:29:08.927  restart before attempt 2: exit 0, state unknown
+  04:29:11.948  attempt 2: failed after 500 ms, error number 53, state unknown, A network-related or instance-specific error occurred while establishing a connection to SQL Server. The server was not found or was not accessible. Verify that
+  04:29:11.948  restart before attempt 3: exit 0, state unknown
+  04:29:11.964  attempt 2: failed after 500 ms, error number 53, state unknown, A network-related or instance-specific error occurred while establishing a connection to SQL Server. The server was not found or was not accessible. Verify that
+  04:29:11.964  restart before attempt 3: exit 0, state unknown
+  04:29:15.474  attempt 3: failed after 1500 ms, error number 53, state unknown, A network-related or instance-specific error occurred while establishing a connection to SQL Server. The server was not found or was not accessible. Verify that
+  04:29:15.474  restart before attempt 4: exit 0, state unknown
+  04:29:15.480  attempt 3: failed after 1500 ms, error number 53, state unknown, A network-related or instance-specific error occurred while establishing a connection to SQL Server. The server was not found or was not accessible. Verify that
+  04:29:15.480  restart before attempt 4: exit 0, state unknown
+  04:29:19.981  attempt 4: failed after 3500 ms, error number 53, state unknown, A network-related or instance-specific error occurred while establishing a connection to SQL Server. The server was not found or was not accessible. Verify that
+  04:29:19.981  restart before attempt 5: exit 0, state unknown
+  04:29:19.994  attempt 4: failed after 3500 ms, error number 53, state unknown, A network-related or instance-specific error occurred while establishing a connection to SQL Server. The server was not found or was not accessible. Verify that
+  04:29:19.994  restart before attempt 5: exit 0, state unknown
+  04:29:25.504  attempt 5: failed after 6500 ms, error number 53, state unknown, A network-related or instance-specific error occurred while establishing a connection to SQL Server. The server was not found or was not accessible. Verify that
+  04:29:25.504  restart before attempt 6: exit 0, state unknown
+  04:29:25.525  attempt 5: failed after 6500 ms, error number 53, state unknown, A network-related or instance-specific error occurred while establishing a connection to SQL Server. The server was not found or was not accessible. Verify that
+  04:29:25.525  restart before attempt 6: exit 0, state unknown
+  04:29:31.013  attempt 6: failed after 9500 ms, error number 64, state unknown, A network-related or instance-specific error occurred while establishing a connection to SQL Server. The server was not found or was not accessible. Verify that
+  04:29:31.013  restart before attempt 7: exit 0, state unknown
+  04:29:31.049  attempt 6: failed after 9500 ms, error number 53, state unknown, A network-related or instance-specific error occurred while establishing a connection to SQL Server. The server was not found or was not accessible. Verify that
+  04:29:31.049  restart before attempt 7: exit 0, state unknown
+  04:29:36.533  attempt 7: failed after 12500 ms, error number 53, state unknown, A network-related or instance-specific error occurred while establishing a connection to SQL Server. The server was not found or was not accessible. Verify that
+  04:29:36.533  restart before attempt 8: exit 0, state unknown
+  04:29:36.580  attempt 7: failed after 12500 ms, error number 53, state unknown, A network-related or instance-specific error occurred while establishing a connection to SQL Server. The server was not found or was not accessible. Verify that
+  04:29:36.580  restart before attempt 8: exit 0, state unknown
+  04:29:42.043  attempt 8: failed after 15500 ms, error number 53, state unknown, A network-related or instance-specific error occurred while establishing a connection to SQL Server. The server was not found or was not accessible. Verify that
+  04:29:42.043  restart before attempt 9: exit 0, state unknown
+  04:29:42.043  gave up after 8 attempts and 15500 ms
+  04:29:42.106  attempt 8: failed after 15500 ms, error number 53, state unknown, A network-related or instance-specific error occurred while establishing a connection to SQL Server. The server was not found or was not accessible. Verify that
+  04:29:42.106  restart before attempt 9: exit 0, state unknown
+  04:29:42.106  gave up after 8 attempts and 15500 ms
+
+Microsoft.Data.SqlClient.SqlException (0x80131904): A network-related or instance-specific error occurred while establishing a connection to SQL Server. The server was not found or was not accessible. Verify that the instance name is correct and that SQL Server is configured to allow remote connections. (provider: Named Pipes Provider, error: 40 - Could not open a connection to SQL Server)
+ ---> System.ComponentModel.Win32Exception (53): The network path was not found.
+   at SchemaCompare.Data.SqlServer.LocalDb.OpenWithRetry(String connectionString, Action`1 open)
+   at SchemaCompare.Data.SqlServer.SqlConnectionQueryProvider.GetConnection()
+   at SchemaCompare.Data.SqlServer.SqlConnectionQueryProvider.Query(String sql, CancellationToken token)
+   at SchemaCompare.Core.Sql.SqlServerSchemaReader.Query(String sql, CancellationToken token)
+   at SchemaCompare.Core.Sql.SqlServerSchemaReader.ReadDigests(SchemaScope scope, Action`1 onPhase, CancellationToken token)
+   at SchemaCompare.Core.Sql.PairedSchemaReader.<>c__DisplayClass3_0.<Read>b__0()
+   at System.Threading.Tasks.Task`1.InnerInvoke()
+   at System.Threading.ExecutionContext.RunFromThreadPoolDispatchLoop(Thread threadPoolThread, ExecutionContext executionContext, ContextCallback callback, Object state)
+--- End of stack trace from previous location ---
+   at System.Threading.ExecutionContext.RunFromThreadPoolDispatchLoop(Thread threadPoolThread, ExecutionContext executionContext, ContextCallback callback, Object state)
+   at System.Threading.Tasks.Task.ExecuteWithThreadLocal(Task& currentTaskSlot, Thread threadPoolThread)
+--- End of stack trace from previous location ---
+   at SchemaCompare.Core.Sql.PairedSchemaReader.Read(SchemaScope scope, Action`2 onPhase, CancellationToken token)
+   at SchemaCompare.Data.SqlServer.SqlServerSchemaSource.ReadPair(String sourceConnectionString, String targetConnectionString, SchemaScope scope, Action`2 onPhase, CancellationToken token)
+   at SchemaCompare.Desktop.Schema.SqlSchemaProvider.ReadPair(String sourceConnectionString, String targetConnectionString, SchemaScope scope, Action`2 onPhase, CancellationToken token)
+   at SchemaCompare.Desktop.ViewModels.MainViewModel.<>c__DisplayClass218_0.<ReadPairWithOneRetry>b__2()
+   at System.Threading.Tasks.Task`1.InnerInvoke()
+   at System.Threading.ExecutionContext.RunFromThreadPoolDispatchLoop(Thread threadPoolThread, ExecutionContext executionContext, ContextCallback callback, Object state)
+--- End of stack trace from previous location ---
+   at System.Threading.ExecutionContext.RunFromThreadPoolDispatchLoop(Thread threadPoolThread, ExecutionContext executionContext, ContextCallback callback, Object state)
+   at System.Threading.Tasks.Task.ExecuteWithThreadLocal(Task& currentTaskSlot, Thread threadPoolThread)
+--- End of stack trace from previous location ---
+   at SchemaCompare.Desktop.ViewModels.MainViewModel.ReadPairWithOneRetry(IPairedSchemaReader paired, String sourceConnection, String targetConnection, SchemaScope scope, CancellationToken token)
+   at SchemaCompare.Desktop.ViewModels.MainViewModel.CompareAsync()
+ClientConnectionId:00000000-0000-0000-0000-000000000000
+Error Number:53,State:0,Class:20
