@@ -1,0 +1,230 @@
+﻿SQL facts before app launch: Rig3314Source
+objects|FN|50
+objects|P |51
+objects|TR|10
+objects|U |2003
+objects|V |50
+rows|T0000|300000
+rows|T0001|50000
+rows|T0002|25000
+column|ProbeColumns.Name|160
+index|IX_ProbeIndexes|1|Code
+index|IX_ProbeIndexes|2|State
+procedure|CREATE PROCEDURE dbo.ProbeProcedure AS SELECT 11 AS Marker; -- 0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 012345
+presence|SourceOnlyObject|1
+presence|TargetOnlyObject|0
+SQL facts before app launch: Rig3314Peer
+objects|FN|50
+objects|P |51
+objects|TR|10
+objects|U |2003
+objects|V |50
+rows|T0000|300000
+rows|T0001|50000
+rows|T0002|25000
+column|ProbeColumns.Name|80
+index|IX_ProbeIndexes|1|Code
+procedure|CREATE PROCEDURE dbo.ProbeProcedure AS SELECT 22 AS Marker; -- 0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 012345
+presence|SourceOnlyObject|0
+presence|TargetOnlyObject|1
+SQL facts before app launch: Rig3314Scratch
+objects|FN|50
+objects|P |51
+objects|TR|10
+objects|U |2003
+objects|V |50
+rows|T0000|300000
+rows|T0001|50000
+rows|T0002|25000
+column|ProbeColumns.Name|80
+index|IX_ProbeIndexes|1|Code
+procedure|CREATE PROCEDURE dbo.ProbeProcedure AS SELECT 22 AS Marker; -- 0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 012345
+presence|SourceOnlyObject|0
+presence|TargetOnlyObject|1
+- photographed 01-native.png
+FileVersion: 3.3.14.0
+Window title: ICS COMPARE - Databases
+Window version text: ICS COMPARE 3.3.14
+Exception-text matches: 0
+Round 1 progress at 0.413 s: COMPARING | Starting…
+- photographed busy-compare-1.png
+Round 1 progress at 1.032 s: COMPARING | Reading target: tables and columns…
+Round 1 progress at 1.601 s: COMPARING | Reading target: indexes…
+Round 1 progress at 2.175 s: COMPARING | Reading source: keys and constraints…
+Round 1 progress at 2.513 s: COMPARING | Reading target: synonyms…
+Round 1 progress at 2.99 s: 
+Compare 1: observed completion=True; elapsed=3.02s; initial working set=192458752; peak sampled working set=225468416; final working set=242978816; private=147312640 bytes; message probes answered=9; missed=0; 4 of 4 objects selected
+- photographed compared-1024x700.png
+Count and footer text: 4 of 2,164 | Read at 23:14:37. | 4 of 4 objects selected | 2160 identical objects are hidden. Nothing has been run.
+- photographed compared-maximized.png
+Maximized bounds: 1040x736
+- photographed procedure-selected.png
+SQL length/newlines/marker Rig3314Source: 576|0|559
+SQL length/newlines/marker Rig3314Scratch: 576|0|559
+SourceDefinition text length=576; LF=0; CR=0; marker=True
+SourceDefinition scroll min=0, current=0, max=3285.88
+TargetDefinition text length=576; LF=0; CR=0; marker=True
+TargetDefinition scroll min=0, current=0, max=3286.88
+Long-line code view before scrolling: SourceDefinition text length=576; LF=0; CR=0; farMarker=True; endMarker=False; head=CREATE PROCEDURE dbo.ProbeProcedure AS SELECT 11 AS Marker; 
+Long-line code view before scrolling: TargetDefinition text length=576; LF=0; CR=0; farMarker=True; endMarker=False; head=CREATE PROCEDURE dbo.ProbeProcedure AS SELECT 22 AS Marker; 
+Scroll fraction 0 actual 0
+Scroll fraction 0 actual 0
+- photographed scroll-0.png
+Scroll fraction 0.025 actual 82.147
+Scroll fraction 0.025 actual 82.172
+- photographed scroll-0.025.png
+Scroll fraction 0.5 actual 1642.94
+Scroll fraction 0.5 actual 1643.44
+- photographed scroll-0.5.png
+Scroll fraction 0.75 actual 2464.41
+Scroll fraction 0.75 actual 2465.16
+- photographed scroll-0.75.png
+Scroll fraction 0.95 actual 3121.586
+Scroll fraction 0.95 actual 3122.536
+- photographed scroll-0.95.png
+Scroll fraction 1 actual 3285.88
+Scroll fraction 1 actual 3286.88
+- photographed scroll-1.png
+Pointer hit test before right-and-recover: type=ControlType.Thumb; id=PaneSplitter; name=Drag to give the objects or the definitions more room
+Splitter transform CanMove=True
+Fresh right-and-recover, requested 1024: window 1024x700; splitter x=411, w=9, h=505; pixels left/right=411/604
+Fresh right-and-recover, requested 1024: SourceDefinition x=431 width=267
+Fresh right-and-recover, requested 1024: TargetDefinition x=708 width=266
+Five-pixel probe right: asked 5 px; left before=411 after=416 delta=5
+Five-pixel probe left: asked -5 px; left before=416 after=411 delta=-5
+Grip verdict from the probes: confirmed, at least one 5 px move took
+Dragged toward objects 300 px: window 1024x700; splitter x=325, w=9, h=505; pixels left/right=325/690
+Dragged toward objects 300 px: SourceDefinition x=345 width=310
+Dragged toward objects 300 px: TargetDefinition x=665 width=310
+- photographed splitter-300.png
+Right extreme: window 1024x700; splitter x=650, w=9, h=505; pixels left/right=650/365
+Right extreme: SourceDefinition x=670 width=147
+Right extreme: TargetDefinition x=827 width=147
+- photographed splitter-right.png
+Dragged back toward the middle in the same session: window 1024x700; splitter x=508, w=9, h=505; pixels left/right=508/507
+Dragged back toward the middle in the same session: SourceDefinition x=528 width=218
+Dragged back toward the middle in the same session: TargetDefinition x=756 width=218
+- photographed right-recovered.png
+Dragged back to the left extreme in the same session: window 1024x700; splitter x=325, w=9, h=505; pixels left/right=325/690
+Dragged back to the left extreme in the same session: SourceDefinition x=345 width=310
+Dragged back to the left extreme in the same session: TargetDefinition x=665 width=310
+- photographed right-recovered-left.png
+Focus after request: id=PaneSplitter; type=ControlType.Thumb; hasKeyboardFocus=True
+Keyboard after one Right: window 1024x700; splitter x=335, w=9, h=505; pixels left/right=335/680
+Keyboard after 200 Right: window 1024x700; splitter x=650, w=9, h=505; pixels left/right=650/365
+- photographed keyboard-right.png
+Keyboard after 200 Left: window 1024x700; splitter x=325, w=9, h=505; pixels left/right=325/690
+- photographed keyboard-left.png
+Pointer hit test before keyboard-max: type=ControlType.Thumb; id=PaneSplitter; name=Drag to give the objects or the definitions more room
+Splitter transform CanMove=True
+Fresh keyboard-max, requested 1024: window 1024x700; splitter x=411, w=9, h=505; pixels left/right=411/604
+Fresh keyboard-max, requested 1024: SourceDefinition x=431 width=267
+Fresh keyboard-max, requested 1024: TargetDefinition x=708 width=266
+Keyboard right batch 1: window 1024x700; splitter x=650, w=9, h=505; pixels left/right=650/365
+Keyboard right batch 2: window 1024x700; splitter x=650, w=9, h=505; pixels left/right=650/365
+Keyboard right batch 3: window 1024x700; splitter x=650, w=9, h=505; pixels left/right=650/365
+Keyboard right batch 4: window 1024x700; splitter x=650, w=9, h=505; pixels left/right=650/365
+Keyboard right batch 5: window 1024x700; splitter x=650, w=9, h=505; pixels left/right=650/365
+Keyboard right batch 6: window 1024x700; splitter x=650, w=9, h=505; pixels left/right=650/365
+- photographed keyboard-max-right.png
+Keyboard left batch 1: window 1024x700; splitter x=325, w=9, h=505; pixels left/right=325/690
+Keyboard left batch 2: window 1024x700; splitter x=325, w=9, h=505; pixels left/right=325/690
+Keyboard left batch 3: window 1024x700; splitter x=325, w=9, h=505; pixels left/right=325/690
+Keyboard left batch 4: window 1024x700; splitter x=325, w=9, h=505; pixels left/right=325/690
+Keyboard left batch 5: window 1024x700; splitter x=325, w=9, h=505; pixels left/right=325/690
+Keyboard left batch 6: window 1024x700; splitter x=325, w=9, h=505; pixels left/right=325/690
+- photographed keyboard-max-left.png
+Pointer hit test before persist: type=ControlType.Thumb; id=PaneSplitter; name=Drag to give the objects or the definitions more room
+Splitter transform CanMove=True
+Fresh persist, requested 1024: window 1024x700; splitter x=411, w=9, h=505; pixels left/right=411/604
+Fresh persist, requested 1024: SourceDefinition x=431 width=267
+Fresh persist, requested 1024: TargetDefinition x=708 width=266
+Persist: dragged to objects about 600 px: window 1024x700; splitter x=600, w=9, h=505; pixels left/right=600/415
+Persist: dragged to objects about 600 px: SourceDefinition x=620 width=172
+Persist: dragged to objects about 600 px: TargetDefinition x=802 width=172
+- photographed persist-before.png
+Persist: the app closed normally after the drag, CloseMainWindow returned True
+Persist: after the relaunch at 1024: window 1024x700; splitter x=604, w=9, h=505; pixels left/right=604/411
+Persist: after the relaunch at 1024: SourceDefinition x=624 width=170
+Persist: after the relaunch at 1024: TargetDefinition x=804 width=170
+- photographed persist-after.png
+Pointer hit test before left: type=ControlType.Thumb; id=PaneSplitter; name=Drag to give the objects or the definitions more room
+Splitter transform CanMove=True
+Fresh left, requested 1024: window 1024x700; splitter x=411, w=9, h=505; pixels left/right=411/604
+Fresh left, requested 1024: SourceDefinition x=431 width=267
+Fresh left, requested 1024: TargetDefinition x=708 width=266
+Drag left: window 1024x700; splitter x=325, w=9, h=505; pixels left/right=325/690
+- photographed splitter-left.png
+Left extreme: window 1024x700; splitter x=325, w=9, h=505; pixels left/right=325/690
+Left extreme: SourceDefinition x=345 width=310
+Left extreme: TargetDefinition x=665 width=310
+Pointer hit test before 940: type=ControlType.Thumb; id=PaneSplitter; name=Drag to give the objects or the definitions more room
+Splitter transform CanMove=True
+Fresh 940, requested 940: window 940x700; splitter x=377, w=9, h=505; pixels left/right=377/554
+Fresh 940, requested 940: SourceDefinition x=397 width=242
+Fresh 940, requested 940: TargetDefinition x=649 width=242
+- photographed fresh-940.png
+Pointer hit test before below-minimum: type=ControlType.Thumb; id=PaneSplitter; name=Drag to give the objects or the definitions more room
+Splitter transform CanMove=True
+Fresh below-minimum, requested 600: window 940x700; splitter x=377, w=9, h=505; pixels left/right=377/554
+Fresh below-minimum, requested 600: SourceDefinition x=397 width=242
+Fresh below-minimum, requested 600: TargetDefinition x=649 width=242
+- photographed fresh-below-minimum.png
+End-to-end pass starts on a fresh copy Rig3314Apply seeded from the same definition as the scratch target
+End-to-end pills: Rig3314Source | Rig3314Apply | (localdb)\MSSQLLocalDB / Rig3314Source | (localdb)\MSSQLLocalDB / Rig3314Apply
+Round 1 progress at 0.279 s: COMPARING | Starting…
+- photographed busy-compare-1.png
+Round 1 progress at 0.723 s: COMPARING | Reading target: tables and columns…
+Round 1 progress at 1.416 s: COMPARING | Reading source: indexes…
+Round 1 progress at 2.452 s: COMPARING | Reading target: views, procedures and functions…
+Round 1 progress at 2.767 s: COMPARING | Reading target: synonyms…
+Round 1 progress at 3.208 s: COMPARING | Reading target: bodies of the objects that differ…
+Compare 1: observed completion=True; elapsed=3.24s; initial working set=207765504; peak sampled working set=232837120; final working set=237555712; private=149471232 bytes; message probes answered=9; missed=0; 4 of 4 objects selected
+- photographed apply-01-compared.png
+End-to-end footer: 4 of 2,164 | Read at 23:16:07. | 4 of 4 objects selected | 2160 identical objects are hidden. Nothing has been run.
+Tickable box at 60,312 state=On
+Tickable box at 60,361 state=On
+Tickable box at 60,410 state=On
+Tickable box at 60,459 state=On
+Tickable boxes found=4; not On=0
+- photographed apply-03-preview.png
+Apply preview text: RUN THESE STATEMENTS? ~ 5 statement(s) on  runnervm97w80\LOCALDB#C0511257 / Rig3314Apply ~ rename dbo.TargetOnlyObject to SourceOnlyObject ~ • ~ rename dbo.TargetOnlyObject to SourceOnlyObject ~ drop index IX_ProbeIndexes on dbo.ProbeIndexes ~ • ~ drop index IX_ProbeIndexes on dbo.ProbeIndexes ~ alter column Name to nvarchar(80) ~ • ~ alter column Name to nvarchar(80) ~ create index IX_ProbeIndexes on dbo.ProbeIndexes ~ • ~ create index IX_ProbeIndexes on dbo.ProbeIndexes ~ create or alter stored procedure dbo.ProbeProcedure ~ • ~ create or alter stored procedure dbo.ProbeProcedure ~ 1 of these drop objects and cannot be undone by re-running the comparison. ~ Everything runs inside one transaction: if a statement fails, the whole script is rolled back. A rollback script is saved next to the log. ~ Cancel ~ Cancel ~ Apply the statements ~ Apply  5  statements
+Confirmed disposable destination: 5 statement(s) on  runnervm97w80\LOCALDB#C0511257 / Rig3314Apply
+Save script saved-script.sql: no save dialog appeared
+Script saved before Apply: no saved script to compare
+Apply status probes: 1 answered, 0 missed; status: One transaction. If a statement fails, everything is rolled back.
+- photographed apply-04-applied.png
+Save script saved-script-after-apply.sql: no save dialog appeared
+Script saved after Apply: no saved script to compare
+Apply copy after the run: objects|FN|50
+Apply copy after the run: objects|P |51
+Apply copy after the run: objects|TR|10
+Apply copy after the run: objects|U |2003
+Apply copy after the run: objects|V |50
+Apply copy after the run: rows|T0000|300000
+Apply copy after the run: rows|T0001|50000
+Apply copy after the run: rows|T0002|25000
+Apply copy after the run: column|ProbeColumns.Name|160
+Apply copy after the run: index|IX_ProbeIndexes|1|Code
+Apply copy after the run: index|IX_ProbeIndexes|2|State
+Apply copy after the run: procedure|CREATE   PROCEDURE dbo.ProbeProcedure AS SELECT 11 AS Marker; -- 0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 0123
+Apply copy after the run: presence|SourceOnlyObject|1
+Apply copy after the run: presence|TargetOnlyObject|0
+Apply copy definition lines: 578|0
+Multiline definition Rig3314Source: 387|14|361
+Multiline definition Rig3314Scratch: 387|14|361
+Round 1 progress at 0.27 s: COMPARING | Starting…
+- photographed busy-compare-1.png
+Round 1 progress at 0.62 s: COMPARING | Reading source: tables and columns…
+Round 1 progress at 1.487 s: COMPARING | Reading source: indexes…
+Round 1 progress at 3.808 s: COMPARING | Reading target: keys and constraints…
+Round 1 progress at 4.069 s: COMPARING | Reading target: views, procedures and functions…
+Round 1 progress at 4.368 s: COMPARING | Reading source: views, procedures and functions…
+Round 1 progress at 5.422 s: COMPARING | Reading source: sequences…
+Round 1 progress at 5.731 s: COMPARING | Reading target: bodies of the objects that differ…
+Round 1 progress at 6.153 s: 
+Compare 1: observed completion=True; elapsed=6.18s; initial working set=195301376; peak sampled working set=225382400; final working set=227966976; private=140046336 bytes; message probes answered=22; missed=0; 4 of 4 objects selected
+- photographed multiline-selected.png
+Multiline count text: 4 of 2,164 | Read at 23:16:44. | 4 of 4 objects selected | 2160 identical objects are hidden. Nothing has been run.
+Multiline code view: SourceDefinition text length=119; LF=6; CR=0; farMarker=False; endMarker=False; head=⋯ 1 lines BEGIN SET NOCOUNT ON; DECLARE @a int = 1;
+Multiline code view: TargetDefinition text length=119; LF=6; CR=0; farMarker=False; endMarker=False; head=⋯ 1 lines BEGIN SET NOCOUNT ON; DECLARE @a int = 9;
