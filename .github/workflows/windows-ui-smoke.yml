@@ -31,7 +31,7 @@ jobs:
         run: |
           Add-Type -AssemblyName System.IO.Compression | Out-Null
           New-Item -ItemType Directory -Force -Path app | Out-Null
-          $expected = '20BE67DFDDD460A3D0D4C79F8030DBD2987E65C89BB14A5CA09FD425E2E2EDF8'
+          $expected = 'DBEC29FF7EBD195866CF27A45B8A9842A3BB57176BFA4DFC0656CF9AAEBEF732'
           $exePath = 'app/IcsCompare.exe'
           $chunks = @(Get-ChildItem -Path . -Filter 'chunk-*.b64' -File | Sort-Object Name)
           if ($chunks.Count -eq 0) { throw 'no build chunks on the branch, so there is nothing to launch' }
@@ -58,7 +58,7 @@ jobs:
         shell: powershell
         run: |
           $ErrorActionPreference = 'Stop'
-          $out = 'ci/evidence3311/launch'
+          $out = 'ci/evidence3312/launch'
           New-Item -ItemType Directory -Force -Path $out | Out-Null
           $script:lines = @()
           function Note([string]$t) { $script:lines += $t; Write-Host $t }
@@ -164,7 +164,7 @@ jobs:
         shell: powershell
         run: |
           $ErrorActionPreference = 'Stop'
-          $out = 'ci/evidence3311/launch'
+          $out = 'ci/evidence3312/launch'
           New-Item -ItemType Directory -Force -Path $out | Out-Null
           $script:lines = @()
           function Note([string]$t) { $script:lines += $t; Write-Host $t }
@@ -269,7 +269,7 @@ jobs:
         run: |
           git config user.email 'actions@github.com'
           git config user.name 'ui-matrix'
-          git add -f ci/evidence3311/launch
+          git add -f ci/evidence3312/launch
           git commit -m 'evidence: the launch of the build under test [skip ci]'
           if ($LASTEXITCODE -ne 0) { Write-Host 'nothing new to commit' }
           git pull --rebase origin ci/windows-ui-smoke
@@ -280,17 +280,17 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: launch-evidence
-          path: ci/evidence3311/launch
+          path: ci/evidence3312/launch
           if-no-files-found: warn
 
       - name: Stop here when the window did not open
         shell: powershell
         run: |
-          $f = 'ci/evidence3311/launch/launch.txt'
+          $f = 'ci/evidence3312/launch/launch.txt'
           if (-not (Test-Path $f)) { throw 'the launch left no evidence file' }
           $t = Get-Content $f -Raw
-          if ($t -match 'WINDOW-OPENED: no') { throw 'the window never opened, so the full pass does not run: read the crash dialog in ci/evidence3311/launch' }
-          if ($t -match 'EXCEPTION-TEXT: [1-9]') { throw 'the window shows exception text, so the full pass does not run: read ci/evidence3311/launch/launch.txt' }
+          if ($t -match 'WINDOW-OPENED: no') { throw 'the window never opened, so the full pass does not run: read the crash dialog in ci/evidence3312/launch' }
+          if ($t -match 'EXCEPTION-TEXT: [1-9]') { throw 'the window shows exception text, so the full pass does not run: read ci/evidence3312/launch/launch.txt' }
           Write-Host 'the window opened clean, the full pass may run'
 
   ui:
@@ -324,8 +324,8 @@ jobs:
         run: |
           Add-Type -AssemblyName System.IO.Compression | Out-Null
           New-Item -ItemType Directory -Force -Path app, assets | Out-Null
-          $ver = '3.3.11'
-          $expected = '20BE67DFDDD460A3D0D4C79F8030DBD2987E65C89BB14A5CA09FD425E2E2EDF8'
+          $ver = '3.3.12'
+          $expected = 'DBEC29FF7EBD195866CF27A45B8A9842A3BB57176BFA4DFC0656CF9AAEBEF732'
           $exePath = 'app/IcsCompare.exe'
           $chunks = @(Get-ChildItem -Path . -Filter 'chunk-*.b64' -File | Sort-Object Name)
           if ($chunks.Count -gt 0) {
@@ -386,7 +386,7 @@ jobs:
       - name: Publish the build to the branch so it has a download link
         shell: powershell
         run: |
-          $target = 'ics-compare-databases-3.3.11-single.exe'
+          $target = 'ics-compare-databases-3.3.12-single.exe'
           if (Test-Path $target) { Write-Host ('the build is already on the branch: ' + $target); exit 0 }
           Copy-Item 'app/IcsCompare.exe' $target -Force
           git config user.name 'github-actions[bot]'
@@ -523,7 +523,7 @@ jobs:
           UISMOKE_SQL_SERVER: '.\SQLEXPRESS'
           UISMOKE_SQL_DB_A: 'Sqla'
           UISMOKE_SQL_DB_B: 'Sqlb'
-          PRODUCT_VERSION: '3.3.11'
+          PRODUCT_VERSION: '3.3.12'
         run: |
           $ErrorActionPreference = 'Stop'
 
@@ -1988,12 +1988,12 @@ jobs:
         if: always()
         shell: powershell
         run: |
-          New-Item -ItemType Directory -Force -Path ci/evidence3311 | Out-Null
-          Copy-Item artifacts\* ci/evidence3311 -Recurse -Force -ErrorAction SilentlyContinue
-          if (Test-Path matrix.mp4) { Copy-Item matrix.mp4 ci/evidence3311 -Force }
+          New-Item -ItemType Directory -Force -Path ci/evidence3312 | Out-Null
+          Copy-Item artifacts\* ci/evidence3312 -Recurse -Force -ErrorAction SilentlyContinue
+          if (Test-Path matrix.mp4) { Copy-Item matrix.mp4 ci/evidence3312 -Force }
           git config user.email 'actions@github.com'
           git config user.name 'ui-matrix'
-          git add -f ci/evidence3311
+          git add -f ci/evidence3312
           git commit -m 'evidence from the UI matrix run [skip ci]'
           if ($LASTEXITCODE -ne 0) { Write-Host 'nothing new to commit' }
           git pull --rebase origin ci/windows-ui-smoke
@@ -2057,7 +2057,7 @@ jobs:
           [IO.File]::WriteAllBytes((Join-Path $PWD 'src.tar.gz'), $bytes)
           $sha = (Get-FileHash 'src.tar.gz' -Algorithm SHA256).Hash.ToLower()
           Write-Host ('tree sha256: ' + $sha)
-          if ($sha -ne 'b593db62212f8eda4c885bd5842291eb9c958d123c28ca06d4fc34bbc1147359') { Write-Host 'TREE-SHA-MISMATCH'; exit 1 }
+          if ($sha -ne 'dbec29ff7ebd195866cf27a45b8a9842a3bb57176bfa4dfc0656cf9aaebef732') { Write-Host 'TREE-SHA-MISMATCH'; exit 1 }
           New-Item -ItemType Directory -Force -Path tree | Out-Null
           tar xzf src.tar.gz -C tree
           Get-ChildItem tree\schema-compare | Select-Object -ExpandProperty Name
@@ -2072,16 +2072,9 @@ jobs:
           Write-Host '--- build the test project ---'
           dotnet build tests/SchemaCompare.WindowTests -c Release 2>&1 | Tee-Object -FilePath $log
           Write-Host ('BUILD-EXIT-CODE: ' + $LASTEXITCODE)
-          Write-Host '--- list the tests ---'
-          $listed = & dotnet test tests/SchemaCompare.WindowTests -c Release --no-build --list-tests 2>&1
-          $names = @($listed | Where-Object { $_ -match '^\s+SchemaCompare\.WindowTests\.' } | ForEach-Object { $_.Trim() })
-          Write-Host ('tests found: ' + $names.Count)
-          foreach ($n in $names) { Write-Host ('  ' + $n) }
-          foreach ($n in $names) {
-              Write-Host ('=== TEST: ' + $n + ' ===')
-              & dotnet test tests/SchemaCompare.WindowTests -c Release --no-build --filter ('FullyQualifiedName=' + $n) --blame-hang-timeout 90s 2>&1 | Tee-Object -FilePath $log -Append
-              Write-Host ('EXIT-CODE: ' + $LASTEXITCODE)
-          }
+          Write-Host '--- run every window test, unfiltered ---'
+          dotnet test tests/SchemaCompare.WindowTests -c Release --no-build --logger "console;verbosity=detailed" --blame-hang-timeout 180s 2>&1 | Tee-Object -FilePath $log -Append
+          Write-Host ('TEST-EXIT-CODE: ' + $LASTEXITCODE)
           exit 0
       - name: Save the test output to the branch
         if: always()
@@ -2090,7 +2083,7 @@ jobs:
           $logsrc = Join-Path $env:GITHUB_WORKSPACE 'windowtests.log'
           Write-Host ('log source: ' + $logsrc + ' exists=' + (Test-Path $logsrc))
           Set-Location rig
-          $dst = 'ci/evidence3311'
+          $dst = 'ci/evidence3312'
           New-Item -ItemType Directory -Force -Path $dst | Out-Null
           if (Test-Path $logsrc) { Copy-Item $logsrc (Join-Path $dst 'windowtests.log') -Force } else { Write-Host 'NO-LOG-FILE' }
           git config user.email 'actions@github.com'
@@ -2103,4 +2096,4 @@ jobs:
 
 # rerun marker 2
 
-# ui run marker 4
+# ui run marker 5
