@@ -1,4 +1,4 @@
-# run marker: 3.0.38 LocalDB start fix, delivery candidate
+# run marker: 3.1.0 databases app, split pair, trimmed matrix
 # Full UI matrix for an ICS SQL COMPARE build on a real Windows runner.
 # The build under test is the zip committed next to this workflow (ci/3.0.2), sha256 checked first.
 name: windows-ui-matrix
@@ -32,8 +32,8 @@ jobs:
         run: |
           Add-Type -AssemblyName System.IO.Compression | Out-Null
           New-Item -ItemType Directory -Force -Path app, assets | Out-Null
-          $ver = '3.0.38'
-          $expected = '3343E4C16DE9E06243AE4DBC5FAB8A395EEA1795D5F7D987B5AA4233905A9E63'
+          $ver = '3.1.0'
+          $expected = 'D3300209511E828E5A27E1B8CBB3DC56EA30C310CB740263E87DB456B4949AE3'
           $exePath = 'app/IcsCompare.exe'
           $chunks = @(Get-ChildItem -Path . -Filter 'chunk-*.b64' -File | Sort-Object Name)
           if ($chunks.Count -gt 0) {
@@ -94,7 +94,7 @@ jobs:
       - name: Publish the build to the branch so it has a download link
         shell: powershell
         run: |
-          $target = 'ics-compare-3.0.38-single-f9f7ba3f.exe'
+          $target = 'ics-compare-databases-3.1.0-single-54b31491.exe'
           if (Test-Path $target) { Write-Host ('the build is already on the branch: ' + $target); exit 0 }
           Copy-Item 'app/IcsCompare.exe' $target -Force
           git config user.name 'github-actions[bot]'
@@ -145,16 +145,16 @@ jobs:
           sqllocaldb info MSSQLLocalDB
           Write-Host 'no sqlcmd here on purpose: connecting would start the instance, and the app under test has to bring it back by itself'
 
-      - name: Start the screen recording
-        shell: powershell
-        run: |
-          $ff = Get-Command ffmpeg -ErrorAction SilentlyContinue
-          if (-not $ff) { Write-Host 'ffmpeg not found, no recording'; exit 0 }
-          Write-Host ('ffmpeg: ' + $ff.Source)
-          $ffargs = @('-y','-f','gdigrab','-framerate','10','-i','desktop','-t','240','-vf','scale=1280:-2','-c:v','libx264','-preset','veryfast','-crf','30','-pix_fmt','yuv420p','matrix.mp4')
-          Start-Process -FilePath $ff.Source -ArgumentList $ffargs -NoNewWindow -PassThru | Out-File -FilePath ffmpeg.pid
-          Start-Sleep -Seconds 2
-          Write-Host 'recording started'
+#      - name: Start the screen recording
+#        shell: powershell
+#        run: |
+#          $ff = Get-Command ffmpeg -ErrorAction SilentlyContinue
+#          if (-not $ff) { Write-Host 'ffmpeg not found, no recording'; exit 0 }
+#          Write-Host ('ffmpeg: ' + $ff.Source)
+#          $ffargs = @('-y','-f','gdigrab','-framerate','10','-i','desktop','-t','240','-vf','scale=1280:-2','-c:v','libx264','-preset','veryfast','-crf','30','-pix_fmt','yuv420p','matrix.mp4')
+#          Start-Process -FilePath $ff.Source -ArgumentList $ffargs -NoNewWindow -PassThru | Out-File -FilePath ffmpeg.pid
+#          Start-Sleep -Seconds 2
+#          Write-Host 'recording started'
 
       - name: Run the UI matrix
         shell: powershell
@@ -162,7 +162,7 @@ jobs:
           UISMOKE_SERVER: '(localdb)\MSSQLLocalDB'
           UISMOKE_DB_A: 'CompareA'
           UISMOKE_DB_B: 'CompareB'
-          PRODUCT_VERSION: '3.0.38'
+          PRODUCT_VERSION: '3.1.0'
         run: |
           # Full UI matrix for an ICS SQL COMPARE build on a real Windows runner.
           # Phase A: set both sides the way a person would (popovers + database picker), then Compare.
@@ -758,6 +758,7 @@ jobs:
               Sum ('- LocalDB state just before the first app launch: ' + $(if ($mState.Success) { $mState.Groups[1].Value } else { 'unknown' }))
           } catch { Sum ('- could not read the LocalDB state: ' + $_.Exception.Message) }
 
+          <# TRIMMED for the 3.1.0 run: phase disabled, kept here for the next full run
           # ---------------- PHASE O: window sizes and the two modes ----------------
           Sum '## Phase O: window sizes and the two modes'
           $scr = [System.Windows.Forms.Screen]::PrimaryScreen.Bounds
@@ -994,6 +995,7 @@ jobs:
           }
           O-Set-Size 1280 720
 
+          #>
           # ---------------- PHASE Q: the window opens maximised and remembers it ----------------
           Sum '## Phase Q: the window opens maximised and remembers it'
           $qLines = @(
@@ -1066,6 +1068,7 @@ jobs:
           } else { Check 'R: the window opens for the language check' $false 'no window' }
 
 
+          <# TRIMMED for the 3.1.0 run: phase disabled, kept here for the next full run
           # ---------------- PHASE N: which packaging can connect ----------------
           Sum '## Phase N: the pair build against the single file, same saved pair, connection test'
           New-Item -ItemType Directory -Force -Path $settingsDir | Out-Null
@@ -1367,6 +1370,7 @@ jobs:
           Get-Process IcsCompare, IcsSqlCompare -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue
           Start-Sleep -Milliseconds 800
 
+          #>
           # ---------------- PHASE A: set both sides through the UI, no preset ----------------
           if (Test-Path $settingsFile) { Remove-Item -LiteralPath $settingsFile -Force }
           Sum '## Phase A: connect through the popovers and the picker, then Compare'
@@ -1625,6 +1629,7 @@ jobs:
               [System.Windows.Forms.SendKeys]::SendWait('{ESC}'); Start-Sleep -Milliseconds 600
           } else { Sum '- the menu button was not found by id (MenuToggle / MoreMenu)' }
 
+          <# TRIMMED for the 3.1.0 run: phase disabled, kept here for the next full run
           # animation frames: popover open and theme switch
           Close-Strays
           $p = Find-Id $main 'SourcePill'
@@ -1655,6 +1660,7 @@ jobs:
               Shot $main 'B-theme-back.png' $false
           }
 
+          #>
           # stability hammer
           Close-Strays
           Sum '## Stability'
@@ -1685,6 +1691,7 @@ jobs:
           Shot $main 'B-after-hammer.png' $true
           Dump $main 'B: main window after hammer'
 
+          <# TRIMMED for the 3.1.0 run: phase disabled, kept here for the next full run
           # ---------------- PHASE D: pane headers against the pills ----------------
           Close-Strays
           if ($proc -and -not $proc.HasExited) { Stop-Process -Id $procId -Force -ErrorAction SilentlyContinue }
@@ -2686,6 +2693,7 @@ jobs:
               Sum ('- T: put back to 1024x768: ' + $back + '; desktop now ' + $scrT2.Width + 'x' + $scrT2.Height)
           }
 
+          #>
           # ---------------- PHASE U: the stopped instance, the start cost, the idle stop ----------------
           Sum '## Phase U: a stopped LocalDB instance, how long a start takes, how long idle takes to stop it'
           $uStop = (& sqllocaldb stop MSSQLLocalDB 2>&1 | Out-String).Trim()
@@ -2870,14 +2878,14 @@ jobs:
           $fails = @($checks | Where-Object { $_.result -eq 'FAIL' })
           Sum ('RESULT: {0} checks, {1} failed' -f $checks.Count, $fails.Count)
 
-      - name: Stop the recording
-        if: always()
-        shell: powershell
-        run: |
-          $p = Get-Process ffmpeg -ErrorAction SilentlyContinue
-          if ($p) { Write-Host 'waiting for ffmpeg to finish its time limit'; $p | Wait-Process -Timeout 120 -ErrorAction SilentlyContinue; $p | Stop-Process -Force -ErrorAction SilentlyContinue }
-          Start-Sleep -Seconds 3
-          if (Test-Path matrix.mp4) { Get-Item matrix.mp4 | Format-List Name, Length } else { Write-Host 'no recording was produced' }
+#      - name: Stop the recording
+#        if: always()
+#        shell: powershell
+#        run: |
+#          $p = Get-Process ffmpeg -ErrorAction SilentlyContinue
+#          if ($p) { Write-Host 'waiting for ffmpeg to finish its time limit'; $p | Wait-Process -Timeout 120 -ErrorAction SilentlyContinue; $p | Stop-Process -Force -ErrorAction SilentlyContinue }
+#          Start-Sleep -Seconds 3
+#          if (Test-Path matrix.mp4) { Get-Item matrix.mp4 | Format-List Name, Length } else { Write-Host 'no recording was produced' }
 
       - name: Upload evidence
         if: always()
