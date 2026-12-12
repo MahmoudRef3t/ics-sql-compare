@@ -4,7 +4,7 @@ PASS | X target: database list shows no exception | exception text:
 FAIL | X target: database list shows CompareB | names: 
 FAIL | X target: a database row can be clicked | 
 FAIL | X target: the clicked row is selected | selected: 
-FAIL | X target: the pill shows the chosen database | window texts: ICS | ICS COMPARE 3.1.4 | Sqla | (localdb)\MSSQLLocalDB · SQL Server login | ? | ? | Sqlb | (localdb)\MSSQLLocalDB · SQL Server login | ? | ?????? ? ??????? | ??????? ? ?????? | ?
+FAIL | X target: the pill shows the chosen database | window texts: ICS | ICS COMPARE 3.1.5 | Sqla | (localdb)\MSSQLLocalDB · SQL Server login | ? | ? | Sqlb | (localdb)\MSSQLLocalDB · SQL Server login | ? | ?????? ? ??????? | ??????? ? ?????? | ?
 FAIL | X: tables appear in the object list | rows: 
 FAIL | X: stored procedures appear in the object list | rows: 
 FAIL | X: views appear in the object list | rows: 
@@ -14,7 +14,7 @@ PASS | X: every card carries a line under its name | cards with a subtitle: 0 of
 PASS | X: no index is listed as an object row of its own | index-named rows: 
 PASS | X: the card text no longer uses the old Latin words | hits: 
 PASS | X: no Latin letters are left in the card text outside the object name | hits: 
-FAIL | X: the header count equals the rows on the list | header numbers: 20261212,105334; rows: 0
+FAIL | X: the header count equals the rows on the list | header numbers: 20261212,110816; rows: 0
 FAIL | X: the footer agrees with the rows on the list | footer numbers: ; rows: 0
 PASS | X: the type filter carries no number while every type is in | combo texts: 
 FAIL | X: the generated script carries a statement for tables | looked for ALTER TABLE in 435 characters

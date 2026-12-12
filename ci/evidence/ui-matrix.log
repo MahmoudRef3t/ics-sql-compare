@@ -1,11 +1,11 @@
-[10:51:57] ## UI matrix run
-[10:51:57] - build under test: file version 3.1.4.0, product 3.1.4
-[10:51:57] - screen 1024x768, session 2
-[10:51:57] ## The LocalDB instance at the start of the matrix
-[10:51:57] ```
-[10:51:57] MSSQLLocalDB
-[10:51:57] ---
-[10:51:57] Name:               MSSQLLocalDB
+[11:06:35] ## UI matrix run
+[11:06:35] - build under test: file version 3.1.5.0, product 3.1.5
+[11:06:35] - screen 1024x768, session 2
+[11:06:35] ## The LocalDB instance at the start of the matrix
+[11:06:35] ```
+[11:06:35] MSSQLLocalDB
+[11:06:35] ---
+[11:06:35] Name:               MSSQLLocalDB
 
 Version:            17.0.4025.3
 
@@ -17,12 +17,12 @@ Auto-create:        Yes
 
 State:              Stopped
 
-Last start time:    12/12/2026 10:51:49 AM
+Last start time:    12/12/2026 11:06:26 AM
 
 Instance pipe name: 
 
-[10:51:57] ---
-[10:51:57] Name:               MSSQLLocalDB
+[11:06:35] ---
+[11:06:35] Name:               MSSQLLocalDB
 
 Version:            17.0.4025.3
 
@@ -34,221 +34,220 @@ Auto-create:        Yes
 
 State:              Stopped
 
-Last start time:    12/12/2026 10:51:49 AM
+Last start time:    12/12/2026 11:06:26 AM
 
 Instance pipe name: 
 
 
-[10:51:57] ```
-[10:51:57] - the instance is not contacted here on purpose: the first launch of the app has to start it, and a sqlcmd here would start it first
-[10:51:57] - LocalDB state just before the first app launch: Stopped
-[10:51:57] ## Phase W: the saved SQL-login profile carries the password and connects with it
-[10:52:00] - W: the SQL instance under test: .\SQLEXPRESS, databases Sqla and Sqlb
-[10:52:04] - window appeared: title "ICS COMPARE" 460x190 at 3500ms
-[10:52:05] - shot splash-35.png: 460x190 colors=1 printwindow=True
-[10:52:05] inline image splash-35.png 728 bytes
-[10:52:05] - window appeared: title "ICS COMPARE - Databases" 1040x736 at 3600ms
-[10:52:05] - shot splash-36.png: 1040x736 colors=119 printwindow=True (the window is mirrored, the picture was flipped back)
-[10:52:05] inline image splash-36.png 36224 bytes
-[10:52:05] - main window found by fallback: title "ICS COMPARE - Databases" 1040x736 class "HwndWrapper[IcsCompare.Databases;;d986269f-4812-4efc-9536-44825bfa915d]"
-[10:52:09] - **PASS** W source SQL: pill is present: 
-[10:52:09] - **PASS** W source SQL: popover opens: 
-[10:52:10] - W source SQL: the SQL login control: name="SQL Server login"
-[10:52:10] - **PASS** W source SQL: the popover offers a SQL login: 
-[10:52:12] - **PASS** W source SQL: the server field is there: 
-[10:52:12] - **PASS** W source SQL: the user field is there: 
-[10:52:12] - **PASS** W source SQL: the password field is there: 
-[10:52:17] - W source SQL: the row "Sqla" on the server list: True
-[10:52:19] - **PASS** W source SQL: the database was picked from the SQL server list: 
-[10:52:19] - W source SQL: applied the SQL profile: True
-[10:52:20] - W source SQL: the pill now reads "Source database"
-[10:52:20] - **FAIL** W source SQL: the pill names the SQL login: pill: "Source database"
-[10:52:20] - **PASS** W target SQL: pill is present: 
-[10:52:20] - **PASS** W target SQL: popover opens: 
-[10:52:22] - W target SQL: the SQL login control: name="SQL Server login"
-[10:52:22] - **PASS** W target SQL: the popover offers a SQL login: 
-[10:52:23] - **PASS** W target SQL: the server field is there: 
-[10:52:23] - **PASS** W target SQL: the user field is there: 
-[10:52:23] - **PASS** W target SQL: the password field is there: 
-[10:52:28] - W target SQL: the row "Sqlb" on the server list: True
-[10:52:30] - **PASS** W target SQL: the database was picked from the SQL server list: 
-[10:52:30] - W target SQL: applied the SQL profile: True
-[10:52:31] - W target SQL: the pill now reads "Target database"
-[10:52:31] - **FAIL** W target SQL: the pill names the SQL login: pill: "Target database"
-[10:52:32] - compare dialog: seen=True, closed after 0.9 s
-[10:52:34] - W: rows after the first SQL-login comparison: 2
-[10:52:34] - **PASS** W: a SQL-login pair compares and produces rows: rows: 2
-[10:52:35] - shot W-2-sql-compared.png: 1040x736 colors=157 printwindow=True (the window is mirrored, the picture was flipped back)
-[10:52:39] - W: the saved source profile: sourceprofile={"Server":".\\\\SQLEXPRESS","Database":"Sqla","IntegratedSecurity":false,"UserName":"sa","ProtectedPassword":"AQAAANCMnd8BFdERjHoAwE/Cl\\u002BsBAAAA7E3\\u002BiWmNRECQvEQZOcrJTAAAAAACAAAAAAAQZgAAAAEAACAAAABSXOeFSB3d0Yr35hawzT6Hki7RFsvJZTJ3JFk7G8i8cAAAAAAOgAAAAAIAACAAAADf3BmmuYMg8Jy4GHpjju7/9xvpW9Mdfiv8bfPAnTmfehAAAABsnK/whiKCEnw4Ibxw6BQYQAAAAPE26HB7skMZBGN0VPTYo1rbpTIVKNRuNEAFtPArvmmHwfSodObiRq/ry83PhSpu5UkTb\\u002BytOqYMj2I4RaKucuU=","Caption":".\\\\SQLEXPRESS / Sqla  (sa)","ShortCaption":"Sqla \\u00B7 sa"}
-[10:52:39] - **PASS** W: the password is not written in clear in databases.ini: file length 1567; password present in clear: False
-[10:52:39] - **PASS** W: the profile stores a protected password: ProtectedPassword length: 326
-[10:52:39] - **PASS** W: the saved profile records the SQL login: profile: sourceprofile={"Server":".\\\\SQLEXPRESS","Database":"Sqla","IntegratedSecurity":false,"UserName":"sa","ProtectedPassword":"AQAAANCMnd8BFdERjHoAwE/Cl\\u002BsBAAAA7E3\\u002BiWmNRECQvEQZOcrJTAAAAAACAAAAAAAQZgAAAAEAACAAAABSXOeFSB3d0Yr35hawzT6Hki7RFsvJZTJ3JFk7G8i8cAAAAAAOgAAAAAIAACAAAADf3BmmuYMg8Jy4GHpjju7/9xvpW9Mdfiv8bfPAnTmfehAAAABsnK/whiKCEnw4Ibxw6BQYQAAAAPE26HB7skMZBGN0VPTYo1rbpTIVKNRuNEAFtPArvmmHwfSodObiRq/ry83PhSpu5UkTb\\u002BytOqYMj2I4RaKucuU=","Caption":".\\\\SQLEXPRESS / Sqla  (sa)","ShortCaption":"Sqla \\u00B7 sa"}
-[10:52:39] - window appeared: title "ICS COMPARE" 460x190 at 300ms
-[10:52:39] - shot splash-3.png: 460x190 colors=10 printwindow=True
-[10:52:39] inline image splash-3.png 4660 bytes
-[10:52:39] - window appeared: title "ICS COMPARE - Databases" 1000x696 at 400ms
-[10:52:39] - shot splash-4.png: 1000x696 colors=8 printwindow=True (the window is mirrored, the picture was flipped back)
-[10:52:39] inline image splash-4.png 8345 bytes
-[10:52:43] - main window found by fallback: title "ICS COMPARE - Databases" 1040x736 class "HwndWrapper[IcsCompare.Databases;;8f81190d-a38e-40c2-9245-d601a16a90b0]"
-[10:52:46] - W: on the next launch the source pill reads "Source database"
-[10:52:46] - **FAIL** W: the saved profile comes back on the next launch: source pill: "Source database"
-[10:52:47] - compare dialog: seen=True, closed after 1 s
-[10:52:49] - W: rows after the restart with nothing typed: 2
-[10:52:49] - W: login complaints on the window: 0 -> 
-[10:52:49] - **PASS** W: the restart compares with the stored password and no typing: rows: 2; login complaints: 0
-[10:52:49] - shot W-3-restored-sql.png: 1040x736 colors=157 printwindow=True (the window is mirrored, the picture was flipped back)
-[10:52:52] ## Phase X: the cards with a count on each, six object kinds
-[10:52:55] - window appeared: title "ICS COMPARE" 460x190 at 300ms
-[10:52:55] - shot splash-3.png: 460x190 colors=1 printwindow=True
-[10:52:55] inline image splash-3.png 728 bytes
-[10:52:55] - window appeared: title "ICS COMPARE - Databases" 1040x736 at 400ms
-[10:52:55] - shot splash-4.png: 1040x736 colors=111 printwindow=True (the window is mirrored, the picture was flipped back)
-[10:52:55] inline image splash-4.png 36106 bytes
-[10:52:59] - main window found by fallback: title "ICS COMPARE - Databases" 1040x736 class "HwndWrapper[IcsCompare.Databases;;d0854e36-a02b-4d38-9e92-b5f2c48e659b]"
-[10:53:02] - **PASS** X source: pill is present: 
-[10:53:02] - **PASS** X source: popover opens: 
-[10:53:03] - **PASS** X source: popover has a close button: id="CloseSourcePopover" name="Close"
-[10:53:04] - **PASS** X source: database picker is present: 
-[10:53:04] - **PASS** X source: database list opens: 
-[10:53:07] - X source: database list text: ????? ???????? ??? ???????
-[10:53:07] - **PASS** X source: database list shows no exception: exception text: 
-[10:53:07] - shot X source-database-list.png: 280x45 colors=11 printwindow=True
-[10:53:07] inline image X source-database-list.png 1871 bytes
-[10:53:07] - **FAIL** X source: database list shows CompareA: names: 
-[10:53:07] - **FAIL** X source: a database row can be clicked: 
-[10:53:08] - **FAIL** X source: the clicked row is selected: selected: 
-[10:53:10] - **FAIL** X source: the pill shows the chosen database: window texts: ICS | ICS COMPARE 3.1.4 | Sqla | (localdb)\MSSQLLocalDB � SQL Server login | ? | ? | Sqlb | .\SQLEXPRESS � SQL Server login | ? | ?????? ? ??????? | ??????? ? ?????? | ?
-[10:53:10] - **PASS** X target: pill is present: 
-[10:53:10] - **PASS** X target: popover opens: 
-[10:53:11] - **PASS** X target: popover has a close button: id="CloseTargetPopover" name="Close"
-[10:53:12] - **PASS** X target: database picker is present: 
-[10:53:12] - **PASS** X target: database list opens: 
-[10:53:15] - X target: database list text: ????? ???????? ??? ???????
-[10:53:15] - **PASS** X target: database list shows no exception: exception text: 
-[10:53:15] - shot X target-database-list.png: 280x45 colors=11 printwindow=True
-[10:53:15] inline image X target-database-list.png 1871 bytes
-[10:53:15] - **FAIL** X target: database list shows CompareB: names: 
-[10:53:15] - **FAIL** X target: a database row can be clicked: 
-[10:53:16] - **FAIL** X target: the clicked row is selected: selected: 
-[10:53:18] - **FAIL** X target: the pill shows the chosen database: window texts: ICS | ICS COMPARE 3.1.4 | Sqla | (localdb)\MSSQLLocalDB � SQL Server login | ? | ? | Sqlb | (localdb)\MSSQLLocalDB � SQL Server login | ? | ?????? ? ??????? | ??????? ? ?????? | ?
-[10:53:35] - compare dialog: seen=True, closed after 17.1 s
-[10:53:37] - X: object rows: 0 -> 
-[10:53:37] - shot X-1-cards.png: 1040x736 colors=143 printwindow=True (the window is mirrored, the picture was flipped back)
-[10:53:37] - **FAIL** X: tables appear in the object list: rows: 
-[10:53:37] - **FAIL** X: stored procedures appear in the object list: rows: 
-[10:53:37] - **FAIL** X: views appear in the object list: rows: 
-[10:53:37] - **FAIL** X: functions appear in the object list: rows: 
-[10:53:37] - **FAIL** X: triggers appear in the object list: rows: 
-[10:53:37] - X: the Orders card text, where the index count used to sit: ""
-[10:53:37] - X: the line under each name: 
-[10:53:37] - **PASS** X: every card carries a line under its name: cards with a subtitle: 0 of 0
-[10:53:37] - **PASS** X: no index is listed as an object row of its own: index-named rows: 
-[10:53:37] - X: text carrying the old Latin card words: 0 -> 
-[10:53:37] - **PASS** X: the card text no longer uses the old Latin words: hits: 
-[10:53:37] - X: card text outside the object name that still carries Latin letters: 0 -> 
-[10:53:37] - **PASS** X: no Latin letters are left in the card text outside the object name: hits: 
-[10:53:37] - X: topmost line carrying a number: "Login failed for user 'sa'.   (full details: C:\Users\runneradmin\AppData\Roaming\ICS COMPARE\logs\error-20261212-105334.log)"
-[10:53:37] - X: bottom-most line carrying a number: ""
-[10:53:37] - **FAIL** X: the header count equals the rows on the list: header numbers: 20261212,105334; rows: 0
-[10:53:37] - **FAIL** X: the footer agrees with the rows on the list: footer numbers: ; rows: 0
-[10:53:37] - X: combo boxes on the window: 
-[10:53:37] - **PASS** X: the type filter carries no number while every type is in: combo texts: 
-[10:53:37] - X: tab candidates found by position: 8
-[10:53:37] - X: tabs on the window: Switch between the light and dark theme | ??? ?????????? ??????????? ?? ???????? | Filter by object type | Arabic | English | ????????? | Definitions | Script
-[10:53:39] - X: tab "Switch between the light and dark theme" longest text is 71 characters
-[10:53:41] - X: tab "??? ?????????? ??????????? ?? ????????" longest text is 71 characters
-[10:53:43] - X: tab "Filter by object type" longest text is 71 characters
-[10:53:45] - X: tab "Arabic" longest text is 71 characters
-[10:53:47] - X: tab "English" longest text is 88 characters
-[10:53:50] - X: tab "?????????" longest text is 88 characters
-[10:53:52] - X: tab "Definitions" longest text is 88 characters
-[10:53:54] - X: tab "Script" longest text is 88 characters
-[10:53:54] - X: a text document holds 435 characters
-[10:53:54] - X: a text document holds 0 characters
-[10:53:54] - X: the script text read is 435 characters
-[10:53:54] - X: script head: -- ============================================================
--- ICS COMPARE 3.1.4 - sync script
+[11:06:35] ```
+[11:06:35] - the instance is not contacted here on purpose: the first launch of the app has to start it, and a sqlcmd here would start it first
+[11:06:35] - LocalDB state just before the first app launch: Stopped
+[11:06:35] ## Phase W: the saved SQL-login profile carries the password and connects with it
+[11:06:38] - W: the SQL instance under test: .\SQLEXPRESS, databases Sqla and Sqlb
+[11:06:42] - window appeared: title "ICS COMPARE" 460x190 at 3900ms
+[11:06:43] - shot splash-39.png: 460x190 colors=1 printwindow=True
+[11:06:43] inline image splash-39.png 728 bytes
+[11:06:43] - main window found by fallback: title "ICS COMPARE - Databases" 1040x736 class "HwndWrapper[IcsCompare.Databases;;bacd94ef-d901-42ff-a355-71107cc222c5]"
+[11:06:47] - **PASS** W source SQL: pill is present: 
+[11:06:47] - **PASS** W source SQL: popover opens: 
+[11:06:48] - W source SQL: the SQL login control: name="SQL Server login"
+[11:06:48] - **PASS** W source SQL: the popover offers a SQL login: 
+[11:06:51] - **PASS** W source SQL: the server field is there: 
+[11:06:51] - **PASS** W source SQL: the user field is there: 
+[11:06:51] - **PASS** W source SQL: the password field is there: 
+[11:06:56] - W source SQL: the row "Sqla" on the server list: True
+[11:06:58] - **PASS** W source SQL: the database was picked from the SQL server list: 
+[11:06:58] - W source SQL: applied the SQL profile: True
+[11:07:00] - W source SQL: the pill now reads "Source database"
+[11:07:00] - **FAIL** W source SQL: the pill names the SQL login: pill: "Source database"
+[11:07:00] - **PASS** W target SQL: pill is present: 
+[11:07:00] - **PASS** W target SQL: popover opens: 
+[11:07:01] - W target SQL: the SQL login control: name="SQL Server login"
+[11:07:01] - **PASS** W target SQL: the popover offers a SQL login: 
+[11:07:03] - **PASS** W target SQL: the server field is there: 
+[11:07:03] - **PASS** W target SQL: the user field is there: 
+[11:07:03] - **PASS** W target SQL: the password field is there: 
+[11:07:08] - W target SQL: the row "Sqlb" on the server list: True
+[11:07:10] - **PASS** W target SQL: the database was picked from the SQL server list: 
+[11:07:10] - W target SQL: applied the SQL profile: True
+[11:07:11] - W target SQL: the pill now reads "Target database"
+[11:07:11] - **FAIL** W target SQL: the pill names the SQL login: pill: "Target database"
+[11:07:12] - compare dialog: seen=True, closed after 1.2 s
+[11:07:15] - W: rows after the first SQL-login comparison: 2
+[11:07:15] - **PASS** W: a SQL-login pair compares and produces rows: rows: 2
+[11:07:15] - shot W-2-sql-compared.png: 1040x736 colors=162 printwindow=True (the window is mirrored, the picture was flipped back)
+[11:07:19] - W: the saved source profile: sourceprofile={"Server":".\\\\SQLEXPRESS","Database":"Sqla","IntegratedSecurity":false,"UserName":"sa","ProtectedPassword":"AQAAANCMnd8BFdERjHoAwE/Cl\\u002BsBAAAANZMHzsMAqk6PyEZshx48awAAAAACAAAAAAAQZgAAAAEAACAAAADhQfv7\\u002BTu\\u002B87GR\\u002BHGvDL7rPyVOd\\u002BX7bMI1PK9/f/DBvgAAAAAOgAAAAAIAACAAAAAbiVml5YlPDuTo2GrHZJyfh66kDHX4guzoboBEYTJzThAAAABxQGJ7RimmhT8mZ1xHBKSlQAAAAEFpUgqs60HQ\\u002BS3HVLn7Wv5fbnhN\\u002BQDwBnHpQx4lU7Lw\\u002BvIvkZQwZT0cCxw/iR3oFBeCRVZb127PVF0owPXHxfs=","Caption":".\\\\SQLEXPRESS / Sqla  (sa)","ShortCaption":"Sqla \\u00B7 sa"}
+[11:07:19] - **PASS** W: the password is not written in clear in databases.ini: file length 1585; password present in clear: False
+[11:07:19] - **PASS** W: the profile stores a protected password: ProtectedPassword length: 356
+[11:07:19] - **PASS** W: the saved profile records the SQL login: profile: sourceprofile={"Server":".\\\\SQLEXPRESS","Database":"Sqla","IntegratedSecurity":false,"UserName":"sa","ProtectedPassword":"AQAAANCMnd8BFdERjHoAwE/Cl\\u002BsBAAAANZMHzsMAqk6PyEZshx48awAAAAACAAAAAAAQZgAAAAEAACAAAADhQfv7\\u002BTu\\u002B87GR\\u002BHGvDL7rPyVOd\\u002BX7bMI1PK9/f/DBvgAAAAAOgAAAAAIAACAAAAAbiVml5YlPDuTo2GrHZJyfh66kDHX4guzoboBEYTJzThAAAABxQGJ7RimmhT8mZ1xHBKSlQAAAAEFpUgqs60HQ\\u002BS3HVLn7Wv5fbnhN\\u002BQDwBnHpQx4lU7Lw\\u002BvIvkZQwZT0cCxw/iR3oFBeCRVZb127PVF0owPXHxfs=","Caption":".\\\\SQLEXPRESS / Sqla  (sa)","ShortCaption":"Sqla \\u00B7 sa"}
+[11:07:19] - window appeared: title "ICS COMPARE" 460x190 at 400ms
+[11:07:19] - shot splash-4.png: 460x190 colors=1 printwindow=True
+[11:07:19] inline image splash-4.png 892 bytes
+[11:07:19] - window appeared: title "ICS COMPARE - Databases" 1040x736 at 600ms
+[11:07:20] - shot splash-6.png: 1040x736 colors=9 printwindow=True (the window is mirrored, the picture was flipped back)
+[11:07:20] inline image splash-6.png 9995 bytes
+[11:07:23] - main window found by fallback: title "ICS COMPARE - Databases" 1040x736 class "HwndWrapper[IcsCompare.Databases;;3dda3c99-993e-43f4-a2e9-f9eac27dddcb]"
+[11:07:26] - W: on the next launch the source pill reads "Source database"
+[11:07:26] - **FAIL** W: the saved profile comes back on the next launch: source pill: "Source database"
+[11:07:28] - compare dialog: seen=True, closed after 1.2 s
+[11:07:30] - W: rows after the restart with nothing typed: 2
+[11:07:30] - W: login complaints on the window: 0 -> 
+[11:07:30] - **PASS** W: the restart compares with the stored password and no typing: rows: 2; login complaints: 0
+[11:07:30] - shot W-3-restored-sql.png: 1040x736 colors=162 printwindow=True (the window is mirrored, the picture was flipped back)
+[11:07:33] ## Phase X: the cards with a count on each, six object kinds
+[11:07:35] - window appeared: title "ICS COMPARE" 460x190 at 400ms
+[11:07:36] - shot splash-4.png: 460x190 colors=1 printwindow=True
+[11:07:36] inline image splash-4.png 728 bytes
+[11:07:36] - window appeared: title "ICS COMPARE - Databases" 1040x736 at 500ms
+[11:07:36] - shot splash-5.png: 1040x736 colors=9 printwindow=True (the window is mirrored, the picture was flipped back)
+[11:07:36] inline image splash-5.png 9995 bytes
+[11:07:40] - main window found by fallback: title "ICS COMPARE - Databases" 1040x736 class "HwndWrapper[IcsCompare.Databases;;a249d21e-8902-4783-87e6-8499d09468cc]"
+[11:07:43] - **PASS** X source: pill is present: 
+[11:07:43] - **PASS** X source: popover opens: 
+[11:07:44] - **PASS** X source: popover has a close button: id="CloseSourcePopover" name="Close"
+[11:07:45] - **PASS** X source: database picker is present: 
+[11:07:45] - **PASS** X source: database list opens: 
+[11:07:48] - X source: database list text: ????? ???????? ??? ???????
+[11:07:48] - **PASS** X source: database list shows no exception: exception text: 
+[11:07:48] - shot X source-database-list.png: 280x45 colors=11 printwindow=True
+[11:07:48] inline image X source-database-list.png 1871 bytes
+[11:07:48] - **FAIL** X source: database list shows CompareA: names: 
+[11:07:48] - **FAIL** X source: a database row can be clicked: 
+[11:07:49] - **FAIL** X source: the clicked row is selected: selected: 
+[11:07:51] - **FAIL** X source: the pill shows the chosen database: window texts: ICS | ICS COMPARE 3.1.5 | Sqla | (localdb)\MSSQLLocalDB � SQL Server login | ? | ? | Sqlb | .\SQLEXPRESS � SQL Server login | ? | ?????? ? ??????? | ??????? ? ?????? | ?
+[11:07:51] - **PASS** X target: pill is present: 
+[11:07:51] - **PASS** X target: popover opens: 
+[11:07:52] - **PASS** X target: popover has a close button: id="CloseTargetPopover" name="Close"
+[11:07:53] - **PASS** X target: database picker is present: 
+[11:07:53] - **PASS** X target: database list opens: 
+[11:07:56] - X target: database list text: ????? ???????? ??? ???????
+[11:07:56] - **PASS** X target: database list shows no exception: exception text: 
+[11:07:56] - shot X target-database-list.png: 280x45 colors=11 printwindow=True
+[11:07:56] inline image X target-database-list.png 1871 bytes
+[11:07:56] - **FAIL** X target: database list shows CompareB: names: 
+[11:07:56] - **FAIL** X target: a database row can be clicked: 
+[11:07:57] - **FAIL** X target: the clicked row is selected: selected: 
+[11:07:59] - **FAIL** X target: the pill shows the chosen database: window texts: ICS | ICS COMPARE 3.1.5 | Sqla | (localdb)\MSSQLLocalDB � SQL Server login | ? | ? | Sqlb | (localdb)\MSSQLLocalDB � SQL Server login | ? | ?????? ? ??????? | ??????? ? ?????? | ?
+[11:08:17] - compare dialog: seen=True, closed after 17.9 s
+[11:08:19] - X: object rows: 0 -> 
+[11:08:19] - shot X-1-cards.png: 1040x736 colors=141 printwindow=True (the window is mirrored, the picture was flipped back)
+[11:08:19] - **FAIL** X: tables appear in the object list: rows: 
+[11:08:19] - **FAIL** X: stored procedures appear in the object list: rows: 
+[11:08:19] - **FAIL** X: views appear in the object list: rows: 
+[11:08:19] - **FAIL** X: functions appear in the object list: rows: 
+[11:08:19] - **FAIL** X: triggers appear in the object list: rows: 
+[11:08:19] - X: the Orders card text, where the index count used to sit: ""
+[11:08:19] - X: the line under each name: 
+[11:08:19] - **PASS** X: every card carries a line under its name: cards with a subtitle: 0 of 0
+[11:08:19] - **PASS** X: no index is listed as an object row of its own: index-named rows: 
+[11:08:19] - X: text carrying the old Latin card words: 0 -> 
+[11:08:19] - **PASS** X: the card text no longer uses the old Latin words: hits: 
+[11:08:19] - X: card text outside the object name that still carries Latin letters: 0 -> 
+[11:08:19] - **PASS** X: no Latin letters are left in the card text outside the object name: hits: 
+[11:08:19] - X: topmost line carrying a number: "Login failed for user 'sa'.   (full details: C:\Users\runneradmin\AppData\Roaming\ICS COMPARE\logs\error-20261212-110816.log)"
+[11:08:19] - X: bottom-most line carrying a number: ""
+[11:08:19] - **FAIL** X: the header count equals the rows on the list: header numbers: 20261212,110816; rows: 0
+[11:08:19] - **FAIL** X: the footer agrees with the rows on the list: footer numbers: ; rows: 0
+[11:08:19] - X: combo boxes on the window: 
+[11:08:19] - **PASS** X: the type filter carries no number while every type is in: combo texts: 
+[11:08:19] - X: tab candidates found by position: 8
+[11:08:19] - X: tabs on the window: Switch between the light and dark theme | ??? ?????????? ??????????? ?? ???????? | Filter by object type | Arabic | English | ????????? | Definitions | Script
+[11:08:22] - X: tab "Switch between the light and dark theme" longest text is 71 characters
+[11:08:24] - X: tab "??? ?????????? ??????????? ?? ????????" longest text is 71 characters
+[11:08:26] - X: tab "Filter by object type" longest text is 71 characters
+[11:08:28] - X: tab "Arabic" longest text is 71 characters
+[11:08:30] - X: tab "English" longest text is 88 characters
+[11:08:32] - X: tab "?????????" longest text is 88 characters
+[11:08:35] - X: tab "Definitions" longest text is 88 characters
+[11:08:37] - X: tab "Script" longest text is 88 characters
+[11:08:37] - X: a text document holds 435 characters
+[11:08:37] - X: a text document holds 0 characters
+[11:08:37] - X: the script text read is 435 characters
+[11:08:37] - X: script head: -- ============================================================
+-- ICS COMPARE 3.1.5 - sync script
 -- Source  : (localdb)\MSSQLLocalDB / Sqla
 -- Target  : .\SQLEXPRESS / Sqlb
--- Created : 2026-12-12 10:53:03 UTC
+-- Created : 2026-12-12 11:07:44 UTC
 -- Statements: 0 (0 destructive, 0 manual)
 -- Review every line before running. DROP statements destroy data.
 -- ============================================================
 SET NO
-[10:53:54] - **FAIL** X: the generated script carries a statement for tables: looked for ALTER TABLE in 435 characters
-[10:53:54] - **FAIL** X: the generated script carries a statement for stored procedures: looked for PROCEDURE in 435 characters
-[10:53:54] - **PASS** X: the generated script carries a statement for views: looked for VIEW in 435 characters
-[10:53:54] - **FAIL** X: the generated script carries a statement for indexes: looked for INDEX in 435 characters
-[10:53:54] - **FAIL** X: the generated script carries a statement for functions: looked for FUNCTION in 435 characters
-[10:53:54] - **FAIL** X: the generated script carries a statement for triggers: looked for TRIGGER in 435 characters
-[10:53:54] - X: no collapse control on the window, so the list keeps its size
-[10:53:54] - shot X-2-cards-top.png: 1040x736 colors=114 printwindow=True
-[10:53:54] - X: no scrollable list element found
-[10:53:54] - X: rows fully inside the window after the scroll: 
-[10:53:54] - shot X-3-cards-end.png: 1040x736 colors=114 printwindow=True
-[10:53:57] ## The app own logs
-[10:53:57] ### log error-20261212-105334.log (7886 bytes)
-[10:53:57] ```
-[10:53:57] ICS COMPARE 3.1.4.0
-When:    2026-12-12 10:53:34
+[11:08:37] - **FAIL** X: the generated script carries a statement for tables: looked for ALTER TABLE in 435 characters
+[11:08:37] - **FAIL** X: the generated script carries a statement for stored procedures: looked for PROCEDURE in 435 characters
+[11:08:37] - **PASS** X: the generated script carries a statement for views: looked for VIEW in 435 characters
+[11:08:37] - **FAIL** X: the generated script carries a statement for indexes: looked for INDEX in 435 characters
+[11:08:37] - **FAIL** X: the generated script carries a statement for functions: looked for FUNCTION in 435 characters
+[11:08:37] - **FAIL** X: the generated script carries a statement for triggers: looked for TRIGGER in 435 characters
+[11:08:37] - X: no collapse control on the window, so the list keeps its size
+[11:08:37] - shot X-2-cards-top.png: 1040x736 colors=115 printwindow=True
+[11:08:37] - X: no scrollable list element found
+[11:08:37] - X: rows fully inside the window after the scroll: 
+[11:08:37] - shot X-3-cards-end.png: 1040x736 colors=115 printwindow=True
+[11:08:40] ## The app own logs
+[11:08:40] ### log error-20261212-110816.log (8065 bytes)
+[11:08:40] ```
+[11:08:40] ICS COMPARE 3.1.5.0
+When:    2026-12-12 11:08:16
 What:    ???????? ????
 Source:  (localdb)\MSSQLLocalDB / Sqla
 Target:  (localdb)\MSSQLLocalDB / Sqlb
 
 
 LocalDB attempts:
-  10:53:18.152  compare against Data Source=(localdb)\MSSQLLocalDB;Initial Catalog=Sqlb;Integrated Security=False;User ID=sa;Connect Timeout=15;Trust Server Certificate=True;Application Name="ICS COMPARE"
-  10:53:18.152  instance name read from the connection string: MSSQLLocalDB
-  10:53:18.152  compare against Data Source=(localdb)\MSSQLLocalDB;Initial Catalog=Sqla;Integrated Security=False;User ID=sa;Connect Timeout=15;Trust Server Certificate=True;Application Name="ICS COMPARE"
-  10:53:18.152  instance name read from the connection string: MSSQLLocalDB
-  10:53:18.252  start: exit 0, state Running, tool C:\Program Files\Microsoft SQL Server\170\Tools\Binn\SqlLocalDB.exe, output LocalDB instance "MSSQLLocalDB" started.
-  10:53:18.268  start: exit 0, state Running, tool C:\Program Files\Microsoft SQL Server\170\Tools\Binn\SqlLocalDB.exe, output LocalDB instance "MSSQLLocalDB" started.
-  10:53:18.360  attempt 1: failed after 0 ms, error number 18456, state Running, Login failed for user 'sa'.
-  10:53:18.377  attempt 1: failed after 0 ms, error number 18456, state Running, Login failed for user 'sa'.
-  10:53:18.407  restart before attempt 2: exit 0, state Running
-  10:53:18.425  restart before attempt 2: exit 0, state Running
-  10:53:19.001  attempt 2: failed after 500 ms, error number 18456, state Running, Login failed for user 'sa'.
-  10:53:19.016  attempt 2: failed after 500 ms, error number 18456, state Running, Login failed for user 'sa'.
-  10:53:19.043  restart before attempt 3: exit 0, state Running
-  10:53:19.056  restart before attempt 3: exit 0, state Running
-  10:53:19.452  attempt 5: failed after 6500 ms, error number 18456, state Running, Login failed for user 'sa'.
-  10:53:19.491  restart before attempt 6: exit 0, state Running
-  10:53:20.129  attempt 3: failed after 1500 ms, error number 18456, state Running, Login failed for user 'sa'.
-  10:53:20.142  attempt 3: failed after 1500 ms, error number 18456, state Running, Login failed for user 'sa'.
-  10:53:20.170  restart before attempt 4: exit 0, state Running
-  10:53:20.181  restart before attempt 4: exit 0, state Running
-  10:53:21.095  attempt 8: failed after 15500 ms, error number 18456, state Running, Login failed for user 'sa'.
-  10:53:21.132  restart before attempt 9: exit 0, state Running
-  10:53:21.132  gave up after 8 attempts and 15500 ms
-  10:53:22.255  attempt 4: failed after 3500 ms, error number 18456, state Running, Login failed for user 'sa'.
-  10:53:22.270  attempt 4: failed after 3500 ms, error number 18456, state Running, Login failed for user 'sa'.
-  10:53:22.296  restart before attempt 5: exit 0, state Running
-  10:53:22.309  restart before attempt 5: exit 0, state Running
-  10:53:22.577  attempt 6: failed after 9500 ms, error number 18456, state Running, Login failed for user 'sa'.
-  10:53:22.615  restart before attempt 7: exit 0, state Running
-  10:53:25.378  attempt 5: failed after 6500 ms, error number 18456, state Running, Login failed for user 'sa'.
-  10:53:25.391  attempt 5: failed after 6500 ms, error number 18456, state Running, Login failed for user 'sa'.
-  10:53:25.418  restart before attempt 6: exit 0, state Running
-  10:53:25.429  restart before attempt 6: exit 0, state Running
-  10:53:25.693  attempt 7: failed after 12500 ms, error number 18456, state Running, Login failed for user 'sa'.
-  10:53:25.730  restart before attempt 8: exit 0, state Running
-  10:53:28.497  attempt 6: failed after 9500 ms, error number 18456, state Running, Login failed for user 'sa'.
-  10:53:28.509  attempt 6: failed after 9500 ms, error number 18456, state Running, Login failed for user 'sa'.
-  10:53:28.537  restart before attempt 7: exit 0, state Running
-  10:53:28.548  restart before attempt 7: exit 0, state Running
-  10:53:28.810  attempt 8: failed after 15500 ms, error number 18456, state Running, Login failed for user 'sa'.
-  10:53:28.848  restart before attempt 9: exit 0, state Running
-  10:53:28.848  gave up after 8 attempts and 15500 ms
-  10:53:31.627  attempt 7: failed after 12500 ms, error number 18456, state Running, Login failed for user 'sa'.
-  10:53:31.646  attempt 7: failed after 12500 ms, error number 18456, state Running, Login failed for user 'sa'.
-  10:53:31.669  restart before attempt 8: exit 0, state Running
-  10:53:31.690  restart before attempt 8: exit 0, state Running
-  10:53:34.765  attempt 8: failed after 15500 ms, error number 18456, state Running, Login failed for user 'sa'.
-  10:53:34.793  attempt 8: failed after 15500 ms, error number 18456, state Running, Login failed for user 'sa'.
-  10:53:34.809  restart before attempt 9: exit 0, state Running
-  10:53:34.809  gave up after 8 attempts and 15500 ms
-  10:53:34.829  restart before attempt 9: exit 0, state Running
-  10:53:34.830  gave up after 8 attempts and 15500 ms
+  11:07:59.304  compare against Data Source=(localdb)\MSSQLLocalDB;Initial Catalog=Sqla;Integrated Security=False;User ID=sa;Connect Timeout=15;Trust Server Certificate=True;Application Name="ICS COMPARE"
+  11:07:59.304  instance name read from the connection string: MSSQLLocalDB
+  11:07:59.304  compare against Data Source=(localdb)\MSSQLLocalDB;Initial Catalog=Sqlb;Integrated Security=False;User ID=sa;Connect Timeout=15;Trust Server Certificate=True;Application Name="ICS COMPARE"
+  11:07:59.304  instance name read from the connection string: MSSQLLocalDB
+  11:07:59.399  attempt 7: failed after 12500 ms, error number 18456, state Running, Login failed for user 'sa'.
+  11:07:59.461  start: exit 0, state Running, tool C:\Program Files\Microsoft SQL Server\170\Tools\Binn\SqlLocalDB.exe, output LocalDB instance "MSSQLLocalDB" started.
+  11:07:59.486  start: exit 0, state Running, tool C:\Program Files\Microsoft SQL Server\170\Tools\Binn\SqlLocalDB.exe, output LocalDB instance "MSSQLLocalDB" started.
+  11:07:59.547  restart before attempt 8: exit 0, state Running
+  11:07:59.676  attempt 1: failed after 0 ms, error number 18456, state Running, Login failed for user 'sa'.
+  11:07:59.723  attempt 1: failed after 0 ms, error number 18456, state Running, Login failed for user 'sa'.
+  11:07:59.741  restart before attempt 2: exit 0, state Running
+  11:07:59.778  restart before attempt 2: exit 0, state Running
+  11:08:00.431  attempt 2: failed after 500 ms, error number 18456, state Running, Login failed for user 'sa'.
+  11:08:00.468  attempt 2: failed after 500 ms, error number 18456, state Running, Login failed for user 'sa'.
+  11:08:00.494  restart before attempt 3: exit 0, state Running
+  11:08:00.525  restart before attempt 3: exit 0, state Running
+  11:08:00.798  attempt 5: failed after 6500 ms, error number 18456, state Running, Login failed for user 'sa'.
+  11:08:00.862  restart before attempt 6: exit 0, state Running
+  11:08:01.634  attempt 3: failed after 1500 ms, error number 18456, state Running, Login failed for user 'sa'.
+  11:08:01.667  attempt 3: failed after 1500 ms, error number 18456, state Running, Login failed for user 'sa'.
+  11:08:01.694  restart before attempt 4: exit 0, state Running
+  11:08:01.722  restart before attempt 4: exit 0, state Running
+  11:08:02.690  attempt 8: failed after 15500 ms, error number 18456, state Running, Login failed for user 'sa'.
+  11:08:02.751  restart before attempt 9: exit 0, state Running
+  11:08:02.751  gave up after 8 attempts and 15500 ms
+  11:08:03.836  attempt 4: failed after 3500 ms, error number 18456, state Running, Login failed for user 'sa'.
+  11:08:03.865  attempt 4: failed after 3500 ms, error number 18456, state Running, Login failed for user 'sa'.
+  11:08:03.901  restart before attempt 5: exit 0, state Running
+  11:08:03.928  restart before attempt 5: exit 0, state Running
+  11:08:04.011  attempt 6: failed after 9500 ms, error number 18456, state Running, Login failed for user 'sa'.
+  11:08:04.065  restart before attempt 7: exit 0, state Running
+  11:08:07.087  attempt 5: failed after 6500 ms, error number 18456, state Running, Login failed for user 'sa'.
+  11:08:07.117  attempt 5: failed after 6500 ms, error number 18456, state Running, Login failed for user 'sa'.
+  11:08:07.153  restart before attempt 6: exit 0, state Running
+  11:08:07.178  restart before attempt 6: exit 0, state Running
+  11:08:07.218  attempt 7: failed after 12500 ms, error number 18456, state Running, Login failed for user 'sa'.
+  11:08:07.272  restart before attempt 8: exit 0, state Running
+  11:08:10.318  attempt 6: failed after 9500 ms, error number 18456, state Running, Login failed for user 'sa'.
+  11:08:10.374  attempt 6: failed after 9500 ms, error number 18456, state Running, Login failed for user 'sa'.
+  11:08:10.388  restart before attempt 7: exit 0, state Running
+  11:08:10.433  restart before attempt 7: exit 0, state Running
+  11:08:10.473  attempt 8: failed after 15500 ms, error number 18456, state Running, Login failed for user 'sa'.
+  11:08:10.530  restart before attempt 9: exit 0, state Running
+  11:08:10.530  gave up after 8 attempts and 15500 ms
+  11:08:13.541  attempt 7: failed after 12500 ms, error number 18456, state Running, Login failed for user 'sa'.
+  11:08:13.620  attempt 7: failed after 12500 ms, error number 18456, state Running, Login failed for user 'sa'.
+  11:08:13.621  restart before attempt 8: exit 0, state Running
+  11:08:13.675  restart before attempt 8: exit 0, state Running
+  11:08:16.762  attempt 8: failed after 15500 ms, error number 18456, state Running, Login failed for user 'sa'.
+  11:08:16.822  attempt 8: failed after 15500 ms, error number 18456, state Running, Login failed for user 'sa'.
+  11:08:16.824  restart before attempt 9: exit 0, state Running
+  11:08:16.824  gave up after 8 attempts and 15500 ms
+  11:08:16.880  restart before attempt 9: exit 0, state Running
+  11:08:16.880  gave up after 8 attempts and 15500 ms
 
 Microsoft.Data.SqlClient.SqlException (0x80131904): Login failed for user 'sa'.
    at SchemaCompare.Data.SqlServer.LocalDb.OpenWithRetry(String connectionString, Action`1 open)
@@ -275,26 +274,26 @@ Microsoft.Data.SqlClient.SqlException (0x80131904): Login failed for user 'sa'.
 --- End of stack trace from previous location ---
    at SchemaCompare.Desktop.ViewModels.MainViewModel.ReadPairWithOneRetry(IPairedSchemaReader paired, String sourceConnection, String targetConnection, SchemaScope scope, CancellationToken token)
    at SchemaCompare.Desktop.ViewModels.MainViewModel.CompareAsync()
-ClientConnectionId:67763e60-221e-4ed5-974d-916e4a8ed941
+ClientConnectionId:57f1c0ac-aa54-464b-b906-c7525d74821b
 Error Number:18456,State:1,Class:14
 
-[10:53:57] ```
-[10:53:57] ### log startup.log (1477 bytes)
-[10:53:57] ```
-[10:53:57] splash shown at 1017 ms from process start (3868 ms from the process being created)
-main window shown at 1642 ms from process start (4487 ms from the process being created)
+[11:08:40] ```
+[11:08:40] ### log startup.log (1477 bytes)
+[11:08:40] ```
+[11:08:40] splash shown at 1147 ms from process start (4292 ms from the process being created)
+main window shown at 1965 ms from process start (5101 ms from the process being created)
 read databases: source server='.\SQLEXPRESS' database='' login='SQL Server login'
 read databases: source returned 6 name(s)
 read databases: target server='.\SQLEXPRESS' database='' login='SQL Server login'
 read databases: target returned 6 name(s)
-splash shown at 166 ms from process start (296 ms from the process being created)
-main window shown at 375 ms from process start (502 ms from the process being created)
-splash shown at 144 ms from process start (257 ms from the process being created)
-main window shown at 319 ms from process start (430 ms from the process being created)
+splash shown at 223 ms from process start (396 ms from the process being created)
+main window shown at 523 ms from process start (692 ms from the process being created)
+splash shown at 217 ms from process start (388 ms from the process being created)
+main window shown at 507 ms from process start (674 ms from the process being created)
 read databases: source server='(localdb)\MSSQLLocalDB' database='Sqla' login='SQL Server login'
 read databases: target server='(localdb)\MSSQLLocalDB' database='Sqlb' login='SQL Server login'
 read databases: source failed: The login was rejected. Check the user name and password. If the account uses Windows authentication, choose "Windows authentication". If it is a SQL login, make sure the server allows SQL Server authentication (Mixed Mode).
 read databases: target failed: The login was rejected. Check the user name and password. If the account uses Windows authentication, choose "Windows authentication". If it is a SQL login, make sure the server allows SQL Server authentication (Mixed Mode).
 
-[10:53:57] ```
-[10:53:57] RESULT: 60 checks, 23 failed
+[11:08:40] ```
+[11:08:40] RESULT: 60 checks, 23 failed

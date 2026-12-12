@@ -87,17 +87,17 @@
     {
         "check":  "W: the password is not written in clear in databases.ini",
         "result":  "PASS",
-        "detail":  "file length 1567; password present in clear: False"
+        "detail":  "file length 1585; password present in clear: False"
     },
     {
         "check":  "W: the profile stores a protected password",
         "result":  "PASS",
-        "detail":  "ProtectedPassword length: 326"
+        "detail":  "ProtectedPassword length: 356"
     },
     {
         "check":  "W: the saved profile records the SQL login",
         "result":  "PASS",
-        "detail":  "profile: sourceprofile={\"Server\":\".\\\\\\\\SQLEXPRESS\",\"Database\":\"Sqla\",\"IntegratedSecurity\":false,\"UserName\":\"sa\",\"ProtectedPassword\":\"AQAAANCMnd8BFdERjHoAwE/Cl\\\\u002BsBAAAA7E3\\\\u002BiWmNRECQvEQZOcrJTAAAAAACAAAAAAAQZgAAAAEAACAAAABSXOeFSB3d0Yr35hawzT6Hki7RFsvJZTJ3JFk7G8i8cAAAAAAOgAAAAAIAACAAAADf3BmmuYMg8Jy4GHpjju7/9xvpW9Mdfiv8bfPAnTmfehAAAABsnK/whiKCEnw4Ibxw6BQYQAAAAPE26HB7skMZBGN0VPTYo1rbpTIVKNRuNEAFtPArvmmHwfSodObiRq/ry83PhSpu5UkTb\\\\u002BytOqYMj2I4RaKucuU=\",\"Caption\":\".\\\\\\\\SQLEXPRESS / Sqla  (sa)\",\"ShortCaption\":\"Sqla \\\\u00B7 sa\"}\r"
+        "detail":  "profile: sourceprofile={\"Server\":\".\\\\\\\\SQLEXPRESS\",\"Database\":\"Sqla\",\"IntegratedSecurity\":false,\"UserName\":\"sa\",\"ProtectedPassword\":\"AQAAANCMnd8BFdERjHoAwE/Cl\\\\u002BsBAAAANZMHzsMAqk6PyEZshx48awAAAAACAAAAAAAQZgAAAAEAACAAAADhQfv7\\\\u002BTu\\\\u002B87GR\\\\u002BHGvDL7rPyVOd\\\\u002BX7bMI1PK9/f/DBvgAAAAAOgAAAAAIAACAAAAAbiVml5YlPDuTo2GrHZJyfh66kDHX4guzoboBEYTJzThAAAABxQGJ7RimmhT8mZ1xHBKSlQAAAAEFpUgqs60HQ\\\\u002BS3HVLn7Wv5fbnhN\\\\u002BQDwBnHpQx4lU7Lw\\\\u002BvIvkZQwZT0cCxw/iR3oFBeCRVZb127PVF0owPXHxfs=\",\"Caption\":\".\\\\\\\\SQLEXPRESS / Sqla  (sa)\",\"ShortCaption\":\"Sqla \\\\u00B7 sa\"}\r"
     },
     {
         "check":  "W: the saved profile comes back on the next launch",
@@ -157,7 +157,7 @@
     {
         "check":  "X source: the pill shows the chosen database",
         "result":  "FAIL",
-        "detail":  "window texts: ICS | ICS COMPARE 3.1.4 | Sqla | (localdb)\\MSSQLLocalDB · SQL Server login | ? | ? | Sqlb | .\\SQLEXPRESS · SQL Server login | ? | ?????? ? ??????? | ??????? ? ?????? | ?"
+        "detail":  "window texts: ICS | ICS COMPARE 3.1.5 | Sqla | (localdb)\\MSSQLLocalDB · SQL Server login | ? | ? | Sqlb | .\\SQLEXPRESS · SQL Server login | ? | ?????? ? ??????? | ??????? ? ?????? | ?"
     },
     {
         "check":  "X target: pill is present",
@@ -207,7 +207,7 @@
     {
         "check":  "X target: the pill shows the chosen database",
         "result":  "FAIL",
-        "detail":  "window texts: ICS | ICS COMPARE 3.1.4 | Sqla | (localdb)\\MSSQLLocalDB · SQL Server login | ? | ? | Sqlb | (localdb)\\MSSQLLocalDB · SQL Server login | ? | ?????? ? ??????? | ??????? ? ?????? | ?"
+        "detail":  "window texts: ICS | ICS COMPARE 3.1.5 | Sqla | (localdb)\\MSSQLLocalDB · SQL Server login | ? | ? | Sqlb | (localdb)\\MSSQLLocalDB · SQL Server login | ? | ?????? ? ??????? | ??????? ? ?????? | ?"
     },
     {
         "check":  "X: tables appear in the object list",
@@ -257,7 +257,7 @@
     {
         "check":  "X: the header count equals the rows on the list",
         "result":  "FAIL",
-        "detail":  "header numbers: 20261212,105334; rows: 0"
+        "detail":  "header numbers: 20261212,110816; rows: 0"
     },
     {
         "check":  "X: the footer agrees with the rows on the list",
