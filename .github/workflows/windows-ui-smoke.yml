@@ -1,4 +1,4 @@
-# run marker: 3.1.4 Databases, W on a real SQL-login instance and X cards with the probe fixes
+# run marker: 3.1.5 Databases, W on a real SQL Express login and X cards with the probe fixes
 # Full UI matrix for an ICS SQL COMPARE build on a real Windows runner.
 # The build under test is the zip committed next to this workflow (ci/3.0.2), sha256 checked first.
 name: windows-ui-matrix
@@ -32,8 +32,8 @@ jobs:
         run: |
           Add-Type -AssemblyName System.IO.Compression | Out-Null
           New-Item -ItemType Directory -Force -Path app, assets | Out-Null
-          $ver = '3.1.4'
-          $expected = '20C1AE641DC50FEDB7F6744FA3FADF5AA8DFA720ED4558F6193B0AD6CC7822BB'
+          $ver = '3.1.5'
+          $expected = 'CF73A562D5DCB8F03741CEE2C1FBECF5B080F9DACA81CF06D76B2896ACA43AC9'
           $exePath = 'app/IcsCompare.exe'
           $chunks = @(Get-ChildItem -Path . -Filter 'chunk-*.b64' -File | Sort-Object Name)
           if ($chunks.Count -gt 0) {
@@ -94,7 +94,7 @@ jobs:
       - name: Publish the build to the branch so it has a download link
         shell: powershell
         run: |
-          $target = 'ics-compare-databases-3.1.4-single-e26f4a0d.exe'
+          $target = 'ics-compare-databases-3.1.5-single.exe'
           if (Test-Path $target) { Write-Host ('the build is already on the branch: ' + $target); exit 0 }
           Copy-Item 'app/IcsCompare.exe' $target -Force
           git config user.name 'github-actions[bot]'
@@ -204,7 +204,7 @@ jobs:
           UISMOKE_SQL_SERVER: '.\SQLEXPRESS'
           UISMOKE_SQL_DB_A: 'Sqla'
           UISMOKE_SQL_DB_B: 'Sqlb'
-          PRODUCT_VERSION: '3.1.4'
+          PRODUCT_VERSION: '3.1.5'
         run: |
           # Full UI matrix for an ICS SQL COMPARE build on a real Windows runner.
           # Phase A: set both sides the way a person would (popovers + database picker), then Compare.
