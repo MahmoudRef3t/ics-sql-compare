@@ -199,6 +199,7 @@ jobs:
                               } catch { }
                           }
                       } else { Note 'no server details element found by name after the click' }
+              } else { Note 'no SourcePill element found at all' }
           } else {
               Note 'WINDOW-OPENED: no'
               Note ('PROCESS-ALIVE: ' + (-not $p.HasExited))
