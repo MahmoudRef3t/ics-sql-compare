@@ -1,2 +1,33 @@
-FAIL | X: the generated script carries a statement for functions | looked for FUNCTION in 61 characters
-FAIL | X: the generated script carries a statement for triggers | looked for TRIGGER in 61 characters
+PASS | X source: database list shows CompareA | names: CompareA, CompareB, master, model, msdb, tempdb
+PASS | X source: a database row can be clicked | 
+PASS | X source: the clicked row is selected | selected: CompareA
+PASS | X source: the pill shows the chosen database | window texts: ICS | ICS COMPARE 3.1.4 | CompareA | (localdb)\MSSQLLocalDB · Windows login | ? | ? | CompareB | (localdb)\MSSQLLocalDB · Windows login | ? | ?????? ? ??????? | ??????? ? ?????? | ?
+PASS | X target: pill is present | 
+PASS | X target: popover opens | 
+PASS | X target: popover has a close button | id="CloseTargetPopover" name="Close"
+PASS | X target: database picker is present | 
+PASS | X target: database list opens | 
+PASS | X target: database list shows no exception | exception text: 
+PASS | X target: database list shows CompareB | names: CompareA, CompareB, master, model, msdb, tempdb
+PASS | X target: a database row can be clicked | 
+PASS | X target: the clicked row is selected | selected: CompareB
+PASS | X target: the pill shows the chosen database | window texts: ICS | ICS COMPARE 3.1.4 | CompareA | (localdb)\MSSQLLocalDB · Windows login | ? | ? | CompareB | (localdb)\MSSQLLocalDB · Windows login | ? | ?????? ? ??????? | ??????? ? ?????? | ?
+PASS | X: tables appear in the object list | rows: dbo.Customers, ????? (Table)
+PASS | X: the tables card shows a count | card text: "dbo.Customers | dbo.Customers | Table | ????? | ????? ?????? | 6 ???????"; numbers: 6
+FAIL | X: stored procedures appear in the object list | rows: 
+FAIL | X: views appear in the object list | rows: 
+FAIL | X: functions appear in the object list | rows: 
+FAIL | X: triggers appear in the object list | rows: 
+FAIL | X: the Orders card counts its indexes | orders card text: "dbo.Orders | dbo.Orders | Table | ????? | ????? ?????? | 3 ???????"
+PASS | X: no index is listed as an object row of its own | index-named rows: 
+PASS | X: the card text no longer uses the old Latin words | hits: 
+PASS | X: no Latin letters are left in the card text outside the object name | hits: 
+FAIL | X: the header count equals the rows on the list | header numbers: 3,1,4; rows: 5
+FAIL | X: the footer agrees with the rows on the list | footer numbers: 3214,7,9330; rows: 5
+PASS | X: the type filter carries no number while every type is in | combo texts: 
+FAIL | X: the generated script carries a statement for tables | looked for ALTER TABLE in 0 characters
+FAIL | X: the generated script carries a statement for stored procedures | looked for PROCEDURE in 0 characters
+FAIL | X: the generated script carries a statement for views | looked for VIEW in 0 characters
+FAIL | X: the generated script carries a statement for indexes | looked for INDEX in 0 characters
+FAIL | X: the generated script carries a statement for functions | looked for FUNCTION in 0 characters
+FAIL | X: the generated script carries a statement for triggers | looked for TRIGGER in 0 characters

@@ -1,11 +1,35 @@
-PASS | S: the two form files are on the runner | before=True after=True
-PASS | S: the window is the screens app | title: "ICS COMPARE - Screens"
-FAIL | S: the window is in English so the control names are readable | Compare found after the switch: False
-FAIL | S: the before file came from the command line | before pill: "Before: the older screen file"
-FAIL | S: the after file came from the command line | after pill: "After: the newer screen file"
-PASS | S: the command line pair compares on start | rows on start: 2
-FAIL | S: Compare is present | 
-PASS | S: comparing two forms produces change rows | rows: 2 -> SchemaCompare.Screens.ScreenChangeRow | SchemaCompare.Screens.ScreenChangeRow
-PASS | S: no screen design is drawn | image controls: 0; 
-FAIL | S: clicking a change shows its details underneath | details lines: 0; new text elements: 0 -> 
-FAIL | S: a second change shows its own details | lines: 0
+PASS | W source: pill is present | 
+PASS | W source: popover opens | 
+PASS | W source: popover has a close button | id="CloseSourcePopover" name="Close"
+PASS | W source: database picker is present | 
+PASS | W source: database list opens | 
+PASS | W source: database list shows no exception | exception text: 
+PASS | W source: database list shows CompareA | names: CompareA, CompareB, master, model, msdb, tempdb
+PASS | W source: a database row can be clicked | 
+PASS | W source: the clicked row is selected | selected: CompareA
+PASS | W source: the pill shows the chosen database | window texts: ICS | ICS COMPARE 3.1.4 | CompareA | (localdb)\MSSQLLocalDB · Windows login | ? | ? | (pick a database) | no server yet · Windows login | ? | ?????? ? ??????? | ??????? ? ?????? | ?
+PASS | W target: pill is present | 
+PASS | W target: popover opens | 
+PASS | W target: popover has a close button | id="CloseTargetPopover" name="Close"
+PASS | W target: database picker is present | 
+PASS | W target: database list opens | 
+PASS | W target: database list shows no exception | exception text: 
+PASS | W target: database list shows CompareB | names: CompareA, CompareB, master, model, msdb, tempdb
+PASS | W target: a database row can be clicked | 
+PASS | W target: the clicked row is selected | selected: CompareB
+PASS | W target: the pill shows the chosen database | window texts: ICS | ICS COMPARE 3.1.4 | CompareA | (localdb)\MSSQLLocalDB · Windows login | ? | ? | CompareB | (localdb)\MSSQLLocalDB · Windows login | ? | ?????? ? ??????? | ??????? ? ?????? | ?
+PASS | W: a Windows-auth pair compares on its own | rows: 5; status: ; notice: 
+PASS | W: the source popover opens for the password | 
+FAIL | W: a user name field is available for the SQL login | no edit whose id mentions user or login
+PASS | W: the popover has a password field | id="SourcePasswordBox"
+PASS | W: the password is not written in clear in databases.ini | file length 1005; password present in clear: False
+FAIL | W: the profile stores a protected password | ProtectedPassword: ""
+FAIL | W: the saved profile records the SQL login | profile: sourceprofile={"Server":"(localdb)\\\\MSSQLLocalDB","Database":"CompareA","IntegratedSecurity":true,"UserName":"","ProtectedPassword":null,"Caption":"(localdb)\\\\MSSQLLocalDB / CompareA  (Windows auth)","ShortCaption":"CompareA \\u00B7 Windows"}
+FAIL | W: the saved profile comes back on the next launch | source pill: "Source database"
+FAIL | W: the password field comes back non-empty after the restart | characters in the field: 0
+PASS | X source: pill is present | 
+PASS | X source: popover opens | 
+PASS | X source: popover has a close button | id="CloseSourcePopover" name="Close"
+PASS | X source: database picker is present | 
+PASS | X source: database list opens | 
+PASS | X source: database list shows no exception | exception text: 
