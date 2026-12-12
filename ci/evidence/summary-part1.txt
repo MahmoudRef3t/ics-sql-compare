@@ -7,7 +7,7 @@ PASS | X source: database list shows no exception | exception text:
 PASS | X source: database list shows CompareA | names: CompareA, CompareB, master, model, msdb, tempdb
 PASS | X source: a database row can be clicked | 
 PASS | X source: the clicked row is selected | selected: CompareA
-PASS | X source: the pill shows the chosen database | window texts: ICS | ICS COMPARE 3.2.0 | CompareA | (localdb)\MSSQLLocalDB · Windows login | ? | ? | (pick a database) | no server yet · Windows login | ? | ?????? ? ??????? | ??????? ? ?????? | ?
+PASS | X source: the pill shows the chosen database | window texts: ICS | ICS COMPARE 3.3.0 | CompareA | (localdb)\MSSQLLocalDB · Windows login | ? | ? | (pick a database) | no server yet · Windows login | ? | ?????? ? ??????? | ??????? ? ?????? | ?
 PASS | X target: pill is present | 
 PASS | X target: popover opens | 
 PASS | X target: popover has a close button | id="CloseTargetPopover" name="Close"
@@ -17,7 +17,7 @@ PASS | X target: database list shows no exception | exception text:
 PASS | X target: database list shows CompareB | names: CompareA, CompareB, master, model, msdb, tempdb
 PASS | X target: a database row can be clicked | 
 PASS | X target: the clicked row is selected | selected: CompareB
-PASS | X target: the pill shows the chosen database | window texts: ICS | ICS COMPARE 3.2.0 | CompareA | (localdb)\MSSQLLocalDB · Windows login | ? | ? | CompareB | (localdb)\MSSQLLocalDB · Windows login | ? | ?????? ? ??????? | ??????? ? ?????? | ?
+PASS | X target: the pill shows the chosen database | window texts: ICS | ICS COMPARE 3.3.0 | CompareA | (localdb)\MSSQLLocalDB · Windows login | ? | ? | CompareB | (localdb)\MSSQLLocalDB · Windows login | ? | ?????? ? ??????? | ??????? ? ?????? | ?
 PASS | X: tables appear in the object list | rows: dbo.Customers, ????? (Table)
 PASS | X: the tables card carries a change line | parts: 6; numbers: 4, 2, 6; worded: False
 PASS | X: stored procedures appear in the object list | rows: dbo.GetCustomer, ????? (Stored Procedure)
@@ -28,8 +28,8 @@ PASS | X: functions appear in the object list | rows: dbo.TotalFor, ????? (Scala
 PASS | X: the functions card carries a change line | parts: 6; numbers: ; worded: True
 PASS | X: triggers appear in the object list | rows: dbo.trgCustomer, ????? (Trigger)
 PASS | X: the triggers card carries a change line | parts: 6; numbers: ; worded: True
-PASS | X: every card carries a line under its name | cards with a subtitle: 330 of 330
+PASS | X: every card carries a line under its name | cards with a subtitle: 840 of 840
 PASS | X: no index is listed as an object row of its own | index-named rows: 
 PASS | X: the card text no longer uses the old Latin words | hits: 
 FAIL | X: no Latin letters are left in the card text outside the object name | hits: dbo.Bulk000, ????? (Table) :: Bulk000 | dbo.Bulk001, ????? (Table) :: Bulk001 | dbo.Bulk002, ????? (Table) :: Bulk002 | dbo.Bulk003, ????? (Table) :: Bulk003 | dbo.Bulk004, ????? (Table) :: Bulk004 | dbo.Bulk005, ????? (Table) :: Bulk005 | dbo.Bulk006, ????? (Table) :: Bulk006 | dbo.Bulk007, ????? (Table) :: Bulk007
-PASS | X: the header count equals the rows on the list | header numbers: 330,2,0; rows: 330
+PASS | X: the header count equals the rows on the list | header numbers: 840,840; rows: 840

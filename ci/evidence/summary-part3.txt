@@ -1,2 +1,1 @@
-FAIL | X: the generated script carries a statement for functions | looked for FUNCTION in 0 characters
-FAIL | X: the generated script carries a statement for triggers | looked for TRIGGER in 0 characters
+PASS | Y: Escape clears the search and the rows come back | items after Escape: 840

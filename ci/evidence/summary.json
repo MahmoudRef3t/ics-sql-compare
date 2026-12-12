@@ -47,7 +47,7 @@
     {
         "check":  "X source: the pill shows the chosen database",
         "result":  "PASS",
-        "detail":  "window texts: ICS | ICS COMPARE 3.2.0 | CompareA | (localdb)\\MSSQLLocalDB · Windows login | ? | ? | (pick a database) | no server yet · Windows login | ? | ?????? ? ??????? | ??????? ? ?????? | ?"
+        "detail":  "window texts: ICS | ICS COMPARE 3.3.0 | CompareA | (localdb)\\MSSQLLocalDB · Windows login | ? | ? | (pick a database) | no server yet · Windows login | ? | ?????? ? ??????? | ??????? ? ?????? | ?"
     },
     {
         "check":  "X target: pill is present",
@@ -97,7 +97,7 @@
     {
         "check":  "X target: the pill shows the chosen database",
         "result":  "PASS",
-        "detail":  "window texts: ICS | ICS COMPARE 3.2.0 | CompareA | (localdb)\\MSSQLLocalDB · Windows login | ? | ? | CompareB | (localdb)\\MSSQLLocalDB · Windows login | ? | ?????? ? ??????? | ??????? ? ?????? | ?"
+        "detail":  "window texts: ICS | ICS COMPARE 3.3.0 | CompareA | (localdb)\\MSSQLLocalDB · Windows login | ? | ? | CompareB | (localdb)\\MSSQLLocalDB · Windows login | ? | ?????? ? ??????? | ??????? ? ?????? | ?"
     },
     {
         "check":  "X: tables appear in the object list",
@@ -152,7 +152,7 @@
     {
         "check":  "X: every card carries a line under its name",
         "result":  "PASS",
-        "detail":  "cards with a subtitle: 330 of 330"
+        "detail":  "cards with a subtitle: 840 of 840"
     },
     {
         "check":  "X: no index is listed as an object row of its own",
@@ -172,12 +172,12 @@
     {
         "check":  "X: the header count equals the rows on the list",
         "result":  "PASS",
-        "detail":  "header numbers: 330,2,0; rows: 330"
+        "detail":  "header numbers: 840,840; rows: 840"
     },
     {
         "check":  "X: the footer agrees with the rows on the list",
         "result":  "FAIL",
-        "detail":  "footer numbers: 1,3214,79225,6,4; rows: 330"
+        "detail":  "footer numbers: 9; rows: 840"
     },
     {
         "check":  "X: the type filter carries no number while every type is in",
@@ -187,32 +187,32 @@
     {
         "check":  "X: the generated script carries a statement for tables",
         "result":  "FAIL",
-        "detail":  "looked for ALTER TABLE in 0 characters"
+        "detail":  "looked for ALTER TABLE in 164 characters"
     },
     {
         "check":  "X: the generated script carries a statement for stored procedures",
         "result":  "FAIL",
-        "detail":  "looked for PROCEDURE in 0 characters"
+        "detail":  "looked for PROCEDURE in 164 characters"
     },
     {
         "check":  "X: the generated script carries a statement for views",
         "result":  "FAIL",
-        "detail":  "looked for VIEW in 0 characters"
+        "detail":  "looked for VIEW in 164 characters"
     },
     {
         "check":  "X: the generated script carries a statement for indexes",
         "result":  "FAIL",
-        "detail":  "looked for INDEX in 0 characters"
+        "detail":  "looked for INDEX in 164 characters"
     },
     {
         "check":  "X: the generated script carries a statement for functions",
         "result":  "FAIL",
-        "detail":  "looked for FUNCTION in 0 characters"
+        "detail":  "looked for FUNCTION in 164 characters"
     },
     {
         "check":  "X: the generated script carries a statement for triggers",
         "result":  "FAIL",
-        "detail":  "looked for TRIGGER in 0 characters"
+        "detail":  "looked for TRIGGER in 164 characters"
     },
     {
         "check":  "Y source: pill is present",
@@ -262,7 +262,7 @@
     {
         "check":  "Y source: the pill shows the chosen database",
         "result":  "PASS",
-        "detail":  "window texts: ICS | ICS COMPARE 3.2.0 | CompareA | (localdb)\\MSSQLLocalDB · Windows login | ? | ? | (pick a database) | no server yet · Windows login | ? | ?????? ? ??????? | ??????? ? ?????? | ?"
+        "detail":  "window texts: ICS | ICS COMPARE 3.3.0 | CompareA | (localdb)\\MSSQLLocalDB · Windows login | ? | ? | (pick a database) | no server yet · Windows login | ? | ?????? ? ??????? | ??????? ? ?????? | ?"
     },
     {
         "check":  "Y target: pill is present",
@@ -312,21 +312,46 @@
     {
         "check":  "Y target: the pill shows the chosen database",
         "result":  "PASS",
-        "detail":  "window texts: ICS | ICS COMPARE 3.2.0 | CompareA | (localdb)\\MSSQLLocalDB · Windows login | ? | ? | CompareB | (localdb)\\MSSQLLocalDB · Windows login | ? | ?????? ? ??????? | ??????? ? ?????? | ?"
+        "detail":  "window texts: ICS | ICS COMPARE 3.3.0 | CompareA | (localdb)\\MSSQLLocalDB · Windows login | ? | ? | CompareB | (localdb)\\MSSQLLocalDB · Windows login | ? | ?????? ? ??????? | ??????? ? ?????? | ?"
     },
     {
-        "check":  "Y: a grouping control exists",
+        "check":  "Y: the large pair lists at least 200 items",
+        "result":  "PASS",
+        "detail":  "items: 840"
+    },
+    {
+        "check":  "Y: the filter bar carries MatchCount",
+        "result":  "PASS",
+        "detail":  ""
+    },
+    {
+        "check":  "Y: the two chips combine into one filter, not replace",
+        "result":  "PASS",
+        "detail":  "base 840, changed 2, both 1"
+    },
+    {
+        "check":  "Y: clearing the chips brings the rows back",
         "result":  "FAIL",
-        "detail":  "none found by name"
+        "detail":  "items: 1"
     },
     {
-        "check":  "Y: a large pair produces at least 200 rows",
-        "result":  "PASS",
-        "detail":  "rows: 330"
+        "check":  "Y: no Arabic is left on the English window",
+        "result":  "FAIL",
+        "detail":  "arabic texts: 3 -\u003e ???? | 839 ???? ?? 840 ???? | ??? ???? ?? ??????? ????? ?? ????? ??? ???? ???? ??????"
     },
     {
-        "check":  "Y: the window switches to English",
+        "check":  "Y: typing in the search box keeps the app answering",
         "result":  "PASS",
-        "detail":  "Compare found: True"
+        "detail":  "read took 0.1 s; items 0"
+    },
+    {
+        "check":  "Y: typing \"Bul\" leaves the matching rows on the list",
+        "result":  "FAIL",
+        "detail":  "items after typing: 0 (was 1)"
+    },
+    {
+        "check":  "Y: Escape clears the search and the rows come back",
+        "result":  "PASS",
+        "detail":  "items after Escape: 840"
     }
 ]
