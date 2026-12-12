@@ -1,35 +1,11 @@
-PASS | W source SQL: pill is present | 
-PASS | W source SQL: popover opens | 
-PASS | W source SQL: the popover offers a SQL login | 
-PASS | W source SQL: the server field is there | 
-PASS | W source SQL: the user field is there | 
-PASS | W source SQL: the password field is there | 
-PASS | W source SQL: the database was picked from the SQL server list | 
-FAIL | W source SQL: the pill names the SQL login | pill: "Source database"
-PASS | W target SQL: pill is present | 
-PASS | W target SQL: popover opens | 
-PASS | W target SQL: the popover offers a SQL login | 
-PASS | W target SQL: the server field is there | 
-PASS | W target SQL: the user field is there | 
-PASS | W target SQL: the password field is there | 
-PASS | W target SQL: the database was picked from the SQL server list | 
-FAIL | W target SQL: the pill names the SQL login | pill: "Target database"
-PASS | W: a SQL-login pair compares and produces rows | rows: 2
-PASS | W: the password is not written in clear in databases.ini | file length 1567; password present in clear: False
-PASS | W: the profile stores a protected password | ProtectedPassword length: 332
-PASS | W: the saved profile records the SQL login | profile: sourceprofile={"Server":".\\\\SQLEXPRESS","Database":"Sqla","IntegratedSecurity":false,"UserName":"sa","ProtectedPassword":"AQAAANCMnd8BFdERjHoAwE/Cl\\u002BsBAAAAjAPfuP/88EySTYYIE83uPgAAAAACAAAAAAAQZgAAAAEAACAAAABrdzam0NZ7IcG1ab94IvtXYXjNq7ODqT/\\u002BFbFTPtkg7AAAAAAOgAAAAAIAACAAAACeCVH2cqNaZWRwEXL0DNzXsU2GFxItZxWwDvN0JppNOBAAAABCEud2UOZ4XqZ5pXJMinXqQAAAAN49yJF\\u002Bg7r6rbnMEqogQnyEo\\u002BJ1DjvaSEWsOef7oaehsMtoXc/84yPxbTK1BJSIebAzoiV9QwDdyK0/ShHOqSs=","Caption":".\\\\SQLEXPRESS / Sqla  (sa)","ShortCaption":"Sqla \\u00B7 sa"}
-FAIL | W: the saved profile comes back on the next launch | source pill: "Source database"
-PASS | W: the restart compares with the stored password and no typing | rows: 2; login complaints: 0
-PASS | X source: pill is present | 
-PASS | X source: popover opens | 
-PASS | X source: popover has a close button | id="CloseSourcePopover" name="Close"
-PASS | X source: database picker is present | 
-PASS | X source: database list opens | 
-PASS | X source: database list shows no exception | exception text: 
-PASS | X source: database list shows CompareA | names: CompareA, CompareB, master, model, msdb, tempdb
-PASS | X source: a database row can be clicked | 
-PASS | X source: the clicked row is selected | selected: CompareA
-PASS | X source: the pill shows the chosen database | window texts: ICS | ICS COMPARE 3.1.7 | CompareA | (localdb)\MSSQLLocalDB · Windows login | ? | ? | (pick a database) | no server yet · Windows login | ? | ?????? ? ??????? | ??????? ? ?????? | ?
-PASS | X target: pill is present | 
-PASS | X target: popover opens | 
-PASS | X target: popover has a close button | id="CloseTargetPopover" name="Close"
+PASS | S: the two form files are on the runner | before=True after=True
+PASS | S: the window is the screens app | title: "ICS COMPARE - Screens"
+FAIL | S: the window is in English so the control names are readable | Compare found after the switch: False
+FAIL | S: the before file came from the command line | before pill: "Before: the older screen file"
+FAIL | S: the after file came from the command line | after pill: "After: the newer screen file"
+PASS | S: the command line pair compares on start | rows on start: 3
+FAIL | S: Compare is present | 
+PASS | S: comparing two forms produces change rows | rows: 3 -> SchemaCompare.Screens.ScreenChangeRow | SchemaCompare.Screens.ScreenChangeRow | SchemaCompare.Screens.ScreenChangeRow
+PASS | S: no screen design is drawn | image controls: 0; 
+PASS | S: clicking a change shows its details underneath | details lines: 0; new text elements: 3 -> 1. ??? ?????? | Code before | Code after
+FAIL | S: a second change shows its own details | lines: 0

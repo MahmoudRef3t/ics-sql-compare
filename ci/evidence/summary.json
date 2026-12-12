@@ -1,327 +1,57 @@
 [
     {
-        "check":  "W source SQL: pill is present",
+        "check":  "S: the two form files are on the runner",
         "result":  "PASS",
-        "detail":  ""
+        "detail":  "before=True after=True"
     },
     {
-        "check":  "W source SQL: popover opens",
+        "check":  "S: the window is the screens app",
         "result":  "PASS",
-        "detail":  ""
+        "detail":  "title: \"ICS COMPARE - Screens\""
     },
     {
-        "check":  "W source SQL: the popover offers a SQL login",
-        "result":  "PASS",
-        "detail":  ""
-    },
-    {
-        "check":  "W source SQL: the server field is there",
-        "result":  "PASS",
-        "detail":  ""
-    },
-    {
-        "check":  "W source SQL: the user field is there",
-        "result":  "PASS",
-        "detail":  ""
-    },
-    {
-        "check":  "W source SQL: the password field is there",
-        "result":  "PASS",
-        "detail":  ""
-    },
-    {
-        "check":  "W source SQL: the database was picked from the SQL server list",
-        "result":  "PASS",
-        "detail":  ""
-    },
-    {
-        "check":  "W source SQL: the pill names the SQL login",
+        "check":  "S: the window is in English so the control names are readable",
         "result":  "FAIL",
-        "detail":  "pill: \"Source database\""
+        "detail":  "Compare found after the switch: False"
     },
     {
-        "check":  "W target SQL: pill is present",
-        "result":  "PASS",
-        "detail":  ""
-    },
-    {
-        "check":  "W target SQL: popover opens",
-        "result":  "PASS",
-        "detail":  ""
-    },
-    {
-        "check":  "W target SQL: the popover offers a SQL login",
-        "result":  "PASS",
-        "detail":  ""
-    },
-    {
-        "check":  "W target SQL: the server field is there",
-        "result":  "PASS",
-        "detail":  ""
-    },
-    {
-        "check":  "W target SQL: the user field is there",
-        "result":  "PASS",
-        "detail":  ""
-    },
-    {
-        "check":  "W target SQL: the password field is there",
-        "result":  "PASS",
-        "detail":  ""
-    },
-    {
-        "check":  "W target SQL: the database was picked from the SQL server list",
-        "result":  "PASS",
-        "detail":  ""
-    },
-    {
-        "check":  "W target SQL: the pill names the SQL login",
+        "check":  "S: the before file came from the command line",
         "result":  "FAIL",
-        "detail":  "pill: \"Target database\""
+        "detail":  "before pill: \"Before: the older screen file\""
     },
     {
-        "check":  "W: a SQL-login pair compares and produces rows",
-        "result":  "PASS",
-        "detail":  "rows: 2"
-    },
-    {
-        "check":  "W: the password is not written in clear in databases.ini",
-        "result":  "PASS",
-        "detail":  "file length 1567; password present in clear: False"
-    },
-    {
-        "check":  "W: the profile stores a protected password",
-        "result":  "PASS",
-        "detail":  "ProtectedPassword length: 332"
-    },
-    {
-        "check":  "W: the saved profile records the SQL login",
-        "result":  "PASS",
-        "detail":  "profile: sourceprofile={\"Server\":\".\\\\\\\\SQLEXPRESS\",\"Database\":\"Sqla\",\"IntegratedSecurity\":false,\"UserName\":\"sa\",\"ProtectedPassword\":\"AQAAANCMnd8BFdERjHoAwE/Cl\\\\u002BsBAAAAjAPfuP/88EySTYYIE83uPgAAAAACAAAAAAAQZgAAAAEAACAAAABrdzam0NZ7IcG1ab94IvtXYXjNq7ODqT/\\\\u002BFbFTPtkg7AAAAAAOgAAAAAIAACAAAACeCVH2cqNaZWRwEXL0DNzXsU2GFxItZxWwDvN0JppNOBAAAABCEud2UOZ4XqZ5pXJMinXqQAAAAN49yJF\\\\u002Bg7r6rbnMEqogQnyEo\\\\u002BJ1DjvaSEWsOef7oaehsMtoXc/84yPxbTK1BJSIebAzoiV9QwDdyK0/ShHOqSs=\",\"Caption\":\".\\\\\\\\SQLEXPRESS / Sqla  (sa)\",\"ShortCaption\":\"Sqla \\\\u00B7 sa\"}\r"
-    },
-    {
-        "check":  "W: the saved profile comes back on the next launch",
+        "check":  "S: the after file came from the command line",
         "result":  "FAIL",
-        "detail":  "source pill: \"Source database\""
+        "detail":  "after pill: \"After: the newer screen file\""
     },
     {
-        "check":  "W: the restart compares with the stored password and no typing",
+        "check":  "S: the command line pair compares on start",
         "result":  "PASS",
-        "detail":  "rows: 2; login complaints: 0"
+        "detail":  "rows on start: 3"
     },
     {
-        "check":  "X source: pill is present",
-        "result":  "PASS",
+        "check":  "S: Compare is present",
+        "result":  "FAIL",
         "detail":  ""
     },
     {
-        "check":  "X source: popover opens",
+        "check":  "S: comparing two forms produces change rows",
         "result":  "PASS",
-        "detail":  ""
+        "detail":  "rows: 3 -\u003e SchemaCompare.Screens.ScreenChangeRow | SchemaCompare.Screens.ScreenChangeRow | SchemaCompare.Screens.ScreenChangeRow"
     },
     {
-        "check":  "X source: popover has a close button",
+        "check":  "S: no screen design is drawn",
         "result":  "PASS",
-        "detail":  "id=\"CloseSourcePopover\" name=\"Close\""
+        "detail":  "image controls: 0; "
     },
     {
-        "check":  "X source: database picker is present",
+        "check":  "S: clicking a change shows its details underneath",
         "result":  "PASS",
-        "detail":  ""
+        "detail":  "details lines: 0; new text elements: 3 -\u003e 1. ??? ?????? | Code before | Code after"
     },
     {
-        "check":  "X source: database list opens",
-        "result":  "PASS",
-        "detail":  ""
-    },
-    {
-        "check":  "X source: database list shows no exception",
-        "result":  "PASS",
-        "detail":  "exception text: "
-    },
-    {
-        "check":  "X source: database list shows CompareA",
-        "result":  "PASS",
-        "detail":  "names: CompareA, CompareB, master, model, msdb, tempdb"
-    },
-    {
-        "check":  "X source: a database row can be clicked",
-        "result":  "PASS",
-        "detail":  ""
-    },
-    {
-        "check":  "X source: the clicked row is selected",
-        "result":  "PASS",
-        "detail":  "selected: CompareA"
-    },
-    {
-        "check":  "X source: the pill shows the chosen database",
-        "result":  "PASS",
-        "detail":  "window texts: ICS | ICS COMPARE 3.1.7 | CompareA | (localdb)\\MSSQLLocalDB � Windows login | ? | ? | (pick a database) | no server yet � Windows login | ? | ?????? ? ??????? | ??????? ? ?????? | ?"
-    },
-    {
-        "check":  "X target: pill is present",
-        "result":  "PASS",
-        "detail":  ""
-    },
-    {
-        "check":  "X target: popover opens",
-        "result":  "PASS",
-        "detail":  ""
-    },
-    {
-        "check":  "X target: popover has a close button",
-        "result":  "PASS",
-        "detail":  "id=\"CloseTargetPopover\" name=\"Close\""
-    },
-    {
-        "check":  "X target: database picker is present",
-        "result":  "PASS",
-        "detail":  ""
-    },
-    {
-        "check":  "X target: database list opens",
-        "result":  "PASS",
-        "detail":  ""
-    },
-    {
-        "check":  "X target: database list shows no exception",
-        "result":  "PASS",
-        "detail":  "exception text: "
-    },
-    {
-        "check":  "X target: database list shows CompareB",
-        "result":  "PASS",
-        "detail":  "names: CompareA, CompareB, master, model, msdb, tempdb"
-    },
-    {
-        "check":  "X target: a database row can be clicked",
-        "result":  "PASS",
-        "detail":  ""
-    },
-    {
-        "check":  "X target: the clicked row is selected",
-        "result":  "PASS",
-        "detail":  "selected: CompareB"
-    },
-    {
-        "check":  "X target: the pill shows the chosen database",
-        "result":  "PASS",
-        "detail":  "window texts: ICS | ICS COMPARE 3.1.7 | CompareA | (localdb)\\MSSQLLocalDB � Windows login | ? | ? | CompareB | (localdb)\\MSSQLLocalDB � Windows login | ? | ?????? ? ??????? | ??????? ? ?????? | ?"
-    },
-    {
-        "check":  "X: tables appear in the object list",
-        "result":  "PASS",
-        "detail":  "rows: dbo.Customers, ????? (Table)"
-    },
-    {
-        "check":  "X: the tables card carries a change line",
-        "result":  "PASS",
-        "detail":  "parts: 6; numbers: 4, 2, 6; worded: False"
-    },
-    {
-        "check":  "X: stored procedures appear in the object list",
-        "result":  "PASS",
-        "detail":  "rows: dbo.GetCustomer, ????? (Stored Procedure)"
-    },
-    {
-        "check":  "X: the stored procedures card carries a change line",
-        "result":  "PASS",
-        "detail":  "parts: 6; numbers: ; worded: True"
-    },
-    {
-        "check":  "X: views appear in the object list",
-        "result":  "PASS",
-        "detail":  "rows: dbo.CustomerView, ????? (View)"
-    },
-    {
-        "check":  "X: the views card carries a change line",
-        "result":  "PASS",
-        "detail":  "parts: 6; numbers: ; worded: True"
-    },
-    {
-        "check":  "X: functions appear in the object list",
-        "result":  "PASS",
-        "detail":  "rows: dbo.TotalFor, ????? (Scalar Function)"
-    },
-    {
-        "check":  "X: the functions card carries a change line",
-        "result":  "PASS",
-        "detail":  "parts: 6; numbers: ; worded: True"
-    },
-    {
-        "check":  "X: triggers appear in the object list",
-        "result":  "PASS",
-        "detail":  "rows: dbo.trgCustomer, ????? (Trigger)"
-    },
-    {
-        "check":  "X: the triggers card carries a change line",
-        "result":  "PASS",
-        "detail":  "parts: 6; numbers: ; worded: True"
-    },
-    {
-        "check":  "X: every card carries a line under its name",
-        "result":  "PASS",
-        "detail":  "cards with a subtitle: 8 of 8"
-    },
-    {
-        "check":  "X: no index is listed as an object row of its own",
-        "result":  "PASS",
-        "detail":  "index-named rows: "
-    },
-    {
-        "check":  "X: the card text no longer uses the old Latin words",
-        "result":  "PASS",
-        "detail":  "hits: "
-    },
-    {
-        "check":  "X: no Latin letters are left in the card text outside the object name",
+        "check":  "S: a second change shows its own details",
         "result":  "FAIL",
-        "detail":  "hits: dbo.Customers, ????? (Table) :: Customers | dbo.Orders, ????? (Table) :: Orders | dbo.Wide, ????? (Table) :: Wide | dbo.CustomerView, ????? (View) :: CustomerView | dbo.BigProc, ????? (Stored Procedure) :: BigProc | dbo.GetCustomer, ????? (Stored Procedure) :: GetCustomer | dbo.TotalFor, ????? (Scalar Function) :: TotalFor | dbo.trgCustomer, ????? (Trigger) :: trgCustomer"
-    },
-    {
-        "check":  "X: the header count equals the rows on the list",
-        "result":  "FAIL",
-        "detail":  "header numbers: 10,1,7; rows: 8"
-    },
-    {
-        "check":  "X: the footer agrees with the rows on the list",
-        "result":  "FAIL",
-        "detail":  "footer numbers: 9,10; rows: 8"
-    },
-    {
-        "check":  "X: the type filter carries no number while every type is in",
-        "result":  "PASS",
-        "detail":  "combo texts: "
-    },
-    {
-        "check":  "X: the generated script carries a statement for tables",
-        "result":  "FAIL",
-        "detail":  "looked for ALTER TABLE in 0 characters"
-    },
-    {
-        "check":  "X: the generated script carries a statement for stored procedures",
-        "result":  "FAIL",
-        "detail":  "looked for PROCEDURE in 0 characters"
-    },
-    {
-        "check":  "X: the generated script carries a statement for views",
-        "result":  "FAIL",
-        "detail":  "looked for VIEW in 0 characters"
-    },
-    {
-        "check":  "X: the generated script carries a statement for indexes",
-        "result":  "FAIL",
-        "detail":  "looked for INDEX in 0 characters"
-    },
-    {
-        "check":  "X: the generated script carries a statement for functions",
-        "result":  "FAIL",
-        "detail":  "looked for FUNCTION in 0 characters"
-    },
-    {
-        "check":  "X: the generated script carries a statement for triggers",
-        "result":  "FAIL",
-        "detail":  "looked for TRIGGER in 0 characters"
+        "detail":  "lines: 0"
     }
 ]
