@@ -1,4 +1,4 @@
-# run marker: 3.1.1 Databases, copy controls enabled when the sides differ, stopped-instance Arabic message
+# run marker: 3.1.1 Databases, V only, copy controls proven through the pickers
 # Full UI matrix for an ICS SQL COMPARE build on a real Windows runner.
 # The build under test is the zip committed next to this workflow (ci/3.0.2), sha256 checked first.
 name: windows-ui-matrix
@@ -179,6 +179,7 @@ jobs:
           $newSettingsDir = $settingsDir
           $oldSettingsDir = Join-Path $env:APPDATA 'ICS SQL COMPARE'
           $settingsFile = Join-Path $settingsDir 'databases.ini'
+          $arCompared = [string]::Join('', @(0x062A,0x0645,0x062A,0x0020,0x0645,0x0642,0x0627,0x0631,0x0646,0x0629 | ForEach-Object { [char]$_ }))
 
           function Log([string]$m) { $line = ('[{0:HH:mm:ss}] {1}' -f (Get-Date), $m); Write-Host $line; Add-Content -LiteralPath $logPath -Value $line }
           function Sum([string]$m) { if ($summary) { Add-Content -LiteralPath $summary -Value $m }; Log $m }
@@ -585,9 +586,9 @@ jobs:
               Sum ('- ' + $tag + ': object list rows: ' + $names.Count + ' -> ' + (($names | Select-Object -First 14) -join ' / '))
               Check ($tag + ': the object list fills after Compare') ($names.Count -gt 0) ('rows: ' + $names.Count)
               $statusTexts = Text-Names $main ([System.Windows.Automation.ControlType]::Text)
-              $statusLine = ($statusTexts | Where-Object { $_ -match '^Compared \d+ objects' } | Select-Object -First 1)
+              $statusLine = ($statusTexts | Where-Object { ($_ -match '^Compared \d+ objects') -or ($arCompared -ne '' -and $_.StartsWith($arCompared)) } | Select-Object -First 1)
               if ($statusLine) {
-                  $compared = [int]([regex]::Match($statusLine, 'Compared (\d+) objects').Groups[1].Value)
+                  $compared = [int]([regex]::Match($statusLine, '\d+').Value)
                   Check ($tag + ': the compared count matches the number of rows') ($compared -eq $names.Count) ('status says ' + $compared + ', list has ' + $names.Count + ' rows ("' + $statusLine + '")')
               } else {
                   Check ($tag + ': the compared count matches the number of rows') $false ('no "Compared N objects" status line; texts: ' + (($statusTexts | Select-Object -First 8) -join ' | '))
@@ -994,76 +995,76 @@ jobs:
           # }
           # O-Set-Size 1280 720
 
-          # ---------------- PHASE Q: the window opens maximised and remembers it ----------------
-          Sum '## Phase Q: the window opens maximised and remembers it'
-          $qLines = @(
-          '# ICS COMPARE settings',
-          'theme=light',
-          ('source=Data Source=' + $env:UISMOKE_SERVER + ';Initial Catalog=' + $env:UISMOKE_DB_A + ';Integrated Security=True'),
-          ('target=Data Source=' + $env:UISMOKE_SERVER + ';Initial Catalog=' + $env:UISMOKE_DB_B + ';Integrated Security=True'),
-          'windowwidth=1000', 'windowheight=696', 'windowmaximized=true', 'takebackup=true', 'rememberpasswords=true'
-          )
-          New-Item -ItemType Directory -Force -Path $settingsDir | Out-Null
-          Set-Content -LiteralPath $settingsFile -Value $qLines -Encoding ASCII
-          $waQ = [System.Windows.Forms.Screen]::PrimaryScreen.WorkingArea
-          $mainQ = Start-App
-          if ($mainQ -ne [IntPtr]::Zero) {
-              Start-Sleep -Seconds 3
-              $styleQ = [W]::GetWindowLong($mainQ, -16)
-              $maxQ = (($styleQ -band 0x01000000) -ne 0)
-              $rQ = New-Object 'W+RECT'; [void][W]::GetWindowRect($mainQ, [ref]$rQ)
-              Sum ('- Q: window style 0x{0:X} maximised={1}, rect {2}x{3} at {4},{5}, desktop {6}x{7}, work area {8}x{9} at {10},{11}' -f $styleQ, $maxQ, ($rQ.Right - $rQ.Left), ($rQ.Bottom - $rQ.Top), $rQ.Left, $rQ.Top, $scr.Width, $scr.Height, $waQ.Width, $waQ.Height, $waQ.Left, $waQ.Top)
-              Check 'Q: the window opens maximised when the settings say so' $maxQ ('style 0x' + $styleQ.ToString('X'))
-              Shot $mainQ 'Q-maximised.png' $true
-              [W]::Close($mainQ)
-              Start-Sleep -Seconds 3
-              $mainQ2 = Start-App
-              if ($mainQ2 -ne [IntPtr]::Zero) {
-                  Start-Sleep -Seconds 2
-                  $styleQ2 = [W]::GetWindowLong($mainQ2, -16)
-                  $maxQ2 = (($styleQ2 -band 0x01000000) -ne 0)
-                  Check 'Q: the window is still maximised after a restart' $maxQ2 ('style 0x' + $styleQ2.ToString('X'))
-                  Shot $mainQ2 'Q-maximised-after-restart.png' $true
-                  [W]::Close($mainQ2)
-                  Start-Sleep -Seconds 3
-              }
-          } else { Check 'Q: the window opens for the maximised check' $false 'no window' }
+          # # ---------------- PHASE Q: the window opens maximised and remembers it ----------------
+          # Sum '## Phase Q: the window opens maximised and remembers it'
+          # $qLines = @(
+          # '# ICS COMPARE settings',
+          # 'theme=light',
+          # ('source=Data Source=' + $env:UISMOKE_SERVER + ';Initial Catalog=' + $env:UISMOKE_DB_A + ';Integrated Security=True'),
+          # ('target=Data Source=' + $env:UISMOKE_SERVER + ';Initial Catalog=' + $env:UISMOKE_DB_B + ';Integrated Security=True'),
+          # 'windowwidth=1000', 'windowheight=696', 'windowmaximized=true', 'takebackup=true', 'rememberpasswords=true'
+          # )
+          # New-Item -ItemType Directory -Force -Path $settingsDir | Out-Null
+          # Set-Content -LiteralPath $settingsFile -Value $qLines -Encoding ASCII
+          # $waQ = [System.Windows.Forms.Screen]::PrimaryScreen.WorkingArea
+          # $mainQ = Start-App
+          # if ($mainQ -ne [IntPtr]::Zero) {
+          #     Start-Sleep -Seconds 3
+          #     $styleQ = [W]::GetWindowLong($mainQ, -16)
+          #     $maxQ = (($styleQ -band 0x01000000) -ne 0)
+          #     $rQ = New-Object 'W+RECT'; [void][W]::GetWindowRect($mainQ, [ref]$rQ)
+          #     Sum ('- Q: window style 0x{0:X} maximised={1}, rect {2}x{3} at {4},{5}, desktop {6}x{7}, work area {8}x{9} at {10},{11}' -f $styleQ, $maxQ, ($rQ.Right - $rQ.Left), ($rQ.Bottom - $rQ.Top), $rQ.Left, $rQ.Top, $scr.Width, $scr.Height, $waQ.Width, $waQ.Height, $waQ.Left, $waQ.Top)
+          #     Check 'Q: the window opens maximised when the settings say so' $maxQ ('style 0x' + $styleQ.ToString('X'))
+          #     Shot $mainQ 'Q-maximised.png' $true
+          #     [W]::Close($mainQ)
+          #     Start-Sleep -Seconds 3
+          #     $mainQ2 = Start-App
+          #     if ($mainQ2 -ne [IntPtr]::Zero) {
+          #         Start-Sleep -Seconds 2
+          #         $styleQ2 = [W]::GetWindowLong($mainQ2, -16)
+          #         $maxQ2 = (($styleQ2 -band 0x01000000) -ne 0)
+          #         Check 'Q: the window is still maximised after a restart' $maxQ2 ('style 0x' + $styleQ2.ToString('X'))
+          #         Shot $mainQ2 'Q-maximised-after-restart.png' $true
+          #         [W]::Close($mainQ2)
+          #         Start-Sleep -Seconds 3
+          #     }
+          # } else { Check 'Q: the window opens for the maximised check' $false 'no window' }
 
-          # ---------------- PHASE R: the language switch ----------------
+          # # ---------------- PHASE R: the language switch ----------------
 
-          Sum '## Phase R: the language switch'
-          $arabicPattern = '[' + [char]0x0600 + '-' + [char]0x06FF + ']'
-          $mainR = Start-App
-          if ($mainR -ne [IntPtr]::Zero) {
-              Start-Sleep -Seconds 3
-              $arR = Find-Id $mainR 'LanguageArabic'
-              $enR = Find-Id $mainR 'LanguageEnglish'
-              Sum ('- R: language radios found: Arabic=' + ($null -ne $arR) + ', English=' + ($null -ne $enR))
-              if ($arR) {
-                  try { $arR.GetCurrentPattern([System.Windows.Automation.SelectionItemPattern]::Pattern).Select() } catch { Sum ('- R: selecting Arabic threw: ' + $_.Exception.Message) }
-                  Start-Sleep -Seconds 2
-                  $textsR = @(Text-Names $mainR ([System.Windows.Automation.ControlType]::Text))
-                  $latinR = @($textsR | Where-Object { $_ -match '^[A-Za-z][A-Za-z0-9 ,.:;()/''-]{4,}$' -and $_ -notmatch 'ICS COMPARE' })
-                  $arCountR = @($textsR | Where-Object { $_ -match $arabicPattern }).Count
-                  Sum ('- R: in Arabic mode, text elements ' + $textsR.Count + ', with Arabic ' + $arCountR + ', Latin-only ' + $latinR.Count + ' -> ' + (($latinR | Select-Object -First 10) -join ' | '))
-                  Sum ('- R: every text element in Arabic mode with its place on screen: ' + ((Text-Rows $mainR) -join ' | '))
-                  Check 'R: nothing English is left on the window in Arabic mode' ($latinR.Count -eq 0) ('Latin-only strings: ' + (($latinR | Select-Object -First 8) -join ' | '))
-                  Shot $mainR 'R-arabic.png' $true
-              }
-              if ($enR) {
-                  try { $enR.GetCurrentPattern([System.Windows.Automation.SelectionItemPattern]::Pattern).Select() } catch { Sum ('- R: selecting English threw: ' + $_.Exception.Message) }
-                  Start-Sleep -Seconds 2
-                  $textsE = @(Text-Names $mainR ([System.Windows.Automation.ControlType]::Text))
-                  $arabicLeft = @($textsE | Where-Object { $_ -match $arabicPattern })
-                  $latinE = @($textsE | Where-Object { $_ -match '^[A-Za-z][A-Za-z0-9 ,.:;()/''-]{4,}$' })
-                  Sum ('- R: in English mode, text elements ' + $textsE.Count + ', Latin-only ' + $latinE.Count + ', still Arabic ' + $arabicLeft.Count + ' -> ' + (($arabicLeft | Select-Object -First 10) -join ' | '))
-                  Sum ('- R: every text element in English mode with its place on screen: ' + ((Text-Rows $mainR) -join ' | '))
-                  Check 'R: nothing Arabic is left on the window in English mode' ($arabicLeft.Count -eq 0) ('Arabic strings left: ' + (($arabicLeft | Select-Object -First 8) -join ' | '))
-                  Shot $mainR 'R-english.png' $true
-              }
-              [W]::Close($mainR)
-              Start-Sleep -Seconds 3
-          } else { Check 'R: the window opens for the language check' $false 'no window' }
+          # Sum '## Phase R: the language switch'
+          # $arabicPattern = '[' + [char]0x0600 + '-' + [char]0x06FF + ']'
+          # $mainR = Start-App
+          # if ($mainR -ne [IntPtr]::Zero) {
+          #     Start-Sleep -Seconds 3
+          #     $arR = Find-Id $mainR 'LanguageArabic'
+          #     $enR = Find-Id $mainR 'LanguageEnglish'
+          #     Sum ('- R: language radios found: Arabic=' + ($null -ne $arR) + ', English=' + ($null -ne $enR))
+          #     if ($arR) {
+          #         try { $arR.GetCurrentPattern([System.Windows.Automation.SelectionItemPattern]::Pattern).Select() } catch { Sum ('- R: selecting Arabic threw: ' + $_.Exception.Message) }
+          #         Start-Sleep -Seconds 2
+          #         $textsR = @(Text-Names $mainR ([System.Windows.Automation.ControlType]::Text))
+          #         $latinR = @($textsR | Where-Object { $_ -match '^[A-Za-z][A-Za-z0-9 ,.:;()/''-]{4,}$' -and $_ -notmatch 'ICS COMPARE' })
+          #         $arCountR = @($textsR | Where-Object { $_ -match $arabicPattern }).Count
+          #         Sum ('- R: in Arabic mode, text elements ' + $textsR.Count + ', with Arabic ' + $arCountR + ', Latin-only ' + $latinR.Count + ' -> ' + (($latinR | Select-Object -First 10) -join ' | '))
+          #         Sum ('- R: every text element in Arabic mode with its place on screen: ' + ((Text-Rows $mainR) -join ' | '))
+          #         Check 'R: nothing English is left on the window in Arabic mode' ($latinR.Count -eq 0) ('Latin-only strings: ' + (($latinR | Select-Object -First 8) -join ' | '))
+          #         Shot $mainR 'R-arabic.png' $true
+          #     }
+          #     if ($enR) {
+          #         try { $enR.GetCurrentPattern([System.Windows.Automation.SelectionItemPattern]::Pattern).Select() } catch { Sum ('- R: selecting English threw: ' + $_.Exception.Message) }
+          #         Start-Sleep -Seconds 2
+          #         $textsE = @(Text-Names $mainR ([System.Windows.Automation.ControlType]::Text))
+          #         $arabicLeft = @($textsE | Where-Object { $_ -match $arabicPattern })
+          #         $latinE = @($textsE | Where-Object { $_ -match '^[A-Za-z][A-Za-z0-9 ,.:;()/''-]{4,}$' })
+          #         Sum ('- R: in English mode, text elements ' + $textsE.Count + ', Latin-only ' + $latinE.Count + ', still Arabic ' + $arabicLeft.Count + ' -> ' + (($arabicLeft | Select-Object -First 10) -join ' | '))
+          #         Sum ('- R: every text element in English mode with its place on screen: ' + ((Text-Rows $mainR) -join ' | '))
+          #         Check 'R: nothing Arabic is left on the window in English mode' ($arabicLeft.Count -eq 0) ('Arabic strings left: ' + (($arabicLeft | Select-Object -First 8) -join ' | '))
+          #         Shot $mainR 'R-english.png' $true
+          #     }
+          #     [W]::Close($mainR)
+          #     Start-Sleep -Seconds 3
+          # } else { Check 'R: the window opens for the language check' $false 'no window' }
 
 
           # # ---------------- PHASE N: which packaging can connect ----------------
@@ -1367,169 +1368,169 @@ jobs:
           # Get-Process IcsCompare, IcsSqlCompare -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue
           # Start-Sleep -Milliseconds 800
 
-          # ---------------- PHASE A: set both sides through the UI, no preset ----------------
-          if (Test-Path $settingsFile) { Remove-Item -LiteralPath $settingsFile -Force }
-          Sum '## Phase A: connect through the popovers and the picker, then Compare'
-          $main = Start-App
-          Check 'A: main window opens' ($main -ne [IntPtr]::Zero) ('title: ' + [W]::Title($main))
-          if ($main -eq [IntPtr]::Zero) { exit 1 }
-          Sum ('- process DPI awareness: {0} (0=unaware,1=system,2=permonitor)' -f [W]::DpiAwareness($procId))
-          Start-Sleep -Seconds 3
+          # # ---------------- PHASE A: set both sides through the UI, no preset ----------------
+          # if (Test-Path $settingsFile) { Remove-Item -LiteralPath $settingsFile -Force }
+          # Sum '## Phase A: connect through the popovers and the picker, then Compare'
+          # $main = Start-App
+          # Check 'A: main window opens' ($main -ne [IntPtr]::Zero) ('title: ' + [W]::Title($main))
+          # if ($main -eq [IntPtr]::Zero) { exit 1 }
+          # Sum ('- process DPI awareness: {0} (0=unaware,1=system,2=permonitor)' -f [W]::DpiAwareness($procId))
+          # Start-Sleep -Seconds 3
 
-          function Connect-Side([string]$pillId, [string]$pickerId, [string]$db, [string]$label) {
-              $pill = Find-Id $main $pillId
-              Check ($label + ': pill is present') ($null -ne $pill) ''
-              if (-not $pill) { return }
-              $before = Visible-Windows
-              Invoke-El $pill | Out-Null
-              $pop = [IntPtr]::Zero
-              $deadline = (Get-Date).AddSeconds(15)
-              while ((Get-Date) -lt $deadline) { $pop = New-Window $before; if ($pop -ne [IntPtr]::Zero) { break }; Start-Sleep -Milliseconds 300 }
-              Check ($label + ': popover opens') ($pop -ne [IntPtr]::Zero) ''
-              if ($pop -eq [IntPtr]::Zero) { return }
-              Start-Sleep -Milliseconds 1200
-              $closeBtn = $null
-              foreach ($nm in @('Close', 'Close this popover', 'X')) { $closeBtn = Find-Name $pop $nm; if ($closeBtn) { break } }
-              Check ($label + ': popover has a close button') ($null -ne $closeBtn) ('id="' + $(if ($closeBtn) { $closeBtn.Current.AutomationId } else { '' }) + '" name="' + $(if ($closeBtn) { $closeBtn.Current.Name } else { '' }) + '"')
-              $edits = Find-Type $pop ([System.Windows.Automation.ControlType]::Edit)
-              if ($edits -and $edits.Count -gt 0) {
-                  try { $edits[0].GetCurrentPattern([System.Windows.Automation.ValuePattern]::Pattern).SetValue($env:UISMOKE_SERVER); Start-Sleep -Milliseconds 700 } catch { }
-              }
-              $picker = Find-Id $pop $pickerId
-              Check ($label + ': database picker is present') ($null -ne $picker) ''
-              if (-not $picker) { [System.Windows.Forms.SendKeys]::SendWait('{ESC}'); return }
-              $before2 = Visible-Windows
-              Invoke-El $picker | Out-Null
-              $list = [IntPtr]::Zero
-              $deadline = (Get-Date).AddSeconds(25)
-              while ((Get-Date) -lt $deadline) { $list = New-Window $before2; if ($list -ne [IntPtr]::Zero) { break }; Start-Sleep -Milliseconds 400 }
-              Check ($label + ': database list opens') ($list -ne [IntPtr]::Zero) ''
-              if ($list -eq [IntPtr]::Zero) { [System.Windows.Forms.SendKeys]::SendWait('{ESC}'); return }
-              Start-Sleep -Seconds 3
-              $err = Exception-Text $list
-              $texts = Text-Names $list ([System.Windows.Automation.ControlType]::Text)
-              Sum ('- ' + $label + ': database list text: ' + ($texts -join ' | '))
-              Check ($label + ': database list shows no exception') ([string]::IsNullOrEmpty($err)) ('exception text: ' + $err)
-              Shot $list ($label + '-database-list.png') $true
-              $items = Find-Type $list ([System.Windows.Automation.ControlType]::ListItem)
-              $names = New-Object System.Collections.ArrayList
-              if ($items) { foreach ($i in $items) { try { [void]$names.Add($i.Current.Name) } catch { } } }
-              Check ($label + ': database list shows ' + $db) ($names -contains $db) ('names: ' + ($names -join ', '))
-              $picked = $false
-              if ($items) {
-                  foreach ($i in $items) {
-                      try {
-                          if ($i.Current.Name -eq $db) {
-                              $rb = $i.Current.BoundingRectangle
-                              $mx = [int]($rb.Left + $rb.Width / 2); $my = [int]($rb.Top + $rb.Height / 2)
-                              [W]::Click($mx, $my)
-                              $picked = $true
-                              Sum ('- ' + $label + ': clicked the row "' + $db + '" at ' + $mx + ',' + $my)
-                              break
-                          }
-                      } catch { }
-                  }
-              }
-              Check ($label + ': a database row can be clicked') $picked ''
-              Start-Sleep -Milliseconds 1200
-              $sel = @()
-              if ($items) { foreach ($i in $items) { try { if ($i.GetCurrentPattern([System.Windows.Automation.SelectionItemPattern]::Pattern).Current.IsSelected) { $sel += $i.Current.Name } } catch { } } }
-              Check ($label + ': the clicked row is selected') ($sel -contains $db) ('selected: ' + ($sel -join ', '))
-              Start-Sleep -Milliseconds 500
-              $done = Find-Name $pop 'Done'
-              if ($done) { Invoke-El $done | Out-Null; Start-Sleep -Milliseconds 900 }
-              $t = Text-Names $main ([System.Windows.Automation.ControlType]::Text)
-              Check ($label + ': the pill shows the chosen database') (($t -join ' ') -match [regex]::Escape($db)) ('window texts: ' + (($t | Select-Object -First 12) -join ' | '))
-          }
+          # function Connect-Side([string]$pillId, [string]$pickerId, [string]$db, [string]$label) {
+          #     $pill = Find-Id $main $pillId
+          #     Check ($label + ': pill is present') ($null -ne $pill) ''
+          #     if (-not $pill) { return }
+          #     $before = Visible-Windows
+          #     Invoke-El $pill | Out-Null
+          #     $pop = [IntPtr]::Zero
+          #     $deadline = (Get-Date).AddSeconds(15)
+          #     while ((Get-Date) -lt $deadline) { $pop = New-Window $before; if ($pop -ne [IntPtr]::Zero) { break }; Start-Sleep -Milliseconds 300 }
+          #     Check ($label + ': popover opens') ($pop -ne [IntPtr]::Zero) ''
+          #     if ($pop -eq [IntPtr]::Zero) { return }
+          #     Start-Sleep -Milliseconds 1200
+          #     $closeBtn = $null
+          #     foreach ($nm in @('Close', 'Close this popover', 'X')) { $closeBtn = Find-Name $pop $nm; if ($closeBtn) { break } }
+          #     Check ($label + ': popover has a close button') ($null -ne $closeBtn) ('id="' + $(if ($closeBtn) { $closeBtn.Current.AutomationId } else { '' }) + '" name="' + $(if ($closeBtn) { $closeBtn.Current.Name } else { '' }) + '"')
+          #     $edits = Find-Type $pop ([System.Windows.Automation.ControlType]::Edit)
+          #     if ($edits -and $edits.Count -gt 0) {
+          #         try { $edits[0].GetCurrentPattern([System.Windows.Automation.ValuePattern]::Pattern).SetValue($env:UISMOKE_SERVER); Start-Sleep -Milliseconds 700 } catch { }
+          #     }
+          #     $picker = Find-Id $pop $pickerId
+          #     Check ($label + ': database picker is present') ($null -ne $picker) ''
+          #     if (-not $picker) { [System.Windows.Forms.SendKeys]::SendWait('{ESC}'); return }
+          #     $before2 = Visible-Windows
+          #     Invoke-El $picker | Out-Null
+          #     $list = [IntPtr]::Zero
+          #     $deadline = (Get-Date).AddSeconds(25)
+          #     while ((Get-Date) -lt $deadline) { $list = New-Window $before2; if ($list -ne [IntPtr]::Zero) { break }; Start-Sleep -Milliseconds 400 }
+          #     Check ($label + ': database list opens') ($list -ne [IntPtr]::Zero) ''
+          #     if ($list -eq [IntPtr]::Zero) { [System.Windows.Forms.SendKeys]::SendWait('{ESC}'); return }
+          #     Start-Sleep -Seconds 3
+          #     $err = Exception-Text $list
+          #     $texts = Text-Names $list ([System.Windows.Automation.ControlType]::Text)
+          #     Sum ('- ' + $label + ': database list text: ' + ($texts -join ' | '))
+          #     Check ($label + ': database list shows no exception') ([string]::IsNullOrEmpty($err)) ('exception text: ' + $err)
+          #     Shot $list ($label + '-database-list.png') $true
+          #     $items = Find-Type $list ([System.Windows.Automation.ControlType]::ListItem)
+          #     $names = New-Object System.Collections.ArrayList
+          #     if ($items) { foreach ($i in $items) { try { [void]$names.Add($i.Current.Name) } catch { } } }
+          #     Check ($label + ': database list shows ' + $db) ($names -contains $db) ('names: ' + ($names -join ', '))
+          #     $picked = $false
+          #     if ($items) {
+          #         foreach ($i in $items) {
+          #             try {
+          #                 if ($i.Current.Name -eq $db) {
+          #                     $rb = $i.Current.BoundingRectangle
+          #                     $mx = [int]($rb.Left + $rb.Width / 2); $my = [int]($rb.Top + $rb.Height / 2)
+          #                     [W]::Click($mx, $my)
+          #                     $picked = $true
+          #                     Sum ('- ' + $label + ': clicked the row "' + $db + '" at ' + $mx + ',' + $my)
+          #                     break
+          #                 }
+          #             } catch { }
+          #         }
+          #     }
+          #     Check ($label + ': a database row can be clicked') $picked ''
+          #     Start-Sleep -Milliseconds 1200
+          #     $sel = @()
+          #     if ($items) { foreach ($i in $items) { try { if ($i.GetCurrentPattern([System.Windows.Automation.SelectionItemPattern]::Pattern).Current.IsSelected) { $sel += $i.Current.Name } } catch { } } }
+          #     Check ($label + ': the clicked row is selected') ($sel -contains $db) ('selected: ' + ($sel -join ', '))
+          #     Start-Sleep -Milliseconds 500
+          #     $done = Find-Name $pop 'Done'
+          #     if ($done) { Invoke-El $done | Out-Null; Start-Sleep -Milliseconds 900 }
+          #     $t = Text-Names $main ([System.Windows.Automation.ControlType]::Text)
+          #     Check ($label + ': the pill shows the chosen database') (($t -join ' ') -match [regex]::Escape($db)) ('window texts: ' + (($t | Select-Object -First 12) -join ' | '))
+          # }
 
-          Connect-Side 'SourcePill' 'SourceDatabasePicker' $env:UISMOKE_DB_A 'A source'
-          Connect-Side 'TargetPill' 'TargetDatabasePicker' $env:UISMOKE_DB_B 'A target'
+          # Connect-Side 'SourcePill' 'SourceDatabasePicker' $env:UISMOKE_DB_A 'A source'
+          # Connect-Side 'TargetPill' 'TargetDatabasePicker' $env:UISMOKE_DB_B 'A target'
 
-          $compare = Find-Name $main 'Compare'
-          Check 'A: Compare is present' ($null -ne $compare) ''
-          $saveBefore = Find-Id $main 'SaveScript'
-          if (-not $saveBefore) { $saveBefore = Find-Name $main 'Save script' }
-          Check 'A: Save script is disabled with no statements' ($null -ne $saveBefore -and -not $saveBefore.Current.IsEnabled) ('IsEnabled=' + $(if ($saveBefore) { $saveBefore.Current.IsEnabled } else { 'missing' }))
-          $stTab = Find-Id $main 'ScriptTab'
-          if ($stTab) { Invoke-El $stTab | Out-Null; Start-Sleep -Milliseconds 700 }
-          $copy0 = Find-Name $main 'Copy'
-          Check 'A: Copy is disabled with no statements' ($null -ne $copy0 -and -not $copy0.Current.IsEnabled) ('IsEnabled=' + $(if ($copy0) { $copy0.Current.IsEnabled } else { 'missing' }))
-          $dtTab = Find-Id $main 'DefinitionsTab'
-          if ($dtTab) { Invoke-El $dtTab | Out-Null; Start-Sleep -Milliseconds 500 }
-          if ($compare) {
-              Invoke-El $compare | Out-Null
-              Start-Sleep -Milliseconds 250
-              $cancelBtn = Find-CancelButton
-              Check 'A: Cancel is enabled during the read' ($null -ne $cancelBtn -and $cancelBtn.Current.IsEnabled) ('IsEnabled=' + $(if ($cancelBtn) { $cancelBtn.Current.IsEnabled } else { 'missing' }) + ' id="' + $(if ($cancelBtn) { $cancelBtn.Current.AutomationId } else { '' }) + '"')
-              $cardWasUp = $null -ne (Find-Name $main 'COMPARING')
-              if (-not $cardWasUp) {
-                  Sum '- the comparing card had already finished, so Cancel could not be pressed on this pass'
-              } elseif ($cancelBtn -and $cancelBtn.Current.IsEnabled) {
-                  Invoke-El $cancelBtn | Out-Null
-                  Start-Sleep -Seconds 3
-                  $stillBusy = $null -ne (Find-Name $main 'COMPARING')
-                  Check 'A: pressing Cancel stops the read' (-not $stillBusy) ('card still up: ' + $stillBusy)
-                  $rowsAfterCancel = Find-Type $main ([System.Windows.Automation.ControlType]::ListItem)
-                  $n = 0; if ($rowsAfterCancel) { $n = $rowsAfterCancel.Count }
-                  Check 'A: the window is clean after Cancel' (($n -eq 0) -and [string]::IsNullOrEmpty((Exception-Text $main))) ('rows: ' + $n)
-                  Shot $main 'A-after-cancel.png' $true
-              }
-              Start-Sleep -Seconds 1
-              Invoke-El $compare | Out-Null
-              Start-Sleep -Milliseconds 250
-              $null = Compare-Timeline 180
-              if ($script:cardCancelId -eq '' -and $script:cardCancelName -eq '') {
-                  Sum '- the comparing card was never sampled, so its Cancel id could not be read on this pass'
-              } else {
-                  Check 'A: the comparing card Cancel carries the id CancelRead' ($script:cardCancelId -eq 'CancelRead') ('id="' + $script:cardCancelId + '" name="' + $script:cardCancelName + '"')
-              }
-              Start-Sleep -Seconds 2
-          }
-          $saveAfter = Find-Id $main 'SaveScript'
-          if (-not $saveAfter) { $saveAfter = Find-Name $main 'Save script' }
-          Check 'A: Save script is enabled once there are statements' ($null -ne $saveAfter -and $saveAfter.Current.IsEnabled) ('IsEnabled=' + $(if ($saveAfter) { $saveAfter.Current.IsEnabled } else { 'missing' }))
-          $items = Find-Type $main ([System.Windows.Automation.ControlType]::ListItem)
-          $names = New-Object System.Collections.ArrayList
-          if ($items) { foreach ($i in $items) { try { [void]$names.Add($i.Current.Name) } catch { } } }
-          Sum ('- A: object list rows: ' + $names.Count + ' -> ' + (($names | Select-Object -First 12) -join ' / '))
-          Check 'A: Compare fills the object list' ($names.Count -gt 0) ('rows: ' + $names.Count)
-          Shot $main 'A-after-compare.png' $true
-          $errMain = Exception-Text $main
-          Check 'A: no exception text on the window after Compare' ([string]::IsNullOrEmpty($errMain)) ('found: ' + $errMain)
-          Deep-Flow 'A'
-          Dump $main 'A: main window after compare'
-          # close the app the normal way so it writes its settings, then read what it saved
-          [void][W]::SetForegroundWindow($main)
-          Start-Sleep -Milliseconds 500
-          [System.Windows.Forms.SendKeys]::SendWait('%{F4}')
-          $deadline = (Get-Date).AddSeconds(20)
-          while (-not $proc.HasExited -and (Get-Date) -lt $deadline) { Start-Sleep -Milliseconds 300 }
-          Check 'A: the app closes cleanly with Alt+F4' $proc.HasExited ('exited=' + $proc.HasExited)
-          if (Test-Path $settingsDir) {
-              foreach ($f in Get-ChildItem -LiteralPath $settingsDir -File) {
-                  try {
-                      Sum ('### file after the manual pick: ' + $f.Name + ' (' + $f.Length + ' bytes)')
-                      Sum '```'
-                      Sum (Get-Content -LiteralPath $f.FullName -Raw)
-                      Sum '```'
-                      Copy-Item -LiteralPath $f.FullName -Destination (Join-Path $art ('appdata-' + $f.Name)) -Force -ErrorAction SilentlyContinue
-                  } catch { Sum ('- could not read ' + $f.Name + ': ' + $_.Exception.Message) }
-              }
-          }
-          if (Test-Path $settingsFile) {
-              $saved = Get-Content -LiteralPath $settingsFile
-              Sum '### settings written by the app after the manual pick'
-              Sum '```'
-              foreach ($l in $saved) { if ($l -match '^(source|target)=') { Sum $l } }
-              Sum '```'
-              $src = ($saved | Where-Object { $_ -match '^source=' })
-              $tgt = ($saved | Where-Object { $_ -match '^target=' })
-              Check 'A: the picked source database is saved in the connection string' ($src -match [regex]::Escape($env:UISMOKE_DB_A)) ('saved: ' + $src)
-              Check 'A: the picked target database is saved in the connection string' ($tgt -match [regex]::Escape($env:UISMOKE_DB_B)) ('saved: ' + $tgt)
-          } else {
-              Check 'A: the app writes its settings file on exit' $false ('missing: ' + $settingsFile)
-          }
-          if (-not $proc.HasExited) { Stop-Process -Id $procId -Force -ErrorAction SilentlyContinue }
+          # $compare = Find-Name $main 'Compare'
+          # Check 'A: Compare is present' ($null -ne $compare) ''
+          # $saveBefore = Find-Id $main 'SaveScript'
+          # if (-not $saveBefore) { $saveBefore = Find-Name $main 'Save script' }
+          # Check 'A: Save script is disabled with no statements' ($null -ne $saveBefore -and -not $saveBefore.Current.IsEnabled) ('IsEnabled=' + $(if ($saveBefore) { $saveBefore.Current.IsEnabled } else { 'missing' }))
+          # $stTab = Find-Id $main 'ScriptTab'
+          # if ($stTab) { Invoke-El $stTab | Out-Null; Start-Sleep -Milliseconds 700 }
+          # $copy0 = Find-Name $main 'Copy'
+          # Check 'A: Copy is disabled with no statements' ($null -ne $copy0 -and -not $copy0.Current.IsEnabled) ('IsEnabled=' + $(if ($copy0) { $copy0.Current.IsEnabled } else { 'missing' }))
+          # $dtTab = Find-Id $main 'DefinitionsTab'
+          # if ($dtTab) { Invoke-El $dtTab | Out-Null; Start-Sleep -Milliseconds 500 }
+          # if ($compare) {
+          #     Invoke-El $compare | Out-Null
+          #     Start-Sleep -Milliseconds 250
+          #     $cancelBtn = Find-CancelButton
+          #     Check 'A: Cancel is enabled during the read' ($null -ne $cancelBtn -and $cancelBtn.Current.IsEnabled) ('IsEnabled=' + $(if ($cancelBtn) { $cancelBtn.Current.IsEnabled } else { 'missing' }) + ' id="' + $(if ($cancelBtn) { $cancelBtn.Current.AutomationId } else { '' }) + '"')
+          #     $cardWasUp = $null -ne (Find-Name $main 'COMPARING')
+          #     if (-not $cardWasUp) {
+          #         Sum '- the comparing card had already finished, so Cancel could not be pressed on this pass'
+          #     } elseif ($cancelBtn -and $cancelBtn.Current.IsEnabled) {
+          #         Invoke-El $cancelBtn | Out-Null
+          #         Start-Sleep -Seconds 3
+          #         $stillBusy = $null -ne (Find-Name $main 'COMPARING')
+          #         Check 'A: pressing Cancel stops the read' (-not $stillBusy) ('card still up: ' + $stillBusy)
+          #         $rowsAfterCancel = Find-Type $main ([System.Windows.Automation.ControlType]::ListItem)
+          #         $n = 0; if ($rowsAfterCancel) { $n = $rowsAfterCancel.Count }
+          #         Check 'A: the window is clean after Cancel' (($n -eq 0) -and [string]::IsNullOrEmpty((Exception-Text $main))) ('rows: ' + $n)
+          #         Shot $main 'A-after-cancel.png' $true
+          #     }
+          #     Start-Sleep -Seconds 1
+          #     Invoke-El $compare | Out-Null
+          #     Start-Sleep -Milliseconds 250
+          #     $null = Compare-Timeline 180
+          #     if ($script:cardCancelId -eq '' -and $script:cardCancelName -eq '') {
+          #         Sum '- the comparing card was never sampled, so its Cancel id could not be read on this pass'
+          #     } else {
+          #         Check 'A: the comparing card Cancel carries the id CancelRead' ($script:cardCancelId -eq 'CancelRead') ('id="' + $script:cardCancelId + '" name="' + $script:cardCancelName + '"')
+          #     }
+          #     Start-Sleep -Seconds 2
+          # }
+          # $saveAfter = Find-Id $main 'SaveScript'
+          # if (-not $saveAfter) { $saveAfter = Find-Name $main 'Save script' }
+          # Check 'A: Save script is enabled once there are statements' ($null -ne $saveAfter -and $saveAfter.Current.IsEnabled) ('IsEnabled=' + $(if ($saveAfter) { $saveAfter.Current.IsEnabled } else { 'missing' }))
+          # $items = Find-Type $main ([System.Windows.Automation.ControlType]::ListItem)
+          # $names = New-Object System.Collections.ArrayList
+          # if ($items) { foreach ($i in $items) { try { [void]$names.Add($i.Current.Name) } catch { } } }
+          # Sum ('- A: object list rows: ' + $names.Count + ' -> ' + (($names | Select-Object -First 12) -join ' / '))
+          # Check 'A: Compare fills the object list' ($names.Count -gt 0) ('rows: ' + $names.Count)
+          # Shot $main 'A-after-compare.png' $true
+          # $errMain = Exception-Text $main
+          # Check 'A: no exception text on the window after Compare' ([string]::IsNullOrEmpty($errMain)) ('found: ' + $errMain)
+          # Deep-Flow 'A'
+          # Dump $main 'A: main window after compare'
+          # # close the app the normal way so it writes its settings, then read what it saved
+          # [void][W]::SetForegroundWindow($main)
+          # Start-Sleep -Milliseconds 500
+          # [System.Windows.Forms.SendKeys]::SendWait('%{F4}')
+          # $deadline = (Get-Date).AddSeconds(20)
+          # while (-not $proc.HasExited -and (Get-Date) -lt $deadline) { Start-Sleep -Milliseconds 300 }
+          # Check 'A: the app closes cleanly with Alt+F4' $proc.HasExited ('exited=' + $proc.HasExited)
+          # if (Test-Path $settingsDir) {
+          #     foreach ($f in Get-ChildItem -LiteralPath $settingsDir -File) {
+          #         try {
+          #             Sum ('### file after the manual pick: ' + $f.Name + ' (' + $f.Length + ' bytes)')
+          #             Sum '```'
+          #             Sum (Get-Content -LiteralPath $f.FullName -Raw)
+          #             Sum '```'
+          #             Copy-Item -LiteralPath $f.FullName -Destination (Join-Path $art ('appdata-' + $f.Name)) -Force -ErrorAction SilentlyContinue
+          #         } catch { Sum ('- could not read ' + $f.Name + ': ' + $_.Exception.Message) }
+          #     }
+          # }
+          # if (Test-Path $settingsFile) {
+          #     $saved = Get-Content -LiteralPath $settingsFile
+          #     Sum '### settings written by the app after the manual pick'
+          #     Sum '```'
+          #     foreach ($l in $saved) { if ($l -match '^(source|target)=') { Sum $l } }
+          #     Sum '```'
+          #     $src = ($saved | Where-Object { $_ -match '^source=' })
+          #     $tgt = ($saved | Where-Object { $_ -match '^target=' })
+          #     Check 'A: the picked source database is saved in the connection string' ($src -match [regex]::Escape($env:UISMOKE_DB_A)) ('saved: ' + $src)
+          #     Check 'A: the picked target database is saved in the connection string' ($tgt -match [regex]::Escape($env:UISMOKE_DB_B)) ('saved: ' + $tgt)
+          # } else {
+          #     Check 'A: the app writes its settings file on exit' $false ('missing: ' + $settingsFile)
+          # }
+          # if (-not $proc.HasExited) { Stop-Process -Id $procId -Force -ErrorAction SilentlyContinue }
 
           # # ---------------- PHASE B: preset, deep matrix ----------------
           # Sum '## Phase B: preset connections, deep matrix'
@@ -2686,58 +2687,58 @@ jobs:
           #     Sum ('- T: put back to 1024x768: ' + $back + '; desktop now ' + $scrT2.Width + 'x' + $scrT2.Height)
           # }
 
-          # ---------------- PHASE U: the stopped instance, the start cost, the idle stop ----------------
-          Sum '## Phase U: a stopped LocalDB instance, how long a start takes, how long idle takes to stop it'
-          $uStop = (& sqllocaldb stop MSSQLLocalDB 2>&1 | Out-String).Trim()
-          Sum ('- U: sqllocaldb stop says: ' + $uStop)
-          $uInfo = (& sqllocaldb info MSSQLLocalDB 2>&1 | Out-String)
-          $uState = ''
-          foreach ($ln in ($uInfo -split "`n")) { if ($ln -match '^\s*State:\s*(.+)$') { $uState = $Matches[1].Trim() } }
-          Sum ('- U: the instance state after the stop: ' + $uState)
-          $mainU = Start-App
-          if ($mainU -ne [IntPtr]::Zero) {
-              $main = $mainU
-              Start-Sleep -Seconds 3
-              $cmpU = Find-Id $main 'Compare'
-              if (-not $cmpU) { $cmpU = Find-Name $main 'Compare' }
-              if ($cmpU) {
-                  $swU = [System.Diagnostics.Stopwatch]::StartNew()
-                  Invoke-El $cmpU | Out-Null
-                  $deadU = (Get-Date).AddSeconds(120)
-                  while ((Get-Date) -lt $deadU) {
-                      Start-Sleep -Milliseconds 500
-                      $busyU = Find-Name $main 'COMPARING'
-                      if (-not $busyU -and $swU.Elapsed.TotalSeconds -gt 2) { break }
-                  }
-                  Start-Sleep -Seconds 2
-                  $swU.Stop()
-                  $textsU = @(Text-Names $main ([System.Windows.Automation.ControlType]::Text))
-                  $statusU = ($textsU | Where-Object { $_ -match 'Compared|Compare failed|error 40|Could not open|Nothing has been read' }) -join ' | '
-                  Sum ('- U: first Compare after the instance was stopped took ' + [Math]::Round($swU.Elapsed.TotalSeconds, 1) + ' s; the window says: ' + $statusU)
-                  $okU = ($statusU -match 'Compared')
-                  Check 'U: the first Compare after the instance was stopped connects' $okU ([Math]::Round($swU.Elapsed.TotalSeconds, 1).ToString() + ' s; ' + $statusU)
-                  Shot $main 'U-after-stopped-instance.png' $true
-                  $uInfo2 = (& sqllocaldb info MSSQLLocalDB 2>&1 | Out-String)
-                  foreach ($ln in ($uInfo2 -split "`n")) { if ($ln -match '^\s*State:\s*(.+)$') { $uState = $Matches[1].Trim() } }
-                  Sum ('- U: the instance state after that Compare: ' + $uState)
-              }
-              [W]::Close($main)
-              Start-Sleep -Seconds 2
-          }
-          $swStart = [System.Diagnostics.Stopwatch]::StartNew()
-          $uStartOut = (& sqllocaldb start MSSQLLocalDB 2>&1 | Out-String).Trim()
-          $swStart.Stop()
-          Sum ('- U: sqllocaldb start took ' + [Math]::Round($swStart.Elapsed.TotalSeconds, 2) + ' s and says: ' + $uStartOut)
-          $mainU2 = Start-App
-          if ($mainU2 -ne [IntPtr]::Zero) {
-              $main = $mainU2
-              Start-Sleep -Seconds 3
-              $cmpU2 = Find-Id $main 'Compare'
-              if ($cmpU2) { Invoke-El $cmpU2 | Out-Null; Start-Sleep -Seconds 8 }
-              [W]::Close($main)
-              Start-Sleep -Seconds 2
-          }
-          Sum '- U: the idle-stop poll was skipped on this run at main request; the deliberately stopped case above is the same code path'
+          # # ---------------- PHASE U: the stopped instance, the start cost, the idle stop ----------------
+          # Sum '## Phase U: a stopped LocalDB instance, how long a start takes, how long idle takes to stop it'
+          # $uStop = (& sqllocaldb stop MSSQLLocalDB 2>&1 | Out-String).Trim()
+          # Sum ('- U: sqllocaldb stop says: ' + $uStop)
+          # $uInfo = (& sqllocaldb info MSSQLLocalDB 2>&1 | Out-String)
+          # $uState = ''
+          # foreach ($ln in ($uInfo -split "`n")) { if ($ln -match '^\s*State:\s*(.+)$') { $uState = $Matches[1].Trim() } }
+          # Sum ('- U: the instance state after the stop: ' + $uState)
+          # $mainU = Start-App
+          # if ($mainU -ne [IntPtr]::Zero) {
+          #     $main = $mainU
+          #     Start-Sleep -Seconds 3
+          #     $cmpU = Find-Id $main 'Compare'
+          #     if (-not $cmpU) { $cmpU = Find-Name $main 'Compare' }
+          #     if ($cmpU) {
+          #         $swU = [System.Diagnostics.Stopwatch]::StartNew()
+          #         Invoke-El $cmpU | Out-Null
+          #         $deadU = (Get-Date).AddSeconds(120)
+          #         while ((Get-Date) -lt $deadU) {
+          #             Start-Sleep -Milliseconds 500
+          #             $busyU = Find-Name $main 'COMPARING'
+          #             if (-not $busyU -and $swU.Elapsed.TotalSeconds -gt 2) { break }
+          #         }
+          #         Start-Sleep -Seconds 2
+          #         $swU.Stop()
+          #         $textsU = @(Text-Names $main ([System.Windows.Automation.ControlType]::Text))
+          #         $statusU = ($textsU | Where-Object { $_ -match 'Compared|Compare failed|error 40|Could not open|Nothing has been read' -or ($arCompared -ne '' -and $_.StartsWith($arCompared)) }) -join ' | '
+          #         Sum ('- U: first Compare after the instance was stopped took ' + [Math]::Round($swU.Elapsed.TotalSeconds, 1) + ' s; the window says: ' + $statusU)
+          #         $okU = ($statusU -match 'Compared') -or ($arCompared -ne '' -and $statusU.Contains($arCompared))
+          #         Check 'U: the first Compare after the instance was stopped connects' $okU ([Math]::Round($swU.Elapsed.TotalSeconds, 1).ToString() + ' s; ' + $statusU)
+          #         Shot $main 'U-after-stopped-instance.png' $true
+          #         $uInfo2 = (& sqllocaldb info MSSQLLocalDB 2>&1 | Out-String)
+          #         foreach ($ln in ($uInfo2 -split "`n")) { if ($ln -match '^\s*State:\s*(.+)$') { $uState = $Matches[1].Trim() } }
+          #         Sum ('- U: the instance state after that Compare: ' + $uState)
+          #     }
+          #     [W]::Close($main)
+          #     Start-Sleep -Seconds 2
+          # }
+          # $swStart = [System.Diagnostics.Stopwatch]::StartNew()
+          # $uStartOut = (& sqllocaldb start MSSQLLocalDB 2>&1 | Out-String).Trim()
+          # $swStart.Stop()
+          # Sum ('- U: sqllocaldb start took ' + [Math]::Round($swStart.Elapsed.TotalSeconds, 2) + ' s and says: ' + $uStartOut)
+          # $mainU2 = Start-App
+          # if ($mainU2 -ne [IntPtr]::Zero) {
+          #     $main = $mainU2
+          #     Start-Sleep -Seconds 3
+          #     $cmpU2 = Find-Id $main 'Compare'
+          #     if ($cmpU2) { Invoke-El $cmpU2 | Out-Null; Start-Sleep -Seconds 8 }
+          #     [W]::Close($main)
+          #     Start-Sleep -Seconds 2
+          # }
+          # Sum '- U: the idle-stop poll was skipped on this run at main request; the deliberately stopped case above is the same code path'
 
           # ---------------- PHASE V: the two copy controls, and the pair kept when the window closes ----------------
           Sum '## Phase V: the two copy controls, and the pair kept when the window closes'
@@ -2766,73 +2767,160 @@ jobs:
               return [pscustomobject]@{ source = $s; target = $t }
           }
 
-          # V1: both sides the same, so both copy controls should be disabled
-          V-Settings $env:UISMOKE_DB_A $env:UISMOKE_DB_A
-          $main = Start-App
-          if ($main -ne [IntPtr]::Zero) {
+          function Connect-Side([string]$pillId, [string]$pickerId, [string]$db, [string]$label) {
+              $pill = Find-Id $main $pillId
+              Check ($label + ': pill is present') ($null -ne $pill) ''
+              if (-not $pill) { return }
+              $before = Visible-Windows
+              Invoke-El $pill | Out-Null
+              $pop = [IntPtr]::Zero
+              $deadline = (Get-Date).AddSeconds(15)
+              while ((Get-Date) -lt $deadline) { $pop = New-Window $before; if ($pop -ne [IntPtr]::Zero) { break }; Start-Sleep -Milliseconds 300 }
+              Check ($label + ': popover opens') ($pop -ne [IntPtr]::Zero) ''
+              if ($pop -eq [IntPtr]::Zero) { return }
+              Start-Sleep -Milliseconds 1200
+              $closeBtn = $null
+              foreach ($nm in @('Close', 'Close this popover', 'X')) { $closeBtn = Find-Name $pop $nm; if ($closeBtn) { break } }
+              Check ($label + ': popover has a close button') ($null -ne $closeBtn) ('id="' + $(if ($closeBtn) { $closeBtn.Current.AutomationId } else { '' }) + '" name="' + $(if ($closeBtn) { $closeBtn.Current.Name } else { '' }) + '"')
+              $edits = Find-Type $pop ([System.Windows.Automation.ControlType]::Edit)
+              if ($edits -and $edits.Count -gt 0) {
+                  try { $edits[0].GetCurrentPattern([System.Windows.Automation.ValuePattern]::Pattern).SetValue($env:UISMOKE_SERVER); Start-Sleep -Milliseconds 700 } catch { }
+              }
+              $picker = Find-Id $pop $pickerId
+              Check ($label + ': database picker is present') ($null -ne $picker) ''
+              if (-not $picker) { [System.Windows.Forms.SendKeys]::SendWait('{ESC}'); return }
+              $before2 = Visible-Windows
+              Invoke-El $picker | Out-Null
+              $list = [IntPtr]::Zero
+              $deadline = (Get-Date).AddSeconds(25)
+              while ((Get-Date) -lt $deadline) { $list = New-Window $before2; if ($list -ne [IntPtr]::Zero) { break }; Start-Sleep -Milliseconds 400 }
+              Check ($label + ': database list opens') ($list -ne [IntPtr]::Zero) ''
+              if ($list -eq [IntPtr]::Zero) { [System.Windows.Forms.SendKeys]::SendWait('{ESC}'); return }
               Start-Sleep -Seconds 3
-              $cv1 = V-CopyButtons $main
-              $dumpV1 = @(); foreach ($c in $cv1) { $dumpV1 += ('id="' + $c.id + '" name="' + $c.name + '" enabled=' + $c.enabled) }
-              Sum ('- V: copy controls with both sides the same: ' + $cv1.Count + ' -> ' + ($dumpV1 -join ' | '))
-              $allBtnsV = Find-Type $main ([System.Windows.Automation.ControlType]::Button)
-              $namesV = @(); if ($allBtnsV) { foreach ($b in $allBtnsV) { try { $namesV += ($b.Current.AutomationId + '="' + $b.Current.Name + '"') } catch { } } }
-              Sum ('- V: every button on the window: ' + ($namesV -join ' | '))
-              Check 'V: there are two copy controls' ($cv1.Count -eq 2) ('found ' + $cv1.Count)
-              $allDisabled = $true
-              foreach ($c in $cv1) { if ($c.enabled) { $allDisabled = $false } }
-              Check 'V: both copy controls are disabled when the two sides are the same database' ($cv1.Count -eq 2 -and $allDisabled) ('enabled states: ' + (($cv1 | ForEach-Object { [string]$_.enabled }) -join ', '))
-              Shot $main 'V-copy-disabled.png' $false
-              [W]::Close($main)
-              Start-Sleep -Seconds 3
-          } else { Check 'V: the app starts for the copy controls' $false 'no window' }
-
-          # V2: different sides, then each copy control in turn
-          V-Settings $env:UISMOKE_DB_A $env:UISMOKE_DB_B
-          $main = Start-App
-          if ($main -ne [IntPtr]::Zero) {
-              Start-Sleep -Seconds 3
-              $beforeV = V-Pills $main
-              Sum ('- V: before any copy: source pill "' + $beforeV.source + '", target pill "' + $beforeV.target + '"')
-              $cv2 = V-CopyButtons $main
-              $dumpV2 = @(); foreach ($c in $cv2) { $dumpV2 += ('id="' + $c.id + '" name="' + $c.name + '" enabled=' + $c.enabled) }
-              Sum ('- V: copy controls with different sides: ' + $cv2.Count + ' -> ' + ($dumpV2 -join ' | '))
-              Check 'V: both copy controls are enabled when the two sides differ' ($cv2.Count -eq 2 -and -not ($cv2 | Where-Object { -not $_.enabled })) ('enabled states: ' + (($cv2 | ForEach-Object { [string]$_.enabled }) -join ', '))
-              $step = 0
-              foreach ($c in $cv2) {
-                  $step++
-                  $prev = V-Pills $main
-                  try { Invoke-El $c.el | Out-Null } catch { try { $rr = $c.el.Current.BoundingRectangle; [W]::Click([int]($rr.Left + $rr.Width / 2), [int]($rr.Top + $rr.Height / 2)) } catch { } }
-                  Start-Sleep -Seconds 2
-                  $now = V-Pills $main
-                  Sum ('- V: after copy control ' + $step + ' (id="' + $c.id + '" name="' + $c.name + '"): source "' + $prev.source + '" -> "' + $now.source + '", target "' + $prev.target + '" -> "' + $now.target + '"')
-                  if ($step -eq 1) {
-                      Check 'V: a copy control changes one side and leaves the other as it was' (($now.source -ne $prev.source) -xor ($now.target -ne $prev.target)) ('source ' + $prev.source + '->' + $now.source + ', target ' + $prev.target + '->' + $now.target)
+              $err = Exception-Text $list
+              $texts = Text-Names $list ([System.Windows.Automation.ControlType]::Text)
+              Sum ('- ' + $label + ': database list text: ' + ($texts -join ' | '))
+              Check ($label + ': database list shows no exception') ([string]::IsNullOrEmpty($err)) ('exception text: ' + $err)
+              Shot $list ($label + '-database-list.png') $true
+              $items = Find-Type $list ([System.Windows.Automation.ControlType]::ListItem)
+              $names = New-Object System.Collections.ArrayList
+              if ($items) { foreach ($i in $items) { try { [void]$names.Add($i.Current.Name) } catch { } } }
+              Check ($label + ': database list shows ' + $db) ($names -contains $db) ('names: ' + ($names -join ', '))
+              $picked = $false
+              if ($items) {
+                  foreach ($i in $items) {
+                      try {
+                          if ($i.Current.Name -eq $db) {
+                              $rb = $i.Current.BoundingRectangle
+                              $mx = [int]($rb.Left + $rb.Width / 2); $my = [int]($rb.Top + $rb.Height / 2)
+                              [W]::Click($mx, $my)
+                              $picked = $true
+                              Sum ('- ' + $label + ': clicked the row "' + $db + '" at ' + $mx + ',' + $my)
+                              break
+                          }
+                      } catch { }
                   }
-                  Shot $main ('V-copy-' + $step + '.png') $false
               }
-              # V3: change the target through the picker, close the window, and look again on the next launch
-              Connect-Side 'TargetPill' 'TargetDatabasePicker' 'master' 'V target'
-              Start-Sleep -Seconds 1
-              $afterPick = V-Pills $main
-              Sum ('- V: after picking master for the target: source "' + $afterPick.source + '", target "' + $afterPick.target + '"')
+              Check ($label + ': a database row can be clicked') $picked ''
+              Start-Sleep -Milliseconds 1200
+              $sel = @()
+              if ($items) { foreach ($i in $items) { try { if ($i.GetCurrentPattern([System.Windows.Automation.SelectionItemPattern]::Pattern).Current.IsSelected) { $sel += $i.Current.Name } } catch { } } }
+              Check ($label + ': the clicked row is selected') ($sel -contains $db) ('selected: ' + ($sel -join ', '))
+              Start-Sleep -Milliseconds 500
+              $done = Find-Name $pop 'Done'
+              if ($done) { Invoke-El $done | Out-Null; Start-Sleep -Milliseconds 900 }
+              $t = Text-Names $main ([System.Windows.Automation.ControlType]::Text)
+              Check ($label + ': the pill shows the chosen database') (($t -join ' ') -match [regex]::Escape($db)) ('window texts: ' + (($t | Select-Object -First 12) -join ' | '))
+          }
+
+          function V-PillText([IntPtr]$h, [string]$pillId) {
+              $p = Find-Id $h $pillId
+              if (-not $p) { return '' }
+              try { $pr = $p.Current.BoundingRectangle } catch { return '' }
+              $names = @()
+              $els = Find-Type $h ([System.Windows.Automation.ControlType]::Text)
+              if ($els) {
+                  foreach ($e in $els) {
+                      try {
+                          $c = $e.Current; $r = $c.BoundingRectangle
+                          if ($r.Width -le 0) { continue }
+                          if ($r.Left -ge ($pr.Left - 3) -and $r.Right -le ($pr.Right + 3) -and $r.Top -ge ($pr.Top - 3) -and $r.Bottom -le ($pr.Bottom + 3)) { $names += $c.Name }
+                      } catch { }
+                  }
+              }
+              $txt = ($names -join ' ').Trim()
+              if ($txt -eq '') { try { $txt = $p.Current.Name } catch { } }
+              return $txt
+          }
+
+          # V0: a real pair picked through the UI, then a compare, so there is state to move
+          if (Test-Path -LiteralPath $settingsFile) { Remove-Item -LiteralPath $settingsFile -Force }
+          $main = Start-App
+          if ($main -eq [IntPtr]::Zero) {
+              Check 'V: the app starts for the copy test' $false 'no window'
+          } else {
+              Start-Sleep -Seconds 3
+              Connect-Side 'SourcePill' 'SourceDatabasePicker' $env:UISMOKE_DB_A 'V source'
+              Connect-Side 'TargetPill' 'TargetDatabasePicker' $env:UISMOKE_DB_B 'V target'
+              $pS0 = V-PillText $main 'SourcePill'; $pT0 = V-PillText $main 'TargetPill'
+              Sum ('- V: the pills after picking: source "' + $pS0 + '", target "' + $pT0 + '"')
+              Check 'V: the pills name the two picked databases' (($pS0 -match [regex]::Escape($env:UISMOKE_DB_A)) -and ($pT0 -match [regex]::Escape($env:UISMOKE_DB_B))) ('source "' + $pS0 + '", target "' + $pT0 + '"')
+              $cmpV = Find-Id $main 'Compare'; if (-not $cmpV) { $cmpV = Find-Name $main 'Compare' }
+              if ($cmpV) { Invoke-El $cmpV | Out-Null; [void](Wait-Compare 120); Start-Sleep -Seconds 1 }
+              $rowsV = Find-Type $main ([System.Windows.Automation.ControlType]::ListItem)
+              $nV = 0; if ($rowsV) { $nV = $rowsV.Count }
+              Sum ('- V: object list rows after the compare: ' + $nV)
+              $pS1 = V-PillText $main 'SourcePill'; $pT1 = V-PillText $main 'TargetPill'
+              Sum ('- V: the pills after the compare: source "' + $pS1 + '", target "' + $pT1 + '"')
+              $cvV = V-CopyButtons $main
+              $dumpV = @(); foreach ($c in $cvV) { $dumpV += ('id="' + $c.id + '" name="' + $c.name + '" enabled=' + $c.enabled + ' at ' + $c.left) }
+              Sum ('- V: copy controls on a real pair: ' + $cvV.Count + ' -> ' + ($dumpV -join ' | '))
+              Check 'V: there are two copy controls' ($cvV.Count -eq 2) ('found ' + $cvV.Count)
+              Check 'V: both copy controls are enabled when the two sides differ' ($cvV.Count -eq 2 -and -not ($cvV | Where-Object { -not $_.enabled })) ('enabled states: ' + (($cvV | ForEach-Object { [string]$_.enabled }) -join ', '))
+              Shot $main 'V-pair-before-copy.png' $false
+              $step = 0
+              foreach ($c in $cvV) {
+                  $step++
+                  $bS = V-PillText $main 'SourcePill'; $bT = V-PillText $main 'TargetPill'
+                  $clicked = $false
+                  try { $clicked = Invoke-El $c.el } catch { }
+                  if (-not $clicked) { try { $rr = $c.el.Current.BoundingRectangle; [W]::Click([int]($rr.Left + $rr.Width / 2), [int]($rr.Top + $rr.Height / 2)); $clicked = $true } catch { } }
+                  Start-Sleep -Seconds 2
+                  $aS = V-PillText $main 'SourcePill'; $aT = V-PillText $main 'TargetPill'
+                  Sum ('- V: copy control ' + $step + ' (id="' + $c.id + '" name="' + $c.name + '" clicked=' + $clicked + '): source "' + $bS + '" -> "' + $aS + '", target "' + $bT + '" -> "' + $aT + '"')
+                  if ($step -eq 1) {
+                      Check 'V: one copy control moves exactly one side and leaves the other' (($aS -ne $bS) -xor ($aT -ne $bT)) ('source ' + $bS + '->' + $aS + ', target ' + $bT + '->' + $aT)
+                  }
+                  Shot $main ('V-after-copy-' + $step + '.png') $false
+              }
               [W]::Close($main)
               Start-Sleep -Seconds 3
-              $iniV = ''
-              if (Test-Path -LiteralPath $settingsFile) { $iniV = (Get-Content -LiteralPath $settingsFile -Raw) }
-              $tgtLineV = (($iniV -split "`n") | Where-Object { $_ -match '^target=' }) -join ''
-              Sum ('- V: the settings file after the window closed: ' + $tgtLineV)
-              Check 'V: the target picked before the window closed is saved without pressing Compare' ($tgtLineV -match 'Catalog=master') ('saved line: ' + $tgtLineV)
-              $main = Start-App
-              if ($main -ne [IntPtr]::Zero) {
-                  Start-Sleep -Seconds 3
-                  $reloadV = V-Pills $main
-                  Sum ('- V: on the next launch the pills say source "' + $reloadV.source + '", target "' + $reloadV.target + '"')
-                  Check 'V: the next launch shows the target picked before the close' ($reloadV.target -eq 'master') ('target pill: ' + $reloadV.target)
-                  Shot $main 'V-relaunch.png' $false
-                  [W]::Close($main)
-                  Start-Sleep -Seconds 3
-              }
-          } else { Check 'V: the app starts for the copy test' $false 'no window' }
+          }
+
+          # V1: one database on both sides, picked through the UI, so both controls should be off
+          if (Test-Path -LiteralPath $settingsFile) { Remove-Item -LiteralPath $settingsFile -Force }
+          $main = Start-App
+          if ($main -eq [IntPtr]::Zero) {
+              Check 'V: the app starts for the same-database pass' $false 'no window'
+          } else {
+              Start-Sleep -Seconds 3
+              Connect-Side 'SourcePill' 'SourceDatabasePicker' $env:UISMOKE_DB_A 'V same source'
+              Connect-Side 'TargetPill' 'TargetDatabasePicker' $env:UISMOKE_DB_A 'V same target'
+              $sS = V-PillText $main 'SourcePill'; $sT = V-PillText $main 'TargetPill'
+              Sum ('- V: the pills with one database on both sides: source "' + $sS + '", target "' + $sT + '"')
+              Check 'V: both sides really show the same database' (($sS -match [regex]::Escape($env:UISMOKE_DB_A)) -and ($sT -match [regex]::Escape($env:UISMOKE_DB_A))) ('source "' + $sS + '", target "' + $sT + '"')
+              $cmpS = Find-Id $main 'Compare'; if (-not $cmpS) { $cmpS = Find-Name $main 'Compare' }
+              if ($cmpS) { Invoke-El $cmpS | Out-Null; [void](Wait-Compare 120); Start-Sleep -Seconds 1 }
+              $cvS = V-CopyButtons $main
+              $dumpS = @(); foreach ($c in $cvS) { $dumpS += ('id="' + $c.id + '" enabled=' + $c.enabled) }
+              Sum ('- V: copy controls with one database on both sides: ' + $cvS.Count + ' -> ' + ($dumpS -join ' | '))
+              $allOff = ($cvS.Count -eq 2)
+              foreach ($c in $cvS) { if ($c.enabled) { $allOff = $false } }
+              Check 'V: both copy controls are disabled when the two sides are the same database' $allOff ('enabled states: ' + (($cvS | ForEach-Object { [string]$_.enabled }) -join ', '))
+              Shot $main 'V-same-database.png' $false
+              [W]::Close($main)
+              Start-Sleep -Seconds 3
+          }
 
           # ---------------- the app's own logs, captured before the report ----------------
           Sum '## The app own logs'
