@@ -12,7 +12,7 @@ PASS | A source: database list shows no exception | exception text:
 PASS | A source: database list shows CompareA | names: CompareA, CompareB, master, model, msdb, tempdb
 PASS | A source: a database row can be clicked | 
 PASS | A source: the clicked row is selected | selected: CompareA
-PASS | A source: the pill shows the chosen database | window texts: ICS | ICS COMPARE 3.1.0 | CompareA | (localdb)\MSSQLLocalDB · Windows login | ? | ? | CompareB | (localdb)MSSQLLocalDB · Windows login | ? | Source to target | Target to source | ?
+PASS | A source: the pill shows the chosen database | window texts: ICS | ICS COMPARE 3.1.1 | CompareA | (localdb)\MSSQLLocalDB · Windows login | ? | ? | CompareB | (localdb)MSSQLLocalDB · Windows login | ? | ?????? ? ??????? | ??????? ? ?????? | ?
 PASS | A target: pill is present | 
 PASS | A target: popover opens | 
 PASS | A target: popover has a close button | id="CloseTargetPopover" name="Close"
@@ -22,10 +22,10 @@ PASS | A target: database list shows no exception | exception text:
 PASS | A target: database list shows CompareB | names: CompareA, CompareB, master, model, msdb, tempdb
 PASS | A target: a database row can be clicked | 
 PASS | A target: the clicked row is selected | selected: CompareB
-PASS | A target: the pill shows the chosen database | window texts: ICS | ICS COMPARE 3.1.0 | CompareA | (localdb)\MSSQLLocalDB · Windows login | ? | ? | CompareB | (localdb)\MSSQLLocalDB · Windows login | ? | Source to target | Target to source | ?
+PASS | A target: the pill shows the chosen database | window texts: ICS | ICS COMPARE 3.1.1 | CompareA | (localdb)\MSSQLLocalDB · Windows login | ? | ? | CompareB | (localdb)\MSSQLLocalDB · Windows login | ? | ?????? ? ??????? | ??????? ? ?????? | ?
 PASS | A: Compare is present | 
 PASS | A: Save script is disabled with no statements | IsEnabled=False
-PASS | A: Copy is disabled with no statements | IsEnabled=False
+FAIL | A: Copy is disabled with no statements | IsEnabled=missing
 PASS | A: Cancel is enabled during the read | IsEnabled=True id="CancelRead"
 PASS | A: pressing Cancel stops the read | card still up: False
 PASS | A: the window is clean after Cancel | rows: 0
