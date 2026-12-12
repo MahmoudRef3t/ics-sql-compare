@@ -1,4 +1,4 @@
-# run marker: 3.1.1 Databases, V only, copy controls proven through the pickers
+# run marker: 3.1.2 Databases, V plus the saved-password profile row
 # Full UI matrix for an ICS SQL COMPARE build on a real Windows runner.
 # The build under test is the zip committed next to this workflow (ci/3.0.2), sha256 checked first.
 name: windows-ui-matrix
@@ -32,8 +32,8 @@ jobs:
         run: |
           Add-Type -AssemblyName System.IO.Compression | Out-Null
           New-Item -ItemType Directory -Force -Path app, assets | Out-Null
-          $ver = '3.1.1'
-          $expected = '88EC4D95B054B1FE0A8DD36F55F6B6C8B24643474B2078893354C1C71199DD0B'
+          $ver = '3.1.2'
+          $expected = 'BC01F3B363C430AB7C80A74B9AF93BD3DD3FBBA0CA3E76F589F7E331D879D6D9'
           $exePath = 'app/IcsCompare.exe'
           $chunks = @(Get-ChildItem -Path . -Filter 'chunk-*.b64' -File | Sort-Object Name)
           if ($chunks.Count -gt 0) {
@@ -94,7 +94,7 @@ jobs:
       - name: Publish the build to the branch so it has a download link
         shell: powershell
         run: |
-          $target = 'ics-compare-databases-3.1.1-single-b529c5af.exe'
+          $target = 'ics-compare-databases-3.1.2-single-c75c309e.exe'
           if (Test-Path $target) { Write-Host ('the build is already on the branch: ' + $target); exit 0 }
           Copy-Item 'app/IcsCompare.exe' $target -Force
           git config user.name 'github-actions[bot]'
@@ -162,7 +162,7 @@ jobs:
           UISMOKE_SERVER: '(localdb)\MSSQLLocalDB'
           UISMOKE_DB_A: 'CompareA'
           UISMOKE_DB_B: 'CompareB'
-          PRODUCT_VERSION: '3.1.1'
+          PRODUCT_VERSION: '3.1.2'
         run: |
           # Full UI matrix for an ICS SQL COMPARE build on a real Windows runner.
           # Phase A: set both sides the way a person would (popovers + database picker), then Compare.
@@ -2920,6 +2920,96 @@ jobs:
               Shot $main 'V-same-database.png' $false
               [W]::Close($main)
               Start-Sleep -Seconds 3
+          }
+
+          # ---------------- PHASE W: a saved connection profile that carries a password ----------------
+          Sum '## Phase W: the saved profile carries the password'
+          Ensure-Instance
+          $pwW = 'SmokePass2026x'
+          if (Test-Path -LiteralPath $settingsFile) { Remove-Item -LiteralPath $settingsFile -Force }
+          $main = Start-App
+          if ($main -eq [IntPtr]::Zero) {
+              Check 'W: the app starts for the profile test' $false 'no window'
+          } else {
+              Start-Sleep -Seconds 3
+              $pillW = Find-Id $main 'SourcePill'
+              Check 'W: the source pill is present' ($null -ne $pillW) ''
+              if ($pillW) {
+                  $beforeW = Visible-Windows
+                  Invoke-El $pillW | Out-Null
+                  $popW = [IntPtr]::Zero
+                  $deadW = (Get-Date).AddSeconds(15)
+                  while ((Get-Date) -lt $deadW) { $popW = New-Window $beforeW; if ($popW -ne [IntPtr]::Zero) { break }; Start-Sleep -Milliseconds 300 }
+                  Check 'W: the source popover opens' ($popW -ne [IntPtr]::Zero) ''
+                  if ($popW -ne [IntPtr]::Zero) {
+                      Start-Sleep -Milliseconds 1200
+                      Dump $popW 'the source popover'
+                      $editsW = Find-Type $popW ([System.Windows.Automation.ControlType]::Edit)
+                      $dumpW = @(); $idx = 0
+                      if ($editsW) { foreach ($e in $editsW) { try { $dumpW += ('[' + $idx + '] id="' + $e.Current.AutomationId + '" name="' + $e.Current.Name + '"') } catch { }; $idx++ } }
+                      Sum ('- W: edit fields in the source popover: ' + ($dumpW -join ' | '))
+                      $pwEdit = $null; $pwIdx = -1; $k = 0
+                      if ($editsW) { foreach ($e in $editsW) { try { if (($e.Current.AutomationId + ' ' + $e.Current.Name) -match '(?i)pass') { $pwEdit = $e; $pwIdx = $k; break } } catch { }; $k++ } }
+                      if (-not $pwEdit -and $editsW -and $editsW.Count -ge 3) { $pwEdit = $editsW[$editsW.Count - 1]; $pwIdx = $editsW.Count - 1 }
+                      Check 'W: the popover has a password field' ($null -ne $pwEdit) ('field index ' + $pwIdx)
+                      if ($pwEdit) {
+                          if ($editsW -and $editsW.Count -gt 0) { try { $editsW[0].GetCurrentPattern([System.Windows.Automation.ValuePattern]::Pattern).SetValue($env:UISMOKE_SERVER); Start-Sleep -Milliseconds 500 } catch { } }
+                          try { $pwEdit.GetCurrentPattern([System.Windows.Automation.ValuePattern]::Pattern).SetValue($pwW); Start-Sleep -Milliseconds 500 } catch { }
+                          $applied = $false
+                          foreach ($nm in @('Apply', 'OK', 'Connect', 'Use this connection', 'Done')) {
+                              $ab = Find-Name $popW $nm
+                              if ($ab) { Invoke-El $ab | Out-Null; $applied = $true; break }
+                          }
+                          if (-not $applied) {
+                              $ab2 = $null
+                              $bsW = Find-Type $popW ([System.Windows.Automation.ControlType]::Button)
+                              if ($bsW) { foreach ($b in $bsW) { try { if ($b.Current.Name -match '(?i)apply|ok|connect|done|use') { $ab2 = $b; break } } catch { } } }
+                              if ($ab2) { Invoke-El $ab2 | Out-Null; $applied = $true }
+                          }
+                          Sum ('- W: applied the connection: ' + $applied)
+                          Start-Sleep -Seconds 2
+                      }
+                  }
+                  if ($popW -ne [IntPtr]::Zero) { try { [W]::PostMessage($popW, 0x0010, [IntPtr]::Zero, [IntPtr]::Zero) } catch { }; Start-Sleep -Milliseconds 800 }
+              }
+              Shot $main 'W-1-profile-set.png' $false
+              [W]::Close($main)
+              Start-Sleep -Seconds 4
+              $iniW = ''
+              if (Test-Path -LiteralPath $settingsFile) { $iniW = (Get-Content -LiteralPath $settingsFile -Raw) }
+              $hasClear = $iniW.Contains($pwW)
+              $pwLines = @()
+              foreach ($ln in ($iniW -split "`n")) { if ($ln -match '(?i)pass|login|source|target') { $pwLines += $ln.Trim() } }
+              Sum ('- W: the settings file after the close: ' + (($pwLines | Select-Object -First 10) -join ' | '))
+              Sum ('- W: the settings file holds the password in clear: ' + $hasClear)
+              Check 'W: the password is not written in clear in databases.ini' (-not $hasClear) ('file length ' + $iniW.Length + '; password present in clear: ' + $hasClear)
+              Check 'W: the settings file records the source connection' (($iniW -match 'source=') -and ($iniW -match 'Catalog=')) ('source line present: ' + ($iniW -match 'source='))
+              $main = Start-App
+              if ($main -eq [IntPtr]::Zero) {
+                  Check 'W: the app starts again on the saved profile' $false 'no window'
+              } else {
+                  Start-Sleep -Seconds 3
+                  $pillW2 = Find-Id $main 'SourcePill'
+                  $srcName = ''
+                  if ($pillW2) { try { $srcName = $pillW2.Current.Name } catch { } }
+                  Sum ('- W: on the next launch the source pill reads "' + $srcName + '"')
+                  $cmpW = Find-Id $main 'Compare'; if (-not $cmpW) { $cmpW = Find-Name $main 'Compare' }
+                  if ($cmpW) {
+                      Invoke-El $cmpW | Out-Null
+                      [void](Wait-Compare 120)
+                      Start-Sleep -Seconds 2
+                  }
+                  $rowsW = Find-Type $main ([System.Windows.Automation.ControlType]::ListItem)
+                  $nW = 0; if ($rowsW) { $nW = $rowsW.Count }
+                  $textsW = @(Text-Names $main ([System.Windows.Automation.ControlType]::Text))
+                  $arCmp = $arCompared
+                  $statusW = (@($textsW | Where-Object { $_ -match 'Compared|failed|Could not|error 40' -or ($arCmp -ne '' -and $_.StartsWith($arCmp)) }) -join ' | ')
+                  Sum ('- W: after Compare on the restored profile: ' + $nW + ' rows; the window says: ' + $statusW)
+                  Check 'W: the comparison still connects on the restored profile' (($nW -gt 0) -or ($statusW -match 'Compared') -or ($arCmp -ne '' -and $statusW.Contains($arCmp))) ('rows: ' + $nW + '; status: ' + $statusW)
+                  Shot $main 'W-2-restored-profile.png' $false
+                  [W]::Close($main)
+                  Start-Sleep -Seconds 3
+              }
           }
 
           # ---------------- the app's own logs, captured before the report ----------------
