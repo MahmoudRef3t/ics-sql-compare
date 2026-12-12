@@ -1,0 +1,6 @@
+﻿- photographed 3.3.13-main.png
+FileVersion: 3.3.13.0
+Window title: ICS COMPARE - Databases
+Window version text: ICS COMPARE 3.3.13
+Exception-text matches: 0
+No popup HWND observed after one source-pill click; stopped
