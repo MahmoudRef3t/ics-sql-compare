@@ -1,0 +1,64 @@
+﻿Seed generator written: 9264 bytes, sha256 FB06F138B8DAF2E225DD58CF0A91A25EAD418943921E1D20225C5D712AE12974
+Seed scripts generated in 0.7 s
+Seeded Rig654Source in 14.3 s from 6180058 bytes of script
+Seed facts Rig654Source tables/views/procs/functions/module chars: 577|83|3240|14|5813480
+Seeded Rig654Target in 13.7 s from 6180078 bytes of script
+Seed facts Rig654Target tables/views/procs/functions/module chars: 577|83|3240|14|5813487
+Statement log switched on at D:\a\ics-sql-compare\ics-sql-compare\ci\evidence-pertype5-c6a8a977\app-statements.log
+- photographed rig-01-native.png
+FileVersion: 3.3.14.0
+Window version text: ICS COMPARE 3.3.14
+Exception-text matches: 0
+Pills: Rig654Source | Rig654Target | (localdb)\MSSQLLocalDB / Rig654Source | (localdb)\MSSQLLocalDB / Rig654Target
+- photographed log-01-ready.png
+Statement log file: D:\a\ics-sql-compare\ics-sql-compare\ci\evidence-pertype5-c6a8a977\app-statements.log
+Round 1 before the click: 505 handles, 176 MB, footer 
+Round 1 at 0.21 s: 549 handles, 184 MB | Starting… | Reading both databases... | COMPARING
+Round 1 at 0.82 s: 664 handles, 200 MB | Reading source: tables and columns… | Reading both databases... | COMPARING
+Round 1 at 1.71 s: 664 handles, 202 MB | Reading target: indexes… | Reading both databases... | COMPARING
+Round 1 at 2.03 s: 668 handles, 206 MB | Reading source: keys and constraints… | Reading both databases... | COMPARING | Reading target: keys and constraints…
+Round 1 at 2.35 s: 667 handles, 210 MB | Reading target: views, procedures and functions… | Reading both databases... | COMPARING
+Round 1 at 3.26 s: 669 handles, 217 MB | Reading source: sequences… | Reading both databases... | COMPARING
+Round 1 at 3.88 s: 675 handles, 242 MB | Reading source: bodies of the objects that differ, 4 of 4… | Compared 4912 objects · 9 changed · 3.5 s | COMPARING
+Round 1 finished in 3.9 s, done=True, after the click: 674 handles, 241 MB
+Round 1 settled: 674 handles, 246 MB
+Round 2 before the click: 674 handles, 247 MB, footer 8 of 9 objects selected
+Round 2 at 0.25 s: 694 handles, 247 MB | Starting… | Reading both databases... | COMPARING
+Round 2 at 0.64 s: 682 handles, 248 MB | Reading target: tables and columns… | Reading both databases... | COMPARING
+Round 2 at 1.01 s: 682 handles, 249 MB | Reading source: tables and columns… | Reading both databases... | COMPARING
+Round 2 at 1.76 s: 682 handles, 251 MB | Reading target: keys and constraints… | Reading both databases... | COMPARING
+Round 2 at 2.14 s: 682 handles, 259 MB | Reading source: views, procedures and functions… | Reading both databases... | COMPARING
+Round 2 at 2.89 s: 684 handles, 272 MB | Reading target: permissions… | Reading both databases... | COMPARING
+Round 2 at 3.3 s: 686 handles, 273 MB | Read at 08:53:48. | Compared 4912 objects · 9 changed · 2.9 s
+Round 2 finished in 3.34 s, done=True, after the click: 686 handles, 273 MB
+Round 2 settled: 684 handles, 275 MB
+- photographed log-02-after.png
+Per-type failure scenario: procedures the target can name but whose bodies it will not give out
+enc source exit 0
+enc target exit 0
+Per-type scenario: target procedures named E*: 40, source: 40
+Per-type scenario list before: T010, T030, T040, V010, P0010, P0011, F010
+Per-type scenario finished after 3.8 s, complete=True
+Per-type scenario every word: ICS COMPARE 3.3.14 | Databases | Source database | Rig654Source | (localdb)\MSSQLLocalDB · Windows login | ▾ | → | Target database | Rig654Target | (localdb)\MSSQLLocalDB · Windows login | ▾ | Swap source and target | ⇆ | Compare | Compare | Switch between the light and dark theme | Recent pairs, snapshots, about the program | … | Objects | Filter by object type | 9 of 3,915 |  | SchemaCompare.Desktop.ViewModels.TypeCardViewModel | All, 9 | SchemaCompare.Desktop.ViewModels.TypeCardViewModel | Tables, 5 | SchemaCompare.Desktop.ViewModels.TypeCardViewModel | Views, 1 | SchemaCompare.Desktop.ViewModels.TypeCardViewModel | Procedures, 2 | SchemaCompare.Desktop.ViewModels.TypeCardViewModel | Functions, 1 | SchemaCompare.Desktop.ViewModels.TypeCardViewModel | Triggers, 0 |  | Different | dbo.T010, Update (Table) | dbo.T010 | T010 | Table | Update |  ·  | 1 column | 1 change | dbo.T030, Update (Table) | dbo.T030 | T030 | Table | Update |  ·  | 1 index | 1 change | dbo.T040, Update (Table) | dbo.T040 | T040 | Table | Update |  ·  | 1 constraint | 1 change | dbo.V010, Update (View) | dbo.V010 | V010 | View | Update |  ·  | definition differs | 1 change | dbo.P0010, Update (Stored Procedure) | dbo.P0010 | P0010 | Stored Procedure | Update |  ·  | definition differs | 1 change | dbo.P0011, Update (Stored Procedure) | dbo.P0011 | P0011 | Stored Procedure | Update |  ·  | definition differs | 1 change | dbo.F010, Update (Scalar Function) | dbo.F010 | F010 | Scalar Function | Update |  · 
+Per-type scenario list after (7): T010, T030, T040, V010, P0010, P0011, F010
+Per-type scenario footer: 8 of 9 objects selected | 1 removal from the target starts unticked. 3906 identical objects are hidden. Nothing has been run. | Compared 4952 objects · 9 changed · 3.5 s | The rest of the comparison finished. Not read: procedures (target): 40 object(s) could not be read: the server has no readable body for it (an encrypted module, or no VIEW DEFINITION)
+- photographed pertype-01-window.png
+- photographed the screen as pertype-02-screen.png
+Statement log: 804 lines, 44340 bytes
+LOG === 2026-12-13T08:53:41.639Z db=Rig654Target chars=227 sha1=11d7d7cf0da5 handles=661 ws=195MB
+LOG 
+LOG SELECT @@SERVERNAME AS ServerName,
+LOG        DB_NAME() AS DatabaseName,
+LOG        CAST(SERVERPROPERTY('ProductVersion') AS nvarchar(64)) AS ProductVersion,
+LOG        CAST(SERVERPROPERTY('ProductLevel') AS nvarchar(64)) AS ProductLevel;
+LOG 
+LOG === 2026-12-13T08:53:41.657Z db=Rig654Target chars=847 sha1=ace447cf3d8c handles=665 ws=196MB
+Statement log: 17 lines mention HASHBYTES or sql_modules
+LOG-HASH        CONVERT(varchar(64), HASHBYTES('SHA1', m.definition), 2) AS DefinitionHash,
+LOG-HASH LEFT JOIN sys.sql_modules m ON m.object_id = o.object_id
+LOG-HASH        CONVERT(varchar(64), HASHBYTES('SHA1', m.definition), 2) AS DefinitionHash,
+LOG-HASH LEFT JOIN sys.sql_modules m ON m.object_id = o.object_id
+LOG-HASH LEFT JOIN sys.sql_modules m ON m.object_id = o.object_id
+LOG-HASH        CONVERT(varchar(64), HASHBYTES('SHA1', m.definition), 2) AS DefinitionHash,
+LOG-HASH LEFT JOIN sys.sql_modules m ON m.object_id = o.object_id
+LOG-HASH        CONVERT(varchar(64), HASHBYTES('SHA1', m.definition), 2) AS DefinitionHash,
