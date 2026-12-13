@@ -900,28 +900,58 @@ jobs:
               if ($env:ICS_LAYOUT -eq 'table') {
                   Shot-Win $main 'cap-table-r1-01-after-compare.png'
                   $row = Find-Like $main '^P0010$'
-                  Note ('The procedure row: ' + (El-Desc $row))
-                  Click-El2 $row
-                  Park $main
-                  Start-Sleep -Milliseconds 1200
-                  Shot-Win $main 'cap-table-r1-02-procedure-row-open.png'
-                  Note ('After opening the row, element count ' + (Count-El $main) + ', names: ' + (((Names $main) | Where-Object { $_ -match '(?i)p0010|create procedure|alter procedure|in source|in target' } | Select-Object -First 8) -join ' ; '))
-                  $cb = $null
-                  foreach ($el in @(All-Like $main '^(In script|Left out)$')) { }
-                  $boxes = @()
+                  Note ('The P0010 row at rest: ' + (El-Desc $row))
+                  $rt = -1; $rc = -1
+                  if ($row) { $rc = [int]$row.Current.BoundingRectangle.Top + [int]($row.Current.BoundingRectangle.Height / 2) }
+                  $cbx = $null
                   try {
                       $root=[System.Windows.Automation.AutomationElement]::FromHandle($main)
                       foreach ($el in $root.FindAll([System.Windows.Automation.TreeScope]::Descendants,[System.Windows.Automation.Condition]::TrueCondition)) {
-                          try { $c=$el.Current; if ($c.ControlType.ProgrammaticName -eq 'ControlType.CheckBox' -and [Math]::Abs($c.BoundingRectangle.Top - 451) -lt 12) { $boxes += $el } } catch {}
+                          try {
+                              $c=$el.Current
+                              if ($c.ControlType.ProgrammaticName -eq 'ControlType.CheckBox' -and $c.BoundingRectangle.Left -gt 800 -and $rc -gt 0) {
+                                  $cy = [int]$c.BoundingRectangle.Top + [int]($c.BoundingRectangle.Height / 2)
+                                  if ([Math]::Abs($cy - $rc) -lt 10) { $cbx = $el }
+                              }
+                          } catch {}
                       }
                   } catch {}
-                  Note ('Check boxes on the P0010 row: ' + $boxes.Count)
-                  if ($boxes.Count -gt 0) { Click-El2 $boxes[0] } else { Note 'no check box found on that row' }
+                  if ($cbx) {
+                      $tp = $cbx.GetCurrentPattern([System.Windows.Automation.TogglePattern]::Pattern)
+                      Note ('The decision box on that row before the click: name [' + $cbx.Current.Name + '] state ' + $tp.Current.ToggleState + ' rect ' + $cbx.Current.BoundingRectangle)
+                      Click-El2 $cbx
+                  } else { Note 'No decision box was found on the P0010 row, so no tick was made' }
                   Park $main
                   Start-Sleep -Milliseconds 1200
-                  Shot-Win $main 'cap-table-r1-03-procedure-row-ticked.png'
-                  Note ('The row after ticking: ' + (((All-Like $main '^(In script|Left out)$') | Select-Object -First 12) -join ' ; '))
-                  Note ('Footer after ticking: ' + (El-Desc (Find-Id $main 'SelectionNote')))
+                  Shot-Win $main 'cap-table-r1-02-row-ticked.png'
+                  $cbx2 = $null
+                  try {
+                      $root=[System.Windows.Automation.AutomationElement]::FromHandle($main)
+                      foreach ($el in $root.FindAll([System.Windows.Automation.TreeScope]::Descendants,[System.Windows.Automation.Condition]::TrueCondition)) {
+                          try {
+                              $c=$el.Current
+                              if ($c.ControlType.ProgrammaticName -eq 'ControlType.CheckBox' -and $c.BoundingRectangle.Left -gt 800 -and $rc -gt 0) {
+                                  $cy = [int]$c.BoundingRectangle.Top + [int]($c.BoundingRectangle.Height / 2)
+                                  if ([Math]::Abs($cy - $rc) -lt 10) { $cbx2 = $el }
+                              }
+                          } catch {}
+                      }
+                  } catch {}
+                  if ($cbx2) {
+                      $tp2 = $cbx2.GetCurrentPattern([System.Windows.Automation.TogglePattern]::Pattern)
+                      Note ('The same decision box after the click: name [' + $cbx2.Current.Name + '] state ' + $tp2.Current.ToggleState)
+                  } else { Note 'The decision box on that row could not be found again after the click' }
+                  Note ('Statements after the tick: ' + (El-Desc (Find-Id $main 'StatScriptText')))
+                  Note ('Footer after the tick: ' + (El-Desc (Find-Id $main 'SelectionNote')))
+                  $rowNow = Find-Like $main '^P0010$'
+                  if ($rowNow) { Click-El2 $rowNow } else { Note 'The P0010 row is gone after the tick' }
+                  Park $main
+                  Start-Sleep -Milliseconds 1200
+                  Shot-Win $main 'cap-table-r1-03-drawer.png'
+                  Note ('After opening the drawer: ' + (Count-El $main) + ' elements, names: ' + (((Names $main) | Where-Object { $_ -match '(?i)p0010|in source|in target|done' } | Select-Object -First 8) -join ' ; '))
+                  Note ('Footer with the drawer open: ' + (El-Desc (Find-Id $main 'SelectionNote')))
+                  $done = Find-Like $main '^(?i)done$'
+                  if ($done) { Click-El2 $done; Park $main; Note 'The drawer was closed with Done' } else { Note 'No Done control was found to close the drawer' }
               }
               if ($env:ICS_LAYOUT -eq 'tree') {
                   Shot-Win $main 'cap-tree-r1-01-after-compare.png'
