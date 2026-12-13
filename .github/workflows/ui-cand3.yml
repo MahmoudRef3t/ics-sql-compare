@@ -4,8 +4,11 @@ on:
   push:
     branches:
       - ci/windows-ui-smoke
-    paths:
-      - '.github/workflows/ui-cand3.yml'
+    paths-ignore:
+      - 'chunk-*.b64'
+      - 'big-*.b64'
+      - 'pairchunk-*.b64'
+      - 'formpair-*.b64'
 
 permissions:
   contents: write
@@ -24,7 +27,7 @@ jobs:
         run: |
           Add-Type -AssemblyName System.IO.Compression | Out-Null
           New-Item -ItemType Directory -Force -Path app | Out-Null
-          $expected = 'B60532B1099FB4E3E6FCA38BB1408BBB494DFB7A032DB7960F305CD3ECB24575'
+          $expected = '2B240B8785317F4D004F701A8C17E7FE8466E79D9B5AF3AF26471B8B2D771A68'
           $exePath = 'app/IcsCompare.exe'
           $chunks = @(Get-ChildItem -Path . -Filter 'chunk-*.b64' -File | Sort-Object Name)
           if ($chunks.Count -eq 0) { throw 'no build chunks on the branch, so there is nothing to launch' }
@@ -51,7 +54,7 @@ jobs:
         shell: powershell
         run: |
           $ErrorActionPreference = 'Stop'
-          $out = 'ci/evidence-cand3-0a6169b1'
+          $out = 'ci/evidence-cand3-721d2d7b'
           New-Item -ItemType Directory -Force -Path $out | Out-Null
           $script:lines = @()
           @'
@@ -745,10 +748,18 @@ jobs:
           try {
               $main = [IntPtr]::Zero
               $source = $null
+              $shotAny = $false
               $dl = (Get-Date).AddSeconds(60)
               do {
                   foreach ($h in @([W]::ForPid([uint32]$p.Id))) {
                       if ([W]::Title($h) -notmatch 'ICS COMPARE') { continue }
+                      if (-not $shotAny) {
+                          $shotAny = $true
+                          Start-Sleep -Milliseconds 900
+                          Shot-Win $h 'rig-00-first-window.png'
+                          Note ('First ICS COMPARE window of this launch: title [' + [W]::Title($h) + '] size ' + [int]$h.GetHashCode())
+                          Note ('Its text: ' + (((Names $h) | Where-Object { $_ } | Select-Object -First 12) -join ' ; '))
+                      }
                       $source = Find-Id $h 'SourcePill'
                       if (-not $source) { $source = Cmp-El $h }
                       if ($source) { $main = $h; break }
@@ -883,7 +894,7 @@ jobs:
               Note 'Round fourteen: the queue as it opens, one Leave this out, Include all remaining, and the keys'
               Note 'Round fifteen: does one Undo take the Include-all-remaining batch back'
               Note 'Round sixteen: the Soft clay render set, density, and the queue still behaving'
-              Note 'Theme {theme}: five screens, then the functional pass'
+              Note 'Theme Candidate3: five screens, then the functional pass'
               Park $main
               Queue-Facts $main 'AS IT OPENS'
               Note ('Card headers: ' + (((All-Like $main '(?i)in source|in target') | Select-Object -First 6) -join ' ; '))
@@ -974,7 +985,7 @@ jobs:
         run: |
           git config user.email 'actions@github.com'
           git config user.name 'ui-matrix'
-          git add -f ci/evidence-cand3-0a6169b1
+          git add -f ci/evidence-cand3-721d2d7b
           git commit -m 'evidence: the launch of the build under test [skip ci]'
           if ($LASTEXITCODE -ne 0) { Write-Host 'nothing new to commit' }
           git pull --rebase origin ci/windows-ui-smoke
@@ -984,6 +995,6 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: launch-evidence-cand3-0a6169b1
-          path: ci/evidence-cand3-0a6169b1
+          name: launch-evidence-cand3-721d2d7b
+          path: ci/evidence-cand3-721d2d7b
           if-no-files-found: warn
