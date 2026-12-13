@@ -1,0 +1,18 @@
+﻿Seed generator written: 9264 bytes, sha256 FB06F138B8DAF2E225DD58CF0A91A25EAD418943921E1D20225C5D712AE12974
+Seed scripts generated in 0.9 s
+Seeded Rig654Source in 19.3 s from 6180058 bytes of script
+Seed facts Rig654Source tables/views/procs/functions/module chars: 577|83|3240|14|5813480
+Seeded Rig654Target in 18.7 s from 6180078 bytes of script
+Seed facts Rig654Target tables/views/procs/functions/module chars: 577|83|3240|14|5813487
+- photographed rig-01-native.png
+FileVersion: 3.3.14.0
+Window version text: ICS COMPARE 3.3.14
+Exception-text matches: 0
+Pills: Rig654Source | Rig654Target | (localdb)\MSSQLLocalDB / Rig654Source | (localdb)\MSSQLLocalDB / Rig654Target
+- photographed video-01-ready.png
+Video: holding on the ready state so the cards and chips show their unread state
+- photographed video-01b-empty-state.png
+- photographed the screen as video-01c-empty-state-screen.png
+Video: empty-state frame captured, target pane text: Target database | Rig654Target | Swap source and target | Nothing has been read yet | Press Compare to read both databases. Until then nothing is read and nothing is written. | Only in target | Only in target | TARGET | (localdb)\MSSQLLocalDB / Rig654Target | This object has no changed lines | Target definition | Select an object in the list to see its definition on both sides. | Run on target... | Run on target...
+Video: capturing the read
+Video: read done, footer 8 of 9 objects selected
