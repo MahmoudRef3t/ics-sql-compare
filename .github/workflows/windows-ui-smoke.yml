@@ -812,7 +812,7 @@ jobs:
               Header-Geometry $main 'At rest 1024x700'
               Footer-Lines $main 'At rest 1024x700'
               Leftover-Check $main 'At rest 1024x700'
-              Note 'Panel checks, instrumented: try the picker three ways, then run the minimise and scrim checks on whatever panel opens'
+              Note 'Round three: try every plausible way into the picker, then every plausible way out of a panel'
               function WinList([System.Diagnostics.Process]$proc) {
                   $ws=@([W]::ForPid([uint32]$proc.Id))
                   $parts=@()
@@ -827,104 +827,62 @@ jobs:
                   $now=NameSet $h
                   @($now | Where-Object { $base -notcontains $_ })
               }
+              function Try-Point([IntPtr]$h,[System.Diagnostics.Process]$proc,[int]$x,[int]$y,[string]$tag,[string]$base,$shot) {
+                  [void][W]::SetCursorPos($x,$y); Start-Sleep -Milliseconds 250
+                  [W]::Click($x,$y)
+                  Start-Sleep -Milliseconds 1600
+                  $n=NewNames $h $base
+                  Note ($tag + ': clicked ' + $x + ',' + $y + ' ; ' + (WinList $proc))
+                  Note ($tag + ': new names (' + $n.Count + '): ' + ($n -join ' | '))
+                  Shot-Win $h $shot
+                  return $n.Count
+              }
               $base=NameSet $main
               Note ('At rest: ' + (WinList $p) + ' ; ' + $base.Count + ' named elements')
               $pill=Find-Id $main 'SourcePill'
               if (-not $pill) { $pill=Find-Name $main 'Source database' }
-              if (-not $pill) {
-                  Note 'The source pill was not found, so the picker could not be tried'
-              } else {
-                  $inv=$null
-                  if ($pill.TryGetCurrentPattern([System.Windows.Automation.InvokePattern]::Pattern,[ref]$inv)) {
-                      try { $inv.Invoke(); Note 'ATTEMPT 1 invoked the pill through InvokePattern' } catch { Note ('ATTEMPT 1 the invoke threw: ' + $_.Exception.Message) }
-                  } else { Note 'ATTEMPT 1 the pill has no InvokePattern, so it only takes a mouse click' }
-                  Start-Sleep -Milliseconds 1600
-                  $n1=NewNames $main $base
-                  Note ('ATTEMPT 1 after the invoke: ' + (WinList $p))
-                  Note ('ATTEMPT 1 new names (' + $n1.Count + '): ' + ($n1 -join ' | '))
-                  Shot-Win $main 'shot-02a-picker-invoke.png'
+              if ($pill) {
                   $pr=$pill.Current.BoundingRectangle
-                  $cx=[int]($pr.Left+$pr.Width/2); $cy=[int]($pr.Top+$pr.Height/2)
-                  Note ('ATTEMPT 2 holding the button down at ' + $cx + ',' + $cy + ' for 400 ms and checking while it is still down')
-                  [void][W]::SetCursorPos($cx,$cy); Start-Sleep -Milliseconds 250
-                  [W]::mouse_event(0x0002,0,0,0,[IntPtr]::Zero)
-                  Start-Sleep -Milliseconds 450
-                  $n2=NewNames $main $base
-                  Note ('ATTEMPT 2 while held down: ' + (WinList $p))
-                  Note ('ATTEMPT 2 new names while held (' + $n2.Count + '): ' + ($n2 -join ' | '))
-                  if ($n2.Count -gt 0) { Shot-Win $main 'shot-02b-picker-held.png'; Shot-Screen 'shot-02b-picker-held-screen.png' }
-                  [W]::mouse_event(0x0004,0,0,0,[IntPtr]::Zero)
-                  Start-Sleep -Milliseconds 1600
-                  $n3=NewNames $main $base
-                  Note ('ATTEMPT 2 after the release: ' + (WinList $p))
-                  Note ('ATTEMPT 2 new names after the release (' + $n3.Count + '): ' + ($n3 -join ' | '))
-                  Shot-Win $main 'shot-02c-picker-after-click.png'
-                  Shot-Screen 'shot-02c-picker-after-click-screen.png'
-                  if ($n3.Count -gt 0) {
-                      Note ('THE PICKER IS OPEN: ' + (WinList $p))
-                      try {
-                          $fe=[System.Windows.Automation.AutomationElement]::FocusedElement
-                          Note ('CHECK A focus: type=' + $fe.Current.ControlType.ProgrammaticName + ' id=' + $fe.Current.AutomationId + ' name=' + $fe.Current.Name + ' hasKeyboardFocus=' + $fe.Current.HasKeyboardFocus)
-                      } catch { Note ('CHECK A focus could not be read: ' + $_.Exception.Message) }
-                      [void][W]::ShowWindow($main,6); Start-Sleep -Milliseconds 2200
-                      Note ('CHECK B minimised: ' + (WinList $p))
-                      Shot-Screen 'shot-03-minimised-desktop.png'
-                      [void][W]::ShowWindow($main,9); Start-Sleep -Milliseconds 2200
-                      $n4=NewNames $main $base
-                      Note ('CHECK B after restore: ' + (WinList $p))
-                      Note ('CHECK B the panel is still open after restore: ' + ($n4.Count -gt 0) + ' (' + $n4.Count + ' new names)')
-                      Shot-Win $main 'shot-04-restored-picker.png'
-                      Shot-Screen 'shot-04-restored-picker-screen.png'
-                      $wr=New-Object 'W+RECT'; [void][W]::GetWindowRect($main,[ref]$wr)
-                      $sx=[int]$wr.Left+900
-                      $sy=[int]$wr.Top+300
-                      Note ('CHECK C clicking the scrim at ' + $sx + ',' + $sy)
-                      [W]::Click($sx,$sy); Start-Sleep -Milliseconds 1600
-                      $n5=NewNames $main $base
-                      Note ('CHECK C after the scrim click: ' + (WinList $p))
-                      Note ('CHECK C the panel is still open: ' + ($n5.Count -gt 0) + ' (' + $n5.Count + ' new names)')
-                      $cmpAfter=Cmp-El $main
-                      if ($cmpAfter) { Note ('CHECK C Compare is enabled: ' + $cmpAfter.Current.IsEnabled) }
-                      Note ('CHECK C the window answers a message: ' + (Pump $main))
-                      Shot-Win $main 'shot-05-after-scrim-click.png'
-                  } else {
-                      Note 'The picker never opened, so checks a, b and c could not be exercised on it'
-                  }
-              }
+                  Note ('The source pill is at x=' + [int]$pr.Left + ' y=' + [int]$pr.Top + ' w=' + [int]$pr.Width + ' h=' + [int]$pr.Height)
+                  $a=[int](Try-Point $main $p ([int]($pr.Left+$pr.Width/2)) ([int]($pr.Top+$pr.Height/2)) 'PICK A the middle of the pill' $base 'shot-02-pickA.png')
+                  $b=[int](Try-Point $main $p ([int]($pr.Left+$pr.Width/2)) ([int]($pr.Top+$pr.Height/2)) 'PICK A repeated, in case the first click only took focus' $base 'shot-02-pickA2.png')
+                  $c=[int](Try-Point $main $p ([int]($pr.Right-8)) ([int]($pr.Top+$pr.Height/2)) 'PICK B the chevron at the right edge of the pill' $base 'shot-02-pickB.png')
+                  $d=[int](Try-Point $main $p 200 53 'PICK C the Databases breadcrumb' $base 'shot-02-pickC.png')
+                  $e=[int](Try-Point $main $p 512 60 'PICK D the middle of the title bar' $base 'shot-02-pickD.png')
+                  Note ('Picker verdict so far: middle=' + $a + ' middle-again=' + $b + ' chevron=' + $c + ' breadcrumb=' + $d + ' titlebar=' + $e + ' new named elements each time')
+              } else { Note 'The source pill was not found' }
               $tf=Find-Id $main 'TypeFilter'
               if (-not $tf) { $tf=Find-Name $main 'Filter by object type' }
               if ($tf) {
                   try { Click-El $tf } catch { Note ('The type filter click was refused: ' + $_.Exception.Message) }
                   Start-Sleep -Milliseconds 1600
-                  $m1=NewNames $main $base
+                  $m0=NewNames $main $base
                   Note ('TYPE FILTER open: ' + (WinList $p))
-                  Note ('TYPE FILTER new names (' + $m1.Count + '): ' + ($m1 -join ' | '))
+                  Note ('TYPE FILTER open with ' + $m0.Count + ' new names')
                   Shot-Win $main 'shot-06-type-filter.png'
                   Shot-Screen 'shot-06-type-filter-screen.png'
-                  [void][W]::ShowWindow($main,6); Start-Sleep -Milliseconds 2200
-                  Note ('TYPE FILTER while minimised: ' + (WinList $p))
-                  Shot-Screen 'shot-06b-type-filter-minimised-desktop.png'
-                  [void][W]::ShowWindow($main,9); Start-Sleep -Milliseconds 2200
-                  $m2=NewNames $main $base
-                  Note ('TYPE FILTER after restore: ' + (WinList $p))
-                  Note ('TYPE FILTER still open after restore: ' + ($m2.Count -gt 0))
-                  $wr2=New-Object 'W+RECT'; [void][W]::GetWindowRect($main,[ref]$wr2)
-                  [W]::Click(([int]$wr2.Left+900),([int]$wr2.Top+300)); Start-Sleep -Milliseconds 1600
-                  $m3=NewNames $main $base
-                  Note ('TYPE FILTER after the scrim click: ' + (WinList $p))
-                  Note ('TYPE FILTER still open after the scrim click: ' + ($m3.Count -gt 0) + ' (' + $m3.Count + ' new names)')
-                  Shot-Win $main 'shot-06c-type-filter-after-scrim.png'
+                  $s1=[int](Try-Point $main $p 900 300 'CLOSE 1 scrim at 900,300' $base 'shot-06c-close1.png')
+                  Note ('TYPE FILTER after close 1 the panel names it still adds: ' + $s1)
+                  $s2=[int](Try-Point $main $p 100 600 'CLOSE 2 scrim at 100,600' $base 'shot-06d-close2.png')
+                  Note ('TYPE FILTER after close 2 the panel names it still adds: ' + $s2)
+                  [void][W]::SetForegroundWindow($main); Start-Sleep -Milliseconds 300
+                  [System.Windows.Forms.SendKeys]::SendWait('{ESC}'); Start-Sleep -Milliseconds 1200
+                  $s3=NewNames $main $base
+                  Note ('CLOSE 3 Escape: ' + (WinList $p))
+                  Note ('TYPE FILTER after Escape the panel names it still adds: ' + $s3.Count)
+                  Shot-Win $main 'shot-06e-close3-escape.png'
               } else { Note 'The type filter button was not found' }
               $menu=Find-Name $main 'Recent pairs, snapshots, about the program'
               if (-not $menu) { $menu=Find-Id $main 'MenuButton' }
               if ($menu) {
-                  try { Click-El $menu } catch { Note ('The menu click was refused: ' + $_.Exception.Message) }
-                  Start-Sleep -Milliseconds 1600
-                  $q1=NewNames $main $base
-                  Note ('MENU open: ' + (WinList $p))
-                  Note ('MENU new names (' + $q1.Count + '): ' + ($q1 -join ' | '))
-                  Shot-Win $main 'shot-07-menu.png'
+                  $mr=$menu.Current.BoundingRectangle
+                  $q=[int](Try-Point $main $p ([int]($mr.Left+$mr.Width/2)) ([int]($mr.Top+$mr.Height/2)) 'MENU the overflow button' $base 'shot-07-menu.png')
+                  Note ('MENU open added ' + $q + ' new named elements ; ' + (WinList $p))
                   Shot-Screen 'shot-07-menu-screen.png'
+                  [void][W]::SetForegroundWindow($main); Start-Sleep -Milliseconds 300
+                  [System.Windows.Forms.SendKeys]::SendWait('{ESC}'); Start-Sleep -Milliseconds 1000
+                  $q2=NewNames $main $base
+                  Note ('MENU after Escape the panel names it still adds: ' + $q2.Count)
               } else { Note 'The menu button was not found' }
 
               try {
