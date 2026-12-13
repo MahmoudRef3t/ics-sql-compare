@@ -27,7 +27,7 @@ jobs:
         run: |
           Add-Type -AssemblyName System.IO.Compression | Out-Null
           New-Item -ItemType Directory -Force -Path app | Out-Null
-          $expected = 'D5BBBF3B73D85225D8815519FE105170AE371AD51C371576DF7C643250DCA71D'
+          $expected = '6A086D0573D21DAFA16A6B2CAB7963357C9085AA1C6CE3CE7DE637D3274FD486'
           $exePath = 'app/IcsCompare.exe'
           $chunks = @(Get-ChildItem -Path . -Filter 'chunk-*.b64' -File | Sort-Object Name)
           if ($chunks.Count -eq 0) { throw 'no build chunks on the branch, so there is nothing to launch' }
@@ -54,7 +54,7 @@ jobs:
         shell: powershell
         run: |
           $ErrorActionPreference = 'Stop'
-          $out = 'ci/evidence-realshape-15292d94b'
+          $out = 'ci/evidence-realshape-90583738'
           New-Item -ItemType Directory -Force -Path $out | Out-Null
           $script:lines = @()
           @'
@@ -711,6 +711,10 @@ jobs:
                   do { if ($cmpNow -and $cmpNow.Current.IsEnabled) { break }; Start-Sleep -Milliseconds 500 } while ((Get-Date) -lt $until)
                   $baseFooter=(Names $main | Where-Object { $_ -match '^[0-9]+ of [0-9,]+ objects selected' } | Select-Object -First 1)
                   Note ('Fault stage baseline footer before the click: ' + $baseFooter)
+                  $listBefore=@(Names $main | Where-Object { $_ -match '^[A-Z]{1,3}[0-9]{2,5}$' } | Select-Object -Unique)
+                  Note ('Fault stage difference list before the failure (' + $listBefore.Count + ' names): ' + ($listBefore -join ', '))
+                  $footBefore=@(Names $main | Where-Object { $_ -match '(?i)read at|objects selected|identical objects|nothing has been run' })
+                  Note ('Fault stage footer text before the failure: ' + ($footBefore -join ' | '))
                   Action $main 'Compare'
                   Start-Sleep -Milliseconds 1500
                   Sql master "ALTER DATABASE [$ScratchDb] SET OFFLINE WITH ROLLBACK IMMEDIATE;" | Out-Null
@@ -738,8 +742,15 @@ jobs:
                       if ($verdict -and $cmpF -and $cmpF.Current.IsEnabled) { break }
                       Start-Sleep -Milliseconds 200
                   } while ($fsw.Elapsed.TotalSeconds -lt 600)
-                  $fin=@(Names $main | Where-Object {$_ -match '(?i)could not|unable|cannot|failed|skipped|unread|read at|objects selected|identical|offline|error|nothing was read|partial'})
-                  Note ('Fault stage ended after ' + [Math]::Round($fsw.Elapsed.TotalSeconds,1) + ' s. Text in the window: ' + ($fin -join ' | '))
+                  $allEnd=@(Names $main | Select-Object -First 120)
+                  Note ('Fault stage ended after ' + [Math]::Round($fsw.Elapsed.TotalSeconds,1) + ' s. Every word in the window: ' + ($allEnd -join ' | '))
+                  $listAfter=@(Names $main | Where-Object { $_ -match '^[A-Z]{1,3}[0-9]{2,5}$' } | Select-Object -Unique)
+                  Note ('Fault stage difference list after the failure (' + $listAfter.Count + ' names): ' + ($listAfter -join ', '))
+                  $added=@($listAfter | Where-Object { $listBefore -notcontains $_ })
+                  $removed=@($listBefore | Where-Object { $listAfter -notcontains $_ })
+                  Note ('Fault stage list changed: added ' + $added.Count + ' (' + ($added -join ', ') + '), removed ' + $removed.Count + ' (' + ($removed -join ', ') + ')')
+                  $footAfter=@(Names $main | Where-Object { $_ -match '(?i)read at|objects selected|identical objects|nothing has been run|could not|not read|failed|unread|skipped' })
+                  Note ('Fault stage footer text after the failure: ' + ($footAfter -join ' | '))
                   Shot-Win $main 'fault-02-outcome-window.png'
                   Shot-Screen 'fault-02-outcome-screen.png'
                   Sql master "ALTER DATABASE [$ScratchDb] SET ONLINE;" | Out-Null
@@ -755,7 +766,7 @@ jobs:
         run: |
           git config user.email 'actions@github.com'
           git config user.name 'ui-matrix'
-          git add -f ci/evidence-realshape-15292d94b
+          git add -f ci/evidence-realshape-90583738
           git commit -m 'evidence: the launch of the build under test [skip ci]'
           if ($LASTEXITCODE -ne 0) { Write-Host 'nothing new to commit' }
           git pull --rebase origin ci/windows-ui-smoke
@@ -766,5 +777,5 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: launch-evidence-realshape-15292d94
-          path: ci/evidence-realshape-15292d94b
+          path: ci/evidence-realshape-90583738
           if-no-files-found: warn
