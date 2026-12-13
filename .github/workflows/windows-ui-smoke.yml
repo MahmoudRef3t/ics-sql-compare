@@ -27,7 +27,7 @@ jobs:
         run: |
           Add-Type -AssemblyName System.IO.Compression | Out-Null
           New-Item -ItemType Directory -Force -Path app | Out-Null
-          $expected = '74E55B768E0FA56C7B480F1AAAF9AA171EECBD6C9B49ECB808BB4058F28F625D'
+          $expected = '0354CC179EE06167B85A38387C6947B931A54F497EDEAC1A89E13442DD9AB5E3'
           $exePath = 'app/IcsCompare.exe'
           $chunks = @(Get-ChildItem -Path . -Filter 'chunk-*.b64' -File | Sort-Object Name)
           if ($chunks.Count -eq 0) { throw 'no build chunks on the branch, so there is nothing to launch' }
@@ -54,7 +54,7 @@ jobs:
         shell: powershell
         run: |
           $ErrorActionPreference = 'Stop'
-          $out = 'ci/evidence-design-74e55b76'
+          $out = 'ci/evidence-design-0354cc17'
           New-Item -ItemType Directory -Force -Path $out | Out-Null
           $script:lines = @()
           @'
@@ -812,36 +812,74 @@ jobs:
               Header-Geometry $main 'At rest 1024x700'
               Footer-Lines $main 'At rest 1024x700'
               Leftover-Check $main 'At rest 1024x700'
-              $before=@(Names $main | Where-Object { $_ -match '^[0-9]+ of [0-9]+ objects selected$' } | Select-Object -First 1)
-              Note ('Selection before the row click: ' + $before)
-              $rowEl=Row-Text $main '^T010$'
-              if (-not $rowEl) { $rowEl=Row-El $main '^T010$|^dbo\.T010$' }
-              if ($rowEl) {
-                  $rr=$rowEl.Current.BoundingRectangle
-                  Note ('T010 element: ' + $rowEl.Current.ControlType.ProgrammaticName + ' name=' + $rowEl.Current.Name + ' x=' + [int]$rr.Left + ' y=' + [int]$rr.Top + ' w=' + [int]$rr.Width + ' h=' + [int]$rr.Height)
-                  try { Click-El $rowEl } catch { Note ('T010 click refused: ' + $_.Exception.Message) }
-                  Start-Sleep -Milliseconds 1700
-              } else { Note 'T010 row not found' }
-              $after=@(Names $main | Where-Object { $_ -match '^[0-9]+ of [0-9]+ objects selected$' } | Select-Object -First 1)
-              Note ('Selection after the row click: ' + $after)
-              if ($before -and $after -and ($before -ne $after)) {
-                  Note 'The click changed the selection count, so it hit the checkbox; clicking the same place again to put it back'
-                  try { Click-El $rowEl } catch {}
-                  Start-Sleep -Milliseconds 1400
-                  Note ('Selection after putting it back: ' + (@(Names $main | Where-Object { $_ -match '^[0-9]+ of [0-9]+ objects selected$' } | Select-Object -First 1)))
+              Note 'Checks: the picker is an in-window layer, it goes down with the window, and the scrim closes it'
+              function Toplevels([System.Diagnostics.Process]$proc) {
+                  $ws=@([W]::ForPid([uint32]$proc.Id))
+                  $t=@($ws | ForEach-Object { '[' + [W]::Title($_) + ']' })
+                  return ($ws.Count.ToString() + ' window(s): ' + ($t -join ' '))
               }
-              Note ('Detail line: ' + ((Names $main | Where-Object { $_ -match '^dbo\.' } | Select-Object -Unique | Select-Object -First 3) -join ' | '))
-              Shot-Win $main 'shot-02-row-selected.png'
-              Header-Geometry $main 'Row selected'
-              Footer-Lines $main 'Row selected'
-              [void][W]::ShowWindow($main,9); Start-Sleep -Milliseconds 600
-              [void][W]::MoveWindow($main,0,0,683,467,$true); Start-Sleep -Milliseconds 1400
-              Note ('Narrow pass: asked for 683x467, the window came back ' + (Bounds $main))
-              Shot-Win $main 'shot-04-narrow-683x467.png'
-              Header-Geometry $main 'Narrow 683x467'
-              Footer-Lines $main 'Narrow 683x467'
-              [void][W]::MoveWindow($main,0,0,1024,700,$true); Start-Sleep -Milliseconds 900
-              Note ('Back at ' + (Bounds $main))
+              function PanelNames([IntPtr]$h) {
+                  @(Names $h | Where-Object { $_ -match '(?i)search|choose|select|database|server|connect|pick' } | Select-Object -Unique)
+              }
+              Note ('At rest: top-level ' + (Toplevels $p))
+              $pill=Find-Id $main 'SourcePill'
+              if (-not $pill) { $pill=Find-Name $main 'Source database' }
+              if (-not $pill) {
+                  Note 'The source picker button was not found, so checks a, b and c could not run'
+              } else {
+                  try { Click-El $pill } catch { Note ('The source picker click was refused: ' + $_.Exception.Message) }
+                  Start-Sleep -Milliseconds 1600
+                  Note ('CHECK A picker open: top-level ' + (Toplevels $p))
+                  try {
+                      $fe=[System.Windows.Automation.AutomationElement]::FocusedElement
+                      Note ('CHECK A focus when the panel opened: type=' + $fe.Current.ControlType.ProgrammaticName + ' id=' + $fe.Current.AutomationId + ' name=' + $fe.Current.Name + ' hasKeyboardFocus=' + $fe.Current.HasKeyboardFocus)
+                  } catch { Note ('CHECK A focus could not be read: ' + $_.Exception.Message) }
+                  Note ('CHECK A the open panel names: ' + ((PanelNames $main) -join ' | '))
+                  Shot-Win $main 'shot-02-picker-open.png'
+                  Shot-Screen 'shot-02-picker-open-screen.png'
+                  [void][W]::ShowWindow($main,6); Start-Sleep -Milliseconds 2200
+                  Note ('CHECK B minimised: top-level ' + (Toplevels $p))
+                  Shot-Screen 'shot-03-minimised-desktop.png'
+                  [void][W]::ShowWindow($main,9); Start-Sleep -Milliseconds 2200
+                  Note ('CHECK B after restore: top-level ' + (Toplevels $p))
+                  Note ('CHECK B the panel after restore names: ' + ((PanelNames $main) -join ' | '))
+                  Shot-Win $main 'shot-04-restored-picker.png'
+                  Shot-Screen 'shot-04-restored-picker-screen.png'
+                  $wr=New-Object 'W+RECT'; [void][W]::GetWindowRect($main,[ref]$wr)
+                  $sx=[int]$wr.Left+25
+                  $sy=[int](($wr.Top+$wr.Bottom)/2)
+                  Note ('CHECK C clicking the scrim at ' + $sx + ',' + $sy + ' inside a window of ' + ($wr.Right-$wr.Left) + 'x' + ($wr.Bottom-$wr.Top))
+                  [W]::Click($sx,$sy); Start-Sleep -Milliseconds 1600
+                  Note ('CHECK C after the scrim click the panel names: ' + ((PanelNames $main) -join ' | '))
+                  Note ('CHECK C after the scrim click: top-level ' + (Toplevels $p))
+                  $cmpAfter=Cmp-El $main
+                  if ($cmpAfter) { Note ('CHECK C Compare is enabled again: ' + $cmpAfter.Current.IsEnabled) } else { Note 'CHECK C the Compare button was not found after the click' }
+                  Note ('CHECK C the window answers a message: ' + (Pump $main))
+                  Shot-Win $main 'shot-05-after-scrim-click.png'
+              }
+              $tf=Find-Id $main 'TypeFilter'
+              if (-not $tf) { $tf=Find-Name $main 'Filter by object type' }
+              if ($tf) {
+                  try { Click-El $tf } catch { Note ('The type filter click was refused: ' + $_.Exception.Message) }
+                  Start-Sleep -Milliseconds 1600
+                  Note ('Type filter open: top-level ' + (Toplevels $p))
+                  Note ('Type filter open names: ' + ((PanelNames $main) -join ' | '))
+                  Shot-Win $main 'shot-06-type-filter.png'
+                  Shot-Screen 'shot-06-type-filter-screen.png'
+                  $wr2=New-Object 'W+RECT'; [void][W]::GetWindowRect($main,[ref]$wr2)
+                  [W]::Click(([int]$wr2.Left+25),([int](($wr2.Top+$wr2.Bottom)/2))); Start-Sleep -Milliseconds 1400
+                  Note ('After closing the type filter: top-level ' + (Toplevels $p))
+              } else { Note 'The type filter button was not found' }
+              $menu=Find-Name $main 'Recent pairs, snapshots, about the program'
+              if (-not $menu) { $menu=Find-Id $main 'MenuButton' }
+              if ($menu) {
+                  try { Click-El $menu } catch { Note ('The menu click was refused: ' + $_.Exception.Message) }
+                  Start-Sleep -Milliseconds 1600
+                  Note ('Menu open: top-level ' + (Toplevels $p))
+                  Note ('Menu open names: ' + ((PanelNames $main) -join ' | '))
+                  Shot-Win $main 'shot-07-menu.png'
+                  Shot-Screen 'shot-07-menu-screen.png'
+              } else { Note 'The menu button was not found' }
 
               try {
                   Compress-Archive -Path (Join-Path $PWD ($out + '/frames/*')) -DestinationPath (Join-Path $PWD ($out + '/frames.zip')) -Force
@@ -859,7 +897,7 @@ jobs:
         run: |
           git config user.email 'actions@github.com'
           git config user.name 'ui-matrix'
-          git add -f ci/evidence-design-74e55b76
+          git add -f ci/evidence-design-0354cc17
           git commit -m 'evidence: the launch of the build under test [skip ci]'
           if ($LASTEXITCODE -ne 0) { Write-Host 'nothing new to commit' }
           git pull --rebase origin ci/windows-ui-smoke
@@ -869,6 +907,6 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: launch-evidence-design-74e55b76
-          path: ci/evidence-design-74e55b76
+          name: launch-evidence-design-0354cc17
+          path: ci/evidence-design-0354cc17
           if-no-files-found: warn
