@@ -1,0 +1,44 @@
+﻿Seed generator written: 7007 bytes, sha256 FF8EC6AA82F8514DB1AC2CA38DB1A86A6CAE57EDD31CBDB8C0BBECED22029DD0
+Seed scripts generated in 0.9 s
+Seeded Rig654Source in 11.7 s from 4969420 bytes of script
+Seed facts Rig654Source tables/views/procs/functions/module chars: 655|300|300|200|4588500
+Seeded Rig654Target in 11.2 s from 4969440 bytes of script
+Seed facts Rig654Target tables/views/procs/functions/module chars: 655|300|300|200|4588507
+- photographed rig-01-native.png
+FileVersion: 3.3.14.0
+Window version text: ICS COMPARE 3.3.14
+Exception-text matches: 0
+Pills: Rig654Source | Rig654Target | (localdb)\MSSQLLocalDB / Rig654Source | (localdb)\MSSQLLocalDB / Rig654Target
+- photographed rig-02-ready.png
+No builder slice query at ci/rig654/slice.sql yet, so rows produced by it are not measured
+No builder slice query at ci/rig654/slice.sql yet, so rows produced by it are not measured
+Round 1 at 0.47 s: COMPARING | Starting…
+Round 1 at 1.38 s: COMPARING | Reading source: tables and columns…
+Round 1 at 2.72 s: COMPARING | Reading target: indexes…
+Round 1 at 3.13 s: COMPARING | Reading source: keys and constraints…
+Round 1 at 3.63 s: COMPARING | Reading source: views, procedures and functions…
+Round 1 at 5.04 s: COMPARING | Reading source: synonyms…
+Round 1 at 5.91 s: Read at 06:23:43.
+Round 1 completed in 5.92 s with 8 of 9 objects selected
+Round 1 never reported 10 percent
+Round 1 never reported 50 percent
+Round 1 never reported 95 percent or more before completing
+Footer after round 1: 9 of 1,456 | Read at 06:23:43. | 8 of 9 objects selected | 1 removal from the target starts unticked. 1447 identical objects are hidden. Nothing has been run.
+- photographed rig-03-after-compare-round1.png
+Round 2 at 0.5 s: COMPARING | Starting…
+Round 2 at 1.07 s: COMPARING | Reading source: tables and columns…
+Round 2 at 2.24 s: COMPARING | Reading source: indexes…
+Round 2 at 2.85 s: COMPARING | Reading source: keys and constraints…
+Round 2 at 4.1 s: COMPARING | Reading target: views, procedures and functions…
+Round 2 at 5.38 s: COMPARING | Reading target: bodies of the objects that differ…
+Round 2 at 6 s: Read at 06:23:50.
+Round 2 completed in 6.01 s with 8 of 9 objects selected
+Round 2 never reported 10 percent
+Round 2 never reported 50 percent
+Round 2 never reported 95 percent or more before completing
+Footer after round 2: 9 of 1,456 | Read at 06:23:50. | 8 of 9 objects selected | 1 removal from the target starts unticked. 1447 identical objects are hidden. Nothing has been run.
+- photographed rig-03-after-compare-round2.png
+- photographed rig-04-scope-popover.png
+Scope popover text: Tables 656 objects | Tables | Views 300 objects | Views | Procedures 300 objects | Procedures | Functions 200 objects | Functions | All | All | All, 0 | Tables, 0 | Views, 0 | Procedures, 0 | Functions, 0 | Triggers, 0 | Table | Table | Table | View | Table | Table | Table
+- photographed rig-05-final-1024x700.png
+Final footer: 9 of 1,456 | Read at 06:23:50. | 8 of 9 objects selected | 1 removal from the target starts unticked. 1447 identical objects are hidden. Nothing has been run.
