@@ -1,8 +1,8 @@
 ﻿Seed generator written: 9264 bytes, sha256 FB06F138B8DAF2E225DD58CF0A91A25EAD418943921E1D20225C5D712AE12974
 Seed scripts generated in 0.8 s
-Seeded Rig654Source in 16.3 s from 6180058 bytes of script
+Seeded Rig654Source in 16.4 s from 6180058 bytes of script
 Seed facts Rig654Source tables/views/procs/functions/module chars: 577|83|3240|14|5813480
-Seeded Rig654Target in 16 s from 6180078 bytes of script
+Seeded Rig654Target in 15.9 s from 6180078 bytes of script
 Seed facts Rig654Target tables/views/procs/functions/module chars: 577|83|3240|14|5813487
 - photographed rig-01-native.png
 FileVersion: 3.3.14.0
@@ -78,21 +78,21 @@ Before any comparison footer: [Ready] y=667
 Before any comparison: the footer holds 0 comparison line(s) and 0 read line(s)
 Before any comparison: elements that look like leftovers from the old design: SchemaCompare.Desktop.ViewModels.TypeCardViewModel  ControlType.DataItem | Source database SourcePill ControlType.Button | Target database TargetPill ControlType.Button
 Flow: the state before any comparison, one compare, the same window at rest, a row selected, then the narrowest width the app allows
-At 0.61 s: Starting… | Reading both databases... | COMPARING
-At 1.25 s: Reading source: tables and columns… | Reading both databases... | COMPARING
-At 3.16 s: Reading source: indexes… | Reading both databases... | COMPARING
-At 3.81 s: Reading source: keys and constraints… | Reading both databases... | COMPARING
-At 4.44 s: Reading source: views, procedures and functions… | Reading both databases... | COMPARING
-At 6.37 s: Reading source: sequences… | Reading both databases... | COMPARING
-At 6.94 s: Reading target: bodies of the objects that differ… | Reading both databases... | COMPARING
-At 8.27 s: Read at 13:11:36. | Compared 4912 objects · 9 changed · 6.8 s
-Compare finished in 8.42 s, done=True
+At 0.46 s: Starting… | Reading both databases... | COMPARING
+At 1.02 s: Starting… | Reading both databases... | COMPARING | Reading source: tables and columns…
+At 1.6 s: Reading source: tables and columns… | Reading both databases... | COMPARING
+At 2.65 s: Reading source: indexes… | Reading both databases... | COMPARING
+At 3.08 s: Reading target: keys and constraints… | Reading both databases... | COMPARING | Reading source: keys and constraints…
+At 3.55 s: Reading source: views, procedures and functions… | Reading both databases... | COMPARING
+At 5.11 s: Reading source: synonyms… | Reading both databases... | COMPARING
+At 6.08 s: Read at 13:22:11. | Compared 4912 objects · 9 changed · 5.2 s
+Compare finished in 6.23 s, done=True
 - photographed shot-01-rest-1024x700.png
 At rest 1024x700: 60 elements in the header region
 At rest 1024x700 header: [Changed objects] x=41 y=120 w=329 h=58 ControlType.Button
 At rest 1024x700 header: [9] x=41 y=128 w=82 h=41 ControlType.Text
 At rest 1024x700 header: [Changed objects] x=133 y=133 w=237 h=16 ControlType.Text
-At rest 1024x700 header: [of 4,912 read · Rig654Source to Rig654Target · 6.8 s] x=133 y=151 w=237 h=14 ControlType.Text
+At rest 1024x700 header: [of 4,912 read · Rig654Source to Rig654Target · 5.2 s] x=133 y=151 w=237 h=14 ControlType.Text
 At rest 1024x700 header: [Different] x=778 y=141 w=53 h=16 ControlType.Button
 At rest 1024x700 header: [7] x=778 y=141 w=7 h=16 ControlType.Text
 At rest 1024x700 header: [Different] x=790 y=142 w=41 h=14 ControlType.Text
@@ -122,12 +122,12 @@ At rest 1024x700 header: [dbo.OnlySource] x=430 y=198 w=96 h=15 ControlType.Text
 At rest 1024x700 header: [Table] x=546 y=198 w=24 h=14 ControlType.Text
 At rest 1024x700 header: [exists only in source] x=590 y=198 w=93 h=14 ControlType.Text
 At rest 1024x700 header: [SOURCE] x=443 y=229 w=36 h=13 ControlType.Text
-At rest 1024x700 header: [runnervm97w80\LOCALDB#57C37281 / Rig654Source] x=487 y=229 w=199 h=14 ControlType.Text
+At rest 1024x700 header: [runnervm97w80\LOCALDB#BBE913B3 / Rig654Source] x=487 y=229 w=199 h=14 ControlType.Text
 At rest 1024x700 header: [Show all] x=698 y=227 w=57 h=18 ControlType.Button
 At rest 1024x700 header: [Show all] x=707 y=229 w=39 h=14 ControlType.Text
 At rest 1024x700 header: [Source definition] x=431 y=249 w=250 h=320 ControlType.Document
 At rest 1024x700 header: [TARGET] x=719 y=229 w=34 h=13 ControlType.Text
-At rest 1024x700 header: [runnervm97w80\LOCALDB#57C37281 / Rig654Target] x=761 y=229 w=246 h=14 ControlType.Text
+At rest 1024x700 header: [runnervm97w80\LOCALDB#BBE913B3 / Rig654Target] x=761 y=229 w=246 h=14 ControlType.Text
 At rest 1024x700 header: [Target definition] x=707 y=249 w=250 h=320 ControlType.Document
 At rest 1024x700 header: [ICS COMPARE 3.3.14] x=70 y=52 w=124 h=18 ControlType.Text
 At rest 1024x700 header: [Databases] x=200 y=53 w=52 h=15 ControlType.Text
@@ -151,7 +151,7 @@ At rest 1024x700 header: [Recent pairs, snapshots, about the program] x=950 y=44
 At rest 1024x700 header: […] x=965 y=48 w=14 h=20 ControlType.Text
 At rest 1024x700: 13 elements below y=600
 At rest 1024x700 footer: [Only in target] y=604
-At rest 1024x700 footer: [Read at 13:11:36.] y=616
+At rest 1024x700 footer: [Read at 13:22:11.] y=616
 At rest 1024x700 footer: [Run on target...] y=632
 At rest 1024x700 footer: [8 of 9 objects selected] y=632
 At rest 1024x700 footer: [Save the script to a file] y=632
@@ -162,35 +162,36 @@ At rest 1024x700 footer: [dbo.OnlyTarget] y=642
 At rest 1024x700 footer: [OnlyTarget] y=642
 At rest 1024x700 footer: [−] y=642
 At rest 1024x700 footer: [1 removal from the target starts unticked. 3906 identical objects are hidden. Nothing has been run.] y=650
-At rest 1024x700 footer: [Compared 4912 objects · 9 changed · 6.8 s] y=667
+At rest 1024x700 footer: [Compared 4912 objects · 9 changed · 5.2 s] y=667
 At rest 1024x700: the footer holds 1 comparison line(s) and 1 read line(s)
 At rest 1024x700: elements that look like leftovers from the old design: SchemaCompare.Desktop.ViewModels.TypeCardViewModel  ControlType.DataItem | Source database SourcePill ControlType.Button | Target database TargetPill ControlType.Button
-Checks: the picker is an in-window layer, it goes down with the window, and the scrim closes it
-At rest: top-level 1 window(s): [ICS COMPARE - Databases]
-CHECK A picker open: top-level 1 window(s): [ICS COMPARE - Databases]
-CHECK A focus when the panel opened: type=ControlType.Window id= name=ICS COMPARE - Databases hasKeyboardFocus=True
-CHECK A the open panel names: 8 of 9 objects selected | Databases | Source database | Target database
-- photographed shot-02-picker-open.png
-- photographed the screen as shot-02-picker-open-screen.png
-CHECK B minimised: top-level 1 window(s): [ICS COMPARE - Databases]
-- photographed the screen as shot-03-minimised-desktop.png
-CHECK B after restore: top-level 1 window(s): [ICS COMPARE - Databases]
-CHECK B the panel after restore names: 8 of 9 objects selected | Databases | Source database | Target database
-- photographed shot-04-restored-picker.png
-- photographed the screen as shot-04-restored-picker-screen.png
-CHECK C clicking the scrim at 25,350 inside a window of 1024x700
-CHECK C after the scrim click the panel names: 8 of 9 objects selected | Databases | Source database | Target database
-CHECK C after the scrim click: top-level 1 window(s): [ICS COMPARE - Databases]
-CHECK C Compare is enabled again: True
-CHECK C the window answers a message: True
-- photographed shot-05-after-scrim-click.png
-Type filter open: top-level 2 window(s): [] [ICS COMPARE - Databases]
-Type filter open names: 8 of 9 objects selected | Databases | Source database | Target database
+Panel checks, instrumented: try the picker three ways, then run the minimise and scrim checks on whatever panel opens
+At rest: 1 window(s): [ICS COMPARE - Databases] 1024x700 at 0,0 ; 81 named elements
+ATTEMPT 1 the pill has no InvokePattern, so it only takes a mouse click
+ATTEMPT 1 after the invoke: 1 window(s): [ICS COMPARE - Databases] 1024x700 at 0,0
+ATTEMPT 1 new names (0): 
+- photographed shot-02a-picker-invoke.png
+ATTEMPT 2 holding the button down at 390,60 for 400 ms and checking while it is still down
+ATTEMPT 2 while held down: 1 window(s): [ICS COMPARE - Databases] 1024x700 at 0,0
+ATTEMPT 2 new names while held (0): 
+ATTEMPT 2 after the release: 1 window(s): [ICS COMPARE - Databases] 1024x700 at 0,0
+ATTEMPT 2 new names after the release (0): 
+- photographed shot-02c-picker-after-click.png
+- photographed the screen as shot-02c-picker-after-click-screen.png
+The picker never opened, so checks a, b and c could not be exercised on it
+TYPE FILTER open: 2 window(s): [] 312x26 at 382,213 ; [ICS COMPARE - Databases] 1024x700 at 0,0
+TYPE FILTER new names (30): 0 | 2 | 5 | All | Functions | Functions 1 of 14 objects | Indexes | Indexes 0 of 997 objects | None | Object types in scope | of 14 objects | of 3240 objects | of 578 objects | of 83 objects | of 997 objects | Permissions | Permissions 0  | Procedures | Procedures 2 of 3240 objects | SchemaCompare.Desktop.ViewModels.ObjectTypeFilterViewModel | Sequences | Sequences 0  | Synonyms | Synonyms 0  | Tables | Tables 5 of 578 objects | Tick to include this object type in the comparison and the script | Triggers are compared with their tables, so they follow the Tables switch. | Views | Views 1 of 83 objects
 - photographed shot-06-type-filter.png
 - photographed the screen as shot-06-type-filter-screen.png
-After closing the type filter: top-level 1 window(s): [ICS COMPARE - Databases]
-Menu open: top-level 1 window(s): [ICS COMPARE - Databases]
-Menu open names: 8 of 9 objects selected | Databases | Source database | Target database
+TYPE FILTER while minimised: 1 window(s): [ICS COMPARE - Databases] 160x28 at -32000,-32000
+- photographed the screen as shot-06b-type-filter-minimised-desktop.png
+TYPE FILTER after restore: 2 window(s): [] 312x26 at 382,213 ; [ICS COMPARE - Databases] 1024x700 at 0,0
+TYPE FILTER still open after restore: True
+TYPE FILTER after the scrim click: 1 window(s): [ICS COMPARE - Databases] 1024x700 at 0,0
+TYPE FILTER still open after the scrim click: True (29 new names)
+- photographed shot-06c-type-filter-after-scrim.png
+MENU open: 1 window(s): [ICS COMPARE - Databases] 1024x700 at 0,0
+MENU new names (29): 0 | 2 | 5 | All | Functions | Functions 1 of 14 objects | Indexes | Indexes 0 of 997 objects | None | Object types in scope | of 14 objects | of 3240 objects | of 578 objects | of 83 objects | of 997 objects | Permissions | Permissions 0  | Procedures | Procedures 2 of 3240 objects | SchemaCompare.Desktop.ViewModels.ObjectTypeFilterViewModel | Sequences | Sequences 0  | Synonyms | Synonyms 0  | Tables | Tables 5 of 578 objects | Triggers are compared with their tables, so they follow the Tables switch. | Views | Views 1 of 83 objects
 - photographed shot-07-menu.png
 - photographed the screen as shot-07-menu-screen.png
 frames.zip is 1.16 MB
