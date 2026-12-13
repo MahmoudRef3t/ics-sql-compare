@@ -1,0 +1,10 @@
+﻿Seed generator written: 9264 bytes, sha256 FB06F138B8DAF2E225DD58CF0A91A25EAD418943921E1D20225C5D712AE12974
+Seed scripts generated in 0.8 s
+Seeded Rig654Source in 15.7 s from 6180058 bytes of script
+Seed facts Rig654Source tables/views/procs/functions/module chars: 577|83|3240|14|5813480
+Seeded Rig654Target in 14.8 s from 6180078 bytes of script
+Seed facts Rig654Target tables/views/procs/functions/module chars: 577|83|3240|14|5813487
+ICS_LAYOUT for this run: table
+- no bounds for rig-00-first-window.png
+First ICS COMPARE window of this launch: title [] size 524310
+Its text: 
