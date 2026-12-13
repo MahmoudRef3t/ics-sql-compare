@@ -54,7 +54,7 @@ jobs:
         shell: powershell
         run: |
           $ErrorActionPreference = 'Stop'
-          $out = 'ci/evidence-chips-2f6ba8bd'
+          $out = 'ci/evidence-chips9-2f6ba8bd'
           New-Item -ItemType Directory -Force -Path $out | Out-Null
           $script:lines = @()
           @'
@@ -866,15 +866,26 @@ jobs:
               ) -join "`n"
               try {
                   Add-Type -TypeDefinition $code
-                  $dm = New-Object Disp+DEVMODE
-                  $dm.dmSize = [short][System.Runtime.InteropServices.Marshal]::SizeOf($dm)
-                  $enum = [Disp]::EnumDisplaySettings($null, -1, [ref]$dm)
-                  Note ('DISPLAY: current mode ' + $dm.dmPelsWidth + 'x' + $dm.dmPelsHeight + ', EnumDisplaySettings=' + $enum)
-                  $dm.dmPelsWidth = 1600; $dm.dmPelsHeight = 1000
-                  $dm.dmFields = 0x80000 -bor 0x100000
-                  $res = [Disp]::ChangeDisplaySettings([ref]$dm, 0)
-                  Start-Sleep -Milliseconds 2000
-                  Note ('DISPLAY: ChangeDisplaySettings returned ' + $res + ' (0 is success)')
+                  $sizes=@()
+                  $pick=$null
+                  for ($k=0; $k -lt 400; $k++) {
+                      $d = New-Object Disp+DEVMODE
+                      $d.dmSize = [int16][System.Runtime.InteropServices.Marshal]::SizeOf($d)
+                      if ([Disp]::EnumDisplaySettings($null, $k, [ref]$d) -eq 0) { break }
+                      $tag = ('' + $d.dmPelsWidth + 'x' + $d.dmPelsHeight + '@' + $d.dmBitsPerPel)
+                      if ($sizes -notcontains $tag) { $sizes += $tag }
+                      if ($d.dmBitsPerPel -ge 32 -and $d.dmPelsWidth -ge 1400) {
+                          if (-not $pick -or $d.dmPelsWidth -lt $pick.dmPelsWidth) { $pick = $d }
+                      }
+                  }
+                  Note ('DISPLAY: modes offered: ' + (($sizes | Select-Object -First 40) -join ', '))
+                  if ($pick) {
+                      Note ('DISPLAY: choosing ' + $pick.dmPelsWidth + 'x' + $pick.dmPelsHeight + ' at ' + $pick.dmBitsPerPel + ' bpp')
+                      $pick.dmFields = 0x80000 -bor 0x100000 -bor 0x40000
+                      $res = [Disp]::ChangeDisplaySettings([ref]$pick, 0)
+                      Start-Sleep -Milliseconds 2500
+                      Note ('DISPLAY: ChangeDisplaySettings returned ' + $res + ' (0 is success)')
+                  } else { Note 'DISPLAY: no mode 1400 wide or more was offered' }
                   Note ('DISPLAY after: ' + [System.Windows.Forms.Screen]::PrimaryScreen.Bounds.Size)
               } catch { Note ('DISPLAY: the resolution change threw ' + $_.Exception.Message) }
               [void][W]::MoveWindow($main,0,0,1320,900,$true); Start-Sleep -Milliseconds 2000
@@ -924,7 +935,7 @@ jobs:
         run: |
           git config user.email 'actions@github.com'
           git config user.name 'ui-matrix'
-          git add -f ci/evidence-chips-2f6ba8bd
+          git add -f ci/evidence-chips9-2f6ba8bd
           git commit -m 'evidence: the launch of the build under test [skip ci]'
           if ($LASTEXITCODE -ne 0) { Write-Host 'nothing new to commit' }
           git pull --rebase origin ci/windows-ui-smoke
@@ -934,6 +945,6 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: launch-evidence-chips-2f6ba8bd
-          path: ci/evidence-chips-2f6ba8bd
+          name: launch-evidence-chips9-2f6ba8bd
+          path: ci/evidence-chips9-2f6ba8bd
           if-no-files-found: warn
