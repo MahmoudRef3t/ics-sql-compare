@@ -1,0 +1,63 @@
+﻿Seed generator written: 9264 bytes, sha256 FB06F138B8DAF2E225DD58CF0A91A25EAD418943921E1D20225C5D712AE12974
+Seed scripts generated in 0.9 s
+Seeded Rig654Source in 18 s from 6180058 bytes of script
+Seed facts Rig654Source tables/views/procs/functions/module chars: 577|83|3240|14|5813480
+Seeded Rig654Target in 18.3 s from 6180078 bytes of script
+Seed facts Rig654Target tables/views/procs/functions/module chars: 577|83|3240|14|5813487
+- photographed rig-01-native.png
+FileVersion: 3.3.14.0
+Window version text: ICS COMPARE 3.3.14
+Exception-text matches: 0
+Pills: Rig654Source | Rig654Target | (localdb)\MSSQLLocalDB / Rig654Source | (localdb)\MSSQLLocalDB / Rig654Target
+- photographed shot-00-ready.png
+Flow: one compare, then the screens the user will judge
+At 0.49 s: Starting… | Reading both databases... | COMPARING
+At 2.04 s: Reading source: tables and columns… | Reading both databases... | COMPARING
+At 3.09 s: Reading target: indexes… | Reading both databases... | COMPARING
+At 3.62 s: Reading source: indexes… | Reading both databases... | COMPARING
+At 4.12 s: Reading source: views, procedures and functions… | Reading both databases... | COMPARING
+At 5.69 s: Reading source: permissions… | Reading both databases... | COMPARING
+At 6.74 s: Read at 09:33:44. | Compared 4912 objects · 9 changed · 5.7 s
+Compare finished in 6.83 s, done=True
+- photographed shot-01-rest.png
+At rest, footer: 8 of 9 objects selected | 1 removal from the target starts unticked. 3906 identical objects are hidden. Nothing has been run. | Compared 4912 objects · 9 changed · 5.7 s
+At rest, cards: Different | Only in source | Only in target | Changed objects | 9 | 7 | 1
+At rest, list (14): dbo.T010, T010, dbo.T030, T030, dbo.T040, T040, dbo.V010, V010, dbo.P0010, P0010, dbo.P0011, P0011, dbo.F010, F010
+At rest top region: 40 elements -> [ICS COMPARE 3.3.14] x=70 y=52 w=124 h=18 ; [Databases] x=200 y=53 w=52 h=15 ; [Source database] x=280 y=37 w=220 h=48 ; [Rig654Source] x=293 y=46 w=180 h=16 ; [(localdb)\MSSQLLocalDB · Windows login] x=293 y=63 w=180 h=13 ; [▾] x=481 y=55 w=8 h=12 ; [→] x=292 y=51 w=202 h=21 ; [Target database] x=548 y=37 w=219 h=48 ; [Rig654Target] x=561 y=46 w=179 h=16 ; [(localdb)\MSSQLLocalDB · Windows login] x=561 y=63 w=179 h=13 ; [▾] x=748 y=55 w=8 h=12 ; [Swap source and target] x=508 y=45 w=32 h=32 ; [⇆] x=518 y=51 w=13 h=19 ; [Compare] x=781 y=37 w=96 h=48 ; [Compare] x=803 y=53 w=51 h=17 ; [Switch between the light and dark theme] x=891 y=44 w=51 h=33 ; [Recent pairs, snapshots, about the program] x=950 y=44 w=42 h=33 ; […] x=965 y=48 w=14 h=20 ; [Objects] x=39 y=118 w=263 h=19 ; [Filter by object type] x=365 y=116 w=34 h=24 ; [9 of 3,915] x=312 y=122 w=45 h=13 ; [SchemaCompare.Desktop.ViewModels.TypeCardViewModel] x=39 y=148 w=54 h=36 ; [All, 9] x=39 y=148 w=48 h=30 ; [SchemaCompare.Desktop.ViewModels.TypeCardViewModel] x=93 y=148 w=72 h=36 ; [Tables, 5] x=93 y=148 w=66 h=30 ; [SchemaCompare.Desktop.ViewModels.TypeCardViewModel] x=165 y=148 w=68 h=36 ; [Views, 1] x=165 y=148 w=62 h=30 ; [SchemaCompare.Desktop.ViewModels.TypeCardViewModel] x=233 y=148 w=96 h=36 ; [Procedures, 2] x=233 y=148 w=90 h=30 ; [SchemaCompare.Desktop.ViewModels.TypeCardViewModel] x=39 y=184 w=87 h=36 ; [Functions, 1] x=39 y=184 w=81 h=30 ; [SchemaCompare.Desktop.ViewModels.TypeCardViewModel] x=126 y=184 w=80 h=36 ; [Triggers, 0] x=126 y=184 w=74 h=30 ; [Drag to give the objects or the definitions more room] x=411 y=104 w=9 h=492 ; [Changed objects] x=420 y=116 w=134 h=100 ; [Changed objects] x=470 y=129 w=69 h=28 ; [9] x=435 y=164 w=104 h=35 ; [Different] x=562 y=116 w=133 h=100 ; [Different] x=612 y=129 w=68 h=28 ; [7] x=577 y=164 w=103 h=35
+Elements named Different: 3 -> top=232 x=26 w=374 type=ControlType.Group; top=116 x=562 w=133 type=ControlType.Button; top=129 x=612 w=68 type=ControlType.Text
+Clicking the Different card at 562,116 size 133x100
+- photographed shot-02-card-selected.png
+With the card selected top region: 40 elements -> [ICS COMPARE 3.3.14] x=70 y=52 w=124 h=18 ; [Databases] x=200 y=53 w=52 h=15 ; [Source database] x=280 y=37 w=220 h=48 ; [Rig654Source] x=293 y=46 w=180 h=16 ; [(localdb)\MSSQLLocalDB · Windows login] x=293 y=63 w=180 h=13 ; [▾] x=481 y=55 w=8 h=12 ; [→] x=292 y=51 w=202 h=21 ; [Target database] x=548 y=37 w=219 h=48 ; [Rig654Target] x=561 y=46 w=179 h=16 ; [(localdb)\MSSQLLocalDB · Windows login] x=561 y=63 w=179 h=13 ; [▾] x=748 y=55 w=8 h=12 ; [Swap source and target] x=508 y=45 w=32 h=32 ; [⇆] x=518 y=51 w=13 h=19 ; [Compare] x=781 y=37 w=96 h=48 ; [Compare] x=803 y=53 w=51 h=17 ; [Switch between the light and dark theme] x=891 y=44 w=51 h=33 ; [Recent pairs, snapshots, about the program] x=950 y=44 w=42 h=33 ; […] x=965 y=48 w=14 h=20 ; [Objects] x=39 y=118 w=263 h=19 ; [Filter by object type] x=365 y=116 w=34 h=24 ; [9 of 3,915] x=312 y=122 w=45 h=13 ; [SchemaCompare.Desktop.ViewModels.TypeCardViewModel] x=39 y=148 w=54 h=36 ; [All, 9] x=39 y=148 w=48 h=30 ; [SchemaCompare.Desktop.ViewModels.TypeCardViewModel] x=93 y=148 w=72 h=36 ; [Tables, 5] x=93 y=148 w=66 h=30 ; [SchemaCompare.Desktop.ViewModels.TypeCardViewModel] x=165 y=148 w=68 h=36 ; [Views, 1] x=165 y=148 w=62 h=30 ; [SchemaCompare.Desktop.ViewModels.TypeCardViewModel] x=233 y=148 w=96 h=36 ; [Procedures, 2] x=233 y=148 w=90 h=30 ; [SchemaCompare.Desktop.ViewModels.TypeCardViewModel] x=39 y=184 w=87 h=36 ; [Functions, 1] x=39 y=184 w=81 h=30 ; [SchemaCompare.Desktop.ViewModels.TypeCardViewModel] x=126 y=184 w=80 h=36 ; [Triggers, 0] x=126 y=184 w=74 h=30 ; [Drag to give the objects or the definitions more room] x=411 y=104 w=9 h=492 ; [Changed objects] x=420 y=116 w=134 h=100 ; [Changed objects] x=470 y=129 w=69 h=28 ; [9] x=435 y=164 w=104 h=35 ; [Different] x=562 y=116 w=133 h=100 ; [Different] x=612 y=128 w=68 h=28 ; [7] x=577 y=163 w=103 h=35
+With the card selected, list (14): dbo.T010, T010, dbo.T030, T030, dbo.T040, T040, dbo.V010, V010, dbo.P0010, P0010, dbo.P0011, P0011, dbo.F010, F010
+Card filter verdict: the list did not change, the same 14 rows before and after
+Selected T010
+- photographed shot-03-row-selected.png
+Target database before the apply dialogs (T010.Name bytes | OnlySource present | OnlyTarget present | object count): 80|0|1|3914
+Apply state 1, default selection: windows that appeared after the click: 1 [Apply to target — ICS COMPARE]
+- photographed the screen as shot-04-apply-no-drops-screen.png
+Apply state 1, default selection: no exception text in any window of the process
+Apply state 1, default selection: dialog text: WINDOW[Apply to target — ICS COMPARE] 560x404 at 232,148 | RUN THESE STATEMENTS? | Apply to  runnervm97w80\LOCALDB#54ADFB20 / Rig654Target | drops cannot be undone | 6 create  ·  1 alter  ·  2 drop | drop index IX_T030 on dbo.T030 | drop check constraint CK_T040_Code | + 5 more statement(s) | Apply 10 statements | 2 drops are permanent | Apply to target — ICS COMPARE | Objects | Drag to give the objects or the definitions more room | Changed objects | 8 of 9 objects selected | 1 removal from the target starts unticked. 3906 identical objects are hidden. Nothing has been run. | Compared 4912 objects · 9 changed · 5.7 s
+Apply state 1, default selection: sent a close to the window that was still open: 
+Apply state 1, default selection: after Escape, Compare enabled: True
+Apply state 1, default selection: windows still open after Escape: 0
+Apply state 1, default selection: footer after Escape: 8 of 9 objects selected | 1 removal from the target starts unticked. 3906 identical objects are hidden. Nothing has been run. | Compared 4912 objects · 9 changed · 5.7 s
+- photographed shot-04-apply-no-drops.png
+OnlySource row not found
+With the removal selected, list: dbo.T010, T010, dbo.T030, T030, dbo.T040, T040, dbo.V010, V010, dbo.P0010, P0010, dbo.P0011, P0011, dbo.F010, F010
+With the removal selected, footer: 8 of 9 objects selected | 1 removal from the target starts unticked. 3906 identical objects are hidden. Nothing has been run.
+Apply state 2, with a drop selected: windows that appeared after the click: 1 [Apply to target — ICS COMPARE]
+- photographed the screen as shot-05-apply-with-drops-screen.png
+Apply state 2, with a drop selected: no exception text in any window of the process
+Apply state 2, with a drop selected: dialog text: WINDOW[Apply to target — ICS COMPARE] 560x404 at 232,148 | RUN THESE STATEMENTS? | Apply to  runnervm97w80\LOCALDB#54ADFB20 / Rig654Target | drops cannot be undone | 6 create  ·  1 alter  ·  2 drop | drop index IX_T030 on dbo.T030 | drop check constraint CK_T040_Code | + 5 more statement(s) | Apply 10 statements | 2 drops are permanent | Apply to target — ICS COMPARE | Objects | Drag to give the objects or the definitions more room | Changed objects | 8 of 9 objects selected | 1 removal from the target starts unticked. 3906 identical objects are hidden. Nothing has been run. | Compared 4912 objects · 9 changed · 5.7 s
+Apply state 2, with a drop selected: sent a close to the window that was still open: 
+Apply state 2, with a drop selected: after Escape, Compare enabled: True
+Apply state 2, with a drop selected: windows still open after Escape: 0
+Apply state 2, with a drop selected: footer after Escape: 8 of 9 objects selected | 1 removal from the target starts unticked. 3906 identical objects are hidden. Nothing has been run. | Compared 4912 objects · 9 changed · 5.7 s
+- photographed shot-05-apply-with-drops.png
+Target database after both apply dialogs were dismissed (T010.Name bytes | OnlySource present | OnlyTarget present | object count): 80|0|1|3914
+- photographed shot-06-after-dialogs.png
+- photographed the screen as shot-07-scope-popover-screen.png
+Scope popover text: Tables 5 of 578 objects | of 578 objects | Views 1 of 83 objects | of 83 objects | Procedures 2 of 3240 objects | of 3240 objects | Functions 1 of 14 objects | of 14 objects | Indexes 0 of 997 objects | of 997 objects | All | All | None | None | Objects | Drag to give the objects or the definitions more room | Changed objects | Changed objects | 8 of 9 objects selected | 1 removal from the target starts unticked. 3906 identical objects are hidden. Nothing has been run. | Compared 4912 objects · 9 changed · 5.7 s
+- photographed shot-08-final.png
+Frames captured: 62
+frames.zip is 8.94 MB
