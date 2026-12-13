@@ -54,7 +54,7 @@ jobs:
         shell: powershell
         run: |
           $ErrorActionPreference = 'Stop'
-          $out = 'ci/evidence-pertype2-c6a8a977'
+          $out = 'ci/evidence-pertype5-c6a8a977'
           New-Item -ItemType Directory -Force -Path $out | Out-Null
           $script:lines = @()
           @'
@@ -603,7 +603,6 @@ jobs:
               Note 'Per-type failure scenario: procedures the target can name but whose bodies it will not give out'
               $srcSql = New-Object System.Collections.Generic.List[string]
               $tgtSql = New-Object System.Collections.Generic.List[string]
-              $srcSql.Add('SET NOCOUNT ON;'); $tgtSql.Add('SET NOCOUNT ON;')
               for ($i=1; $i -le 40; $i++) {
                   $n = 'E' + $i.ToString('000')
                   $srcSql.Add('CREATE PROCEDURE dbo.' + $n + ' AS BEGIN SET NOCOUNT ON; SELECT ' + $i + ' AS Marker; END;')
@@ -658,7 +657,7 @@ jobs:
         run: |
           git config user.email 'actions@github.com'
           git config user.name 'ui-matrix'
-          git add -f ci/evidence-pertype2-c6a8a977
+          git add -f ci/evidence-pertype5-c6a8a977
           git commit -m 'evidence: the launch of the build under test [skip ci]'
           if ($LASTEXITCODE -ne 0) { Write-Host 'nothing new to commit' }
           git pull --rebase origin ci/windows-ui-smoke
@@ -669,5 +668,5 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: launch-evidence-realshape-15292d94
-          path: ci/evidence-pertype2-c6a8a977
+          path: ci/evidence-pertype5-c6a8a977
           if-no-files-found: warn
