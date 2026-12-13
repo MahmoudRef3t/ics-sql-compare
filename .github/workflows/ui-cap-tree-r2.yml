@@ -934,10 +934,16 @@ jobs:
                   } catch {}
                   Note ('Source tree nodes found: ' + $nodes.Count + ' at tops ' + (($nodes | ForEach-Object { [int]$_.Current.BoundingRectangle.Top }) -join ','))
                   $target = $null
-                  foreach ($n in $nodes) { if ([Math]::Abs($n.Current.BoundingRectangle.Top - 415) -lt 10) { $target = $n } }
-                  if (-not $target) { $target = $nodes[5] }
+                  foreach ($n in $nodes) {
+                      $rr = $n.Current.BoundingRectangle
+                      if ($rr.Top -ge 275 -and $rr.Top -le 400 -and $rr.Left -lt 400) { $target = $n; break }
+                  }
                   Note ('The node to select: ' + (El-Desc $target))
-                  Click-El2 $target
+                  if ($target) {
+                      $rr = $target.Current.BoundingRectangle
+                      [void][W]::SetForegroundWindow($main); Start-Sleep -Milliseconds 250
+                      [W]::Click([int]($rr.Left + 70), [int]($rr.Top + 8))
+                  } else { Note 'No tree node sat inside the visible tree area' }
                   Park $main
                   Start-Sleep -Milliseconds 1200
                   Shot-Win $main 'cap-tree-r2-02-procedure-selected.png'
