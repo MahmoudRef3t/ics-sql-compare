@@ -1,0 +1,2 @@
+﻿Msg 4902, Level 16, State 1, Server runnervm97w80\LOCALDB#071E4A51, Line 1
+Cannot find the object "dbo.T007" because it does not exist or you do not have permissions.
