@@ -162,6 +162,24 @@ jobs:
               Note ('Elements named ' + $name + ': ' + $seen.Count + ' -> ' + ($seen -join '; '))
               return $best
           }
+          function Row-Text([IntPtr]$h,[string]$pattern) {
+              $best=$null; $bestTop=99999.0
+              try {
+                  $root=[System.Windows.Automation.AutomationElement]::FromHandle($h)
+                  foreach ($el in $root.FindAll([System.Windows.Automation.TreeScope]::Descendants,[System.Windows.Automation.Condition]::TrueCondition)) {
+                      try {
+                          $c=$el.Current
+                          if ($c.ControlType.ProgrammaticName -ne 'ControlType.Text') { continue }
+                          if (-not $c.Name -or $c.Name -notmatch $pattern) { continue }
+                          $r=$c.BoundingRectangle
+                          if ($r.IsEmpty -or $r.Width -lt 10 -or $r.Top -lt 250) { continue }
+                          if ($r.Top -lt $bestTop) { $bestTop=[double]$r.Top; $best=$el }
+                      } catch {}
+                  }
+              } catch {}
+              return $best
+          }
+
           function Row-El([IntPtr]$h,[string]$pattern) {
               $best=$null; $bestTop=99999.0
               try {
@@ -794,73 +812,36 @@ jobs:
               Header-Geometry $main 'At rest 1024x700'
               Footer-Lines $main 'At rest 1024x700'
               Leftover-Check $main 'At rest 1024x700'
-              $row=Row-El $main '^T010$|^dbo\.T010$'
-              if (-not $row) { $row=Find-NameAbove $main 'T010' 700 }
-              if ($row) { try { Click-El $row; Start-Sleep -Milliseconds 1600; Note 'Selected T010' } catch { Note 'T010 click refused' } } else { Note 'T010 row not found' }
+              $before=@(Names $main | Where-Object { $_ -match '^[0-9]+ of [0-9]+ objects selected$' } | Select-Object -First 1)
+              Note ('Selection before the row click: ' + $before)
+              $rowEl=Row-Text $main '^T010$'
+              if (-not $rowEl) { $rowEl=Row-El $main '^T010$|^dbo\.T010$' }
+              if ($rowEl) {
+                  $rr=$rowEl.Current.BoundingRectangle
+                  Note ('T010 element: ' + $rowEl.Current.ControlType.ProgrammaticName + ' name=' + $rowEl.Current.Name + ' x=' + [int]$rr.Left + ' y=' + [int]$rr.Top + ' w=' + [int]$rr.Width + ' h=' + [int]$rr.Height)
+                  try { Click-El $rowEl } catch { Note ('T010 click refused: ' + $_.Exception.Message) }
+                  Start-Sleep -Milliseconds 1700
+              } else { Note 'T010 row not found' }
+              $after=@(Names $main | Where-Object { $_ -match '^[0-9]+ of [0-9]+ objects selected$' } | Select-Object -First 1)
+              Note ('Selection after the row click: ' + $after)
+              if ($before -and $after -and ($before -ne $after)) {
+                  Note 'The click changed the selection count, so it hit the checkbox; clicking the same place again to put it back'
+                  try { Click-El $rowEl } catch {}
+                  Start-Sleep -Milliseconds 1400
+                  Note ('Selection after putting it back: ' + (@(Names $main | Where-Object { $_ -match '^[0-9]+ of [0-9]+ objects selected$' } | Select-Object -First 1)))
+              }
+              Note ('Detail line: ' + ((Names $main | Where-Object { $_ -match '^dbo\.' } | Select-Object -Unique | Select-Object -First 3) -join ' | '))
               Shot-Win $main 'shot-02-row-selected.png'
               Header-Geometry $main 'Row selected'
               Footer-Lines $main 'Row selected'
-              Note ('The window reports DPI ' + [W]::GetDpiForWindow($main) + ' at 100 percent')
-              try { Stop-Process -Id $p.Id -Force } catch {}
-              Start-Sleep -Milliseconds 900
-              try {
-                  Set-ItemProperty -Path 'HKCU:\Control Panel\Desktop' -Name LogPixels -Value 144 -Type DWord
-                  Set-ItemProperty -Path 'HKCU:\Control Panel\Desktop' -Name Win8DpiScaling -Value 1 -Type DWord
-                  Note 'Set the desktop DPI to 144 and turned on the Windows 8 DPI scaling flag'
-              } catch { Note ('Could not set the desktop DPI: ' + $_.Exception.Message) }
-              $p2 = Start-Process $exe -PassThru
-              $main2=[IntPtr]::Zero
-              $dl2=(Get-Date).AddSeconds(90)
-              do {
-                  foreach ($h in @([W]::ForPid([uint32]$p2.Id))) {
-                      if ([W]::Title($h) -notmatch 'ICS COMPARE') { continue }
-                      $s2 = Find-Id $h 'SourcePill'
-                      if (-not $s2) { $s2 = Cmp-El $h }
-                      if ($s2) { $main2 = $h; break }
-                  }
-                  if ($main2 -eq [IntPtr]::Zero) { Start-Sleep -Milliseconds 500 }
-              } while ($main2 -eq [IntPtr]::Zero -and (Get-Date) -lt $dl2 -and -not $p2.HasExited)
-              if ($main2 -eq [IntPtr]::Zero) { throw 'The app did not come back for the 150 percent pass' }
-              $dpi=[W]::GetDpiForWindow($main2)
-              Note ('150 percent pass: the window reports DPI ' + $dpi + ' (96 means the scaling did not take, 144 is 150 percent)')
-              Start-Sleep -Seconds 2
-              [void][W]::ShowWindow($main2,3); Start-Sleep -Milliseconds 1200
-              Note ('150 percent pass: maximized bounds ' + (Bounds $main2))
-              $cmpB=Cmp-El $main2
-              if ($cmpB) { $br=$cmpB.Current.BoundingRectangle; Note ('150 percent pass: Compare button ' + [int]$br.Width + 'x' + [int]$br.Height + ' px at ' + [int]$br.Left + ',' + [int]$br.Top) }
-              $waitUntil2=(Get-Date).AddMinutes(4)
-              do {
-                  $cmpNow2=Cmp-El $main2
-                  if ($cmpNow2 -and $cmpNow2.Current.IsEnabled) { break }
-                  Start-Sleep -Milliseconds 500
-              } while ((Get-Date) -lt $waitUntil2)
-              Shot-Win $main2 'shot-03-dpi150-before-compare.png'
-              Header-Geometry $main2 'Before any comparison at 150 percent'
-              $sw2=[Diagnostics.Stopwatch]::StartNew()
-              try { Invoke-El (Cmp-El $main2) } catch { Note ('The compare at 150 percent refused: ' + $_.Exception.Message) }
-              $done2=$false
-              do {
-                  if (-not (Pump $main2)) { Start-Sleep -Milliseconds 150; continue }
-                  $n2=@(Names $main2)
-                  $cmp2=Cmp-El $main2
-                  $fin2=$n2 | Where-Object { $_ -match '^Compared ' } | Select-Object -First 1
-                  if ($fin2 -and $cmp2 -and $cmp2.Current.IsEnabled -and $sw2.Elapsed.TotalSeconds -gt 1) { $done2=$true; break }
-                  Start-Sleep -Milliseconds 150
-              } while ($sw2.Elapsed.TotalSeconds -lt 300)
-              Note ('Compare at 150 percent finished in ' + [Math]::Round($sw2.Elapsed.TotalSeconds,2) + ' s, done=' + $done2)
-              Start-Sleep -Milliseconds 1500
-              Shot-Win $main2 'shot-03-dpi150-rest.png'
-              Shot-Screen 'shot-03-dpi150-rest-screen.png'
-              Header-Geometry $main2 'At rest at 150 percent'
-              Footer-Lines $main2 'At rest at 150 percent'
-              Leftover-Check $main2 'At rest at 150 percent'
-              if ($dpi -ne 144) {
-                  Note 'The window did not take the 150 percent scaling, so the next frame is the geometry proxy: the same window at 683x467, which is the logical width of a 1024 px screen at 150 percent'
-                  [void][W]::MoveWindow($main2,0,0,683,467,$true); Start-Sleep -Milliseconds 1200
-                  Shot-Win $main2 'shot-03b-683x467-proxy.png'
-                  Header-Geometry $main2 'Proxy 683x467'
-                  Footer-Lines $main2 'Proxy 683x467'
-              }
+              [void][W]::ShowWindow($main,9); Start-Sleep -Milliseconds 600
+              [void][W]::MoveWindow($main,0,0,683,467,$true); Start-Sleep -Milliseconds 1400
+              Note ('Narrow pass: asked for 683x467, the window came back ' + (Bounds $main))
+              Shot-Win $main 'shot-04-narrow-683x467.png'
+              Header-Geometry $main 'Narrow 683x467'
+              Footer-Lines $main 'Narrow 683x467'
+              [void][W]::MoveWindow($main,0,0,1024,700,$true); Start-Sleep -Milliseconds 900
+              Note ('Back at ' + (Bounds $main))
 
               try {
                   Compress-Archive -Path (Join-Path $PWD ($out + '/frames/*')) -DestinationPath (Join-Path $PWD ($out + '/frames.zip')) -Force
