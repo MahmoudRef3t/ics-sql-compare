@@ -54,7 +54,7 @@ jobs:
         shell: powershell
         run: |
           $ErrorActionPreference = 'Stop'
-          $out = 'ci/evidence-queue3-bc1cd9ab'
+          $out = 'ci/evidence-undo-bc1cd9ab'
           New-Item -ItemType Directory -Force -Path $out | Out-Null
           $script:lines = @()
           @'
@@ -882,49 +882,31 @@ jobs:
                   Note ($tag + ': tick strip now: ' + $tkText)
               }
               Note 'Round fourteen: the queue as it opens, one Leave this out, Include all remaining, and the keys'
+              Note 'Round fifteen: does one Undo take the Include-all-remaining batch back'
               Park $main
-              Note ('AT REST: ' + (Count-El $main) + ' elements, ' + (NameSet $main).Count + ' named')
               Queue-Facts $main 'AT REST'
-              Shot-Win $main 'q3-01-as-it-opens.png'
-              $tick=Find-Like $main '(?i)change \d+ of \d+'
-              Note ('AT REST: the tick strip: ' + (El-Desc $tick))
-              if (-not $tick) {
-                  Note 'The queue is not showing at rest; clicking the view switch once'
-                  Click-El2 (Find-Id $main 'ViewModeToggle')
-                  Park $main
-                  Queue-Facts $main 'AFTER THE SWITCH'
-                  Shot-Win $main 'q3-01b-after-switch.png'
-                  $tick=Find-Like $main '(?i)change \d+ of \d+'
-                  Note ('After the switch: the tick strip: ' + (El-Desc $tick))
-              }
-              Note 'THE WHOLE TREE IN THE QUEUE VIEW'
-              try {
-                  $root=[System.Windows.Automation.AutomationElement]::FromHandle($main)
-                  foreach ($el in $root.FindAll([System.Windows.Automation.TreeScope]::Descendants,[System.Windows.Automation.Condition]::TrueCondition)) {
-                      try { $c=$el.Current; if ($c.Name -or $c.AutomationId) { Note ('  ' + (El-Desc $el)) } } catch {}
-                  }
-              } catch { Note ('The tree dump failed: ' + $_.Exception.Message) }
-
-              Note 'STILL 2: one Leave this out'
-              $leave=Find-Like $main '(?i)leave this out'
-              Note ('Leave this out: ' + (El-Desc $leave))
-              Note ('Include in script: ' + (El-Desc (Find-Like $main '(?i)include in script')))
-              Note ('Include all remaining before any decision: ' + (El-Desc (Find-Like $main '(?i)include all remaining')))
-              Note ('Undo before any decision: ' + (El-Desc (Find-Like $main '(?i)^undo$')))
-              Click-El2 $leave
+              $all=Find-Like $main '(?i)include all remaining'
+              Note ('Include all remaining: ' + (El-Desc $all))
+              Click-El2 $all
               Park $main
-              Shot-Win $main 'q3-02-after-leave-this-out.png'
-              Queue-Facts $main 'AFTER LEAVE THIS OUT'
-              Note ('Undo after the first decision: ' + (El-Desc (Find-Like $main '(?i)^undo$')))
-              Note ('The queue entries now: ' + ((@((All-Like $main '(?i)to review|in script|left out|decided|removal') | Select-Object -First 20)) -join ' ; '))
-
-              Note 'UNDO the single decision with control z'
-              Key-Press $main '^z' 'UNDO the single decision'
+              Queue-Facts $main 'AFTER INCLUDE ALL'
+              Shot-Win $main 'q4-01-after-include-all.png'
+              $undo=Find-Id $main 'QueueUndo'
+              if (-not $undo) { $undo=Find-Like $main '(?i)^undo' }
+              Note ('The undo control: ' + (El-Desc $undo))
+              Click-El2 $undo
               Park $main
-              Shot-Win $main 'q3-03-after-undo.png'
-              Queue-Facts $main 'AFTER UNDO'
+              Queue-Facts $main 'AFTER CLICKING UNDO'
+              Shot-Win $main 'q4-02-after-undo-click.png'
+              $entries = All-Like $main '(?i)to review|in script|left out|decided'
+              $entryText = (@($entries | Select-Object -First 20) -join ' ; ')
+              Note ('The queue entries after the undo click: ' + $entryText)
 
-              Note 'THE FOUR KEY BINDINGS, with the queue focused'
+              Note 'AGAIN, then undo by the keyboard with the queue focused'
+              $all2=Find-Like $main '(?i)include all remaining'
+              Click-El2 $all2
+              Park $main
+              Queue-Facts $main 'AFTER INCLUDE ALL AGAIN'
               $card=Find-Like $main '(?i)in source|in target'
               if ($card) {
                   $cr=$card.Current.BoundingRectangle
@@ -932,45 +914,14 @@ jobs:
                   [W]::Click([int]($cr.Left+30), [int]($cr.Top+6))
                   Start-Sleep -Milliseconds 900
               }
-              Key-Press $main ' ' 'KEY space'
+              Note ('Focus before the keyboard undo: ' + (Focus-Info))
+              Key-Press $main '^z' 'UNDO by keyboard'
               Park $main
-              Shot-Win $main 'q3-04-after-space.png'
-              Queue-Facts $main 'AFTER SPACE'
-              Key-Press $main '^z' 'KEY control z'
-              Queue-Facts $main 'AFTER CONTROL Z'
-              Key-Press $main 'i' 'KEY i'
-              Park $main
-              Shot-Win $main 'q3-05-after-i.png'
-              Queue-Facts $main 'AFTER I'
-              Key-Press $main '^z' 'KEY control z again'
-              Queue-Facts $main 'AFTER CONTROL Z AGAIN'
-              Key-Press $main 'l' 'KEY l'
-              Park $main
-              Shot-Win $main 'q3-06-after-l.png'
-              Queue-Facts $main 'AFTER L'
-              Key-Press $main '^z' 'KEY control z third'
-              Queue-Facts $main 'AFTER CONTROL Z THIRD'
-
-              Note 'INCLUDE ALL REMAINING'
-              $all=Find-Like $main '(?i)include all remaining'
-              Note ('Include all remaining: ' + (El-Desc $all))
-              Click-El2 $all
-              Park $main
-              Shot-Win $main 'q3-07-after-include-all.png'
-              Queue-Facts $main 'AFTER INCLUDE ALL REMAINING'
-              $entries = All-Like $main '(?i)to review|in script|left out|decided|removal|undo'
-              $entryText = (@($entries | Select-Object -First 30) -join ' ; ')
-              Note ('Every entry and state after include all remaining: ' + $entryText)
-              Note ('Undo after include all remaining: ' + (El-Desc (Find-Like $main '(?i)^undo$')))
-
-              Note 'ONE UNDO TAKES THE WHOLE BATCH BACK'
-              Key-Press $main '^z' 'UNDO the whole batch'
-              Park $main
-              Shot-Win $main 'q3-08-after-batch-undo.png'
-              Queue-Facts $main 'AFTER THE BATCH UNDO'
-              $entries2 = All-Like $main '(?i)to review|in script|left out|decided|removal|undo'
-              $entryText2 = (@($entries2 | Select-Object -First 30) -join ' ; ')
-              Note ('Every entry and state after the batch undo: ' + $entryText2)
+              Queue-Facts $main 'AFTER THE KEYBOARD UNDO'
+              Shot-Win $main 'q4-03-after-keyboard-undo.png'
+              $entries2 = All-Like $main '(?i)to review|in script|left out|decided'
+              $entryText2 = (@($entries2 | Select-Object -First 20) -join ' ; ')
+              Note ('The queue entries after the keyboard undo: ' + $entryText2)
 
               Note ('Final: ' + (Count-El $main) + ' elements')
               Footer-Lines $main 'Final'
@@ -991,7 +942,7 @@ jobs:
         run: |
           git config user.email 'actions@github.com'
           git config user.name 'ui-matrix'
-          git add -f ci/evidence-queue3-bc1cd9ab
+          git add -f ci/evidence-undo-bc1cd9ab
           git commit -m 'evidence: the launch of the build under test [skip ci]'
           if ($LASTEXITCODE -ne 0) { Write-Host 'nothing new to commit' }
           git pull --rebase origin ci/windows-ui-smoke
@@ -1001,6 +952,6 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: launch-evidence-queue3-bc1cd9ab
-          path: ci/evidence-queue3-bc1cd9ab
+          name: launch-evidence-undo-bc1cd9ab
+          path: ci/evidence-undo-bc1cd9ab
           if-no-files-found: warn
