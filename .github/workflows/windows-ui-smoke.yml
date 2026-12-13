@@ -54,7 +54,7 @@ jobs:
         shell: powershell
         run: |
           $ErrorActionPreference = 'Stop'
-          $out = 'ci/evidence-strip-c2c0a75f'
+          $out = 'ci/evidence-pertype-c2c0a75f'
           New-Item -ItemType Directory -Force -Path $out | Out-Null
           $script:lines = @()
           @'
@@ -491,6 +491,8 @@ jobs:
                       Note ("Round $Round at " + [Math]::Round($sw.Elapsed.TotalSeconds,2) + ' s: ' + $progress)
                       $lastText=$progress
                       $stageStamps.Add([double]$sw.Elapsed.TotalSeconds)
+                      $proc.Refresh()
+                      Note ("Round $Round handles at " + [Math]::Round($sw.Elapsed.TotalSeconds,2) + ' s: ' + $proc.HandleCount + ' handles, ' + [int]($proc.WorkingSet64/1MB) + ' MB, stage ' + $progress)
                   }
                   $pctEl=($n | Where-Object { $_ -match '^[0-9]{1,3}%$' } | Select-Object -First 1)
                   if ($pctEl) { $pct=[int]($pctEl -replace '%','') }
@@ -659,6 +661,87 @@ jobs:
                   $hAfter=(Get-FileHash -LiteralPath (Join-Path $PWD ($out + '/strip-03-after-mark-click.png')) -Algorithm SHA256).Hash
                   Note ('Strip test: frame changed after the mark click: ' + ($hAway -ne $hAfter))
               } else { Note 'Strip test: no mark found in the strip column, so no click was made' }
+              Note 'Per-type failure scenario: adding procedures whose target bodies cannot be read'
+              $mk = "SET NOCOUNT ON; DECLARE @i int=1, @n nvarchar(8), @ddl nvarchar(max); WHILE @i <= 40 BEGIN SET @n=RIGHT('00'+CONVERT(varchar(3),@i),3); SET @ddl=N'CREATE PROCEDURE dbo.E'+@n+N' AS BEGIN SET NOCOUNT ON; SELECT '+CONVERT(nvarchar(10),@i)+N' AS Marker; END;'; EXEC(@ddl); SET @i+=1; END;"
+              Sql $SourceDb $mk | Out-Null
+              $mkT = "SET NOCOUNT ON; DECLARE @i int=1, @n nvarchar(8), @ddl nvarchar(max); WHILE @i <= 40 BEGIN SET @n=RIGHT('00'+CONVERT(nvarchar(3),@i),3); SET @ddl=N'CREATE PROCEDURE dbo.E'+@n+N' WITH ENCRYPTION AS BEGIN SET NOCOUNT ON; SELECT '+CONVERT(nvarchar(10),@i)+N' AS Marker; END;'; EXEC(@ddl); SET @i+=1; END;"
+              Sql $ScratchDb $mkT | Out-Null
+              Note ('Per-type scenario: target encrypted procedures ' + ((Sql $ScratchDb "SELECT CONVERT(varchar(10),COUNT(*)) FROM sys.procedures WHERE name LIKE 'E%';") -join ''))
+              $cmpB=Find-Id $main 'Compare'
+              if ($cmpB -and $cmpB.Current.IsEnabled) {
+                  Action $main 'Compare'
+                  $bw=[Diagnostics.Stopwatch]::StartNew(); $doneB=$false
+                  do {
+                      if (-not (Pump $main)) { Start-Sleep -Milliseconds 200; continue }
+                      $cB=Find-Id $main 'Compare'
+                      if ($cB -and $cB.Current.IsEnabled -and $bw.Elapsed.TotalSeconds -gt 2) { $doneB=$true; break }
+                      Start-Sleep -Milliseconds 250
+                  } while ($bw.Elapsed.TotalSeconds -lt 300)
+                  Note ('Per-type scenario finished after ' + [Math]::Round($bw.Elapsed.TotalSeconds,1) + ' s, complete=' + $doneB)
+                  $bText=@(Names $main | Where-Object { $_ -match '(?i)could not|unable|cannot|not read|skipped|unread|failed|finished|compared|objects selected|definition|encrypted' })
+                  Note ('Per-type scenario window text: ' + ($bText -join ' | '))
+                  Note ('Per-type scenario chips: ' + ((Names $main | Where-Object { $_ -match '^(All|Tables|Views|Procedures|Functions|Triggers)\b' } | Select-Object -Unique) -join ' | '))
+                  Shot-Win $main 'pertype-01-window.png'
+                  Shot-Screen 'pertype-02-screen.png'
+              } else { Note 'Per-type scenario: Compare was not enabled, so it was not run' }
+              Note 'Restricted login scenario: a Windows login with no VIEW DEFINITION on the target'
+              $viewUser='rigview'; $viewPass='Rig!Passw0rd#2026'
+              try {
+                  & net user $viewUser $viewPass /add 2>&1 | ForEach-Object { Note ('net user: ' + $_) }
+                  $machine=$env:COMPUTERNAME
+                  $winLogin=($machine + '\' + $viewUser)
+                  Sql master ("IF SUSER_ID('" + $winLogin.Replace("'","''") + "') IS NOT NULL DROP LOGIN [" + $winLogin + "];") | Out-Null
+                  Sql master ("CREATE LOGIN [" + $winLogin + "] FROM WINDOWS;") | Out-Null
+                  Sql $SourceDb ("IF USER_ID('" + $viewUser + "') IS NULL CREATE USER [" + $viewUser + "] FOR LOGIN [" + $winLogin + "]; ALTER ROLE db_datareader ADD MEMBER [" + $viewUser + "]; GRANT VIEW DEFINITION TO [" + $viewUser + "];") | Out-Null
+                  Sql $ScratchDb ("IF USER_ID('" + $viewUser + "') IS NULL CREATE USER [" + $viewUser + "] FOR LOGIN [" + $winLogin + "]; ALTER ROLE db_datareader ADD MEMBER [" + $viewUser + "]; DENY VIEW DEFINITION TO [" + $viewUser + "];") | Out-Null
+                  Note 'Restricted login: created the Windows login and the database users'
+              } catch { Note ('Restricted login: setup failed: ' + $_.Exception.Message) }
+              $sec = ConvertTo-SecureString $viewPass -AsPlainText -Force
+              $cred = New-Object System.Management.Automation.PSCredential ($viewUser, $sec)
+              $probeOut = Join-Path $env:TEMP 'viewprobe.txt'
+              try {
+                  Start-Process -FilePath 'sqlcmd' -Credential $cred -LoadUserProfile -Wait -NoNewWindow -ArgumentList @('-S',$Server,'-d',$ScratchDb,'-b','-h','-1','-W','-Q',"SET NOCOUNT ON; SELECT 'objects=' + CONVERT(varchar(10),COUNT(*)) FROM sys.objects WHERE is_ms_shipped=0; SELECT 'definitions=' + CONVERT(varchar(10),COUNT(*)) FROM sys.sql_modules WHERE definition IS NOT NULL;",'-o',$probeOut) -ErrorAction Stop
+                  if (Test-Path -LiteralPath $probeOut) { Note ('Restricted login probe: ' + ((Get-Content -LiteralPath $probeOut) -join ' | ')) } else { Note 'Restricted login probe wrote nothing' }
+              } catch { Note ('Restricted login probe failed: ' + $_.Exception.Message) }
+              try {
+                  $vdir = 'C:\Users\' + $viewUser + '\AppData\Roaming\ICS COMPARE'
+                  New-Item -ItemType Directory -Force -Path $vdir | Out-Null
+                  $vs = @{Server=$Server; Database=$SourceDb; IntegratedSecurity=$true; UserName=''} | ConvertTo-Json -Compress
+                  $vt = @{Server=$Server; Database=$ScratchDb; IntegratedSecurity=$true; UserName=''} | ConvertTo-Json -Compress
+                  @('language=English','rememberpasswords=false',('sourceprofile=' + $vs.Replace('\','\\')),('targetprofile=' + $vt.Replace('\','\\'))) | Set-Content -LiteralPath (Join-Path $vdir 'databases.ini') -Encoding UTF8
+                  Note ('Restricted login: settings written to ' + $vdir)
+              } catch { Note ('Restricted login: could not write settings: ' + $_.Exception.Message) }
+              $vp = $null
+              try {
+                  $vp = Start-Process $exe -Credential $cred -LoadUserProfile -PassThru -ErrorAction Stop
+                  Note ('Restricted login: app started as ' + $viewUser + ', pid ' + $vp.Id)
+              } catch { Note ('Restricted login: could not start the app as ' + $viewUser + ': ' + $_.Exception.Message) }
+              if ($vp) {
+                  $vh=[IntPtr]::Zero; $vd=(Get-Date).AddSeconds(90)
+                  do { foreach ($h3 in [W]::ForPid([uint32]$vp.Id)) { if (Find-Id $h3 'Compare') { $vh=$h3; break } }; if ($vh -eq [IntPtr]::Zero) { Start-Sleep -Milliseconds 500 } } while ($vh -eq [IntPtr]::Zero -and (Get-Date) -lt $vd)
+                  if ($vh -eq [IntPtr]::Zero) {
+                      Note 'Restricted login: no window was reachable from this desktop, so the scenario could not be driven'
+                  } else {
+                      [void][W]::ShowWindow($vh,9); [void][W]::MoveWindow($vh,0,0,1024,700,$true); Start-Sleep -Milliseconds 900
+                      Shot-Win $vh 'restricted-01-ready.png'
+                      $cmpR=Find-Id $vh 'Compare'
+                      if ($cmpR -and $cmpR.Current.IsEnabled) {
+                          Action $vh 'Compare'
+                          $rw=[Diagnostics.Stopwatch]::StartNew(); $doneR=$false
+                          do {
+                              if (-not (Pump $vh)) { Start-Sleep -Milliseconds 250; continue }
+                              $cR=Find-Id $vh 'Compare'
+                              if ($cR -and $cR.Current.IsEnabled -and $rw.Elapsed.TotalSeconds -gt 2) { $doneR=$true; break }
+                              Start-Sleep -Milliseconds 250
+                          } while ($rw.Elapsed.TotalSeconds -lt 300)
+                          Note ('Restricted login: compare finished after ' + [Math]::Round($rw.Elapsed.TotalSeconds,1) + ' s, complete=' + $doneR)
+                          Note ('Restricted login window text: ' + ((Names $vh | Where-Object { $_ -match '(?i)could not|unable|cannot|not read|skipped|unread|failed|finished|compared|objects selected|definition|permission|denied' }) -join ' | '))
+                          Note ('Restricted login chips: ' + ((Names $vh | Where-Object { $_ -match '^(All|Tables|Views|Procedures|Functions|Triggers)\b' } | Select-Object -Unique) -join ' | '))
+                          Shot-Win $vh 'restricted-02-after-compare.png'
+                          Shot-Screen 'restricted-03-screen.png'
+                      } else { Note 'Restricted login: Compare was not enabled' }
+                  }
+              }
               $tf=Find-Id $main 'TypeFilter'
               if ($tf) { Click-El $tf; Start-Sleep -Milliseconds 900; Shot-Screen 'rig-04-scope-popover-screen.png'; try { Click-El $tf } catch {} }
               Shot-Win $main 'rig-05-final-1024x700.png'
@@ -695,7 +778,7 @@ jobs:
         run: |
           git config user.email 'actions@github.com'
           git config user.name 'ui-matrix'
-          git add -f ci/evidence-strip-c2c0a75f
+          git add -f ci/evidence-pertype-c2c0a75f
           git commit -m 'evidence: the launch of the build under test [skip ci]'
           if ($LASTEXITCODE -ne 0) { Write-Host 'nothing new to commit' }
           git pull --rebase origin ci/windows-ui-smoke
@@ -706,5 +789,5 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: launch-evidence-realshape-15292d94
-          path: ci/evidence-strip-c2c0a75f
+          path: ci/evidence-pertype-c2c0a75f
           if-no-files-found: warn
