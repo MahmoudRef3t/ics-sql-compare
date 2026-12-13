@@ -895,8 +895,10 @@ jobs:
               $tpill=Find-Id $main 'TargetPill'
               Note ('The source pill: ' + (El-Desc $pill))
               Note ('The target pill: ' + (El-Desc $tpill))
-              $ovl=Find-Like $main '^.$'
-              Note ('A single-glyph control on top of the source pill, if any: ' + (El-Desc $ovl))
+              $root=[System.Windows.Automation.AutomationElement]::FromHandle($main)
+              foreach ($el in $root.FindAll([System.Windows.Automation.TreeScope]::Descendants,[System.Windows.Automation.Condition]::TrueCondition)) {
+                  try { $c=$el.Current; $b=$c.BoundingRectangle; if ($c.Name -and $c.Name.Length -le 2 -and $b.Left -ge 280 -and $b.Right -le 500 -and $b.Top -ge 31 -and $b.Bottom -le 90) { Note ('  glyph inside the source pill: ' + (El-Desc $el)) } } catch {}
+              }
 
               Note 'PROBE A the source pill through its own invoke pattern, no mouse at all'
               $inv=$null
