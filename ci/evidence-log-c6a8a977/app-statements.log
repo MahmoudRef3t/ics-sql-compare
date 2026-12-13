@@ -1,0 +1,503 @@
+﻿=== 2026-12-13T08:04:55.542Z db=Rig654Target chars=227 sha1=11d7d7cf0da5 handles=665 ws=198MB
+
+SELECT @@SERVERNAME AS ServerName,
+       DB_NAME() AS DatabaseName,
+       CAST(SERVERPROPERTY('ProductVersion') AS nvarchar(64)) AS ProductVersion,
+       CAST(SERVERPROPERTY('ProductLevel') AS nvarchar(64)) AS ProductLevel;
+
+=== 2026-12-13T08:04:55.561Z db=Rig654Source chars=847 sha1=ace447cf3d8c handles=668 ws=198MB
+
+SELECT s.name AS SchemaName, t.name AS TableName, c.column_id AS ColumnId, c.name AS ColumnName,
+       ty.name AS TypeName, c.max_length AS MaxLength, c.precision AS Precision, c.scale AS Scale,
+       c.is_nullable AS IsNullable, c.is_identity AS IsIdentity, c.is_computed AS IsComputed,
+       dc.name AS DefaultConstraintName, dc.definition AS DefaultDefinition,
+       cc.definition AS ComputedDefinition, c.collation_name AS CollationName
+FROM sys.tables t
+JOIN sys.schemas s ON s.schema_id = t.schema_id
+JOIN sys.columns c ON c.object_id = t.object_id
+JOIN sys.types ty ON ty.user_type_id = c.user_type_id
+LEFT JOIN sys.default_constraints dc ON dc.object_id = c.default_object_id
+LEFT JOIN sys.computed_columns cc ON cc.object_id = c.object_id AND cc.column_id = c.column_id
+WHERE t.is_ms_shipped = 0
+ORDER BY s.name, t.name, c.column_id;
+
+=== 2026-12-13T08:04:57.564Z db=Rig654Target chars=1438 sha1=fab61690fa18 handles=675 ws=207MB
+
+SELECT s.name AS SchemaName, t.name AS TableName, i.name AS IndexName, i.type_desc AS TypeDescription,
+       i.is_unique AS IsUnique, i.is_primary_key AS IsPrimaryKey, i.is_unique_constraint AS IsUniqueConstraint,
+       i.has_filter AS HasFilter, i.filter_definition AS FilterDefinition,
+       STUFF((SELECT ', ' + c2.name + CASE WHEN ic2.is_descending_key = 1 THEN ' DESC' ELSE ' ASC' END
+              FROM sys.index_columns ic2
+              JOIN sys.columns c2 ON c2.object_id = ic2.object_id AND c2.column_id = ic2.column_id
+              WHERE ic2.object_id = i.object_id AND ic2.index_id = i.index_id AND ic2.is_included_column = 0
+              ORDER BY ic2.key_ordinal
+              FOR XML PATH(''), TYPE).value('.', 'nvarchar(max)'), 1, 2, '') AS KeyColumns,
+       STUFF((SELECT ', ' + c3.name
+              FROM sys.index_columns ic3
+              JOIN sys.columns c3 ON c3.object_id = ic3.object_id AND c3.column_id = ic3.column_id
+              WHERE ic3.object_id = i.object_id AND ic3.index_id = i.index_id AND ic3.is_included_column = 1
+              ORDER BY ic3.index_column_id
+              FOR XML PATH(''), TYPE).value('.', 'nvarchar(max)'), 1, 2, '') AS IncludedColumns
+FROM sys.indexes i
+JOIN sys.tables t ON t.object_id = i.object_id
+JOIN sys.schemas s ON s.schema_id = t.schema_id
+WHERE t.is_ms_shipped = 0 AND i.index_id > 0 AND i.is_hypothetical = 0 AND i.name IS NOT NULL
+ORDER BY s.name, t.name, i.name;
+
+=== 2026-12-13T08:05:00.353Z db=Rig654Source chars=1445 sha1=abc5270bb117 handles=679 ws=209MB
+
+SELECT fk.name AS ForeignKeyName, ps.name AS ParentSchema, pt.name AS ParentTable,
+       rs.name AS ReferencedSchema, rt.name AS ReferencedTable,
+       fk.delete_referential_action_desc AS DeleteAction, fk.update_referential_action_desc AS UpdateAction,
+       fk.is_disabled AS IsDisabled, fk.is_not_trusted AS IsNotTrusted,
+       STUFF((SELECT ', ' + pc.name
+              FROM sys.foreign_key_columns fkc
+              JOIN sys.columns pc ON pc.object_id = fkc.parent_object_id AND pc.column_id = fkc.parent_column_id
+              WHERE fkc.constraint_object_id = fk.object_id
+              ORDER BY fkc.constraint_column_id
+              FOR XML PATH(''), TYPE).value('.', 'nvarchar(max)'), 1, 2, '') AS ParentColumns,
+       STUFF((SELECT ', ' + rc.name
+              FROM sys.foreign_key_columns fkc
+              JOIN sys.columns rc ON rc.object_id = fkc.referenced_object_id AND rc.column_id = fkc.referenced_column_id
+              WHERE fkc.constraint_object_id = fk.object_id
+              ORDER BY fkc.constraint_column_id
+              FOR XML PATH(''), TYPE).value('.', 'nvarchar(max)'), 1, 2, '') AS ReferencedColumns
+FROM sys.foreign_keys fk
+JOIN sys.tables pt ON pt.object_id = fk.parent_object_id
+JOIN sys.schemas ps ON ps.schema_id = pt.schema_id
+JOIN sys.tables rt ON rt.object_id = fk.referenced_object_id
+JOIN sys.schemas rs ON rs.schema_id = rt.schema_id
+WHERE pt.is_ms_shipped = 0
+ORDER BY ps.name, pt.name, fk.name;
+
+=== 2026-12-13T08:05:00.409Z db=Rig654Target chars=1445 sha1=abc5270bb117 handles=679 ws=208MB
+
+SELECT fk.name AS ForeignKeyName, ps.name AS ParentSchema, pt.name AS ParentTable,
+       rs.name AS ReferencedSchema, rt.name AS ReferencedTable,
+       fk.delete_referential_action_desc AS DeleteAction, fk.update_referential_action_desc AS UpdateAction,
+       fk.is_disabled AS IsDisabled, fk.is_not_trusted AS IsNotTrusted,
+       STUFF((SELECT ', ' + pc.name
+              FROM sys.foreign_key_columns fkc
+              JOIN sys.columns pc ON pc.object_id = fkc.parent_object_id AND pc.column_id = fkc.parent_column_id
+              WHERE fkc.constraint_object_id = fk.object_id
+              ORDER BY fkc.constraint_column_id
+              FOR XML PATH(''), TYPE).value('.', 'nvarchar(max)'), 1, 2, '') AS ParentColumns,
+       STUFF((SELECT ', ' + rc.name
+              FROM sys.foreign_key_columns fkc
+              JOIN sys.columns rc ON rc.object_id = fkc.referenced_object_id AND rc.column_id = fkc.referenced_column_id
+              WHERE fkc.constraint_object_id = fk.object_id
+              ORDER BY fkc.constraint_column_id
+              FOR XML PATH(''), TYPE).value('.', 'nvarchar(max)'), 1, 2, '') AS ReferencedColumns
+FROM sys.foreign_keys fk
+JOIN sys.tables pt ON pt.object_id = fk.parent_object_id
+JOIN sys.schemas ps ON ps.schema_id = pt.schema_id
+JOIN sys.tables rt ON rt.object_id = fk.referenced_object_id
+JOIN sys.schemas rs ON rs.schema_id = rt.schema_id
+WHERE pt.is_ms_shipped = 0
+ORDER BY ps.name, pt.name, fk.name;
+
+=== 2026-12-13T08:05:00.936Z db=Rig654Source chars=370 sha1=8b0ec4517db5 handles=674 ws=206MB
+
+SELECT cc.name AS ConstraintName, s.name AS SchemaName, t.name AS TableName,
+       cc.definition AS Definition, cc.is_not_trusted AS IsNotTrusted, cc.is_disabled AS IsDisabled
+FROM sys.check_constraints cc
+JOIN sys.tables t ON t.object_id = cc.parent_object_id
+JOIN sys.schemas s ON s.schema_id = t.schema_id
+WHERE t.is_ms_shipped = 0
+ORDER BY s.name, t.name, cc.name;
+
+=== 2026-12-13T08:05:01.031Z db=Rig654Source chars=575 sha1=63f46b6df7d8 handles=676 ws=207MB
+
+SELECT s.name AS SchemaName, o.name AS ObjectName, RTRIM(o.type) AS ObjectType, o.object_id AS ObjectId,
+       CONVERT(varchar(64), HASHBYTES('SHA1', m.definition), 2) AS DefinitionHash,
+       CASE WHEN o.parent_object_id <> 0
+            THEN OBJECT_SCHEMA_NAME(o.parent_object_id) + '.' + OBJECT_NAME(o.parent_object_id)
+       END AS ParentTable
+FROM sys.objects o
+JOIN sys.schemas s ON s.schema_id = o.schema_id
+LEFT JOIN sys.sql_modules m ON m.object_id = o.object_id
+WHERE o.is_ms_shipped = 0 AND o.type IN ('TR', 'V', 'P', 'FN', 'IF', 'TF')
+ORDER BY s.name, o.name;
+
+=== 2026-12-13T08:05:01.074Z db=Rig654Target chars=370 sha1=8b0ec4517db5 handles=676 ws=207MB
+
+SELECT cc.name AS ConstraintName, s.name AS SchemaName, t.name AS TableName,
+       cc.definition AS Definition, cc.is_not_trusted AS IsNotTrusted, cc.is_disabled AS IsDisabled
+FROM sys.check_constraints cc
+JOIN sys.tables t ON t.object_id = cc.parent_object_id
+JOIN sys.schemas s ON s.schema_id = t.schema_id
+WHERE t.is_ms_shipped = 0
+ORDER BY s.name, t.name, cc.name;
+
+=== 2026-12-13T08:05:01.176Z db=Rig654Target chars=575 sha1=63f46b6df7d8 handles=679 ws=207MB
+
+SELECT s.name AS SchemaName, o.name AS ObjectName, RTRIM(o.type) AS ObjectType, o.object_id AS ObjectId,
+       CONVERT(varchar(64), HASHBYTES('SHA1', m.definition), 2) AS DefinitionHash,
+       CASE WHEN o.parent_object_id <> 0
+            THEN OBJECT_SCHEMA_NAME(o.parent_object_id) + '.' + OBJECT_NAME(o.parent_object_id)
+       END AS ParentTable
+FROM sys.objects o
+JOIN sys.schemas s ON s.schema_id = o.schema_id
+LEFT JOIN sys.sql_modules m ON m.object_id = o.object_id
+WHERE o.is_ms_shipped = 0 AND o.type IN ('TR', 'V', 'P', 'FN', 'IF', 'TF')
+ORDER BY s.name, o.name;
+
+=== 2026-12-13T08:05:01.457Z db=Rig654Source chars=396 sha1=403441fdbb85 handles=676 ws=210MB
+
+SELECT OBJECT_SCHEMA_NAME(d.referencing_id) AS SchemaName,
+       OBJECT_NAME(d.referencing_id) AS ObjectName,
+       OBJECT_SCHEMA_NAME(d.referenced_id) AS ReferencedSchema,
+       OBJECT_NAME(d.referenced_id) AS ReferencedName
+FROM sys.sql_expression_dependencies d
+WHERE d.referencing_id IS NOT NULL
+  AND d.referenced_id IS NOT NULL
+  AND OBJECTPROPERTY(d.referencing_id, 'IsMSShipped') = 0;
+
+=== 2026-12-13T08:05:01.670Z db=Rig654Target chars=396 sha1=403441fdbb85 handles=676 ws=210MB
+
+SELECT OBJECT_SCHEMA_NAME(d.referencing_id) AS SchemaName,
+       OBJECT_NAME(d.referencing_id) AS ObjectName,
+       OBJECT_SCHEMA_NAME(d.referenced_id) AS ReferencedSchema,
+       OBJECT_NAME(d.referenced_id) AS ReferencedName
+FROM sys.sql_expression_dependencies d
+WHERE d.referencing_id IS NOT NULL
+  AND d.referenced_id IS NOT NULL
+  AND OBJECTPROPERTY(d.referencing_id, 'IsMSShipped') = 0;
+
+=== 2026-12-13T08:05:02.718Z db=Rig654Source chars=291 sha1=165541bf4905 handles=676 ws=216MB
+
+SELECT s.name AS SchemaName, sq.name AS SequenceName, TYPE_NAME(sq.user_type_id) AS DataType,
+       CAST(sq.start_value AS bigint) AS StartValue, CAST(sq.increment AS bigint) AS IncrementValue
+FROM sys.sequences sq
+JOIN sys.schemas s ON s.schema_id = sq.schema_id
+ORDER BY s.name, sq.name;
+
+=== 2026-12-13T08:05:02.967Z db=Rig654Source chars=187 sha1=3e4d81bc7580 handles=678 ws=220MB
+
+SELECT s.name AS SchemaName, sy.name AS SynonymName, sy.base_object_name AS BaseObjectName
+FROM sys.synonyms sy
+JOIN sys.schemas s ON s.schema_id = sy.schema_id
+ORDER BY s.name, sy.name;
+
+=== 2026-12-13T08:05:02.993Z db=Rig654Target chars=291 sha1=165541bf4905 handles=678 ws=219MB
+
+SELECT s.name AS SchemaName, sq.name AS SequenceName, TYPE_NAME(sq.user_type_id) AS DataType,
+       CAST(sq.start_value AS bigint) AS StartValue, CAST(sq.increment AS bigint) AS IncrementValue
+FROM sys.sequences sq
+JOIN sys.schemas s ON s.schema_id = sq.schema_id
+ORDER BY s.name, sq.name;
+
+=== 2026-12-13T08:05:02.999Z db=Rig654Source chars=421 sha1=fbfbe7ad425b handles=676 ws=219MB
+
+SELECT s.name AS SchemaName, o.name AS ObjectName, RTRIM(o.type) AS ObjectType,
+       USER_NAME(p.grantee_principal_id) AS Grantee,
+       p.permission_name AS PermissionName, p.state_desc AS State
+FROM sys.database_permissions p
+JOIN sys.objects o ON o.object_id = p.major_id
+JOIN sys.schemas s ON s.schema_id = o.schema_id
+WHERE p.class = 1 AND o.is_ms_shipped = 0
+ORDER BY s.name, o.name, Grantee, p.permission_name;
+
+=== 2026-12-13T08:05:03.017Z db=Rig654Target chars=187 sha1=3e4d81bc7580 handles=679 ws=219MB
+
+SELECT s.name AS SchemaName, sy.name AS SynonymName, sy.base_object_name AS BaseObjectName
+FROM sys.synonyms sy
+JOIN sys.schemas s ON s.schema_id = sy.schema_id
+ORDER BY s.name, sy.name;
+
+=== 2026-12-13T08:05:03.066Z db=Rig654Target chars=421 sha1=fbfbe7ad425b handles=680 ws=219MB
+
+SELECT s.name AS SchemaName, o.name AS ObjectName, RTRIM(o.type) AS ObjectType,
+       USER_NAME(p.grantee_principal_id) AS Grantee,
+       p.permission_name AS PermissionName, p.state_desc AS State
+FROM sys.database_permissions p
+JOIN sys.objects o ON o.object_id = p.major_id
+JOIN sys.schemas s ON s.schema_id = o.schema_id
+WHERE p.class = 1 AND o.is_ms_shipped = 0
+ORDER BY s.name, o.name, Grantee, p.permission_name;
+
+=== 2026-12-13T08:05:04.399Z db=Rig654Source chars=204 sha1=8f2b66d5c7c7 handles=676 ws=218MB
+
+SELECT o.object_id AS ObjectId, m.definition AS Definition
+FROM sys.objects o
+LEFT JOIN sys.sql_modules m ON m.object_id = o.object_id
+WHERE o.object_id IN (1106923115, 806345987, 822346044, 1625824904);
+
+=== 2026-12-13T08:05:04.399Z db=Rig654Target chars=204 sha1=8f2b66d5c7c7 handles=676 ws=218MB
+
+SELECT o.object_id AS ObjectId, m.definition AS Definition
+FROM sys.objects o
+LEFT JOIN sys.sql_modules m ON m.object_id = o.object_id
+WHERE o.object_id IN (1106923115, 806345987, 822346044, 1625824904);
+
+=== 2026-12-13T08:05:07.081Z db=Rig654Source chars=227 sha1=11d7d7cf0da5 handles=690 ws=254MB
+
+SELECT @@SERVERNAME AS ServerName,
+       DB_NAME() AS DatabaseName,
+       CAST(SERVERPROPERTY('ProductVersion') AS nvarchar(64)) AS ProductVersion,
+       CAST(SERVERPROPERTY('ProductLevel') AS nvarchar(64)) AS ProductLevel;
+
+=== 2026-12-13T08:05:07.085Z db=Rig654Source chars=847 sha1=ace447cf3d8c handles=692 ws=254MB
+
+SELECT s.name AS SchemaName, t.name AS TableName, c.column_id AS ColumnId, c.name AS ColumnName,
+       ty.name AS TypeName, c.max_length AS MaxLength, c.precision AS Precision, c.scale AS Scale,
+       c.is_nullable AS IsNullable, c.is_identity AS IsIdentity, c.is_computed AS IsComputed,
+       dc.name AS DefaultConstraintName, dc.definition AS DefaultDefinition,
+       cc.definition AS ComputedDefinition, c.collation_name AS CollationName
+FROM sys.tables t
+JOIN sys.schemas s ON s.schema_id = t.schema_id
+JOIN sys.columns c ON c.object_id = t.object_id
+JOIN sys.types ty ON ty.user_type_id = c.user_type_id
+LEFT JOIN sys.default_constraints dc ON dc.object_id = c.default_object_id
+LEFT JOIN sys.computed_columns cc ON cc.object_id = c.object_id AND cc.column_id = c.column_id
+WHERE t.is_ms_shipped = 0
+ORDER BY s.name, t.name, c.column_id;
+
+=== 2026-12-13T08:05:07.113Z db=Rig654Target chars=227 sha1=11d7d7cf0da5 handles=690 ws=257MB
+
+SELECT @@SERVERNAME AS ServerName,
+       DB_NAME() AS DatabaseName,
+       CAST(SERVERPROPERTY('ProductVersion') AS nvarchar(64)) AS ProductVersion,
+       CAST(SERVERPROPERTY('ProductLevel') AS nvarchar(64)) AS ProductLevel;
+
+=== 2026-12-13T08:05:07.123Z db=Rig654Target chars=847 sha1=ace447cf3d8c handles=695 ws=257MB
+
+SELECT s.name AS SchemaName, t.name AS TableName, c.column_id AS ColumnId, c.name AS ColumnName,
+       ty.name AS TypeName, c.max_length AS MaxLength, c.precision AS Precision, c.scale AS Scale,
+       c.is_nullable AS IsNullable, c.is_identity AS IsIdentity, c.is_computed AS IsComputed,
+       dc.name AS DefaultConstraintName, dc.definition AS DefaultDefinition,
+       cc.definition AS ComputedDefinition, c.collation_name AS CollationName
+FROM sys.tables t
+JOIN sys.schemas s ON s.schema_id = t.schema_id
+JOIN sys.columns c ON c.object_id = t.object_id
+JOIN sys.types ty ON ty.user_type_id = c.user_type_id
+LEFT JOIN sys.default_constraints dc ON dc.object_id = c.default_object_id
+LEFT JOIN sys.computed_columns cc ON cc.object_id = c.object_id AND cc.column_id = c.column_id
+WHERE t.is_ms_shipped = 0
+ORDER BY s.name, t.name, c.column_id;
+
+=== 2026-12-13T08:05:08.213Z db=Rig654Source chars=1438 sha1=fab61690fa18 handles=695 ws=260MB
+
+SELECT s.name AS SchemaName, t.name AS TableName, i.name AS IndexName, i.type_desc AS TypeDescription,
+       i.is_unique AS IsUnique, i.is_primary_key AS IsPrimaryKey, i.is_unique_constraint AS IsUniqueConstraint,
+       i.has_filter AS HasFilter, i.filter_definition AS FilterDefinition,
+       STUFF((SELECT ', ' + c2.name + CASE WHEN ic2.is_descending_key = 1 THEN ' DESC' ELSE ' ASC' END
+              FROM sys.index_columns ic2
+              JOIN sys.columns c2 ON c2.object_id = ic2.object_id AND c2.column_id = ic2.column_id
+              WHERE ic2.object_id = i.object_id AND ic2.index_id = i.index_id AND ic2.is_included_column = 0
+              ORDER BY ic2.key_ordinal
+              FOR XML PATH(''), TYPE).value('.', 'nvarchar(max)'), 1, 2, '') AS KeyColumns,
+       STUFF((SELECT ', ' + c3.name
+              FROM sys.index_columns ic3
+              JOIN sys.columns c3 ON c3.object_id = ic3.object_id AND c3.column_id = ic3.column_id
+              WHERE ic3.object_id = i.object_id AND ic3.index_id = i.index_id AND ic3.is_included_column = 1
+              ORDER BY ic3.index_column_id
+              FOR XML PATH(''), TYPE).value('.', 'nvarchar(max)'), 1, 2, '') AS IncludedColumns
+FROM sys.indexes i
+JOIN sys.tables t ON t.object_id = i.object_id
+JOIN sys.schemas s ON s.schema_id = t.schema_id
+WHERE t.is_ms_shipped = 0 AND i.index_id > 0 AND i.is_hypothetical = 0 AND i.name IS NOT NULL
+ORDER BY s.name, t.name, i.name;
+
+=== 2026-12-13T08:05:08.216Z db=Rig654Target chars=1438 sha1=fab61690fa18 handles=693 ws=260MB
+
+SELECT s.name AS SchemaName, t.name AS TableName, i.name AS IndexName, i.type_desc AS TypeDescription,
+       i.is_unique AS IsUnique, i.is_primary_key AS IsPrimaryKey, i.is_unique_constraint AS IsUniqueConstraint,
+       i.has_filter AS HasFilter, i.filter_definition AS FilterDefinition,
+       STUFF((SELECT ', ' + c2.name + CASE WHEN ic2.is_descending_key = 1 THEN ' DESC' ELSE ' ASC' END
+              FROM sys.index_columns ic2
+              JOIN sys.columns c2 ON c2.object_id = ic2.object_id AND c2.column_id = ic2.column_id
+              WHERE ic2.object_id = i.object_id AND ic2.index_id = i.index_id AND ic2.is_included_column = 0
+              ORDER BY ic2.key_ordinal
+              FOR XML PATH(''), TYPE).value('.', 'nvarchar(max)'), 1, 2, '') AS KeyColumns,
+       STUFF((SELECT ', ' + c3.name
+              FROM sys.index_columns ic3
+              JOIN sys.columns c3 ON c3.object_id = ic3.object_id AND c3.column_id = ic3.column_id
+              WHERE ic3.object_id = i.object_id AND ic3.index_id = i.index_id AND ic3.is_included_column = 1
+              ORDER BY ic3.index_column_id
+              FOR XML PATH(''), TYPE).value('.', 'nvarchar(max)'), 1, 2, '') AS IncludedColumns
+FROM sys.indexes i
+JOIN sys.tables t ON t.object_id = i.object_id
+JOIN sys.schemas s ON s.schema_id = t.schema_id
+WHERE t.is_ms_shipped = 0 AND i.index_id > 0 AND i.is_hypothetical = 0 AND i.name IS NOT NULL
+ORDER BY s.name, t.name, i.name;
+
+=== 2026-12-13T08:05:08.531Z db=Rig654Source chars=1445 sha1=abc5270bb117 handles=695 ws=267MB
+
+SELECT fk.name AS ForeignKeyName, ps.name AS ParentSchema, pt.name AS ParentTable,
+       rs.name AS ReferencedSchema, rt.name AS ReferencedTable,
+       fk.delete_referential_action_desc AS DeleteAction, fk.update_referential_action_desc AS UpdateAction,
+       fk.is_disabled AS IsDisabled, fk.is_not_trusted AS IsNotTrusted,
+       STUFF((SELECT ', ' + pc.name
+              FROM sys.foreign_key_columns fkc
+              JOIN sys.columns pc ON pc.object_id = fkc.parent_object_id AND pc.column_id = fkc.parent_column_id
+              WHERE fkc.constraint_object_id = fk.object_id
+              ORDER BY fkc.constraint_column_id
+              FOR XML PATH(''), TYPE).value('.', 'nvarchar(max)'), 1, 2, '') AS ParentColumns,
+       STUFF((SELECT ', ' + rc.name
+              FROM sys.foreign_key_columns fkc
+              JOIN sys.columns rc ON rc.object_id = fkc.referenced_object_id AND rc.column_id = fkc.referenced_column_id
+              WHERE fkc.constraint_object_id = fk.object_id
+              ORDER BY fkc.constraint_column_id
+              FOR XML PATH(''), TYPE).value('.', 'nvarchar(max)'), 1, 2, '') AS ReferencedColumns
+FROM sys.foreign_keys fk
+JOIN sys.tables pt ON pt.object_id = fk.parent_object_id
+JOIN sys.schemas ps ON ps.schema_id = pt.schema_id
+JOIN sys.tables rt ON rt.object_id = fk.referenced_object_id
+JOIN sys.schemas rs ON rs.schema_id = rt.schema_id
+WHERE pt.is_ms_shipped = 0
+ORDER BY ps.name, pt.name, fk.name;
+
+=== 2026-12-13T08:05:08.535Z db=Rig654Target chars=1445 sha1=abc5270bb117 handles=693 ws=267MB
+
+SELECT fk.name AS ForeignKeyName, ps.name AS ParentSchema, pt.name AS ParentTable,
+       rs.name AS ReferencedSchema, rt.name AS ReferencedTable,
+       fk.delete_referential_action_desc AS DeleteAction, fk.update_referential_action_desc AS UpdateAction,
+       fk.is_disabled AS IsDisabled, fk.is_not_trusted AS IsNotTrusted,
+       STUFF((SELECT ', ' + pc.name
+              FROM sys.foreign_key_columns fkc
+              JOIN sys.columns pc ON pc.object_id = fkc.parent_object_id AND pc.column_id = fkc.parent_column_id
+              WHERE fkc.constraint_object_id = fk.object_id
+              ORDER BY fkc.constraint_column_id
+              FOR XML PATH(''), TYPE).value('.', 'nvarchar(max)'), 1, 2, '') AS ParentColumns,
+       STUFF((SELECT ', ' + rc.name
+              FROM sys.foreign_key_columns fkc
+              JOIN sys.columns rc ON rc.object_id = fkc.referenced_object_id AND rc.column_id = fkc.referenced_column_id
+              WHERE fkc.constraint_object_id = fk.object_id
+              ORDER BY fkc.constraint_column_id
+              FOR XML PATH(''), TYPE).value('.', 'nvarchar(max)'), 1, 2, '') AS ReferencedColumns
+FROM sys.foreign_keys fk
+JOIN sys.tables pt ON pt.object_id = fk.parent_object_id
+JOIN sys.schemas ps ON ps.schema_id = pt.schema_id
+JOIN sys.tables rt ON rt.object_id = fk.referenced_object_id
+JOIN sys.schemas rs ON rs.schema_id = rt.schema_id
+WHERE pt.is_ms_shipped = 0
+ORDER BY ps.name, pt.name, fk.name;
+
+=== 2026-12-13T08:05:08.735Z db=Rig654Source chars=370 sha1=8b0ec4517db5 handles=692 ws=266MB
+
+SELECT cc.name AS ConstraintName, s.name AS SchemaName, t.name AS TableName,
+       cc.definition AS Definition, cc.is_not_trusted AS IsNotTrusted, cc.is_disabled AS IsDisabled
+FROM sys.check_constraints cc
+JOIN sys.tables t ON t.object_id = cc.parent_object_id
+JOIN sys.schemas s ON s.schema_id = t.schema_id
+WHERE t.is_ms_shipped = 0
+ORDER BY s.name, t.name, cc.name;
+
+=== 2026-12-13T08:05:08.753Z db=Rig654Target chars=370 sha1=8b0ec4517db5 handles=690 ws=266MB
+
+SELECT cc.name AS ConstraintName, s.name AS SchemaName, t.name AS TableName,
+       cc.definition AS Definition, cc.is_not_trusted AS IsNotTrusted, cc.is_disabled AS IsDisabled
+FROM sys.check_constraints cc
+JOIN sys.tables t ON t.object_id = cc.parent_object_id
+JOIN sys.schemas s ON s.schema_id = t.schema_id
+WHERE t.is_ms_shipped = 0
+ORDER BY s.name, t.name, cc.name;
+
+=== 2026-12-13T08:05:08.791Z db=Rig654Source chars=575 sha1=63f46b6df7d8 handles=694 ws=266MB
+
+SELECT s.name AS SchemaName, o.name AS ObjectName, RTRIM(o.type) AS ObjectType, o.object_id AS ObjectId,
+       CONVERT(varchar(64), HASHBYTES('SHA1', m.definition), 2) AS DefinitionHash,
+       CASE WHEN o.parent_object_id <> 0
+            THEN OBJECT_SCHEMA_NAME(o.parent_object_id) + '.' + OBJECT_NAME(o.parent_object_id)
+       END AS ParentTable
+FROM sys.objects o
+JOIN sys.schemas s ON s.schema_id = o.schema_id
+LEFT JOIN sys.sql_modules m ON m.object_id = o.object_id
+WHERE o.is_ms_shipped = 0 AND o.type IN ('TR', 'V', 'P', 'FN', 'IF', 'TF')
+ORDER BY s.name, o.name;
+
+=== 2026-12-13T08:05:08.839Z db=Rig654Target chars=575 sha1=63f46b6df7d8 handles=696 ws=267MB
+
+SELECT s.name AS SchemaName, o.name AS ObjectName, RTRIM(o.type) AS ObjectType, o.object_id AS ObjectId,
+       CONVERT(varchar(64), HASHBYTES('SHA1', m.definition), 2) AS DefinitionHash,
+       CASE WHEN o.parent_object_id <> 0
+            THEN OBJECT_SCHEMA_NAME(o.parent_object_id) + '.' + OBJECT_NAME(o.parent_object_id)
+       END AS ParentTable
+FROM sys.objects o
+JOIN sys.schemas s ON s.schema_id = o.schema_id
+LEFT JOIN sys.sql_modules m ON m.object_id = o.object_id
+WHERE o.is_ms_shipped = 0 AND o.type IN ('TR', 'V', 'P', 'FN', 'IF', 'TF')
+ORDER BY s.name, o.name;
+
+=== 2026-12-13T08:05:09.160Z db=Rig654Target chars=396 sha1=403441fdbb85 handles=690 ws=267MB
+
+SELECT OBJECT_SCHEMA_NAME(d.referencing_id) AS SchemaName,
+       OBJECT_NAME(d.referencing_id) AS ObjectName,
+       OBJECT_SCHEMA_NAME(d.referenced_id) AS ReferencedSchema,
+       OBJECT_NAME(d.referenced_id) AS ReferencedName
+FROM sys.sql_expression_dependencies d
+WHERE d.referencing_id IS NOT NULL
+  AND d.referenced_id IS NOT NULL
+  AND OBJECTPROPERTY(d.referencing_id, 'IsMSShipped') = 0;
+
+=== 2026-12-13T08:05:09.162Z db=Rig654Source chars=396 sha1=403441fdbb85 handles=690 ws=267MB
+
+SELECT OBJECT_SCHEMA_NAME(d.referencing_id) AS SchemaName,
+       OBJECT_NAME(d.referencing_id) AS ObjectName,
+       OBJECT_SCHEMA_NAME(d.referenced_id) AS ReferencedSchema,
+       OBJECT_NAME(d.referenced_id) AS ReferencedName
+FROM sys.sql_expression_dependencies d
+WHERE d.referencing_id IS NOT NULL
+  AND d.referenced_id IS NOT NULL
+  AND OBJECTPROPERTY(d.referencing_id, 'IsMSShipped') = 0;
+
+=== 2026-12-13T08:05:09.542Z db=Rig654Source chars=291 sha1=165541bf4905 handles=694 ws=268MB
+
+SELECT s.name AS SchemaName, sq.name AS SequenceName, TYPE_NAME(sq.user_type_id) AS DataType,
+       CAST(sq.start_value AS bigint) AS StartValue, CAST(sq.increment AS bigint) AS IncrementValue
+FROM sys.sequences sq
+JOIN sys.schemas s ON s.schema_id = sq.schema_id
+ORDER BY s.name, sq.name;
+
+=== 2026-12-13T08:05:09.581Z db=Rig654Source chars=187 sha1=3e4d81bc7580 handles=695 ws=270MB
+
+SELECT s.name AS SchemaName, sy.name AS SynonymName, sy.base_object_name AS BaseObjectName
+FROM sys.synonyms sy
+JOIN sys.schemas s ON s.schema_id = sy.schema_id
+ORDER BY s.name, sy.name;
+
+=== 2026-12-13T08:05:09.595Z db=Rig654Target chars=291 sha1=165541bf4905 handles=695 ws=271MB
+
+SELECT s.name AS SchemaName, sq.name AS SequenceName, TYPE_NAME(sq.user_type_id) AS DataType,
+       CAST(sq.start_value AS bigint) AS StartValue, CAST(sq.increment AS bigint) AS IncrementValue
+FROM sys.sequences sq
+JOIN sys.schemas s ON s.schema_id = sq.schema_id
+ORDER BY s.name, sq.name;
+
+=== 2026-12-13T08:05:09.625Z db=Rig654Source chars=421 sha1=fbfbe7ad425b handles=697 ws=274MB
+
+SELECT s.name AS SchemaName, o.name AS ObjectName, RTRIM(o.type) AS ObjectType,
+       USER_NAME(p.grantee_principal_id) AS Grantee,
+       p.permission_name AS PermissionName, p.state_desc AS State
+FROM sys.database_permissions p
+JOIN sys.objects o ON o.object_id = p.major_id
+JOIN sys.schemas s ON s.schema_id = o.schema_id
+WHERE p.class = 1 AND o.is_ms_shipped = 0
+ORDER BY s.name, o.name, Grantee, p.permission_name;
+
+=== 2026-12-13T08:05:09.652Z db=Rig654Target chars=421 sha1=fbfbe7ad425b handles=695 ws=274MB
+
+SELECT s.name AS SchemaName, o.name AS ObjectName, RTRIM(o.type) AS ObjectType,
+       USER_NAME(p.grantee_principal_id) AS Grantee,
+       p.permission_name AS PermissionName, p.state_desc AS State
+FROM sys.database_permissions p
+JOIN sys.objects o ON o.object_id = p.major_id
+JOIN sys.schemas s ON s.schema_id = o.schema_id
+WHERE p.class = 1 AND o.is_ms_shipped = 0
+ORDER BY s.name, o.name, Grantee, p.permission_name;
+
+=== 2026-12-13T08:05:09.719Z db=Rig654Source chars=204 sha1=8f2b66d5c7c7 handles=692 ws=274MB
+
+SELECT o.object_id AS ObjectId, m.definition AS Definition
+FROM sys.objects o
+LEFT JOIN sys.sql_modules m ON m.object_id = o.object_id
+WHERE o.object_id IN (1106923115, 806345987, 822346044, 1625824904);
+
+=== 2026-12-13T08:05:09.733Z db=Rig654Target chars=204 sha1=8f2b66d5c7c7 handles=692 ws=274MB
+
+SELECT o.object_id AS ObjectId, m.definition AS Definition
+FROM sys.objects o
+LEFT JOIN sys.sql_modules m ON m.object_id = o.object_id
+WHERE o.object_id IN (1106923115, 806345987, 822346044, 1625824904);
+

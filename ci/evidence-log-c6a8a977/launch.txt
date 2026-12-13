@@ -1,0 +1,55 @@
+﻿Seed generator written: 9264 bytes, sha256 FB06F138B8DAF2E225DD58CF0A91A25EAD418943921E1D20225C5D712AE12974
+Seed scripts generated in 0.8 s
+Seeded Rig654Source in 15.9 s from 6180058 bytes of script
+Seed facts Rig654Source tables/views/procs/functions/module chars: 577|83|3240|14|5813480
+Seeded Rig654Target in 15.7 s from 6180078 bytes of script
+Seed facts Rig654Target tables/views/procs/functions/module chars: 577|83|3240|14|5813487
+Statement log switched on at D:\a\ics-sql-compare\ics-sql-compare\ci\evidence-log-c6a8a977\app-statements.log
+- photographed rig-01-native.png
+FileVersion: 3.3.14.0
+Window version text: ICS COMPARE 3.3.14
+Exception-text matches: 0
+Pills: Rig654Source | Rig654Target | (localdb)\MSSQLLocalDB / Rig654Source | (localdb)\MSSQLLocalDB / Rig654Target
+- photographed log-01-ready.png
+Statement log file: D:\a\ics-sql-compare\ics-sql-compare\ci\evidence-log-c6a8a977\app-statements.log
+Round 1 before the click: 505 handles, 179 MB, footer 
+Round 1 at 0.21 s: 551 handles, 186 MB | Starting… | Reading both databases... | COMPARING
+Round 1 at 0.79 s: 669 handles, 204 MB | Reading target: tables and columns… | Reading both databases... | COMPARING
+Round 1 at 2.93 s: 671 handles, 207 MB | Reading source: indexes… | Reading both databases... | COMPARING
+Round 1 at 5.56 s: 674 handles, 208 MB | Reading source: keys and constraints… | Reading both databases... | COMPARING
+Round 1 at 5.84 s: 674 handles, 208 MB | Reading target: keys and constraints… | Reading both databases... | COMPARING
+Round 1 at 6.4 s: 674 handles, 208 MB | Reading target: views, procedures and functions… | Reading both databases... | COMPARING
+Round 1 at 8.09 s: 676 handles, 219 MB | Reading source: sequences… | Reading both databases... | COMPARING
+Round 1 at 8.38 s: 674 handles, 223 MB | Reading target: permissions… | Reading both databases... | COMPARING
+Round 1 at 10.5 s: 682 handles, 244 MB | Read at 08:05:04. | Compared 4912 objects · 9 changed · 9.5 s
+Round 1 finished in 10.57 s, done=True, after the click: 682 handles, 244 MB
+Round 1 settled: 682 handles, 250 MB
+Round 2 before the click: 682 handles, 250 MB, footer 8 of 9 objects selected
+Round 2 at 0.22 s: 702 handles, 251 MB | Starting… | Reading both databases... | COMPARING
+Round 2 at 0.89 s: 690 handles, 257 MB | Reading target: tables and columns… | Reading both databases... | COMPARING
+Round 2 at 1.93 s: 692 handles, 263 MB | Reading target: indexes… | Reading both databases... | COMPARING
+Round 2 at 2.3 s: 690 handles, 266 MB | Reading target: keys and constraints… | Reading both databases... | COMPARING
+Round 2 at 2.65 s: 690 handles, 267 MB | Reading target: views, procedures and functions… | Reading both databases... | COMPARING
+Round 2 at 3.39 s: 690 handles, 274 MB | Reading target: bodies of the objects that differ… | Reading both databases... | COMPARING
+Round 2 at 3.96 s: 690 handles, 273 MB | Read at 08:05:09. | Compared 4912 objects · 9 changed · 3.4 s
+Round 2 finished in 3.98 s, done=True, after the click: 690 handles, 273 MB
+Round 2 settled: 690 handles, 274 MB
+- photographed log-02-after.png
+Statement log: 503 lines, 26875 bytes
+LOG === 2026-12-13T08:04:55.542Z db=Rig654Target chars=227 sha1=11d7d7cf0da5 handles=665 ws=198MB
+LOG 
+LOG SELECT @@SERVERNAME AS ServerName,
+LOG        DB_NAME() AS DatabaseName,
+LOG        CAST(SERVERPROPERTY('ProductVersion') AS nvarchar(64)) AS ProductVersion,
+LOG        CAST(SERVERPROPERTY('ProductLevel') AS nvarchar(64)) AS ProductLevel;
+LOG 
+LOG === 2026-12-13T08:04:55.561Z db=Rig654Source chars=847 sha1=ace447cf3d8c handles=668 ws=198MB
+Statement log: 12 lines mention HASHBYTES or sql_modules
+LOG-HASH        CONVERT(varchar(64), HASHBYTES('SHA1', m.definition), 2) AS DefinitionHash,
+LOG-HASH LEFT JOIN sys.sql_modules m ON m.object_id = o.object_id
+LOG-HASH        CONVERT(varchar(64), HASHBYTES('SHA1', m.definition), 2) AS DefinitionHash,
+LOG-HASH LEFT JOIN sys.sql_modules m ON m.object_id = o.object_id
+LOG-HASH LEFT JOIN sys.sql_modules m ON m.object_id = o.object_id
+LOG-HASH LEFT JOIN sys.sql_modules m ON m.object_id = o.object_id
+LOG-HASH        CONVERT(varchar(64), HASHBYTES('SHA1', m.definition), 2) AS DefinitionHash,
+LOG-HASH LEFT JOIN sys.sql_modules m ON m.object_id = o.object_id
