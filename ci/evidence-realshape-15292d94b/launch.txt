@@ -1,0 +1,140 @@
+﻿Seed generator written: 9264 bytes, sha256 FB06F138B8DAF2E225DD58CF0A91A25EAD418943921E1D20225C5D712AE12974
+Seed scripts generated in 0.9 s
+Seeded Rig654Source in 20.7 s from 6180058 bytes of script
+Seed facts Rig654Source tables/views/procs/functions/module chars: 577|83|3240|14|5813480
+Seeded Rig654Target in 19.7 s from 6180078 bytes of script
+Seed facts Rig654Target tables/views/procs/functions/module chars: 577|83|3240|14|5813487
+- photographed rig-01-native.png
+FileVersion: 3.3.14.0
+Window version text: ICS COMPARE 3.3.14
+Exception-text matches: 0
+Pills: Rig654Source | Rig654Target | (localdb)\MSSQLLocalDB / Rig654Source | (localdb)\MSSQLLocalDB / Rig654Target
+- photographed rig-02-ready.png
+SLICE before | Rig654Source | exit 0 | rows 3384 | wall 103.65 s | CPU time = 102188 ms,  elapsed time = 103471 ms. | Table 'sysschobjs'. Scan count 3, logical reads 321, physical reads 0, page server reads 0, read-ahead reads 133, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0. ; Table 'sysclsobjs'. Scan count 1, logical reads 3, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+SLICE before | Rig654Target | exit 0 | rows 3384 | wall 110.04 s | CPU time = 103469 ms,  elapsed time = 109864 ms. | Table 'sysschobjs'. Scan count 3, logical reads 321, physical reads 0, page server reads 0, read-ahead reads 136, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0. ; Table 'sysclsobjs'. Scan count 1, logical reads 3, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+SLICE after | Rig654Source | exit 0 | rows 3384 | wall 2.38 s | CPU time = 1140 ms,  elapsed time = 2226 ms. | Table 'sysschobjs'. Scan count 3, logical reads 10295, physical reads 0, page server reads 0, read-ahead reads 133, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0. ; Table 'sysclsobjs'. Scan count 1, logical reads 3, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+SLICE after | Rig654Target | exit 0 | rows 3384 | wall 1.32 s | CPU time = 656 ms,  elapsed time = 1166 ms. | Table 'sysschobjs'. Scan count 3, logical reads 10295, physical reads 0, page server reads 0, read-ahead reads 135, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0. ; Table 'sysclsobjs'. Scan count 1, logical reads 3, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+SLICE hashset | Rig654Source | before 3384 slices | after 3384 slices | identical=True
+SLICE hashset | Rig654Target | before 3384 slices | after 3384 slices | identical=True
+Wire once Rig654Source has no SQL Statistics counters visible
+Wire SQL Statistics counters: 
+Round 1 at 0.44 s: Starting… | COMPARING
+Round 1 memory at 0.5 s: working set 140 MB, peak 191 MB, handles 557, threads 20
+Round 1 chips at 0.55 s: All, — | Tables, — | Views, — | Procedures, — | Functions, — | Triggers, —
+- photographed chips-early-round1.png
+Round 1 chips photographed at 0.61 s
+Round 1 steps at 0.61 s: 0 of 0 steps at 0 percent
+- photographed progress-band-round1.png
+Round 1 progress band captured at 0.67 s reading: Starting… | COMPARING at 0 percent
+Round 1 at 1.13 s: Reading target: tables and columns… | COMPARING
+Round 1 steps at 1.15 s: 1 of 17 steps at 6 percent
+Round 1 memory at 1.6 s: working set 174 MB, peak 191 MB, handles 661, threads 25
+Round 1 at 2.61 s: Reading source: indexes… | COMPARING
+Round 1 steps at 2.61 s: 3 of 17 steps at 18 percent
+- photographed progress-10-round1.png
+Round 1 photographed at 18 percent after 2.69 s
+Round 1 at 3.14 s: Reading source: keys and constraints… | COMPARING
+Round 1 memory at 3.1 s: working set 182 MB, peak 191 MB, handles 663, threads 25
+Round 1 steps at 3.16 s: 5 of 17 steps at 29 percent
+Round 1 at 3.59 s: Reading source: views, procedures and functions… | COMPARING
+Round 1 steps at 3.6 s: 7 of 17 steps at 41 percent
+Round 1 memory at 4.5 s: working set 195 MB, peak 195 MB, handles 666, threads 26
+Round 1 at 5.03 s: Reading target: permissions… | COMPARING | Reading target: bodies of the objects that differ…
+Round 1 steps at 5.07 s: 15 of 17 steps at 76 percent
+- photographed chips-mid-round1.png
+Round 1 chips photographed mid-read at 76 percent, 5.12 s
+- photographed progress-50-round1.png
+Round 1 photographed at 76 percent after 5.45 s
+Round 1 at 5.94 s: Read at 07:30:41.
+Round 1 memory at 5.9 s: working set 229 MB, peak 229 MB, handles 673, threads 26
+Round 1 chips at 5.95 s: All, 9 | Tables, 5 | Views, 1 | Procedures, 2 | Functions, 1 | Triggers, 0
+Round 1 completed in 5.95 s with 8 of 9 objects selected
+Round 1 longest quiet gap between stage changes: 1.47 s after 1.13 s, over 7 stage changes
+Round 1 never reported 95 percent or more before completing
+Round 1 peak working set 229 MB, peak handles 673, final handles 673
+Wire round 1 statement executions on the source: 1
+Wire round 1 could not measure the target statement count, the stats cache moved
+Wire after round 1 Rig654Source statement: 1 execs | 3337 rows | 124370 reads |  SELECT s.name AS SchemaName, o.name AS ObjectName, RTRIM(o.type) AS ObjectType, o.object_id AS ObjectId,        CONVERT(varchar(64), HASHBYTES('SHA1'
+Wire after round 1 Rig654Source statement: 1 execs | 3337 rows | 124374 reads |  SELECT s.name AS SchemaName, o.name AS ObjectName, RTRIM(o.type) AS ObjectType, o.object_id AS ObjectId,        CONVERT(varchar(64), HASHBYTES('SHA1'
+Wire after round 1 Rig654Source statement: 1 execs | 4 rows | 200 reads |  SELECT o.object_id AS ObjectId, m.definition AS Definition FROM sys.objects o LEFT JOIN sys.sql_modules m ON m.object_id = o.object_id WHERE o.object
+Wire after round 1 Rig654Source statement: 1 execs | 4 rows | 200 reads |  SELECT o.object_id AS ObjectId, m.definition AS Definition FROM sys.objects o LEFT JOIN sys.sql_modules m ON m.object_id = o.object_id WHERE o.object
+Wire after round 1 Rig654Target statement: 1 execs | 3337 rows | 124370 reads |  SELECT s.name AS SchemaName, o.name AS ObjectName, RTRIM(o.type) AS ObjectType, o.object_id AS ObjectId,        CONVERT(varchar(64), HASHBYTES('SHA1'
+Wire after round 1 Rig654Target statement: 1 execs | 3337 rows | 124374 reads |  SELECT s.name AS SchemaName, o.name AS ObjectName, RTRIM(o.type) AS ObjectType, o.object_id AS ObjectId,        CONVERT(varchar(64), HASHBYTES('SHA1'
+Wire after round 1 Rig654Target statement: 1 execs | 4 rows | 0 reads | SET NOCOUNT ON; SELECT TOP 6 CONVERT(varchar(6),qs.execution_count) + ' execs | ' + CONVERT(varchar(12),qs.total_rows) + ' rows | ' + CONVERT(varchar(
+Wire after round 1 Rig654Target statement: 1 execs | 4 rows | 200 reads |  SELECT o.object_id AS ObjectId, m.definition AS Definition FROM sys.objects o LEFT JOIN sys.sql_modules m ON m.object_id = o.object_id WHERE o.object
+Wire after round 1 Rig654Target statement: 1 execs | 4 rows | 200 reads |  SELECT o.object_id AS ObjectId, m.definition AS Definition FROM sys.objects o LEFT JOIN sys.sql_modules m ON m.object_id = o.object_id WHERE o.object
+Footer after round 1: 9 of 3,915 | Read at 07:30:41. | 8 of 9 objects selected | 1 removal from the target starts unticked. 3906 identical objects are hidden. Nothing has been run.
+- photographed rig-03-after-compare-round1.png
+Round 2 at 0.59 s: Starting… | COMPARING
+Round 2 memory at 0.6 s: working set 223 MB, peak 231 MB, handles 682, threads 26
+Round 2 chips at 0.6 s: All, — | Tables, — | Views, — | Procedures, — | Functions, — | Triggers, —
+- photographed chips-early-round2.png
+Round 2 chips photographed at 0.66 s
+Round 2 steps at 0.66 s: 17 of 17 steps at 0 percent
+- photographed progress-band-round2.png
+Round 2 progress band captured at 0.72 s reading: Starting… | COMPARING at 0 percent
+Round 2 at 1.37 s: Reading source: tables and columns… | COMPARING
+Round 2 steps at 1.38 s: 2 of 18 steps at 11 percent
+- photographed progress-10-round2.png
+Round 2 photographed at 11 percent after 1.44 s
+Round 2 memory at 2.1 s: working set 227 MB, peak 231 MB, handles 682, threads 26
+Round 2 at 2.76 s: Reading target: keys and constraints… | COMPARING
+Round 2 steps at 2.78 s: 6 of 18 steps at 33 percent
+Round 2 at 3.42 s: Reading source: views, procedures and functions… | COMPARING
+Round 2 memory at 3.4 s: working set 228 MB, peak 231 MB, handles 682, threads 27
+Round 2 steps at 3.43 s: 8 of 18 steps at 44 percent
+Round 2 at 4.73 s: Reading target: sequences… | COMPARING | Reading target: synonyms…
+Round 2 memory at 4.7 s: working set 226 MB, peak 231 MB, handles 684, threads 27
+Round 2 steps at 4.78 s: 10 of 18 steps at 50 percent
+- photographed chips-mid-round2.png
+Round 2 chips photographed mid-read at 50 percent, 4.85 s
+- photographed progress-50-round2.png
+Round 2 photographed at 50 percent after 4.89 s
+Round 2 at 5.87 s: Reading target: bodies of the objects that differ… | COMPARING | Reading target: bodies of the objects that differ, 4 of 4…
+Round 2 memory at 5.9 s: working set 243 MB, peak 244 MB, handles 682, threads 27
+Round 2 steps at 5.88 s: 16 of 18 steps at 89 percent
+Round 2 completed in 5.89 s with 8 of 9 objects selected
+Round 2 longest quiet gap between stage changes: 1.39 s after 1.37 s, over 6 stage changes
+Round 2 never reported 95 percent or more before completing
+Round 2 peak working set 243 MB, peak handles 684, final handles 682
+Wire round 2 statement executions on the source: 28
+Wire round 2 statement executions on the target: 28
+Footer after round 2: 9 of 3,915 | Read at 07:30:49. | 8 of 9 objects selected | 1 removal from the target starts unticked. 3906 identical objects are hidden. Nothing has been run.
+- photographed rig-03-after-compare-round2.png
+Cancel test baseline footer: 8 of 9 objects selected
+- photographed cancel-01-before-click.png
+Cancel test: clicked Cancel
+Cancel test: the window came back usable after 0.2 s: True
+Cancel test footer after cancelling: 8 of 9 objects selected | unchanged=True
+Cancel test wording: 1 removal from the target starts unticked. 3906 identical objects are hidden. Nothing has been run.
+- photographed cancel-02-after-cancel.png
+- photographed the screen as cancel-03-after-cancel-screen.png
+- photographed the screen as rig-04-scope-popover-screen.png
+- photographed rig-04-scope-popover.png
+Scope popover text: Tables 578 objects | Tables | Views 83 objects | Views | Procedures 3240 objects | Procedures | Functions 14 objects | Functions | Triggers are compared with their tables, so they follow the Tables switch. | All | All | All, — | Tables, — | Views, — | Procedures, — | Functions, — | Triggers, — | Table | Table | Table | View | Table | Table | Table
+- photographed rig-05-final-1024x700.png
+Final footer: 9 of 3,915 | 8 of 9 objects selected | 1 removal from the target starts unticked. 3906 identical objects are hidden. Nothing has been run.
+Chips after the read: Tables 578 objects | Tables | Views 83 objects | Views | Procedures 3240 objects | Procedures | Functions 14 objects | Functions | Triggers are compared with their tables, so they follow the Tables switch. | All | All, — | Tables, — | Views, — | Procedures, — | Functions, — | Triggers, —
+- photographed chips-after-read.png
+- photographed frame-01-change-strip.png
+Code pane text before the mark click: SchemaCompare.Desktop.ViewModels.ObjectTypeFilterViewModel || SchemaCompare.Desktop.ViewModels.ObjectTypeFilterViewModel || SchemaCompare.Desktop.ViewModels.ObjectTypeFilterViewModel || SchemaCompare.Desktop.ViewModels.ObjectTypeFilterViewModel || SchemaCompare.Desktop.ViewModels.ObjectTypeFilterViewModel || SchemaCompare.Desktop.ViewModels.ObjectTypeFilterViewModel
+Selected the long procedure P0010 for the strip test
+- photographed frame-01b-long-proc.png
+- photographed frame-02-source-strip-click.png
+Source strip click changed the frame: True
+- photographed frame-03-target-strip-click.png
+Target strip click changed the frame: True
+Code pane text after the strip clicks: Recent pairs, snapshots, about the program || SchemaCompare.Desktop.ViewModels.TypeCardViewModel || SchemaCompare.Desktop.ViewModels.TypeCardViewModel || SchemaCompare.Desktop.ViewModels.TypeCardViewModel || SchemaCompare.Desktop.ViewModels.TypeCardViewModel || SchemaCompare.Desktop.ViewModels.TypeCardViewModel
+Fault stage baseline footer before the click: 8 of 9 objects selected
+Fault stage: the target database was taken offline 1.5 s into the read
+Fault stage at 0.5 s: Reading source: indexes… | COMPARING 6% 1 of 17 steps
+Fault stage at 1.1 s: Reading source: views, procedures and functions… | COMPARING 18% 3 of 17 steps
+Fault stage at 2.3 s: Reading source: permissions… | COMPARING 35% 6 of 17 steps
+- photographed the screen as fault-01-mid-read-screen.png
+- photographed fault-01-mid-read-window.png
+Fault stage mid-read capture at 3.5 s, band Reading source: permissions… | COMPARING 35% 6 of 17 steps
+Fault stage at 15.8 s:   
+Fault stage ended after 600.7 s. Text in the window: 8 of 9 objects selected | 1 removal from the target starts unticked. 3906 identical objects are hidden. Nothing has been run.
+- photographed fault-02-outcome-window.png
+- photographed the screen as fault-02-outcome-screen.png
+Fault stage: the target database is back online
