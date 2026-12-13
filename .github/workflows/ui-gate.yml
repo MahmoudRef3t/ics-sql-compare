@@ -754,7 +754,7 @@ jobs:
                           $shotAny = $true
                           Start-Sleep -Milliseconds 900
                           Shot-Win $h 'rig-00-first-window.png'
-                          Note ('First ICS COMPARE window of this launch: title [' + [W]::Title($h) + '] elements ' + (Count-El $h))
+                          Note ('First ICS COMPARE window of this launch: title [' + [W]::Title($h) + '] size ' + [int]$h.GetHashCode())
                       }
                       $source = Find-Id $h 'SourcePill'
                       if (-not $source) { $source = Cmp-El $h }
