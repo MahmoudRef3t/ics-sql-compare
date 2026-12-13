@@ -1,4 +1,4 @@
-name: windows-ui-video
+name: windows-ui-log
 
 on:
   push:
@@ -54,7 +54,7 @@ jobs:
         shell: powershell
         run: |
           $ErrorActionPreference = 'Stop'
-          $out = 'ci/evidence-video3-c6a8a977'
+          $out = 'ci/evidence-pertype2-c6a8a977'
           New-Item -ItemType Directory -Force -Path $out | Out-Null
           $script:lines = @()
           @'
@@ -540,6 +540,9 @@ jobs:
           }
           Settings $ScratchDb
           $exe = Join-Path $PWD 'app/IcsCompare.exe'
+          $sqlLog = Join-Path $PWD ($out + '/app-statements.log')
+          $env:SCHEMACOMPARE_SQL_LOG = $sqlLog
+          Note ('Statement log switched on at ' + $sqlLog)
           $p = Start-Process $exe -PassThru
           try {
               $main = [IntPtr]::Zero
@@ -567,59 +570,71 @@ jobs:
                   if ($cmpNow -and $cmpNow.Current.IsEnabled) { break }
                   Start-Sleep -Milliseconds 500
               } while ((Get-Date) -lt $waitUntil)
-              Shot-Win $main 'video-01-ready.png'
-              New-Item -ItemType Directory -Force -Path (Join-Path $out 'frames') | Out-Null
-              $script:fn=0
-              function Frame([IntPtr]$h) {
-                  try {
-                      $b=[Windows.Forms.Screen]::PrimaryScreen.Bounds
-                      $bmp=New-Object System.Drawing.Bitmap($b.Width,$b.Height)
-                      $g=[System.Drawing.Graphics]::FromImage($bmp)
-                      $g.CopyFromScreen($b.Left,$b.Top,0,0,$b.Size)
-                      $g.Dispose()
-                      $bmp.Save((Join-Path $PWD ($out + '/frames/f-' + $script:fn.ToString('0000') + '.png')), [System.Drawing.Imaging.ImageFormat]::Png)
-                      $bmp.Dispose()
-                      $script:fn++
-                  } catch {}
+              Shot-Win $main 'log-01-ready.png'
+              Note ('Statement log file: ' + $sqlLog)
+              for ($round=1; $round -le 2; $round++) {
+                  $base=(Names $main | Where-Object { $_ -match '^[0-9]+ of [0-9,]+ objects selected' } | Select-Object -First 1)
+                  $p.Refresh()
+                  Note ("Round $round before the click: " + $p.HandleCount + ' handles, ' + [int]($p.WorkingSet64/1MB) + ' MB, footer ' + $base)
+                  $sw=[Diagnostics.Stopwatch]::StartNew()
+                  Action $main 'Compare'
+                  $last=''; $done=$false
+                  do {
+                      if (-not (Pump $main)) { Start-Sleep -Milliseconds 150; continue }
+                      $n=@(Names $main)
+                      $stage=($n | Where-Object { $_ -match '(?i)^(COMPARING|Starting|Reading|Read |Compared)' } | Select-Object -Unique) -join ' | '
+                      if ($stage -and $stage -ne $last) {
+                          $p.Refresh()
+                          Note ("Round $round at " + [Math]::Round($sw.Elapsed.TotalSeconds,2) + ' s: ' + $p.HandleCount + ' handles, ' + [int]($p.WorkingSet64/1MB) + ' MB | ' + $stage)
+                          $last=$stage
+                      }
+                      $cmp=Find-Id $main 'Compare'
+                      $fin=$n | Where-Object { $_ -match '^Compared ' } | Select-Object -First 1
+                      if ($fin -and $cmp -and $cmp.Current.IsEnabled -and $sw.Elapsed.TotalSeconds -gt 1) { $done=$true; break }
+                      Start-Sleep -Milliseconds 150
+                  } while ($sw.Elapsed.TotalSeconds -lt 300)
+                  $p.Refresh()
+                  Note ("Round $round finished in " + [Math]::Round($sw.Elapsed.TotalSeconds,2) + ' s, done=' + $done + ', after the click: ' + $p.HandleCount + ' handles, ' + [int]($p.WorkingSet64/1MB) + ' MB')
+                  Start-Sleep -Milliseconds 800
+                  $p.Refresh()
+                  Note ("Round $round settled: " + $p.HandleCount + ' handles, ' + [int]($p.WorkingSet64/1MB) + ' MB')
               }
-              function Roll([IntPtr]$h,[double]$seconds) {
-                  $t=[Diagnostics.Stopwatch]::StartNew()
-                  while ($t.Elapsed.TotalSeconds -lt $seconds) {
-                      try { [void](Pump $h) } catch {}
-                      Frame $h
-                      Start-Sleep -Milliseconds 180
-                  }
-              }
-              Note 'Video: holding on the ready state so the cards and chips show their unread state'
-              Roll $main 2
-              Shot-Win $main 'video-01b-empty-state.png'
-              Shot-Screen 'video-01c-empty-state-screen.png'
-              Note 'Video: capturing the read'
-              Action $main 'Compare'
-              Roll $main 9
-              Note ('Video: read done, footer ' + ((Names $main | Where-Object {$_ -match '^[0-9]+ of [0-9,]+ objects selected'}) -join ' | '))
-              $row=Find-Name $main 'T010'
-              if ($row) { try { Click-El $row; Note 'Video: clicked T010' } catch { Note 'Video: T010 click refused' } } else { Note 'Video: T010 row not found' }
-              Roll $main 3
-              $p10=Find-Name $main 'P0010'
-              if ($p10) { try { Click-El $p10; Note 'Video: clicked the long procedure P0010' } catch { Note 'Video: P0010 click refused' } } else { Note 'Video: P0010 row not found' }
-              Roll $main 3
-              Note 'Video: clicking a change-strip mark'
-              [W]::Click(688, 520)
-              Roll $main 3
-              Note 'Video: opening the scope popover'
-              $tfv=Find-Id $main 'TypeFilter'
-              if ($tfv) { try { Click-El $tfv } catch { Note 'Video: the scope button click was refused' } }
-              Roll $main 4
-              try { Click-El $tfv } catch {}
-              Roll $main 1
-              Note ('Video: frames captured ' + $script:fn)
-              Shot-Win $main 'video-02-final.png'
-              try {
-                  Compress-Archive -Path (Join-Path $PWD ($out + '/frames/*')) -DestinationPath (Join-Path $PWD ($out + '/frames.zip')) -Force
-                  Note ('Video: frames.zip is ' + [Math]::Round((Get-Item (Join-Path $PWD ($out + '/frames.zip'))).Length/1MB,2) + ' MB over ' + $script:fn + ' frames')
-              } catch { Note ('Video: could not zip the frames: ' + $_.Exception.Message) }
-              Remove-Item -LiteralPath (Join-Path $PWD ($out + '/frames')) -Recurse -Force -ErrorAction SilentlyContinue
+              Shot-Win $main 'log-02-after.png'
+              Note 'Per-type failure scenario: procedures the target can name but whose bodies it will not give out'
+              $mk = "SET NOCOUNT ON; DECLARE @i int=1, @n nvarchar(8), @ddl nvarchar(max); WHILE @i <= 40 BEGIN SET @n=RIGHT('00'+CONVERT(varchar(3),@i),3); SET @ddl=N'CREATE PROCEDURE dbo.E'+@n+N' AS BEGIN SET NOCOUNT ON; SELECT '+CONVERT(nvarchar(10),@i)+N' AS Marker; END;'; EXEC(@ddl); SET @i+=1; END;"
+              Sql $SourceDb $mk | Out-Null
+              $mkT = "SET NOCOUNT ON; DECLARE @i int=1, @n nvarchar(8), @ddl nvarchar(max); WHILE @i <= 40 BEGIN SET @n=RIGHT('00'+CONVERT(varchar(3),@i),3); SET $ddl=N'CREATE PROCEDURE dbo.E'+@n+N' WITH ENCRYPTION AS BEGIN SET NOCOUNT ON; SELECT '+CONVERT(nvarchar(10),@i)+N' AS Marker; END;'; EXEC(@ddl); SET @i+=1; END;"
+              $mkT = $mkT.Replace('SET $ddl','SET @ddl')
+              Sql $ScratchDb $mkT | Out-Null
+              Note ('Per-type scenario: target procedures named E*: ' + ((Sql $ScratchDb "SELECT CONVERT(varchar(10),COUNT(*)) FROM sys.procedures WHERE name LIKE 'E%';") -join '') + ', source: ' + ((Sql $SourceDb "SELECT CONVERT(varchar(10),COUNT(*)) FROM sys.procedures WHERE name LIKE 'E%';") -join ''))
+              $listBefore=@(Names $main | Where-Object { $_ -match '^[A-Z]{1,3}[0-9]{2,5}$' } | Select-Object -Unique)
+              Note ('Per-type scenario list before: ' + ($listBefore -join ', '))
+              $cmpP=Find-Id $main 'Compare'
+              if ($cmpP -and $cmpP.Current.IsEnabled) {
+                  Action $main 'Compare'
+                  $pw=[Diagnostics.Stopwatch]::StartNew(); $doneP=$false
+                  do {
+                      if (-not (Pump $main)) { Start-Sleep -Milliseconds 200; continue }
+                      $cP=Find-Id $main 'Compare'
+                      if ($cP -and $cP.Current.IsEnabled -and $pw.Elapsed.TotalSeconds -gt 2) { $doneP=$true; break }
+                      Start-Sleep -Milliseconds 250
+                  } while ($pw.Elapsed.TotalSeconds -lt 300)
+                  Note ('Per-type scenario finished after ' + [Math]::Round($pw.Elapsed.TotalSeconds,1) + ' s, complete=' + $doneP)
+                  Note ('Per-type scenario every word: ' + ((Names $main | Select-Object -First 90) -join ' | '))
+                  $listAfter=@(Names $main | Where-Object { $_ -match '^[A-Z]{1,3}[0-9]{2,5}$' } | Select-Object -Unique)
+                  Note ('Per-type scenario list after (' + $listAfter.Count + '): ' + ($listAfter -join ', '))
+                  Note ('Per-type scenario footer: ' + ((Names $main | Where-Object { $_ -match '(?i)objects selected|identical|nothing has been run|compared|could not|not read' }) -join ' | '))
+                  Shot-Win $main 'pertype-01-window.png'
+                  Shot-Screen 'pertype-02-screen.png'
+              } else { Note 'Per-type scenario: Compare was not enabled' }
+              if (Test-Path -LiteralPath $sqlLog) {
+                  $logLines = Get-Content -LiteralPath $sqlLog
+                  Note ('Statement log: ' + $logLines.Count + ' lines, ' + (Get-Item $sqlLog).Length + ' bytes')
+                  foreach ($l in ($logLines | Select-Object -First 8)) { Note ('LOG ' + $l.Substring(0, [Math]::Min(320, $l.Length))) }
+                  $hashLines = @($logLines | Where-Object { $_ -match '(?i)HASHBYTES|sql_modules' })
+                  Note ('Statement log: ' + $hashLines.Count + ' lines mention HASHBYTES or sql_modules')
+                  foreach ($l in ($hashLines | Select-Object -First 8)) { Note ('LOG-HASH ' + $l.Substring(0, [Math]::Min(460, $l.Length))) }
+              } else { Note 'Statement log: no file was written' }
           } finally {
               $script:lines | Set-Content (Join-Path $out 'launch.txt') -Encoding UTF8
               if (-not $p.HasExited) { Stop-Process -Id $p.Id -Force }
@@ -630,7 +645,7 @@ jobs:
         run: |
           git config user.email 'actions@github.com'
           git config user.name 'ui-matrix'
-          git add -f ci/evidence-video3-c6a8a977
+          git add -f ci/evidence-pertype2-c6a8a977
           git commit -m 'evidence: the launch of the build under test [skip ci]'
           if ($LASTEXITCODE -ne 0) { Write-Host 'nothing new to commit' }
           git pull --rebase origin ci/windows-ui-smoke
@@ -641,5 +656,5 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: launch-evidence-realshape-15292d94
-          path: ci/evidence-video3-c6a8a977
+          path: ci/evidence-pertype2-c6a8a977
           if-no-files-found: warn
