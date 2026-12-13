@@ -863,8 +863,12 @@ jobs:
               }
               function Queue-Facts([IntPtr]$h,[string]$tag) {
                   Note ($tag + ': ' + (Count-El $h) + ' elements, ' + (NameSet $h).Count + ' named')
-                  Note ($tag + ': tick strip: ' + ((All-Like $h '(?i)change \d+ of \d+|decided') | Select-Object -First 4) -join ' ; ')
-                  Note ($tag + ': decision controls: ' + ((All-Like $h '(?i)leave this out|include in script|include all remaining|^undo$|undecided|left out|included') | Select-Object -First 12) -join ' ; ')
+                  $ticks = All-Like $h '(?i)change \d+ of \d+|decided'
+                  $tickText = (@($ticks | Select-Object -First 4) -join ' ; ')
+                  Note ($tag + ': tick strip: ' + $tickText)
+                  $dec = All-Like $h '(?i)leave this out|include in script|include all remaining|^undo$|undecided|left out|included'
+                  $decText = (@($dec | Select-Object -First 12) -join ' ; ')
+                  Note ($tag + ': decision controls: ' + $decText)
                   Note ($tag + ': the toggle: ' + (El-Desc (Find-Like $h '(?i)view mode|review queue|list view')))
               }
               function Key-Press([IntPtr]$h,[string]$keys,[string]$tag) {
@@ -873,7 +877,9 @@ jobs:
                   [System.Windows.Forms.SendKeys]::SendWait($keys)
                   Start-Sleep -Milliseconds 1500
                   Note ($tag + ': focus after = ' + (Focus-Info))
-                  Note ($tag + ': tick strip now: ' + (((All-Like $h '(?i)change \d+ of \d+|decided') | Select-Object -First 4) -join ' ; '))
+                  $tk = All-Like $h '(?i)change \d+ of \d+|decided'
+                  $tkText = (@($tk | Select-Object -First 4) -join ' ; ')
+                  Note ($tag + ': tick strip now: ' + $tkText)
               }
               Park $main
               Note ('AT REST: ' + (Count-El $main) + ' elements, ' + (NameSet $main).Count + ' named')
@@ -935,7 +941,9 @@ jobs:
                   Park $main
                   Shot-Win $main 'q2-10-include-all.png'
                   Queue-Facts $main 'AFTER INCLUDE ALL REMAINING'
-                  Note ('Every queue entry and its state: ' + ((All-Like $main '(?i)removal|remove|undecided|left out|included|ticked') | Select-Object -First 25) -join ' ; '))
+                  $entries = All-Like $main '(?i)removal|remove|undecided|left out|included|ticked'
+                  $entryText = (@($entries | Select-Object -First 25) -join ' ; ')
+                  Note ('Every queue entry and its state: ' + $entryText)
               }
               Note ('Final: ' + (Count-El $main) + ' elements')
               Footer-Lines $main 'Final'
