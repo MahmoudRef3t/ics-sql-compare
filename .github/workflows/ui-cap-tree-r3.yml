@@ -24,7 +24,7 @@ jobs:
         run: |
           Add-Type -AssemblyName System.IO.Compression | Out-Null
           New-Item -ItemType Directory -Force -Path app | Out-Null
-          $expected = '64BCA8B9F4900D6EE24BA6DD7D2B38ECFF17940035492A5C74E8A02AEF0C16C2'
+          $expected = '99A317819DFECBCBD2A665DC79369BE223C836C4AA37D1302A8D99573E0DAE69'
           $exePath = 'app/IcsCompare.exe'
           $chunks = @(Get-ChildItem -Path . -Filter 'chunk-*.b64' -File | Sort-Object Name)
           if ($chunks.Count -eq 0) { throw 'no build chunks on the branch, so there is nothing to launch' }
