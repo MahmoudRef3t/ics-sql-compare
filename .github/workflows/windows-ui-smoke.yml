@@ -27,7 +27,7 @@ jobs:
         run: |
           Add-Type -AssemblyName System.IO.Compression | Out-Null
           New-Item -ItemType Directory -Force -Path app | Out-Null
-          $expected = 'E446D9EDD268CD7273ECB2259D21038A4120248C0C06F37C8C737E29B8F3FD06'
+          $expected = 'C27167C8CE696D35937BB742C7B43929096814592939D20D6ECED70951AEC661'
           $exePath = 'app/IcsCompare.exe'
           $chunks = @(Get-ChildItem -Path . -Filter 'chunk-*.b64' -File | Sort-Object Name)
           if ($chunks.Count -eq 0) { throw 'no build chunks on the branch, so there is nothing to launch' }
@@ -54,14 +54,14 @@ jobs:
         shell: powershell
         run: |
           $ErrorActionPreference = 'Stop'
-          $out = 'ci/evidence-design-e446d9ed'
+          $out = 'ci/evidence-design-c27167c8'
           New-Item -ItemType Directory -Force -Path $out | Out-Null
           $script:lines = @()
           @'
           Oracle written before running the app. Synthetic SQL Server LocalDB pair shaped like a real database; no CityLand data.
           Each side: 575 user tables plus one 560-column wide table and one side-only table, 3,240 procedures, 83 views, 14 functions across 27 schemas; 418 tables carry a primary key, 6 foreign keys, 260 database users, 2 roles. Module text is about 5.6 M characters per side: most procedures are short, three are over 20,000 characters with the longest at 22,174, and the widest table definition is 28,844 characters.
           Deliberate differences, target side only: dbo.T010 Name nvarchar(40) instead of nvarchar(80); dbo.T030 index on Code and State instead of Code; dbo.T040 check bound 1 instead of 0; dbo.V010 where clause and label differ; dbo.P010 and dbo.P011 bodies differ; dbo.F010 return value differs; dbo.OnlySource exists on the source only; dbo.OnlyTarget exists on the target only. Every other object is identical text, so the changed set is small and known while the read is large.
-          Measured here: wall clock for the full read of both databases with a phase timeline, the module body stage from the phase changes, the builder slice query row count and elapsed time when ci/rig654/slice.sql is committed, the progress dialog at 10, 50 and 95 percent, the scope popover, and the full window at 1024x700.
+          Captured here: the window before any comparison, the window at rest after a completed read at 1024x700, a row selected with both code panes, and the same window with the display at 150 percent DPI. The header geometry, the footer lines and the Compare button bounds are logged for each state.
           No Apply is run on this rig. Both databases are created by this job and are disposable.
           '@ | Set-Content -LiteralPath (Join-Path $out 'expected-before.txt') -Encoding UTF8
           function Note([string]$t) { $script:lines += $t; Write-Host $t }
@@ -86,6 +86,7 @@ jobs:
           '  [DllImport("user32.dll")] public static extern bool MoveWindow(IntPtr h, int x, int y, int w, int hh, bool repaint);'
           '  [DllImport("user32.dll")] public static extern bool ShowWindow(IntPtr h, int command);'
           '  [DllImport("user32.dll")] public static extern bool SetForegroundWindow(IntPtr h);'
+          '  [DllImport("user32.dll")] public static extern uint GetDpiForWindow(IntPtr h);'
           '  [DllImport("user32.dll")] public static extern IntPtr SendMessageTimeout(IntPtr h, uint m, IntPtr wp, IntPtr lp, uint flags, uint timeout, out IntPtr result);'
           '  [DllImport("user32.dll")] public static extern bool SetCursorPos(int x, int y);'
           '  [DllImport("user32.dll")] public static extern void mouse_event(uint f, uint x, uint y, uint d, IntPtr e);'
@@ -237,6 +238,85 @@ jobs:
               Note ($tag + ': windows still open after Escape: ' + $left.Count)
               Note ($tag + ': footer after Escape: ' + ((Names $w | Where-Object { $_ -match '(?i)compared|objects selected|nothing has been run' }) -join ' | '))
               Shot-Win $w ($shot + '.png')
+          }
+          function Header-Geometry([IntPtr]$h,[string]$tag) {
+              $els=@()
+              try {
+                  $root=[System.Windows.Automation.AutomationElement]::FromHandle($h)
+                  foreach ($el in $root.FindAll([System.Windows.Automation.TreeScope]::Descendants,[System.Windows.Automation.Condition]::TrueCondition)) {
+                      try {
+                          $c=$el.Current; $n=$c.Name
+                          if (-not $n) { continue }
+                          $r=$c.BoundingRectangle
+                          if ($r.IsEmpty -or $r.Width -lt 4 -or $r.Top -gt 300) { continue }
+                          $els += [pscustomobject]@{ n=$n; x=[int]$r.Left; y=[int]$r.Top; w=[int]$r.Width; h=[int]$r.Height; t=$c.ControlType.ProgrammaticName }
+                      } catch {}
+                  }
+              } catch {}
+              Note ($tag + ': ' + $els.Count + ' elements in the header region')
+              foreach ($e in $els) { Note ($tag + ' header: [' + $e.n + '] x=' + $e.x + ' y=' + $e.y + ' w=' + $e.w + ' h=' + $e.h + ' ' + $e.t) }
+              $num=@($els | Where-Object { $_.n -match '^[0-9][0-9,]*$' })
+              $kinds=@($els | Where-Object { $_.n -match '^(Tables|Views|Procedures|Functions|Triggers|Indexes|Sequences|Synonyms|Permissions)\b' })
+              foreach ($n in $num) { foreach ($k in $kinds) {
+                  $ox=[Math]::Min($n.x+$n.w,$k.x+$k.w)-[Math]::Max($n.x,$k.x)
+                  $oy=[Math]::Min($n.y+$n.h,$k.y+$k.h)-[Math]::Max($n.y,$k.y)
+                  if ($ox -gt 0 -and $oy -gt 0) { Note ($tag + ' OVERLAP: the number [' + $n.n + '] and the kind count [' + $k.n + '] overlap by ' + $ox + 'x' + $oy + ' px') }
+              } }
+              if ($num.Count -eq 0) { Note ($tag + ': no standalone number element in the header region') }
+              if ($kinds.Count -eq 0) { Note ($tag + ': no kind-count element in the header region') }
+          }
+          function Footer-Lines([IntPtr]$h,[string]$tag) {
+              $rows=@()
+              try {
+                  $root=[System.Windows.Automation.AutomationElement]::FromHandle($h)
+                  foreach ($el in $root.FindAll([System.Windows.Automation.TreeScope]::Descendants,[System.Windows.Automation.Condition]::TrueCondition)) {
+                      try {
+                          $c=$el.Current; $n=$c.Name
+                          if (-not $n) { continue }
+                          $r=$c.BoundingRectangle
+                          if ($r.IsEmpty -or $r.Top -lt 600) { continue }
+                          $rows += [pscustomobject]@{ n=$n; y=[int]$r.Top }
+                      } catch {}
+                  }
+              } catch {}
+              Note ($tag + ': ' + $rows.Count + ' elements below y=600')
+              foreach ($r in ($rows | Sort-Object y)) { Note ($tag + ' footer: [' + $r.n + '] y=' + $r.y) }
+              $cmp=@($rows | Where-Object { $_.n -match '^Compared ' })
+              $readat=@($rows | Where-Object { $_.n -match '^Read at ' })
+              Note ($tag + ': the footer holds ' + $cmp.Count + ' comparison line(s) and ' + $readat.Count + ' read line(s)')
+              if ($cmp.Count -gt 1) { Note ($tag + ': THE FOOTER REPEATS THE COMPARISON LINE ' + $cmp.Count + ' TIMES') }
+          }
+          function Leftover-Check([IntPtr]$h,[string]$tag) {
+              $hits=@()
+              try {
+                  $root=[System.Windows.Automation.AutomationElement]::FromHandle($h)
+                  foreach ($el in $root.FindAll([System.Windows.Automation.TreeScope]::Descendants,[System.Windows.Automation.Condition]::TrueCondition)) {
+                      try {
+                          $c=$el.Current
+                          $line=([string]$c.Name) + ' ' + ([string]$c.AutomationId) + ' ' + $c.ControlType.ProgrammaticName
+                          if ($line -match '(?i)typecard|stat card|statcard|pill|shadow') { $hits += $line }
+                      } catch {}
+                  }
+              } catch {}
+              $u=@($hits | Select-Object -Unique)
+              if ($u.Count -eq 0) { Note ($tag + ': no element named for a stat card, a pill or a shadow') }
+              else { Note ($tag + ': elements that look like leftovers from the old design: ' + ($u -join ' | ')) }
+          }
+          function Cmp-El([IntPtr]$h) {
+              $el=Find-Id $h 'Compare'
+              if ($el) { return $el }
+              try {
+                  $root=[System.Windows.Automation.AutomationElement]::FromHandle($h)
+                  $cond=New-Object System.Windows.Automation.PropertyCondition([System.Windows.Automation.AutomationElement]::NameProperty,'Compare')
+                  return $root.FindFirst([System.Windows.Automation.TreeScope]::Descendants,$cond)
+              } catch { return $null }
+          }
+          function Invoke-El($el) {
+              if (-not $el) { throw 'no element to invoke' }
+              if (-not $el.Current.IsEnabled) { throw 'the element is disabled' }
+              $inv=$null
+              if ($el.TryGetCurrentPattern([System.Windows.Automation.InvokePattern]::Pattern,[ref]$inv)) { $inv.Invoke(); return }
+              Click-El $el
           }
           function Click-El($el) {
               $r = $el.Current.BoundingRectangle
@@ -644,6 +724,7 @@ jobs:
           Settings $ScratchDb
           $exe = Join-Path $PWD 'app/IcsCompare.exe'
           $p = Start-Process $exe -PassThru
+          $p2 = $null
           try {
               $main = [IntPtr]::Zero
               $source = $null
@@ -652,6 +733,7 @@ jobs:
                   foreach ($h in @([W]::ForPid([uint32]$p.Id))) {
                       if ([W]::Title($h) -notmatch 'ICS COMPARE') { continue }
                       $source = Find-Id $h 'SourcePill'
+                      if (-not $source) { $source = Cmp-El $h }
                       if ($source) { $main = $h; break }
                   }
                   if (-not $source) { Start-Sleep -Milliseconds 500 }
@@ -666,7 +748,7 @@ jobs:
               Note ('Pills: ' + ((Names $main | Where-Object {$_ -match 'Rig654'}) -join ' | '))
               $waitUntil=(Get-Date).AddMinutes(6)
               do {
-                  $cmpNow=Find-Id $main 'Compare'
+                  $cmpNow=Cmp-El $main
                   if ($cmpNow -and $cmpNow.Current.IsEnabled) { break }
                   Start-Sleep -Milliseconds 500
               } while ((Get-Date) -lt $waitUntil)
@@ -689,66 +771,97 @@ jobs:
                   while ($t.Elapsed.TotalSeconds -lt $seconds) { try { [void](Pump $h) } catch {}; Frame $h; Start-Sleep -Milliseconds 180 }
               }
               Roll $main 2
-              Note 'Flow: one compare, then the screens the user will judge'
+              Header-Geometry $main 'Before any comparison'
+              Footer-Lines $main 'Before any comparison'
+              Leftover-Check $main 'Before any comparison'
+              Note 'Flow: one compare at 100 percent DPI, then the same window with the display at 150 percent'
               $sw=[Diagnostics.Stopwatch]::StartNew()
-              Action $main 'Compare'
+              Invoke-El (Cmp-El $main)
               $last=''; $done=$false
               do {
                   if (-not (Pump $main)) { Start-Sleep -Milliseconds 150; continue }
                   $n=@(Names $main)
                   $stage=($n | Where-Object { $_ -match '(?i)^(COMPARING|Starting|Reading|Read |Compared)' } | Select-Object -Unique) -join ' | '
                   if ($stage -and $stage -ne $last) { Note ('At ' + [Math]::Round($sw.Elapsed.TotalSeconds,2) + ' s: ' + $stage); $last=$stage }
-                  Frame $main
-                  $cmp=Find-Id $main 'Compare'
+                  $cmp=Cmp-El $main
                   $fin=$n | Where-Object { $_ -match '^Compared ' } | Select-Object -First 1
                   if ($fin -and $cmp -and $cmp.Current.IsEnabled -and $sw.Elapsed.TotalSeconds -gt 1) { $done=$true; break }
                   Start-Sleep -Milliseconds 150
               } while ($sw.Elapsed.TotalSeconds -lt 300)
               Note ('Compare finished in ' + [Math]::Round($sw.Elapsed.TotalSeconds,2) + ' s, done=' + $done)
-              Roll $main 1.5
-              Shot-Win $main 'shot-01-rest.png'
-              $listBefore=@(Names $main | Where-Object { $_ -match '^([a-z0-9_]+\.)?[A-Z]{1,3}[0-9]{2,5}$' } | Select-Object -Unique)
-              Note ('At rest, footer: ' + ((Names $main | Where-Object { $_ -match '(?i)compared|objects selected|identical|not read' }) -join ' | '))
-              Note ('At rest, cards: ' + ((Names $main | Where-Object { $_ -match '(?i)^(changed objects|different|only in source|only in target|[0-9]{1,6}|—)$' } | Select-Object -Unique) -join ' | '))
-              Note ('At rest, list (' + $listBefore.Count + '): ' + ($listBefore -join ', '))
-              TopRegion $main 'At rest' 230
-              $cardEl=Card-El $main 'Different'
-              $cardClicked=$false
-              if ($cardEl) {
-                  $cr=$cardEl.Current.BoundingRectangle
-                  Note ('Clicking the Different card at ' + [int]$cr.Left + ',' + [int]$cr.Top + ' size ' + [int]$cr.Width + 'x' + [int]$cr.Height)
-                  try { Click-El $cardEl; Start-Sleep -Milliseconds 1200; $cardClicked=$true } catch { Note ('Card click refused: ' + $_.Exception.Message) }
-              } else { Note 'No element named Different with usable bounds was found, so nothing was clicked and the card filter is untested' }
-              Shot-Win $main 'shot-02-card-selected.png'
-              TopRegion $main 'With the card selected' 230
-              $listAfter=@(Names $main | Where-Object { $_ -match '^([a-z0-9_]+\.)?[A-Z]{1,3}[0-9]{2,5}$' } | Select-Object -Unique)
-              Note ('With the card selected, list (' + $listAfter.Count + '): ' + ($listAfter -join ', '))
-              if (-not $cardClicked) { Note 'Card filter verdict: unproven, the card element was never clicked' }
-              elseif (($listBefore -join '|') -ne ($listAfter -join '|')) { Note ('Card filter verdict: the list changed (' + $listBefore.Count + ' rows before, ' + $listAfter.Count + ' after)') }
-              else { Note ('Card filter verdict: the list did not change, the same ' + $listBefore.Count + ' rows before and after') }
-              Roll $main 1.5
+              Start-Sleep -Milliseconds 1200
+              Shot-Win $main 'shot-01-rest-1024x700.png'
+              Header-Geometry $main 'At rest 1024x700'
+              Footer-Lines $main 'At rest 1024x700'
+              Leftover-Check $main 'At rest 1024x700'
               $row=Row-El $main '^T010$|^dbo\.T010$'
               if (-not $row) { $row=Find-NameAbove $main 'T010' 700 }
-              if ($row) { try { Click-El $row; Start-Sleep -Milliseconds 1200; Note 'Selected T010' } catch { Note 'T010 click refused' } } else { Note 'T010 row not found' }
-              Shot-Win $main 'shot-03-row-selected.png'
-              Roll $main 1.5
-              TargetFacts 'before the apply dialogs'
-              Apply-State $main $p 'Apply state 1, default selection' 'shot-04-apply-no-drops'
-              $only=Row-El $main 'OnlySource'
-              if (-not $only) { $only=Find-NameAbove $main 'OnlySource' 700 }
-              if ($only) { try { Click-El $only; Start-Sleep -Milliseconds 900; Note 'Selected OnlySource so the script carries a drop' } catch { Note 'OnlySource click refused' } } else { Note 'OnlySource row not found' }
-              Note ('With the removal selected, list: ' + ((Names $main | Where-Object { $_ -match '^([a-z0-9_]+\.)?[A-Z]{1,3}[0-9]{2,5}$' } | Select-Object -Unique) -join ', '))
-              Note ('With the removal selected, footer: ' + ((Names $main | Where-Object { $_ -match '(?i)objects selected|nothing has been run' }) -join ' | '))
-              Apply-State $main $p 'Apply state 2, with a drop selected' 'shot-05-apply-with-drops'
-              TargetFacts 'after both apply dialogs were dismissed'
-              Shot-Win $main 'shot-06-after-dialogs.png'
+              if ($row) { try { Click-El $row; Start-Sleep -Milliseconds 1600; Note 'Selected T010' } catch { Note 'T010 click refused' } } else { Note 'T010 row not found' }
+              Shot-Win $main 'shot-02-row-selected.png'
+              Header-Geometry $main 'Row selected'
+              Footer-Lines $main 'Row selected'
+              Note ('The window reports DPI ' + [W]::GetDpiForWindow($main) + ' at 100 percent')
+              try { Stop-Process -Id $p.Id -Force } catch {}
+              Start-Sleep -Milliseconds 900
+              try {
+                  Set-ItemProperty -Path 'HKCU:\Control Panel\Desktop' -Name LogPixels -Value 144 -Type DWord
+                  Set-ItemProperty -Path 'HKCU:\Control Panel\Desktop' -Name Win8DpiScaling -Value 1 -Type DWord
+                  Note 'Set the desktop DPI to 144 and turned on the Windows 8 DPI scaling flag'
+              } catch { Note ('Could not set the desktop DPI: ' + $_.Exception.Message) }
+              $p2 = Start-Process $exe -PassThru
+              $main2=[IntPtr]::Zero
+              $dl2=(Get-Date).AddSeconds(90)
+              do {
+                  foreach ($h in @([W]::ForPid([uint32]$p2.Id))) {
+                      if ([W]::Title($h) -notmatch 'ICS COMPARE') { continue }
+                      $s2 = Find-Id $h 'SourcePill'
+                      if (-not $s2) { $s2 = Cmp-El $h }
+                      if ($s2) { $main2 = $h; break }
+                  }
+                  if ($main2 -eq [IntPtr]::Zero) { Start-Sleep -Milliseconds 500 }
+              } while ($main2 -eq [IntPtr]::Zero -and (Get-Date) -lt $dl2 -and -not $p2.HasExited)
+              if ($main2 -eq [IntPtr]::Zero) { throw 'The app did not come back for the 150 percent pass' }
+              $dpi=[W]::GetDpiForWindow($main2)
+              Note ('150 percent pass: the window reports DPI ' + $dpi + ' (96 means the scaling did not take, 144 is 150 percent)')
+              Start-Sleep -Seconds 2
+              [void][W]::ShowWindow($main2,3); Start-Sleep -Milliseconds 1200
+              Note ('150 percent pass: maximized bounds ' + (Bounds $main2))
+              $cmpB=Cmp-El $main2
+              if ($cmpB) { $br=$cmpB.Current.BoundingRectangle; Note ('150 percent pass: Compare button ' + [int]$br.Width + 'x' + [int]$br.Height + ' px at ' + [int]$br.Left + ',' + [int]$br.Top) }
+              $waitUntil2=(Get-Date).AddMinutes(4)
+              do {
+                  $cmpNow2=Cmp-El $main2
+                  if ($cmpNow2 -and $cmpNow2.Current.IsEnabled) { break }
+                  Start-Sleep -Milliseconds 500
+              } while ((Get-Date) -lt $waitUntil2)
+              Shot-Win $main2 'shot-03-dpi150-before-compare.png'
+              Header-Geometry $main2 'Before any comparison at 150 percent'
+              $sw2=[Diagnostics.Stopwatch]::StartNew()
+              try { Invoke-El (Cmp-El $main2) } catch { Note ('The compare at 150 percent refused: ' + $_.Exception.Message) }
+              $done2=$false
+              do {
+                  if (-not (Pump $main2)) { Start-Sleep -Milliseconds 150; continue }
+                  $n2=@(Names $main2)
+                  $cmp2=Cmp-El $main2
+                  $fin2=$n2 | Where-Object { $_ -match '^Compared ' } | Select-Object -First 1
+                  if ($fin2 -and $cmp2 -and $cmp2.Current.IsEnabled -and $sw2.Elapsed.TotalSeconds -gt 1) { $done2=$true; break }
+                  Start-Sleep -Milliseconds 150
+              } while ($sw2.Elapsed.TotalSeconds -lt 300)
+              Note ('Compare at 150 percent finished in ' + [Math]::Round($sw2.Elapsed.TotalSeconds,2) + ' s, done=' + $done2)
+              Start-Sleep -Milliseconds 1500
+              Shot-Win $main2 'shot-03-dpi150-rest.png'
+              Shot-Screen 'shot-03-dpi150-rest-screen.png'
+              Header-Geometry $main2 'At rest at 150 percent'
+              Footer-Lines $main2 'At rest at 150 percent'
+              Leftover-Check $main2 'At rest at 150 percent'
+              if ($dpi -ne 144) {
+                  Note 'The window did not take the 150 percent scaling, so the next frame is the geometry proxy: the same window at 683x467, which is the logical width of a 1024 px screen at 150 percent'
+                  [void][W]::MoveWindow($main2,0,0,683,467,$true); Start-Sleep -Milliseconds 1200
+                  Shot-Win $main2 'shot-03b-683x467-proxy.png'
+                  Header-Geometry $main2 'Proxy 683x467'
+                  Footer-Lines $main2 'Proxy 683x467'
+              }
 
-              $tf=Find-Id $main 'TypeFilter'
-              if ($tf) { try { Click-El $tf; Start-Sleep -Milliseconds 1000 } catch { Note 'Scope click refused' }; Shot-Screen 'shot-07-scope-popover-screen.png'; Roll $main 1.2; try { Click-El $tf } catch {} }
-              Note ('Scope popover text: ' + ((Names $main | Where-Object { $_ -match '(?i)objects|differences|^All$|^None$' }) -join ' | '))
-              Shot-Win $main 'shot-08-final.png'
-              Roll $main 1
-              Note ('Frames captured: ' + $script:fn)
               try {
                   Compress-Archive -Path (Join-Path $PWD ($out + '/frames/*')) -DestinationPath (Join-Path $PWD ($out + '/frames.zip')) -Force
                   Note ('frames.zip is ' + [Math]::Round((Get-Item (Join-Path $PWD ($out + '/frames.zip'))).Length/1MB,2) + ' MB')
@@ -757,6 +870,7 @@ jobs:
           } finally {
               $script:lines | Set-Content (Join-Path $out 'launch.txt') -Encoding UTF8
               if (-not $p.HasExited) { Stop-Process -Id $p.Id -Force }
+              if ($p2 -and -not $p2.HasExited) { Stop-Process -Id $p2.Id -Force }
           }
       - name: Save the launch evidence to the branch
         if: always()
@@ -764,7 +878,7 @@ jobs:
         run: |
           git config user.email 'actions@github.com'
           git config user.name 'ui-matrix'
-          git add -f ci/evidence-design-e446d9ed
+          git add -f ci/evidence-design-c27167c8
           git commit -m 'evidence: the launch of the build under test [skip ci]'
           if ($LASTEXITCODE -ne 0) { Write-Host 'nothing new to commit' }
           git pull --rebase origin ci/windows-ui-smoke
@@ -774,6 +888,6 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: launch-evidence-design-e446d9ed
-          path: ci/evidence-design-e446d9ed
+          name: launch-evidence-design-c27167c8
+          path: ci/evidence-design-c27167c8
           if-no-files-found: warn
