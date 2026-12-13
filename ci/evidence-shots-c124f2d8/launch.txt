@@ -1,0 +1,129 @@
+﻿Seed generator written: 9264 bytes, sha256 FB06F138B8DAF2E225DD58CF0A91A25EAD418943921E1D20225C5D712AE12974
+Seed scripts generated in 0.8 s
+Seeded Rig654Source in 16.8 s from 6180058 bytes of script
+Seed facts Rig654Source tables/views/procs/functions/module chars: 577|83|3240|14|5813480
+Seeded Rig654Target in 16.4 s from 6180078 bytes of script
+Seed facts Rig654Target tables/views/procs/functions/module chars: 577|83|3240|14|5813487
+- photographed rig-01-native.png
+FileVersion: 3.3.14.0
+Window version text: ICS COMPARE 3.3.14
+Exception-text matches: 0
+Pills: Rig654Source | Rig654Target | (localdb)\MSSQLLocalDB / Rig654Source | (localdb)\MSSQLLocalDB / Rig654Target
+- photographed shot-00-ready.png
+Flow: one compare, then the screens the user will judge
+At 0.35 s: Starting… | Reading both databases... | COMPARING
+At 1.1 s: Reading source: tables and columns… | Reading both databases... | COMPARING
+At 2.2 s: Reading target: indexes… | Reading both databases... | COMPARING
+At 2.9 s: Reading source: keys and constraints… | Reading both databases... | COMPARING
+At 3.34 s: Reading source: views, procedures and functions… | Reading both databases... | COMPARING
+At 4.43 s: Reading target: permissions… | Reading both databases... | COMPARING
+At 5.26 s: Read at 09:16:53. | Compared 4912 objects · 9 changed · 4.4 s
+Compare finished in 5.28 s, done=True
+- photographed shot-01-rest.png
+At rest, footer: 8 of 9 objects selected | 1 removal from the target starts unticked. 3906 identical objects are hidden. Nothing has been run. | Compared 4912 objects · 9 changed · 4.4 s
+At rest, cards: Different | Only in source | Only in target | Changed objects | 9 | 7 | 1
+Clicked the Different card
+- photographed shot-02-card-selected.png
+With the card selected, list rows: T010, T030, T040, V010, P0010, P0011, F010
+Selected T010
+- photographed shot-03-row-selected.png
+Opening the apply confirmation with the default selection, which carries no drops
+Run on target clicked
+- photographed shot-04-apply-no-drops.png
+- photographed the screen as shot-04b-apply-no-drops-screen.png
+Apply dialog text, default selection: Something went wrong.
+
+System.Windows.Markup.XamlParseException: Set property 'System.Windows.Documents.Run.Text' threw an exception.
+ ---> System.InvalidOperationException: A TwoWay or OneWayToSource binding cannot work on the read-only property 'Item' of type 'SchemaCompare.Desktop.Localization.LocalizationService'.
+   at MS.Internal.Data.PropertyPathWorker.CheckReadOnly(Object item, Object info)
+   at MS.Internal.Data.PropertyPathWorker.ReplaceItem(Int32 k, Object newO, Object parent)
+   at MS.Internal.Data.PropertyPathWorker.UpdateSourceValueState(Int32 k, ICollectionView collectionView, Object newValue, Boolean isASubPropertyChange)
+   at System.Windows.Data.BindingExpression.Activate(Object item)
+   at System.Windows.Data.BindingExpression.AttachToContext(AttachAttempt attempt)
+   at System.Windows.Data.BindingExpression.AttachOverride(DependencyObject target, DependencyProperty dp)
+   at System.Windows.Data.BindingExpressionBase.Attach(DependencyObject target, DependencyProperty dp)
+   at System.Windows.DependencyObject.SetValueCommon(DependencyProperty dp, Object value, PropertyMetadata metadata, Boolean coerceWithDeferredReference, Boolean coerceWithCurrentValue, OperationType operationType, Boolean isInternal)
+   at System.Windows.DependencyObject.SetValue(DependencyProperty dp, Object value)
+   at MS.Internal.Xaml.Runtime.ClrObjectRuntime.SetValue(Object inst, XamlMember property, Object value)
+   --- End of inner exception stack trace ---
+   at System.Windows.Markup.XamlReader.RewrapException(Exception e, IXamlLineInfo lineInfo, Uri baseUri)
+   at System.Windows.Markup.WpfXamlLoader.Load(XamlReader xamlReader, IXamlObjectWriterFactory writerFactory, Boolean skipJournaledProperties, Object rootObject, XamlObjectWriterSettings settings, Uri baseUri)
+   at System.Windows.Markup.WpfXamlLoader.LoadBaml(XamlReader xamlReader, Boolean skipJournaledProperties, Object rootObject, XamlAccessLevel accessLevel, Uri baseUri)
+   at System.Windows.Markup.XamlReader.LoadBaml(Stream stream, ParserContext parserContext, Object parent, Boolean closeStream)
+   at System.Windows.Application.LoadComponent(Object component, Uri resourceLocator)
+   at SchemaCompare.App.ConfirmApplyWindow.InitializeComponent()
+   at SchemaCompare.App.ConfirmApplyWindow..ctor(ApplyViewModel apply)
+   at SchemaCompare.App.MainWindow.OnApply(Object sender, RoutedEventArgs e)
+   at System.Windows.EventRoute.InvokeHandlersImpl(Object source, RoutedEventArgs args, Boolean reRaised)
+   at System.Windows.UIElement.RaiseEventImpl(DependencyObject sender, RoutedEventArgs args)
+   at System.Windows.Controls.Primitives.ButtonBase.OnClick()
+   at System.Windows.Controls.Button.OnClick()
+   at System.Windows.Controls.Primitives.ButtonBase.OnMouseLeftButtonUp(MouseButtonEventArgs e)
+   at System.Windows.RoutedEventArgs.InvokeHandler(Delegate handler, Object target)
+   at System.Windows.EventRoute.InvokeHandlersImpl(Object source, RoutedEventArgs args, Boolean reRaised)
+   at System.Windows.UIElement.ReRaiseEventAs(DependencyObject sender, RoutedEventArgs args, RoutedEvent newEvent)
+   at System.Windows.RoutedEventArgs.InvokeHandler(Delegate handler, Object target)
+   at System.Windows.EventRoute.InvokeHandlersImpl(Object source, RoutedEventArgs args, Boolean reRaised)
+   at System.Windows.UIElement.RaiseEventImpl(DependencyObject sender, RoutedEventArgs args)
+   at System.Windows.UIElement.RaiseTrustedEvent(RoutedEventArgs args)
+   at System.Windows.Input.InputManager.ProcessStagingArea()
+   at System.Windows.Input.InputProviderSite.ReportInput(InputReport inputReport)
+   at System.Windows.Interop.HwndMouseInputProvider.ReportInput(IntPtr hwnd, InputMode mode, Int32 timestamp, RawMouseActions actions, Int32 x, Int32 y, Int32 wheel)
+   at System.Windows.Interop.HwndMouseInputProvider.FilterMessage(IntPtr hwnd, WindowMessage msg, IntPtr wParam, IntPtr lParam, Boolean handled)
+   at System.Windows.Interop.HwndSource.InputFilterMessage(IntPtr hwnd, Int32 msg, IntPtr wParam, IntPtr lParam, Boolean& handled)
+   at MS.Win32.HwndWrapper.WndProc(IntPtr hwnd, Int32 msg, IntPtr wParam, IntPtr lParam, Boolean& handled)
+   at System.Windows.Threading.ExceptionWrapper.InternalRealCall(Delegate callback, Object args, Int32 numArgs)
+   at System.Windows.Threading.ExceptionWrapper.TryCatchWhen(Object source, Delegate callback, Object args, Int32 numArgs, Delegate catchHandler) | dropped from the target | runnervm97w80\LOCALDB#26B210F8 / Rig654Source | runnervm97w80\LOCALDB#26B210F8 / Rig654Target | 1 removal from the target starts unticked. 3906 identical objects are hidden. Nothing has been run. | Run on target... | Run on target...
+After ESC, Compare enabled: True
+Selecting the removal so the script carries a drop, then reopening the apply confirmation
+Selected OnlySource
+- photographed shot-05-apply-with-drops.png
+- photographed the screen as shot-05b-apply-with-drops-screen.png
+Apply dialog text, with a drop: Something went wrong.
+
+System.Windows.Markup.XamlParseException: Set property 'System.Windows.Documents.Run.Text' threw an exception.
+ ---> System.InvalidOperationException: A TwoWay or OneWayToSource binding cannot work on the read-only property 'Item' of type 'SchemaCompare.Desktop.Localization.LocalizationService'.
+   at MS.Internal.Data.PropertyPathWorker.CheckReadOnly(Object item, Object info)
+   at MS.Internal.Data.PropertyPathWorker.ReplaceItem(Int32 k, Object newO, Object parent)
+   at MS.Internal.Data.PropertyPathWorker.UpdateSourceValueState(Int32 k, ICollectionView collectionView, Object newValue, Boolean isASubPropertyChange)
+   at System.Windows.Data.BindingExpression.Activate(Object item)
+   at System.Windows.Data.BindingExpression.AttachToContext(AttachAttempt attempt)
+   at System.Windows.Data.BindingExpression.AttachOverride(DependencyObject target, DependencyProperty dp)
+   at System.Windows.Data.BindingExpressionBase.Attach(DependencyObject target, DependencyProperty dp)
+   at System.Windows.DependencyObject.SetValueCommon(DependencyProperty dp, Object value, PropertyMetadata metadata, Boolean coerceWithDeferredReference, Boolean coerceWithCurrentValue, OperationType operationType, Boolean isInternal)
+   at System.Windows.DependencyObject.SetValue(DependencyProperty dp, Object value)
+   at MS.Internal.Xaml.Runtime.ClrObjectRuntime.SetValue(Object inst, XamlMember property, Object value)
+   --- End of inner exception stack trace ---
+   at System.Windows.Markup.XamlReader.RewrapException(Exception e, IXamlLineInfo lineInfo, Uri baseUri)
+   at System.Windows.Markup.WpfXamlLoader.Load(XamlReader xamlReader, IXamlObjectWriterFactory writerFactory, Boolean skipJournaledProperties, Object rootObject, XamlObjectWriterSettings settings, Uri baseUri)
+   at System.Windows.Markup.WpfXamlLoader.LoadBaml(XamlReader xamlReader, Boolean skipJournaledProperties, Object rootObject, XamlAccessLevel accessLevel, Uri baseUri)
+   at System.Windows.Markup.XamlReader.LoadBaml(Stream stream, ParserContext parserContext, Object parent, Boolean closeStream)
+   at System.Windows.Application.LoadComponent(Object component, Uri resourceLocator)
+   at SchemaCompare.App.ConfirmApplyWindow.InitializeComponent()
+   at SchemaCompare.App.ConfirmApplyWindow..ctor(ApplyViewModel apply)
+   at SchemaCompare.App.MainWindow.OnApply(Object sender, RoutedEventArgs e)
+   at System.Windows.EventRoute.InvokeHandlersImpl(Object source, RoutedEventArgs args, Boolean reRaised)
+   at System.Windows.UIElement.RaiseEventImpl(DependencyObject sender, RoutedEventArgs args)
+   at System.Windows.Controls.Primitives.ButtonBase.OnClick()
+   at System.Windows.Controls.Button.OnClick()
+   at System.Windows.Controls.Primitives.ButtonBase.OnMouseLeftButtonUp(MouseButtonEventArgs e)
+   at System.Windows.RoutedEventArgs.InvokeHandler(Delegate handler, Object target)
+   at System.Windows.EventRoute.InvokeHandlersImpl(Object source, RoutedEventArgs args, Boolean reRaised)
+   at System.Windows.UIElement.ReRaiseEventAs(DependencyObject sender, RoutedEventArgs args, RoutedEvent newEvent)
+   at System.Windows.RoutedEventArgs.InvokeHandler(Delegate handler, Object target)
+   at System.Windows.EventRoute.InvokeHandlersImpl(Object source, RoutedEventArgs args, Boolean reRaised)
+   at System.Windows.UIElement.RaiseEventImpl(DependencyObject sender, RoutedEventArgs args)
+   at System.Windows.UIElement.RaiseTrustedEvent(RoutedEventArgs args)
+   at System.Windows.Input.InputManager.ProcessStagingArea()
+   at System.Windows.Input.InputProviderSite.ReportInput(InputReport inputReport)
+   at System.Windows.Interop.HwndMouseInputProvider.ReportInput(IntPtr hwnd, InputMode mode, Int32 timestamp, RawMouseActions actions, Int32 x, Int32 y, Int32 wheel)
+   at System.Windows.Interop.HwndMouseInputProvider.FilterMessage(IntPtr hwnd, WindowMessage msg, IntPtr wParam, IntPtr lParam, Boolean handled)
+   at System.Windows.Interop.HwndSource.InputFilterMessage(IntPtr hwnd, Int32 msg, IntPtr wParam, IntPtr lParam, Boolean& handled)
+   at MS.Win32.HwndWrapper.WndProc(IntPtr hwnd, Int32 msg, IntPtr wParam, IntPtr lParam, Boolean& handled)
+   at System.Windows.Threading.ExceptionWrapper.InternalRealCall(Delegate callback, Object args, Int32 numArgs)
+   at System.Windows.Threading.ExceptionWrapper.TryCatchWhen(Object source, Delegate callback, Object args, Int32 numArgs, Delegate catchHandler) | dropped from the target | runnervm97w80\LOCALDB#26B210F8 / Rig654Source | runnervm97w80\LOCALDB#26B210F8 / Rig654Target | 1 removal from the target starts unticked. 3906 identical objects are hidden. Nothing has been run. | Run on target... | Run on target...
+- photographed shot-06-after-dialogs.png
+- photographed the screen as shot-07-scope-popover-screen.png
+- photographed shot-07-scope-popover.png
+Scope popover text: Tables 5 of 578 objects | of 578 objects | Views 1 of 83 objects | of 83 objects | Procedures 2 of 3240 objects | of 3240 objects | Functions 1 of 14 objects | of 14 objects | Indexes 0 of 997 objects | of 997 objects | All | All | None | None | Objects | Drag to give the objects or the definitions more room | Changed objects | Changed objects | 8 of 9 objects selected | 1 removal from the target starts unticked. 3906 identical objects are hidden. Nothing has been run. | Compared 4912 objects · 9 changed · 4.4 s
+- photographed shot-08-final.png
