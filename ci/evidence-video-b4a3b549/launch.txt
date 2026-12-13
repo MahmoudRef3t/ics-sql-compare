@@ -1,0 +1,24 @@
+﻿Seed generator written: 9264 bytes, sha256 FB06F138B8DAF2E225DD58CF0A91A25EAD418943921E1D20225C5D712AE12974
+Seed scripts generated in 0.7 s
+Seeded Rig654Source in 15.9 s from 6180058 bytes of script
+Seed facts Rig654Source tables/views/procs/functions/module chars: 577|83|3240|14|5813480
+Seeded Rig654Target in 15.6 s from 6180078 bytes of script
+Seed facts Rig654Target tables/views/procs/functions/module chars: 577|83|3240|14|5813487
+- photographed rig-01-native.png
+FileVersion: 3.3.14.0
+Window version text: ICS COMPARE 3.3.14
+Exception-text matches: 0
+Pills: Rig654Source | Rig654Target | (localdb)\MSSQLLocalDB / Rig654Source | (localdb)\MSSQLLocalDB / Rig654Target
+- photographed video-01-ready.png
+Video: holding on the ready state so the cards and chips show their unread state
+Video: capturing the read
+Video: read done, footer 8 of 9 objects selected
+Video: clicked T010
+Video: clicked the long procedure P0010
+Video: clicking a change-strip mark
+Video: opening the scope popover
+Video: frames captured 104
+- photographed video-02-final.png
+Video: ffmpeg is not on the runner, building a GIF instead
+Video: gif written 16536741 bytes
+Video: rig-video.gif is 15.77 MB over 104 frames
