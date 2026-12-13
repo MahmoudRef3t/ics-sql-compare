@@ -220,8 +220,15 @@ jobs:
               Sql master "IF DB_ID('$dbName') IS NOT NULL THROW 50101, 'Rig database already exists, refusing to overwrite', 1;" | Out-Null
               Sql master "CREATE DATABASE [$dbName];" | Out-Null
               $t0=[Diagnostics.Stopwatch]::StartNew()
-              & sqlcmd -S $Server -d $dbName -b -l 180 -t 3600 -i $seedFile | Out-Null
-              if ($LASTEXITCODE -ne 0) { throw "The seed script failed on $dbName ($LASTEXITCODE)" }
+              $seedOut = & sqlcmd -S $Server -d $dbName -b -l 180 -t 3600 -i $seedFile 2>&1
+              $seedCode = $LASTEXITCODE
+              if ($seedCode -ne 0) {
+                  $seedText = @($seedOut | ForEach-Object { [string]$_ }) -join "`n"
+                  $seedText | Set-Content (Join-Path $out 'seed-error.txt') -Encoding UTF8
+                  $script:lines += ('Seed failed on ' + $dbName + ': ' + $seedText)
+                  $script:lines | Set-Content (Join-Path $out 'launch.txt') -Encoding UTF8
+                  throw "The seed script failed on $dbName ($seedCode)"
+              }
               Note ("Seeded $dbName in " + [Math]::Round($t0.Elapsed.TotalSeconds,1) + ' s from ' + (Get-Item $seedFile).Length + ' bytes of script')
               Note ("Seed facts $dbName tables/views/procs/functions/module chars: " + (Sql $dbName "SELECT (SELECT COUNT(*) FROM sys.tables WHERE is_ms_shipped=0), (SELECT COUNT(*) FROM sys.views), (SELECT COUNT(*) FROM sys.procedures), (SELECT COUNT(*) FROM sys.objects WHERE type IN ('FN','IF','TF')), (SELECT SUM(DATALENGTH(definition))/2 FROM sys.sql_modules);"))
           }
