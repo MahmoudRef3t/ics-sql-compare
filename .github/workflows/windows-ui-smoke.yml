@@ -27,7 +27,7 @@ jobs:
         run: |
           Add-Type -AssemblyName System.IO.Compression | Out-Null
           New-Item -ItemType Directory -Force -Path app | Out-Null
-          $expected = '15E638947A7C5D8E809C5D50C48B9F65E901FFB88B411C1004794CEE2A6E646E'
+          $expected = '864CE233549EAC748D578C4D770E2F4680E4EAE9BE91D859D9E198B645B693F3'
           $exePath = 'app/IcsCompare.exe'
           $chunks = @(Get-ChildItem -Path . -Filter 'chunk-*.b64' -File | Sort-Object Name)
           if ($chunks.Count -eq 0) { throw 'no build chunks on the branch, so there is nothing to launch' }
@@ -54,7 +54,7 @@ jobs:
         shell: powershell
         run: |
           $ErrorActionPreference = 'Stop'
-          $out = 'ci/evidence-probe-5c2e3053'
+          $out = 'ci/evidence-design-6c1ccd64'
           New-Item -ItemType Directory -Force -Path $out | Out-Null
           $script:lines = @()
           @'
@@ -812,7 +812,7 @@ jobs:
               Header-Geometry $main 'At rest 1024x700'
               Footer-Lines $main 'At rest 1024x700'
               Leftover-Check $main 'At rest 1024x700'
-              Note 'Round five: why the source pill does not open, one probe at a time'
+              Note 'Round four: the picker must open, every panel must close, and the menu must open over the type filter'
               function WinList([System.Diagnostics.Process]$proc) {
                   $ws=@([W]::ForPid([uint32]$proc.Id))
                   $parts=@()
@@ -822,6 +822,16 @@ jobs:
                   }
                   return ($ws.Count.ToString() + ' window(s): ' + ($parts -join ' ; '))
               }
+              function RealWindows([System.Diagnostics.Process]$proc) {
+                  $ws=@([W]::ForPid([uint32]$proc.Id)); $real=0; $small=@()
+                  foreach ($w in $ws) {
+                      $r=New-Object 'W+RECT'; [void][W]::GetWindowRect($w,[ref]$r)
+                      $ww=$r.Right-$r.Left; $hh=$r.Bottom-$r.Top
+                      if ($ww -ge 200 -and $hh -ge 200) { $real++ } else { $small += ('[' + [W]::Title($w) + '] ' + $ww + 'x' + $hh + ' at ' + $r.Left + ',' + $r.Top) }
+                  }
+                  $sm = if ($small.Count -gt 0) { $small -join ' ; ' } else { 'none' }
+                  return ('real top-level windows=' + $real + ' ; small windows: ' + $sm)
+              }
               function NameSet([IntPtr]$h) { @(Names $h | Where-Object { $_ } | Select-Object -Unique | Sort-Object) }
               function NewNames([IntPtr]$h,$base) { $now=NameSet $h; @($now | Where-Object { $base -notcontains $_ }) }
               function Count-El([IntPtr]$h) {
@@ -830,6 +840,15 @@ jobs:
               function El-Desc($el) {
                   if (-not $el) { return 'none' }
                   try { $c=$el.Current; return ('name=[' + $c.Name + '] id=[' + $c.AutomationId + '] type=' + $c.ControlType.ProgrammaticName + ' rect=' + [int]$c.BoundingRectangle.Left + ',' + [int]$c.BoundingRectangle.Top + ' ' + [int]$c.BoundingRectangle.Width + 'x' + [int]$c.BoundingRectangle.Height) } catch { return 'unreadable' }
+              }
+              function Find-Like([IntPtr]$h,[string]$pattern) {
+                  try {
+                      $root=[System.Windows.Automation.AutomationElement]::FromHandle($h)
+                      foreach ($el in $root.FindAll([System.Windows.Automation.TreeScope]::Descendants,[System.Windows.Automation.Condition]::TrueCondition)) {
+                          try { $c=$el.Current; if (($c.Name -match $pattern) -or ($c.AutomationId -match $pattern)) { return $el } } catch {}
+                      }
+                  } catch {}
+                  return $null
               }
               function NewElements([IntPtr]$h,$base) {
                   $list=@()
@@ -850,132 +869,200 @@ jobs:
                       return ('name=[' + $c.Name + '] id=[' + $c.AutomationId + '] type=' + $c.ControlType.ProgrammaticName + $extra)
                   } catch { return ('focus unreadable: ' + $_.Exception.Message) }
               }
+              function Focus-IsEdit() {
+                  try { $f=[System.Windows.Automation.AutomationElement]::FocusedElement; return ($f.Current.ControlType.ProgrammaticName -eq 'ControlType.Edit') } catch { return $false }
+              }
               function Park([IntPtr]$h) {
                   $r=New-Object 'W+RECT'; [void][W]::GetWindowRect($h,[ref]$r)
                   [void][W]::SetCursorPos([int]($r.Left + ($r.Right-$r.Left)/2), [int](($r.Top + $r.Bottom)/2 + 200))
                   Start-Sleep -Milliseconds 450
               }
-              function Verdict([IntPtr]$h,[System.Diagnostics.Process]$proc,[string]$tag,$base,$shot) {
-                  $n=NewNames $h $base
-                  Note ($tag + ' -> ' + (Count-El $h) + ' elements, ' + $n.Count + ' new names, ' + (WinList $proc))
-                  if ($n.Count -gt 0) {
-                      $ne=NewElements $h $base
-                      Note ($tag + ' -> the new controls: ' + ($ne -join ' | '))
-                  }
-                  if ($shot) { Shot-Win $h $shot; Shot-Screen ($shot -replace '\.png$','-screen.png') }
-                  return $n.Count
-              }
               function Click-Point([IntPtr]$h,[System.Diagnostics.Process]$proc,[int]$x,[int]$y,[string]$tag,$base,$shot) {
                   [void][W]::SetForegroundWindow($h); Start-Sleep -Milliseconds 250
                   [void][W]::SetCursorPos($x,$y); Start-Sleep -Milliseconds 200
                   [W]::Click($x,$y)
-                  Start-Sleep -Milliseconds 1800
-                  return [int](Verdict $h $proc ($tag + ' clicked ' + $x + ',' + $y) $base $shot)
+                  Start-Sleep -Milliseconds 1500
+                  $n=NewNames $h $base
+                  Note ($tag + ': clicked ' + $x + ',' + $y)
+                  Note ($tag + ': ' + (WinList $proc))
+                  Note ($tag + ': ' + (RealWindows $proc))
+                  Note ($tag + ': elements now ' + (Count-El $h) + ' ; new names (' + $n.Count + '): ' + ($n -join ' | '))
+                  if ($shot) { Shot-Win $h $shot; Shot-Screen ($shot -replace '\.png$','-screen.png') }
+                  return $n.Count
               }
               function Press-Escape([IntPtr]$h) {
                   [void][W]::SetForegroundWindow($h); Start-Sleep -Milliseconds 300
                   [System.Windows.Forms.SendKeys]::SendWait('{ESC}'); Start-Sleep -Milliseconds 1400
               }
-              function Reset-At-Rest([IntPtr]$h,[System.Diagnostics.Process]$proc,[string]$tag,$base) {
+              function Open-Panel($el,[IntPtr]$h,[System.Diagnostics.Process]$proc,[string]$tag,$base,$shot) {
+                  if (-not $el) { Note ($tag + ': the control was not found, so nothing was clicked'); return -1 }
+                  $r=$el.Current.BoundingRectangle
+                  if ($r.IsEmpty) { Note ($tag + ': the control has no bounds'); return -1 }
+                  return [int](Click-Point $h $proc ([int]($r.Left+$r.Width/2)) ([int]($r.Top+$r.Height/2)) $tag $base $shot)
+              }
+              function Outside-Point([IntPtr]$h,$base) {
+                  $r=New-Object 'W+RECT'; [void][W]::GetWindowRect($h,[ref]$r)
+                  $xs=@(); $ys=@()
+                  try {
+                      $root=[System.Windows.Automation.AutomationElement]::FromHandle($h)
+                      foreach ($el in $root.FindAll([System.Windows.Automation.TreeScope]::Descendants,[System.Windows.Automation.Condition]::TrueCondition)) {
+                          try { $c=$el.Current; if ($c.Name -and ($base -notcontains $c.Name)) { $b=$c.BoundingRectangle; if (-not $b.IsEmpty) { $xs += [int]$b.Left; $xs += [int]$b.Right; $ys += [int]$b.Top; $ys += [int]$b.Bottom } } } catch {}
+                      }
+                  } catch {}
+                  if ($xs.Count -eq 0) { return @([int]($r.Left+40), [int]($r.Bottom-70)) }
+                  $minx=($xs | Measure-Object -Minimum).Minimum; $maxx=($xs | Measure-Object -Maximum).Maximum
+                  $miny=($ys | Measure-Object -Minimum).Minimum; $maxy=($ys | Measure-Object -Maximum).Maximum
+                  Note ('  the elements the panel adds occupy x=' + $minx + '..' + $maxx + ' y=' + $miny + '..' + $maxy + ' ; the window is x=' + $r.Left + '..' + $r.Right + ' y=' + $r.Top + '..' + $r.Bottom)
+                  if (($r.Bottom - 20) -gt ($maxy + 20)) { return @([int](($r.Left + $r.Right)/2), [int](($maxy + $r.Bottom)/2)) }
+                  if (($miny - 20) -gt ($r.Top + 20)) { return @([int](($r.Left + $r.Right)/2), [int](($r.Top + $miny)/2)) }
+                  if (($minx - 20) -gt ($r.Left + 20)) { return @([int](($r.Left + $minx)/2), [int](($r.Top + $r.Bottom)/2)) }
+                  if (($r.Right - 20) -gt ($maxx + 20)) { return @([int](($maxx + $r.Right)/2), [int](($r.Top + $r.Bottom)/2)) }
+                  return @([int]($r.Left+40), [int]($r.Bottom-70))
+              }
+              function Ensure-Closed([IntPtr]$h,[System.Diagnostics.Process]$proc,[string]$tag,$base) {
                   $n=NewNames $h $base
-                  if ($n.Count -eq 0) { return }
-                  Note ($tag + ': still ' + $n.Count + ' extra names, pressing Escape')
+                  if ($n.Count -eq 0) { return 0 }
+                  Note ($tag + ': still open, ' + $n.Count + ' extra names ; pressing Escape')
                   Press-Escape $h
                   $n=NewNames $h $base
-                  if ($n.Count -gt 0) {
-                      $r=New-Object 'W+RECT'; [void][W]::GetWindowRect($h,[ref]$r)
-                      [void](Click-Point $h $proc ([int]($r.Left+40)) ([int]($r.Bottom-70)) ($tag + ': fallback click') $base $null)
-                  }
-                  Note ($tag + ': back to ' + (Count-El $h) + ' elements, ' + (NewNames $h $base).Count + ' extra names')
+                  if ($n.Count -eq 0) { Note ($tag + ': Escape closed it'); return 0 }
+                  $r=New-Object 'W+RECT'; [void][W]::GetWindowRect($h,[ref]$r)
+                  [void](Click-Point $h $proc ([int]($r.Left+40)) ([int]($r.Bottom-70)) ($tag + ': fallback click at the bottom left') $base $null)
+                  $n=NewNames $h $base
+                  Note ($tag + ': after the fallback it still has ' + $n.Count + ' extra names')
+                  return $n.Count
               }
               Park $main
               $base=NameSet $main
-              Note ('At rest: ' + (WinList $p) + ' ; ' + (Count-El $main) + ' elements, ' + $base.Count + ' named')
+              Note ('At rest: ' + (WinList $p))
+              Note ('At rest: ' + (RealWindows $p))
+              Note ('At rest: ' + $base.Count + ' distinct named elements, ' + (Count-El $main) + ' elements in the tree')
+              Note 'The whole tree at rest, so every control in the log can be named:'
+              try {
+                  $root=[System.Windows.Automation.AutomationElement]::FromHandle($main)
+                  foreach ($el in $root.FindAll([System.Windows.Automation.TreeScope]::Descendants,[System.Windows.Automation.Condition]::TrueCondition)) {
+                      try { $c=$el.Current; if ($c.Name -or $c.AutomationId) { Note ('  el type=' + $c.ControlType.ProgrammaticName + ' id=[' + $c.AutomationId + '] name=[' + $c.Name + '] rect=' + [int]$c.BoundingRectangle.Left + ',' + [int]$c.BoundingRectangle.Top + ' ' + [int]$c.BoundingRectangle.Width + 'x' + [int]$c.BoundingRectangle.Height) } } catch {}
+                  }
+              } catch { Note ('The tree dump failed: ' + $_.Exception.Message) }
               $pill=Find-Id $main 'SourcePill'
-              $tpill=Find-Id $main 'TargetPill'
+              if (-not $pill) { $pill=Find-Name $main 'Source database' }
+              if (-not $pill) { $pill=Find-Like $main '(?i)source' }
               Note ('The source pill: ' + (El-Desc $pill))
+              $tpill=Find-Id $main 'TargetPill'
+              if (-not $tpill) { $tpill=Find-Name $main 'Target database' }
+              if (-not $tpill) { $tpill=Find-Like $main '(?i)target' }
               Note ('The target pill: ' + (El-Desc $tpill))
-              $root=[System.Windows.Automation.AutomationElement]::FromHandle($main)
-              foreach ($el in $root.FindAll([System.Windows.Automation.TreeScope]::Descendants,[System.Windows.Automation.Condition]::TrueCondition)) {
-                  try { $c=$el.Current; $b=$c.BoundingRectangle; if ($c.Name -and $c.Name.Length -le 2 -and $b.Left -ge 280 -and $b.Right -le 500 -and $b.Top -ge 31 -and $b.Bottom -le 90) { Note ('  glyph inside the source pill: ' + (El-Desc $el)) } } catch {}
-              }
-
-              Note 'PROBE A the source pill through its own invoke pattern, no mouse at all'
-              $inv=$null
-              if ($pill -and $pill.TryGetCurrentPattern([System.Windows.Automation.InvokePattern]::Pattern,[ref]$inv)) {
-                  Note 'PROBE A: the pill exposes InvokePattern, invoking it'
-                  try { $inv.Invoke() } catch { Note ('PROBE A: invoke threw ' + $_.Exception.Message) }
-                  Start-Sleep -Milliseconds 1800
-                  [void](Verdict $main $p 'PROBE A after Invoke()' $base 'probe-a-invoke.png')
-              } else { Note 'PROBE A: the pill exposes no InvokePattern' }
-              Reset-At-Rest $main $p 'PROBE A' $base
-
-              Note 'PROBE B the source pill from the keyboard'
-              if ($pill) {
-                  try { $pill.SetFocus(); Start-Sleep -Milliseconds 500 } catch { Note ('PROBE B: SetFocus threw ' + $_.Exception.Message) }
-                  Note ('PROBE B: ' + (Focus-Info))
-                  [void][W]::SetForegroundWindow($main); Start-Sleep -Milliseconds 300
-                  [System.Windows.Forms.SendKeys]::SendWait(' '); Start-Sleep -Milliseconds 1800
-                  [void](Verdict $main $p 'PROBE B after Space on the focused pill' $base 'probe-b-space.png')
-                  Reset-At-Rest $main $p 'PROBE B' $base
-              }
-
-              Note 'PROBE C the top left corner of the source pill, clear of the arrow and the chevron'
-              [void](Click-Point $main $p 287 38 'PROBE C' $base 'probe-c-corner.png')
-              Reset-At-Rest $main $p 'PROBE C' $base
-
-              Note 'PROBE D the chevron glyph at the right edge of the source pill'
-              [void](Click-Point $main $p 485 60 'PROBE D' $base 'probe-d-chevron.png')
-              Reset-At-Rest $main $p 'PROBE D' $base
-
-              Note 'PROBE E the bottom right of the source pill, clear of the arrow'
-              [void](Click-Point $main $p 495 84 'PROBE E' $base 'probe-e-bottomright.png')
-              Reset-At-Rest $main $p 'PROBE E' $base
-
-              Note 'PROBE F the arrow glyph itself, with a longer wait'
-              [void][W]::SetForegroundWindow($main); Start-Sleep -Milliseconds 250
-              [void][W]::SetCursorPos(390,60); Start-Sleep -Milliseconds 200
-              [W]::Click(390,60)
-              Start-Sleep -Milliseconds 3500
-              [void](Verdict $main $p 'PROBE F after a click at 390,60 and a 3.5 s wait' $base 'probe-f-arrow.png')
-              Reset-At-Rest $main $p 'PROBE F' $base
-
-              Note 'PROBE G the source pill while the target panel is already open'
-              $to=[int](Click-Point $main $p 658 60 'PROBE G: open the target panel first' $base 'probe-g-target-open.png')
-              Note ('PROBE G: the target panel added ' + $to + ' names')
-              if ($to -gt 0) {
-                  Note ('PROBE G: the search box focus reads ' + (Focus-Info))
-                  [System.Windows.Forms.SendKeys]::SendWait('T01'); Start-Sleep -Milliseconds 900
-                  Note ('PROBE G: after typing T01 into the target search box: ' + (Focus-Info))
-                  Shot-Win $main 'probe-g-target-typed.png'
-                  [System.Windows.Forms.SendKeys]::SendWait('^a{BACKSPACE}'); Start-Sleep -Milliseconds 700
-                  Note ('PROBE G: after clearing the box: ' + (Focus-Info))
-                  $s2=[int](Click-Point $main $p 390 60 'PROBE G: now click the source pill while the target panel is open' $base 'probe-g-source-while-open.png')
-                  Note ('PROBE G: after clicking the source pill, ' + $s2 + ' names differ from the rest state')
-              }
-              Reset-At-Rest $main $p 'PROBE G' $base
-
-              Note 'PROBE H what one Escape leaves behind on the type filter'
               $tf=Find-Id $main 'TypeFilter'
-              if ($tf) {
-                  $r=$tf.Current.BoundingRectangle
-                  [void](Click-Point $main $p ([int]($r.Left+$r.Width/2)) ([int]($r.Top+$r.Height/2)) 'PROBE H: open the type filter' $base 'probe-h-filter-open.png')
-                  Note ('PROBE H: open state ' + (Count-El $main) + ' elements')
-                  Press-Escape $main
-                  $left=NewNames $main $base
-                  Note ('PROBE H: one Escape leaves ' + (Count-El $main) + ' elements and these names: ' + ($left -join ' | '))
-                  Shot-Win $main 'probe-h-after-one-escape.png'
-                  Note ('PROBE H: ' + (WinList $p))
-                  Press-Escape $main
-                  $left2=NewNames $main $base
-                  Note ('PROBE H: a second Escape leaves ' + (Count-El $main) + ' elements and these names: ' + ($left2 -join ' | '))
-                  Shot-Win $main 'probe-h-after-two-escapes.png'
-              } else { Note 'PROBE H: the type filter button was not found' }
-              Reset-At-Rest $main $p 'PROBE H' $base
+              if (-not $tf) { $tf=Find-Name $main 'Filter by object type' }
+              if (-not $tf) { $tf=Find-Like $main '(?i)object type' }
+              Note ('The type filter button: ' + (El-Desc $tf))
+              $menu=Find-Id $main 'MenuButton'
+              if (-not $menu) { $menu=Find-Name $main 'Recent pairs, snapshots, about the program' }
+              if (-not $menu) { $menu=Find-Like $main '(?i)recent pairs' }
+              Note ('The menu button: ' + (El-Desc $menu))
+              $win=New-Object 'W+RECT'; [void][W]::GetWindowRect($main,[ref]$win)
+              Note ('The window is at ' + $win.Left + ',' + $win.Top + ' ' + ($win.Right-$win.Left) + 'x' + ($win.Bottom-$win.Top))
+
+              Note 'CHECK 1 the source picker opens, and focus lands in its search box'
+              $o1=[int](Open-Panel $pill $main $p 'SOURCE PICKER: one click in the middle of the source pill' $base 'shot-02-source-picker.png')
+              Note ('SOURCE PICKER: the panel added ' + $o1 + ' names')
+              $ne=NewElements $main $base
+              Note ('SOURCE PICKER: the elements it adds (' + $ne.Count + '): ' + ($ne -join ' | '))
+              Note ('SOURCE PICKER: ' + (Focus-Info))
+              if (Focus-IsEdit) {
+                  [System.Windows.Forms.SendKeys]::SendWait('T01'); Start-Sleep -Milliseconds 900
+                  Note ('SOURCE PICKER: after typing T01 the focus reads ' + (Focus-Info))
+                  Shot-Win $main 'shot-02-source-picker-typed.png'
+                  [System.Windows.Forms.SendKeys]::SendWait('^a{BACKSPACE}'); Start-Sleep -Milliseconds 700
+                  Note ('SOURCE PICKER: after clearing the box the focus reads ' + (Focus-Info))
+              } else { Note 'SOURCE PICKER: focus is not in an edit control, so I did not type into it' }
+              Shot-Win $main 'shot-02-source-picker-open.png'
+              Note 'CHECK 2 the source picker closes on a click outside it'
+              $pt=Outside-Point $main $base
+              $sc1=[int](Click-Point $main $p ([int]$pt[0]) ([int]$pt[1]) ('SOURCE PICKER: click outside the panel at ' + $pt[0] + ',' + $pt[1]) $base 'shot-03-source-after-scrim.png')
+              $k1=[int](Ensure-Closed $main $p 'SOURCE PICKER after the outside click' $base)
+              Note ('SOURCE PICKER close by an outside click: extra names ' + $k1 + ' (0 means closed)')
+              Shot-Win $main 'shot-03-source-closed.png'
+              Footer-Lines $main 'After closing the source picker'
+              Note 'CHECK 3 the source picker closes on Escape'
+              $o2=[int](Open-Panel $pill $main $p 'SOURCE PICKER: opened again' $base 'shot-03-source-reopened.png')
+              Note ('SOURCE PICKER reopened: the panel added ' + $o2 + ' names')
+              Press-Escape $main
+              $k2=[int](Ensure-Closed $main $p 'SOURCE PICKER after Escape' $base)
+              Note ('SOURCE PICKER close by Escape: extra names ' + $k2 + ' (0 means closed)')
+              Shot-Win $main 'shot-03-source-closed-by-escape.png'
+
+              Note 'CHECK 4 the target picker opens, and focus lands in its search box'
+              $o3=[int](Open-Panel $tpill $main $p 'TARGET PICKER: one click in the middle of the target pill' $base 'shot-04-target-picker.png')
+              Note ('TARGET PICKER: the panel added ' + $o3 + ' names')
+              $ne2=NewElements $main $base
+              Note ('TARGET PICKER: the elements it adds (' + $ne2.Count + '): ' + ($ne2 -join ' | '))
+              Note ('TARGET PICKER: ' + (Focus-Info))
+              Note 'CHECK 5 the target picker closes on a click outside it'
+              $pt2=Outside-Point $main $base
+              [void](Click-Point $main $p ([int]$pt2[0]) ([int]$pt2[1]) ('TARGET PICKER: click outside the panel at ' + $pt2[0] + ',' + $pt2[1]) $base 'shot-04-target-after-scrim.png')
+              $k3=[int](Ensure-Closed $main $p 'TARGET PICKER after the outside click' $base)
+              Note ('TARGET PICKER close by an outside click: extra names ' + $k3 + ' (0 means closed)')
+              Shot-Win $main 'shot-04-target-closed.png'
+              Note 'CHECK 6 the target picker closes on Escape'
+              $o4=[int](Open-Panel $tpill $main $p 'TARGET PICKER: opened again' $base 'shot-04-target-reopened.png')
+              Press-Escape $main
+              $k4=[int](Ensure-Closed $main $p 'TARGET PICKER after Escape' $base)
+              Note ('TARGET PICKER close by Escape: extra names ' + $k4 + ' (0 means closed)')
+
+              Note 'CHECK 7 the type filter opens and closes on a click outside it'
+              $o5=[int](Open-Panel $tf $main $p 'TYPE FILTER: one click on the filter button' $base 'shot-05-type-filter.png')
+              Note ('TYPE FILTER: the panel added ' + $o5 + ' names')
+              $pt3=Outside-Point $main $base
+              [void](Click-Point $main $p ([int]$pt3[0]) ([int]$pt3[1]) ('TYPE FILTER: click outside the panel at ' + $pt3[0] + ',' + $pt3[1]) $base 'shot-05-type-after-scrim.png')
+              $k5=[int](Ensure-Closed $main $p 'TYPE FILTER after the outside click' $base)
+              Note ('TYPE FILTER close by an outside click: extra names ' + $k5 + ' (0 means closed)')
+              Note 'CHECK 8 the type filter closes on Escape'
+              $o6=[int](Open-Panel $tf $main $p 'TYPE FILTER: opened again' $base 'shot-05-type-reopened.png')
+              Press-Escape $main
+              $k6=[int](Ensure-Closed $main $p 'TYPE FILTER after Escape' $base)
+              Note ('TYPE FILTER close by Escape: extra names ' + $k6 + ' (0 means closed)')
+              Shot-Win $main 'shot-05-type-closed.png'
+
+              Note 'CHECK 9 the menu opens in one click while the type filter is open'
+              $o7=[int](Open-Panel $tf $main $p 'MENU: the type filter is opened first' $base 'shot-06-before-menu.png')
+              Note ('MENU: the type filter added ' + $o7 + ' names before the menu click')
+              $mq=[int](Open-Panel $menu $main $p 'MENU: one click on the menu button with the type filter open' $base 'shot-06-menu-over-type-filter.png')
+              Note ('MENU: the click added ' + $mq + ' names')
+              $ne3=NewElements $main $base
+              Note ('MENU: the elements it adds (' + $ne3.Count + '): ' + ($ne3 -join ' | '))
+              Note ('MENU: ' + (Focus-Info))
+              Shot-Screen 'shot-06-menu-over-type-filter-screen.png'
+              Press-Escape $main
+              Note ('MENU: after Escape the elements it still adds: ' + (NewNames $main $base).Count)
+              Shot-Win $main 'shot-06-menu-after-escape.png'
+              $k7=[int](Ensure-Closed $main $p 'Everything after the menu check' $base)
+              Note ('After the menu check, extra names ' + $k7 + ' (0 means the window is back at rest)')
+              Shot-Win $main 'shot-06-back-at-rest.png'
+              Footer-Lines $main 'After the menu check'
+
+              Note 'CHECK 10 a panel goes down with the window when it is minimised'
+              $o8=[int](Open-Panel $tf $main $p 'MINIMISE: the type filter is opened first' $base 'shot-07-before-minimise.png')
+              Note ('MINIMISE: the type filter added ' + $o8 + ' names')
+              [void][W]::ShowWindow($main,6); Start-Sleep -Milliseconds 1800
+              Note ('MINIMISE: ' + (WinList $p))
+              Note ('MINIMISE: ' + (RealWindows $p))
+              Shot-Screen 'shot-07-minimised-with-panel-desktop.png'
+              [void][W]::ShowWindow($main,9); Start-Sleep -Milliseconds 1800
+              Note ('RESTORE: ' + (WinList $p))
+              Note ('RESTORE: ' + (RealWindows $p))
+              Note ('RESTORE: the panel still adds ' + (NewNames $main $base).Count + ' names, so it came back with the window')
+              Shot-Win $main 'shot-07-restored-with-panel.png'
+              Press-Escape $main
+              $k8=[int](Ensure-Closed $main $p 'After the minimise check' $base)
+              Note ('After the minimise check, extra names ' + $k8 + ' (0 means the window is back at rest)')
+
               Park $main
-              Shot-Win $main 'probe-i-rest-final.png'
-              Note ('Final: ' + (WinList $p) + ' ; ' + (Count-El $main) + ' elements, ' + (NewNames $main $base).Count + ' extra names')
-              Footer-Lines $main 'Final'
+              Start-Sleep -Milliseconds 600
+              Shot-Win $main 'shot-08-rest-final-1024x700.png'
+              Header-Geometry $main 'Final rest'
+              Footer-Lines $main 'Final rest'
+              Note ('Final: ' + (WinList $p) + ' ; ' + (RealWindows $p) + ' ; ' + $base.Count + ' named elements at rest, ' + (NewNames $main $base).Count + ' extra now')
 
               try {
                   Compress-Archive -Path (Join-Path $PWD ($out + '/frames/*')) -DestinationPath (Join-Path $PWD ($out + '/frames.zip')) -Force
@@ -993,7 +1080,7 @@ jobs:
         run: |
           git config user.email 'actions@github.com'
           git config user.name 'ui-matrix'
-          git add -f ci/evidence-probe-5c2e3053
+          git add -f ci/evidence-design-6c1ccd64
           git commit -m 'evidence: the launch of the build under test [skip ci]'
           if ($LASTEXITCODE -ne 0) { Write-Host 'nothing new to commit' }
           git pull --rebase origin ci/windows-ui-smoke
@@ -1003,6 +1090,6 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: launch-evidence-probe-5c2e3053
-          path: ci/evidence-probe-5c2e3053
+          name: launch-evidence-design-6c1ccd64
+          path: ci/evidence-design-6c1ccd64
           if-no-files-found: warn
