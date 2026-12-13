@@ -1,0 +1,213 @@
+﻿Seed generator written: 9264 bytes, sha256 FB06F138B8DAF2E225DD58CF0A91A25EAD418943921E1D20225C5D712AE12974
+Seed scripts generated in 0.9 s
+Seeded Rig654Source in 23.5 s from 6180058 bytes of script
+Seed facts Rig654Source tables/views/procs/functions/module chars: 577|83|3240|14|5813480
+Seeded Rig654Target in 15.2 s from 6180078 bytes of script
+Seed facts Rig654Target tables/views/procs/functions/module chars: 577|83|3240|14|5813487
+- photographed rig-01-native.png
+FileVersion: 3.3.14.0
+Window version text: ICS COMPARE 3.3.14
+Exception-text matches: 0
+Pills: (localdb)\MSSQLLocalDB / Rig654Source | (localdb)\MSSQLLocalDB / Rig654Target | Rig654Source | Rig654Target
+- photographed shot-00-ready.png
+Before any comparison: 58 elements in the header region
+Before any comparison header: [Changed objects] x=41 y=120 w=153 h=41 ControlType.Button
+Before any comparison header: [—] x=41 y=120 w=52 h=41 ControlType.Text
+Before any comparison header: [Changed objects] x=103 y=124 w=91 h=16 ControlType.Text
+Before any comparison header: [Nothing read yet] x=103 y=142 w=91 h=14 ControlType.Text
+Before any comparison header: [Different] x=760 y=132 w=57 h=16 ControlType.Button
+Before any comparison header: [—] x=760 y=132 w=11 h=16 ControlType.Text
+Before any comparison header: [Different] x=776 y=133 w=41 h=14 ControlType.Text
+Before any comparison header: [Only in source] x=821 y=132 w=82 h=16 ControlType.Button
+Before any comparison header: [—] x=821 y=132 w=11 h=16 ControlType.Text
+Before any comparison header: [Only in source] x=837 y=133 w=66 h=14 ControlType.Text
+Before any comparison header: [Only in target] x=907 y=132 w=80 h=16 ControlType.Button
+Before any comparison header: [—] x=907 y=132 w=11 h=16 ControlType.Text
+Before any comparison header: [Only in target] x=923 y=133 w=64 h=14 ControlType.Text
+Before any comparison header: [Objects] x=41 y=169 w=297 h=19 ControlType.Text
+Before any comparison header: [Filter by object type] x=365 y=167 w=34 h=24 ControlType.Button
+Before any comparison header: [—] x=348 y=173 w=9 h=13 ControlType.Text
+Before any comparison header: [SchemaCompare.Desktop.ViewModels.TypeCardViewModel] x=42 y=200 w=43 h=32 ControlType.DataItem
+Before any comparison header: [All, —] x=42 y=200 w=37 h=26 ControlType.Button
+Before any comparison header: [SchemaCompare.Desktop.ViewModels.TypeCardViewModel] x=85 y=200 w=59 h=32 ControlType.DataItem
+Before any comparison header: [Tables, —] x=85 y=200 w=53 h=26 ControlType.Button
+Before any comparison header: [SchemaCompare.Desktop.ViewModels.TypeCardViewModel] x=144 y=200 w=57 h=32 ControlType.DataItem
+Before any comparison header: [Views, —] x=144 y=200 w=51 h=26 ControlType.Button
+Before any comparison header: [SchemaCompare.Desktop.ViewModels.TypeCardViewModel] x=201 y=200 w=80 h=32 ControlType.DataItem
+Before any comparison header: [Procedures, —] x=201 y=200 w=74 h=26 ControlType.Button
+Before any comparison header: [SchemaCompare.Desktop.ViewModels.TypeCardViewModel] x=281 y=200 w=73 h=32 ControlType.DataItem
+Before any comparison header: [Functions, —] x=281 y=200 w=67 h=26 ControlType.Button
+Before any comparison header: [SchemaCompare.Desktop.ViewModels.TypeCardViewModel] x=354 y=200 w=66 h=32 ControlType.DataItem
+Before any comparison header: [Triggers, —] x=354 y=200 w=60 h=26 ControlType.Button
+Before any comparison header: [Object] x=66 y=246 w=278 h=13 ControlType.Text
+Before any comparison header: [Changes] x=358 y=246 w=38 h=13 ControlType.Text
+Before any comparison header: [Drag to give the objects or the definitions more room] x=411 y=165 w=9 h=443 ControlType.Thumb
+Before any comparison header: [SOURCE] x=443 y=205 w=36 h=13 ControlType.Text
+Before any comparison header: [(localdb)\MSSQLLocalDB / Rig654Source] x=487 y=205 w=188 h=14 ControlType.Text
+Before any comparison header: [Show all] x=687 y=203 w=57 h=18 ControlType.Button
+Before any comparison header: [Show all] x=696 y=205 w=39 h=14 ControlType.Text
+Before any comparison header: [Source definition] x=431 y=225 w=250 h=360 ControlType.Document
+Before any comparison header: [TARGET] x=719 y=205 w=34 h=13 ControlType.Text
+Before any comparison header: [(localdb)\MSSQLLocalDB / Rig654Target] x=761 y=205 w=185 h=14 ControlType.Text
+Before any comparison header: [Target definition] x=707 y=225 w=249 h=334 ControlType.Document
+Before any comparison header: [ICS COMPARE 3.3.14] x=70 y=52 w=124 h=18 ControlType.Text
+Before any comparison header: [Databases] x=200 y=53 w=52 h=15 ControlType.Text
+Before any comparison header: [Source database] x=280 y=31 w=220 h=59 ControlType.Button
+Before any comparison header: [SOURCE] x=293 y=40 w=180 h=11 ControlType.Text
+Before any comparison header: [Rig654Source] x=293 y=52 w=180 h=16 ControlType.Text
+Before any comparison header: [(localdb)\MSSQLLocalDB · Windows login] x=293 y=69 w=180 h=13 ControlType.Text
+Before any comparison header: [▾] x=481 y=54 w=8 h=12 ControlType.Text
+Before any comparison header: [Target database] x=548 y=31 w=219 h=59 ControlType.Button
+Before any comparison header: [TARGET] x=561 y=40 w=179 h=11 ControlType.Text
+Before any comparison header: [Rig654Target] x=561 y=52 w=179 h=16 ControlType.Text
+Before any comparison header: [(localdb)\MSSQLLocalDB · Windows login] x=561 y=69 w=179 h=13 ControlType.Text
+Before any comparison header: [▾] x=748 y=54 w=8 h=12 ControlType.Text
+Before any comparison header: [Swap source and target] x=508 y=45 w=32 h=32 ControlType.Button
+Before any comparison header: [⇆] x=518 y=51 w=13 h=19 ControlType.Text
+Before any comparison header: [Compare] x=781 y=31 w=96 h=59 ControlType.Button
+Before any comparison header: [Compare] x=803 y=52 w=51 h=17 ControlType.Text
+Before any comparison header: [Switch between the light and dark theme] x=891 y=44 w=51 h=33 ControlType.Button
+Before any comparison header: [Recent pairs, snapshots, about the program] x=950 y=44 w=42 h=33 ControlType.Button
+Before any comparison header: […] x=965 y=48 w=14 h=20 ControlType.Text
+Before any comparison: no standalone number element in the header region
+Before any comparison: 5 elements below y=600
+Before any comparison footer: [Save the script to a file] y=640
+Before any comparison footer: [Run on target...] y=640
+Before any comparison footer: [Run on target...] y=648
+Before any comparison footer: [Save script] y=649
+Before any comparison footer: [Ready] y=667
+Before any comparison: the footer holds 0 comparison line(s) and 0 read line(s)
+Before any comparison: elements that look like leftovers from the old design: SchemaCompare.Desktop.ViewModels.TypeCardViewModel  ControlType.DataItem | Source database SourcePill ControlType.Button | Target database TargetPill ControlType.Button
+Flow: the state before any comparison, one compare, the same window at rest, a row selected, then the narrowest width the app allows
+At 0.6 s: Starting… | Reading both databases... | COMPARING
+At 1.24 s: Reading source: tables and columns… | Reading both databases... | COMPARING
+At 2.76 s: Reading source: indexes… | Reading both databases... | COMPARING
+At 3.48 s: Reading source: keys and constraints… | Reading both databases... | COMPARING
+At 4.19 s: Reading target: views, procedures and functions… | Reading both databases... | COMPARING
+At 6.11 s: Reading source: bodies of the objects that differ, 4 of 4… | Compared 4912 objects · 9 changed · 5.4 s | COMPARING
+Compare finished in 6.31 s, done=True
+- photographed shot-01-rest-1024x700.png
+At rest 1024x700: 63 elements in the header region
+At rest 1024x700 header: [Changed objects] x=41 y=120 w=299 h=41 ControlType.Button
+At rest 1024x700 header: [9] x=41 y=120 w=52 h=41 ControlType.Text
+At rest 1024x700 header: [Changed objects] x=103 y=124 w=237 h=16 ControlType.Text
+At rest 1024x700 header: [of 4,912 read · Rig654Source to Rig654Target · 5.4 s] x=103 y=142 w=237 h=14 ControlType.Text
+At rest 1024x700 header: [Different] x=778 y=132 w=53 h=16 ControlType.Button
+At rest 1024x700 header: [7] x=778 y=132 w=7 h=16 ControlType.Text
+At rest 1024x700 header: [Different] x=790 y=133 w=41 h=14 ControlType.Text
+At rest 1024x700 header: [Only in source] x=835 y=132 w=75 h=16 ControlType.Button
+At rest 1024x700 header: [1] x=835 y=132 w=4 h=16 ControlType.Text
+At rest 1024x700 header: [Only in source] x=844 y=133 w=66 h=14 ControlType.Text
+At rest 1024x700 header: [Only in target] x=914 y=132 w=73 h=16 ControlType.Button
+At rest 1024x700 header: [1] x=914 y=132 w=4 h=16 ControlType.Text
+At rest 1024x700 header: [Only in target] x=923 y=133 w=64 h=14 ControlType.Text
+At rest 1024x700 header: [Objects] x=41 y=169 w=261 h=19 ControlType.Text
+At rest 1024x700 header: [Filter by object type] x=365 y=167 w=34 h=24 ControlType.Button
+At rest 1024x700 header: [9 of 3,915] x=312 y=173 w=45 h=13 ControlType.Text
+At rest 1024x700 header: [SchemaCompare.Desktop.ViewModels.TypeCardViewModel] x=42 y=200 w=39 h=32 ControlType.DataItem
+At rest 1024x700 header: [All, 9] x=42 y=200 w=33 h=26 ControlType.Button
+At rest 1024x700 header: [SchemaCompare.Desktop.ViewModels.TypeCardViewModel] x=81 y=200 w=55 h=32 ControlType.DataItem
+At rest 1024x700 header: [Tables, 5] x=81 y=200 w=49 h=26 ControlType.Button
+At rest 1024x700 header: [SchemaCompare.Desktop.ViewModels.TypeCardViewModel] x=136 y=200 w=51 h=32 ControlType.DataItem
+At rest 1024x700 header: [Views, 1] x=136 y=200 w=45 h=26 ControlType.Button
+At rest 1024x700 header: [SchemaCompare.Desktop.ViewModels.TypeCardViewModel] x=187 y=200 w=76 h=32 ControlType.DataItem
+At rest 1024x700 header: [Procedures, 2] x=187 y=200 w=70 h=26 ControlType.Button
+At rest 1024x700 header: [SchemaCompare.Desktop.ViewModels.TypeCardViewModel] x=263 y=200 w=67 h=32 ControlType.DataItem
+At rest 1024x700 header: [Functions, 1] x=263 y=200 w=61 h=26 ControlType.Button
+At rest 1024x700 header: [SchemaCompare.Desktop.ViewModels.TypeCardViewModel] x=330 y=200 w=63 h=32 ControlType.DataItem
+At rest 1024x700 header: [Triggers, 0] x=330 y=200 w=57 h=26 ControlType.Button
+At rest 1024x700 header: [Object] x=66 y=246 w=278 h=13 ControlType.Text
+At rest 1024x700 header: [Changes] x=358 y=246 w=38 h=13 ControlType.Text
+At rest 1024x700 header: [Different] x=28 y=263 w=372 h=227 ControlType.Group
+At rest 1024x700 header: [dbo.T010, Update (Table)] x=33 y=294 w=367 h=28 ControlType.ListItem
+At rest 1024x700 header: [Drag to give the objects or the definitions more room] x=411 y=165 w=9 h=427 ControlType.Thumb
+At rest 1024x700 header: [dbo.OnlySource] x=430 y=181 w=96 h=15 ControlType.Text
+At rest 1024x700 header: [Table] x=546 y=181 w=24 h=14 ControlType.Text
+At rest 1024x700 header: [exists only in source] x=590 y=181 w=93 h=14 ControlType.Text
+At rest 1024x700 header: [SOURCE] x=443 y=212 w=36 h=13 ControlType.Text
+At rest 1024x700 header: [runnervm97w80\LOCALDB#10E3B35C / Rig654Source] x=487 y=212 w=199 h=14 ControlType.Text
+At rest 1024x700 header: [Show all] x=698 y=210 w=57 h=18 ControlType.Button
+At rest 1024x700 header: [Show all] x=707 y=212 w=39 h=14 ControlType.Text
+At rest 1024x700 header: [Source definition] x=431 y=232 w=250 h=337 ControlType.Document
+At rest 1024x700 header: [TARGET] x=719 y=212 w=34 h=13 ControlType.Text
+At rest 1024x700 header: [runnervm97w80\LOCALDB#10E3B35C / Rig654Target] x=761 y=212 w=246 h=14 ControlType.Text
+At rest 1024x700 header: [Target definition] x=707 y=232 w=250 h=337 ControlType.Document
+At rest 1024x700 header: [ICS COMPARE 3.3.14] x=70 y=52 w=124 h=18 ControlType.Text
+At rest 1024x700 header: [Databases] x=200 y=53 w=52 h=15 ControlType.Text
+At rest 1024x700 header: [Source database] x=280 y=31 w=220 h=59 ControlType.Button
+At rest 1024x700 header: [SOURCE] x=293 y=40 w=180 h=11 ControlType.Text
+At rest 1024x700 header: [Rig654Source] x=293 y=52 w=180 h=16 ControlType.Text
+At rest 1024x700 header: [(localdb)\MSSQLLocalDB · Windows login] x=293 y=69 w=180 h=13 ControlType.Text
+At rest 1024x700 header: [▾] x=481 y=54 w=8 h=12 ControlType.Text
+At rest 1024x700 header: [Target database] x=548 y=31 w=219 h=59 ControlType.Button
+At rest 1024x700 header: [TARGET] x=561 y=40 w=179 h=11 ControlType.Text
+At rest 1024x700 header: [Rig654Target] x=561 y=52 w=179 h=16 ControlType.Text
+At rest 1024x700 header: [(localdb)\MSSQLLocalDB · Windows login] x=561 y=69 w=179 h=13 ControlType.Text
+At rest 1024x700 header: [▾] x=748 y=54 w=8 h=12 ControlType.Text
+At rest 1024x700 header: [Swap source and target] x=508 y=45 w=32 h=32 ControlType.Button
+At rest 1024x700 header: [⇆] x=518 y=51 w=13 h=19 ControlType.Text
+At rest 1024x700 header: [Compare] x=781 y=31 w=96 h=59 ControlType.Button
+At rest 1024x700 header: [Compare] x=803 y=52 w=51 h=17 ControlType.Text
+At rest 1024x700 header: [Switch between the light and dark theme] x=891 y=44 w=51 h=33 ControlType.Button
+At rest 1024x700 header: [Recent pairs, snapshots, about the program] x=950 y=44 w=42 h=33 ControlType.Button
+At rest 1024x700 header: […] x=965 y=48 w=14 h=20 ControlType.Text
+At rest 1024x700: 8 elements below y=600
+At rest 1024x700 footer: [Read at 16:12:22.] y=616
+At rest 1024x700 footer: [Run on target...] y=632
+At rest 1024x700 footer: [Save the script to a file] y=632
+At rest 1024x700 footer: [8 of 9 objects selected] y=632
+At rest 1024x700 footer: [Run on target...] y=640
+At rest 1024x700 footer: [Save script] y=641
+At rest 1024x700 footer: [1 removal from the target starts unticked. 3906 identical objects are hidden. Nothing has been run.] y=650
+At rest 1024x700 footer: [Compared 4912 objects · 9 changed · 5.4 s] y=667
+At rest 1024x700: the footer holds 1 comparison line(s) and 1 read line(s)
+At rest 1024x700: elements that look like leftovers from the old design: SchemaCompare.Desktop.ViewModels.TypeCardViewModel  ControlType.DataItem | Source database SourcePill ControlType.Button | Target database TargetPill ControlType.Button
+Round eight: a true 1320 window, and the selected chip
+DISPLAY before: {Width=1024, Height=768}
+DISPLAY: modes offered: 
+DISPLAY: no mode 1400 wide or more was offered
+DISPLAY after: {Width=1024, Height=768}
+1320x900 requested, observed 1044x788
+CHIPS 1320: window 1044x788
+  ControlType.Text id=[] name=[Objects] x=41..310 y=169..188
+  ControlType.Button id=[TypeChip] name=[All, 9] x=42..75 y=200..226
+  ControlType.Button id=[TypeChip] name=[Tables, 5] x=81..130 y=200..226
+  ControlType.Button id=[TypeChip] name=[Views, 1] x=136..181 y=200..226
+  ControlType.Button id=[TypeChip] name=[Procedures, 2] x=187..257 y=200..226
+  ControlType.Button id=[TypeChip] name=[Functions, 1] x=263..324 y=200..226
+  ControlType.Button id=[TypeChip] name=[Triggers, 0] x=330..387 y=200..226
+  ControlType.Thumb id=[PaneSplitter] name=[Drag to give the objects or the definitions more room] x=419..428 y=165..680
+CHIPS 1320: 8 chip-row controls
+- photographed shot-20-chips-1320.png
+- photographed the screen as shot-20-chips-1320-screen.png
+1024x700 requested, observed 1024x700
+CHIPS 1024: window 1024x700
+  ControlType.Text id=[] name=[Objects] x=41..302 y=169..188
+  ControlType.Button id=[TypeChip] name=[All, 9] x=42..75 y=200..226
+  ControlType.Button id=[TypeChip] name=[Tables, 5] x=81..130 y=200..226
+  ControlType.Button id=[TypeChip] name=[Views, 1] x=136..181 y=200..226
+  ControlType.Button id=[TypeChip] name=[Procedures, 2] x=187..257 y=200..226
+  ControlType.Button id=[TypeChip] name=[Functions, 1] x=263..324 y=200..226
+  ControlType.Button id=[TypeChip] name=[Triggers, 0] x=330..387 y=200..226
+  ControlType.Thumb id=[PaneSplitter] name=[Drag to give the objects or the definitions more room] x=411..420 y=165..592
+CHIPS 1024: 8 chip-row controls
+- photographed shot-21-chips-1024.png
+THE SELECTED CHIP at 1024
+The Procedures segment: x=187..257 y=200..226
+- photographed shot-22-procedures-selected.png
+After Procedures: 8 elements below y=600
+After Procedures footer: [Read at 16:12:22.] y=616
+After Procedures footer: [Run on target...] y=632
+After Procedures footer: [Save the script to a file] y=632
+After Procedures footer: [8 of 9 objects selected] y=632
+After Procedures footer: [Run on target...] y=640
+After Procedures footer: [Save script] y=641
+After Procedures footer: [1 removal from the target starts unticked. 3906 identical objects are hidden. Nothing has been run.] y=650
+After Procedures footer: [Compared 4912 objects · 9 changed · 5.4 s] y=667
+After Procedures: the footer holds 1 comparison line(s) and 1 read line(s)
+After clicking Procedures: 
+The list count now reads: 9 of 3,915
+- photographed shot-23-back-to-all.png
+After clicking All again: 9 of 3,915
+Final: 1024x700 ; {Width=1024, Height=768}
+frames.zip is 1.08 MB
