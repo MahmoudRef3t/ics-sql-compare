@@ -54,7 +54,7 @@ jobs:
         shell: powershell
         run: |
           $ErrorActionPreference = 'Stop'
-          $out = 'ci/evidence-queue-5179cc30'
+          $out = 'ci/evidence-queue2-5179cc30'
           New-Item -ItemType Directory -Force -Path $out | Out-Null
           $script:lines = @()
           @'
@@ -812,7 +812,7 @@ jobs:
               Header-Geometry $main 'At rest 1024x700'
               Footer-Lines $main 'At rest 1024x700'
               Leftover-Check $main 'At rest 1024x700'
-              Note 'Round twelve: the review queue, before any decision and after one'
+              Note 'Round thirteen: the queue after a change has been selected in the list'
               function NameSet([IntPtr]$h) { @(Names $h | Where-Object { $_ } | Select-Object -Unique | Sort-Object) }
               function Count-El([IntPtr]$h) {
                   try { $root=[System.Windows.Automation.AutomationElement]::FromHandle($h); return $root.FindAll([System.Windows.Automation.TreeScope]::Descendants,[System.Windows.Automation.Condition]::TrueCondition).Count } catch { return -1 }
@@ -853,100 +853,90 @@ jobs:
                       return ('name=[' + $c.Name + '] id=[' + $c.AutomationId + '] type=' + $c.ControlType.ProgrammaticName)
                   } catch { return 'focus unreadable' }
               }
-              function Dump-State([IntPtr]$h,[string]$tag,$base) {
-                  $now=NameSet $h
-                  $new=@($now | Where-Object { $base -notcontains $_ })
-                  $gone=@($base | Where-Object { $now -notcontains $_ })
-                  Note ($tag + ': ' + (Count-El $h) + ' elements, ' + $now.Count + ' named')
-                  Note ($tag + ': new names (' + $new.Count + '): ' + (($new | Select-Object -First 30) -join ' | '))
-                  Note ($tag + ': gone names (' + $gone.Count + '): ' + (($gone | Select-Object -First 30) -join ' | '))
-                  $tick=All-Like $h '(?i)change \d+ of \d+'
-                  Note ($tag + ': the tick strip: ' + (($tick | Select-Object -First 3) -join ' ; '))
-                  $dec=All-Like $h '(?i)decided|left out|included|undo|include all remaining|leave this out|include in script'
-                  Note ($tag + ': the decision controls and states: ' + (($dec | Select-Object -First 14) -join ' ; '))
+              function Click-El2($el) {
+                  if (-not $el) { Note 'nothing to click'; return }
+                  $r=$el.Current.BoundingRectangle
+                  if ($r.IsEmpty) { Note 'the element has no bounds'; return }
+                  [void][W]::SetForegroundWindow($main); Start-Sleep -Milliseconds 250
+                  [W]::Click([int]($r.Left+$r.Width/2), [int]($r.Top+$r.Height/2))
+                  Start-Sleep -Milliseconds 1800
+              }
+              function Queue-Facts([IntPtr]$h,[string]$tag) {
+                  Note ($tag + ': ' + (Count-El $h) + ' elements, ' + (NameSet $h).Count + ' named')
+                  Note ($tag + ': tick strip: ' + ((All-Like $h '(?i)change \d+ of \d+|decided') | Select-Object -First 4) -join ' ; ')
+                  Note ($tag + ': decision controls: ' + ((All-Like $h '(?i)leave this out|include in script|include all remaining|^undo$|undecided|left out|included') | Select-Object -First 12) -join ' ; ')
+                  Note ($tag + ': the toggle: ' + (El-Desc (Find-Like $h '(?i)view mode|review queue|list view')))
               }
               function Key-Press([IntPtr]$h,[string]$keys,[string]$tag) {
                   [void][W]::SetForegroundWindow($h); Start-Sleep -Milliseconds 300
-                  Note ($tag + ': before the key, focus is ' + (Focus-Info))
+                  Note ($tag + ': focus before = ' + (Focus-Info))
                   [System.Windows.Forms.SendKeys]::SendWait($keys)
-                  Start-Sleep -Milliseconds 1400
-                  Note ($tag + ': after the key, focus is ' + (Focus-Info))
+                  Start-Sleep -Milliseconds 1500
+                  Note ($tag + ': focus after = ' + (Focus-Info))
+                  Note ($tag + ': tick strip now: ' + (((All-Like $h '(?i)change \d+ of \d+|decided') | Select-Object -First 4) -join ' ; '))
               }
               Park $main
-              $base=NameSet $main
-              Note ('At rest: ' + (Count-El $main) + ' elements, ' + $base.Count + ' named')
-              Note 'THE WHOLE TREE AT REST'
-              try {
-                  $root=[System.Windows.Automation.AutomationElement]::FromHandle($main)
-                  foreach ($el in $root.FindAll([System.Windows.Automation.TreeScope]::Descendants,[System.Windows.Automation.Condition]::TrueCondition)) {
-                      try { $c=$el.Current; if ($c.Name -or $c.AutomationId) { Note ('  ' + (El-Desc $el)) } } catch {}
-                  }
-              } catch { Note ('The tree dump failed: ' + $_.Exception.Message) }
-              Shot-Win $main 'queue-00-rest.png'
-              Note 'IS THE QUEUE SHOWING?'
+              Note ('AT REST: ' + (Count-El $main) + ' elements, ' + (NameSet $main).Count + ' named')
+              Queue-Facts $main 'AT REST'
+              Shot-Win $main 'q2-01-rest-queue-view.png'
               $tick=Find-Like $main '(?i)change \d+ of \d+'
-              Note ('The tick strip at rest: ' + (El-Desc $tick))
+              Note ('AT REST: is there a tick strip? ' + (El-Desc $tick))
+              Note 'STEP 1 switch to the list view and select a change'
+              Click-El2 (Find-Id $main 'ViewModeToggle')
+              Note ('After switching to the list: ' + (Count-El $main) + ' elements')
+              Shot-Win $main 'q2-02-list-view.png'
+              $row=Find-Like $main '^dbo\.T010'
+              Note ('The first change row: ' + (El-Desc $row))
+              Click-El2 $row
+              Park $main
+              Note ('After selecting the row: ' + (Count-El $main) + ' elements')
+              Shot-Win $main 'q2-03-list-row-selected.png'
+              Note 'STEP 2 switch back to the queue'
+              Click-El2 (Find-Id $main 'ViewModeToggle')
+              Park $main
+              Queue-Facts $main 'AFTER SWITCHING BACK'
+              Shot-Win $main 'q2-04-queue-after-selection.png'
+              $tick=Find-Like $main '(?i)change \d+ of \d+'
               if (-not $tick) {
-                  $sw=Find-Like $main '(?i)review queue'
-                  Note ('No tick strip yet; the view switch is: ' + (El-Desc $sw))
-                  if ($sw) {
-                      $sr=$sw.Current.BoundingRectangle
+                  Note 'THE QUEUE IS STILL EMPTY AFTER A CHANGE WAS SELECTED IN THE LIST'
+                  Note 'The whole tree in the queue view:'
+                  try {
+                      $root=[System.Windows.Automation.AutomationElement]::FromHandle($main)
+                      foreach ($el in $root.FindAll([System.Windows.Automation.TreeScope]::Descendants,[System.Windows.Automation.Condition]::TrueCondition)) {
+                          try { $c=$el.Current; if ($c.Name -or $c.AutomationId) { Note ('  ' + (El-Desc $el)) } } catch {}
+                      }
+                  } catch {}
+              } else {
+                  Note 'THE QUEUE IS UP. STILL 1, before any decision.'
+                  Shot-Win $main 'q2-05-undecided.png'
+                  Queue-Facts $main 'QUEUE UP'
+                  $card=Find-Like $main '(?i)in source|in target'
+                  if ($card) {
+                      $cr=$card.Current.BoundingRectangle
                       [void][W]::SetForegroundWindow($main); Start-Sleep -Milliseconds 250
-                      [W]::Click([int]($sr.Left+$sr.Width/2), [int]($sr.Top+$sr.Height/2))
-                      Start-Sleep -Milliseconds 1800
-                      Park $main
-                      Note ('After clicking the switch: ' + (El-Desc (Find-Like $main '(?i)change \d+ of \d+')))
+                      [W]::Click([int]($cr.Left+30), [int]($cr.Top+6))
+                      Start-Sleep -Milliseconds 900
                   }
-              }
-              Note 'STILL 1 the queue before any decision'
-              Shot-Win $main 'queue-01-undecided.png'
-              Dump-State $main 'BEFORE ANY DECISION' $base
-              Note ('Leave this out: ' + (El-Desc (Find-Like $main '(?i)leave this out')))
-              Note ('Include in script: ' + (El-Desc (Find-Like $main '(?i)include in script')))
-              Note ('Include all remaining: ' + (El-Desc (Find-Like $main '(?i)include all remaining')))
-              Note ('Undo: ' + (El-Desc (Find-Like $main '(?i)^undo$')))
-
-              Note 'KEY 1 space with the queue focused'
-              $card=Find-Like $main '(?i)in source'
-              if ($card) {
-                  $cr=$card.Current.BoundingRectangle
-                  [void][W]::SetForegroundWindow($main); Start-Sleep -Milliseconds 250
-                  [W]::Click([int]($cr.Left+40), [int]($cr.Top+8))
-                  Start-Sleep -Milliseconds 900
-              }
-              Key-Press $main ' ' 'KEY 1 space'
-              Shot-Win $main 'queue-02-after-space.png'
-              Dump-State $main 'AFTER SPACE' $base
-              Key-Press $main '^z' 'UNDO 1 control z'
-              Shot-Win $main 'queue-03-after-ctrl-z.png'
-              Dump-State $main 'AFTER CTRL Z' $base
-              Note 'KEY 2 i'
-              Key-Press $main 'i' 'KEY 2 i'
-              Shot-Win $main 'queue-04-after-i.png'
-              Dump-State $main 'AFTER I' $base
-              Key-Press $main '^z' 'UNDO 2 control z'
-              Dump-State $main 'AFTER CTRL Z AGAIN' $base
-              Note 'KEY 3 l, which is also the one Leave this out for still 2'
-              Key-Press $main 'l' 'KEY 3 l'
-              Shot-Win $main 'queue-05-after-l.png'
-              Dump-State $main 'AFTER L' $base
-              Note ('Undo after the first decision: ' + (El-Desc (Find-Like $main '(?i)^undo$')))
-              Key-Press $main '^z' 'UNDO 3 control z'
-              Dump-State $main 'AFTER CTRL Z THIRD' $base
-
-              Note 'INCLUDE ALL REMAINING, and what it leaves undecided'
-              $all=Find-Like $main '(?i)include all remaining'
-              if ($all) {
-                  $ar=$all.Current.BoundingRectangle
-                  [void][W]::SetForegroundWindow($main); Start-Sleep -Milliseconds 250
-                  [W]::Click([int]($ar.Left+$ar.Width/2), [int]($ar.Top+$ar.Height/2))
-                  Start-Sleep -Milliseconds 1800
+                  Key-Press $main ' ' 'KEY space'
+                  Shot-Win $main 'q2-06-after-space.png'
+                  Key-Press $main '^z' 'KEY control z'
+                  Shot-Win $main 'q2-07-after-ctrl-z.png'
+                  Key-Press $main 'i' 'KEY i'
+                  Shot-Win $main 'q2-08-after-i.png'
+                  Key-Press $main '^z' 'KEY control z again'
+                  Key-Press $main 'l' 'KEY l'
                   Park $main
-                  Shot-Win $main 'queue-06-after-include-all.png'
-                  Dump-State $main 'AFTER INCLUDE ALL REMAINING' $base
-                  $q=All-Like $main '(?i)removal|remove|undecided|left out|ticked|unticked'
-                  Note ('The queue states after include all remaining: ' + (($q | Select-Object -First 20) -join ' ; '))
-              } else { Note 'The Include all remaining button was not found' }
+                  Shot-Win $main 'q2-09-after-l.png'
+                  Note ('Undo after the first decision: ' + (El-Desc (Find-Like $main '(?i)^undo$')))
+                  Key-Press $main '^z' 'KEY control z third'
+                  Note 'INCLUDE ALL REMAINING'
+                  $all=Find-Like $main '(?i)include all remaining'
+                  Click-El2 $all
+                  Park $main
+                  Shot-Win $main 'q2-10-include-all.png'
+                  Queue-Facts $main 'AFTER INCLUDE ALL REMAINING'
+                  Note ('Every queue entry and its state: ' + ((All-Like $main '(?i)removal|remove|undecided|left out|included|ticked') | Select-Object -First 25) -join ' ; '))
+              }
               Note ('Final: ' + (Count-El $main) + ' elements')
               Footer-Lines $main 'Final'
 
@@ -966,7 +956,7 @@ jobs:
         run: |
           git config user.email 'actions@github.com'
           git config user.name 'ui-matrix'
-          git add -f ci/evidence-queue-5179cc30
+          git add -f ci/evidence-queue2-5179cc30
           git commit -m 'evidence: the launch of the build under test [skip ci]'
           if ($LASTEXITCODE -ne 0) { Write-Host 'nothing new to commit' }
           git pull --rebase origin ci/windows-ui-smoke
@@ -976,6 +966,6 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: launch-evidence-queue-5179cc30
-          path: ci/evidence-queue-5179cc30
+          name: launch-evidence-queue2-5179cc30
+          path: ci/evidence-queue2-5179cc30
           if-no-files-found: warn
