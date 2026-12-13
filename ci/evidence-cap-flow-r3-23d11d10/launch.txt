@@ -1,0 +1,193 @@
+﻿Seed generator written: 9264 bytes, sha256 FB06F138B8DAF2E225DD58CF0A91A25EAD418943921E1D20225C5D712AE12974
+Seed scripts generated in 0.8 s
+Seeded Rig654Source in 23.4 s from 6180058 bytes of script
+Seed facts Rig654Source tables/views/procs/functions/module chars: 577|83|3240|14|5813480
+Seeded Rig654Target in 15 s from 6180078 bytes of script
+Seed facts Rig654Target tables/views/procs/functions/module chars: 577|83|3240|14|5813487
+ICS_LAYOUT for this run: flow
+- no bounds for rig-00-first-window.png
+First ICS COMPARE window of this launch: title [] size 131412
+Its text: 
+- photographed rig-01-native.png
+FileVersion: 3.5.2.0
+Window version text: ICS COMPARE 3.5.2
+Exception-text matches: 0
+Pills: Rig654Source | Rig654Target
+- photographed shot-00-ready.png
+Before any comparison: 32 elements in the header region
+Before any comparison header: [Changed objects] x=41 y=120 w=153 h=41 ControlType.Button
+Before any comparison header: [—] x=41 y=120 w=52 h=41 ControlType.Text
+Before any comparison header: [Changed objects] x=103 y=124 w=91 h=16 ControlType.Text
+Before any comparison header: [Nothing read yet] x=103 y=142 w=91 h=14 ControlType.Text
+Before any comparison header: [Different] x=225 y=126 w=58 h=30 ControlType.Button
+Before any comparison header: [—] x=225 y=133 w=12 h=16 ControlType.Text
+Before any comparison header: [Different] x=242 y=134 w=41 h=14 ControlType.Text
+Before any comparison header: [Only in source] x=287 y=126 w=83 h=30 ControlType.Button
+Before any comparison header: [—] x=287 y=133 w=12 h=16 ControlType.Text
+Before any comparison header: [Only in source] x=304 y=134 w=66 h=14 ControlType.Text
+Before any comparison header: [Only in target] x=374 y=126 w=81 h=30 ControlType.Button
+Before any comparison header: [—] x=374 y=133 w=12 h=16 ControlType.Text
+Before any comparison header: [Only in target] x=391 y=134 w=64 h=14 ControlType.Text
+Before any comparison header: [ICS COMPARE 3.5.2] x=70 y=52 w=118 h=18 ControlType.Text
+Before any comparison header: [Databases] x=194 y=53 w=52 h=15 ControlType.Text
+Before any comparison header: [Source database] x=274 y=31 w=223 h=59 ControlType.Button
+Before any comparison header: [SOURCE] x=287 y=40 w=183 h=11 ControlType.Text
+Before any comparison header: [Rig654Source] x=287 y=52 w=183 h=16 ControlType.Text
+Before any comparison header: [(localdb)\MSSQLLocalDB · Windows login] x=287 y=69 w=183 h=13 ControlType.Text
+Before any comparison header: [▾] x=478 y=54 w=8 h=12 ControlType.Text
+Before any comparison header: [Target database] x=545 y=31 w=222 h=59 ControlType.Button
+Before any comparison header: [TARGET] x=558 y=40 w=182 h=11 ControlType.Text
+Before any comparison header: [Rig654Target] x=558 y=52 w=182 h=16 ControlType.Text
+Before any comparison header: [(localdb)\MSSQLLocalDB · Windows login] x=558 y=69 w=182 h=13 ControlType.Text
+Before any comparison header: [▾] x=748 y=54 w=8 h=12 ControlType.Text
+Before any comparison header: [Swap source and target] x=505 y=45 w=32 h=32 ControlType.Button
+Before any comparison header: [⇆] x=515 y=51 w=13 h=19 ControlType.Text
+Before any comparison header: [Compare] x=781 y=31 w=96 h=59 ControlType.Button
+Before any comparison header: [Compare] x=803 y=52 w=51 h=17 ControlType.Text
+Before any comparison header: [Switch between the light and dark theme] x=891 y=44 w=51 h=33 ControlType.Button
+Before any comparison header: [Recent pairs, snapshots, about the program] x=950 y=44 w=42 h=33 ControlType.Button
+Before any comparison header: […] x=965 y=48 w=14 h=20 ControlType.Text
+Before any comparison: no standalone number element in the header region
+Before any comparison: no kind-count element in the header region
+Before any comparison: 5 elements below y=600
+Before any comparison footer: [Save the script to a file] y=640
+Before any comparison footer: [Run on target...] y=640
+Before any comparison footer: [Run on target...] y=648
+Before any comparison footer: [Save script] y=649
+Before any comparison footer: [Ready] y=667
+Before any comparison: the footer holds 0 comparison line(s) and 0 read line(s)
+Before any comparison: elements that look like leftovers from the old design: Source database SourcePill ControlType.Button | Target database TargetPill ControlType.Button
+Flow: the state before any comparison, one compare, the same window at rest, a row selected, then the narrowest width the app allows
+At 0.66 s: Starting… | Reading both databases... | COMPARING
+At 1.46 s: Reading source: tables and columns… | Reading both databases... | COMPARING
+At 2.16 s: Reading target: indexes… | Reading both databases... | COMPARING
+At 2.91 s: Reading target: views, procedures and functions… | Reading both databases... | COMPARING
+At 4.89 s: Reading source: bodies of the objects that differ, 4 of 4… | Compared 4912 objects · 9 changed · 4.0 s | COMPARING
+Compare finished in 5.25 s, done=True
+- photographed shot-01-rest-1024x700.png
+At rest 1024x700: 42 elements in the header region
+At rest 1024x700 header: [Changed objects] x=41 y=120 w=299 h=41 ControlType.Button
+At rest 1024x700 header: [9] x=41 y=120 w=52 h=41 ControlType.Text
+At rest 1024x700 header: [Changed objects] x=103 y=124 w=237 h=16 ControlType.Text
+At rest 1024x700 header: [of 4,912 read · Rig654Source to Rig654Target · 4.0 s] x=103 y=142 w=237 h=14 ControlType.Text
+At rest 1024x700 header: [Different] x=371 y=126 w=53 h=30 ControlType.Button
+At rest 1024x700 header: [7] x=371 y=133 w=7 h=16 ControlType.Text
+At rest 1024x700 header: [Different] x=383 y=134 w=41 h=14 ControlType.Text
+At rest 1024x700 header: [Only in source] x=428 y=126 w=75 h=30 ControlType.Button
+At rest 1024x700 header: [1] x=428 y=133 w=4 h=16 ControlType.Text
+At rest 1024x700 header: [Only in source] x=437 y=134 w=66 h=14 ControlType.Text
+At rest 1024x700 header: [Only in target] x=507 y=126 w=73 h=30 ControlType.Button
+At rest 1024x700 header: [1] x=507 y=133 w=4 h=16 ControlType.Text
+At rest 1024x700 header: [Only in target] x=516 y=134 w=64 h=14 ControlType.Text
+At rest 1024x700 header: [Switch between the review queue and the list] x=885 y=128 w=92 h=25 ControlType.Button
+At rest 1024x700 header: [Review queue] x=896 y=133 w=70 h=15 ControlType.Text
+At rest 1024x700 header: [9 of 4,912] x=45 y=181 w=213 h=36 ControlType.Text
+At rest 1024x700 header: [Changed objects] x=45 y=219 w=213 h=13 ControlType.Text
+At rest 1024x700 header: [0 decided · 9 to review] x=45 y=275 w=213 h=14 ControlType.Text
+At rest 1024x700 header: [Change 1 of 9 · 0 decided] x=297 y=179 w=680 h=13 ControlType.Text
+At rest 1024x700 header: [OnlySource] x=297 y=198 w=680 h=25 ControlType.Text
+At rest 1024x700 header: [T · Add · 1 change] x=297 y=226 w=680 h=15 ControlType.Text
+At rest 1024x700 header: [Definition] x=298 y=254 w=333 h=309 ControlType.Document
+At rest 1024x700 header: [Definition] x=643 y=254 w=333 h=309 ControlType.Document
+At rest 1024x700 header: [ICS COMPARE 3.5.2] x=70 y=52 w=118 h=18 ControlType.Text
+At rest 1024x700 header: [Databases] x=194 y=53 w=52 h=15 ControlType.Text
+At rest 1024x700 header: [Source database] x=274 y=31 w=223 h=59 ControlType.Button
+At rest 1024x700 header: [SOURCE] x=287 y=40 w=183 h=11 ControlType.Text
+At rest 1024x700 header: [Rig654Source] x=287 y=52 w=183 h=16 ControlType.Text
+At rest 1024x700 header: [(localdb)\MSSQLLocalDB · Windows login] x=287 y=69 w=183 h=13 ControlType.Text
+At rest 1024x700 header: [▾] x=478 y=54 w=8 h=12 ControlType.Text
+At rest 1024x700 header: [Target database] x=545 y=31 w=222 h=59 ControlType.Button
+At rest 1024x700 header: [TARGET] x=558 y=40 w=182 h=11 ControlType.Text
+At rest 1024x700 header: [Rig654Target] x=558 y=52 w=182 h=16 ControlType.Text
+At rest 1024x700 header: [(localdb)\MSSQLLocalDB · Windows login] x=558 y=69 w=182 h=13 ControlType.Text
+At rest 1024x700 header: [▾] x=748 y=54 w=8 h=12 ControlType.Text
+At rest 1024x700 header: [Swap source and target] x=505 y=45 w=32 h=32 ControlType.Button
+At rest 1024x700 header: [⇆] x=515 y=51 w=13 h=19 ControlType.Text
+At rest 1024x700 header: [Compare] x=781 y=31 w=96 h=59 ControlType.Button
+At rest 1024x700 header: [Compare] x=803 y=52 w=51 h=17 ControlType.Text
+At rest 1024x700 header: [Switch between the light and dark theme] x=891 y=44 w=51 h=33 ControlType.Button
+At rest 1024x700 header: [Recent pairs, snapshots, about the program] x=950 y=44 w=42 h=33 ControlType.Button
+At rest 1024x700 header: […] x=965 y=48 w=14 h=20 ControlType.Text
+At rest 1024x700: no kind-count element in the header region
+At rest 1024x700: 6 elements below y=600
+At rest 1024x700 footer: [Run on target...] y=649
+At rest 1024x700 footer: [Save the script to a file] y=649
+At rest 1024x700 footer: [8 of 9 objects selected] y=649
+At rest 1024x700 footer: [Run on target...] y=657
+At rest 1024x700 footer: [Save script] y=658
+At rest 1024x700 footer: [1 removal from the target starts unticked. 3906 identical objects are hidden. Nothing has been run. Read at 23:22:40.] y=667
+At rest 1024x700: the footer holds 0 comparison line(s) and 0 read line(s)
+At rest 1024x700: elements that look like leftovers from the old design: Source database SourcePill ControlType.Button | Target database TargetPill ControlType.Button
+Round thirteen: the queue after a change has been selected in the list
+Round fourteen: the queue as it opens, one Leave this out, Include all remaining, and the keys
+Round fifteen: does one Undo take the Include-all-remaining batch back
+Round sixteen: the Soft clay render set, density, and the queue still behaving
+CAPTURE flow run 3
+Layout under test: flow
+Band: none | none | none | none
+Header: name=[of 4,912 read · Rig654Source to Rig654Target · 4.0 s] id=[ResultHeaderDetail] type=ControlType.Text enabled=True rect=103,142 237x14
+Chips: name=[Different] id=[StatusDifferent] type=ControlType.Button enabled=True rect=371,126 53x30 ; name=[Different] id=[] type=ControlType.Text enabled=True rect=383,134 41x14 ; name=[Only in source] id=[StatusOnlyInSource] type=ControlType.Button enabled=True rect=428,126 75x30 ; name=[Only in source] id=[] type=ControlType.Text enabled=True rect=437,134 66x14 ; name=[Only in target] id=[StatusOnlyInTarget] type=ControlType.Button enabled=True rect=507,126 73x30 ; name=[Only in target] id=[] type=ControlType.Text enabled=True rect=516,134 64x14
+- photographed cap-flow-r3-01-at-rest.png
+Flow at rest: 68 elements
+Every name in the flow card: Changed objects ; 9 ; Changed objects ; of 4,912 read · Rig654Source to Rig654Target · 4.0 s ; Different ; 7 ; Different ; Only in source ; 1 ; Only in source ; Only in target ; 1 ; Only in target ; Switch between the review queue and the list ; Review queue ; 9 of 4,912 ; Changed objects ; 0 decided · 9 to review ; 7 ; Different ; 1 ; Only in source ; 1 ; Only in target ; 11 statements · 3 destructive · 4.0 s ; Change 1 of 9 · 0 decided ; OnlySource ; T · Add · 1 change ; Definition ; Definition
+An Include control to press: name=[Include in script] id=[] type=ControlType.Button enabled=True rect=397,576 150x35
+- photographed cap-flow-r3-02-after-include.png
+Flow after the Include attempt: 70 elements, footer name=[1 removal from the target starts unticked. 3906 identical objects are hidden. Nothing has been run. Read at 23:22:40.] id=[SelectionNote] type=ControlType.Text enabled=True rect=24,667 756x15
+COMPARE AGAIN AFTER SWAPPING THE DATABASES
+After the swap, the pills read: name=[Rig654Target] id=[] type=ControlType.Text enabled=True rect=287,52 183x16 ; name=[Rig654Source] id=[] type=ControlType.Text enabled=True rect=558,52 182x16
+- photographed cap-flow-r3-04-after-swap.png
+Swapped compare finished in 3.4 s: name=[of 4,912 read · Rig654Target to Rig654Source · 1.6 s] id=[ResultHeaderDetail] type=ControlType.Text enabled=True rect=103,142 237x14
+Band after the swap: none | none | none | none
+Chips after the swap: name=[Different] id=[StatusDifferent] type=ControlType.Button enabled=True rect=371,126 53x30 ; name=[Different] id=[] type=ControlType.Text enabled=True rect=383,134 41x14 ; name=[Only in source] id=[StatusOnlyInSource] type=ControlType.Button enabled=True rect=428,126 75x30 ; name=[Only in source] id=[] type=ControlType.Text enabled=True rect=437,134 66x14 ; name=[Only in target] id=[StatusOnlyInTarget] type=ControlType.Button enabled=True rect=507,126 73x30 ; name=[Only in target] id=[] type=ControlType.Text enabled=True rect=516,134 64x14
+- photographed cap-flow-r3-05-after-swapped-compare.png
+Back to the original pair in 3.6 s: name=[of 4,912 read · Rig654Source to Rig654Target · 1.6 s] id=[ResultHeaderDetail] type=ControlType.Text enabled=True rect=103,142 237x14
+THE FUNCTIONAL PASS IN THE REVIEW QUEUE
+QUEUE AT THE START OF THE PASS: 77 elements, 43 named
+QUEUE AT THE START OF THE PASS: tick strip: name=[0 decided · 9 to review] id=[] type=ControlType.Text enabled=True rect=45,275 213x14 ; name=[Change 1 of 9 · 0 decided] id=[FlowStepText] type=ControlType.Text enabled=True rect=297,179 680x13
+QUEUE AT THE START OF THE PASS: decision controls: name=[Leave this out] id=[] type=ControlType.Button enabled=True rect=297,576 92x35 ; name=[Leave this out] id=[] type=ControlType.Text enabled=True rect=308,586 70x15 ; name=[Include in script] id=[] type=ControlType.Button enabled=True rect=397,576 150x35 ; name=[Include in script] id=[] type=ControlType.Text enabled=True rect=427,585 90x17 ; name=[Undo] id=[] type=ControlType.Button enabled=True rect=555,576 50x35 ; name=[Undo] id=[] type=ControlType.Text enabled=True rect=566,586 28x15
+QUEUE AT THE START OF THE PASS: the toggle: name=[Switch between the review queue and the list] id=[ViewModeToggle] type=ControlType.Button enabled=True rect=912,128 65x25
+- photographed cap-flow-r3-06-queue.png
+nothing to click
+AFTER INCLUDE ALL: 77 elements, 43 named
+AFTER INCLUDE ALL: tick strip: name=[0 decided · 9 to review] id=[] type=ControlType.Text enabled=True rect=45,275 213x14 ; name=[Change 1 of 9 · 0 decided] id=[FlowStepText] type=ControlType.Text enabled=True rect=297,179 680x13
+AFTER INCLUDE ALL: decision controls: name=[Leave this out] id=[] type=ControlType.Button enabled=True rect=297,576 92x35 ; name=[Leave this out] id=[] type=ControlType.Text enabled=True rect=308,586 70x15 ; name=[Include in script] id=[] type=ControlType.Button enabled=True rect=397,576 150x35 ; name=[Include in script] id=[] type=ControlType.Text enabled=True rect=427,585 90x17 ; name=[Undo] id=[] type=ControlType.Button enabled=True rect=555,576 50x35 ; name=[Undo] id=[] type=ControlType.Text enabled=True rect=566,586 28x15
+AFTER INCLUDE ALL: the toggle: name=[Switch between the review queue and the list] id=[ViewModeToggle] type=ControlType.Button enabled=True rect=912,128 65x25
+The undo control: name=[Undo] id=[] type=ControlType.Button enabled=True rect=555,576 50x35
+AFTER THE BATCH UNDO: 77 elements, 43 named
+AFTER THE BATCH UNDO: tick strip: name=[0 decided · 9 to review] id=[] type=ControlType.Text enabled=True rect=45,275 213x14 ; name=[Change 1 of 9 · 0 decided] id=[FlowStepText] type=ControlType.Text enabled=True rect=297,179 680x13
+AFTER THE BATCH UNDO: decision controls: name=[Leave this out] id=[] type=ControlType.Button enabled=True rect=297,576 92x35 ; name=[Leave this out] id=[] type=ControlType.Text enabled=True rect=308,586 70x15 ; name=[Include in script] id=[] type=ControlType.Button enabled=True rect=397,576 150x35 ; name=[Include in script] id=[] type=ControlType.Text enabled=True rect=427,585 90x17 ; name=[Undo] id=[] type=ControlType.Button enabled=False rect=555,576 50x35 ; name=[Undo] id=[] type=ControlType.Text enabled=False rect=566,586 28x15
+AFTER THE BATCH UNDO: the toggle: name=[Switch between the review queue and the list] id=[ViewModeToggle] type=ControlType.Button enabled=True rect=912,128 65x25
+AFTER ONE LEAVE THIS OUT: 79 elements, 43 named
+AFTER ONE LEAVE THIS OUT: tick strip: name=[1 decided · 8 to review] id=[] type=ControlType.Text enabled=True rect=45,275 213x14 ; name=[Change 2 of 9 · 1 decided] id=[FlowStepText] type=ControlType.Text enabled=True rect=297,179 680x13
+AFTER ONE LEAVE THIS OUT: decision controls: name=[Leave this out] id=[] type=ControlType.Button enabled=True rect=297,576 92x35 ; name=[Leave this out] id=[] type=ControlType.Text enabled=True rect=308,586 70x15 ; name=[Include in script] id=[] type=ControlType.Button enabled=True rect=397,576 150x35 ; name=[Include in script] id=[] type=ControlType.Text enabled=True rect=427,585 90x17 ; name=[Undo] id=[] type=ControlType.Button enabled=True rect=555,576 50x35 ; name=[Undo] id=[] type=ControlType.Text enabled=True rect=566,586 28x15
+AFTER ONE LEAVE THIS OUT: the toggle: name=[Switch between the review queue and the list] id=[ViewModeToggle] type=ControlType.Button enabled=True rect=912,128 65x25
+CTRL Z after the single decision: focus before = name=[Leave this out] id=[] type=ControlType.Button
+CTRL Z after the single decision: focus after = name=[Leave this out] id=[] type=ControlType.Button
+CTRL Z after the single decision: tick strip now: name=[1 decided · 8 to review] id=[] type=ControlType.Text enabled=True rect=45,275 213x14 ; name=[Change 2 of 9 · 1 decided] id=[FlowStepText] type=ControlType.Text enabled=True rect=297,179 680x13
+AFTER CTRL Z: 79 elements, 43 named
+AFTER CTRL Z: tick strip: name=[1 decided · 8 to review] id=[] type=ControlType.Text enabled=True rect=45,275 213x14 ; name=[Change 2 of 9 · 1 decided] id=[FlowStepText] type=ControlType.Text enabled=True rect=297,179 680x13
+AFTER CTRL Z: decision controls: name=[Leave this out] id=[] type=ControlType.Button enabled=True rect=297,576 92x35 ; name=[Leave this out] id=[] type=ControlType.Text enabled=True rect=308,586 70x15 ; name=[Include in script] id=[] type=ControlType.Button enabled=True rect=397,576 150x35 ; name=[Include in script] id=[] type=ControlType.Text enabled=True rect=427,585 90x17 ; name=[Undo] id=[] type=ControlType.Button enabled=True rect=555,576 50x35 ; name=[Undo] id=[] type=ControlType.Text enabled=True rect=566,586 28x15
+AFTER CTRL Z: the toggle: name=[Switch between the review queue and the list] id=[ViewModeToggle] type=ControlType.Button enabled=True rect=912,128 65x25
+THE SCRIPT FROM THE QUEUE
+In the script view: 84 elements; script text: 
+- photographed cap-flow-r3-07-script-from-queue.png
+Back from the script: 79 elements
+Final: 6 elements below y=600
+Final footer: [Run on target...] y=649
+Final footer: [Save the script to a file] y=649
+Final footer: [7 of 9 objects selected] y=649
+Final footer: [Run on target...] y=657
+Final footer: [Save script] y=658
+Final footer: [1 removal from the target starts unticked. 3906 identical objects are hidden. Nothing has been run. Read at 23:23:06.] y=667
+Final: the footer holds 0 comparison line(s) and 0 read line(s)
+CAPTURE FINISHED
+Final: 79 elements
+Final: 6 elements below y=600
+Final footer: [Run on target...] y=649
+Final footer: [Save the script to a file] y=649
+Final footer: [7 of 9 objects selected] y=649
+Final footer: [Run on target...] y=657
+Final footer: [Save script] y=658
+Final footer: [1 removal from the target starts unticked. 3906 identical objects are hidden. Nothing has been run. Read at 23:23:06.] y=667
+Final: the footer holds 0 comparison line(s) and 0 read line(s)
+frames.zip is 0.74 MB
