@@ -1,0 +1,12 @@
+﻿Seed generator written: 9264 bytes, sha256 FB06F138B8DAF2E225DD58CF0A91A25EAD418943921E1D20225C5D712AE12974
+Seed scripts generated in 0.7 s
+Seeded Rig654Source in 19.8 s from 6180058 bytes of script
+Seed facts Rig654Source tables/views/procs/functions/module chars: 577|83|3240|14|5813480
+Seeded Rig654Target in 17.5 s from 6180078 bytes of script
+Seed facts Rig654Target tables/views/procs/functions/module chars: 577|83|3240|14|5813487
+- photographed rig-01-native.png
+FileVersion: 3.3.14.0
+Window version text: ICS COMPARE 3.3.14
+Exception-text matches: 0
+Pills: Rig654Source | Rig654Target | (localdb)\MSSQLLocalDB / Rig654Source | (localdb)\MSSQLLocalDB / Rig654Target
+- photographed rig-02-ready.png
