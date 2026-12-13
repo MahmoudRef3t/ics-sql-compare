@@ -27,7 +27,7 @@ jobs:
         run: |
           Add-Type -AssemblyName System.IO.Compression | Out-Null
           New-Item -ItemType Directory -Force -Path app | Out-Null
-          $expected = '45D5FF959B9DCB01806B6527D8610ECE156D59C38B0BFC9DE3A1DF9A857B1629'
+          $expected = '76AD643E6246507A1580E72128795B4C8D8152678287BD44E70BA26DC48D2419'
           $exePath = 'app/IcsCompare.exe'
           $chunks = @(Get-ChildItem -Path . -Filter 'chunk-*.b64' -File | Sort-Object Name)
           if ($chunks.Count -eq 0) { throw 'no build chunks on the branch, so there is nothing to launch' }
@@ -54,7 +54,7 @@ jobs:
         shell: powershell
         run: |
           $ErrorActionPreference = 'Stop'
-          $out = 'ci/evidence-undo-bc1cd9ab'
+          $out = 'ci/evidence-skin-88aea24f'
           New-Item -ItemType Directory -Force -Path $out | Out-Null
           $script:lines = @()
           @'
@@ -883,45 +883,94 @@ jobs:
               }
               Note 'Round fourteen: the queue as it opens, one Leave this out, Include all remaining, and the keys'
               Note 'Round fifteen: does one Undo take the Include-all-remaining batch back'
+              Note 'Round sixteen: the Soft clay render set, density, and the queue still behaving'
               Park $main
-              Queue-Facts $main 'AT REST'
+              Note ('STILL 1 the queue as it opens')
+              Queue-Facts $main 'AS IT OPENS'
+              Shot-Win $main 'skin-01-queue-as-it-opens.png'
+              Note 'THE WHOLE TREE IN THE QUEUE VIEW'
+              try {
+                  $root=[System.Windows.Automation.AutomationElement]::FromHandle($main)
+                  foreach ($el in $root.FindAll([System.Windows.Automation.TreeScope]::Descendants,[System.Windows.Automation.Condition]::TrueCondition)) {
+                      try { $c=$el.Current; if ($c.Name -or $c.AutomationId) { Note ('  ' + (El-Desc $el)) } } catch {}
+                  }
+              } catch { Note ('The tree dump failed: ' + $_.Exception.Message) }
+
+              Note 'STILL 2 the list view'
+              Click-El2 (Find-Id $main 'ViewModeToggle')
+              Park $main
+              $rows = @(All-Like $main '(?i), (Update|Add|Remove) \((Table|View|Stored Procedure|Scalar Function)\)')
+              Note ('The list view shows ' + $rows.Count + ' object rows')
+              Note ('The chips: ' + (((All-Like $main '^(All|Tables|Views|Procedures|Functions|Triggers), \d') | Select-Object -First 8) -join ' ; '))
+              Note ('The list count: ' + (El-Desc (Find-Like $main 'of 3,9\d\d')))
+              Shot-Win $main 'skin-02-list-view.png'
+
+              Note 'STILL 3 the source picker'
+              Click-El2 (Find-Id $main 'SourcePill')
+              Park $main
+              Note ('The picker adds: ' + (((All-Like $main '(?i)search the databases|change server|last used|done|close') | Select-Object -First 10) -join ' ; '))
+              Shot-Win $main 'skin-03-source-picker.png'
+              [void][W]::SetForegroundWindow($main); Start-Sleep -Milliseconds 300
+              [System.Windows.Forms.SendKeys]::SendWait('{ESC}'); Start-Sleep -Milliseconds 1200
+              Note ('After Escape from the picker: ' + (Count-El $main) + ' elements')
+
+              Note 'STILL 4 the script view'
+              Click-El2 (Find-Id $main 'MoreMenu')
+              Park $main
+              Note ('The menu adds: ' + (((All-Like $main '(?i)show the script|snapshots|about') | Select-Object -First 6) -join ' ; '))
+              Shot-Win $main 'skin-04a-menu.png'
+              $script=Find-Id $main 'ToggleScriptPane'
+              if (-not $script) { $script=Find-Like $main '(?i)show the script' }
+              Note ('The script toggle: ' + (El-Desc $script))
+              Click-El2 $script
+              Park $main
+              Note ('After the script toggle: ' + (Count-El $main) + ' elements')
+              Shot-Win $main 'skin-04-script-view.png'
+              Note ('Script view controls: ' + (((All-Like $main '(?i)script|copy|save') | Select-Object -First 12) -join ' ; '))
+
+              Note 'BACK TO THE QUEUE, and the queue behaviour'
+              Click-El2 (Find-Id $main 'ViewModeToggle')
+              Park $main
+              Queue-Facts $main 'BACK IN THE QUEUE'
+              Shot-Win $main 'skin-05-back-in-queue.png'
               $all=Find-Like $main '(?i)include all remaining'
               Note ('Include all remaining: ' + (El-Desc $all))
               Click-El2 $all
               Park $main
-              Queue-Facts $main 'AFTER INCLUDE ALL'
-              Shot-Win $main 'q4-01-after-include-all.png'
+              Queue-Facts $main 'AFTER INCLUDE ALL REMAINING'
+              Shot-Win $main 'skin-06-include-all.png'
               $undo=Find-Id $main 'QueueUndo'
               if (-not $undo) { $undo=Find-Like $main '(?i)^undo' }
               Note ('The undo control: ' + (El-Desc $undo))
               Click-El2 $undo
               Park $main
-              Queue-Facts $main 'AFTER CLICKING UNDO'
-              Shot-Win $main 'q4-02-after-undo-click.png'
-              $entries = All-Like $main '(?i)to review|in script|left out|decided'
-              $entryText = (@($entries | Select-Object -First 20) -join ' ; ')
-              Note ('The queue entries after the undo click: ' + $entryText)
-
-              Note 'AGAIN, then undo by the keyboard with the queue focused'
+              Queue-Facts $main 'AFTER THE BATCH UNDO'
+              Shot-Win $main 'skin-07-batch-undo.png'
+              Note 'ONE LEAVE THIS OUT, then ctrl+z with the queue focused'
+              $leave=Find-Like $main '(?i)leave this out'
+              Click-El2 $leave
+              Park $main
+              Queue-Facts $main 'AFTER ONE LEAVE THIS OUT'
+              Shot-Win $main 'skin-08-one-leave-out.png'
+              Note ('Focus before ctrl+z: ' + (Focus-Info))
+              Key-Press $main '^z' 'CTRL Z after the single decision'
+              Park $main
+              Queue-Facts $main 'AFTER CTRL Z'
+              Shot-Win $main 'skin-09-after-ctrl-z.png'
+              Note 'THE BATCH AGAIN, then ctrl+z with focus put back inside the queue'
               $all2=Find-Like $main '(?i)include all remaining'
               Click-El2 $all2
               Park $main
               Queue-Facts $main 'AFTER INCLUDE ALL AGAIN'
-              $card=Find-Like $main '(?i)in source|in target'
-              if ($card) {
-                  $cr=$card.Current.BoundingRectangle
-                  [void][W]::SetForegroundWindow($main); Start-Sleep -Milliseconds 250
-                  [W]::Click([int]($cr.Left+30), [int]($cr.Top+6))
-                  Start-Sleep -Milliseconds 900
-              }
-              Note ('Focus before the keyboard undo: ' + (Focus-Info))
-              Key-Press $main '^z' 'UNDO by keyboard'
+              $pill=Find-Like $main '^OnlySource'
+              Note ('A queue pill to take focus: ' + (El-Desc $pill))
+              Click-El2 $pill
+              Note ('Focus before the batch ctrl+z: ' + (Focus-Info))
+              Key-Press $main '^z' 'CTRL Z after the batch'
               Park $main
-              Queue-Facts $main 'AFTER THE KEYBOARD UNDO'
-              Shot-Win $main 'q4-03-after-keyboard-undo.png'
-              $entries2 = All-Like $main '(?i)to review|in script|left out|decided'
-              $entryText2 = (@($entries2 | Select-Object -First 20) -join ' ; ')
-              Note ('The queue entries after the keyboard undo: ' + $entryText2)
+              Queue-Facts $main 'AFTER THE BATCH CTRL Z'
+              Shot-Win $main 'skin-10-after-batch-ctrl-z.png'
+              Footer-Lines $main 'Final'
 
               Note ('Final: ' + (Count-El $main) + ' elements')
               Footer-Lines $main 'Final'
@@ -942,7 +991,7 @@ jobs:
         run: |
           git config user.email 'actions@github.com'
           git config user.name 'ui-matrix'
-          git add -f ci/evidence-undo-bc1cd9ab
+          git add -f ci/evidence-skin-88aea24f
           git commit -m 'evidence: the launch of the build under test [skip ci]'
           if ($LASTEXITCODE -ne 0) { Write-Host 'nothing new to commit' }
           git pull --rebase origin ci/windows-ui-smoke
@@ -952,6 +1001,6 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: launch-evidence-undo-bc1cd9ab
-          path: ci/evidence-undo-bc1cd9ab
+          name: launch-evidence-skin-88aea24f
+          path: ci/evidence-skin-88aea24f
           if-no-files-found: warn
