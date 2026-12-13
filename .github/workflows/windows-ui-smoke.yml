@@ -1,4 +1,4 @@
-name: windows-ui-matrix
+name: windows-ui-video
 
 on:
   push:
@@ -15,7 +15,7 @@ permissions:
 
 jobs:
   launch:
-    if: ${{ github.event_name == 'push' }}
+    if: ${{ github.event_name == 'push' && contains(github.event.head_commit.message, 'rig-video') }}
     runs-on: windows-latest
     timeout-minutes: 90
     steps:
@@ -54,7 +54,7 @@ jobs:
         shell: powershell
         run: |
           $ErrorActionPreference = 'Stop'
-          $out = 'ci/evidence-realshape-b4a3b549'
+          $out = 'ci/evidence-video-b4a3b549'
           New-Item -ItemType Directory -Force -Path $out | Out-Null
           $script:lines = @()
           @'
@@ -476,7 +476,7 @@ jobs:
               $proc.Refresh()
               $sw=[Diagnostics.Stopwatch]::StartNew()
               Action $h 'Compare'
-              $peakWs=0; $peakHd=0; $nextMem=0; $stageStamps=New-Object System.Collections.Generic.List[double]; $lastText=''; $lastChips=''; $lastSteps=''; $lastDash=''; $shotEarly=$false; $shotCardsEarly=$false; $shotMidChips=$false; $lastCards=''; $shotCardsMid=$false; $shotBand=$false; $pct=0; $shot10=$false; $shot50=$false; $shot100=$false; $done=$null; $fresh=$false; $busy=$false
+              $peakWs=0; $peakHd=0; $nextMem=0; $stageStamps=New-Object System.Collections.Generic.List[double]; $lastText=''; $lastChips=''; $lastSteps=''; $lastDash=''; $shotEarly=$false; $shotMidChips=$false; $shotBand=$false; $pct=0; $shot10=$false; $shot50=$false; $shot100=$false; $done=$null; $fresh=$false; $busy=$false
               do {
                   if ($proc.HasExited) { throw "The process exited during compare $Round" }
                   if (-not (Pump $h)) { Start-Sleep -Milliseconds 150; continue }
@@ -509,15 +509,12 @@ jobs:
                       Note ("Round $Round chips at " + [Math]::Round($sw.Elapsed.TotalSeconds,2) + ' s: ' + $chips)
                       $lastChips=$chips
                       if (-not $shotEarly) { Shot-Win $h ("chips-early-round$Round.png"); $shotEarly=$true; Note ("Round $Round chips photographed at " + [Math]::Round($sw.Elapsed.TotalSeconds,2) + ' s') }
-                  $cardSeq=($n | Where-Object { $_ -match '(?i)^(changed objects|different|only in source|only in target|[0-9]{1,7} of [0-9,]{1,9}|—|–|-|[0-9]{1,7})$' } | Select-Object -Unique) -join ' | '
-                  if ($cardSeq -and $cardSeq -ne $lastCards) { Note ("Round $Round cards at " + [Math]::Round($sw.Elapsed.TotalSeconds,2) + ' s: ' + $cardSeq); $lastCards=$cardSeq; if (-not $shotCardsEarly) { Shot-Win $h ("cards-early-round$Round.png"); $shotCardsEarly=$true } }
                   }
                   $dashNames=($n | Where-Object { $_ -match '(?i)not read|not yet|unknown|dash' } | Select-Object -Unique) -join ' | '
                   if ($dashNames -and $dashNames -ne $lastDash) { Note ("Round $Round chip text naming an unread type: " + $dashNames); $lastDash=$dashNames }
                   if ($steps -and $steps -ne $lastSteps) { Note ("Round $Round steps at " + [Math]::Round($sw.Elapsed.TotalSeconds,2) + ' s: ' + $steps + ' at ' + $pct + ' percent'); $lastSteps=$steps }
                   if (-not $shotBand -and $progress) { Shot-Win $h ("progress-band-round$Round.png"); $shotBand=$true; Note ("Round $Round progress band captured at " + [Math]::Round($sw.Elapsed.TotalSeconds,2) + ' s reading: ' + $progress + ' at ' + $pct + ' percent') }
                   if (-not $shot10 -and $pct -ge 10) { Shot-Win $h ("progress-10-round$Round.png"); $shot10=$true; Note ("Round $Round photographed at $pct percent after " + [Math]::Round($sw.Elapsed.TotalSeconds,2) + ' s') }
-                  if (-not $shotCardsMid -and $pct -ge 50) { Shot-Win $h ("cards-mid-round$Round.png"); $shotCardsMid=$true; Note ("Round $Round cards photographed mid-read at $pct percent") }
                   if (-not $shotMidChips -and $pct -ge 50) { Shot-Win $h ("chips-mid-round$Round.png"); $shotMidChips=$true; Note ("Round $Round chips photographed mid-read at $pct percent, " + [Math]::Round($sw.Elapsed.TotalSeconds,2) + ' s') }
                   if (-not $shot50 -and $pct -ge 50) { Shot-Win $h ("progress-50-round$Round.png"); $shot50=$true; Note ("Round $Round photographed at $pct percent after " + [Math]::Round($sw.Elapsed.TotalSeconds,2) + ' s') }
                   if (-not $shot100 -and $pct -ge 95) { Shot-Win $h ("progress-95-round$Round.png"); $shot100=$true; Note ("Round $Round photographed at $pct percent after " + [Math]::Round($sw.Elapsed.TotalSeconds,2) + ' s') }
@@ -570,195 +567,80 @@ jobs:
                   if ($cmpNow -and $cmpNow.Current.IsEnabled) { break }
                   Start-Sleep -Milliseconds 500
               } while ((Get-Date) -lt $waitUntil)
-              Shot-Win $main 'rig-02-ready.png'
-              $qBefore = Join-Path $env:TEMP 'slice-before.sql'
-              $qAfter = Join-Path $env:TEMP 'slice-after.sql'
-              [IO.File]::WriteAllBytes($qBefore, [Convert]::FromBase64String('U0VUIFNUQVRJU1RJQ1MgSU8gT047ClNFVCBTVEFUSVNUSUNTIFRJTUUgT047ClNFTEVDVCBzLm5hbWUgQVMgU2NoZW1hTmFtZSwgby5uYW1lIEFTIE9iamVjdE5hbWUsIFJUUklNKG8udHlwZSkgQVMgT2JqZWN0VHlwZSwgby5vYmplY3RfaWQgQVMgT2JqZWN0SWQsCiAgICAgICBMRU4obS5kZWZpbml0aW9uKSBBUyBCb2R5TGVuZ3RoLCBuLm51bWJlciBBUyBTbGljZUluZGV4LAogICAgICAgQ09OVkVSVCh2YXJjaGFyKDQwKSwgSEFTSEJZVEVTKCdTSEExJywgQ0FTVChTVUJTVFJJTkcobS5kZWZpbml0aW9uLCBuLm51bWJlciAqIDM5OTAgKyAxLCAzOTkwKSBBUyB2YXJiaW5hcnkoNzk4MCkpKSwgMikgQVMgU2xpY2VIYXNoLAogICAgICAgQ0FTRSBXSEVOIG8ucGFyZW50X29iamVjdF9pZCA8PiAwCiAgICAgICAgICAgIFRIRU4gT0JKRUNUX1NDSEVNQV9OQU1FKG8ucGFyZW50X29iamVjdF9pZCkgKyAnLicgKyBPQkpFQ1RfTkFNRShvLnBhcmVudF9vYmplY3RfaWQpCiAgICAgICBFTkQgQVMgUGFyZW50VGFibGUKRlJPTSBzeXMub2JqZWN0cyBvCkpPSU4gc3lzLnNjaGVtYXMgcyBPTiBzLnNjaGVtYV9pZCA9IG8uc2NoZW1hX2lkCkxFRlQgSk9JTiBzeXMuc3FsX21vZHVsZXMgbSBPTiBtLm9iamVjdF9pZCA9IG8ub2JqZWN0X2lkCkNST1NTIEpPSU4gKFNFTEVDVCBUT1AgNDA5NiBST1dfTlVNQkVSKCkgT1ZFUiAoT1JERVIgQlkgKFNFTEVDVCBOVUxMKSkgLSAxIEFTIG51bWJlciBGUk9NIHN5cy5hbGxfb2JqZWN0cykgbgpXSEVSRSBvLmlzX21zX3NoaXBwZWQgPSAwIEFORCBvLnR5cGUgSU4gKCdUUicsJ1YnLCdQJywnRk4nLCdJRicsJ1RGJykKICBBTkQgbi5udW1iZXIgKiAzOTkwIDwgTEVOKG0uZGVmaW5pdGlvbikKT1JERVIgQlkgcy5uYW1lLCBvLm5hbWUsIG4ubnVtYmVyOwo='))
-              [IO.File]::WriteAllBytes($qAfter, [Convert]::FromBase64String('U0VUIFNUQVRJU1RJQ1MgSU8gT047ClNFVCBTVEFUSVNUSUNTIFRJTUUgT047ClNFTEVDVCBzLm5hbWUgQVMgU2NoZW1hTmFtZSwgby5uYW1lIEFTIE9iamVjdE5hbWUsIFJUUklNKG8udHlwZSkgQVMgT2JqZWN0VHlwZSwgby5vYmplY3RfaWQgQVMgT2JqZWN0SWQsCiAgICAgICBMRU4obS5kZWZpbml0aW9uKSBBUyBCb2R5TGVuZ3RoLCBuLm51bWJlciBBUyBTbGljZUluZGV4LAogICAgICAgQ09OVkVSVCh2YXJjaGFyKDQwKSwgSEFTSEJZVEVTKCdTSEExJywgQ0FTVChTVUJTVFJJTkcobS5kZWZpbml0aW9uLCBuLm51bWJlciAqIDM5OTAgKyAxLCAzOTkwKSBBUyB2YXJiaW5hcnkoNzk4MCkpKSwgMikgQVMgU2xpY2VIYXNoLAogICAgICAgQ0FTRSBXSEVOIG8ucGFyZW50X29iamVjdF9pZCA8PiAwCiAgICAgICAgICAgIFRIRU4gT0JKRUNUX1NDSEVNQV9OQU1FKG8ucGFyZW50X29iamVjdF9pZCkgKyAnLicgKyBPQkpFQ1RfTkFNRShvLnBhcmVudF9vYmplY3RfaWQpCiAgICAgICBFTkQgQVMgUGFyZW50VGFibGUKRlJPTSBzeXMub2JqZWN0cyBvCkpPSU4gc3lzLnNjaGVtYXMgcyBPTiBzLnNjaGVtYV9pZCA9IG8uc2NoZW1hX2lkCkpPSU4gc3lzLnNxbF9tb2R1bGVzIG0gT04gbS5vYmplY3RfaWQgPSBvLm9iamVjdF9pZApDUk9TUyBBUFBMWSAoCiAgICBTRUxFQ1QgVE9QIChDQVNFIFdIRU4gTEVOKG0uZGVmaW5pdGlvbikgPSAwIFRIRU4gMSBFTFNFIChMRU4obS5kZWZpbml0aW9uKSArIDM5ODkpIC8gMzk5MCBFTkQpCiAgICAgICAgICAgUk9XX05VTUJFUigpIE9WRVIgKE9SREVSIEJZIChTRUxFQ1QgTlVMTCkpIC0gMSBBUyBudW1iZXIKICAgIEZST00gc3lzLmFsbF9vYmplY3RzCikgbgpXSEVSRSBvLmlzX21zX3NoaXBwZWQgPSAwIEFORCBvLnR5cGUgSU4gKCdUUicsJ1YnLCdQJywnRk4nLCdJRicsJ1RGJykKICBBTkQgTEVOKG0uZGVmaW5pdGlvbikgPiAwCk9SREVSIEJZIHMubmFtZSwgby5uYW1lLCBuLm51bWJlcjsK'))
-              $summary=New-Object System.Collections.Generic.List[string]
-              $sets=@{}
-              foreach ($tag in 'before','after') {
-                  $qfile = if ($tag -eq 'before') { $qBefore } else { $qAfter }
-                  foreach ($db in @($SourceDb,$ScratchDb)) {
-                      $t0=[Diagnostics.Stopwatch]::StartNew()
-                      $raw = & sqlcmd -S $Server -d $db -b -l 900 -t 3600 -W -h -1 -s '|' -i $qfile 2>&1
-                      $code=$LASTEXITCODE
-                      $wall=[Math]::Round($t0.Elapsed.TotalSeconds,2)
-                      $all=@($raw | ForEach-Object { [string]$_ })
-                      $data=@($all | Where-Object { $_ -match '\|' })
-                      $ioLine=($all | Where-Object { $_ -match '(?i)Table .(sysschobjs|sysclsobjs|syssqlscripts).' } | ForEach-Object { $_.Trim() }) -join ' ; '
-                      $cpuLine=($all | Where-Object { $_ -match '(?i)^\s*CPU time' } | ForEach-Object { $_.Trim() }) -join ' ; '
-                      $proj=@($data | ForEach-Object { $f=$_.Split('|'); ($f[0] + '.' + $f[1] + '|' + $f[5] + '|' + $f[6]) })
-                      $sets["$tag-$db"]=$proj
-                      $line = ("$tag | $db | exit $code | rows " + $data.Count + " | wall $wall s | $cpuLine | $ioLine")
-                      $summary.Add($line)
-                      Note ("SLICE $line")
+              Shot-Win $main 'video-01-ready.png'
+              New-Item -ItemType Directory -Force -Path (Join-Path $out 'frames') | Out-Null
+              $script:fn=0
+              function Frame([IntPtr]$h) {
+                  try {
+                      $b=[Windows.Forms.Screen]::PrimaryScreen.Bounds
+                      $bmp=New-Object System.Drawing.Bitmap($b.Width,$b.Height)
+                      $g=[System.Drawing.Graphics]::FromImage($bmp)
+                      $g.CopyFromScreen($b.Left,$b.Top,0,0,$b.Size)
+                      $g.Dispose()
+                      $bmp.Save((Join-Path $PWD ($out + '/frames/f-' + $script:fn.ToString('0000') + '.png')), [System.Drawing.Imaging.ImageFormat]::Png)
+                      $bmp.Dispose()
+                      $script:fn++
+                  } catch {}
+              }
+              function Roll([IntPtr]$h,[double]$seconds) {
+                  $t=[Diagnostics.Stopwatch]::StartNew()
+                  while ($t.Elapsed.TotalSeconds -lt $seconds) {
+                      try { [void](Pump $h) } catch {}
+                      Frame $h
+                      Start-Sleep -Milliseconds 180
                   }
               }
-              foreach ($db in @($SourceDb,$ScratchDb)) {
-                  $a=@($sets["before-$db"]); $b=@($sets["after-$db"])
-                  $sa=@($a | Sort-Object); $sb=@($b | Sort-Object)
-                  $same = (($sa -join "`n") -eq ($sb -join "`n"))
-                  $line = ("hashset | $db | before " + $sa.Count + " slices | after " + $sb.Count + " slices | identical=" + $same)
-                  if (-not $same) {
-                      $onlyA=@($sa | Where-Object { $sb -notcontains $_ })
-                      $onlyB=@($sb | Where-Object { $sa -notcontains $_ })
-                      $line = $line + (" | only-before " + $onlyA.Count + " | only-after " + $onlyB.Count)
+              Note 'Video: holding on the ready state so the cards and chips show their unread state'
+              Roll $main 2
+              Note 'Video: capturing the read'
+              Action $main 'Compare'
+              Roll $main 9
+              Note ('Video: read done, footer ' + ((Names $main | Where-Object {$_ -match '^[0-9]+ of [0-9,]+ objects selected'}) -join ' | '))
+              $row=Find-Name $main 'T010'
+              if ($row) { try { Click-El $row; Note 'Video: clicked T010' } catch { Note 'Video: T010 click refused' } } else { Note 'Video: T010 row not found' }
+              Roll $main 3
+              $p10=Find-Name $main 'P0010'
+              if ($p10) { try { Click-El $p10; Note 'Video: clicked the long procedure P0010' } catch { Note 'Video: P0010 click refused' } } else { Note 'Video: P0010 row not found' }
+              Roll $main 3
+              Note 'Video: clicking a change-strip mark'
+              [W]::Click(688, 520)
+              Roll $main 3
+              Note 'Video: opening the scope popover'
+              $tfv=Find-Id $main 'TypeFilter'
+              if ($tfv) { try { Click-El $tfv } catch { Note 'Video: the scope button click was refused' } }
+              Roll $main 4
+              try { Click-El $tfv } catch {}
+              Roll $main 1
+              Note ('Video: frames captured ' + $script:fn)
+              Shot-Win $main 'video-02-final.png'
+              $ff = Get-Command ffmpeg -ErrorAction SilentlyContinue
+              $video = Join-Path $PWD ($out + '/rig-video.mp4')
+              if ($ff) {
+                  & ffmpeg -y -framerate 5 -i (Join-Path $PWD ($out + '/frames/f-%04d.png')) -c:v libx264 -pix_fmt yuv420p -movflags +faststart $video 2>&1 | Select-Object -Last 2 | ForEach-Object { Note ('ffmpeg: ' + $_) }
+                  Note ('Video: ffmpeg exit ' + $LASTEXITCODE)
+              } else {
+                  Note 'Video: ffmpeg is not on the runner, building a GIF instead'
+                  Add-Type -AssemblyName PresentationCore
+                  $files = Get-ChildItem -LiteralPath (Join-Path $PWD ($out + '/frames')) -Filter '*.png' | Sort-Object Name
+                  $enc = New-Object System.Windows.Media.Imaging.GifBitmapEncoder
+                  foreach ($f in $files) {
+                      $src = [System.Drawing.Image]::FromFile($f.FullName)
+                      $small = New-Object System.Drawing.Bitmap(800,600)
+                      $g2 = [System.Drawing.Graphics]::FromImage($small)
+                      $g2.DrawImage($src, 0, 0, 800, 600)
+                      $g2.Dispose(); $src.Dispose()
+                      $ms = New-Object System.IO.MemoryStream
+                      $small.Save($ms, [System.Drawing.Imaging.ImageFormat]::Png); $small.Dispose(); $ms.Position = 0
+                      $dec = New-Object System.Windows.Media.Imaging.PngBitmapDecoder($ms, [System.Windows.Media.Imaging.BitmapCreateOptions]::None, [System.Windows.Media.Imaging.BitmapCacheOption]::OnLoad)
+                      $enc.Frames.Add($dec.Frames[0])
                   }
-                  $summary.Add($line)
-                  Note ("SLICE $line")
+                  $video = Join-Path $PWD ($out + '/rig-video.gif')
+                  $fs = [IO.File]::Create($video)
+                  $enc.Save($fs); $fs.Close()
+                  Note ('Video: gif written ' + (Get-Item $video).Length + ' bytes')
               }
-              $summary | Set-Content (Join-Path $PWD ($out + '/slice-summary.txt')) -Encoding UTF8
-              function Wire([string]$Db,[string]$Tag) {
-                  $b = Sql $Db "SELECT CONVERT(varchar(40),counter_name) + '=' + CONVERT(varchar(20),cntr_value) FROM sys.dm_os_performance_counters WHERE object_name LIKE '%SQL Statistics%' ORDER BY counter_name;"
-                  if ($b.Count -eq 0) { Note ("Wire $Tag $Db has no SQL Statistics counters visible") }
-                  return ($b -join ' ; ')
-              }
-              function StmtCount([string]$Db) {
-                  $r = Sql $Db "SELECT CONVERT(varchar(20),SUM(CONVERT(bigint,qs.execution_count))) FROM sys.dm_exec_query_stats qs;"
-                  if ($r.Count -gt 0 -and $r[0]) { return [int64]$r[0] }
-                  return [int64]-1
-              }
-              function QueryStats([string]$Db,[string]$Tag) {
-                  $q = Sql $Db "SELECT TOP 6 CONVERT(varchar(6),qs.execution_count) + ' execs | ' + CONVERT(varchar(12),qs.total_rows) + ' rows | ' + CONVERT(varchar(12),qs.total_logical_reads) + ' reads | ' + LEFT(REPLACE(REPLACE(SUBSTRING(st.text,1,150),CHAR(13),' '),CHAR(10),' '),150) FROM sys.dm_exec_query_stats qs CROSS APPLY sys.dm_exec_sql_text(qs.sql_handle) st WHERE st.text LIKE '%HASHBYTES%' OR st.text LIKE '%sql_modules%' ORDER BY qs.total_rows DESC;"
-                  foreach ($l in $q) { Note ("Wire $Tag $Db statement: " + $l) }
-                  return $q.Count
-              }
-              $counterDump = Wire $SourceDb 'once'
-              Note ('Wire SQL Statistics counters: ' + $counterDump)
-              for ($round=1; $round -le 2; $round++) {
-                  $bwS=StmtCount $SourceDb
-                  $bwT=StmtCount $ScratchDb
-                  $ok=Measure-Compare $main $p $round
-                  $awS=StmtCount $SourceDb
-                  $awT=StmtCount $ScratchDb
-                  if ($bwS -ge 0 -and $awS -ge $bwS) { Note ("Wire round $round statement executions on the source: " + ($awS - $bwS)) }
-                  else { Note "Wire round $round could not measure the source statement count, the stats cache moved" }
-                  if ($bwT -ge 0 -and $awT -ge $bwT) { Note ("Wire round $round statement executions on the target: " + ($awT - $bwT)) }
-                  else { Note "Wire round $round could not measure the target statement count, the stats cache moved" }
-                  [void](QueryStats $SourceDb ("after round " + $round))
-                  [void](QueryStats $ScratchDb ("after round " + $round))
-                  Note ('Footer after round ' + $round + ': ' + ((Names $main | Where-Object {$_ -match '(?i)read at|objects selected|identical objects|[0-9]+ of [0-9,]+'}) -join ' | '))
-                  Shot-Win $main ("rig-03-after-compare-round$round.png")
-                  if (-not $ok) { Note 'Skipping the second round because the first did not complete'; break }
-              }
-              $baseCancel=(Names $main | Where-Object { $_ -match '^[0-9]+ of [0-9,]+ objects selected' } | Select-Object -First 1)
-              Note ('Cancel test baseline footer: ' + $baseCancel)
-              $cmpC=Find-Id $main 'Compare'
-              if ($cmpC -and $cmpC.Current.IsEnabled) {
-                  Action $main 'Compare'
-                  Start-Sleep -Milliseconds 900
-                  $cancelEl=Find-Name $main 'Cancel'
-                  if ($cancelEl) {
-                      Shot-Win $main 'cancel-01-before-click.png'
-                      try { Click-El $cancelEl; Note 'Cancel test: clicked Cancel' } catch { Note ('Cancel test: the Cancel click was refused: ' + $_.Exception.Message) }
-                  } else { Note 'Cancel test: no Cancel control was found during the read' }
-                  $cw=[Diagnostics.Stopwatch]::StartNew(); $back=$false
-                  do {
-                      if (-not (Pump $main)) { Start-Sleep -Milliseconds 150; continue }
-                      $cmpN=Find-Id $main 'Compare'
-                      $cancelNow=Find-Name $main 'Cancel'
-                      if ($cmpN -and $cmpN.Current.IsEnabled -and -not $cancelNow) { $back=$true; break }
-                      Start-Sleep -Milliseconds 150
-                  } while ($cw.Elapsed.TotalSeconds -lt 120)
-                  Note ('Cancel test: the window came back usable after ' + [Math]::Round($cw.Elapsed.TotalSeconds,2) + ' s: ' + $back)
-                  Start-Sleep -Milliseconds 600
-                  $afterCancel=(Names $main | Where-Object { $_ -match '^[0-9]+ of [0-9,]+ objects selected' } | Select-Object -First 1)
-                  Note ('Cancel test footer after cancelling: ' + $afterCancel + ' | unchanged=' + ($afterCancel -eq $baseCancel))
-                  Note ('Cancel test wording: ' + ((Names $main | Where-Object { $_ -match '(?i)cancel|nothing|unchanged|stops the read' }) -join ' | '))
-                  Shot-Win $main 'cancel-02-after-cancel.png'
-                  Shot-Screen 'cancel-03-after-cancel-screen.png'
-              } else { Note 'Cancel test: Compare was not enabled after the rounds, so the cancel path was not exercised' }
-              $tf=Find-Id $main 'TypeFilter'
-              if ($tf) {
-                  Click-El $tf; Start-Sleep -Milliseconds 900
-                  Shot-Screen 'rig-04-scope-popover-screen.png'
-                  Shot-Win $main 'rig-04-scope-popover.png'
-                  Note ('Scope popover text: ' + ((Names $main | Where-Object {$_ -match '(?i)^(all|tables?|views?|procedures?|functions?|triggers?)\b'}) -join ' | '))
-                  try { Click-El $tf; Start-Sleep -Milliseconds 500 } catch {}
-              } else { Note 'Scope button TypeFilter not found' }
-              Shot-Win $main 'rig-05-final-1024x700.png'
-              Note ('Final footer: ' + ((Names $main | Where-Object {$_ -match '(?i)read at|objects selected|identical objects|[0-9]+ of [0-9,]+'}) -join ' | '))
-              $chipsAfter=(Names $main | Where-Object { $_ -match '^(All|Tables|Views|Procedures|Functions|Triggers)\b' } | Select-Object -Unique) -join ' | '
-              Note ('Chips after the read: ' + $chipsAfter)
-              Shot-Win $main 'chips-after-read.png'
-              Shot-Win $main 'frame-01-change-strip.png'
-              $beforeClick=@(Names $main | Where-Object { $_ -match '^(CREATE|ALTER|SELECT|USE|SET|IF|BEGIN|END|\s)' -or $_.Length -gt 40 })
-              Note ('Code pane text before the mark click: ' + (($beforeClick | Select-Object -First 6) -join ' || '))
-              $procRow=Find-Name $main 'P0010'
-              if ($procRow) {
-                  try { Click-El $procRow; Start-Sleep -Milliseconds 1200; Note 'Selected the long procedure P0010 for the strip test' } catch { Note ('Could not select P0010: ' + $_.Exception.Message) }
-              } else { Note 'The long procedure row P0010 was not in the list, so the strip test uses whatever is selected' }
-              Shot-Win $main 'frame-01b-long-proc.png'
-              $h1=(Get-FileHash -LiteralPath (Join-Path $PWD ($out + '/frame-01b-long-proc.png')) -Algorithm SHA256).Hash
-              [W]::Click(688, 520); Start-Sleep -Milliseconds 1300
-              Shot-Win $main 'frame-02-source-strip-click.png'
-              $h2=(Get-FileHash -LiteralPath (Join-Path $PWD ($out + '/frame-02-source-strip-click.png')) -Algorithm SHA256).Hash
-              Note ('Source strip click changed the frame: ' + ($h1 -ne $h2))
-              [W]::Click(1005, 520); Start-Sleep -Milliseconds 1300
-              Shot-Win $main 'frame-03-target-strip-click.png'
-              $h3=(Get-FileHash -LiteralPath (Join-Path $PWD ($out + '/frame-03-target-strip-click.png')) -Algorithm SHA256).Hash
-              Note ('Target strip click changed the frame: ' + ($h2 -ne $h3))
-              $afterClick=@(Names $main | Where-Object { $_ -match '^(CREATE|ALTER|SELECT|USE|SET|IF|BEGIN|END|\s)' -or $_.Length -gt 40 })
-              Note ('Code pane text after the strip clicks: ' + (($afterClick | Select-Object -First 6) -join ' || '))
-              if (-not $p.HasExited) { Stop-Process -Id $p.Id -Force; $p.WaitForExit(5000) | Out-Null }
-              Settings $ScratchDb
-              $p=Start-Process $exe -PassThru
-              $main=[IntPtr]::Zero; $deadline=(Get-Date).AddSeconds(60)
-              do { foreach ($h2 in [W]::ForPid([uint32]$p.Id)) { if (Find-Id $h2 'Compare') { $main=$h2; break } }; if ($main -eq [IntPtr]::Zero) { Start-Sleep -Milliseconds 400 } } while ($main -eq [IntPtr]::Zero -and (Get-Date) -lt $deadline)
-              if ($main -eq [IntPtr]::Zero) { Note 'Fault stage: no main window, so the unread batch was not exercised' }
-              else {
-                  [void][W]::ShowWindow($main,9); [void][W]::MoveWindow($main,0,0,1024,700,$true); Start-Sleep -Milliseconds 900
-                  $cmpNow=Find-Id $main 'Compare'
-                  $until=(Get-Date).AddMinutes(6)
-                  do { if ($cmpNow -and $cmpNow.Current.IsEnabled) { break }; Start-Sleep -Milliseconds 500 } while ((Get-Date) -lt $until)
-                  $baseFooter=(Names $main | Where-Object { $_ -match '^[0-9]+ of [0-9,]+ objects selected' } | Select-Object -First 1)
-                  Note ('Fault stage baseline footer before the click: ' + $baseFooter)
-                  $listBefore=@(Names $main | Where-Object { $_ -match '^[A-Z]{1,3}[0-9]{2,5}$' } | Select-Object -Unique)
-                  Note ('Fault stage difference list before the failure (' + $listBefore.Count + ' names): ' + ($listBefore -join ', '))
-                  $footBefore=@(Names $main | Where-Object { $_ -match '(?i)read at|objects selected|identical objects|nothing has been run' })
-                  Note ('Fault stage footer text before the failure: ' + ($footBefore -join ' | '))
-                  Action $main 'Compare'
-                  Start-Sleep -Milliseconds 1500
-                  Sql master "ALTER DATABASE [$ScratchDb] SET OFFLINE WITH ROLLBACK IMMEDIATE;" | Out-Null
-                  Note 'Fault stage: the target database was taken offline 1.5 s into the read'
-                  $fsw=[Diagnostics.Stopwatch]::StartNew(); $lastF=''; $mid=$false; $verdict=$null
-                  do {
-                      if (-not (Pump $main)) { Start-Sleep -Milliseconds 200; continue }
-                      $n=@(Names $main)
-                      $pctF=($n | Where-Object { $_ -match '^[0-9]{1,3}%$' } | Select-Object -First 1)
-                      $stF=($n | Where-Object { $_ -match '^[0-9]+ of [0-9]+ steps$' } | Select-Object -First 1)
-                      $band=($n | Where-Object { $_ -match '(?i)^(COMPARING|Starting|Reading)' } | Select-Object -Unique) -join ' | '
-                      $nowF=($n | Where-Object { $_ -match '^[0-9]+ of [0-9,]+ objects selected' } | Select-Object -First 1)
-                      $key=($band + ' ' + $pctF + ' ' + $stF)
-                      if ($key -ne $lastF) { Note ("Fault stage at " + [Math]::Round($fsw.Elapsed.TotalSeconds,1) + ' s: ' + $band + ' ' + $pctF + ' ' + $stF); $lastF=$key }
-                      if (-not $mid -and $fsw.Elapsed.TotalSeconds -gt 3) {
-                          $mid=$true
-                          Shot-Screen 'fault-01-mid-read-screen.png'
-                          Shot-Win $main 'fault-01-mid-read-window.png'
-                          Note ('Fault stage mid-read capture at ' + [Math]::Round($fsw.Elapsed.TotalSeconds,1) + ' s, band ' + $band + ' ' + $pctF + ' ' + $stF)
-                      }
-                      $cmpF=Find-Id $main 'Compare'
-                      $settled = ($nowF -and $nowF -ne $baseFooter -and $cmpF -and $cmpF.Current.IsEnabled)
-                      $saidSomething = ($n | Where-Object { $_ -match '(?i)could not|unable to|cannot|failed to read|skipped|unread' })
-                      if ($settled -or $saidSomething) { $verdict=$true }
-                      if ($verdict -and $cmpF -and $cmpF.Current.IsEnabled) { break }
-                      Start-Sleep -Milliseconds 200
-                  } while ($fsw.Elapsed.TotalSeconds -lt 600)
-                  $allEnd=@(Names $main | Select-Object -First 120)
-                  Note ('Fault stage ended after ' + [Math]::Round($fsw.Elapsed.TotalSeconds,1) + ' s. Every word in the window: ' + ($allEnd -join ' | '))
-                  $listAfter=@(Names $main | Where-Object { $_ -match '^[A-Z]{1,3}[0-9]{2,5}$' } | Select-Object -Unique)
-                  Note ('Fault stage difference list after the failure (' + $listAfter.Count + ' names): ' + ($listAfter -join ', '))
-                  $added=@($listAfter | Where-Object { $listBefore -notcontains $_ })
-                  $removed=@($listBefore | Where-Object { $listAfter -notcontains $_ })
-                  Note ('Fault stage list changed: added ' + $added.Count + ' (' + ($added -join ', ') + '), removed ' + $removed.Count + ' (' + ($removed -join ', ') + ')')
-                  $footAfter=@(Names $main | Where-Object { $_ -match '(?i)read at|objects selected|identical objects|nothing has been run|could not|not read|failed|unread|skipped' })
-                  Note ('Fault stage footer text after the failure: ' + ($footAfter -join ' | '))
-                  Shot-Win $main 'fault-02-outcome-window.png'
-                  Shot-Screen 'fault-02-outcome-screen.png'
-                  Sql master "ALTER DATABASE [$ScratchDb] SET ONLINE;" | Out-Null
-                  Note 'Fault stage: the target database is back online'
-              }
+              if (Test-Path -LiteralPath $video) { Note ('Video: ' + (Split-Path $video -Leaf) + ' is ' + [Math]::Round((Get-Item $video).Length/1MB,2) + ' MB over ' + $script:fn + ' frames') }
+              Remove-Item -LiteralPath (Join-Path $PWD ($out + '/frames')) -Recurse -Force -ErrorAction SilentlyContinue
           } finally {
               $script:lines | Set-Content (Join-Path $out 'launch.txt') -Encoding UTF8
               if (-not $p.HasExited) { Stop-Process -Id $p.Id -Force }
@@ -769,7 +651,7 @@ jobs:
         run: |
           git config user.email 'actions@github.com'
           git config user.name 'ui-matrix'
-          git add -f ci/evidence-realshape-b4a3b549
+          git add -f ci/evidence-video-b4a3b549
           git commit -m 'evidence: the launch of the build under test [skip ci]'
           if ($LASTEXITCODE -ne 0) { Write-Host 'nothing new to commit' }
           git pull --rebase origin ci/windows-ui-smoke
@@ -780,5 +662,5 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: launch-evidence-realshape-15292d94
-          path: ci/evidence-realshape-b4a3b549
+          path: ci/evidence-video-b4a3b549
           if-no-files-found: warn
