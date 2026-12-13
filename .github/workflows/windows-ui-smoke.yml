@@ -15,7 +15,7 @@ permissions:
 
 jobs:
   launch:
-    if: ${{ github.event_name == 'push' && contains(github.event.head_commit.message, 'rig-video') }}
+    if: ${{ github.event_name == 'push' }}
     runs-on: windows-latest
     timeout-minutes: 90
     steps:
@@ -27,7 +27,7 @@ jobs:
         run: |
           Add-Type -AssemblyName System.IO.Compression | Out-Null
           New-Item -ItemType Directory -Force -Path app | Out-Null
-          $expected = 'C2C0A75FEBF52569BD59DC0C9D48BD223CFD7DE5AE326F812A7C3214241A1818'
+          $expected = 'C6A8A97767CF62DEFE9B86915242F104C99C57C8FF5784AA019E21518BB5A2FD'
           $exePath = 'app/IcsCompare.exe'
           $chunks = @(Get-ChildItem -Path . -Filter 'chunk-*.b64' -File | Sort-Object Name)
           if ($chunks.Count -eq 0) { throw 'no build chunks on the branch, so there is nothing to launch' }
@@ -54,7 +54,7 @@ jobs:
         shell: powershell
         run: |
           $ErrorActionPreference = 'Stop'
-          $out = 'ci/evidence-video2-c2c0a75f'
+          $out = 'ci/evidence-video3-c6a8a977'
           New-Item -ItemType Directory -Force -Path $out | Out-Null
           $script:lines = @()
           @'
@@ -630,7 +630,7 @@ jobs:
         run: |
           git config user.email 'actions@github.com'
           git config user.name 'ui-matrix'
-          git add -f ci/evidence-video2-c2c0a75f
+          git add -f ci/evidence-video3-c6a8a977
           git commit -m 'evidence: the launch of the build under test [skip ci]'
           if ($LASTEXITCODE -ne 0) { Write-Host 'nothing new to commit' }
           git pull --rebase origin ci/windows-ui-smoke
@@ -641,5 +641,5 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: launch-evidence-realshape-15292d94
-          path: ci/evidence-video2-c2c0a75f
+          path: ci/evidence-video3-c6a8a977
           if-no-files-found: warn
