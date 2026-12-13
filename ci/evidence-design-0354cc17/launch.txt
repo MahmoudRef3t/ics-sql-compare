@@ -1,8 +1,8 @@
 ﻿Seed generator written: 9264 bytes, sha256 FB06F138B8DAF2E225DD58CF0A91A25EAD418943921E1D20225C5D712AE12974
-Seed scripts generated in 0.8 s
-Seeded Rig654Source in 16.4 s from 6180058 bytes of script
+Seed scripts generated in 1 s
+Seeded Rig654Source in 15.1 s from 6180058 bytes of script
 Seed facts Rig654Source tables/views/procs/functions/module chars: 577|83|3240|14|5813480
-Seeded Rig654Target in 15.9 s from 6180078 bytes of script
+Seeded Rig654Target in 15.1 s from 6180078 bytes of script
 Seed facts Rig654Target tables/views/procs/functions/module chars: 577|83|3240|14|5813487
 - photographed rig-01-native.png
 FileVersion: 3.3.14.0
@@ -78,21 +78,22 @@ Before any comparison footer: [Ready] y=667
 Before any comparison: the footer holds 0 comparison line(s) and 0 read line(s)
 Before any comparison: elements that look like leftovers from the old design: SchemaCompare.Desktop.ViewModels.TypeCardViewModel  ControlType.DataItem | Source database SourcePill ControlType.Button | Target database TargetPill ControlType.Button
 Flow: the state before any comparison, one compare, the same window at rest, a row selected, then the narrowest width the app allows
-At 0.46 s: Starting… | Reading both databases... | COMPARING
-At 1.02 s: Starting… | Reading both databases... | COMPARING | Reading source: tables and columns…
-At 1.6 s: Reading source: tables and columns… | Reading both databases... | COMPARING
-At 2.65 s: Reading source: indexes… | Reading both databases... | COMPARING
-At 3.08 s: Reading target: keys and constraints… | Reading both databases... | COMPARING | Reading source: keys and constraints…
-At 3.55 s: Reading source: views, procedures and functions… | Reading both databases... | COMPARING
-At 5.11 s: Reading source: synonyms… | Reading both databases... | COMPARING
-At 6.08 s: Read at 13:22:11. | Compared 4912 objects · 9 changed · 5.2 s
-Compare finished in 6.23 s, done=True
+At 0.24 s: Starting… | Reading both databases... | COMPARING
+At 0.95 s: Reading target: tables and columns… | Reading both databases... | COMPARING
+At 1.66 s: Reading target: tables and columns… | Reading both databases... | COMPARING | Reading target: indexes…
+At 2.01 s: Reading source: indexes… | Reading both databases... | COMPARING
+At 2.34 s: Reading source: keys and constraints… | Reading both databases... | COMPARING
+At 2.71 s: Reading source: views, procedures and functions… | Reading both databases... | COMPARING
+At 3.9 s: Reading target: sequences… | Reading both databases... | COMPARING
+At 4.24 s: Reading source: permissions… | Reading both databases... | COMPARING | Reading target: bodies of the objects that differ…
+At 5.34 s: Read at 13:28:52. | Compared 4912 objects · 9 changed · 4.2 s
+Compare finished in 5.4 s, done=True
 - photographed shot-01-rest-1024x700.png
 At rest 1024x700: 60 elements in the header region
 At rest 1024x700 header: [Changed objects] x=41 y=120 w=329 h=58 ControlType.Button
 At rest 1024x700 header: [9] x=41 y=128 w=82 h=41 ControlType.Text
 At rest 1024x700 header: [Changed objects] x=133 y=133 w=237 h=16 ControlType.Text
-At rest 1024x700 header: [of 4,912 read · Rig654Source to Rig654Target · 5.2 s] x=133 y=151 w=237 h=14 ControlType.Text
+At rest 1024x700 header: [of 4,912 read · Rig654Source to Rig654Target · 4.2 s] x=133 y=151 w=237 h=14 ControlType.Text
 At rest 1024x700 header: [Different] x=778 y=141 w=53 h=16 ControlType.Button
 At rest 1024x700 header: [7] x=778 y=141 w=7 h=16 ControlType.Text
 At rest 1024x700 header: [Different] x=790 y=142 w=41 h=14 ControlType.Text
@@ -122,12 +123,12 @@ At rest 1024x700 header: [dbo.OnlySource] x=430 y=198 w=96 h=15 ControlType.Text
 At rest 1024x700 header: [Table] x=546 y=198 w=24 h=14 ControlType.Text
 At rest 1024x700 header: [exists only in source] x=590 y=198 w=93 h=14 ControlType.Text
 At rest 1024x700 header: [SOURCE] x=443 y=229 w=36 h=13 ControlType.Text
-At rest 1024x700 header: [runnervm97w80\LOCALDB#BBE913B3 / Rig654Source] x=487 y=229 w=199 h=14 ControlType.Text
-At rest 1024x700 header: [Show all] x=698 y=227 w=57 h=18 ControlType.Button
-At rest 1024x700 header: [Show all] x=707 y=229 w=39 h=14 ControlType.Text
+At rest 1024x700 header: [runnervm97w80\LOCALDB#7FC6CAB7 / Rig654Source] x=487 y=229 w=192 h=14 ControlType.Text
+At rest 1024x700 header: [Show all] x=691 y=227 w=57 h=18 ControlType.Button
+At rest 1024x700 header: [Show all] x=700 y=229 w=39 h=14 ControlType.Text
 At rest 1024x700 header: [Source definition] x=431 y=249 w=250 h=320 ControlType.Document
 At rest 1024x700 header: [TARGET] x=719 y=229 w=34 h=13 ControlType.Text
-At rest 1024x700 header: [runnervm97w80\LOCALDB#BBE913B3 / Rig654Target] x=761 y=229 w=246 h=14 ControlType.Text
+At rest 1024x700 header: [runnervm97w80\LOCALDB#7FC6CAB7 / Rig654Target] x=761 y=229 w=247 h=14 ControlType.Text
 At rest 1024x700 header: [Target definition] x=707 y=249 w=250 h=320 ControlType.Document
 At rest 1024x700 header: [ICS COMPARE 3.3.14] x=70 y=52 w=124 h=18 ControlType.Text
 At rest 1024x700 header: [Databases] x=200 y=53 w=52 h=15 ControlType.Text
@@ -151,7 +152,7 @@ At rest 1024x700 header: [Recent pairs, snapshots, about the program] x=950 y=44
 At rest 1024x700 header: […] x=965 y=48 w=14 h=20 ControlType.Text
 At rest 1024x700: 13 elements below y=600
 At rest 1024x700 footer: [Only in target] y=604
-At rest 1024x700 footer: [Read at 13:22:11.] y=616
+At rest 1024x700 footer: [Read at 13:28:52.] y=616
 At rest 1024x700 footer: [Run on target...] y=632
 At rest 1024x700 footer: [8 of 9 objects selected] y=632
 At rest 1024x700 footer: [Save the script to a file] y=632
@@ -162,36 +163,47 @@ At rest 1024x700 footer: [dbo.OnlyTarget] y=642
 At rest 1024x700 footer: [OnlyTarget] y=642
 At rest 1024x700 footer: [−] y=642
 At rest 1024x700 footer: [1 removal from the target starts unticked. 3906 identical objects are hidden. Nothing has been run.] y=650
-At rest 1024x700 footer: [Compared 4912 objects · 9 changed · 5.2 s] y=667
+At rest 1024x700 footer: [Compared 4912 objects · 9 changed · 4.2 s] y=667
 At rest 1024x700: the footer holds 1 comparison line(s) and 1 read line(s)
 At rest 1024x700: elements that look like leftovers from the old design: SchemaCompare.Desktop.ViewModels.TypeCardViewModel  ControlType.DataItem | Source database SourcePill ControlType.Button | Target database TargetPill ControlType.Button
-Panel checks, instrumented: try the picker three ways, then run the minimise and scrim checks on whatever panel opens
+Round three: try every plausible way into the picker, then every plausible way out of a panel
 At rest: 1 window(s): [ICS COMPARE - Databases] 1024x700 at 0,0 ; 81 named elements
-ATTEMPT 1 the pill has no InvokePattern, so it only takes a mouse click
-ATTEMPT 1 after the invoke: 1 window(s): [ICS COMPARE - Databases] 1024x700 at 0,0
-ATTEMPT 1 new names (0): 
-- photographed shot-02a-picker-invoke.png
-ATTEMPT 2 holding the button down at 390,60 for 400 ms and checking while it is still down
-ATTEMPT 2 while held down: 1 window(s): [ICS COMPARE - Databases] 1024x700 at 0,0
-ATTEMPT 2 new names while held (0): 
-ATTEMPT 2 after the release: 1 window(s): [ICS COMPARE - Databases] 1024x700 at 0,0
-ATTEMPT 2 new names after the release (0): 
-- photographed shot-02c-picker-after-click.png
-- photographed the screen as shot-02c-picker-after-click-screen.png
-The picker never opened, so checks a, b and c could not be exercised on it
+The source pill is at x=280 y=31 w=220 h=59
+PICK A the middle of the pill: clicked 390,60 ; 1 window(s): [ICS COMPARE - Databases] 1024x700 at 0,0
+PICK A the middle of the pill: new names (81): − | (localdb)\MSSQLLocalDB · Windows login | + | ▾ | → | ⇆ | … | 1 | 1 removal from the target starts unticked. 3906 identical objects are hidden. Nothing has been run. | 7 | 8 of 9 objects selected | 9 | 9 of 3,915 | All, 9 | Changed objects | Changes | Compare | Compared 4912 objects · 9 changed · 4.2 s | Databases | dbo.F010 | dbo.F010, Update (Scalar Function) | dbo.OnlySource | dbo.OnlySource, Add (Table) | dbo.OnlyTarget | dbo.OnlyTarget, Remove (Table) | dbo.P0010 | dbo.P0010, Update (Stored Procedure) | dbo.P0011 | dbo.P0011, Update (Stored Procedure) | dbo.T010 | dbo.T010, Update (Table) | dbo.T030 | dbo.T030, Update (Table) | dbo.T040 | dbo.T040, Update (Table) | dbo.V010 | dbo.V010, Update (View) | Different | Drag to give the objects or the definitions more room | exists only in source | F010 | Filter by object type | Functions, 1 | ICS COMPARE 3.3.14 | Object | Objects | of 4,912 read · Rig654Source to Rig654Target · 4.2 s | Only in source | Only in target | OnlySource | OnlyTarget | P0010 | P0011 | Procedures, 2 | Read at 13:28:52. | Recent pairs, snapshots, about the program | Rig654Source | Rig654Target | Run on target... | runnervm97w80\LOCALDB#7FC6CAB7 / Rig654Source | runnervm97w80\LOCALDB#7FC6CAB7 / Rig654Target | Save script | Save the script to a file | SchemaCompare.Desktop.ViewModels.TypeCardViewModel | Show all | SOURCE | Source database | Source definition | Swap source and target | Switch between the light and dark theme | T010 | T030 | T040 | Table | Tables, 5 | TARGET | Target database | Target definition | Triggers, 0 | V010 | Views, 1
+- photographed shot-02-pickA.png
+PICK A repeated, in case the first click only took focus: clicked 390,60 ; 1 window(s): [ICS COMPARE - Databases] 1024x700 at 0,0
+PICK A repeated, in case the first click only took focus: new names (81): − | (localdb)\MSSQLLocalDB · Windows login | + | ▾ | → | ⇆ | … | 1 | 1 removal from the target starts unticked. 3906 identical objects are hidden. Nothing has been run. | 7 | 8 of 9 objects selected | 9 | 9 of 3,915 | All, 9 | Changed objects | Changes | Compare | Compared 4912 objects · 9 changed · 4.2 s | Databases | dbo.F010 | dbo.F010, Update (Scalar Function) | dbo.OnlySource | dbo.OnlySource, Add (Table) | dbo.OnlyTarget | dbo.OnlyTarget, Remove (Table) | dbo.P0010 | dbo.P0010, Update (Stored Procedure) | dbo.P0011 | dbo.P0011, Update (Stored Procedure) | dbo.T010 | dbo.T010, Update (Table) | dbo.T030 | dbo.T030, Update (Table) | dbo.T040 | dbo.T040, Update (Table) | dbo.V010 | dbo.V010, Update (View) | Different | Drag to give the objects or the definitions more room | exists only in source | F010 | Filter by object type | Functions, 1 | ICS COMPARE 3.3.14 | Object | Objects | of 4,912 read · Rig654Source to Rig654Target · 4.2 s | Only in source | Only in target | OnlySource | OnlyTarget | P0010 | P0011 | Procedures, 2 | Read at 13:28:52. | Recent pairs, snapshots, about the program | Rig654Source | Rig654Target | Run on target... | runnervm97w80\LOCALDB#7FC6CAB7 / Rig654Source | runnervm97w80\LOCALDB#7FC6CAB7 / Rig654Target | Save script | Save the script to a file | SchemaCompare.Desktop.ViewModels.TypeCardViewModel | Show all | SOURCE | Source database | Source definition | Swap source and target | Switch between the light and dark theme | T010 | T030 | T040 | Table | Tables, 5 | TARGET | Target database | Target definition | Triggers, 0 | V010 | Views, 1
+- photographed shot-02-pickA2.png
+PICK B the chevron at the right edge of the pill: clicked 492,60 ; 1 window(s): [ICS COMPARE - Databases] 1024x700 at 0,0
+PICK B the chevron at the right edge of the pill: new names (81): − | (localdb)\MSSQLLocalDB · Windows login | + | ▾ | → | ⇆ | … | 1 | 1 removal from the target starts unticked. 3906 identical objects are hidden. Nothing has been run. | 7 | 8 of 9 objects selected | 9 | 9 of 3,915 | All, 9 | Changed objects | Changes | Compare | Compared 4912 objects · 9 changed · 4.2 s | Databases | dbo.F010 | dbo.F010, Update (Scalar Function) | dbo.OnlySource | dbo.OnlySource, Add (Table) | dbo.OnlyTarget | dbo.OnlyTarget, Remove (Table) | dbo.P0010 | dbo.P0010, Update (Stored Procedure) | dbo.P0011 | dbo.P0011, Update (Stored Procedure) | dbo.T010 | dbo.T010, Update (Table) | dbo.T030 | dbo.T030, Update (Table) | dbo.T040 | dbo.T040, Update (Table) | dbo.V010 | dbo.V010, Update (View) | Different | Drag to give the objects or the definitions more room | exists only in source | F010 | Filter by object type | Functions, 1 | ICS COMPARE 3.3.14 | Object | Objects | of 4,912 read · Rig654Source to Rig654Target · 4.2 s | Only in source | Only in target | OnlySource | OnlyTarget | P0010 | P0011 | Procedures, 2 | Read at 13:28:52. | Recent pairs, snapshots, about the program | Rig654Source | Rig654Target | Run on target... | runnervm97w80\LOCALDB#7FC6CAB7 / Rig654Source | runnervm97w80\LOCALDB#7FC6CAB7 / Rig654Target | Save script | Save the script to a file | SchemaCompare.Desktop.ViewModels.TypeCardViewModel | Show all | SOURCE | Source database | Source definition | Swap source and target | Switch between the light and dark theme | T010 | T030 | T040 | Table | Tables, 5 | TARGET | Target database | Target definition | Triggers, 0 | V010 | Views, 1
+- photographed shot-02-pickB.png
+PICK C the Databases breadcrumb: clicked 200,53 ; 1 window(s): [ICS COMPARE - Databases] 1024x700 at 0,0
+PICK C the Databases breadcrumb: new names (81): − | (localdb)\MSSQLLocalDB · Windows login | + | ▾ | → | ⇆ | … | 1 | 1 removal from the target starts unticked. 3906 identical objects are hidden. Nothing has been run. | 7 | 8 of 9 objects selected | 9 | 9 of 3,915 | All, 9 | Changed objects | Changes | Compare | Compared 4912 objects · 9 changed · 4.2 s | Databases | dbo.F010 | dbo.F010, Update (Scalar Function) | dbo.OnlySource | dbo.OnlySource, Add (Table) | dbo.OnlyTarget | dbo.OnlyTarget, Remove (Table) | dbo.P0010 | dbo.P0010, Update (Stored Procedure) | dbo.P0011 | dbo.P0011, Update (Stored Procedure) | dbo.T010 | dbo.T010, Update (Table) | dbo.T030 | dbo.T030, Update (Table) | dbo.T040 | dbo.T040, Update (Table) | dbo.V010 | dbo.V010, Update (View) | Different | Drag to give the objects or the definitions more room | exists only in source | F010 | Filter by object type | Functions, 1 | ICS COMPARE 3.3.14 | Object | Objects | of 4,912 read · Rig654Source to Rig654Target · 4.2 s | Only in source | Only in target | OnlySource | OnlyTarget | P0010 | P0011 | Procedures, 2 | Read at 13:28:52. | Recent pairs, snapshots, about the program | Rig654Source | Rig654Target | Run on target... | runnervm97w80\LOCALDB#7FC6CAB7 / Rig654Source | runnervm97w80\LOCALDB#7FC6CAB7 / Rig654Target | Save script | Save the script to a file | SchemaCompare.Desktop.ViewModels.TypeCardViewModel | Show all | SOURCE | Source database | Source definition | Swap source and target | Switch between the light and dark theme | T010 | T030 | T040 | Table | Tables, 5 | TARGET | Target database | Target definition | Triggers, 0 | V010 | Views, 1
+- photographed shot-02-pickC.png
+PICK D the middle of the title bar: clicked 512,60 ; 1 window(s): [ICS COMPARE - Databases] 1024x700 at 0,0
+PICK D the middle of the title bar: new names (49): — | (localdb)\MSSQLLocalDB / Rig654Source | (localdb)\MSSQLLocalDB / Rig654Target | (localdb)\MSSQLLocalDB · Windows login | ▾ | → | ⇆ | … | All, 9 | Changed objects | Changes | Compare | Databases | Different | Drag to give the objects or the definitions more room | Filter by object type | Functions, 1 | ICS COMPARE 3.3.14 | Nothing has been read yet | Nothing read yet | Object | Objects | Only in source | Only in target | Press Compare to read both databases. Until then nothing is read and nothing is written. | Procedures, 2 | Read at 13:28:52. | Recent pairs, snapshots, about the program | Rig654Source | Rig654Target | Run on target... | Save script | Save the script to a file | SchemaCompare.Desktop.ViewModels.TypeCardViewModel | Select an object in the list to see its definition on both sides. | Show all | SOURCE | Source and target traded places. Press Compare to read them. | Source database | Source definition | Swap source and target | Switch between the light and dark theme | Tables, 5 | TARGET | Target database | Target definition | This object has no changed lines | Triggers, 0 | Views, 1
+- photographed shot-02-pickD.png
+Picker verdict so far: middle=81 middle-again=81 chevron=81 breadcrumb=81 titlebar=49 new named elements each time
 TYPE FILTER open: 2 window(s): [] 312x26 at 382,213 ; [ICS COMPARE - Databases] 1024x700 at 0,0
-TYPE FILTER new names (30): 0 | 2 | 5 | All | Functions | Functions 1 of 14 objects | Indexes | Indexes 0 of 997 objects | None | Object types in scope | of 14 objects | of 3240 objects | of 578 objects | of 83 objects | of 997 objects | Permissions | Permissions 0  | Procedures | Procedures 2 of 3240 objects | SchemaCompare.Desktop.ViewModels.ObjectTypeFilterViewModel | Sequences | Sequences 0  | Synonyms | Synonyms 0  | Tables | Tables 5 of 578 objects | Tick to include this object type in the comparison and the script | Triggers are compared with their tables, so they follow the Tables switch. | Views | Views 1 of 83 objects
+TYPE FILTER open with 31 new names
 - photographed shot-06-type-filter.png
 - photographed the screen as shot-06-type-filter-screen.png
-TYPE FILTER while minimised: 1 window(s): [ICS COMPARE - Databases] 160x28 at -32000,-32000
-- photographed the screen as shot-06b-type-filter-minimised-desktop.png
-TYPE FILTER after restore: 2 window(s): [] 312x26 at 382,213 ; [ICS COMPARE - Databases] 1024x700 at 0,0
-TYPE FILTER still open after restore: True
-TYPE FILTER after the scrim click: 1 window(s): [ICS COMPARE - Databases] 1024x700 at 0,0
-TYPE FILTER still open after the scrim click: True (29 new names)
-- photographed shot-06c-type-filter-after-scrim.png
-MENU open: 1 window(s): [ICS COMPARE - Databases] 1024x700 at 0,0
-MENU new names (29): 0 | 2 | 5 | All | Functions | Functions 1 of 14 objects | Indexes | Indexes 0 of 997 objects | None | Object types in scope | of 14 objects | of 3240 objects | of 578 objects | of 83 objects | of 997 objects | Permissions | Permissions 0  | Procedures | Procedures 2 of 3240 objects | SchemaCompare.Desktop.ViewModels.ObjectTypeFilterViewModel | Sequences | Sequences 0  | Synonyms | Synonyms 0  | Tables | Tables 5 of 578 objects | Triggers are compared with their tables, so they follow the Tables switch. | Views | Views 1 of 83 objects
+CLOSE 1 scrim at 900,300: clicked 900,300 ; 1 window(s): [ICS COMPARE - Databases] 1024x700 at 0,0
+CLOSE 1 scrim at 900,300: new names (70): — | (localdb)\MSSQLLocalDB / Rig654Source | (localdb)\MSSQLLocalDB / Rig654Target | (localdb)\MSSQLLocalDB · Windows login | ▾ | → | ⇆ | … | All | All, 9 | Changed objects | Changes | Compare | Databases | Different | Drag to give the objects or the definitions more room | Filter by object type | Functions | Functions 0  | Functions, 1 | ICS COMPARE 3.3.14 | Indexes | Indexes 0  | None | Nothing has been read yet | Nothing read yet | Object | Object types in scope | Objects | Only in source | Only in target | Permissions | Permissions 0  | Press Compare to read both databases. Until then nothing is read and nothing is written. | Procedures | Procedures 0  | Procedures, 2 | Read at 13:28:52. | Recent pairs, snapshots, about the program | Rig654Source | Rig654Target | Run on target... | Save script | Save the script to a file | SchemaCompare.Desktop.ViewModels.ObjectTypeFilterViewModel | SchemaCompare.Desktop.ViewModels.TypeCardViewModel | Select an object in the list to see its definition on both sides. | Sequences | Sequences 0  | Show all | SOURCE | Source and target traded places. Press Compare to read them. | Source database | Source definition | Swap source and target | Switch between the light and dark theme | Synonyms | Synonyms 0  | Tables | Tables 0  | Tables, 5 | TARGET | Target database | Target definition | This object has no changed lines | Triggers are compared with their tables, so they follow the Tables switch. | Triggers, 0 | Views | Views 0  | Views, 1
+- photographed shot-06c-close1.png
+TYPE FILTER after close 1 the panel names it still adds: 70
+CLOSE 2 scrim at 100,600: clicked 100,600 ; 1 window(s): [ICS COMPARE - Databases] 1024x700 at 0,0
+CLOSE 2 scrim at 100,600: new names (70): — | (localdb)\MSSQLLocalDB / Rig654Source | (localdb)\MSSQLLocalDB / Rig654Target | (localdb)\MSSQLLocalDB · Windows login | ▾ | → | ⇆ | … | All | All, 9 | Changed objects | Changes | Compare | Databases | Different | Drag to give the objects or the definitions more room | Filter by object type | Functions | Functions 0  | Functions, 1 | ICS COMPARE 3.3.14 | Indexes | Indexes 0  | None | Nothing has been read yet | Nothing read yet | Object | Object types in scope | Objects | Only in source | Only in target | Permissions | Permissions 0  | Press Compare to read both databases. Until then nothing is read and nothing is written. | Procedures | Procedures 0  | Procedures, 2 | Read at 13:28:52. | Recent pairs, snapshots, about the program | Rig654Source | Rig654Target | Run on target... | Save script | Save the script to a file | SchemaCompare.Desktop.ViewModels.ObjectTypeFilterViewModel | SchemaCompare.Desktop.ViewModels.TypeCardViewModel | Select an object in the list to see its definition on both sides. | Sequences | Sequences 0  | Show all | SOURCE | Source and target traded places. Press Compare to read them. | Source database | Source definition | Swap source and target | Switch between the light and dark theme | Synonyms | Synonyms 0  | Tables | Tables 0  | Tables, 5 | TARGET | Target database | Target definition | This object has no changed lines | Triggers are compared with their tables, so they follow the Tables switch. | Triggers, 0 | Views | Views 0  | Views, 1
+- photographed shot-06d-close2.png
+TYPE FILTER after close 2 the panel names it still adds: 70
+CLOSE 3 Escape: 1 window(s): [ICS COMPARE - Databases] 1024x700 at 0,0
+TYPE FILTER after Escape the panel names it still adds: 30
+- photographed shot-06e-close3-escape.png
+MENU the overflow button: clicked 971,60 ; 1 window(s): [ICS COMPARE - Databases] 1024x700 at 0,0
+MENU the overflow button: new names (70): — | (localdb)\MSSQLLocalDB / Rig654Source | (localdb)\MSSQLLocalDB / Rig654Target | (localdb)\MSSQLLocalDB · Windows login | ▾ | → | ⇆ | … | All | All, 9 | Changed objects | Changes | Compare | Databases | Different | Drag to give the objects or the definitions more room | Filter by object type | Functions | Functions 0  | Functions, 1 | ICS COMPARE 3.3.14 | Indexes | Indexes 0  | None | Nothing has been read yet | Nothing read yet | Object | Object types in scope | Objects | Only in source | Only in target | Permissions | Permissions 0  | Press Compare to read both databases. Until then nothing is read and nothing is written. | Procedures | Procedures 0  | Procedures, 2 | Read at 13:28:52. | Recent pairs, snapshots, about the program | Rig654Source | Rig654Target | Run on target... | Save script | Save the script to a file | SchemaCompare.Desktop.ViewModels.ObjectTypeFilterViewModel | SchemaCompare.Desktop.ViewModels.TypeCardViewModel | Select an object in the list to see its definition on both sides. | Sequences | Sequences 0  | Show all | SOURCE | Source and target traded places. Press Compare to read them. | Source database | Source definition | Swap source and target | Switch between the light and dark theme | Synonyms | Synonyms 0  | Tables | Tables 0  | Tables, 5 | TARGET | Target database | Target definition | This object has no changed lines | Triggers are compared with their tables, so they follow the Tables switch. | Triggers, 0 | Views | Views 0  | Views, 1
 - photographed shot-07-menu.png
+MENU open added 70 new named elements ; 1 window(s): [ICS COMPARE - Databases] 1024x700 at 0,0
 - photographed the screen as shot-07-menu-screen.png
-frames.zip is 1.16 MB
+MENU after Escape the panel names it still adds: 30
+frames.zip is 1.15 MB
