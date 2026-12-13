@@ -1,12 +1,12 @@
 ﻿Seed generator written: 9264 bytes, sha256 FB06F138B8DAF2E225DD58CF0A91A25EAD418943921E1D20225C5D712AE12974
-Seed scripts generated in 0.7 s
-Seeded Rig654Source in 13.5 s from 6180058 bytes of script
+Seed scripts generated in 0.8 s
+Seeded Rig654Source in 16.6 s from 6180058 bytes of script
 Seed facts Rig654Source tables/views/procs/functions/module chars: 577|83|3240|14|5813480
-Seeded Rig654Target in 13 s from 6180078 bytes of script
+Seeded Rig654Target in 16.3 s from 6180078 bytes of script
 Seed facts Rig654Target tables/views/procs/functions/module chars: 577|83|3240|14|5813487
 ICS_LAYOUT for this run: tree
 - photographed rig-00-first-window.png
-First ICS COMPARE window of this launch: title [] size 328218
+First ICS COMPARE window of this launch: title [] size 197014
 Its text: 
 - photographed rig-01-native.png
 FileVersion: 3.5.4.0
@@ -58,17 +58,18 @@ Before any comparison footer: [Ready] y=667
 Before any comparison: the footer holds 0 comparison line(s) and 0 read line(s)
 Before any comparison: elements that look like leftovers from the old design: Source database SourcePill ControlType.Button | Target database TargetPill ControlType.Button
 Flow: the state before any comparison, one compare, the same window at rest, a row selected, then the narrowest width the app allows
-At 0.36 s: Starting… | Reading both databases... | COMPARING
-At 0.82 s: Reading source: tables and columns… | Reading both databases... | COMPARING
-At 1.81 s: Reading source: views, procedures and functions… | Reading both databases... | COMPARING
-At 3.14 s: Reading target: bodies of the objects that differ, 4 of 4… | Compared 4912 objects · 9 changed · 2.5 s | COMPARING
-Compare finished in 3.32 s, done=True
+At 0.65 s: Starting… | Reading both databases... | COMPARING
+At 1.47 s: Reading source: tables and columns… | Reading both databases... | COMPARING
+At 2.19 s: Reading source: indexes… | Reading both databases... | COMPARING
+At 3.01 s: Reading target: views, procedures and functions… | Reading both databases... | COMPARING
+At 3.7 s: Reading source: sequences… | Reading both databases... | COMPARING
+Compare finished in 301 s, done=False
 - photographed shot-01-rest-1024x700.png
 At rest 1024x700: 57 elements in the header region
 At rest 1024x700 header: [Changed objects] x=41 y=120 w=299 h=41 ControlType.Button
 At rest 1024x700 header: [9] x=41 y=120 w=52 h=41 ControlType.Text
 At rest 1024x700 header: [Changed objects] x=103 y=124 w=237 h=16 ControlType.Text
-At rest 1024x700 header: [of 4,912 read · Rig654Source to Rig654Target · 2.5 s] x=103 y=142 w=237 h=14 ControlType.Text
+At rest 1024x700 header: [of 4,912 read · Rig654Source to Rig654Target · 3.6 s] x=103 y=142 w=237 h=14 ControlType.Text
 At rest 1024x700 header: [Different] x=371 y=126 w=53 h=30 ControlType.Button
 At rest 1024x700 header: [7] x=371 y=133 w=7 h=16 ControlType.Text
 At rest 1024x700 header: [Different] x=383 y=134 w=41 h=14 ControlType.Text
@@ -88,7 +89,7 @@ At rest 1024x700 header: [1] x=228 y=183 w=9 h=20 ControlType.Text
 At rest 1024x700 header: [Only in source] x=242 y=186 w=60 h=17 ControlType.Text
 At rest 1024x700 header: [1] x=318 y=183 w=9 h=20 ControlType.Text
 At rest 1024x700 header: [Only in target] x=332 y=186 w=57 h=17 ControlType.Text
-At rest 1024x700 header: [11 statements · 3 destructive · 2.5 s] x=413 y=189 w=146 h=13 ControlType.Text
+At rest 1024x700 header: [11 statements · 3 destructive · 3.6 s] x=413 y=189 w=146 h=13 ControlType.Text
 At rest 1024x700 header: [Source] x=39 y=229 w=29 h=13 ControlType.Text
 At rest 1024x700 header: [Rig654Source] x=76 y=229 w=64 h=14 ControlType.Text
 At rest 1024x700 header: [SchemaCompare.Desktop.ViewModels.TreeGroupViewModel] x=27 y=253 w=469 h=105 ControlType.DataItem
@@ -129,7 +130,7 @@ At rest 1024x700 footer: [Save the script to a file] y=649
 At rest 1024x700 footer: [8 of 9 objects selected] y=649
 At rest 1024x700 footer: [Run on target...] y=657
 At rest 1024x700 footer: [Save script] y=658
-At rest 1024x700 footer: [1 removal from the target starts unticked. 3906 identical objects are hidden. Nothing has been run. Read at 23:40:17.] y=667
+At rest 1024x700 footer: [1 removal from the target starts unticked. 3906 identical objects are hidden. Nothing has been run. Read at 23:46:38.] y=667
 At rest 1024x700: the footer holds 0 comparison line(s) and 0 read line(s)
 At rest 1024x700: elements that look like leftovers from the old design: Source database SourcePill ControlType.Button | Target database TargetPill ControlType.Button
 Round thirteen: the queue after a change has been selected in the list
@@ -138,25 +139,25 @@ Round fifteen: does one Undo take the Include-all-remaining batch back
 Round sixteen: the Soft clay render set, density, and the queue still behaving
 CAPTURE table run 1
 Layout under test: tree
-Band: none | none | name=[9 of 4,912] id=[TreeStatChangedOfRead] type=ControlType.Text enabled=True rect=43,175 81x24 | name=[11 statements · 3 destructive · 2.5 s] id=[TreeStatScriptText] type=ControlType.Text enabled=True rect=413,189 146x13
-Header: name=[of 4,912 read · Rig654Source to Rig654Target · 2.5 s] id=[ResultHeaderDetail] type=ControlType.Text enabled=True rect=103,142 237x14
+Band: none | none | name=[9 of 4,912] id=[TreeStatChangedOfRead] type=ControlType.Text enabled=True rect=43,175 81x24 | name=[11 statements · 3 destructive · 3.6 s] id=[TreeStatScriptText] type=ControlType.Text enabled=True rect=413,189 146x13
+Header: name=[of 4,912 read · Rig654Source to Rig654Target · 3.6 s] id=[ResultHeaderDetail] type=ControlType.Text enabled=True rect=103,142 237x14
 Chips: name=[Different] id=[StatusDifferent] type=ControlType.Button enabled=True rect=371,126 53x30 ; name=[Different] id=[] type=ControlType.Text enabled=True rect=383,134 41x14 ; name=[Only in source] id=[StatusOnlyInSource] type=ControlType.Button enabled=True rect=428,126 75x30 ; name=[Only in source] id=[] type=ControlType.Text enabled=True rect=437,134 66x14 ; name=[Only in target] id=[StatusOnlyInTarget] type=ControlType.Button enabled=True rect=507,126 73x30 ; name=[Only in target] id=[] type=ControlType.Text enabled=True rect=516,134 64x14
 - photographed dec-01-tree-at-rest.png
-Tree band: name=[9 of 4,912] id=[TreeStatChangedOfRead] type=ControlType.Text enabled=True rect=43,175 81x24 | name=[11 statements · 3 destructive · 2.5 s] id=[TreeStatScriptText] type=ControlType.Text enabled=True rect=413,189 146x13
+Tree band: name=[9 of 4,912] id=[TreeStatChangedOfRead] type=ControlType.Text enabled=True rect=43,175 81x24 | name=[11 statements · 3 destructive · 3.6 s] id=[TreeStatScriptText] type=ControlType.Text enabled=True rect=413,189 146x13
 Source tree nodes: 8 at tops 278,297,316,335,383,431,450,498
 - photographed dec-02-tree-node-selected.png
-Selection title: name=[] id=[TreeSelectionTitle] type=ControlType.Text enabled=True rect=41,419 889x15
-The tree decision box before: name [Left out] state Off
+Selection title: name=[OnlySource  ·  Add · 1 change] id=[TreeSelectionTitle] type=ControlType.Text enabled=True rect=41,419 888x15
+The tree decision box before: name [In script] state On
 - photographed dec-03-tree-after-tick.png
 The tree decision box after: name [Left out] state Off
-Tree band after the decision: name=[11 statements · 3 destructive · 2.5 s] id=[TreeStatScriptText] type=ControlType.Text enabled=True rect=413,189 146x13
+Tree band after the decision: name=[11 statements · 3 destructive · 3.6 s] id=[TreeStatScriptText] type=ControlType.Text enabled=True rect=413,189 146x13
 - photographed dec-04-queue-after-tree-tick.png
-QUEUE AFTER A DECISION MADE IN THE TREE: 134 elements, 47 named
+QUEUE AFTER A DECISION MADE IN THE TREE: 134 elements, 48 named
 QUEUE AFTER A DECISION MADE IN THE TREE: tick strip: 
 QUEUE AFTER A DECISION MADE IN THE TREE: decision controls: name=[Left out] id=[TreeDecisionCheck] type=ControlType.CheckBox enabled=True rect=930,420 55x13 ; name=[Left out] id=[] type=ControlType.Text enabled=True rect=951,420 34x13
 QUEUE AFTER A DECISION MADE IN THE TREE: the toggle: name=[Switch between the review queue and the list] id=[ViewModeToggle] type=ControlType.Button enabled=True rect=912,128 65x25
 Decided wording in the queue: 
 - photographed dec-05-back-in-the-tree.png
 Back in the tree: 134 elements, tree present: True
-Selection title after coming back: name=[] id=[TreeSelectionTitle] type=ControlType.Text enabled=True rect=41,419 889x15
+Selection title after coming back: name=[OnlySource  ·  Add · 1 change] id=[TreeSelectionTitle] type=ControlType.Text enabled=True rect=41,419 889x15
 frames.zip is 0.74 MB
