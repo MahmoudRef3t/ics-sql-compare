@@ -27,7 +27,7 @@ jobs:
         run: |
           Add-Type -AssemblyName System.IO.Compression | Out-Null
           New-Item -ItemType Directory -Force -Path app | Out-Null
-          $expected = '4CFF8D442808C9DB312C50A9F4363D9573F5433801463CB308A2E86F6AB7CEBB'
+          $expected = '40AC7E2143BD6EC228D7744BEE25B5D662FA203BD09B905C20576A3D54038677'
           $exePath = 'app/IcsCompare.exe'
           $chunks = @(Get-ChildItem -Path . -Filter 'chunk-*.b64' -File | Sort-Object Name)
           if ($chunks.Count -eq 0) { throw 'no build chunks on the branch, so there is nothing to launch' }
@@ -54,7 +54,7 @@ jobs:
         shell: powershell
         run: |
           $ErrorActionPreference = 'Stop'
-          $out = 'ci/evidence-design-90f790a0'
+          $out = 'ci/evidence-design-850d7524'
           New-Item -ItemType Directory -Force -Path $out | Out-Null
           $script:lines = @()
           @'
@@ -1144,7 +1144,7 @@ jobs:
         run: |
           git config user.email 'actions@github.com'
           git config user.name 'ui-matrix'
-          git add -f ci/evidence-design-90f790a0
+          git add -f ci/evidence-design-850d7524
           git commit -m 'evidence: the launch of the build under test [skip ci]'
           if ($LASTEXITCODE -ne 0) { Write-Host 'nothing new to commit' }
           git pull --rebase origin ci/windows-ui-smoke
@@ -1154,6 +1154,6 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: launch-evidence-design-90f790a0
-          path: ci/evidence-design-90f790a0
+          name: launch-evidence-design-850d7524
+          path: ci/evidence-design-850d7524
           if-no-files-found: warn
