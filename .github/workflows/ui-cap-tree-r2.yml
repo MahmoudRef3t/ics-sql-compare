@@ -24,9 +24,9 @@ jobs:
         run: |
           Add-Type -AssemblyName System.IO.Compression | Out-Null
           New-Item -ItemType Directory -Force -Path app | Out-Null
-          $expected = '99A317819DFECBCBD2A665DC79369BE223C836C4AA37D1302A8D99573E0DAE69'
+          $expected = 'E0175866528D3605ED6066417426CDD407758A5C558648A544DE7EC3A1BCD4FF'
           $exePath = 'app/IcsCompare.exe'
-          $chunks = @(Get-ChildItem -Path . -Filter 'chunk-*.b64' -File | Sort-Object Name)
+          $chunks = @(Get-ChildItem -Path . -Filter 'b353-chunk-*.b64' -File | Sort-Object Name)
           if ($chunks.Count -eq 0) { throw 'no build chunks on the branch, so there is nothing to launch' }
           Write-Host ('assembling the build from ' + $chunks.Count + ' base64 chunks')
           $b64 = (($chunks | ForEach-Object { (Get-Content -LiteralPath $_.FullName -Raw) }) -join '') -replace '\s', ''
@@ -51,7 +51,7 @@ jobs:
         shell: powershell
         run: |
           $ErrorActionPreference = 'Stop'
-          $out = 'ci/evidence-cap-tree-r2-23d11d10'
+          $out = 'ci/evidence-cap-tree-r2-e0175866'
           New-Item -ItemType Directory -Force -Path $out | Out-Null
           $script:lines = @()
           @'
@@ -1038,7 +1038,7 @@ jobs:
         run: |
           git config user.email 'actions@github.com'
           git config user.name 'ui-matrix'
-          git add -f ci/evidence-cap-tree-r2-23d11d10
+          git add -f ci/evidence-cap-tree-r2-e0175866
           git commit -m 'evidence: the launch of the build under test [skip ci]'
           if ($LASTEXITCODE -ne 0) { Write-Host 'nothing new to commit' }
           git pull --rebase origin ci/windows-ui-smoke
@@ -1048,6 +1048,6 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: launch-evidence-cap-tree-r2-23d11d10
-          path: ci/evidence-cap-tree-r2-23d11d10
+          name: launch-evidence-cap-tree-r2-e0175866
+          path: ci/evidence-cap-tree-r2-e0175866
           if-no-files-found: warn
