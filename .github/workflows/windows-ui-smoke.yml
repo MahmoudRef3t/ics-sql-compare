@@ -15,7 +15,7 @@ permissions:
 
 jobs:
   launch:
-    if: ${{ github.event_name == 'push' && contains(github.event.head_commit.message, 'rig-654') }}
+    if: ${{ github.event_name == 'push' }}
     runs-on: windows-latest
     timeout-minutes: 90
     steps:
@@ -27,7 +27,7 @@ jobs:
         run: |
           Add-Type -AssemblyName System.IO.Compression | Out-Null
           New-Item -ItemType Directory -Force -Path app | Out-Null
-          $expected = '871EBC300166ABE63A1EA086D8E1F6FFE80C7145B7D3170BFBEB0C55204F1952'
+          $expected = 'BDD183F8836CB96E837631BE68A42D2790F7D377371357161A9C7CD64A3DD882'
           $exePath = 'app/IcsCompare.exe'
           $chunks = @(Get-ChildItem -Path . -Filter 'chunk-*.b64' -File | Sort-Object Name)
           if ($chunks.Count -eq 0) { throw 'no build chunks on the branch, so there is nothing to launch' }
@@ -54,7 +54,7 @@ jobs:
         shell: powershell
         run: |
           $ErrorActionPreference = 'Stop'
-          $out = 'ci/evidence-rig654-after2'
+          $out = 'ci/evidence-rig654-841cf9c7'
           New-Item -ItemType Directory -Force -Path $out | Out-Null
           $script:lines = @()
           @'
@@ -462,7 +462,7 @@ jobs:
               $proc.Refresh()
               $sw=[Diagnostics.Stopwatch]::StartNew()
               Action $h 'Compare'
-              $lastText=''; $lastChips=''; $lastSteps=''; $shotBand=$false; $pct=0; $shot10=$false; $shot50=$false; $shot100=$false; $done=$null; $fresh=$false; $busy=$false
+              $lastText=''; $lastChips=''; $lastSteps=''; $lastDash=''; $shotEarly=$false; $shotMidChips=$false; $shotBand=$false; $pct=0; $shot10=$false; $shot50=$false; $shot100=$false; $done=$null; $fresh=$false; $busy=$false
               do {
                   if ($proc.HasExited) { throw "The process exited during compare $Round" }
                   if (-not (Pump $h)) { Start-Sleep -Milliseconds 150; continue }
@@ -480,11 +480,18 @@ jobs:
                   $pctEl=($n | Where-Object { $_ -match '^[0-9]{1,3}%$' } | Select-Object -First 1)
                   if ($pctEl) { $pct=[int]($pctEl -replace '%','') }
                   $steps=($n | Where-Object { $_ -match '^[0-9]+ of [0-9]+ steps$' } | Select-Object -First 1)
-                  $chips=($n | Where-Object { $_ -match '^(All|Tables|Views|Procedures|Functions|Triggers),' } | Select-Object -Unique) -join ' | '
-                  if ($chips -and $chips -ne $lastChips) { Note ("Round $Round chips at " + [Math]::Round($sw.Elapsed.TotalSeconds,2) + ' s: ' + $chips); $lastChips=$chips }
+                  $chips=($n | Where-Object { $_ -match '^(All|Tables|Views|Procedures|Functions|Triggers)\b' } | Select-Object -Unique) -join ' | '
+                  if ($chips -and $chips -ne $lastChips) {
+                      Note ("Round $Round chips at " + [Math]::Round($sw.Elapsed.TotalSeconds,2) + ' s: ' + $chips)
+                      $lastChips=$chips
+                      if (-not $shotEarly) { Shot-Win $h ("chips-early-round$Round.png"); $shotEarly=$true; Note ("Round $Round chips photographed at " + [Math]::Round($sw.Elapsed.TotalSeconds,2) + ' s') }
+                  }
+                  $dashNames=($n | Where-Object { $_ -match '(?i)not read|not yet|unknown|dash' } | Select-Object -Unique) -join ' | '
+                  if ($dashNames -and $dashNames -ne $lastDash) { Note ("Round $Round chip text naming an unread type: " + $dashNames); $lastDash=$dashNames }
                   if ($steps -and $steps -ne $lastSteps) { Note ("Round $Round steps at " + [Math]::Round($sw.Elapsed.TotalSeconds,2) + ' s: ' + $steps + ' at ' + $pct + ' percent'); $lastSteps=$steps }
                   if (-not $shotBand -and $progress) { Shot-Win $h ("progress-band-round$Round.png"); $shotBand=$true; Note ("Round $Round progress band captured at " + [Math]::Round($sw.Elapsed.TotalSeconds,2) + ' s reading: ' + $progress + ' at ' + $pct + ' percent') }
                   if (-not $shot10 -and $pct -ge 10) { Shot-Win $h ("progress-10-round$Round.png"); $shot10=$true; Note ("Round $Round photographed at $pct percent after " + [Math]::Round($sw.Elapsed.TotalSeconds,2) + ' s') }
+                  if (-not $shotMidChips -and $pct -ge 50) { Shot-Win $h ("chips-mid-round$Round.png"); $shotMidChips=$true; Note ("Round $Round chips photographed mid-read at $pct percent, " + [Math]::Round($sw.Elapsed.TotalSeconds,2) + ' s') }
                   if (-not $shot50 -and $pct -ge 50) { Shot-Win $h ("progress-50-round$Round.png"); $shot50=$true; Note ("Round $Round photographed at $pct percent after " + [Math]::Round($sw.Elapsed.TotalSeconds,2) + ' s') }
                   if (-not $shot100 -and $pct -ge 95) { Shot-Win $h ("progress-95-round$Round.png"); $shot100=$true; Note ("Round $Round photographed at $pct percent after " + [Math]::Round($sw.Elapsed.TotalSeconds,2) + ' s') }
                   $done=$n | Where-Object { $_ -match '^Compared |^[0-9,]+ of [0-9,]+ objects selected' } | Select-Object -First 1
@@ -582,6 +589,19 @@ jobs:
               } else { Note 'Scope button TypeFilter not found' }
               Shot-Win $main 'rig-05-final-1024x700.png'
               Note ('Final footer: ' + ((Names $main | Where-Object {$_ -match '(?i)read at|objects selected|identical objects|[0-9]+ of [0-9,]+'}) -join ' | '))
+              $chipsAfter=(Names $main | Where-Object { $_ -match '^(All|Tables|Views|Procedures|Functions|Triggers)\b' } | Select-Object -Unique) -join ' | '
+              Note ('Chips after the read: ' + $chipsAfter)
+              Shot-Win $main 'chips-after-read.png'
+              Shot-Win $main 'frame-01-change-strip.png'
+              $beforeClick=@(Names $main | Where-Object { $_ -match '^(CREATE|ALTER|SELECT|USE|SET|IF|BEGIN|END|\s)' -or $_.Length -gt 40 })
+              Note ('Code pane text before the mark click: ' + (($beforeClick | Select-Object -First 6) -join ' || '))
+              $cb=[W]::Click
+              [W]::Click(1009, 300); Start-Sleep -Milliseconds 1200
+              Shot-Win $main 'frame-02-after-mark-click.png'
+              $afterClick=@(Names $main | Where-Object { $_ -match '^(CREATE|ALTER|SELECT|USE|SET|IF|BEGIN|END|\s)' -or $_.Length -gt 40 })
+              Note ('Code pane text after the mark click: ' + (($afterClick | Select-Object -First 6) -join ' || '))
+              $moved = (($beforeClick -join "`n") -ne ($afterClick -join "`n"))
+              Note ('Change-strip click moved the code pane: ' + $moved)
               if (-not $p.HasExited) { Stop-Process -Id $p.Id -Force; $p.WaitForExit(5000) | Out-Null }
               Settings $ScratchDb
               $p=Start-Process $exe -PassThru
@@ -639,7 +659,7 @@ jobs:
         run: |
           git config user.email 'actions@github.com'
           git config user.name 'ui-matrix'
-          git add -f ci/evidence-rig654-after2
+          git add -f ci/evidence-rig654-841cf9c7
           git commit -m 'evidence: the launch of the build under test [skip ci]'
           if ($LASTEXITCODE -ne 0) { Write-Host 'nothing new to commit' }
           git pull --rebase origin ci/windows-ui-smoke
@@ -649,6 +669,6 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: launch-evidence-rig654-after2
-          path: ci/evidence-rig654-after2
+          name: launch-evidence-rig654-841cf9c7
+          path: ci/evidence-rig654-841cf9c7
           if-no-files-found: warn
