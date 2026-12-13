@@ -1,0 +1,103 @@
+﻿Seed generator written: 7007 bytes, sha256 FF8EC6AA82F8514DB1AC2CA38DB1A86A6CAE57EDD31CBDB8C0BBECED22029DD0
+Seed scripts generated in 0.7 s
+Seeded Rig654Source in 11 s from 4969420 bytes of script
+Seed facts Rig654Source tables/views/procs/functions/module chars: 655|300|300|200|4588500
+Seeded Rig654Target in 10.3 s from 4969440 bytes of script
+Seed facts Rig654Target tables/views/procs/functions/module chars: 655|300|300|200|4588507
+- photographed rig-01-native.png
+FileVersion: 3.3.14.0
+Window version text: ICS COMPARE 3.3.14
+Exception-text matches: 0
+Pills: Rig654Source | Rig654Target | (localdb)\MSSQLLocalDB / Rig654Source | (localdb)\MSSQLLocalDB / Rig654Target
+- photographed rig-02-ready.png
+SLICE before | Rig654Source | exit 0 | rows 1600 | wall 41.72 s | CPU time = 40672 ms,  elapsed time = 41535 ms. | Table 'sysschobjs'. Scan count 3, logical reads 273, physical reads 0, page server reads 0, read-ahead reads 111, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0. ; Table 'sysclsobjs'. Scan count 1, logical reads 2, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+SLICE before | Rig654Target | exit 0 | rows 1600 | wall 41.77 s | CPU time = 40828 ms,  elapsed time = 41593 ms. | Table 'sysschobjs'. Scan count 3, logical reads 273, physical reads 0, page server reads 0, read-ahead reads 111, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0. ; Table 'sysclsobjs'. Scan count 1, logical reads 2, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+SLICE after | Rig654Source | exit 0 | rows 1600 | wall 1.85 s | CPU time = 531 ms,  elapsed time = 1641 ms. | Table 'sysschobjs'. Scan count 3, logical reads 2636, physical reads 0, page server reads 0, read-ahead reads 111, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0. ; Table 'sysclsobjs'. Scan count 0, logical reads 1600, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+SLICE after | Rig654Target | exit 0 | rows 1600 | wall 1.2 s | CPU time = 531 ms,  elapsed time = 985 ms. | Table 'sysschobjs'. Scan count 3, logical reads 2636, physical reads 0, page server reads 0, read-ahead reads 113, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0. ; Table 'sysclsobjs'. Scan count 0, logical reads 1600, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+SLICE hashset | Rig654Source | before 1600 slices | after 1600 slices | identical=True
+SLICE hashset | Rig654Target | before 1600 slices | after 1600 slices | identical=True
+Round 1 at 0.41 s: Starting… | COMPARING
+Round 1 chips at 0.47 s: All, — | Tables, — | Views, — | Procedures, — | Functions, — | Triggers, —
+- photographed chips-early-round1.png
+Round 1 chips photographed at 0.58 s
+Round 1 steps at 0.58 s: 0 of 0 steps at 0 percent
+- photographed progress-band-round1.png
+Round 1 progress band captured at 0.64 s reading: Starting… | COMPARING at 0 percent
+Round 1 at 1.08 s: Reading target: tables and columns… | COMPARING
+Round 1 steps at 1.09 s: 1 of 17 steps at 6 percent
+Round 1 at 2.5 s: Reading target: indexes… | COMPARING | Reading source: indexes…
+Round 1 steps at 2.52 s: 3 of 17 steps at 12 percent
+- photographed progress-10-round1.png
+Round 1 photographed at 12 percent after 2.61 s
+Round 1 at 3.09 s: Reading target: keys and constraints… | COMPARING
+Round 1 steps at 3.13 s: 4 of 17 steps at 24 percent
+Round 1 at 3.62 s: Reading source: keys and constraints… | COMPARING
+Round 1 steps at 3.63 s: 5 of 17 steps at 29 percent
+Round 1 at 4.09 s: Reading source: views, procedures and functions… | COMPARING
+Round 1 steps at 4.1 s: 7 of 17 steps at 41 percent
+Round 1 at 5.04 s: Reading source: sequences… | COMPARING | Reading source: synonyms…
+Round 1 steps at 5.05 s: 10 of 17 steps at 47 percent
+Round 1 at 5.84 s: Reading target: bodies of the objects that differ, 4 of 4… | Read at 06:49:48.
+Round 1 chips at 5.88 s: All, 9 | Tables, 5 | Views, 1 | Procedures, 2 | Functions, 1 | Triggers, 0
+- photographed chips-mid-round1.png
+Round 1 chips photographed mid-read at 100 percent, 5.94 s
+- photographed progress-50-round1.png
+Round 1 photographed at 100 percent after 6.01 s
+- photographed progress-95-round1.png
+Round 1 photographed at 100 percent after 6.07 s
+Round 1 completed in 6.07 s with 8 of 9 objects selected
+Footer after round 1: 9 of 1,456 | Read at 06:49:48. | 8 of 9 objects selected | 1 removal from the target starts unticked. 1447 identical objects are hidden. Nothing has been run.
+- photographed rig-03-after-compare-round1.png
+Round 2 at 0.59 s: Starting… | COMPARING
+Round 2 chips at 0.61 s: All, — | Tables, — | Views, — | Procedures, — | Functions, — | Triggers, —
+- photographed chips-early-round2.png
+Round 2 chips photographed at 0.66 s
+Round 2 steps at 0.66 s: 17 of 17 steps at 0 percent
+- photographed progress-band-round2.png
+Round 2 progress band captured at 0.73 s reading: Starting… | COMPARING at 0 percent
+Round 2 at 1.39 s: Reading source: tables and columns… | COMPARING
+Round 2 steps at 1.4 s: 2 of 18 steps at 11 percent
+- photographed progress-10-round2.png
+Round 2 photographed at 11 percent after 1.47 s
+Round 2 at 2.09 s: Reading source: indexes… | COMPARING
+Round 2 steps at 2.13 s: 4 of 18 steps at 22 percent
+Round 2 at 2.77 s: Reading source: keys and constraints… | COMPARING
+Round 2 steps at 2.79 s: 6 of 18 steps at 33 percent
+Round 2 at 3.39 s: Reading source: views, procedures and functions… | COMPARING
+Round 2 steps at 3.4 s: 8 of 18 steps at 44 percent
+Round 2 at 4.92 s: Reading target: bodies of the objects that differ… | COMPARING | Reading source: bodies of the objects that differ, 4 of 4…
+Round 2 steps at 4.96 s: 18 of 18 steps at 89 percent
+- photographed chips-mid-round2.png
+Round 2 chips photographed mid-read at 89 percent, 5.05 s
+- photographed progress-50-round2.png
+Round 2 photographed at 89 percent after 5.12 s
+Round 2 completed in 5.12 s with 8 of 9 objects selected
+Round 2 never reported 95 percent or more before completing
+Footer after round 2: 9 of 1,456 | Read at 06:49:54. | 8 of 9 objects selected | 1 removal from the target starts unticked. 1447 identical objects are hidden. Nothing has been run.
+- photographed rig-03-after-compare-round2.png
+- photographed the screen as rig-04-scope-popover-screen.png
+- photographed rig-04-scope-popover.png
+Scope popover text: Tables 656 objects | Tables | Views 300 objects | Views | Procedures 300 objects | Procedures | Functions 200 objects | Functions | Triggers are compared with their tables, so they follow the Tables switch. | All | All | All, 9 | Tables, 5 | Views, 1 | Procedures, 2 | Functions, 1 | Triggers, 0 | Table | Table | Table | View | Table | Table | Table
+- photographed rig-05-final-1024x700.png
+Final footer: 9 of 1,456 | Read at 06:49:54. | 8 of 9 objects selected | 1 removal from the target starts unticked. 1447 identical objects are hidden. Nothing has been run.
+Chips after the read: Tables 656 objects | Tables | Views 300 objects | Views | Procedures 300 objects | Procedures | Functions 200 objects | Functions | Triggers are compared with their tables, so they follow the Tables switch. | All | All, 9 | Tables, 5 | Views, 1 | Procedures, 2 | Functions, 1 | Triggers, 0
+- photographed chips-after-read.png
+- photographed frame-01-change-strip.png
+Code pane text before the mark click: SchemaCompare.Desktop.ViewModels.ObjectTypeFilterViewModel || SchemaCompare.Desktop.ViewModels.ObjectTypeFilterViewModel || SchemaCompare.Desktop.ViewModels.ObjectTypeFilterViewModel || SchemaCompare.Desktop.ViewModels.ObjectTypeFilterViewModel || SchemaCompare.Desktop.ViewModels.ObjectTypeFilterViewModel || SchemaCompare.Desktop.ViewModels.ObjectTypeFilterViewModel
+- photographed frame-02-after-mark-click.png
+Code pane text after the mark click: Recent pairs, snapshots, about the program || SchemaCompare.Desktop.ViewModels.TypeCardViewModel || SchemaCompare.Desktop.ViewModels.TypeCardViewModel || SchemaCompare.Desktop.ViewModels.TypeCardViewModel || SchemaCompare.Desktop.ViewModels.TypeCardViewModel || SchemaCompare.Desktop.ViewModels.TypeCardViewModel
+Change-strip click moved the code pane: True
+Fault stage baseline footer before the click: 8 of 9 objects selected
+Fault stage: the target database was taken offline 1.5 s into the read
+Fault stage at 0.4 s: Reading source: indexes… | COMPARING 6% 1 of 17 steps
+Fault stage at 1.1 s: Reading source: views, procedures and functions… | COMPARING 18% 3 of 17 steps
+Fault stage at 2.3 s: Reading source: permissions… | COMPARING 35% 6 of 17 steps
+- photographed the screen as fault-01-mid-read-screen.png
+- photographed fault-01-mid-read-window.png
+Fault stage mid-read capture at 3.5 s, band Reading source: permissions… | COMPARING 35% 6 of 17 steps
+Fault stage at 15.6 s: Reading source: permissions… 35% 
+Fault stage at 16.1 s:   
+Fault stage ended after 600.6 s. Text in the window: 8 of 9 objects selected | 1 removal from the target starts unticked. 1447 identical objects are hidden. Nothing has been run.
+- photographed fault-02-outcome-window.png
+- photographed the screen as fault-02-outcome-screen.png
+Fault stage: the target database is back online
