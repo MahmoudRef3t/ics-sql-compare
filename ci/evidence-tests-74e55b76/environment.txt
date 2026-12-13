@@ -1,0 +1,9 @@
+﻿ICS_SQL_CONNECTION=Server=(localdb)\MSSQLLocalDB;Integrated Security=true;TrustServerCertificate=true
+SqlLocalDB=C:\Program Files\Microsoft SQL Server\170\Tools\Binn\SqlLocalDB.exe
+MSSQLLocalDB
+
+LocalDB instance "MSSQLLocalDB" started.
+
+
+11.0.100
+
