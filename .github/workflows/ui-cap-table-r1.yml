@@ -24,9 +24,9 @@ jobs:
         run: |
           Add-Type -AssemblyName System.IO.Compression | Out-Null
           New-Item -ItemType Directory -Force -Path app | Out-Null
-          $expected = 'E0175866528D3605ED6066417426CDD407758A5C558648A544DE7EC3A1BCD4FF'
+          $expected = 'A725BEA328C88305C936D7649136BEBC77FB132E049E4E1C21DC34FE51131F4C'
           $exePath = 'app/IcsCompare.exe'
-          $chunks = @(Get-ChildItem -Path . -Filter 'b353-chunk-*.b64' -File | Sort-Object Name)
+          $chunks = @(Get-ChildItem -Path . -Filter 'b354-chunk-*.b64' -File | Sort-Object Name)
           if ($chunks.Count -eq 0) { throw 'no build chunks on the branch, so there is nothing to launch' }
           Write-Host ('assembling the build from ' + $chunks.Count + ' base64 chunks')
           $b64 = (($chunks | ForEach-Object { (Get-Content -LiteralPath $_.FullName -Raw) }) -join '') -replace '\s', ''
@@ -51,7 +51,7 @@ jobs:
         shell: powershell
         run: |
           $ErrorActionPreference = 'Stop'
-          $out = 'ci/evidence-cap-table-r1-e0175866'
+          $out = 'ci/evidence-cap-table-r1-a725bea3'
           New-Item -ItemType Directory -Force -Path $out | Out-Null
           $script:lines = @()
           @'
@@ -903,6 +903,7 @@ jobs:
                   Note ('The procedure row: ' + (El-Desc $row))
                   Click-El2 $row
                   Park $main
+                  Start-Sleep -Milliseconds 1200
                   Shot-Win $main 'cap-table-r1-02-procedure-row-open.png'
                   Note ('After opening the row, element count ' + (Count-El $main) + ', names: ' + (((Names $main) | Where-Object { $_ -match '(?i)p0010|create procedure|alter procedure|in source|in target' } | Select-Object -First 8) -join ' ; '))
                   $cb = $null
@@ -917,6 +918,7 @@ jobs:
                   Note ('Check boxes on the P0010 row: ' + $boxes.Count)
                   if ($boxes.Count -gt 0) { Click-El2 $boxes[0] } else { Note 'no check box found on that row' }
                   Park $main
+                  Start-Sleep -Milliseconds 1200
                   Shot-Win $main 'cap-table-r1-03-procedure-row-ticked.png'
                   Note ('The row after ticking: ' + (((All-Like $main '^(In script|Left out)$') | Select-Object -First 12) -join ' ; '))
                   Note ('Footer after ticking: ' + (El-Desc (Find-Id $main 'SelectionNote')))
@@ -937,11 +939,13 @@ jobs:
                   Note ('The node to select: ' + (El-Desc $target))
                   Click-El2 $target
                   Park $main
+                  Start-Sleep -Milliseconds 1200
                   Shot-Win $main 'cap-tree-r1-02-procedure-selected.png'
                   Note ('After selecting it: title [' + ((Names $main | Where-Object { $_ -match '(?i)p00' }) -join ' ; ') + '] selection title ' + (El-Desc (Find-Id $main 'TreeSelectionTitle')))
                   Note ('The decision box: ' + (El-Desc (Find-Id $main 'TreeDecisionCheck')))
                   Click-El2 (Find-Id $main 'TreeDecisionCheck')
                   Park $main
+                  Start-Sleep -Milliseconds 1200
                   Shot-Win $main 'cap-tree-r1-03-procedure-ticked.png'
                   Note ('After ticking it: ' + (El-Desc (Find-Id $main 'TreeDecisionCheck')) + ' | footer ' + (El-Desc (Find-Id $main 'SelectionNote')))
               }
@@ -953,6 +957,7 @@ jobs:
                   Note ('An Include control to press: ' + (El-Desc $inc))
                   if ($inc) { Click-El2 $inc } else { Note 'no Include control exists in this layout to press' }
                   Park $main
+                  Start-Sleep -Milliseconds 1200
                   Shot-Win $main 'cap-flow-r1-02-after-include.png'
                   Note ('Flow after the Include attempt: ' + (Count-El $main) + ' elements, footer ' + (El-Desc (Find-Id $main 'SelectionNote')))
               }
@@ -1038,7 +1043,7 @@ jobs:
         run: |
           git config user.email 'actions@github.com'
           git config user.name 'ui-matrix'
-          git add -f ci/evidence-cap-table-r1-e0175866
+          git add -f ci/evidence-cap-table-r1-a725bea3
           git commit -m 'evidence: the launch of the build under test [skip ci]'
           if ($LASTEXITCODE -ne 0) { Write-Host 'nothing new to commit' }
           git pull --rebase origin ci/windows-ui-smoke
@@ -1048,6 +1053,6 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: launch-evidence-cap-table-r1-e0175866
-          path: ci/evidence-cap-table-r1-e0175866
+          name: launch-evidence-cap-table-r1-a725bea3
+          path: ci/evidence-cap-table-r1-a725bea3
           if-no-files-found: warn
