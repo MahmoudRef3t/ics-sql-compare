@@ -1,8 +1,8 @@
 ﻿Seed generator written: 9264 bytes, sha256 FB06F138B8DAF2E225DD58CF0A91A25EAD418943921E1D20225C5D712AE12974
-Seed scripts generated in 0.7 s
-Seeded Rig654Source in 17.1 s from 6180058 bytes of script
+Seed scripts generated in 0.9 s
+Seeded Rig654Source in 16.8 s from 6180058 bytes of script
 Seed facts Rig654Source tables/views/procs/functions/module chars: 577|83|3240|14|5813480
-Seeded Rig654Target in 14.7 s from 6180078 bytes of script
+Seeded Rig654Target in 16.4 s from 6180078 bytes of script
 Seed facts Rig654Target tables/views/procs/functions/module chars: 577|83|3240|14|5813487
 - photographed rig-01-native.png
 FileVersion: 3.3.14.0
@@ -80,19 +80,19 @@ Before any comparison footer: [Ready] y=667
 Before any comparison: the footer holds 0 comparison line(s) and 0 read line(s)
 Before any comparison: elements that look like leftovers from the old design: SchemaCompare.Desktop.ViewModels.TypeCardViewModel  ControlType.DataItem | Source database SourcePill ControlType.Button | Target database TargetPill ControlType.Button
 Flow: the state before any comparison, one compare, the same window at rest, a row selected, then the narrowest width the app allows
-At 0.52 s: Starting… | Reading both databases... | COMPARING
-At 1.1 s: Reading target: tables and columns… | Reading both databases... | COMPARING
-At 2.79 s: Reading source: indexes… | Reading both databases... | COMPARING
-At 3.33 s: Reading source: views, procedures and functions… | Reading both databases... | COMPARING
-At 5.06 s: Reading target: bodies of the objects that differ… | Reading both databases... | COMPARING
-At 6.23 s: Read at 14:06:48. | Compared 4912 objects · 9 changed · 4.9 s
-Compare finished in 6.38 s, done=True
+At 0.64 s: Starting… | Reading both databases... | COMPARING
+At 1.35 s: Reading target: tables and columns… | Reading both databases... | COMPARING
+At 2.91 s: Reading source: indexes… | Reading both databases... | COMPARING
+At 3.7 s: Reading target: views, procedures and functions… | Reading both databases... | COMPARING
+At 5.26 s: Reading target: views, procedures and functions… | Reading both databases... | COMPARING | Reading target: sequences…
+At 6.3 s: Read at 14:11:25. | Compared 4912 objects · 9 changed · 5.3 s
+Compare finished in 6.43 s, done=True
 - photographed shot-01-rest-1024x700.png
 At rest 1024x700: 62 elements in the header region
 At rest 1024x700 header: [Changed objects] x=41 y=120 w=299 h=41 ControlType.Button
 At rest 1024x700 header: [9] x=41 y=120 w=52 h=41 ControlType.Text
 At rest 1024x700 header: [Changed objects] x=103 y=124 w=237 h=16 ControlType.Text
-At rest 1024x700 header: [of 4,912 read · Rig654Source to Rig654Target · 4.9 s] x=103 y=142 w=237 h=14 ControlType.Text
+At rest 1024x700 header: [of 4,912 read · Rig654Source to Rig654Target · 5.3 s] x=103 y=142 w=237 h=14 ControlType.Text
 At rest 1024x700 header: [Different] x=778 y=132 w=53 h=16 ControlType.Button
 At rest 1024x700 header: [7] x=778 y=132 w=7 h=16 ControlType.Text
 At rest 1024x700 header: [Different] x=790 y=133 w=41 h=14 ControlType.Text
@@ -124,12 +124,12 @@ At rest 1024x700 header: [dbo.OnlySource] x=430 y=181 w=96 h=15 ControlType.Text
 At rest 1024x700 header: [Table] x=546 y=181 w=24 h=14 ControlType.Text
 At rest 1024x700 header: [exists only in source] x=590 y=181 w=93 h=14 ControlType.Text
 At rest 1024x700 header: [SOURCE] x=443 y=212 w=36 h=13 ControlType.Text
-At rest 1024x700 header: [runnervm97w80\LOCALDB#50B504A6 / Rig654Source] x=487 y=212 w=200 h=14 ControlType.Text
-At rest 1024x700 header: [Show all] x=699 y=210 w=57 h=18 ControlType.Button
-At rest 1024x700 header: [Show all] x=708 y=212 w=39 h=14 ControlType.Text
+At rest 1024x700 header: [runnervm97w80\LOCALDB#9F02B8FA / Rig654Source] x=487 y=212 w=198 h=14 ControlType.Text
+At rest 1024x700 header: [Show all] x=697 y=210 w=57 h=18 ControlType.Button
+At rest 1024x700 header: [Show all] x=706 y=212 w=39 h=14 ControlType.Text
 At rest 1024x700 header: [Source definition] x=431 y=232 w=250 h=337 ControlType.Document
 At rest 1024x700 header: [TARGET] x=719 y=212 w=34 h=13 ControlType.Text
-At rest 1024x700 header: [runnervm97w80\LOCALDB#50B504A6 / Rig654Target] x=761 y=212 w=246 h=14 ControlType.Text
+At rest 1024x700 header: [runnervm97w80\LOCALDB#9F02B8FA / Rig654Target] x=761 y=212 w=245 h=14 ControlType.Text
 At rest 1024x700 header: [Target definition] x=707 y=232 w=250 h=337 ControlType.Document
 At rest 1024x700 header: [ICS COMPARE 3.3.14] x=70 y=52 w=124 h=18 ControlType.Text
 At rest 1024x700 header: [Databases] x=200 y=53 w=52 h=15 ControlType.Text
@@ -152,7 +152,7 @@ At rest 1024x700 header: [Switch between the light and dark theme] x=891 y=44 w=
 At rest 1024x700 header: [Recent pairs, snapshots, about the program] x=950 y=44 w=42 h=33 ControlType.Button
 At rest 1024x700 header: […] x=965 y=48 w=14 h=20 ControlType.Text
 At rest 1024x700: 12 elements below y=600
-At rest 1024x700 footer: [Read at 14:06:48.] y=616
+At rest 1024x700 footer: [Read at 14:11:25.] y=616
 At rest 1024x700 footer: [dbo.OnlyTarget, Remove (Table)] y=618
 At rest 1024x700 footer: [−] y=625
 At rest 1024x700 footer: [dbo.OnlyTarget] y=625
@@ -163,10 +163,92 @@ At rest 1024x700 footer: [8 of 9 objects selected] y=632
 At rest 1024x700 footer: [Run on target...] y=640
 At rest 1024x700 footer: [Save script] y=641
 At rest 1024x700 footer: [1 removal from the target starts unticked. 3906 identical objects are hidden. Nothing has been run.] y=650
-At rest 1024x700 footer: [Compared 4912 objects · 9 changed · 4.9 s] y=667
+At rest 1024x700 footer: [Compared 4912 objects · 9 changed · 5.3 s] y=667
 At rest 1024x700: the footer holds 1 comparison line(s) and 1 read line(s)
 At rest 1024x700: elements that look like leftovers from the old design: SchemaCompare.Desktop.ViewModels.TypeCardViewModel  ControlType.DataItem | Source database SourcePill ControlType.Button | Target database TargetPill ControlType.Button
 Round five: why the source pill does not open, one probe at a time
 At rest: 1 window(s): [ICS COMPARE - Databases] 1024x700 at 0,0 ; 113 elements, 81 named
 The source pill: name=[Source database] id=[SourcePill] type=ControlType.Button rect=280,31 220x59
 The target pill: name=[Target database] id=[TargetPill] type=ControlType.Button rect=548,31 219x59
+  glyph inside the source pill: name=[▾] id=[] type=ControlType.Text rect=481,54 8x12
+  glyph inside the source pill: name=[→] id=[] type=ControlType.Text rect=292,50 202x21
+PROBE A the source pill through its own invoke pattern, no mouse at all
+PROBE A: the pill exposes no InvokePattern
+PROBE B the source pill from the keyboard
+PROBE B: name=[Source database] id=[SourcePill] type=ControlType.Button
+PROBE B after Space on the focused pill -> 131 elements, 11 new names, 1 window(s): [ICS COMPARE - Databases] 1024x700 at 0,0
+PROBE B after Space on the focused pill -> the new controls: type=ControlType.Button id=[CloseSourcePopover] name=[Close] rect=690,130 21x14 | type=ControlType.Text id=[] name=[✕] rect=697,131 7x12 | type=ControlType.Text id=[SourcePopoverServer] name=[(localdb)\MSSQLLocalDB] rect=313,157 141x17 | type=ControlType.Text id=[] name=[Authentication] rect=462,159 68x14 | type=ControlType.Button id=[SourceChangeServer] name=[Change server] rect=631,155 80x20 | type=ControlType.Text id=[] name=[Change server] rect=638,158 66x14 | type=ControlType.Text id=[] name=[ON] rect=324,190 14x12 | type=ControlType.Text id=[] name=[↑↓ then Enter] rect=645,189 55x13 | type=ControlType.Edit id=[SourceListSearchBoxAutomation] name=[Search the databases on this server] rect=324,220 376x30 | type=ControlType.Text id=[SourceListSearchHint] name=[Search the list] rect=324,227 376x16 | type=ControlType.Text id=[] name=[last used] rect=654,262 38x13 | type=ControlType.Button id=[SourceConnectionDone] name=[Done] rect=637,299 74x25 | type=ControlType.Text id=[] name=[Done] rect=661,304 27x15
+- photographed probe-b-space.png
+- photographed the screen as probe-b-space-screen.png
+PROBE B: still 11 extra names, pressing Escape
+PROBE B: back to 113 elements, 0 extra names
+PROBE C the top left corner of the source pill, clear of the arrow and the chevron
+PROBE C clicked 287,38 -> 131 elements, 11 new names, 1 window(s): [ICS COMPARE - Databases] 1024x700 at 0,0
+PROBE C clicked 287,38 -> the new controls: type=ControlType.Button id=[CloseSourcePopover] name=[Close] rect=690,130 21x14 | type=ControlType.Text id=[] name=[✕] rect=697,131 7x12 | type=ControlType.Text id=[SourcePopoverServer] name=[(localdb)\MSSQLLocalDB] rect=313,157 141x17 | type=ControlType.Text id=[] name=[Authentication] rect=462,159 68x14 | type=ControlType.Button id=[SourceChangeServer] name=[Change server] rect=631,155 80x20 | type=ControlType.Text id=[] name=[Change server] rect=638,158 66x14 | type=ControlType.Text id=[] name=[ON] rect=324,190 14x12 | type=ControlType.Text id=[] name=[↑↓ then Enter] rect=645,189 55x13 | type=ControlType.Edit id=[SourceListSearchBoxAutomation] name=[Search the databases on this server] rect=324,220 376x30 | type=ControlType.Text id=[SourceListSearchHint] name=[Search the list] rect=324,227 376x16 | type=ControlType.Text id=[] name=[last used] rect=654,262 38x13 | type=ControlType.Button id=[SourceConnectionDone] name=[Done] rect=637,299 74x25 | type=ControlType.Text id=[] name=[Done] rect=661,304 27x15
+- photographed probe-c-corner.png
+- photographed the screen as probe-c-corner-screen.png
+PROBE C: still 11 extra names, pressing Escape
+PROBE C: back to 113 elements, 0 extra names
+PROBE D the chevron glyph at the right edge of the source pill
+PROBE D clicked 485,60 -> 113 elements, 0 new names, 1 window(s): [ICS COMPARE - Databases] 1024x700 at 0,0
+- photographed probe-d-chevron.png
+- photographed the screen as probe-d-chevron-screen.png
+PROBE E the bottom right of the source pill, clear of the arrow
+PROBE E clicked 495,84 -> 131 elements, 11 new names, 1 window(s): [ICS COMPARE - Databases] 1024x700 at 0,0
+PROBE E clicked 495,84 -> the new controls: type=ControlType.Button id=[CloseSourcePopover] name=[Close] rect=690,130 21x14 | type=ControlType.Text id=[] name=[✕] rect=697,131 7x12 | type=ControlType.Text id=[SourcePopoverServer] name=[(localdb)\MSSQLLocalDB] rect=313,157 141x17 | type=ControlType.Text id=[] name=[Authentication] rect=462,159 68x14 | type=ControlType.Button id=[SourceChangeServer] name=[Change server] rect=631,155 80x20 | type=ControlType.Text id=[] name=[Change server] rect=638,158 66x14 | type=ControlType.Text id=[] name=[ON] rect=324,190 14x12 | type=ControlType.Text id=[] name=[↑↓ then Enter] rect=645,189 55x13 | type=ControlType.Edit id=[SourceListSearchBoxAutomation] name=[Search the databases on this server] rect=324,220 376x30 | type=ControlType.Text id=[SourceListSearchHint] name=[Search the list] rect=324,227 376x16 | type=ControlType.Text id=[] name=[last used] rect=654,262 38x13 | type=ControlType.Button id=[SourceConnectionDone] name=[Done] rect=637,299 74x25 | type=ControlType.Text id=[] name=[Done] rect=661,304 27x15
+- photographed probe-e-bottomright.png
+- photographed the screen as probe-e-bottomright-screen.png
+PROBE E: still 11 extra names, pressing Escape
+PROBE E: back to 113 elements, 0 extra names
+PROBE F the arrow glyph itself, with a longer wait
+PROBE F after a click at 390,60 and a 3.5 s wait -> 113 elements, 0 new names, 1 window(s): [ICS COMPARE - Databases] 1024x700 at 0,0
+- photographed probe-f-arrow.png
+- photographed the screen as probe-f-arrow-screen.png
+PROBE G the source pill while the target panel is already open
+PROBE G: open the target panel first clicked 658,60 -> 131 elements, 11 new names, 1 window(s): [ICS COMPARE - Databases] 1024x700 at 0,0
+PROBE G: open the target panel first clicked 658,60 -> the new controls: type=ControlType.Button id=[CloseTargetPopover] name=[Close] rect=690,130 21x14 | type=ControlType.Text id=[] name=[✕] rect=697,131 7x12 | type=ControlType.Text id=[TargetPopoverServer] name=[(localdb)\MSSQLLocalDB] rect=313,157 141x17 | type=ControlType.Text id=[] name=[Authentication] rect=462,159 68x14 | type=ControlType.Button id=[TargetChangeServer] name=[Change server] rect=631,155 80x20 | type=ControlType.Text id=[] name=[Change server] rect=638,158 66x14 | type=ControlType.Text id=[] name=[ON] rect=324,190 14x12 | type=ControlType.Text id=[] name=[↑↓ then Enter] rect=645,189 55x13 | type=ControlType.Edit id=[TargetListSearchBoxAutomation] name=[Search the databases on this server] rect=324,220 376x30 | type=ControlType.Text id=[TargetListSearchHint] name=[Search the list] rect=324,227 376x16 | type=ControlType.Text id=[] name=[last used] rect=654,262 38x13 | type=ControlType.Button id=[TargetConnectionDone] name=[Done] rect=637,299 74x25 | type=ControlType.Text id=[] name=[Done] rect=661,304 27x15
+- photographed probe-g-target-open.png
+- photographed the screen as probe-g-target-open-screen.png
+PROBE G: the target panel added 11 names
+PROBE G: the search box focus reads name=[Search the databases on this server] id=[TargetListSearchBoxAutomation] type=ControlType.Edit value=[]
+PROBE G: after typing T01 into the target search box: name=[Search the databases on this server] id=[TargetListSearchBoxAutomation] type=ControlType.Edit value=[T01]
+- photographed probe-g-target-typed.png
+PROBE G: after clearing the box: name=[Search the databases on this server] id=[TargetListSearchBoxAutomation] type=ControlType.Edit value=[]
+PROBE G: now click the source pill while the target panel is open clicked 390,60 -> 131 elements, 11 new names, 1 window(s): [ICS COMPARE - Databases] 1024x700 at 0,0
+PROBE G: now click the source pill while the target panel is open clicked 390,60 -> the new controls: type=ControlType.Button id=[CloseTargetPopover] name=[Close] rect=690,130 21x14 | type=ControlType.Text id=[] name=[✕] rect=697,131 7x12 | type=ControlType.Text id=[TargetPopoverServer] name=[(localdb)\MSSQLLocalDB] rect=313,157 141x17 | type=ControlType.Text id=[] name=[Authentication] rect=462,159 68x14 | type=ControlType.Button id=[TargetChangeServer] name=[Change server] rect=631,155 80x20 | type=ControlType.Text id=[] name=[Change server] rect=638,158 66x14 | type=ControlType.Text id=[] name=[ON] rect=324,190 14x12 | type=ControlType.Text id=[] name=[↑↓ then Enter] rect=645,189 55x13 | type=ControlType.Edit id=[TargetListSearchBoxAutomation] name=[Search the databases on this server] rect=324,220 376x30 | type=ControlType.Text id=[TargetListSearchHint] name=[Search the list] rect=324,227 376x16 | type=ControlType.Text id=[] name=[last used] rect=654,262 38x13 | type=ControlType.Button id=[TargetConnectionDone] name=[Done] rect=637,299 74x25 | type=ControlType.Text id=[] name=[Done] rect=661,304 27x15
+- photographed probe-g-source-while-open.png
+- photographed the screen as probe-g-source-while-open-screen.png
+PROBE G: after clicking the source pill, 11 names differ from the rest state
+PROBE G: still 11 extra names, pressing Escape
+PROBE G: back to 113 elements, 0 extra names
+PROBE H what one Escape leaves behind on the type filter
+PROBE H: open the type filter clicked 382,179 -> 163 elements, 30 new names, 2 window(s): [] 312x26 at 382,196 ; [ICS COMPARE - Databases] 1024x700 at 0,0
+PROBE H: open the type filter clicked 382,179 -> the new controls: type=ControlType.ToolTip id=[] name=[Tick to include this object type in the comparison and the script] rect=382,196 312x26 | type=ControlType.Text id=[] name=[Tick to include this object type in the comparison and the script] rect=391,202 294x14 | type=ControlType.Text id=[] name=[Object types in scope] rect=360,126 306x13 | type=ControlType.DataItem id=[] name=[SchemaCompare.Desktop.ViewModels.ObjectTypeFilterViewModel] rect=358,145 154x67 | type=ControlType.Button id=[TypeFilterRow] name=[Tables 5 of 578 objects] rect=360,147 150x63 | type=ControlType.Text id=[] name=[Tables] rect=369,154 62x15 | type=ControlType.Text id=[] name=[5] rect=369,171 62x18 | type=ControlType.Text id=[] name=[of 578 objects] rect=369,190 62x13 | type=ControlType.DataItem id=[] name=[SchemaCompare.Desktop.ViewModels.ObjectTypeFilterViewModel] rect=512,145 154x67 | type=ControlType.Button id=[TypeFilterRow] name=[Views 1 of 83 objects] rect=514,147 150x63 | type=ControlType.Text id=[] name=[Views] rect=523,154 57x15 | type=ControlType.Text id=[] name=[of 83 objects] rect=523,190 57x13 | type=ControlType.DataItem id=[] name=[SchemaCompare.Desktop.ViewModels.ObjectTypeFilterViewModel] rect=358,212 154x67 | type=ControlType.Button id=[TypeFilterRow] name=[Procedures 2 of 3240 objects] rect=360,214 150x63 | type=ControlType.Text id=[] name=[Procedures] rect=369,221 68x15 | type=ControlType.Text id=[] name=[2] rect=369,238 68x18 | type=ControlType.Text id=[] name=[of 3240 objects] rect=369,257 68x13 | type=ControlType.DataItem id=[] name=[SchemaCompare.Desktop.ViewModels.ObjectTypeFilterViewModel] rect=512,212 154x67 | type=ControlType.Button id=[TypeFilterRow] name=[Functions 1 of 14 objects] rect=514,214 150x63 | type=ControlType.Text id=[] name=[Functions] rect=523,221 57x15 | type=ControlType.Text id=[] name=[of 14 objects] rect=523,257 57x13 | type=ControlType.DataItem id=[] name=[SchemaCompare.Desktop.ViewModels.ObjectTypeFilterViewModel] rect=358,279 154x67 | type=ControlType.Button id=[TypeFilterRow] name=[Indexes 0 of 997 objects] rect=360,281 150x63 | type=ControlType.Text id=[] name=[Indexes] rect=369,288 62x15 | type=ControlType.Text id=[] name=[0] rect=369,305 62x18 | type=ControlType.Text id=[] name=[of 997 objects] rect=369,324 62x13 | type=ControlType.DataItem id=[] name=[SchemaCompare.Desktop.ViewModels.ObjectTypeFilterViewModel] rect=512,279 154x67 | type=ControlType.Button id=[TypeFilterRow] name=[Sequences 0 ] rect=514,281 150x63 | type=ControlType.Text id=[] name=[Sequences] rect=523,288 55x15 | type=ControlType.Text id=[] name=[0] rect=523,305 55x18 | type=ControlType.DataItem id=[] name=[SchemaCompare.Desktop.ViewModels.ObjectTypeFilterViewModel] rect=358,346 154x67 | type=ControlType.Button id=[TypeFilterRow] name=[Synonyms 0 ] rect=360,348 150x63 | type=ControlType.Text id=[] name=[Synonyms] rect=369,355 53x15 | type=ControlType.Text id=[] name=[0] rect=369,372 53x18 | type=ControlType.DataItem id=[] name=[SchemaCompare.Desktop.ViewModels.ObjectTypeFilterViewModel] rect=512,346 154x67 | type=ControlType.Button id=[TypeFilterRow] name=[Permissions 0 ] rect=514,348 150x63 | type=ControlType.Text id=[] name=[Permissions] rect=523,355 61x15 | type=ControlType.Text id=[] name=[0] rect=523,372 61x18 | type=ControlType.Text id=[TriggersNote] name=[Triggers are compared with their tables, so they follow the Tables switch.] rect=360,421 304x27 | type=ControlType.Button id=[SelectAllTypes] name=[All] rect=360,454 30x20 | type=ControlType.Text id=[] name=[All] rect=369,457 12x14 | type=ControlType.Button id=[ClearTypes] name=[None] rect=396,454 43x20 | type=ControlType.Text id=[] name=[None] rect=405,457 25x14
+- photographed probe-h-filter-open.png
+- photographed the screen as probe-h-filter-open-screen.png
+PROBE H: open state 163 elements
+PROBE H: one Escape leaves 116 elements and these names: Which object types the list, the script and Apply cover
+- photographed probe-h-after-one-escape.png
+PROBE H: 2 window(s): [] 266x26 at 382,196 ; [ICS COMPARE - Databases] 1024x700 at 0,0
+PROBE H: a second Escape leaves 116 elements and these names: Which object types the list, the script and Apply cover
+- photographed probe-h-after-two-escapes.png
+PROBE H: still 1 extra names, pressing Escape
+PROBE H: fallback click clicked 40,630 -> 113 elements, 0 new names, 1 window(s): [ICS COMPARE - Databases] 1024x700 at 0,0
+PROBE H: back to 113 elements, 0 extra names
+- photographed probe-i-rest-final.png
+Final: 1 window(s): [ICS COMPARE - Databases] 1024x700 at 0,0 ; 113 elements, 0 extra names
+Final: 12 elements below y=600
+Final footer: [Read at 14:11:25.] y=616
+Final footer: [dbo.OnlyTarget, Remove (Table)] y=618
+Final footer: [−] y=625
+Final footer: [dbo.OnlyTarget] y=625
+Final footer: [OnlyTarget] y=625
+Final footer: [Run on target...] y=632
+Final footer: [Save the script to a file] y=632
+Final footer: [8 of 9 objects selected] y=632
+Final footer: [Run on target...] y=640
+Final footer: [Save script] y=641
+Final footer: [1 removal from the target starts unticked. 3906 identical objects are hidden. Nothing has been run.] y=650
+Final footer: [Compared 4912 objects · 9 changed · 5.3 s] y=667
+Final: the footer holds 1 comparison line(s) and 1 read line(s)
+frames.zip is 1.12 MB
