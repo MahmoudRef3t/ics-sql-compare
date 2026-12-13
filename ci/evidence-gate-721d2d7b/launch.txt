@@ -1,8 +1,160 @@
 ﻿Seed generator written: 9264 bytes, sha256 FB06F138B8DAF2E225DD58CF0A91A25EAD418943921E1D20225C5D712AE12974
-Seed scripts generated in 0.9 s
-Seeded Rig654Source in 20.1 s from 6180058 bytes of script
+Seed scripts generated in 0.8 s
+Seeded Rig654Source in 15.6 s from 6180058 bytes of script
 Seed facts Rig654Source tables/views/procs/functions/module chars: 577|83|3240|14|5813480
-Seeded Rig654Target in 19.3 s from 6180078 bytes of script
+Seeded Rig654Target in 15 s from 6180078 bytes of script
 Seed facts Rig654Target tables/views/procs/functions/module chars: 577|83|3240|14|5813487
 ICS_THEME for this run: Candidate1
 - photographed rig-00-first-window.png
+First ICS COMPARE window of this launch: title [] size 262258
+- photographed rig-01-native.png
+FileVersion: 3.4.2.0
+Window version text: ICS COMPARE 3.4.2
+Exception-text matches: 0
+Pills: Rig654Source | Rig654Target
+- photographed shot-00-ready.png
+Before any comparison: 32 elements in the header region
+Before any comparison header: [Changed objects] x=41 y=120 w=153 h=41 ControlType.Button
+Before any comparison header: [—] x=41 y=120 w=52 h=41 ControlType.Text
+Before any comparison header: [Changed objects] x=103 y=124 w=91 h=16 ControlType.Text
+Before any comparison header: [Nothing read yet] x=103 y=142 w=91 h=14 ControlType.Text
+Before any comparison header: [Different] x=225 y=126 w=58 h=30 ControlType.Button
+Before any comparison header: [—] x=225 y=133 w=12 h=16 ControlType.Text
+Before any comparison header: [Different] x=242 y=134 w=41 h=14 ControlType.Text
+Before any comparison header: [Only in source] x=287 y=126 w=83 h=30 ControlType.Button
+Before any comparison header: [—] x=287 y=133 w=12 h=16 ControlType.Text
+Before any comparison header: [Only in source] x=304 y=134 w=66 h=14 ControlType.Text
+Before any comparison header: [Only in target] x=374 y=126 w=81 h=30 ControlType.Button
+Before any comparison header: [—] x=374 y=133 w=12 h=16 ControlType.Text
+Before any comparison header: [Only in target] x=391 y=134 w=64 h=14 ControlType.Text
+Before any comparison header: [ICS COMPARE 3.4.2] x=70 y=52 w=119 h=18 ControlType.Text
+Before any comparison header: [Databases] x=195 y=53 w=52 h=15 ControlType.Text
+Before any comparison header: [Source database] x=275 y=31 w=222 h=59 ControlType.Button
+Before any comparison header: [SOURCE] x=288 y=40 w=182 h=11 ControlType.Text
+Before any comparison header: [Rig654Source] x=288 y=52 w=182 h=16 ControlType.Text
+Before any comparison header: [(localdb)\MSSQLLocalDB · Windows login] x=288 y=69 w=182 h=13 ControlType.Text
+Before any comparison header: [▾] x=478 y=54 w=8 h=12 ControlType.Text
+Before any comparison header: [Target database] x=545 y=31 w=222 h=59 ControlType.Button
+Before any comparison header: [TARGET] x=558 y=40 w=182 h=11 ControlType.Text
+Before any comparison header: [Rig654Target] x=558 y=52 w=182 h=16 ControlType.Text
+Before any comparison header: [(localdb)\MSSQLLocalDB · Windows login] x=558 y=69 w=182 h=13 ControlType.Text
+Before any comparison header: [▾] x=748 y=54 w=8 h=12 ControlType.Text
+Before any comparison header: [Swap source and target] x=505 y=45 w=32 h=32 ControlType.Button
+Before any comparison header: [⇆] x=515 y=51 w=13 h=19 ControlType.Text
+Before any comparison header: [Compare] x=781 y=31 w=96 h=59 ControlType.Button
+Before any comparison header: [Compare] x=803 y=52 w=51 h=17 ControlType.Text
+Before any comparison header: [Switch between the light and dark theme] x=891 y=44 w=51 h=33 ControlType.Button
+Before any comparison header: [Recent pairs, snapshots, about the program] x=950 y=44 w=42 h=33 ControlType.Button
+Before any comparison header: […] x=965 y=48 w=14 h=20 ControlType.Text
+Before any comparison: no standalone number element in the header region
+Before any comparison: no kind-count element in the header region
+Before any comparison: 5 elements below y=600
+Before any comparison footer: [Save the script to a file] y=640
+Before any comparison footer: [Run on target...] y=640
+Before any comparison footer: [Run on target...] y=648
+Before any comparison footer: [Save script] y=649
+Before any comparison footer: [Ready] y=667
+Before any comparison: the footer holds 0 comparison line(s) and 0 read line(s)
+Before any comparison: elements that look like leftovers from the old design: Source database SourcePill ControlType.Button | Target database TargetPill ControlType.Button
+Flow: the state before any comparison, one compare, the same window at rest, a row selected, then the narrowest width the app allows
+At 0.61 s: Starting… | Reading both databases... | COMPARING
+At 1.36 s: Reading source: tables and columns… | Reading both databases... | COMPARING
+At 2.21 s: Reading target: indexes… | Reading both databases... | COMPARING
+At 3.03 s: Reading source: keys and constraints… | Reading both databases... | COMPARING | Reading target: views, procedures and functions…
+At 3.88 s: Reading source: views, procedures and functions… | Reading both databases... | COMPARING
+At 4.67 s: Reading source: synonyms… | Reading both databases... | COMPARING
+Compare finished in 300.07 s, done=False
+- photographed shot-01-rest-1024x700.png
+At rest 1024x700: 54 elements in the header region
+At rest 1024x700 header: [Changed objects] x=41 y=120 w=299 h=41 ControlType.Button
+At rest 1024x700 header: [9] x=41 y=120 w=52 h=41 ControlType.Text
+At rest 1024x700 header: [Changed objects] x=103 y=124 w=237 h=16 ControlType.Text
+At rest 1024x700 header: [of 4,912 read · Rig654Source to Rig654Target · 4.6 s] x=103 y=142 w=237 h=14 ControlType.Text
+At rest 1024x700 header: [Different] x=371 y=126 w=53 h=30 ControlType.Button
+At rest 1024x700 header: [7] x=371 y=133 w=7 h=16 ControlType.Text
+At rest 1024x700 header: [Different] x=383 y=134 w=41 h=14 ControlType.Text
+At rest 1024x700 header: [Only in source] x=428 y=126 w=75 h=30 ControlType.Button
+At rest 1024x700 header: [1] x=428 y=133 w=4 h=16 ControlType.Text
+At rest 1024x700 header: [Only in source] x=437 y=134 w=66 h=14 ControlType.Text
+At rest 1024x700 header: [Only in target] x=507 y=126 w=73 h=30 ControlType.Button
+At rest 1024x700 header: [1] x=507 y=133 w=4 h=16 ControlType.Text
+At rest 1024x700 header: [Only in target] x=516 y=134 w=64 h=14 ControlType.Text
+At rest 1024x700 header: [Switch between the review queue and the list] x=885 y=128 w=92 h=25 ControlType.Button
+At rest 1024x700 header: [Review queue] x=896 y=133 w=70 h=15 ControlType.Text
+At rest 1024x700 header: [SchemaCompare.Desktop.ViewModels.QueueCardViewModel] x=350 y=177 w=36 h=4 ControlType.DataItem
+At rest 1024x700 header: [SchemaCompare.Desktop.ViewModels.QueueCardViewModel] x=386 y=177 w=36 h=4 ControlType.DataItem
+At rest 1024x700 header: [SchemaCompare.Desktop.ViewModels.QueueCardViewModel] x=422 y=177 w=36 h=4 ControlType.DataItem
+At rest 1024x700 header: [SchemaCompare.Desktop.ViewModels.QueueCardViewModel] x=458 y=177 w=36 h=4 ControlType.DataItem
+At rest 1024x700 header: [SchemaCompare.Desktop.ViewModels.QueueCardViewModel] x=494 y=177 w=36 h=4 ControlType.DataItem
+At rest 1024x700 header: [SchemaCompare.Desktop.ViewModels.QueueCardViewModel] x=530 y=177 w=36 h=4 ControlType.DataItem
+At rest 1024x700 header: [SchemaCompare.Desktop.ViewModels.QueueCardViewModel] x=566 y=177 w=36 h=4 ControlType.DataItem
+At rest 1024x700 header: [SchemaCompare.Desktop.ViewModels.QueueCardViewModel] x=602 y=177 w=36 h=4 ControlType.DataItem
+At rest 1024x700 header: [SchemaCompare.Desktop.ViewModels.QueueCardViewModel] x=638 y=177 w=36 h=4 ControlType.DataItem
+At rest 1024x700 header: [Change 1 of 9 · 0 decided] x=458 y=190 w=108 h=13 ControlType.Text
+At rest 1024x700 header: [OnlySource] x=88 y=234 w=662 h=18 ControlType.Text
+At rest 1024x700 header: [T · Add · 1 change] x=88 y=256 w=662 h=15 ControlType.Text
+At rest 1024x700 header: [Nothing to undo yet] x=750 y=234 w=50 h=25 ControlType.Button
+At rest 1024x700 header: [Undo] x=761 y=239 w=28 h=15 ControlType.Text
+At rest 1024x700 header: [Include all remaining] x=808 y=234 w=128 h=25 ControlType.Button
+At rest 1024x700 header: [Include all remaining] x=819 y=239 w=106 h=15 ControlType.Text
+At rest 1024x700 header: [IN SOURCE] x=101 y=292 w=48 h=13 ControlType.Text
+At rest 1024x700 header: [Rig654Source] x=157 y=292 w=64 h=14 ControlType.Text
+At rest 1024x700 header: [IN TARGET] x=530 y=292 w=46 h=13 ControlType.Text
+At rest 1024x700 header: [Rig654Target] x=584 y=292 w=61 h=14 ControlType.Text
+At rest 1024x700 header: [ICS COMPARE 3.4.2] x=70 y=52 w=119 h=18 ControlType.Text
+At rest 1024x700 header: [Databases] x=195 y=53 w=52 h=15 ControlType.Text
+At rest 1024x700 header: [Source database] x=275 y=31 w=222 h=59 ControlType.Button
+At rest 1024x700 header: [SOURCE] x=288 y=40 w=182 h=11 ControlType.Text
+At rest 1024x700 header: [Rig654Source] x=288 y=52 w=182 h=16 ControlType.Text
+At rest 1024x700 header: [(localdb)\MSSQLLocalDB · Windows login] x=288 y=69 w=182 h=13 ControlType.Text
+At rest 1024x700 header: [▾] x=478 y=54 w=8 h=12 ControlType.Text
+At rest 1024x700 header: [Target database] x=545 y=31 w=222 h=59 ControlType.Button
+At rest 1024x700 header: [TARGET] x=558 y=40 w=182 h=11 ControlType.Text
+At rest 1024x700 header: [Rig654Target] x=558 y=52 w=182 h=16 ControlType.Text
+At rest 1024x700 header: [(localdb)\MSSQLLocalDB · Windows login] x=558 y=69 w=182 h=13 ControlType.Text
+At rest 1024x700 header: [▾] x=748 y=54 w=8 h=12 ControlType.Text
+At rest 1024x700 header: [Swap source and target] x=505 y=45 w=32 h=32 ControlType.Button
+At rest 1024x700 header: [⇆] x=515 y=51 w=13 h=19 ControlType.Text
+At rest 1024x700 header: [Compare] x=781 y=31 w=96 h=59 ControlType.Button
+At rest 1024x700 header: [Compare] x=803 y=52 w=51 h=17 ControlType.Text
+At rest 1024x700 header: [Switch between the light and dark theme] x=891 y=44 w=51 h=33 ControlType.Button
+At rest 1024x700 header: [Recent pairs, snapshots, about the program] x=950 y=44 w=42 h=33 ControlType.Button
+At rest 1024x700 header: […] x=965 y=48 w=14 h=20 ControlType.Text
+At rest 1024x700: no kind-count element in the header region
+At rest 1024x700: 6 elements below y=600
+At rest 1024x700 footer: [Run on target...] y=649
+At rest 1024x700 footer: [Save the script to a file] y=649
+At rest 1024x700 footer: [8 of 9 objects selected] y=649
+At rest 1024x700 footer: [Run on target...] y=657
+At rest 1024x700 footer: [Save script] y=658
+At rest 1024x700 footer: [1 removal from the target starts unticked. 3906 identical objects are hidden. Nothing has been run. Read at 21:36:07.] y=667
+At rest 1024x700: the footer holds 0 comparison line(s) and 0 read line(s)
+At rest 1024x700: elements that look like leftovers from the old design: Source database SourcePill ControlType.Button | Target database TargetPill ControlType.Button
+Round thirteen: the queue after a change has been selected in the list
+Round fourteen: the queue as it opens, one Leave this out, Include all remaining, and the keys
+Round fifteen: does one Undo take the Include-all-remaining batch back
+Round sixteen: the Soft clay render set, density, and the queue still behaving
+GATE 1: a plain launch with ICS_THEME=Candidate1
+- photographed gate-01-candidate1.png
+Title: ICS COMPARE - Databases
+Version: ICS COMPARE 3.4.2
+Error-looking text on screen: 
+CANDIDATE1: 109 elements, 56 named
+CANDIDATE1: tick strip: name=[Change 1 of 9 · 0 decided] id=[QueueStepText] type=ControlType.Text enabled=True rect=458,190 108x13 ; name=[0 decided · 9 to review] id=[QueueReviewText] type=ControlType.Text enabled=True rect=873,513 104x14
+CANDIDATE1: decision controls: name=[Undo] id=[] type=ControlType.Text enabled=False rect=761,239 28x15 ; name=[Include all remaining] id=[QueueIncludeAll] type=ControlType.Button enabled=True rect=808,234 128x25 ; name=[Include all remaining] id=[] type=ControlType.Text enabled=True rect=819,239 106x15 ; name=[Leave this out] id=[QueueLeaveOut] type=ControlType.Button enabled=True rect=88,440 92x35 ; name=[Leave this out] id=[] type=ControlType.Text enabled=True rect=99,450 70x15 ; name=[Include in script] id=[QueueInclude] type=ControlType.Button enabled=True rect=188,440 150x35 ; name=[Include in script] id=[] type=ControlType.Text enabled=True rect=218,449 90x17
+CANDIDATE1: the toggle: name=[Switch between the review queue and the list] id=[ViewModeToggle] type=ControlType.Button enabled=True rect=885,128 92x25
+GATE 2: a launch with a theme value that does not exist
+- no bounds for gate-02-bad-theme.png
+Bad-theme window title: 
+Bad-theme element count: -1
+Bad-theme error text: 
+BAD THEME: -1 elements, 0 named
+BAD THEME: tick strip: 
+BAD THEME: decision controls: 
+BAD THEME: the toggle: none
+Bad-theme window names: 
+Gate finished.
+Final: -1 elements
+Final: 0 elements below y=600
+Final: the footer holds 0 comparison line(s) and 0 read line(s)
+frames.zip is 0.72 MB
