@@ -1,0 +1,35 @@
+﻿Seed generator written: 9264 bytes, sha256 FB06F138B8DAF2E225DD58CF0A91A25EAD418943921E1D20225C5D712AE12974
+Seed scripts generated in 0.7 s
+Seeded Rig654Source in 12.5 s from 6180058 bytes of script
+Seed facts Rig654Source tables/views/procs/functions/module chars: 577|83|3240|14|5813480
+Seeded Rig654Target in 13.5 s from 6180078 bytes of script
+Seed facts Rig654Target tables/views/procs/functions/module chars: 577|83|3240|14|5813487
+Statement log switched on at D:\a\ics-sql-compare\ics-sql-compare\ci\evidence-pertype2-c6a8a977\app-statements.log
+- photographed rig-01-native.png
+FileVersion: 3.3.14.0
+Window version text: ICS COMPARE 3.3.14
+Exception-text matches: 0
+Pills: Rig654Source | Rig654Target | (localdb)\MSSQLLocalDB / Rig654Source | (localdb)\MSSQLLocalDB / Rig654Target
+- photographed log-01-ready.png
+Statement log file: D:\a\ics-sql-compare\ics-sql-compare\ci\evidence-pertype2-c6a8a977\app-statements.log
+Round 1 before the click: 505 handles, 180 MB, footer 
+Round 1 at 0.23 s: 555 handles, 188 MB | Starting… | Reading both databases... | COMPARING
+Round 1 at 0.84 s: 666 handles, 204 MB | Reading target: tables and columns… | Reading both databases... | COMPARING
+Round 1 at 1.72 s: 666 handles, 206 MB | Reading source: indexes… | Reading both databases... | COMPARING
+Round 1 at 2.03 s: 666 handles, 206 MB | Reading target: indexes… | Reading both databases... | COMPARING
+Round 1 at 2.31 s: 671 handles, 216 MB | Reading target: keys and constraints… | Reading both databases... | COMPARING
+Round 1 at 2.62 s: 673 handles, 214 MB | Reading source: views, procedures and functions… | Reading both databases... | COMPARING
+Round 1 at 3.53 s: 673 handles, 228 MB | Reading target: bodies of the objects that differ… | Reading both databases... | COMPARING | Reading source: bodies of the objects that differ, 4 of 4…
+Round 1 at 4.12 s: 678 handles, 249 MB | Read at 08:29:31. | Compared 4912 objects · 9 changed · 3.5 s
+Round 1 finished in 4.13 s, done=True, after the click: 678 handles, 249 MB
+Round 1 settled: 678 handles, 252 MB
+Round 2 before the click: 678 handles, 252 MB, footer 8 of 9 objects selected
+Round 2 at 0.29 s: 686 handles, 253 MB | Reading source: tables and columns… | Reading both databases... | COMPARING
+Round 2 at 0.65 s: 688 handles, 259 MB | Reading source: keys and constraints… | Reading both databases... | COMPARING | Reading target: keys and constraints…
+Round 2 at 1.01 s: 686 handles, 254 MB | Reading target: views, procedures and functions… | Reading both databases... | COMPARING
+Round 2 at 1.4 s: 686 handles, 258 MB | Reading target: synonyms… | Reading both databases... | COMPARING
+Round 2 at 1.84 s: 686 handles, 273 MB | Read at 08:29:34. | Compared 4912 objects · 9 changed · 1.4 s
+Round 2 finished in 1.87 s, done=True, after the click: 686 handles, 274 MB
+Round 2 settled: 686 handles, 275 MB
+- photographed log-02-after.png
+Per-type failure scenario: procedures the target can name but whose bodies it will not give out
