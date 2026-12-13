@@ -27,7 +27,7 @@ jobs:
         run: |
           Add-Type -AssemblyName System.IO.Compression | Out-Null
           New-Item -ItemType Directory -Force -Path app | Out-Null
-          $expected = 'B4A3B5491E9C7592A3B0836DD3BD76172DCF7505F8768E0F7E765D5180A4827D'
+          $expected = 'C2C0A75FEBF52569BD59DC0C9D48BD223CFD7DE5AE326F812A7C3214241A1818'
           $exePath = 'app/IcsCompare.exe'
           $chunks = @(Get-ChildItem -Path . -Filter 'chunk-*.b64' -File | Sort-Object Name)
           if ($chunks.Count -eq 0) { throw 'no build chunks on the branch, so there is nothing to launch' }
@@ -54,7 +54,7 @@ jobs:
         shell: powershell
         run: |
           $ErrorActionPreference = 'Stop'
-          $out = 'ci/evidence-video-b4a3b549'
+          $out = 'ci/evidence-video-c2c0a75f'
           New-Item -ItemType Directory -Force -Path $out | Out-Null
           $script:lines = @()
           @'
@@ -592,10 +592,20 @@ jobs:
               }
               Note 'Video: holding on the ready state so the cards and chips show their unread state'
               Roll $main 2
+              Shot-Win $main 'video-01b-empty-state.png'
+              Shot-Screen 'video-01c-empty-state-screen.png'
+              Note ('Video: empty-state frame captured, target pane text: ' + ((Names $main | Where-Object {$_ -match '(?i)target|nothing|no change|unchanged|not read|pick|select'} ) -join ' | '))
               Note 'Video: capturing the read'
               Action $main 'Compare'
               Roll $main 9
               Note ('Video: read done, footer ' + ((Names $main | Where-Object {$_ -match '^[0-9]+ of [0-9,]+ objects selected'}) -join ' | '))
+              $stmtFile = Join-Path $PWD ($out + '/statements.txt')
+              $q = "SET NOCOUNT ON; SELECT 'db=' + DB_NAME() + ' | ' + CONVERT(varchar(20),qs.execution_count) + ' execs | ' + CONVERT(varchar(20),qs.total_rows) + ' rows | ' + CONVERT(varchar(10),LEN(st.text)) + ' chars | ' + REPLACE(REPLACE(st.text,CHAR(13),' '),CHAR(10),' ') FROM sys.dm_exec_query_stats qs CROSS APPLY sys.dm_exec_sql_text(qs.sql_handle) st WHERE st.text LIKE '%HASHBYTES%' OR st.text LIKE '%sql_modules%' ORDER BY qs.total_rows DESC;"
+              foreach ($sd in @($SourceDb,$ScratchDb)) {
+                  & sqlcmd -S $Server -d $sd -b -l 60 -t 300 -y 8000 -W -h -1 -s '~' -Q $q 2>&1 | Add-Content -LiteralPath $stmtFile
+                  Add-Content -LiteralPath $stmtFile -Value ('--- end ' + $sd + ' exit ' + $LASTEXITCODE)
+              }
+              Note ('Video: statement dump written, ' + (Get-Item $stmtFile).Length + ' bytes')
               $row=Find-Name $main 'T010'
               if ($row) { try { Click-El $row; Note 'Video: clicked T010' } catch { Note 'Video: T010 click refused' } } else { Note 'Video: T010 row not found' }
               Roll $main 3
@@ -640,6 +650,10 @@ jobs:
                   Note ('Video: gif written ' + (Get-Item $video).Length + ' bytes')
               }
               if (Test-Path -LiteralPath $video) { Note ('Video: ' + (Split-Path $video -Leaf) + ' is ' + [Math]::Round((Get-Item $video).Length/1MB,2) + ' MB over ' + $script:fn + ' frames') }
+              try {
+                  Compress-Archive -Path (Join-Path $PWD ($out + '/frames/*')) -DestinationPath (Join-Path $PWD ($out + '/frames.zip')) -Force
+                  Note ('Video: frames.zip is ' + [Math]::Round((Get-Item (Join-Path $PWD ($out + '/frames.zip'))).Length/1MB,2) + ' MB')
+              } catch { Note ('Video: could not zip the frames: ' + $_.Exception.Message) }
               Remove-Item -LiteralPath (Join-Path $PWD ($out + '/frames')) -Recurse -Force -ErrorAction SilentlyContinue
           } finally {
               $script:lines | Set-Content (Join-Path $out 'launch.txt') -Encoding UTF8
@@ -651,7 +665,7 @@ jobs:
         run: |
           git config user.email 'actions@github.com'
           git config user.name 'ui-matrix'
-          git add -f ci/evidence-video-b4a3b549
+          git add -f ci/evidence-video-c2c0a75f
           git commit -m 'evidence: the launch of the build under test [skip ci]'
           if ($LASTEXITCODE -ne 0) { Write-Host 'nothing new to commit' }
           git pull --rebase origin ci/windows-ui-smoke
@@ -662,5 +676,5 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: launch-evidence-realshape-15292d94
-          path: ci/evidence-video-b4a3b549
+          path: ci/evidence-video-c2c0a75f
           if-no-files-found: warn
