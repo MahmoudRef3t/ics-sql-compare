@@ -15,7 +15,7 @@ permissions:
 
 jobs:
   launch:
-    if: ${{ github.event_name == 'push' && contains(github.event.head_commit.message, 'rig-isolate-final') }}
+    if: ${{ github.event_name == 'push' && contains(github.event.head_commit.message, 'rig-654') }}
     runs-on: windows-latest
     timeout-minutes: 45
     steps:
@@ -50,18 +50,19 @@ jobs:
           }
           Write-Host 'the build is unpacked'
 
-      - name: Run the synthetic comparison matrix
+      - name: Run the 654-table read rig
         shell: powershell
         run: |
           $ErrorActionPreference = 'Stop'
-          $out = 'ci/evidence3314final'
+          $out = 'ci/evidence-rig654'
           New-Item -ItemType Directory -Force -Path $out | Out-Null
           $script:lines = @()
           @'
-          Oracle written before running the app. Synthetic SQL Server LocalDB; no CityLand data.
-          Both sides: 2,003 user tables, 50 views, 51 procedures, 50 functions, 10 triggers (2,164 total catalog objects across those types per database); data rows in T0000=300,000, T0001=50,000, T0002=25,000. Schema comparison is not a scan of those data rows.
-          Expected changed object names: dbo.ProbeColumns (Name nvarchar(80) source vs nvarchar(40) target; COL_LENGTH 160 vs 80 bytes); dbo.ProbeProcedure (exec result 11 vs 22); dbo.ProbeIndexes (IX_ProbeIndexes key Code,State vs Code); dbo.SourceOnlyObject (source only); dbo.TargetOnlyObject (target only). Expected five object-level diff rows if the UI groups by object. A script may contain multiple statements per object; do not compare statement count to changed object count.
-          Only the disposable Rig3314Scratch receives an Apply; its starting schema is seeded from the exact same definition as Rig3314Peer. After one successful Apply: same width, index and procedure as source, SourceOnlyObject present, TargetOnlyObject absent (if the UI plan selects and confirms a drop); source and peer remain untouched. Compare before/after catalogs and saved script, and do not retry an uncertain Apply on the same copy. Fresh job reseeds scratch; no overwrite of pre-existing databases.
+          Oracle written before running the app. Synthetic SQL Server LocalDB pair shaped like a real database; no CityLand data.
+          Each side: 654 user tables, 300 views, 300 procedures, 200 functions, with indexes on every table, 200 foreign keys and a check constraint on every table. Module bodies are real: about 11,000 characters per procedure, about 4,700 per function, about 870 per view, roughly 4.5 MB of module text per database.
+          Deliberate differences, target side only: dbo.T010 Name nvarchar(40) instead of nvarchar(80); dbo.T030 index on Code and State instead of Code; dbo.T040 check bound 1 instead of 0; dbo.V010 where clause and label differ; dbo.P010 and dbo.P011 bodies differ; dbo.F010 return value differs; dbo.OnlySource exists on the source only; dbo.OnlyTarget exists on the target only. Every other object is identical text, so the changed set is small and known while the read is large.
+          Measured here: wall clock for the full read of both databases with a phase timeline, the module body stage from the phase changes, the builder slice query row count and elapsed time when ci/rig654/slice.sql is committed, the progress dialog at 10, 50 and 95 percent, the scope popover, and the full window at 1024x700.
+          No Apply is run on this rig. Both databases are created by this job and are disposable.
           '@ | Set-Content -LiteralPath (Join-Path $out 'expected-before.txt') -Encoding UTF8
           function Note([string]$t) { $script:lines += $t; Write-Host $t }
           Add-Type -AssemblyName UIAutomationClient
@@ -123,10 +124,10 @@ jobs:
           }
           $ErrorActionPreference = 'Stop'
           $Server = '(localdb)\MSSQLLocalDB'
-          $SourceDb = 'Rig3314Source'
-          $PeerDb = 'Rig3314Peer'
-          $ScratchDb = 'Rig3314Scratch'
-          $ApplyDb = 'Rig3314Apply'
+          $SourceDb = 'Rig654Source'
+          $PeerDb = 'Rig654Peer'
+          $ScratchDb = 'Rig654Target'
+          $ApplyDb = 'Rig654Apply'
           function Sql([string]$Db,[string]$Text) {
               $res = & sqlcmd -S $Server -d $Db -b -l 45 -t 180 -W -h -1 -s '|' -Q ('SET NOCOUNT ON; ' + $Text)
               if ($LASTEXITCODE -ne 0) { throw "sqlcmd failed on disposable database $Db ($LASTEXITCODE): $res" }
@@ -183,11 +184,28 @@ jobs:
           for ($a=0;$a -lt 4;$a++) {
               try { Sql master 'SELECT 1;' | Out-Null; break } catch { if ($a -eq 3) { throw }; Start-Sleep -Seconds 3; sqllocaldb start MSSQLLocalDB | Out-Null }
           }
-          Seed $SourceDb $true
-          Seed $PeerDb $false
-          Seed $ScratchDb $false
-          foreach ($d in @($SourceDb,$PeerDb,$ScratchDb)) {
-              Note "SQL facts before app launch: $d"; foreach ($f in (Facts $d)) { Note $f }
+          $gen = Join-Path $env:TEMP 'rig654_gen_seed.py'
+          $genB64 = 'IyEvdXNyL2Jpbi9lbnYgcHl0aG9uMwoiIiJHZW5lcmF0ZSBhIHNjaGVtYS1jb21wYXJpc29uIHJpZyB0aGF0IG1hdGNoZXMgYSByZWFsIGRhdGFiYXNlJ3Mgc2hhcGUuCgo2NTQgdGFibGVzLCAzMDAgdmlld3MsIDMwMCBwcm9jZWR1cmVzLCAyMDAgZnVuY3Rpb25zLCB3aXRoIG11bHRpLXRob3VzYW5kCmNoYXJhY3RlciBtb2R1bGUgYm9kaWVzLCBpbmRleGVzLCBmb3JlaWduIGtleXMgYW5kIGNoZWNrIGNvbnN0cmFpbnRzLgpUd28gc2lkZXMgYXJlIHByb2R1Y2VkIGZyb20gdGhlIHNhbWUgZ2VuZXJhdG9yIHNvIHRoZSBvbmx5IGRpZmZlcmVuY2VzIGFyZQp0aGUgZGVsaWJlcmF0ZSBvbmVzIGxpc3RlZCBpbiBESUZGUy4KCnVzYWdlOiBnZW5fc2VlZC5weSAtLXNpZGUgc291cmNlfHRhcmdldCAtLW91dCBmaWxlLnNxbAoiIiIKaW1wb3J0IGFyZ3BhcnNlCgpUQUJMRVMgPSA2NTQKVklFV1MgPSAzMDAKUFJPQ1MgPSAzMDAKRlVOQ1MgPSAyMDAKCiMgZGVsaWJlcmF0ZSBkaWZmZXJlbmNlcywgdGFyZ2V0IHNpZGUgb25seQpESUZGX1RBQkxFX0NPTFVNTiA9ICdUMDEwJyAgICAgICMgTmFtZSBudmFyY2hhcig4MCkgdnMgbnZhcmNoYXIoNDApCkRJRkZfVEFCTEVfSU5ERVggPSAnVDAzMCcgICAgICAgIyBpbmRleCBvbiAoQ29kZSkgdnMgKENvZGUsIFN0YXRlKQpESUZGX1RBQkxFX0NIRUNLID0gJ1QwNDAnICAgICAgICMgY2hlY2sgYm91bmQgMCB2cyAxCkRJRkZfVklFVyA9ICdWMDEwJwpESUZGX1BST0NTID0gKCdQMDEwJywgJ1AwMTEnKQpESUZGX0ZVTkMgPSAnRjAxMCcKCgpkZWYgcHJvY19ib2R5KG5hbWUsIHZhcmlhbnQpOgogICAgbiA9IDI4CiAgICBvdXQgPSBbXQogICAgb3V0LmFwcGVuZCgnQ1JFQVRFIFBST0NFRFVSRSBkYm8uJXMnICUgbmFtZSkKICAgIG91dC5hcHBlbmQoJyAgICBARnJvbUlkIGludCA9IDEsJykKICAgIG91dC5hcHBlbmQoJyAgICBAVG9JZCBpbnQgPSA0MDAwJykKICAgIG91dC5hcHBlbmQoJ0FTJykKICAgIG91dC5hcHBlbmQoJ0JFR0lOJykKICAgIG91dC5hcHBlbmQoJyAgICBTRVQgTk9DT1VOVCBPTjsnKQogICAgb3V0LmFwcGVuZCgnICAgIERFQ0xBUkUgQHRvdGFsIGRlY2ltYWwoMTgsMikgPSAwOycpCiAgICBvdXQuYXBwZW5kKCcgICAgREVDTEFSRSBAcm93cyBpbnQgPSAwOycpCiAgICBmb3IgaSBpbiByYW5nZSgxLCBuICsgMSk6CiAgICAgICAgdGJsID0gJ1QlMDNkJyAlICgoKGkgKiAxNykgJSBUQUJMRVMpICsgMSkKICAgICAgICBtYXJrID0gdmFyaWFudCBpZiAodmFyaWFudCBhbmQgaSA9PSAxMikgZWxzZSAnJwogICAgICAgIG91dC5hcHBlbmQoJyAgICAtLSBzdGFnZSAlMDJkIG9mICVzOiBmb2xkIHRoZSAlcyBzbGljZSBpbnRvIHRoZSBydW5uaW5nIHRvdGFsJXMnICUgKGksIG5hbWUsIHRibCwgbWFyaykpCiAgICAgICAgb3V0LmFwcGVuZCgnICAgIFNFTEVDVCBAdG90YWwgPSBAdG90YWwgKyBJU05VTEwoU1VNKFBheWxvYWQpLCAwKSBGUk9NIGRiby4lcyBXSEVSRSBJZCBCRVRXRUVOIEBGcm9tSWQgQU5EIEBUb0lkIEFORCBJZCAlJSAlZCA9ICVkOycgJSAodGJsLCBpICsgMiwgaSkpCiAgICAgICAgb3V0LmFwcGVuZCgnICAgIFNFTEVDVCBAcm93cyA9IEByb3dzICsgQ09VTlRfQklHKCopIEZST00gZGJvLiVzIFdIRVJFIElkID4gQEZyb21JZCBBTkQgSWQgPD0gQFRvSWQgQU5EIFBheWxvYWQgSVMgTk9UIE5VTEw7JyAlIHRibCkKICAgICAgICBvdXQuYXBwZW5kKCcgICAgSUYgQHRvdGFsIElTIE5VTEwgT1IgQHRvdGFsIDwgMCcpCiAgICAgICAgb3V0LmFwcGVuZCgnICAgIEJFR0lOJykKICAgICAgICBvdXQuYXBwZW5kKCcgICAgICAgIFNFVCBAdG90YWwgPSAwOycpCiAgICAgICAgb3V0LmFwcGVuZCgnICAgIEVORDsnKQogICAgb3V0LmFwcGVuZCgnICAgIEJFR0lOIFRSWScpCiAgICBvdXQuYXBwZW5kKCcgICAgICAgIFNFTEVDVCBAdG90YWwgPSBAdG90YWwgKiAxLjA1OycpCiAgICBvdXQuYXBwZW5kKCcgICAgRU5EIFRSWScpCiAgICBvdXQuYXBwZW5kKCcgICAgQkVHSU4gQ0FUQ0gnKQogICAgb3V0LmFwcGVuZCgnICAgICAgICBTRUxFQ1QgQHRvdGFsID0gMDsnKQogICAgb3V0LmFwcGVuZCgnICAgIEVORCBDQVRDSDsnKQogICAgb3V0LmFwcGVuZCgnICAgIFNFTEVDVCBAdG90YWwgQVMgVG90YWwsIEByb3dzIEFTIFJvd3NTZWVuLCAlZCBBUyBNYXJrZXI7JyAlICg0MyBpZiB2YXJpYW50IGVsc2UgNDIpKQogICAgb3V0LmFwcGVuZCgnRU5EJykKICAgIHJldHVybiAnXG4nLmpvaW4ob3V0KSArICdcbicKCgpkZWYgZnVuY19ib2R5KG5hbWUsIHZhcmlhbnQpOgogICAgbiA9IDE4CiAgICBvdXQgPSBbXQogICAgb3V0LmFwcGVuZCgnQ1JFQVRFIEZVTkNUSU9OIGRiby4lcyAoQElkIGludCwgQE1vZGUgdGlueWludCknICUgbmFtZSkKICAgIG91dC5hcHBlbmQoJ1JFVFVSTlMgZGVjaW1hbCgxOCwyKScpCiAgICBvdXQuYXBwZW5kKCdBUycpCiAgICBvdXQuYXBwZW5kKCdCRUdJTicpCiAgICBvdXQuYXBwZW5kKCcgICAgREVDTEFSRSBAciBkZWNpbWFsKDE4LDIpID0gMDsnKQogICAgb3V0LmFwcGVuZCgnICAgIERFQ0xBUkUgQHBpY2sgaW50ID0gQElkOycpCiAgICBmb3IgaSBpbiByYW5nZSgxLCBuICsgMSk6CiAgICAgICAgdGJsID0gJ1QlMDNkJyAlICgoKGkgKiAyMykgJSBUQUJMRVMpICsgMSkKICAgICAgICBvdXQuYXBwZW5kKCcgICAgLS0gYnJhbmNoICUwMmQgb2YgJXM6IHdlaWdodGVkIGNvbnRyaWJ1dGlvbiBmcm9tIHRoZSAlcyBzbGljZScgJSAoaSwgbmFtZSwgdGJsKSkKICAgICAgICBvdXQuYXBwZW5kKCcgICAgU0VMRUNUIEByID0gQHIgKyBJU05VTEwoU1VNKENBU0UgV0hFTiBJZCAlJSAlZCA9IDAgVEhFTiBQYXlsb2FkICogJWQuMjUgRUxTRSBQYXlsb2FkIEVORCksIDApIEZST00gZGJvLiVzIFdIRVJFIElkID0gQHBpY2sgQU5EIElkICUlICVkID0gJWQ7JyAlIChpICsgMSwgaSwgdGJsLCBpICsgMywgaSAlIChpICsgMykpKQogICAgICAgIG91dC5hcHBlbmQoJyAgICBJRiBATW9kZSA9ICVkIFNFVCBAcGljayA9IEBwaWNrICsgMTsnICUgKGkgJSA0KSkKICAgIG91dC5hcHBlbmQoJyAgICBSRVRVUk4gSVNOVUxMKEByLCAlZCk7JyAlICg3IGlmIHZhcmlhbnQgZWxzZSA2KSkKICAgIG91dC5hcHBlbmQoJ0VORCcpCiAgICByZXR1cm4gJ1xuJy5qb2luKG91dCkgKyAnXG4nCgoKZGVmIHZpZXdfYm9keShuYW1lLCB2YXJpYW50KToKICAgIGNvbHMgPSBbXQogICAgam9pbnMgPSBbXQogICAgZm9yIGkgaW4gcmFuZ2UoMSwgNik6CiAgICAgICAgdGJsID0gJ1QlMDNkJyAlICgoKGkgKiAzMSkgJSBUQUJMRVMpICsgMSkKICAgICAgICBqb2lucy5hcHBlbmQoJyAgICBMRUZUIEpPSU4gZGJvLiVzIGolZCBPTiBqJWQuSWQgPSB0LklkICsgJWQnICUgKHRibCwgaSwgaSwgaSkpCiAgICAgICAgY29scy5hcHBlbmQoJyAgICBJU05VTEwoaiVkLlBheWxvYWQsIDApIEFTIFBheWxvYWQlZCwnICUgKGksIGkpKQogICAgICAgIGNvbHMuYXBwZW5kKCcgICAgQ0FTRSBXSEVOIGolZC5JZCBJUyBOVUxMIFRIRU4gMCBFTFNFIDEgRU5EIEFTIEhhcyVkLCcgJSAoaSwgaSkpCiAgICBib3VuZCA9ICc+JyBpZiB2YXJpYW50IGVsc2UgJz49JwogICAgb3V0ID0gWydDUkVBVEUgVklFVyBkYm8uJXMnICUgbmFtZSwgJ0FTJywgJ1NFTEVDVCcsICcgICAgdC5JZCwnLCAnICAgIHQuUGF5bG9hZCBBUyBCYXNlUGF5bG9hZCwnXQogICAgb3V0LmV4dGVuZChjb2xzKQogICAgb3V0LmFwcGVuZCgnICAgIENPTlZFUlQodmFyY2hhcigzMCksIHQuSWQpICsgJXMgQVMgTGFiZWwnICUgKCInLXQnIiBpZiB2YXJpYW50IGVsc2UgIictcyciKSkKICAgIG91dC5hcHBlbmQoJ0ZST00gZGJvLlQwMDEgdCcpCiAgICBvdXQuZXh0ZW5kKGpvaW5zKQogICAgb3V0LmFwcGVuZCgnV0hFUkUgdC5QYXlsb2FkICVzIDAgQU5EIHQuSWQgPCAxMDAwMDA7JyAlIGJvdW5kKQogICAgcmV0dXJuICdcbicuam9pbihvdXQpICsgJ1xuJwoKCmRlZiB0YWJsZV9ib2R5KG5hbWUsIHNpZGUpOgogICAgbmFtZV9jb2wgPSAnbnZhcmNoYXIoODApJwogICAgY2hlY2sgPSAnMCcKICAgIGlkeCA9ICcoW0NvZGVdIEFTQyknCiAgICBpZiBzaWRlID09ICd0YXJnZXQnOgogICAgICAgIGlmIG5hbWUgPT0gRElGRl9UQUJMRV9DT0xVTU46CiAgICAgICAgICAgIG5hbWVfY29sID0gJ252YXJjaGFyKDQwKScKICAgICAgICBpZiBuYW1lID09IERJRkZfVEFCTEVfQ0hFQ0s6CiAgICAgICAgICAgIGNoZWNrID0gJzEnCiAgICAgICAgaWYgbmFtZSA9PSBESUZGX1RBQkxFX0lOREVYOgogICAgICAgICAgICBpZHggPSAnKFtDb2RlXSBBU0MsIFtTdGF0ZV0gQVNDKScKICAgIG91dCA9IFtdCiAgICBvdXQuYXBwZW5kKCdDUkVBVEUgVEFCTEUgZGJvLiVzICgnICUgbmFtZSkKICAgIG91dC5hcHBlbmQoJyAgICBJZCBpbnQgTk9UIE5VTEwgQ09OU1RSQUlOVCBQS18lcyBQUklNQVJZIEtFWSwnICUgbmFtZSkKICAgIG91dC5hcHBlbmQoJyAgICBOYW1lICVzIE5VTEwsJyAlIG5hbWVfY29sKQogICAgb3V0LmFwcGVuZCgnICAgIENvZGUgaW50IE5PVCBOVUxMIENPTlNUUkFJTlQgREZfJXNfQ29kZSBERUZBVUxUICgwKSwnICUgbmFtZSkKICAgIG91dC5hcHBlbmQoJyAgICBTdGF0ZSB0aW55aW50IE5PVCBOVUxMIENPTlNUUkFJTlQgREZfJXNfU3RhdGUgREVGQVVMVCAoMCksJyAlIG5hbWUpCiAgICBvdXQuYXBwZW5kKCcgICAgUGF5bG9hZCBkZWNpbWFsKDE4LDIpIE5VTEwsJykKICAgIG91dC5hcHBlbmQoJyAgICBDcmVhdGVkQXQgZGF0ZXRpbWUyKDMpIE5PVCBOVUxMIENPTlNUUkFJTlQgREZfJXNfQ3JlYXRlZCBERUZBVUxUIChTWVNVVENEQVRFVElNRSgpKSwnICUgbmFtZSkKICAgIG91dC5hcHBlbmQoJyAgICBJc0FjdGl2ZSBiaXQgTk9UIE5VTEwgQ09OU1RSQUlOVCBERl8lc19BY3RpdmUgREVGQVVMVCAoMSksJyAlIG5hbWUpCiAgICBvdXQuYXBwZW5kKCcgICAgQ09OU1RSQUlOVCBDS18lc19Db2RlIENIRUNLIChDb2RlID49ICVzKScgJSAobmFtZSwgY2hlY2spKQogICAgb3V0LmFwcGVuZCgnKTsnKQogICAgb3V0LmFwcGVuZCgnQ1JFQVRFIE5PTkNMVVNURVJFRCBJTkRFWCBJWF8lcyBPTiBkYm8uJXMgJXM7JyAlIChuYW1lLCBuYW1lLCBpZHgpKQogICAgcmV0dXJuICdcbicuam9pbihvdXQpICsgJ1xuJwoKCmRlZiBtYWluKCk6CiAgICBhcCA9IGFyZ3BhcnNlLkFyZ3VtZW50UGFyc2VyKCkKICAgIGFwLmFkZF9hcmd1bWVudCgnLS1zaWRlJywgcmVxdWlyZWQ9VHJ1ZSwgY2hvaWNlcz1bJ3NvdXJjZScsICd0YXJnZXQnXSkKICAgIGFwLmFkZF9hcmd1bWVudCgnLS1vdXQnLCByZXF1aXJlZD1UcnVlKQogICAgYSA9IGFwLnBhcnNlX2FyZ3MoKQogICAgc2lkZSA9IGEuc2lkZQogICAgcGFydHMgPSBbXQogICAgcGFydHMuYXBwZW5kKCdTRVQgTk9DT1VOVCBPTjtcbkdPXG4nKQogICAgZm9yIGkgaW4gcmFuZ2UoMSwgVEFCTEVTICsgMSk6CiAgICAgICAgcGFydHMuYXBwZW5kKHRhYmxlX2JvZHkoJ1QlMDNkJyAlIGksIHNpZGUpKQogICAgICAgIHBhcnRzLmFwcGVuZCgnR09cbicpCiAgICAjIGEgaGFuZGZ1bCBvZiBmb3JlaWduIGtleXMgYW5kIGV4dHJhIGNoZWNrcywgc2FtZSBvbiBib3RoIHNpZGVzCiAgICBmb3IgaSBpbiByYW5nZSgyLCAyMDIpOgogICAgICAgIHBhcnRzLmFwcGVuZCgnQUxURVIgVEFCTEUgZGJvLlQlMDNkIEFERCBDT05TVFJBSU5UIEZLX1QlMDNkX0hlYWQgRk9SRUlHTiBLRVkgKENvZGUpIFJFRkVSRU5DRVMgZGJvLlQlMDNkIChJZCk7XG5HT1xuJyAlIChpLCBpLCBpIC0gMSkpCiAgICBpZiBzaWRlID09ICdzb3VyY2UnOgogICAgICAgIHBhcnRzLmFwcGVuZCgnQ1JFQVRFIFRBQkxFIGRiby5Pbmx5U291cmNlIChJZCBpbnQgTk9UIE5VTEwgUFJJTUFSWSBLRVksIE5vdGUgbnZhcmNoYXIoMjAwKSBOVUxMKTtcbkdPXG4nKQogICAgZWxzZToKICAgICAgICBwYXJ0cy5hcHBlbmQoJ0NSRUFURSBUQUJMRSBkYm8uT25seVRhcmdldCAoSWQgaW50IE5PVCBOVUxMIFBSSU1BUlkgS0VZLCBOb3RlIG52YXJjaGFyKDIwMCkgTlVMTCk7XG5HT1xuJykKICAgIGZvciBpIGluIHJhbmdlKDEsIFZJRVdTICsgMSk6CiAgICAgICAgbm0gPSAnViUwM2QnICUgaQogICAgICAgIHBhcnRzLmFwcGVuZCh2aWV3X2JvZHkobm0sIHNpZGUgPT0gJ3RhcmdldCcgYW5kIG5tID09IERJRkZfVklFVykpCiAgICAgICAgcGFydHMuYXBwZW5kKCdHT1xuJykKICAgIGZvciBpIGluIHJhbmdlKDEsIFBST0NTICsgMSk6CiAgICAgICAgbm0gPSAnUCUwM2QnICUgaQogICAgICAgIHZhcmlhbnQgPSBzaWRlID09ICd0YXJnZXQnIGFuZCBubSBpbiBESUZGX1BST0NTCiAgICAgICAgcGFydHMuYXBwZW5kKHByb2NfYm9keShubSwgdmFyaWFudCkpCiAgICAgICAgcGFydHMuYXBwZW5kKCdHT1xuJykKICAgIGZvciBpIGluIHJhbmdlKDEsIEZVTkNTICsgMSk6CiAgICAgICAgbm0gPSAnRiUwM2QnICUgaQogICAgICAgIHBhcnRzLmFwcGVuZChmdW5jX2JvZHkobm0sIHNpZGUgPT0gJ3RhcmdldCcgYW5kIG5tID09IERJRkZfRlVOQykpCiAgICAgICAgcGFydHMuYXBwZW5kKCdHT1xuJykKICAgICMgbGlnaHQgZGF0YSBzbyB0aGUgdGFibGVzIGFyZSBub3QgZW1wdHkKICAgIGZvciBpIGluIHJhbmdlKDEsIDMxKToKICAgICAgICBwYXJ0cy5hcHBlbmQoCiAgICAgICAgICAgICdJTlNFUlQgZGJvLlQlMDNkIChJZCwgTmFtZSwgQ29kZSwgU3RhdGUsIFBheWxvYWQpICcKICAgICAgICAgICAgJ1NFTEVDVCBUT1AgKDEwMCkgUk9XX05VTUJFUigpIE9WRVIgKE9SREVSIEJZIChTRUxFQ1QgTlVMTCkpLCAnCiAgICAgICAgICAgICIncm93JywgMSwgMSwgMTIuNSBGUk9NIHN5cy5hbGxfb2JqZWN0cztcbkdPXG4iICUgaSkKICAgIHdpdGggb3BlbihhLm91dCwgJ3cnLCBlbmNvZGluZz0ndXRmLTgnLCBuZXdsaW5lPSdcclxuJykgYXMgZjoKICAgICAgICBmLndyaXRlKCcnLmpvaW4ocGFydHMpKQogICAgcHJpbnQoJ3dyb3RlICVzIGZvciBzaWRlICVzJyAlIChhLm91dCwgc2lkZSkpCgoKaWYgX19uYW1lX18gPT0gJ19fbWFpbl9fJzoKICAgIG1haW4oKQo='
+          [IO.File]::WriteAllBytes($gen, [Convert]::FromBase64String($genB64))
+          if (-not (Test-Path -LiteralPath $gen)) { throw 'The seed generator could not be written to disk' }
+          Note ('Seed generator written: ' + (Get-Item $gen).Length + ' bytes, sha256 ' + (Get-FileHash -LiteralPath $gen -Algorithm SHA256).Hash)
+          $py = 'python'
+          try { & $py --version | Out-Null } catch { $py = 'py' }
+          $seedSw=[Diagnostics.Stopwatch]::StartNew()
+          & $py $gen --side source --out (Join-Path $env:TEMP 'rig654-source.sql') | Out-Null
+          if ($LASTEXITCODE -ne 0) { throw "The seed generator failed for the source side ($LASTEXITCODE)" }
+          & $py $gen --side target --out (Join-Path $env:TEMP 'rig654-target.sql') | Out-Null
+          if ($LASTEXITCODE -ne 0) { throw "The seed generator failed for the target side ($LASTEXITCODE)" }
+          Note ('Seed scripts generated in ' + [Math]::Round($seedSw.Elapsed.TotalSeconds,1) + ' s')
+          foreach ($pair in @(@('Rig654Source','rig654-source.sql'), @('Rig654Target','rig654-target.sql'))) {
+              $dbName=$pair[0]; $seedFile=Join-Path $env:TEMP $pair[1]
+              Sql master "IF DB_ID('$dbName') IS NOT NULL THROW 50101, 'Rig database already exists, refusing to overwrite', 1;" | Out-Null
+              Sql master "CREATE DATABASE [$dbName];" | Out-Null
+              $t0=[Diagnostics.Stopwatch]::StartNew()
+              & sqlcmd -S $Server -d $dbName -b -l 180 -t 3600 -i $seedFile | Out-Null
+              if ($LASTEXITCODE -ne 0) { throw "The seed script failed on $dbName ($LASTEXITCODE)" }
+              Note ("Seeded $dbName in " + [Math]::Round($t0.Elapsed.TotalSeconds,1) + ' s from ' + (Get-Item $seedFile).Length + ' bytes of script')
+              Note ("Seed facts $dbName tables/views/procs/functions/module chars: " + (Sql $dbName "SELECT (SELECT COUNT(*) FROM sys.tables WHERE is_ms_shipped=0), (SELECT COUNT(*) FROM sys.views), (SELECT COUNT(*) FROM sys.procedures), (SELECT COUNT(*) FROM sys.objects WHERE type IN ('FN','IF','TF')), (SELECT SUM(DATALENGTH(definition))/2 FROM sys.sql_modules);"))
           }
           
           function Settings([string]$Target,[string]$Address=$Server,[bool]$BadLogin=$false) {
@@ -428,13 +446,47 @@ jobs:
                   Note ("Save script $name`: wrote " + (Get-Item $path).Length + ' bytes')
                   return (Get-Content -LiteralPath $path -Raw)
               }
+          function Measure-Compare([IntPtr]$h,[System.Diagnostics.Process]$proc,[int]$Round) {
+              $baseline=(Names $h | Where-Object { $_ -match '^Compared |^[0-9,]+ of [0-9,]+ objects selected' } | Select-Object -First 1)
+              $proc.Refresh()
+              $sw=[Diagnostics.Stopwatch]::StartNew()
+              Action $h 'Compare'
+              $lastText=''; $pct=0; $shot10=$false; $shot50=$false; $shot100=$false; $done=$null; $fresh=$false; $busy=$false
+              do {
+                  if ($proc.HasExited) { throw "The process exited during compare $Round" }
+                  if (-not (Pump $h)) { Start-Sleep -Milliseconds 150; continue }
+                  $n=@(Names $h)
+                  $progress=($n | Where-Object { $_ -match '(?i)^(COMPARING|Starting|Reading|Read |Comparing|Building|Planning|Writing)' } | Select-Object -Unique) -join ' | '
+                  $pm=([regex]::Match($progress,'([0-9]{1,3})\s*%')).Groups[1].Value
+                  if ($pm) { $pct=[int]$pm }
+                  if ($n -match '(?i)^COMPARING') { $busy=$true }
+                  $cmp=Find-Id $h 'Compare'
+                  if ($cmp -and -not $cmp.Current.IsEnabled) { $busy=$true }
+                  if ($progress -and $progress -ne $lastText) {
+                      Note ("Round $Round at " + [Math]::Round($sw.Elapsed.TotalSeconds,2) + ' s: ' + $progress)
+                      $lastText=$progress
+                  }
+                  if (-not $shot10 -and $pct -ge 10) { Shot-Win $h ("progress-10-round$Round.png"); $shot10=$true; Note ("Round $Round photographed at $pct percent after " + [Math]::Round($sw.Elapsed.TotalSeconds,2) + ' s') }
+                  if (-not $shot50 -and $pct -ge 50) { Shot-Win $h ("progress-50-round$Round.png"); $shot50=$true; Note ("Round $Round photographed at $pct percent after " + [Math]::Round($sw.Elapsed.TotalSeconds,2) + ' s') }
+                  if (-not $shot100 -and $pct -ge 95) { Shot-Win $h ("progress-95-round$Round.png"); $shot100=$true; Note ("Round $Round photographed at $pct percent after " + [Math]::Round($sw.Elapsed.TotalSeconds,2) + ' s') }
+                  $done=$n | Where-Object { $_ -match '^Compared |^[0-9,]+ of [0-9,]+ objects selected' } | Select-Object -First 1
+                  if ($done -and $cmp -and $cmp.Current.IsEnabled -and ($busy -or $done -ne $baseline)) { $fresh=$true; break }
+                  Start-Sleep -Milliseconds 150
+              } while ($sw.Elapsed.TotalSeconds -lt 900)
+              if ($fresh) { Note ("Round $Round completed in " + [Math]::Round($sw.Elapsed.TotalSeconds,2) + ' s with ' + $done) }
+              else { Note ("Round $Round did not complete inside 900 s; the last progress text was " + $lastText) }
+              if (-not $shot10) { Note "Round $Round never reported 10 percent" }
+              if (-not $shot50) { Note "Round $Round never reported 50 percent" }
+              if (-not $shot100) { Note "Round $Round never reported 95 percent or more before completing" }
+              return $fresh
+          }
           Settings $ScratchDb
           $exe = Join-Path $PWD 'app/IcsCompare.exe'
           $p = Start-Process $exe -PassThru
           try {
               $main = [IntPtr]::Zero
               $source = $null
-              $dl = (Get-Date).AddSeconds(40)
+              $dl = (Get-Date).AddSeconds(60)
               do {
                   foreach ($h in @([W]::ForPid([uint32]$p.Id))) {
                       if ([W]::Title($h) -notmatch 'ICS COMPARE') { continue }
@@ -445,245 +497,44 @@ jobs:
               } while (-not $source -and (Get-Date) -lt $dl -and -not $p.HasExited)
               if (-not $source) { throw 'No stable main-window handle with a source pill' }
               Start-Sleep -Seconds 2
-              Shot-Win $main '01-native.png'
+              Shot-Win $main 'rig-01-native.png'
               Note ('FileVersion: ' + (Get-Item $exe).VersionInfo.FileVersion)
-              Note ('Window title: ' + [W]::Title($main))
-              $root = [System.Windows.Automation.AutomationElement]::FromHandle($main)
-              $names = @($root.FindAll([System.Windows.Automation.TreeScope]::Descendants, [System.Windows.Automation.Condition]::TrueCondition) | ForEach-Object { try { $_.Current.Name } catch {} })
-              $v = @($names | Where-Object { $_ -match 'ICS COMPARE\s+3\.3\.14(?![0-9])' })
-              $e = @($names | Where-Object { $_ -match '(?i)exception|unhandled|NullReference|stack trace' })
-              Note ('Window version text: ' + ($v -join ' | '))
-              Note ('Exception-text matches: ' + $e.Count)
-              if (-not $v.Count -or $e.Count) { throw 'Window acceptance check did not pass' }
-              $script:lines | Set-Content (Join-Path $out "launch-early.txt") -Encoding UTF8
-              [void][W]::ShowWindow($main,9)
-              [void][W]::MoveWindow($main,0,0,1024,700,$true)
-              Start-Sleep -Milliseconds 500
-              $sw=[Diagnostics.Stopwatch]::StartNew()
-              $st=Invoke-RigCompare $main $p 1
-              if (-not $st) { throw 'The comparison was not confirmed as a fresh completed run' }
-              Shot-Win $main 'compared-1024x700.png'
-              Note ('Count and footer text: ' + ((Names $main | Where-Object {$_ -match '(?i)read at|objects selected|identical objects|[0-9]+ of [0-9,]+'}) -join ' | '))
-              [void][W]::ShowWindow($main,3); Start-Sleep -Milliseconds 600
-              Shot-Win $main 'compared-maximized.png'; Note ('Maximized bounds: ' + (Bounds $main))
-              [void][W]::ShowWindow($main,9); [void][W]::MoveWindow($main,0,0,1024,700,$true); Start-Sleep -Milliseconds 650
-              $root=[System.Windows.Automation.AutomationElement]::FromHandle($main)
-              $row=$null
-              foreach ($e2 in $root.FindAll([System.Windows.Automation.TreeScope]::Descendants,[System.Windows.Automation.Condition]::TrueCondition)) { try { if (-not $e2.Current.IsOffscreen -and $e2.Current.Name -match 'ProbeProcedure' -and $e2.Current.ControlType.ProgrammaticName -match 'Text|ListItem|DataItem|TreeItem') { $row=$e2; break } } catch {} }
-              if ($row) { Click-El $row; Start-Sleep -Milliseconds 500; Shot-Win $main 'procedure-selected.png' }
-              foreach ($dbx in @($SourceDb,$ScratchDb)) {
-                  Note ("SQL length/newlines/marker $dbx`: " + (Sql $dbx "DECLARE @d nvarchar(max)=OBJECT_DEFINITION(OBJECT_ID('dbo.ProbeProcedure')); SELECT DATALENGTH(@d)/2,LEN(@d)-LEN(REPLACE(@d,CHAR(10),'')),CHARINDEX('FAR_RIGHT_SENTINEL',@d);"))
-              }
-              $root=[System.Windows.Automation.AutomationElement]::FromHandle($main)
-              $ranges=@()
-              foreach ($id2 in @('SourceDefinition','TargetDefinition')) {
-                  $el=Find-Id $main $id2
-                  if (-not $el) {Note "$id2 not found"; continue}
-                  try {
-                      $t=$el.GetCurrentPattern([System.Windows.Automation.TextPattern]::Pattern).DocumentRange.GetText(-1)
-                      Note ("$id2 text length=$($t.Length); LF=$(([regex]::Matches($t,'\n')).Count); CR=$(([regex]::Matches($t,'\r')).Count); marker=$($t.Contains('FAR_RIGHT_SENTINEL'))")
-                  } catch {Note "$id2 TextPattern unavailable"}
-                  foreach ($bar in $el.FindAll([System.Windows.Automation.TreeScope]::Descendants,[System.Windows.Automation.Condition]::TrueCondition)) {
-                      try {
-                          if ($bar.Current.AutomationId -ne 'HorizontalScrollBar') {continue}
-                          $rng=$bar.GetCurrentPattern([System.Windows.Automation.RangeValuePattern]::Pattern)
-                          $ranges+=@($rng); Note ("$id2 scroll min=$($rng.Current.Minimum), current=$($rng.Current.Value), max=$($rng.Current.Maximum)")
-                      } catch {}
-                  }
-              }
-              if (-not $ranges.Count) {
-                  foreach ($bar in $root.FindAll([System.Windows.Automation.TreeScope]::Descendants,[System.Windows.Automation.Condition]::TrueCondition)) {
-                      try { if ($bar.Current.AutomationId -eq 'HorizontalScrollBar' -and $bar.Current.BoundingRectangle.Top -gt 270) {$ranges+=@($bar.GetCurrentPattern([System.Windows.Automation.RangeValuePattern]::Pattern))} } catch {}
-                  }
-              }
-              CodeText $main 'Long-line code view before scrolling'
-              foreach ($stop in @(0,0.025,0.5,0.75,0.95,1)) {
-                  foreach ($rng in $ranges) { try { $rng.SetValue($rng.Current.Minimum + $stop*($rng.Current.Maximum-$rng.Current.Minimum)); Note ("Scroll fraction $stop actual $($rng.Current.Value)") } catch {} }
-                  Start-Sleep -Milliseconds 450
-                  Shot-Win $main ("scroll-$stop.png")
-              }
-              foreach ($scenario in @('right-and-recover','keyboard-max','persist','left','940','below-minimum')) {
-                  if (-not $p.HasExited) { Stop-Process -Id $p.Id -Force; $p.WaitForExit(5000) | Out-Null }
-                  Settings $ScratchDb
-                  $p=Start-Process $exe -PassThru
-                  $main=[IntPtr]::Zero; $deadline=(Get-Date).AddSeconds(30)
-                  do {
-                      foreach ($h2 in [W]::ForPid([uint32]$p.Id)) { if (Find-Id $h2 'Compare') { $main=$h2; break } }
-                      if ($main -eq [IntPtr]::Zero) { Start-Sleep -Milliseconds 350 }
-                  } while ($main -eq [IntPtr]::Zero -and (Get-Date) -lt $deadline)
-                  if ($main -eq [IntPtr]::Zero) { Note "$scenario`: no main window"; continue }
-                  [void][W]::ShowWindow($main,9)
-                  $width=switch ($scenario) { '940' {940} 'below-minimum' {600} default {1024} }
-                  [void][W]::MoveWindow($main,0,0,$width,700,$true); Start-Sleep -Milliseconds 650
-                  $grip=Split-Handle $main
-                  if ($grip) {
-                      try {
-                          $rect=$grip.Current.BoundingRectangle
-                          $pt=New-Object System.Windows.Point -ArgumentList ([double]($rect.Left+$rect.Width/2)),([double]($rect.Top+$rect.Height/2))
-                          $at=[System.Windows.Automation.AutomationElement]::FromPoint($pt)
-                          Note ("Pointer hit test before ${scenario}: type=$($at.Current.ControlType.ProgrammaticName); id=$($at.Current.AutomationId); name=$($at.Current.Name)")
-                          $tr=$null
-                          if ($grip.TryGetCurrentPattern([System.Windows.Automation.TransformPattern]::Pattern,[ref]$tr)) { Note "Splitter transform CanMove=$($tr.Current.CanMove)" } else { Note 'Splitter has no TransformPattern' }
-                      } catch { Note ('Hit test failed: ' + $_.Exception.Message) }
-                  } else { Note "$scenario`: splitter element not located" }
-                  Geometry $main "Fresh $scenario, requested $width"
-                  if ($scenario -eq 'right-and-recover') {
-                      $win=New-Object 'W+RECT'; [void][W]::GetWindowRect($main,[ref]$win)
-                      $desk=[Windows.Forms.Screen]::PrimaryScreen.Bounds
-                      $right=Probe $main 5 'Five-pixel probe right'
-                      $left=Probe $main -5 'Five-pixel probe left'
-                      if ([Math]::Abs($right) -le 2 -and [Math]::Abs($left) -le 2) { Note 'Grip verdict from the probes: unproven, neither 5 px move took' } else { Note 'Grip verdict from the probes: confirmed, at least one 5 px move took' }
-                      Drag-Center $main ([int]$win.Left+300+5); Geometry $main 'Dragged toward objects 300 px'; Shot-Win $main 'splitter-300.png'
-                      Drag-Center $main ([int][Math]::Min($win.Right-4,$desk.Right-4)); Geometry $main 'Right extreme'; Shot-Win $main 'splitter-right.png'; Cards $main 'Right extreme'; Header $main 'Right extreme'
-                      $h2=Split-Handle $main
-                      if ($h2 -and $h2.Current.BoundingRectangle.Left -lt ($win.Right-20)) {
-                          Drag-Center $main ([int](($win.Left+$win.Right)/2)); Geometry $main 'Dragged back toward the middle in the same session'; Shot-Win $main 'right-recovered.png'
-                          Drag-Center $main ([int]($win.Left+4)); Geometry $main 'Dragged back to the left extreme in the same session'; Shot-Win $main 'right-recovered-left.png'
-                      } else {
-                          Note 'The grip is not inside the window after the right drag, so the return is driven by keyboard'
-                          [void][W]::SetForegroundWindow($main); Start-Sleep -Milliseconds 200
-                          $g3=Split-Handle $main
-                          if ($g3) { try { $g3.SetFocus(); Start-Sleep -Milliseconds 250 } catch {} }
-                          [System.Windows.Forms.SendKeys]::SendWait('{LEFT 100}'); Start-Sleep -Milliseconds 600
-                          Measure-Split $main 'Keyboard recovery after the right extreme'; Shot-Win $main 'keyboard-recovery.png'
-                      }
-                      Keyboard-Travel $main
-                  }
-                  elseif ($scenario -eq 'keyboard-max') {
-                      [void][W]::SetForegroundWindow($main); Start-Sleep -Milliseconds 200
-                      $k1=Split-Handle $main
-                      if ($k1) { try { $k1.SetFocus(); Start-Sleep -Milliseconds 250 } catch {} }
-                      for ($k=1; $k -le 6; $k++) { [System.Windows.Forms.SendKeys]::SendWait('{RIGHT 100}'); Start-Sleep -Milliseconds 500; Measure-Split $main "Keyboard right batch $k" }
-                      Shot-Win $main 'keyboard-max-right.png'
-                      for ($k=1; $k -le 6; $k++) { [System.Windows.Forms.SendKeys]::SendWait('{LEFT 100}'); Start-Sleep -Milliseconds 500; Measure-Split $main "Keyboard left batch $k" }
-                      Shot-Win $main 'keyboard-max-left.png'
-                  }
-                  elseif ($scenario -eq 'persist') {
-                      $win=New-Object 'W+RECT'; [void][W]::GetWindowRect($main,[ref]$win)
-                      Drag-Center $main ([int]$win.Left+600+5); Geometry $main 'Persist: dragged to objects about 600 px'; Shot-Win $main 'persist-before.png'
-                      $closed=$p.CloseMainWindow()
-                      if (-not $p.WaitForExit(8000)) { Note 'Persist: the app did not close on its own, so the share may not have been saved'; Stop-Process -Id $p.Id -Force; $p.WaitForExit(5000) | Out-Null }
-                      else { Note ('Persist: the app closed normally after the drag, CloseMainWindow returned ' + $closed) }
-                      Start-Sleep -Milliseconds 900
-                      $p=Start-Process $exe -PassThru
-                      $main=[IntPtr]::Zero; $deadline=(Get-Date).AddSeconds(35)
-                      do { foreach ($h2 in [W]::ForPid([uint32]$p.Id)) { if (Find-Id $h2 'Compare') { $main=$h2; break } }; if ($main -eq [IntPtr]::Zero) { Start-Sleep -Milliseconds 350 } } while ($main -eq [IntPtr]::Zero -and (Get-Date) -lt $deadline)
-                      if ($main -eq [IntPtr]::Zero) { Note 'Persist: no main window after the relaunch' }
-                      else {
-                          [void][W]::ShowWindow($main,9); [void][W]::MoveWindow($main,0,0,1024,700,$true); Start-Sleep -Milliseconds 900
-                          Geometry $main 'Persist: after the relaunch at 1024'; Shot-Win $main 'persist-after.png'
-                      }
-                  }
-                  elseif ($scenario -eq 'left') { Drag-Split $main 'left'; Geometry $main 'Left extreme' }
-                  else { Shot-Win $main "fresh-$scenario.png"; Cards $main "Fresh $scenario"; Header $main "Fresh $scenario" }
-              }
-              if (-not $p.HasExited) { Stop-Process -Id $p.Id -Force; $p.WaitForExit(5000) | Out-Null }
-              Sql master "IF DB_ID('$ApplyDb') IS NOT NULL THROW 50002, 'Apply rig database already exists, refusing to overwrite', 1;" | Out-Null
-              Seed $ApplyDb $false
-              Note "End-to-end pass starts on a fresh copy $ApplyDb seeded from the same definition as the scratch target"
-              Settings $ApplyDb
-              $p=Start-Process $exe -PassThru
-              $main=[IntPtr]::Zero; $deadline=(Get-Date).AddSeconds(35)
+              Note ('Window version text: ' + ((Names $main | Where-Object { $_ -match 'ICS COMPARE\s+3\.3\.14' }) -join ' | '))
+              Note ('Exception-text matches: ' + @(Names $main | Where-Object { $_ -match '(?i)exception|unhandled|stack trace' }).Count)
+              [void][W]::ShowWindow($main,9); [void][W]::MoveWindow($main,0,0,1024,700,$true); Start-Sleep -Milliseconds 900
+              Note ('Pills: ' + ((Names $main | Where-Object {$_ -match 'Rig654'}) -join ' | '))
+              $waitUntil=(Get-Date).AddMinutes(6)
               do {
-                  foreach ($h2 in [W]::ForPid([uint32]$p.Id)) { if (Find-Id $h2 'Compare') { $main=$h2; break } }
-                  if ($main -eq [IntPtr]::Zero) { Start-Sleep -Milliseconds 350 }
-              } while ($main -eq [IntPtr]::Zero -and (Get-Date) -lt $deadline)
-              if ($main -eq [IntPtr]::Zero) { Note 'End-to-end: no main window' }
-              else {
-                  [void][W]::ShowWindow($main,9); [void][W]::MoveWindow($main,0,0,1024,700,$true); Start-Sleep -Milliseconds 700
-                  Note ('End-to-end pills: ' + ((Names $main | Where-Object {$_ -match 'Rig3314'}) -join ' | '))
-                  $est=Invoke-RigCompare $main $p 1
-                  if (-not $est) { Note 'End-to-end: the comparison was not confirmed as a fresh completed run' }
-                  else {
-                      Start-Sleep -Milliseconds 700
-                      Shot-Win $main 'apply-01-compared.png'
-                      Note ('End-to-end footer: ' + ((Names $main | Where-Object {$_ -match '(?i)read at|objects selected|identical objects|[0-9]+ of [0-9,]+'}) -join ' | '))
-                      $boxes=@()
-                      foreach ($cb in [System.Windows.Automation.AutomationElement]::FromHandle($main).FindAll([System.Windows.Automation.TreeScope]::Descendants,[System.Windows.Automation.Condition]::TrueCondition)) {
-                          try {
-                              if ($cb.Current.ControlType.ProgrammaticName -ne 'ControlType.CheckBox') { continue }
-                              $r=$cb.Current.BoundingRectangle
-                              if ($r.Top -lt 230 -or $r.Top -gt 500 -or $r.Left -gt 420) { continue }
-                              $tg=$cb.GetCurrentPattern([System.Windows.Automation.TogglePattern]::Pattern)
-                              $boxes+=@([pscustomobject]@{El=$cb; State=[string]$tg.Current.ToggleState})
-                              Note ("Tickable box at $([int]$r.Left),$([int]$r.Top) state=$($tg.Current.ToggleState)")
-                          } catch {}
-                      }
-                      $off=@($boxes | Where-Object { $_.State -ne 'On' })
-                      Note ("Tickable boxes found=$($boxes.Count); not On=$($off.Count)")
-                      foreach ($o in $off) { try { $o.El.Toggle(); Start-Sleep -Milliseconds 300; Note 'Ticked a box that was not On' } catch { Note 'A box that was not On could not be toggled' } }
-                      if ($off.Count) { Start-Sleep -Milliseconds 600; Note ('Footer after ticking: ' + ((Names $main | Where-Object {$_ -match '(?i)objects selected'}) -join ' | ')); Shot-Win $main 'apply-02-ticked.png' }
-                      $fileBefore=Save-Script $main $p 'saved-script.sql'
-                      $prior=@([W]::ForPid([uint32]$p.Id))
-                      Action $main 'RunOnTarget'
-                      $dlg=Wait-Popup $p $prior '(?i)Apply to target|Run on target'
-                      if ($dlg -eq [IntPtr]::Zero) { Note 'End-to-end: the apply dialog never appeared, so nothing was applied' }
-                      else {
-                          $dnames=@(Names $dlg)
-                          $preview=Dialog-Text $dlg
-                          Set-Content -LiteralPath (Join-Path $out 'apply-preview.txt') -Value $preview -Encoding UTF8
-                          Shot-Win $dlg 'apply-03-preview.png'
-                          Note ('Apply preview text: ' + $preview)
-                          if (($dnames -join ' ') -notmatch $ApplyDb) { Note 'End-to-end: the dialog does not name the disposable copy, so Apply was not pressed' }
-                          elseif (($dnames -join ' ') -match '(?i)CityLand|Rig3314Peer|Rig3314Source') { Note 'End-to-end: the dialog names a database other than the disposable copy, so Apply was not pressed' }
-                          else {
-                              Note ('Confirmed disposable destination: ' + (($dnames | Where-Object {$_ -match $ApplyDb}) -join ' | '))
-                              Compare-Script 'Script saved before the preview was opened' $preview $fileBefore
-                              Action $dlg 'ApplyScript'
-                              $until=(Get-Date).AddSeconds(30); $hits=0; $misses=0; $applied=@()
-                              do {
-                                  if (Pump $main) { $hits++; $applied=@(Names $main | Where-Object { $_ -match '(?i)applied|rolled back|failed|complete' }); if ($applied -match 'applied|rolled back|failed') { break } } else { $misses++ }
-                                  Start-Sleep -Milliseconds 450
-                              } while ((Get-Date) -lt $until)
-                              Note ("Apply status probes: $hits answered, $misses missed; status: " + ($applied -join ' | '))
-                              Shot-Win $main 'apply-04-applied.png'
-                              $fileAfter=Save-Script $main $p 'saved-script-after-apply.sql'
-                              Compare-Script 'Script saved after Apply' $preview $fileAfter
-                              foreach ($f in (Facts $ApplyDb)) { Note ("Apply copy after the run: " + $f) }
-                              Note ('Apply copy definition lines: ' + (Sql $ApplyDb "DECLARE @d nvarchar(max)=OBJECT_DEFINITION(OBJECT_ID('dbo.ProbeProcedure')); SELECT DATALENGTH(@d)/2,LEN(@d)-LEN(REPLACE(@d,CHAR(10),''));"))
-                          }
-                      }
-                  }
+                  $cmpNow=Find-Id $main 'Compare'
+                  if ($cmpNow -and $cmpNow.Current.IsEnabled) { break }
+                  Start-Sleep -Milliseconds 500
+              } while ((Get-Date) -lt $waitUntil)
+              Shot-Win $main 'rig-02-ready.png'
+              $slice = Join-Path $PWD 'ci/rig654/slice.sql'
+              foreach ($db in @($SourceDb,$ScratchDb)) {
+                  if (Test-Path -LiteralPath $slice) {
+                      $t0=[Diagnostics.Stopwatch]::StartNew()
+                      $rows = & sqlcmd -S $Server -d $db -b -l 900 -t 3600 -W -h -1 -i $slice
+                      $code=$LASTEXITCODE
+                      $n=@($rows | Where-Object { $_.Trim() }).Count
+                      Note ("Slice query on $db`: exit $code, rows returned $n, elapsed " + [Math]::Round($t0.Elapsed.TotalSeconds,2) + ' s')
+                  } else { Note 'No builder slice query at ci/rig654/slice.sql yet, so rows produced by it are not measured' }
               }
-              $mlBody="ALTER PROCEDURE dbo.ProbeProcedure AS`r`nBEGIN`r`n    SET NOCOUNT ON;`r`n    DECLARE @a int = {0};`r`n    DECLARE @b int = 2;`r`n    DECLARE @c int = 3;`r`n    SELECT @a AS A, @b AS B, @c AS C;`r`n    SELECT 'LINE07' AS L7;`r`n    SELECT 'LINE08' AS L8;`r`n    SELECT 'LINE09' AS L9;`r`n    SELECT 'LINE10' AS L10;`r`n    SELECT 'LINE11' AS L11;`r`n    SELECT 'LINE12' AS L12;`r`n    -- MULTILINE_END_SENTINEL`r`nEND"
-              Sql $SourceDb ("EXEC sp_executesql N'" + (($mlBody -f 1).Replace("'","''")) + "';") | Out-Null
-              Sql $ScratchDb ("EXEC sp_executesql N'" + (($mlBody -f 9).Replace("'","''")) + "';") | Out-Null
-              foreach ($dbx in @($SourceDb,$ScratchDb)) {
-                  Note ("Multiline definition $dbx`: " + (Sql $dbx "DECLARE @d nvarchar(max)=OBJECT_DEFINITION(OBJECT_ID('dbo.ProbeProcedure')); SELECT DATALENGTH(@d)/2,LEN(@d)-LEN(REPLACE(@d,CHAR(10),'')),CHARINDEX('MULTILINE_END_SENTINEL',@d);"))
+              for ($round=1; $round -le 2; $round++) {
+                  $ok=Measure-Compare $main $p $round
+                  Note ('Footer after round ' + $round + ': ' + ((Names $main | Where-Object {$_ -match '(?i)read at|objects selected|identical objects|[0-9]+ of [0-9,]+'}) -join ' | '))
+                  Shot-Win $main ("rig-03-after-compare-round$round.png")
+                  if (-not $ok) { Note 'Skipping the second round because the first did not complete'; break }
               }
-              if (-not $p.HasExited) { Stop-Process -Id $p.Id -Force; $p.WaitForExit(5000) | Out-Null }
-              Settings $ScratchDb
-              $p=Start-Process $exe -PassThru
-              $main=[IntPtr]::Zero; $deadline=(Get-Date).AddSeconds(30)
-              do {
-                  foreach ($h2 in [W]::ForPid([uint32]$p.Id)) { if (Find-Id $h2 'Compare') { $main=$h2; break } }
-                  if ($main -eq [IntPtr]::Zero) { Start-Sleep -Milliseconds 350 }
-              } while ($main -eq [IntPtr]::Zero -and (Get-Date) -lt $deadline)
-              if ($main -ne [IntPtr]::Zero) {
-                  [void][W]::ShowWindow($main,9); [void][W]::MoveWindow($main,0,0,1024,700,$true); Start-Sleep -Milliseconds 650
-                  $mst=Invoke-RigCompare $main $p 1
-                  if (-not $mst) { Note 'Multiline: the re-comparison was not confirmed as a fresh completed run' }
-                  $mrow=$null
-                  if ($mst) {
-                      foreach ($e3 in [System.Windows.Automation.AutomationElement]::FromHandle($main).FindAll([System.Windows.Automation.TreeScope]::Descendants,[System.Windows.Automation.Condition]::TrueCondition)) {
-                          try { if (-not $e3.Current.IsOffscreen -and $e3.Current.ControlType.ProgrammaticName -match 'ListItem|DataItem' -and $e3.Current.Name -match 'ProbeProcedure') { $mrow=$e3; break } } catch {}
-                      }
-                  }
-                  if ($mrow) {
-                      Click-El $mrow; Start-Sleep -Milliseconds 700
-                      Shot-Win $main 'multiline-selected.png'
-                      Note ('Multiline count text: ' + ((Names $main | Where-Object {$_ -match '(?i)read at|objects selected|identical objects|[0-9]+ of [0-9,]+'}) -join ' | '))
-                      CodeText $main 'Multiline code view'
-                      $mranges=@()
-                      foreach ($id3 in @('SourceDefinition','TargetDefinition')) {
-                          $el3=Find-Id $main $id3
-                          if (-not $el3) { continue }
-                          foreach ($bar3 in $el3.FindAll([System.Windows.Automation.TreeScope]::Descendants,[System.Windows.Automation.Condition]::TrueCondition)) {
-                              try { if ($bar3.Current.AutomationId -ne 'HorizontalScrollBar') { continue }; $rg3=$bar3.GetCurrentPattern([System.Windows.Automation.RangeValuePattern]::Pattern); $mranges+=@($rg3); Note ("Multiline $id3 horizontal scroll min=$($rg3.Current.Minimum) max=$($rg3.Current.Maximum)") } catch {}
-                          }
-                      }
-                  } else { Note 'Multiline: the ProbeProcedure row never appeared after the re-compare' }
-              } else { Note 'Multiline: no main window for the re-compare launch' }
+              $tf=Find-Id $main 'TypeFilter'
+              if ($tf) {
+                  Click-El $tf; Start-Sleep -Milliseconds 900
+                  Shot-Win $main 'rig-04-scope-popover.png'
+                  Note ('Scope popover text: ' + ((Names $main | Where-Object {$_ -match '(?i)^(all|tables?|views?|procedures?|functions?|triggers?)\b'}) -join ' | '))
+                  try { Click-El $tf; Start-Sleep -Milliseconds 500 } catch {}
+              } else { Note 'Scope button TypeFilter not found' }
+              Shot-Win $main 'rig-05-final-1024x700.png'
+              Note ('Final footer: ' + ((Names $main | Where-Object {$_ -match '(?i)read at|objects selected|identical objects|[0-9]+ of [0-9,]+'}) -join ' | '))
           } finally {
               $script:lines | Set-Content (Join-Path $out 'launch.txt') -Encoding UTF8
               if (-not $p.HasExited) { Stop-Process -Id $p.Id -Force }
@@ -694,7 +545,7 @@ jobs:
         run: |
           git config user.email 'actions@github.com'
           git config user.name 'ui-matrix'
-          git add -f ci/evidence3314final
+          git add -f ci/evidence-rig654
           git commit -m 'evidence: the launch of the build under test [skip ci]'
           if ($LASTEXITCODE -ne 0) { Write-Host 'nothing new to commit' }
           git pull --rebase origin ci/windows-ui-smoke
@@ -704,6 +555,6 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: launch-evidence-final
-          path: ci/evidence3314final
+          name: launch-evidence-rig654
+          path: ci/evidence-rig654
           if-no-files-found: warn
