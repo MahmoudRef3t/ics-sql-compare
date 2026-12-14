@@ -740,28 +740,33 @@ jobs:
               Note ("Round $Round peak working set " + $peakWs + ' MB, peak handles ' + $peakHd + ', final handles ' + $proc.HandleCount)
               return $fresh
           }
-          $exe = Join-Path $PWD 'app/IcsCompare.exe'
-          New-Item -ItemType Directory -Force -Path (Join-Path $out 'frames') | Out-Null
-          $sdC = Join-Path ([Environment]::GetFolderPath('ApplicationData')) 'ICS COMPARE'
-          if (Test-Path $sdC) { Remove-Item -LiteralPath $sdC -Recurse -Force }
-          Note 'COLD LAUNCH: no ICS_LAYOUT variable and no settings folder'
-          $pc = Start-Process $exe -PassThru
-          $hc = [IntPtr]::Zero
-          $dlc = (Get-Date).AddSeconds(70)
-          do {
-              foreach ($hh in @([W]::ForPid([uint32]$pc.Id))) { try { if (Find-Id $hh 'SourcePill') { $hc = $hh; break } } catch {} }
-              if ($hc -eq [IntPtr]::Zero) { Start-Sleep -Milliseconds 500 }
-          } while ($hc -eq [IntPtr]::Zero -and (Get-Date) -lt $dlc -and -not $pc.HasExited)
-          Start-Sleep -Seconds 2
-          Note ('COLD LAUNCH handle found=' + ($hc -ne [IntPtr]::Zero) + ' elements=' + (Count-El $hc) + ' exited=' + $pc.HasExited)
-          if ($hc -ne [IntPtr]::Zero) {
-              Note ('COLD LAUNCH surface: ObjectTable=' + [bool](Find-Id $hc 'ObjectTable') + ' QueueStepText=' + [bool](Find-Id $hc 'QueueStepText') + ' FlowStepText=' + [bool](Find-Id $hc 'FlowStepText'))
-              Shot-Win $hc 'co-01-cold-launch.png'
-              Note ('COLD LAUNCH body probe: ' + ((Names $hc | Where-Object { $_ -match '(?i)choose|compare|database|no comparison|nothing read|pick|empty' }) -join ' | '))
-              Note ('COLD LAUNCH names: ' + ((Names $hc | Where-Object { $_ } | Select-Object -First 40) -join ' | '))
-          }
-          if (-not $pc.HasExited) { Stop-Process -Id $pc.Id -Force }
-          Start-Sleep -Seconds 2
+          Note 'COLD BLOCK START'
+          $ErrorActionPreference = 'Continue'
+          try {
+            $exe = Join-Path $PWD 'app/IcsCompare.exe'
+            New-Item -ItemType Directory -Force -Path (Join-Path $out 'frames') | Out-Null
+            $sdC = Join-Path ([Environment]::GetFolderPath('ApplicationData')) 'ICS COMPARE'
+            if (Test-Path $sdC) { Remove-Item -LiteralPath $sdC -Recurse -Force }
+            Note 'COLD LAUNCH: no ICS_LAYOUT variable and no settings folder'
+            $pc = Start-Process $exe -PassThru
+            $hc = [IntPtr]::Zero
+            $dlc = (Get-Date).AddSeconds(70)
+            do {
+                foreach ($hh in @([W]::ForPid([uint32]$pc.Id))) { try { if (Find-Id $hh 'SourcePill') { $hc = $hh; break } } catch {} }
+                if ($hc -eq [IntPtr]::Zero) { Start-Sleep -Milliseconds 500 }
+            } while ($hc -eq [IntPtr]::Zero -and (Get-Date) -lt $dlc -and -not $pc.HasExited)
+            Start-Sleep -Seconds 2
+            Note ('COLD LAUNCH handle found=' + ($hc -ne [IntPtr]::Zero) + ' elements=' + (Count-El $hc) + ' exited=' + $pc.HasExited)
+            if ($hc -ne [IntPtr]::Zero) {
+                Note ('COLD LAUNCH surface: ObjectTable=' + [bool](Find-Id $hc 'ObjectTable') + ' QueueStepText=' + [bool](Find-Id $hc 'QueueStepText') + ' FlowStepText=' + [bool](Find-Id $hc 'FlowStepText'))
+                Shot-Win $hc 'co-01-cold-launch.png'
+                Note ('COLD LAUNCH body probe: ' + ((Names $hc | Where-Object { $_ -match '(?i)choose|compare|database|no comparison|nothing read|pick|empty' }) -join ' | '))
+                Note ('COLD LAUNCH names: ' + ((Names $hc | Where-Object { $_ } | Select-Object -First 40) -join ' | '))
+            }
+            if (-not $pc.HasExited) { Stop-Process -Id $pc.Id -Force }
+            Start-Sleep -Seconds 2
+          } catch { Note ('COLD BLOCK threw: ' + $_.Exception.Message) }
+          $ErrorActionPreference = 'Stop'
           Settings $ScratchDb
           $exe = Join-Path $PWD 'app/IcsCompare.exe'
           $env:ICS_LAYOUT = 'table'
