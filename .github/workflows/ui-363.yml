@@ -24,9 +24,9 @@ jobs:
         run: |
           Add-Type -AssemblyName System.IO.Compression | Out-Null
           New-Item -ItemType Directory -Force -Path app | Out-Null
-          $expected = 'EF0414747FA197AB083B52E34BB5A2002CD43ADAF3DDC3D33FD9E2DD58E62C0A'
+          $expected = '5B888CB34873F25D48FEBA5C48886645648034825733B9D5E1D2ACE180F38761'
           $exePath = 'app/IcsCompare.exe'
-          $chunks = @(Get-ChildItem -Path . -Recurse -Filter 'b363-chunk-*.b64' -File | Sort-Object Name)
+          $chunks = @(Get-ChildItem -Path . -Recurse -Filter 'b364-chunk-*.b64' -File | Sort-Object Name)
           if ($chunks.Count -eq 0) { throw 'no build chunks on the branch, so there is nothing to launch' }
           Write-Host ('assembling the build from ' + $chunks.Count + ' base64 chunks')
           $b64 = (($chunks | ForEach-Object { (Get-Content -LiteralPath $_.FullName -Raw) }) -join '') -replace '\s', ''
@@ -55,14 +55,14 @@ jobs:
         shell: powershell
         run: |
           $ErrorActionPreference = 'Stop'
-          $out = 'ci/evidence-363-309f7fbe'
+          $out = 'ci/evidence-364-5b888cb3'
           New-Item -ItemType Directory -Force -Path $out | Out-Null
           $script:lines = @()
           @'
           Oracle written before running the app. Synthetic SQL Server LocalDB pair shaped like a real database; no CityLand data.
           Each side: 575 user tables plus one 560-column wide table and one side-only table, 3,240 procedures, 83 views, 14 functions across 27 schemas; 418 tables carry a primary key, 6 foreign keys, 260 database users, 2 roles. Module text is about 5.6 M characters per side: most procedures are short, three are over 20,000 characters with the longest at 22,174, and the widest table definition is 28,844 characters.
           Deliberate differences, target side only: dbo.T010 Name nvarchar(40) instead of nvarchar(80); dbo.T030 index on Code and State instead of Code; dbo.T040 check bound 1 instead of 0; dbo.V010 where clause and label differ; dbo.P010 and dbo.P011 bodies differ; dbo.F010 return value differs; dbo.OnlySource exists on the source only; dbo.OnlyTarget exists on the target only. Every other object is identical text, so the changed set is small and known while the read is large.
-          Captured here: the window before any comparison, the window at rest after a completed read at 1024x700, a row selected with both code panes, and the same window with the display at 150 percent DPI. The header geometry, the footer lines and the Compare button bounds are logged for each state.
+          Captured here: the window before any comparison, the window at rest after a completed read at 1024x700, the top strip at 1024 with all four pills, each pill filtering the grid and cleared again, one pill replacing another, the search filtered and cleared, the menu and each of its six entries, the eight tabs, and the group toggle with ctrl+z. The pill text, pill numbers, counters, footer lines and every button's bounds are logged for each state.
           No Apply is run on this rig. Both databases are created by this job and are disposable.
           '@ | Set-Content -LiteralPath (Join-Path $out 'expected-before.txt') -Encoding UTF8
           function Note([string]$t) { $script:lines += $t; Write-Host $t; try { Add-Content -LiteralPath (Join-Path $out 'launch.txt') -Value $t -Encoding UTF8 } catch {} }
@@ -582,7 +582,7 @@ jobs:
                   if (Pump $h) { $responsive++ } else { $missed++; Start-Sleep -Milliseconds 150; continue }
                   $n=@(Names $h)
                   if ($Round -in @(1,10)) {
-                      $phase=($n | Where-Object { $_ -match '(?i)^(COMPARING|Starting[.…]?|Reading (source|target)|Read (source|target)|Comparing schemas|Comparing objects|Building (the )?script|Planning)' } | Select-Object -Unique) -join ' | '
+                      $phase=($n | Where-Object { $_ -match '(?i)^(COMPARING|Starting[.]?|Reading (source|target)|Read (source|target)|Comparing schemas|Comparing objects|Building (the )?script|Planning)' } | Select-Object -Unique) -join ' | '
                       if ($phase -ne $lastPhase) { Note ("Round $Round progress at $([Math]::Round($sw.Elapsed.TotalSeconds,3)) s: $phase"); $lastPhase=$phase }
                   }
                   if (($n -match '(?i)^(COMPARING|Starting|Reading source|Reading target)') -or ((Find-Id $h 'Compare') -and -not (Find-Id $h 'Compare').Current.IsEnabled)) { $busy=$true }
@@ -906,11 +906,116 @@ jobs:
                   } catch {}
                   Note ($tag + ' rows ' + $r.Count + ': ' + (($r | Select-Object -First 20) -join ' | '))
               }
+              function Names-Sorted([IntPtr]$h) { @(Names $h | Where-Object { $_ } | Sort-Object -Unique) }
+              function Diff-Names([IntPtr]$h, $before, [string]$tag) {
+                  $after = Names-Sorted $h
+                  $added = @(); $gone = @()
+                  try {
+                      $cmp = Compare-Object -ReferenceObject $before -DifferenceObject $after
+                      $added = @($cmp | Where-Object { $_.SideIndicator -eq '=>' } | ForEach-Object { $_.InputObject })
+                      $gone = @($cmp | Where-Object { $_.SideIndicator -eq '<=' } | ForEach-Object { $_.InputObject })
+                  } catch {}
+                  Note ($tag + ': ' + $added.Count + ' new names, ' + $gone.Count + ' gone :: new=' + (($added | Select-Object -First 14) -join ' | ') + ' :: gone=' + (($gone | Select-Object -First 10) -join ' | '))
+                  return $after
+              }
+              function Rows-Count([IntPtr]$h) {
+                  $n = 0
+                  try {
+                      $cond = New-Object System.Windows.Automation.PropertyCondition -ArgumentList ([System.Windows.Automation.AutomationElement]::ControlTypeProperty), ([System.Windows.Automation.ControlType]::ListItem)
+                      $n = [System.Windows.Automation.AutomationElement]::FromHandle($h).FindAll([System.Windows.Automation.TreeScope]::Descendants, $cond).Count
+                  } catch {}
+                  return $n
+              }
+              function Selected-Row([IntPtr]$h) {
+                  $sel = @()
+                  try {
+                      $cond = New-Object System.Windows.Automation.PropertyCondition -ArgumentList ([System.Windows.Automation.AutomationElement]::ControlTypeProperty), ([System.Windows.Automation.ControlType]::ListItem)
+                      foreach ($el in [System.Windows.Automation.AutomationElement]::FromHandle($h).FindAll([System.Windows.Automation.TreeScope]::Descendants, $cond)) {
+                          try {
+                              $sp = $null
+                              if ($el.TryGetCurrentPattern([System.Windows.Automation.SelectionItemPattern]::Pattern, [ref]$sp)) { if ($sp.Current.IsSelected) { $sel += $el.Current.Name } }
+                          } catch {}
+                      }
+                  } catch {}
+                  if ($sel.Count -eq 0) { return 'no list item reports itself selected' }
+                  return (($sel | Select-Object -First 4) -join ' | ')
+              }
+              function Pill-Info([IntPtr]$h, [string]$id, [string]$tag) {
+                  $el = Find-Id $h $id
+                  if (-not $el) { Note ($tag + ' ' + $id + ': MISSING from the tree'); return }
+                  $c = $el.Current
+                  $r = $c.BoundingRectangle
+                  $kids = @()
+                  try {
+                      foreach ($k in $el.FindAll([System.Windows.Automation.TreeScope]::Descendants, [System.Windows.Automation.Condition]::TrueCondition)) {
+                          try { $kids += ('[' + $k.Current.ControlType.ProgrammaticName.Replace('ControlType.','') + ']' + $k.Current.Name) } catch {}
+                      }
+                  } catch {}
+                  Note ($tag + ' ' + $id + ': name=[' + $c.Name + '] help=[' + $c.HelpText + '] rect=' + [int]$r.Left + ',' + [int]$r.Top + ' ' + [int]$r.Width + 'x' + [int]$r.Height + ' children=' + $kids.Count + ' :: ' + ($kids -join ' ; '))
+              }
+              function Scroll-Bars([IntPtr]$h, [int]$maxTop) {
+                  $hits = @()
+                  try {
+                      $cond = New-Object System.Windows.Automation.PropertyCondition -ArgumentList ([System.Windows.Automation.AutomationElement]::ControlTypeProperty), ([System.Windows.Automation.ControlType]::ScrollBar)
+                      foreach ($el in [System.Windows.Automation.AutomationElement]::FromHandle($h).FindAll([System.Windows.Automation.TreeScope]::Descendants, $cond)) {
+                          try { $c = $el.Current; $r = $c.BoundingRectangle; if ($r.Top -lt $maxTop) { $hits += ($c.Name + ' at ' + [int]$r.Left + ',' + [int]$r.Top + ' ' + [int]$r.Width + 'x' + [int]$r.Height) } } catch {}
+                      }
+                  } catch {}
+                  if ($hits.Count -eq 0) { return 'none' }
+                  return ($hits.Count.ToString() + ' :: ' + ($hits -join ' ; '))
+              }
+              function Band([IntPtr]$h, [string]$tag) {
+                  $names = Names $h
+                  $prod = @($names | Where-Object { $_ -match '(?i)ics compare' })
+                  $menus = 0
+                  try {
+                      $cond = New-Object System.Windows.Automation.PropertyCondition -ArgumentList ([System.Windows.Automation.AutomationElement]::ControlTypeProperty), ([System.Windows.Automation.ControlType]::Button)
+                      foreach ($el in [System.Windows.Automation.AutomationElement]::FromHandle($h).FindAll([System.Windows.Automation.TreeScope]::Descendants, $cond)) {
+                          try { if ($el.Current.AutomationId -eq 'MoreMenu') { $menus++ } } catch {}
+                      }
+                  } catch {}
+                  Note ($tag + ' band: product-name strings=' + $prod.Count + ' :: ' + ($prod -join ' | ') + ' :: menu buttons=' + $menus)
+                  Note ($tag + ' band pair line: ' + (($names | Where-Object { $_ -match '(?i)Rig654|LocalDB|pair' }) -join ' | '))
+              }
+              function Tip([IntPtr]$h, $el, [string]$tag) {
+                  if (-not $el) { Note ($tag + ' tooltip: nothing to hover'); return }
+                  $ht = ''
+                  try { $ht = $el.Current.HelpText } catch {}
+                  $r = $el.Current.BoundingRectangle
+                  if ($r.IsEmpty) { Note ($tag + ' tooltip: the element has no bounds'); return }
+                  [void][W]::SetForegroundWindow($h)
+                  Start-Sleep -Milliseconds 350
+                  [void][W]::SetCursorPos([int]($r.Left + $r.Width/2), [int]($r.Top + $r.Height/2))
+                  Start-Sleep -Milliseconds 2400
+                  $tips = @()
+                  try {
+                      foreach ($hw in @([W]::ForPid([uint32]$script:runPid))) {
+                          try {
+                              $t = [W]::Title($hw)
+                              if ($t -and $t -notmatch '(?i)^ICS COMPARE') { $tips += ('window:' + $t) }
+                          } catch {}
+                          try {
+                              $cond = New-Object System.Windows.Automation.PropertyCondition -ArgumentList ([System.Windows.Automation.AutomationElement]::ControlTypeProperty), ([System.Windows.Automation.ControlType]::ToolTip)
+                              foreach ($tt in [System.Windows.Automation.AutomationElement]::FromHandle($hw).FindAll([System.Windows.Automation.TreeScope]::Descendants, $cond)) { $tips += ('tooltip:' + $tt.Current.Name) }
+                          } catch {}
+                      }
+                  } catch {}
+                  try {
+                      $cond2 = New-Object System.Windows.Automation.PropertyCondition -ArgumentList ([System.Windows.Automation.AutomationElement]::ControlTypeProperty), ([System.Windows.Automation.ControlType]::ToolTip)
+                      foreach ($tt in [System.Windows.Automation.AutomationElement]::FromHandle($h).FindAll([System.Windows.Automation.TreeScope]::Descendants, $cond2)) { $tips += ('in-window:' + $tt.Current.Name) }
+                  } catch {}
+                  Shot-Win $h ('tip-' + ($tag -replace '[^A-Za-z0-9]','') + '.png')
+                  [void][W]::SetCursorPos(5, 700)
+                  Start-Sleep -Milliseconds 500
+                  $u = @($tips | Where-Object { $_ } | Select-Object -Unique)
+                  Note ($tag + ' tooltip: help-text=[' + $ht + '] tips seen=' + $u.Count + ' :: ' + ($u -join ' | '))
+              }
               $sd = Join-Path ([Environment]::GetFolderPath('ApplicationData')) 'ICS COMPARE'
               if (Test-Path $sd) { Remove-Item -LiteralPath $sd -Recurse -Force }
               Note 'COLD: no settings, no ICS_LAYOUT'
               $rc = Launch-App 'cold launch'
               $p = $rc[0]; $main = $rc[1]
+              $script:runPid = $p.Id
               Shot-Win $main 's1-cold-pair.png'
               Note ('GATE FileVersion: ' + (Get-Item $exe).VersionInfo.FileVersion)
               Note ('GATE version text: ' + ((Names $main | Where-Object { $_ -match '(?i)ics compare' }) -join ' | '))
@@ -922,57 +1027,89 @@ jobs:
               Note 'WARM: saved pair, no ICS_LAYOUT'
               $rw = Launch-App 'warm launch'
               $p = $rw[0]; $main = $rw[1]
+              $script:runPid = $p.Id
               Shot-Win $main 's2-strip-default.png'
               Keys $main 'ITEM6 warm'
               Buttons $main 'ITEM2 at default size'
               Note ('ITEM1 pair text: ' + ((Names $main | Where-Object { $_ -match '(?i)Rig654|pair|never' }) -join ' | '))
-              Note ('ITEM3 pills before: ' + ((Names $main | Where-Object { $_ -match '(?i)^(not in target|only in target|different|identical)$' }) -join ' | ') + ' counters ' + (Text-Of $main 'CountNotInTarget') + '/' + (Text-Of $main 'CountOnlyInTarget') + '/' + (Text-Of $main 'CountDifferent') + '/' + (Text-Of $main 'CountIdentical'))
+              Note ('ITEM3 pills before: ' + ((Names $main | Where-Object { $_ -match '(?i)^(not in target|only in target|different|identical)' }) -join ' | ') + ' counters ' + (Text-Of $main 'CountNotInTarget') + '/' + (Text-Of $main 'CountOnlyInTarget') + '/' + (Text-Of $main 'CountDifferent') + '/' + (Text-Of $main 'CountIdentical'))
               $prun = Find-Like $main '^(?i)Run$'
               if ($prun) { Click-El2 $prun; Park $main; Start-Sleep -Milliseconds 2500 }
               Note ('ITEM7 after Run grid present: ' + [bool](Find-Id $main 'ObjectGrid'))
               $sw=[Diagnostics.Stopwatch]::StartNew()
               do { Start-Sleep -Milliseconds 800; $d = Text-Of $main 'CountDifferent' } while ($sw.Elapsed.TotalSeconds -lt 45 -and ($d -eq '0' -or $d -eq 'missing'))
-              Start-Sleep -Milliseconds 1200
-              Note ('ITEM3 counters after compare: ' + (Text-Of $main 'CountNotInTarget') + '/' + (Text-Of $main 'CountOnlyInTarget') + '/' + (Text-Of $main 'CountDifferent') + '/' + (Text-Of $main 'CountIdentical'))
+              Start-Sleep -Milliseconds 1500
+              Counters $main 'ITEM1 after compare'
               Footer $main 'ITEM7'
               Rows $main 'ITEM7 full grid'
+              Note ('ITEM1 full grid list rows=' + (Rows-Count $main))
               Shot-Win $main 's3-results.png'
-              [void][W]::MoveWindow($main, 0, 0, 1400, 900, $true)
-              Start-Sleep -Milliseconds 1500
-              Shot-Win $main 's4-strip-1400.png'
-              Buttons $main 'ITEM1 at 1400'
-              Note ('ITEM1 at 1400 pills: ' + ((Names $main | Where-Object { $_ -match '(?i)^(not in target|only in target|different|identical)$' }) -join ' | '))
               [void][W]::MoveWindow($main, 0, 0, 1024, 700, $true)
-              Start-Sleep -Milliseconds 1500
+              Start-Sleep -Milliseconds 1800
               Shot-Win $main 's5-strip-1024.png'
-              Buttons $main 'ITEM1 at 1024'
-              Note ('ITEM1 at 1024 pills: ' + ((Names $main | Where-Object { $_ -match '(?i)^(not in target|only in target|different|identical)$' }) -join ' | '))
-              $pd = Find-Like $main '^(?i)different$'
-              Note ('ITEM3 different pill: ' + (El-Desc $pd))
+              Note ('ITEM1 window rect at 1024: ' + ((Bounds $main) -join ','))
+              Buttons $main 'ITEM2 at 1024'
+              Band $main 'ITEM5 at 1024'
+              Pill-Info $main 'PillNotInTarget' 'ITEM1 at 1024'
+              Pill-Info $main 'PillOnlyInTarget' 'ITEM1 at 1024'
+              Pill-Info $main 'PillDifferent' 'ITEM1 at 1024'
+              Pill-Info $main 'PillIdentical' 'ITEM1 at 1024'
+              Note ('ITEM1 scrollbars in the strip region: ' + (Scroll-Bars $main 220))
+              Counters $main 'ITEM1 counters at 1024'
+              Groups $main 'ITEM1'
+              foreach ($pp in @(@('PillDifferent','different'),@('PillOnlyInTarget','only in target'),@('PillNotInTarget','not in target'),@('PillIdentical','identical'))) {
+                  $pe = Find-Id $main $pp[0]
+                  if (-not $pe) { $pe = Find-Like $main ('(?i)^' + $pp[1]) }
+                  Note ('ITEM2 pill ' + $pp[1] + ' element: ' + (El-Desc $pe))
+              }
+              $pd = Find-Id $main 'PillDifferent'
+              if (-not $pd) { $pd = Find-Like $main '(?i)^different' }
               if ($pd) {
                   Click-El2 $pd
                   Park $main
-                  Start-Sleep -Milliseconds 1300
+                  Start-Sleep -Milliseconds 1400
                   Shot-Win $main 's6-pill-different.png'
-                  Note ('ITEM3 counters while filtered: ' + (Text-Of $main 'CountNotInTarget') + '/' + (Text-Of $main 'CountOnlyInTarget') + '/' + (Text-Of $main 'CountDifferent') + '/' + (Text-Of $main 'CountIdentical'))
-                  Rows $main 'ITEM3 filtered to different'
+                  Counters $main 'ITEM2 counters while filtered to different'
+                  Footer $main 'ITEM2 while filtered to different'
+                  Rows $main 'ITEM2 rows while filtered to different'
+                  Note ('ITEM2 rows while filtered to different: ' + (Rows-Count $main))
                   Click-El2 $pd
                   Park $main
-                  Start-Sleep -Milliseconds 1300
+                  Start-Sleep -Milliseconds 1400
                   Shot-Win $main 's7-pill-cleared.png'
-                  Rows $main 'ITEM3 after clearing the pill'
-              }
-              $po = Find-Like $main '^(?i)only in target$'
-              if ($po) {
+                  Counters $main 'ITEM2 counters after clearing the pill'
+                  Note ('ITEM2 rows after clearing the pill: ' + (Rows-Count $main))
+                  Rows $main 'ITEM2 rows after clearing'
+              } else { Note 'ITEM2 the different pill is not there to click' }
+              $po = Find-Id $main 'PillOnlyInTarget'
+              if (-not $po) { $po = Find-Like $main '(?i)^only in target' }
+              if ($pd -and $po) {
+                  Click-El2 $pd
+                  Park $main
+                  Start-Sleep -Milliseconds 1200
+                  Note ('ITEM2 rows with different active: ' + (Rows-Count $main))
                   Click-El2 $po
                   Park $main
-                  Start-Sleep -Milliseconds 1300
+                  Start-Sleep -Milliseconds 1400
                   Shot-Win $main 's8-pill-other.png'
-                  Rows $main 'ITEM3 with only in target'
+                  Counters $main 'ITEM2 counters with only in target clicked second'
+                  Note ('ITEM2 rows with only in target clicked second: ' + (Rows-Count $main))
+                  Rows $main 'ITEM2 rows with only in target clicked second'
                   Click-El2 $po
                   Park $main
-                  Start-Sleep -Milliseconds 1000
-              }
+                  Start-Sleep -Milliseconds 1200
+                  Note ('ITEM2 rows after clearing the second pill: ' + (Rows-Count $main))
+              } else { Note 'ITEM2 could not run the replacement test: a pill is missing' }
+              Tip $main $pd 'ITEM3 pill different'
+              $lblBtn = $null
+              try {
+                  $condB = New-Object System.Windows.Automation.PropertyCondition -ArgumentList ([System.Windows.Automation.AutomationElement]::ControlTypeProperty), ([System.Windows.Automation.ControlType]::Button)
+                  foreach ($el in [System.Windows.Automation.AutomationElement]::FromHandle($main).FindAll([System.Windows.Automation.TreeScope]::Descendants, $condB)) {
+                      try { $c=$el.Current; if ($c.BoundingRectangle.Top -lt 200 -and -not $c.Name -and $c.AutomationId -ne 'MoreMenu') { $lblBtn = $el; break } } catch {}
+                  }
+              } catch {}
+              Note ('ITEM3 a button with no label: ' + (El-Desc $lblBtn))
+              Tip $main $lblBtn 'ITEM3 label-less button'
               $box = $null
               try {
                   $cond = New-Object System.Windows.Automation.PropertyCondition -ArgumentList ([System.Windows.Automation.AutomationElement]::ControlTypeProperty), ([System.Windows.Automation.ControlType]::Edit)
@@ -982,43 +1119,33 @@ jobs:
               $row0 = Find-Like $main '^T010$'
               if ($row0) { Click-El2 $row0; Park $main; Start-Sleep -Milliseconds 1200 }
               Note ('ITEM4 detail before search: ' + ((Names $main | Where-Object { $_ -match '(?i)^T010|change' }) -join ' | '))
+              $fullRows = Rows-Count $main
               if ($box) {
                   try { $box.GetCurrentPattern([System.Windows.Automation.ValuePattern]::Pattern).SetValue('T01'); Note 'ITEM4 typed T01' } catch { Note ('ITEM4 could not type: ' + $_.Exception.Message) }
                   Park $main
-                  Start-Sleep -Milliseconds 1500
+                  Start-Sleep -Milliseconds 1600
                   Shot-Win $main 's9-search-T01.png'
                   Rows $main 'ITEM4 rows for T01'
+                  Note ('ITEM4 rows for T01: ' + (Rows-Count $main) + ' against ' + $fullRows + ' before the search')
+                  $cl = @(Names $main | Where-Object { $_ -match '(?i)^[0-9,]+ of [0-9,]+' })
+                  Note ('ITEM4 count line while filtered: ' + ($cl -join ' | '))
+                  if ($cl.Count -gt 0) {
+                      $m = [regex]::Match($cl[0], '([0-9,]+) of ([0-9,]+)')
+                      if ($m.Success) {
+                          $shown = [int]($m.Groups[1].Value -replace ',','')
+                          $total = [int]($m.Groups[2].Value -replace ',','')
+                          Note ('ITEM4 count line parsed: shown=' + $shown + ' total=' + $total + ' shown-not-more-than-total=' + ($shown -le $total) + ' total-equals-full-rows=' + ($total -eq $fullRows))
+                      }
+                  } else { Note 'ITEM4 no "N of M" count line was found while filtered' }
+                  Note ('ITEM4 status while filtered: ' + (Text-Of $main 'StatusLine'))
                   try { $box.GetCurrentPattern([System.Windows.Automation.ValuePattern]::Pattern).SetValue(''); Note 'ITEM4 cleared the search' } catch {}
                   Park $main
-                  Start-Sleep -Milliseconds 1500
+                  Start-Sleep -Milliseconds 1600
                   Shot-Win $main 's10-search-cleared.png'
                   Rows $main 'ITEM4 rows after clearing'
+                  Note ('ITEM4 rows after clearing: ' + (Rows-Count $main) + ' against ' + $fullRows + ' before the search')
                   Note ('ITEM4 detail after clearing: ' + ((Names $main | Where-Object { $_ -match '(?i)^T010|change|selected' }) -join ' | '))
-              }
-              $more = Find-Id $main 'MoreMenu'
-              Note ('ITEM5 more button: ' + (El-Desc $more))
-              if ($more) {
-                  Click-El2 $more
-                  Park $main
-                  Start-Sleep -Milliseconds 1300
-                  Shot-Win $main 's11-more-menu.png'
-                  Note ('ITEM5 menu items: ' + ((Names $main | Where-Object { $_ -match '(?i)recent pairs|snapshots|history|about' }) -join ' | '))
-                  foreach ($mi in @('Recent pairs','Snapshots','History','About')) {
-                      $e = Find-Like $main ('(?i)^' + $mi + '$')
-                      Note ('ITEM5 item ' + $mi + ': ' + (El-Desc $e))
-                      if ($e) {
-                          Click-El2 $e
-                          Park $main
-                          Start-Sleep -Milliseconds 1400
-                          Note ('ITEM5 after ' + $mi + ': elements ' + (Count-El $main) + ' names ' + ((Names $main | Where-Object { $_ -match '(?i)' + $mi + '|close|back' }) -join ' | '))
-                          Shot-Win $main ('s12-' + ($mi -replace ' ','') + '.png')
-                          [System.Windows.Forms.SendKeys]::SendWait('{ESC}')
-                          Start-Sleep -Milliseconds 900
-                          if (-not (Find-Id $main 'ObjectGrid')) { Click-El2 $more; Start-Sleep -Milliseconds 900 }
-                      }
-                  }
-                  [System.Windows.Forms.SendKeys]::SendWait('{ESC}')
-                  Start-Sleep -Milliseconds 900
+                  Note ('ITEM4 selection after clearing: ' + (Selected-Row $main))
               }
               $r = Find-Like $main '^T010$'
               if ($r) { Click-El2 $r; Park $main; Start-Sleep -Milliseconds 1100 }
@@ -1026,8 +1153,11 @@ jobs:
               $dt = Find-Id $main 'DetailTick'
               Note ('ITEM7 detail tick before: ' + (Toggle-Of $dt))
               if ($dt) { Click-El2 $dt; Park $main; Start-Sleep -Milliseconds 1200 }
-              Note ('ITEM7 detail tick after: ' + (Toggle-Of $dt))
+              Note ('ITEM7 detail tick after one click: ' + (Toggle-Of $dt))
               Footer $main 'ITEM7 after the detail tick'
+              if ($dt) { Click-El2 $dt; Park $main; Start-Sleep -Milliseconds 1200 }
+              Note ('ITEM7 detail tick after a second click: ' + (Toggle-Of $dt))
+              Footer $main 'ITEM7 after the second detail tick'
               $gcb = $null
               try {
                   $cond4 = New-Object System.Windows.Automation.PropertyCondition -ArgumentList ([System.Windows.Automation.AutomationElement]::ControlTypeProperty), ([System.Windows.Automation.ControlType]::CheckBox)
@@ -1040,6 +1170,7 @@ jobs:
                   Park $main
                   Start-Sleep -Milliseconds 1300
                   Footer $main 'ITEM7 after the group toggle'
+                  Note ('ITEM7 rows after the group toggle: ' + (Rows-Count $main))
                   $rowA = Find-Like $main '^T030$'
                   if ($rowA) { Click-El2 $rowA; Park $main; Start-Sleep -Milliseconds 900 }
                   [void][W]::SetForegroundWindow($main); Start-Sleep -Milliseconds 400
@@ -1047,16 +1178,65 @@ jobs:
                   Park $main
                   Start-Sleep -Milliseconds 1700
                   Footer $main 'ITEM7 after ctrl+z'
-              }
-              foreach ($tab in @('Columns','Indexes','Permissions')) {
-                  $t = Find-Like $main ('(?i)^' + $tab + '$')
-                  if ($t) { Click-El2 $t; Park $main; Start-Sleep -Milliseconds 1100; Note ('ITEM7 tab ' + $tab + ': [' + (Pane-Text $main 'SourceDefinition') + ']') }
+                  Note ('ITEM7 rows after ctrl+z: ' + (Rows-Count $main))
+              } else { Note 'ITEM7 no Different group checkbox to toggle' }
+              $tabs = @()
+              try {
+                  $condT = New-Object System.Windows.Automation.PropertyCondition -ArgumentList ([System.Windows.Automation.AutomationElement]::ControlTypeProperty), ([System.Windows.Automation.ControlType]::TabItem)
+                  foreach ($el in [System.Windows.Automation.AutomationElement]::FromHandle($main).FindAll([System.Windows.Automation.TreeScope]::Descendants, $condT)) { try { if ($el.Current.Name) { $tabs += $el.Current.Name } } catch {} }
+              } catch {}
+              Note ('ITEM7 tabs present: ' + $tabs.Count + ' :: ' + ($tabs -join ' | '))
+              foreach ($tn in ($tabs | Select-Object -Unique)) {
+                  $te = Find-Like $main ('(?i)^' + [regex]::Escape($tn) + '$')
+                  if ($te) {
+                      Click-El2 $te
+                      Park $main
+                      Start-Sleep -Milliseconds 900
+                      Note ('ITEM7 tab ' + $tn + ' source=[' + (Pane-Text $main 'SourceDefinition') + '] target=[' + (Pane-Text $main 'TargetDefinition') + ']')
+                  } else { Note ('ITEM7 tab ' + $tn + ' could not be found to click') }
               }
               Shot-Win $main 's13-tabs.png'
+              $more = Find-Id $main 'MoreMenu'
+              Note ('ITEM6 more button: ' + (El-Desc $more))
+              if ($more) {
+                  Click-El2 $more
+                  Park $main
+                  Start-Sleep -Milliseconds 1300
+                  Shot-Win $main 's11-more-menu.png'
+                  Note ('ITEM6 menu entries seen: ' + ((Names $main | Where-Object { $_ -match '(?i)recent pairs|copy to|script|snapshots|about|history' }) -join ' | '))
+                  [System.Windows.Forms.SendKeys]::SendWait('{ESC}')
+                  Start-Sleep -Milliseconds 900
+                  foreach ($mi in @('Recent pairs','Copy to target','Copy to source','script','Snapshots','About')) {
+                      $before = Names-Sorted $main
+                      $mo = Find-Id $main 'MoreMenu'
+                      if (-not $mo) { Note ('ITEM6 ' + $mi + ': no MoreMenu to reopen'); break }
+                      Click-El2 $mo
+                      Park $main
+                      Start-Sleep -Milliseconds 1200
+                      if ($mi -eq 'script') { $e = Find-Like $main '(?i)script' } else { $e = Find-Like $main ('(?i)^' + [regex]::Escape($mi) + '$') }
+                      Note ('ITEM6 item ' + $mi + ': ' + (El-Desc $e))
+                      if ($e) {
+                          Click-El2 $e
+                          Park $main
+                          Start-Sleep -Milliseconds 1700
+                          $null = Diff-Names $main $before ('ITEM6 after ' + $mi)
+                          Shot-Win $main ('s12-' + ($mi -replace ' ','') + '.png')
+                          Note ('ITEM6 after ' + $mi + ': grid present=' + [bool](Find-Id $main 'ObjectGrid') + ' elements=' + (Count-El $main) + ' rows=' + (Rows-Count $main))
+                          Counters $main ('ITEM6 after ' + $mi)
+                          [System.Windows.Forms.SendKeys]::SendWait('{ESC}')
+                          Start-Sleep -Milliseconds 900
+                          [System.Windows.Forms.SendKeys]::SendWait('{ESC}')
+                          Start-Sleep -Milliseconds 800
+                      } else {
+                          [System.Windows.Forms.SendKeys]::SendWait('{ESC}')
+                          Start-Sleep -Milliseconds 800
+                      }
+                  }
+              }
               [void][W]::MoveWindow($main, 0, 0, 1024, 700, $true)
               Start-Sleep -Milliseconds 1200
-              Shot-Win $main 's14-1024x700.png'
-              Buttons $main 'ITEM7 at 1024'
+              Shot-Win $main 's14-final-1024.png'
+              Note ('ITEM7 final counters: ' + (Text-Of $main 'CountNotInTarget') + '/' + (Text-Of $main 'CountOnlyInTarget') + '/' + (Text-Of $main 'CountDifferent') + '/' + (Text-Of $main 'CountIdentical'))
           } finally {
               $script:lines | Set-Content (Join-Path $out 'launch.txt') -Encoding UTF8
               if ($p -and -not $p.HasExited) { Stop-Process -Id $p.Id -Force }
@@ -1070,7 +1250,7 @@ jobs:
         run: |
           git config user.email 'actions@github.com'
           git config user.name 'ui-matrix'
-          git add -f ci/evidence-363-309f7fbe
+          git add -f ci/evidence-364-5b888cb3
           git commit -m 'evidence: the launch of the build under test [skip ci]'
           if ($LASTEXITCODE -ne 0) { Write-Host 'nothing new to commit' }
           git pull --rebase origin ci/windows-ui-smoke
@@ -1080,6 +1260,6 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: launch-evidence-363-309f7fbe
-          path: ci/evidence-363-309f7fbe
+          name: launch-evidence-364-5b888cb3
+          path: ci/evidence-364-5b888cb3
           if-no-files-found: warn
