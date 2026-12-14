@@ -1,0 +1,42 @@
+objects: 7  differences: 8
+script lines: 138  blocks: 9  create=3 alter=3 drop=2
+--- options: IgnoreDefaults + IgnoreIndexes ---
+--- options: IgnoreComments/IgnoreScriptCase (modules equal) ---
+--- fixture 2: every change type ---
+   Table dbo.Customers [Different] Column changed: Name nvarchar(100) -> nvarchar(100); Column changed: Phone nvarchar(20) -> nvarchar(20); Column changed: Status varchar(20) -> varchar(20); Column changed: Status varchar(20) -> varchar(20); Column changed: Balance money -> decimal(18, 2); Column dropped: LegacyCode; Index added: PK_Customers; Index added: IX_Customers_Name; Index dropped: PK_Customers; Check added: CK_Customers_Balance; Check dropped: CK_Customers_Balance
+   Table dbo.Orders [Different] Column added: Note nvarchar(200); Foreign key added: FK_Orders_Customers; Foreign key dropped: FK_Orders_Customers
+   Table dbo.SourceOnlyTable [NotInTarget] Table does not exist in target
+   Table dbo.TargetOnlyTable [NotInSource] Table does not exist in source
+   Function dbo.fnOrderTotal [Different] Definition differs
+   Trigger dbo.trgOrdersAudit [NotInTarget] Trigger does not exist in target
+   Sequence dbo.OrderSeq [Different] Sequence properties differ
+   script2 lines: 121  remaining: 0
+--- performance: 1200 tables + 300 procedures ---
+   objects: 1500  differences: 600
+   compare: 25 ms   script: 22 ms   script lines: 3917
+--- option audit: every option on the screen must change the output ---
+ok    option changes output: SortColumnsBy
+ok    option changes output: PreserveColumnOrder
+ok    option changes output: IgnoreCollation
+ok    option changes output: IgnoreDefaults
+ok    option changes output: IgnoreIndexesAndConstraints
+ok    option changes output: IgnoreIndexAndConstraintNames
+ok    option changes output: IgnoreCheckConstraints
+ok    option changes output: IgnoreForeignKeys
+ok    option changes output: IgnoreIdentitySettings
+ok    option changes output: IncludeWithValues
+ok    option changes output: ScriptComments
+ok    option changes output: StopOnErrors
+ok    option changes output: AddUseDatabase
+ok    option changes output: UseTransactions
+ok    option changes output: IgnoreTabs
+ok    option changes output: IgnoreWhiteSpace
+ok    option changes output: IgnoreScriptCase
+ok    option changes output: IgnoreComments
+ok    option changes output: IgnoreSquareBrackets
+ok    option changes output: DropAndRecreateObjects
+n/a   loader option (acts on connect/load): ConnectionTimeout
+n/a   loader option (acts on connect/load): CommandTimeout
+n/a   loader option (acts on connect/load): LoadSystemObjects
+option audit: 20/20 options change output
+ALL TESTS PASSED
