@@ -24,9 +24,9 @@ jobs:
         run: |
           Add-Type -AssemblyName System.IO.Compression | Out-Null
           New-Item -ItemType Directory -Force -Path app | Out-Null
-          $expected = '27AE0F84EA880BB2B5E4F1D75C130B7D72CD5AA0EC031EE61FFBF41AE0022C09'
+          $expected = 'BFC7614207F32A1041B1239DF020CDD1FA49E470CB815F02FB8D6F41C9C97394'
           $exePath = 'app/IcsCompare.exe'
-          $chunks = @(Get-ChildItem -Path . -Filter 'b355-chunk-*.b64' -File | Sort-Object Name)
+          $chunks = @(Get-ChildItem -Path . -Filter 'b356-chunk-*.b64' -File | Sort-Object Name)
           if ($chunks.Count -eq 0) { throw 'no build chunks on the branch, so there is nothing to launch' }
           Write-Host ('assembling the build from ' + $chunks.Count + ' base64 chunks')
           $b64 = (($chunks | ForEach-Object { (Get-Content -LiteralPath $_.FullName -Raw) }) -join '') -replace '\s', ''
@@ -51,7 +51,7 @@ jobs:
         shell: powershell
         run: |
           $ErrorActionPreference = 'Stop'
-          $out = 'ci/evidence-cap-table-r1-877ebac2'
+          $out = 'ci/evidence-cap-table-r1-3e7286eb'
           New-Item -ItemType Directory -Force -Path $out | Out-Null
           $script:lines = @()
           @'
@@ -899,6 +899,20 @@ jobs:
               Note ('Chips: ' + (((All-Like $main '^(Different|Only in source|Only in target)') | Select-Object -First 6) -join ' ; '))
               if ($env:ICS_LAYOUT -eq 'table') {
                   Shot-Win $main 'cap-table-r1-01-after-compare.png'
+                  $vis = @()
+                  try {
+                      $root=[System.Windows.Automation.AutomationElement]::FromHandle($main)
+                      foreach ($el in $root.FindAll([System.Windows.Automation.TreeScope]::Descendants,[System.Windows.Automation.Condition]::TrueCondition)) {
+                          try {
+                              $c=$el.Current
+                              if ($c.ControlType.ProgrammaticName -eq 'ControlType.Text' -and ($c.Name -eq 'In script' -or $c.Name -eq 'Left out') -and $c.BoundingRectangle.Left -gt 650) {
+                                  $vis += ('y=' + [int]$c.BoundingRectangle.Top + ' ' + $c.Name)
+                              }
+                          } catch {}
+                      }
+                  } catch {}
+                  Note ('Decision column at rest, one entry per row: ' + ($vis -join ' | '))
+                  Note ('Rows that read Left out at rest: ' + @($vis | Where-Object { $_ -match 'Left out$' }).Count)
                   $row = Find-Like $main '^P0010$'
                   Note ('The P0010 row at rest: ' + (El-Desc $row))
                   $rt = -1; $rc = -1
@@ -940,6 +954,20 @@ jobs:
                   if ($cbx2) {
                       $tp2 = $cbx2.GetCurrentPattern([System.Windows.Automation.TogglePattern]::Pattern)
                       Note ('The same decision box after the click: name [' + $cbx2.Current.Name + '] state ' + $tp2.Current.ToggleState)
+                  $vis2 = @()
+                  try {
+                      $root=[System.Windows.Automation.AutomationElement]::FromHandle($main)
+                      foreach ($el in $root.FindAll([System.Windows.Automation.TreeScope]::Descendants,[System.Windows.Automation.Condition]::TrueCondition)) {
+                          try {
+                              $c=$el.Current
+                              if ($c.ControlType.ProgrammaticName -eq 'ControlType.Text' -and ($c.Name -eq 'In script' -or $c.Name -eq 'Left out') -and $c.BoundingRectangle.Left -gt 650) {
+                                  $vis2 += ('y=' + [int]$c.BoundingRectangle.Top + ' ' + $c.Name)
+                              }
+                          } catch {}
+                      }
+                  } catch {}
+                  Note ('Decision column after ticking P0010: ' + ($vis2 -join ' | '))
+                  Note ('Rows that read Left out after the tick: ' + @($vis2 | Where-Object { $_ -match 'Left out$' }).Count)
                   } else { Note 'The decision box on that row could not be found again after the click' }
                   Note ('Statements after the tick: ' + (El-Desc (Find-Id $main 'StatScriptText')))
                   Note ('Footer after the tick: ' + (El-Desc (Find-Id $main 'SelectionNote')))
@@ -948,6 +976,18 @@ jobs:
                   Park $main
                   Start-Sleep -Milliseconds 1200
                   Shot-Win $main 'cap-table-r1-03-drawer.png'
+                  $title = @()
+                  try {
+                      $root=[System.Windows.Automation.AutomationElement]::FromHandle($main)
+                      foreach ($el in $root.FindAll([System.Windows.Automation.TreeScope]::Descendants,[System.Windows.Automation.Condition]::TrueCondition)) {
+                          try {
+                              $c=$el.Current
+                              $r=$c.BoundingRectangle
+                              if ($c.ControlType.ProgrammaticName -eq 'ControlType.Text' -and $r.Top -ge 395 -and $r.Top -le 430 -and $c.Name) { $title += $c.Name }
+                          } catch {}
+                      }
+                  } catch {}
+                  Note ('The drawer title line, every text in it: ' + ($title -join ' | '))
                   Note ('After opening the drawer: ' + (Count-El $main) + ' elements, names: ' + (((Names $main) | Where-Object { $_ -match '(?i)p0010|in source|in target|done' } | Select-Object -First 8) -join ' ; '))
                   Note ('Footer with the drawer open: ' + (El-Desc (Find-Id $main 'SelectionNote')))
                   $done = Find-Like $main '^(?i)done$'
@@ -1073,7 +1113,7 @@ jobs:
         run: |
           git config user.email 'actions@github.com'
           git config user.name 'ui-matrix'
-          git add -f ci/evidence-cap-table-r1-877ebac2
+          git add -f ci/evidence-cap-table-r1-3e7286eb
           git commit -m 'evidence: the launch of the build under test [skip ci]'
           if ($LASTEXITCODE -ne 0) { Write-Host 'nothing new to commit' }
           git pull --rebase origin ci/windows-ui-smoke
@@ -1083,6 +1123,6 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: launch-evidence-cap-table-r1-877ebac2
-          path: ci/evidence-cap-table-r1-877ebac2
+          name: launch-evidence-cap-table-r1-3e7286eb
+          path: ci/evidence-cap-table-r1-3e7286eb
           if-no-files-found: warn
