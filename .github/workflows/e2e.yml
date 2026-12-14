@@ -3,6 +3,8 @@ on:
   push:
     branches: [ main ]
   workflow_dispatch:
+permissions:
+  contents: write
 jobs:
   e2e:
     runs-on: windows-latest
@@ -26,4 +28,3 @@ jobs:
             e2e.log
             script.sql
             app-*.png
-            ci.log
