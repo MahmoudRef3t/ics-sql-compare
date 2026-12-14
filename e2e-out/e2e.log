@@ -1,0 +1,30 @@
+== loading source CompareA
+   10% Loading tables
+   20% Loading columns
+   40% Loading indexes
+   55% Loading constraints
+   70% Loading modules
+   85% Loading synonyms and sequences
+   100% Loaded 6 objects
+== loading target CompareB
+   10% Loading tables
+   20% Loading columns
+   40% Loading indexes
+   55% Loading constraints
+   70% Loading modules
+   85% Loading synonyms and sequences
+   100% Loaded 7 objects
+source objects: 6  target objects: 7
+== differences before: 6
+   Table Sales.CustomerTransactions  [Different]  Column changed: TransactionAmount money -> decimal(18, 2); Column added: OutstandingBalance decimal(18, 2); Index added: IX_CustomerTransactions_TransactionDate
+   Table dbo.OldTable  [NotInSource]  Table does not exist in source
+   View Website.Customers  [Different]  Definition differs
+   Procedure Legacy.usp_OldExport  [NotInTarget]  Procedure does not exist in target
+   Procedure Website.GetCustomerOrders  [Different]  Definition differs
+   Procedure dbo.usp_Legacy  [NotInSource]  Procedure does not exist in source
+== script written: script.sql (97 lines, create=1 alter=3 drop=2, manual=0)
+== executing script on target
+execute errors: 0
+== reloading target and comparing again
+== differences after: 0
+RESULT: PASS - target matches source, zero differences
