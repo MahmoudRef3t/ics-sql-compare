@@ -1,0 +1,1064 @@
+name: windows-ui-design
+
+on:
+  push:
+    branches:
+      - ci/windows-ui-smoke
+    paths:
+      - '.github/workflows/ui-default.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  launch:
+    if: ${{ github.event_name == 'push' }}
+    runs-on: windows-latest
+    timeout-minutes: 90
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Unpack the build under test
+        shell: powershell
+        run: |
+          Add-Type -AssemblyName System.IO.Compression | Out-Null
+          New-Item -ItemType Directory -Force -Path app | Out-Null
+          $expected = '4879670750B3D4B3AC8D5BC2F374E266097A34F5A392EBC92DC8B023DBB3577D'
+          $exePath = 'app/IcsCompare.exe'
+          $chunks = @(Get-ChildItem -Path . -Filter 'b357-chunk-*.b64' -File | Sort-Object Name)
+          if ($chunks.Count -eq 0) { throw 'no build chunks on the branch, so there is nothing to launch' }
+          Write-Host ('assembling the build from ' + $chunks.Count + ' base64 chunks')
+          $b64 = (($chunks | ForEach-Object { (Get-Content -LiteralPath $_.FullName -Raw) }) -join '') -replace '\s', ''
+          $gz = [Convert]::FromBase64String($b64)
+          $ms = New-Object System.IO.MemoryStream(,$gz)
+          $gzs = New-Object System.IO.Compression.GZipStream($ms, [System.IO.Compression.CompressionMode]::Decompress)
+          $fs = [System.IO.File]::Create((Join-Path $PWD $exePath))
+          $gzs.CopyTo($fs); $fs.Close(); $gzs.Close()
+          $hash = (Get-FileHash -LiteralPath $exePath -Algorithm SHA256).Hash
+          Write-Host ('sha256: ' + $hash + ' expected: ' + $expected)
+          if ($hash -ne $expected) { throw 'sha256 does not match the expected build' }
+          (Get-Item $exePath).VersionInfo | Format-List FileVersion, ProductVersion
+          $desktop8 = @(dotnet --list-runtimes | Where-Object { $_ -match 'Microsoft\.WindowsDesktop\.App 8\.' })
+          if ($desktop8.Count -eq 0) {
+            Write-Host 'Microsoft.WindowsDesktop.App 8.x is missing, installing the .NET Desktop Runtime 8 x64'
+            Invoke-WebRequest -Uri 'https://aka.ms/dotnet/8.0/windowsdesktop-runtime-win-x64.exe' -OutFile (Join-Path $env:TEMP 'dotnet-desktop-8.exe')
+            Start-Process -FilePath (Join-Path $env:TEMP 'dotnet-desktop-8.exe') -ArgumentList '/install','/quiet','/norestart' -Wait
+          }
+          Write-Host 'the build is unpacked'
+
+      - name: Run the 654-table read rig
+        shell: powershell
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $out = 'ci/evidence-default-8a181a5e'
+          New-Item -ItemType Directory -Force -Path $out | Out-Null
+          $script:lines = @()
+          @'
+          Oracle written before running the app. Synthetic SQL Server LocalDB pair shaped like a real database; no CityLand data.
+          Each side: 575 user tables plus one 560-column wide table and one side-only table, 3,240 procedures, 83 views, 14 functions across 27 schemas; 418 tables carry a primary key, 6 foreign keys, 260 database users, 2 roles. Module text is about 5.6 M characters per side: most procedures are short, three are over 20,000 characters with the longest at 22,174, and the widest table definition is 28,844 characters.
+          Deliberate differences, target side only: dbo.T010 Name nvarchar(40) instead of nvarchar(80); dbo.T030 index on Code and State instead of Code; dbo.T040 check bound 1 instead of 0; dbo.V010 where clause and label differ; dbo.P010 and dbo.P011 bodies differ; dbo.F010 return value differs; dbo.OnlySource exists on the source only; dbo.OnlyTarget exists on the target only. Every other object is identical text, so the changed set is small and known while the read is large.
+          Captured here: the window before any comparison, the window at rest after a completed read at 1024x700, a row selected with both code panes, and the same window with the display at 150 percent DPI. The header geometry, the footer lines and the Compare button bounds are logged for each state.
+          No Apply is run on this rig. Both databases are created by this job and are disposable.
+          '@ | Set-Content -LiteralPath (Join-Path $out 'expected-before.txt') -Encoding UTF8
+          function Note([string]$t) { $script:lines += $t; Write-Host $t }
+          Add-Type -AssemblyName UIAutomationClient
+          Add-Type -AssemblyName UIAutomationTypes
+          Add-Type -AssemblyName System.Drawing
+          Add-Type -AssemblyName System.Windows.Forms
+          $src = @(
+          'using System;'
+          'using System.Text;'
+          'using System.Collections.Generic;'
+          'using System.Runtime.InteropServices;'
+          'public static class W {'
+          '  public delegate bool EnumProc(IntPtr h, IntPtr l);'
+          '  [DllImport("user32.dll")] public static extern bool EnumWindows(EnumProc cb, IntPtr l);'
+          '  [DllImport("user32.dll")] public static extern uint GetWindowThreadProcessId(IntPtr h, out uint pid);'
+          '  [DllImport("user32.dll")] public static extern bool IsWindowVisible(IntPtr h);'
+          '  [DllImport("user32.dll", CharSet = CharSet.Unicode)] public static extern int GetWindowText(IntPtr h, StringBuilder s, int n);'
+          '  [DllImport("user32.dll")] public static extern bool GetWindowRect(IntPtr h, out RECT r);'
+          '  [DllImport("user32.dll")] public static extern bool PrintWindow(IntPtr h, IntPtr hdc, uint flags);'
+          '  [DllImport("user32.dll")] public static extern bool SetProcessDPIAware();'
+          '  [DllImport("user32.dll")] public static extern bool MoveWindow(IntPtr h, int x, int y, int w, int hh, bool repaint);'
+          '  [DllImport("user32.dll")] public static extern bool ShowWindow(IntPtr h, int command);'
+          '  [DllImport("user32.dll")] public static extern bool SetForegroundWindow(IntPtr h);'
+          '  [DllImport("user32.dll")] public static extern uint GetDpiForWindow(IntPtr h);'
+          '  [DllImport("user32.dll")] public static extern IntPtr SendMessageTimeout(IntPtr h, uint m, IntPtr wp, IntPtr lp, uint flags, uint timeout, out IntPtr result);'
+          '  [DllImport("user32.dll")] public static extern bool SetCursorPos(int x, int y);'
+          '  [DllImport("user32.dll")] public static extern void mouse_event(uint f, uint x, uint y, uint d, IntPtr e);'
+          '  [StructLayout(LayoutKind.Sequential)] public struct RECT { public int Left; public int Top; public int Right; public int Bottom; }'
+          '  public static List<IntPtr> ForPid(uint pid) { var list = new List<IntPtr>(); EnumWindows(delegate(IntPtr h, IntPtr l) { uint p; GetWindowThreadProcessId(h, out p); if (p == pid && IsWindowVisible(h)) list.Add(h); return true; }, IntPtr.Zero); return list; }'
+          '  public static string Title(IntPtr h) { var sb = new StringBuilder(512); GetWindowText(h, sb, 512); return sb.ToString(); }'
+          '  public static void DragTo(int x, int y, int dest) { SetCursorPos(x,y); System.Threading.Thread.Sleep(100); mouse_event(2,0,0,0,IntPtr.Zero); for (int i=1;i<=15;i++) { SetCursorPos(x+(dest-x)*i/15,y); System.Threading.Thread.Sleep(30); } mouse_event(4,0,0,0,IntPtr.Zero); }'
+          '  public static void Click(int x, int y) { SetCursorPos(x, y); System.Threading.Thread.Sleep(150); mouse_event(0x0002, 0, 0, 0, IntPtr.Zero); System.Threading.Thread.Sleep(60); mouse_event(0x0004, 0, 0, 0, IntPtr.Zero); }'
+          '}'
+          ) -join "`n"
+          Add-Type -TypeDefinition $src -Language CSharp
+          [void][W]::SetProcessDPIAware()
+          function Shot-Win([IntPtr]$h, [string]$name) {
+              $r = New-Object 'W+RECT'
+              if (-not [W]::GetWindowRect($h, [ref]$r)) { Note ('- no bounds for ' + $name); return }
+              $w = $r.Right - $r.Left; $hh = $r.Bottom - $r.Top
+              if ($w -lt 8 -or $hh -lt 8) { return }
+              $bmp = New-Object System.Drawing.Bitmap($w, $hh)
+              $g = [System.Drawing.Graphics]::FromImage($bmp); $hdc = $g.GetHdc()
+              [void][W]::PrintWindow($h, $hdc, 2)
+              $g.ReleaseHdc($hdc); $g.Dispose()
+              $bmp.Save((Join-Path $PWD ($out + '/' + $name)), [System.Drawing.Imaging.ImageFormat]::Png); $bmp.Dispose()
+              Note ('- photographed ' + $name)
+          }
+          function Shot-Screen([string]$name) {
+              try {
+                  $b=[Windows.Forms.Screen]::PrimaryScreen.Bounds
+                  $bmp=New-Object System.Drawing.Bitmap($b.Width,$b.Height)
+                  $g=[System.Drawing.Graphics]::FromImage($bmp)
+                  $g.CopyFromScreen($b.Left,$b.Top,0,0,$b.Size)
+                  $g.Dispose()
+                  $bmp.Save((Join-Path $PWD ($out + '/' + $name)), [System.Drawing.Imaging.ImageFormat]::Png); $bmp.Dispose()
+                  Note ('- photographed the screen as ' + $name)
+              } catch { Note ('Screen capture failed: ' + $_.Exception.Message) }
+          }
+          function Find-Id([IntPtr]$h, [string]$id) {
+              try {
+              $el = [System.Windows.Automation.AutomationElement]::FromHandle($h)
+              $cond = New-Object System.Windows.Automation.PropertyCondition([System.Windows.Automation.AutomationElement]::AutomationIdProperty, $id)
+              $el.FindFirst([System.Windows.Automation.TreeScope]::Descendants, $cond)
+              } catch { return $null }
+          }
+          function Find-Name([IntPtr]$h, [string]$name) {
+              try {
+              $el = [System.Windows.Automation.AutomationElement]::FromHandle($h)
+              $cond = New-Object System.Windows.Automation.PropertyCondition([System.Windows.Automation.AutomationElement]::NameProperty, $name)
+              $el.FindFirst([System.Windows.Automation.TreeScope]::Descendants, $cond)
+              } catch { return $null }
+          }
+          function Find-NameAbove([IntPtr]$h, [string]$name, [int]$maxTop) {
+              try {
+                  $root = [System.Windows.Automation.AutomationElement]::FromHandle($h)
+                  $cond = New-Object System.Windows.Automation.PropertyCondition([System.Windows.Automation.AutomationElement]::NameProperty, $name)
+                  $all = $root.FindAll([System.Windows.Automation.TreeScope]::Descendants, $cond)
+                  foreach ($el in $all) { $r = $el.Current.BoundingRectangle; if (-not $r.IsEmpty -and $r.Top -lt $maxTop -and $r.Width -gt 20) { return $el } }
+                  return $null
+              } catch { return $null }
+          }
+          function Card-El([IntPtr]$h,[string]$name) {
+              $best=$null; $bestTop=99999.0; $seen=@()
+              try {
+                  $root=[System.Windows.Automation.AutomationElement]::FromHandle($h)
+                  $cond=New-Object System.Windows.Automation.PropertyCondition([System.Windows.Automation.AutomationElement]::NameProperty, $name)
+                  foreach ($el in $root.FindAll([System.Windows.Automation.TreeScope]::Descendants, $cond)) {
+                      try {
+                          $r=$el.Current.BoundingRectangle
+                          if ($r.IsEmpty -or $r.Width -lt 20) { continue }
+                          $seen += ('top=' + [int]$r.Top + ' x=' + [int]$r.Left + ' w=' + [int]$r.Width + ' type=' + $el.Current.ControlType.ProgrammaticName)
+                          if ($r.Top -lt $bestTop) { $bestTop=[double]$r.Top; $best=$el }
+                      } catch {}
+                  }
+              } catch {}
+              Note ('Elements named ' + $name + ': ' + $seen.Count + ' -> ' + ($seen -join '; '))
+              return $best
+          }
+          function Row-Text([IntPtr]$h,[string]$pattern) {
+              $best=$null; $bestTop=99999.0
+              try {
+                  $root=[System.Windows.Automation.AutomationElement]::FromHandle($h)
+                  foreach ($el in $root.FindAll([System.Windows.Automation.TreeScope]::Descendants,[System.Windows.Automation.Condition]::TrueCondition)) {
+                      try {
+                          $c=$el.Current
+                          if ($c.ControlType.ProgrammaticName -ne 'ControlType.Text') { continue }
+                          if (-not $c.Name -or $c.Name -notmatch $pattern) { continue }
+                          $r=$c.BoundingRectangle
+                          if ($r.IsEmpty -or $r.Width -lt 10 -or $r.Top -lt 250) { continue }
+                          if ($r.Top -lt $bestTop) { $bestTop=[double]$r.Top; $best=$el }
+                      } catch {}
+                  }
+              } catch {}
+              return $best
+          }
+
+          function Row-El([IntPtr]$h,[string]$pattern) {
+              $best=$null; $bestTop=99999.0
+              try {
+                  $root=[System.Windows.Automation.AutomationElement]::FromHandle($h)
+                  foreach ($el in $root.FindAll([System.Windows.Automation.TreeScope]::Descendants,[System.Windows.Automation.Condition]::TrueCondition)) {
+                      try {
+                          $n=$el.Current.Name
+                          if (-not $n -or $n -notmatch $pattern) { continue }
+                          $r=$el.Current.BoundingRectangle
+                          if ($r.IsEmpty -or $r.Width -lt 20 -or $r.Top -lt 200) { continue }
+                          if ($r.Top -lt $bestTop) { $bestTop=[double]$r.Top; $best=$el }
+                      } catch {}
+                  }
+              } catch {}
+              return $best
+          }
+          function TopRegion([IntPtr]$h,[string]$tag,[int]$maxTop) {
+              $rows=@()
+              try {
+                  $root=[System.Windows.Automation.AutomationElement]::FromHandle($h)
+                  foreach ($el in $root.FindAll([System.Windows.Automation.TreeScope]::Descendants,[System.Windows.Automation.Condition]::TrueCondition)) {
+                      try {
+                          $c=$el.Current; $n=$c.Name
+                          if (-not $n) { continue }
+                          $r=$c.BoundingRectangle
+                          if ($r.IsEmpty -or $r.Top -gt $maxTop -or $r.Width -lt 6) { continue }
+                          $rows += ('[' + $n + '] x=' + [int]$r.Left + ' y=' + [int]$r.Top + ' w=' + [int]$r.Width + ' h=' + [int]$r.Height)
+                      } catch {}
+                  }
+              } catch {}
+              $rows=@($rows | Select-Object -Unique | Select-Object -First 40)
+              Note ($tag + ' top region: ' + $rows.Count + ' elements -> ' + ($rows -join ' ; '))
+          }
+          function TargetFacts([string]$tag) {
+              try {
+                  $f=Sql $ScratchDb "SELECT COL_LENGTH('dbo.T010','Name'), CASE WHEN OBJECT_ID('dbo.OnlySource','U') IS NULL THEN 0 ELSE 1 END, CASE WHEN OBJECT_ID('dbo.OnlyTarget','U') IS NULL THEN 0 ELSE 1 END, (SELECT COUNT(*) FROM sys.objects WHERE is_ms_shipped=0 AND type IN ('U','V','P','FN'))"
+                  Note ('Target database ' + $tag + ' (T010.Name bytes | OnlySource present | OnlyTarget present | object count): ' + ($f -join ' '))
+              } catch { Note ('Target database ' + $tag + ': the check failed: ' + $_.Exception.Message) }
+          }
+          function Apply-State([IntPtr]$w,[System.Diagnostics.Process]$proc,[string]$tag,[string]$shot) {
+              $priorWins=@([W]::ForPid([uint32]$proc.Id))
+              $runBtn=Find-Id $w 'RunOnTarget'
+              if (-not $runBtn) { Note ($tag + ': Run on target was not found'); return }
+              if (-not $runBtn.Current.IsEnabled) { Note ($tag + ': Run on target was not enabled, so the dialog was not opened'); return }
+              try { Action $w 'RunOnTarget' } catch { Note ($tag + ': Run on target refused: ' + $_.Exception.Message); return }
+              Start-Sleep -Milliseconds 1800
+              $newWins=@(@([W]::ForPid([uint32]$proc.Id)) | Where-Object { $priorWins -notcontains $_ })
+              Note ($tag + ': windows that appeared after the click: ' + $newWins.Count + ' [' + (($newWins | ForEach-Object { [W]::Title($_) }) -join ' | ') + ']')
+              Shot-Screen ($shot + '-screen.png')
+              $all=@()
+              foreach ($h3 in @([W]::ForPid([uint32]$proc.Id))) {
+                  $rr=New-Object 'W+RECT'; [void][W]::GetWindowRect($h3,[ref]$rr)
+                  $all += ('WINDOW[' + [W]::Title($h3) + '] ' + ($rr.Right-$rr.Left) + 'x' + ($rr.Bottom-$rr.Top) + ' at ' + $rr.Left + ',' + $rr.Top)
+                  $all += @(Names $h3)
+              }
+              $exc=@($all | Where-Object { $_ -match '(?i)Something went wrong|XamlParse|Exception|at SchemaCompare\.' })
+              if ($exc.Count -gt 0) { Note ($tag + ': exception text: ' + ($exc -join ' ~ ')) } else { Note ($tag + ': no exception text in any window of the process') }
+              $dlg=@($all | Where-Object { $_ -match '(?i)apply|drop|statement|destructive|confirm|preview|wrong|will be run|objects' } | Select-Object -Unique)
+              Note ($tag + ': dialog text: ' + ($dlg -join ' | '))
+              Roll $w 1.2
+              [void][W]::SetForegroundWindow($w); Start-Sleep -Milliseconds 250
+              [System.Windows.Forms.SendKeys]::SendWait('{ESC}'); Start-Sleep -Milliseconds 1000
+              foreach ($h3 in $newWins) {
+                  try {
+                      $z=[IntPtr]::Zero
+                      [void][W]::SendMessageTimeout($h3,0x0010,[IntPtr]::Zero,[IntPtr]::Zero,2,2000,[ref]$z)
+                      Note ($tag + ': sent a close to the window that was still open: ' + [W]::Title($h3))
+                  } catch {}
+              }
+              Start-Sleep -Milliseconds 600
+              $cmp=Find-Id $w 'Compare'
+              if ($cmp) { Note ($tag + ': after Escape, Compare enabled: ' + $cmp.Current.IsEnabled) } else { Note ($tag + ': after Escape, the Compare button was not found') }
+              $left=@(@([W]::ForPid([uint32]$proc.Id)) | Where-Object { $priorWins -notcontains $_ })
+              Note ($tag + ': windows still open after Escape: ' + $left.Count)
+              Note ($tag + ': footer after Escape: ' + ((Names $w | Where-Object { $_ -match '(?i)compared|objects selected|nothing has been run' }) -join ' | '))
+              Shot-Win $w ($shot + '.png')
+          }
+          function Header-Geometry([IntPtr]$h,[string]$tag) {
+              $els=@()
+              try {
+                  $root=[System.Windows.Automation.AutomationElement]::FromHandle($h)
+                  foreach ($el in $root.FindAll([System.Windows.Automation.TreeScope]::Descendants,[System.Windows.Automation.Condition]::TrueCondition)) {
+                      try {
+                          $c=$el.Current; $n=$c.Name
+                          if (-not $n) { continue }
+                          $r=$c.BoundingRectangle
+                          if ($r.IsEmpty -or $r.Width -lt 4 -or $r.Top -gt 300) { continue }
+                          $els += [pscustomobject]@{ n=$n; x=[int]$r.Left; y=[int]$r.Top; w=[int]$r.Width; h=[int]$r.Height; t=$c.ControlType.ProgrammaticName }
+                      } catch {}
+                  }
+              } catch {}
+              Note ($tag + ': ' + $els.Count + ' elements in the header region')
+              foreach ($e in $els) { Note ($tag + ' header: [' + $e.n + '] x=' + $e.x + ' y=' + $e.y + ' w=' + $e.w + ' h=' + $e.h + ' ' + $e.t) }
+              $num=@($els | Where-Object { $_.n -match '^[0-9][0-9,]*$' })
+              $kinds=@($els | Where-Object { $_.n -match '^(Tables|Views|Procedures|Functions|Triggers|Indexes|Sequences|Synonyms|Permissions)\b' })
+              foreach ($n in $num) { foreach ($k in $kinds) {
+                  $ox=[Math]::Min($n.x+$n.w,$k.x+$k.w)-[Math]::Max($n.x,$k.x)
+                  $oy=[Math]::Min($n.y+$n.h,$k.y+$k.h)-[Math]::Max($n.y,$k.y)
+                  if ($ox -gt 0 -and $oy -gt 0) { Note ($tag + ' OVERLAP: the number [' + $n.n + '] and the kind count [' + $k.n + '] overlap by ' + $ox + 'x' + $oy + ' px') }
+              } }
+              if ($num.Count -eq 0) { Note ($tag + ': no standalone number element in the header region') }
+              if ($kinds.Count -eq 0) { Note ($tag + ': no kind-count element in the header region') }
+          }
+          function Footer-Lines([IntPtr]$h,[string]$tag) {
+              $rows=@()
+              try {
+                  $root=[System.Windows.Automation.AutomationElement]::FromHandle($h)
+                  foreach ($el in $root.FindAll([System.Windows.Automation.TreeScope]::Descendants,[System.Windows.Automation.Condition]::TrueCondition)) {
+                      try {
+                          $c=$el.Current; $n=$c.Name
+                          if (-not $n) { continue }
+                          $r=$c.BoundingRectangle
+                          if ($r.IsEmpty -or $r.Top -lt 600) { continue }
+                          $rows += [pscustomobject]@{ n=$n; y=[int]$r.Top }
+                      } catch {}
+                  }
+              } catch {}
+              Note ($tag + ': ' + $rows.Count + ' elements below y=600')
+              foreach ($r in ($rows | Sort-Object y)) { Note ($tag + ' footer: [' + $r.n + '] y=' + $r.y) }
+              $cmp=@($rows | Where-Object { $_.n -match '^Compared ' })
+              $readat=@($rows | Where-Object { $_.n -match '^Read at ' })
+              Note ($tag + ': the footer holds ' + $cmp.Count + ' comparison line(s) and ' + $readat.Count + ' read line(s)')
+              if ($cmp.Count -gt 1) { Note ($tag + ': THE FOOTER REPEATS THE COMPARISON LINE ' + $cmp.Count + ' TIMES') }
+          }
+          function Leftover-Check([IntPtr]$h,[string]$tag) {
+              $hits=@()
+              try {
+                  $root=[System.Windows.Automation.AutomationElement]::FromHandle($h)
+                  foreach ($el in $root.FindAll([System.Windows.Automation.TreeScope]::Descendants,[System.Windows.Automation.Condition]::TrueCondition)) {
+                      try {
+                          $c=$el.Current
+                          $line=([string]$c.Name) + ' ' + ([string]$c.AutomationId) + ' ' + $c.ControlType.ProgrammaticName
+                          if ($line -match '(?i)typecard|stat card|statcard|pill|shadow') { $hits += $line }
+                      } catch {}
+                  }
+              } catch {}
+              $u=@($hits | Select-Object -Unique)
+              if ($u.Count -eq 0) { Note ($tag + ': no element named for a stat card, a pill or a shadow') }
+              else { Note ($tag + ': elements that look like leftovers from the old design: ' + ($u -join ' | ')) }
+          }
+          function Cmp-El([IntPtr]$h) {
+              $el=Find-Id $h 'Compare'
+              if ($el) { return $el }
+              try {
+                  $root=[System.Windows.Automation.AutomationElement]::FromHandle($h)
+                  $cond=New-Object System.Windows.Automation.PropertyCondition([System.Windows.Automation.AutomationElement]::NameProperty,'Compare')
+                  return $root.FindFirst([System.Windows.Automation.TreeScope]::Descendants,$cond)
+              } catch { return $null }
+          }
+          function Invoke-El($el) {
+              if (-not $el) { throw 'no element to invoke' }
+              if (-not $el.Current.IsEnabled) { throw 'the element is disabled' }
+              $inv=$null
+              if ($el.TryGetCurrentPattern([System.Windows.Automation.InvokePattern]::Pattern,[ref]$inv)) { $inv.Invoke(); return }
+              Click-El $el
+          }
+          function Click-El($el) {
+              $r = $el.Current.BoundingRectangle
+              if ($r.IsEmpty) { throw 'Control has no visible bounds' }
+              [W]::Click([int]($r.Left+$r.Width/2),[int]($r.Top+$r.Height/2))
+          }
+          $ErrorActionPreference = 'Stop'
+          $Server = '(localdb)\MSSQLLocalDB'
+          $SourceDb = 'Rig654Source'
+          $PeerDb = 'Rig654Peer'
+          $ScratchDb = 'Rig654Target'
+          $ApplyDb = 'Rig654Apply'
+          function Sql([string]$Db,[string]$Text) {
+              $res = & sqlcmd -S $Server -d $Db -b -l 45 -t 180 -W -h -1 -s '|' -Q ('SET NOCOUNT ON; ' + $Text)
+              if ($LASTEXITCODE -ne 0) { throw "sqlcmd failed on disposable database $Db ($LASTEXITCODE): $res" }
+              @($res | Where-Object { $_.Trim() })
+          }
+          function Seed([string]$Db,[bool]$IsSource) {
+              if ($Db -notin @($SourceDb,$PeerDb,$ScratchDb,$ApplyDb)) { throw 'Not a rig database' }
+              Sql master "IF DB_ID('$Db') IS NOT NULL THROW 50001, 'Existing rig database, refusing to overwrite', 1;" | Out-Null
+              Sql master "CREATE DATABASE [$Db];" | Out-Null
+              $width = if ($IsSource) { 80 } else { 40 }
+              $body = if ($IsSource) { 11 } else { 22 }
+              $only = if ($IsSource) { 'SourceOnlyObject' } else { 'TargetOnlyObject' }
+              $index = if ($IsSource) { 'Code, State' } else { 'Code' }
+              Sql $Db @"
+          DECLARE @i int=0, @n nvarchar(8), @ddl nvarchar(max);
+          WHILE @i < 2000 BEGIN
+            SET @n=RIGHT('0000'+CONVERT(varchar(4),@i),4);
+            SET @ddl=N'CREATE TABLE dbo.T'+@n+N' (Id int NOT NULL CONSTRAINT PK_T'+@n+N' PRIMARY KEY, Payload int NULL);';
+            EXEC(@ddl);
+            IF @i < 50 BEGIN
+              SET @ddl=N'CREATE VIEW dbo.V'+@n+N' AS SELECT Id, Payload FROM dbo.T'+@n+N';'; EXEC(@ddl);
+              SET @ddl=N'CREATE PROCEDURE dbo.P'+@n+N' AS SELECT '+CONVERT(nvarchar(10),@i)+N' AS Value;'; EXEC(@ddl);
+              SET @ddl=N'CREATE FUNCTION dbo.F'+@n+N'() RETURNS int AS BEGIN RETURN '+CONVERT(nvarchar(10),@i)+N'; END;'; EXEC(@ddl);
+              IF @i < 10 BEGIN
+                SET @ddl=N'CREATE TRIGGER dbo.TR'+@n+N' ON dbo.T'+@n+N' AFTER UPDATE AS BEGIN SET NOCOUNT ON; END;'; EXEC(@ddl);
+              END;
+            END;
+            SET @i+=1;
+          END;
+          CREATE TABLE dbo.ProbeColumns(Id int NOT NULL CONSTRAINT PK_ProbeColumns PRIMARY KEY, Name nvarchar($width) NULL, Quantity decimal(12,2) NULL);
+          CREATE TABLE dbo.ProbeIndexes(Id int NOT NULL CONSTRAINT PK_ProbeIndexes PRIMARY KEY, Code int NOT NULL, State int NOT NULL);
+          CREATE INDEX IX_ProbeIndexes ON dbo.ProbeIndexes($index);
+          CREATE TABLE dbo.$only (Id int NOT NULL);
+          SET @ddl=N'CREATE PROCEDURE dbo.ProbeProcedure AS SELECT $body AS Marker; -- '+REPLICATE(N'0123456789 ',45)+N'FAR_RIGHT_SENTINEL'; EXEC(@ddl);
+          WITH d AS (SELECT n FROM (VALUES(0),(1),(2),(3),(4),(5),(6),(7),(8),(9)) AS t(n)),
+          r AS (SELECT TOP (300000) CONVERT(int,ROW_NUMBER() OVER(ORDER BY (SELECT NULL))) AS n FROM d a CROSS JOIN d b CROSS JOIN d c CROSS JOIN d e CROSS JOIN d f CROSS JOIN d g)
+          INSERT dbo.T0000(Id,Payload) SELECT n,42 FROM r;
+          INSERT dbo.T0001(Id,Payload) SELECT TOP (50000) Id,Payload FROM dbo.T0000 ORDER BY Id;
+          INSERT dbo.T0002(Id,Payload) SELECT TOP (25000) Id,Payload FROM dbo.T0000 ORDER BY Id;
+          "@ | Out-Null
+          }
+          function Facts([string]$Db) {
+              Sql $Db @"
+          SELECT 'objects',type,COUNT(*) FROM sys.objects WHERE is_ms_shipped=0 AND type IN ('U','V','P','FN','TR') GROUP BY type ORDER BY type;
+          SELECT 'rows', 'T0000',COUNT_BIG(*) FROM dbo.T0000 UNION ALL SELECT 'rows','T0001',COUNT_BIG(*) FROM dbo.T0001 UNION ALL SELECT 'rows','T0002',COUNT_BIG(*) FROM dbo.T0002;
+          SELECT 'column','ProbeColumns.Name',COL_LENGTH('dbo.ProbeColumns','Name');
+          SELECT 'index',i.name,ic.key_ordinal,c.name FROM sys.indexes i JOIN sys.index_columns ic ON i.object_id=ic.object_id AND i.index_id=ic.index_id JOIN sys.columns c ON c.object_id=ic.object_id AND c.column_id=ic.column_id WHERE i.object_id=OBJECT_ID('dbo.ProbeIndexes') AND i.name='IX_ProbeIndexes' ORDER BY ic.key_ordinal;
+          SELECT 'procedure', REPLACE(REPLACE(OBJECT_DEFINITION(OBJECT_ID('dbo.ProbeProcedure')),CHAR(13),' '),CHAR(10),' ');
+          SELECT 'presence','SourceOnlyObject',CASE WHEN OBJECT_ID('dbo.SourceOnlyObject','U') IS NULL THEN 0 ELSE 1 END;
+          SELECT 'presence','TargetOnlyObject',CASE WHEN OBJECT_ID('dbo.TargetOnlyObject','U') IS NULL THEN 0 ELSE 1 END;
+          "@
+          }
+          sqllocaldb start MSSQLLocalDB | Out-Null
+          for ($a=0;$a -lt 4;$a++) {
+              try { Sql master 'SELECT 1;' | Out-Null; break } catch { if ($a -eq 3) { throw }; Start-Sleep -Seconds 3; sqllocaldb start MSSQLLocalDB | Out-Null }
+          }
+          $gen = Join-Path $env:TEMP 'rig654_gen_seed.py'
+          $genB64 = 'IyEvdXNyL2Jpbi9lbnYgcHl0aG9uMwoiIiJTeW50aGV0aWMgc2NoZW1hIHJpZyBzaGFwZWQgbGlrZSB0aGUgdXNlcidzIHJlYWwgZGF0YWJhc2UgKGhpcyBmaWxlIGlzIG5ldmVyIHVzZWQpLgoKU2hhcGU6IDU3NSB0YWJsZXMsIDMsMjQwIHByb2NlZHVyZXMsIDgzIHZpZXdzLCAxNCBmdW5jdGlvbnMgYWNyb3NzIDI3IHNjaGVtYXM7CmFib3V0IDUuNDggTSBjaGFyYWN0ZXJzIG9mIG1vZHVsZSB0ZXh0OyBvbmUgMjIuNSBrIHByb2NlZHVyZSBhbmQgdGhyZWUgb3ZlciAyMCBrOwpvbmUgd2lkZSB0YWJsZSB3aG9zZSBzY3JpcHRlZCBkZWZpbml0aW9uIGlzIGFib3V0IDI5IGs7IDQxOCBwcmltYXJ5IGtleXMsCjYgZm9yZWlnbiBrZXlzLCAyNjAgZGF0YWJhc2UgdXNlcnMsIDIgcm9sZXMuCgp1c2FnZTogZ2VuX3NlZWQyLnB5IC0tc2lkZSBzb3VyY2V8dGFyZ2V0IC0tb3V0IGZpbGUuc3FsCiIiIgppbXBvcnQgYXJncGFyc2UKClRBQkxFUyA9IDU3NQpQUk9DUyA9IDMyNDAKVklFV1MgPSA4MwpGVU5DUyA9IDE0ClNDSEVNQVMgPSAyNwoKIyBkZWxpYmVyYXRlIGRpZmZlcmVuY2VzLCB0YXJnZXQgc2lkZSBvbmx5CkRJRkZfVEFCTEVfQ09MVU1OID0gJ1QwMTAnCkRJRkZfVEFCTEVfSU5ERVggPSAnVDAzMCcKRElGRl9UQUJMRV9DSEVDSyA9ICdUMDQwJwpESUZGX1ZJRVcgPSAnVjAxMCcKRElGRl9QUk9DUyA9ICgnUDAwMTAnLCAnUDAwMTEnKQpESUZGX0ZVTkMgPSAnRjAxMCcKCldJREVfQ09MVU1OUyA9IDU2MAoKCmRlZiBzY2hlbWFfb2YoaSk6CiAgICAiIiJkYm8gZm9yIG1vc3Qgb2JqZWN0cywgczAxLi5zMjYgZm9yIHRoZSByZXN0LCBzcHJlYWQgZGV0ZXJtaW5pc3RpY2FsbHkuIiIiCiAgICBpZiBpICUgNyA9PSAwOgogICAgICAgIHJldHVybiAncyUwMmQnICUgKCgoaSAvLyA3KSAlIChTQ0hFTUFTIC0gMSkpICsgMSkKICAgIHJldHVybiAnZGJvJwoKCmRlZiBwcm9jX2JvZHkobmFtZSwgdmFyaWFudCwgbik6CiAgICBvdXQgPSBbXQogICAgb3V0LmFwcGVuZCgnQ1JFQVRFIFBST0NFRFVSRSAlcycgJSBuYW1lKQogICAgb3V0LmFwcGVuZCgnICAgIEBGcm9tSWQgaW50ID0gMSwnKQogICAgb3V0LmFwcGVuZCgnICAgIEBUb0lkIGludCA9IDQwMDAnKQogICAgb3V0LmFwcGVuZCgnQVMnKQogICAgb3V0LmFwcGVuZCgnQkVHSU4nKQogICAgb3V0LmFwcGVuZCgnICAgIFNFVCBOT0NPVU5UIE9OOycpCiAgICBvdXQuYXBwZW5kKCcgICAgREVDTEFSRSBAdG90YWwgZGVjaW1hbCgxOCwyKSA9IDA7JykKICAgIG91dC5hcHBlbmQoJyAgICBERUNMQVJFIEByb3dzIGludCA9IDA7JykKICAgIGZvciBpIGluIHJhbmdlKDEsIG4gKyAxKToKICAgICAgICBpZHggPSAoKGkgKiAxNykgJSBUQUJMRVMpICsgMQogICAgICAgIHRibCA9ICclcy5UJTAzZCcgJSAoc2NoZW1hX29mKGlkeCksIGlkeCkKICAgICAgICBtYXJrID0gdmFyaWFudCBpZiAodmFyaWFudCBhbmQgaSA9PSAxMikgZWxzZSAnJwogICAgICAgIG91dC5hcHBlbmQoJyAgICAtLSBzdGFnZSAlMDJkIG9mICVzOiBmb2xkIHRoZSAlcyBzbGljZSBpbnRvIHRoZSBydW5uaW5nIHRvdGFsJXMnICUgKGksIG5hbWUsIHRibCwgbWFyaykpCiAgICAgICAgb3V0LmFwcGVuZCgnICAgIFNFTEVDVCBAdG90YWwgPSBAdG90YWwgKyBJU05VTEwoU1VNKFBheWxvYWQpLCAwKSBGUk9NICVzIFdIRVJFIElkIEJFVFdFRU4gQEZyb21JZCBBTkQgQFRvSWQgQU5EIElkICUlICVkID0gJWQ7JyAlICh0YmwsIGkgKyAyLCBpKSkKICAgICAgICBvdXQuYXBwZW5kKCcgICAgU0VMRUNUIEByb3dzID0gQHJvd3MgKyBDT1VOVF9CSUcoKikgRlJPTSAlcyBXSEVSRSBJZCA+IEBGcm9tSWQgQU5EIElkIDw9IEBUb0lkIEFORCBQYXlsb2FkIElTIE5PVCBOVUxMOycgJSB0YmwpCiAgICAgICAgb3V0LmFwcGVuZCgnICAgIElGIEB0b3RhbCBJUyBOVUxMIE9SIEB0b3RhbCA8IDAnKQogICAgICAgIG91dC5hcHBlbmQoJyAgICBCRUdJTicpCiAgICAgICAgb3V0LmFwcGVuZCgnICAgICAgICBTRVQgQHRvdGFsID0gMDsnKQogICAgICAgIG91dC5hcHBlbmQoJyAgICBFTkQ7JykKICAgIG91dC5hcHBlbmQoJyAgICBCRUdJTiBUUlknKQogICAgb3V0LmFwcGVuZCgnICAgICAgICBTRUxFQ1QgQHRvdGFsID0gQHRvdGFsICogMS4wNTsnKQogICAgb3V0LmFwcGVuZCgnICAgIEVORCBUUlknKQogICAgb3V0LmFwcGVuZCgnICAgIEJFR0lOIENBVENIJykKICAgIG91dC5hcHBlbmQoJyAgICAgICAgU0VMRUNUIEB0b3RhbCA9IDA7JykKICAgIG91dC5hcHBlbmQoJyAgICBFTkQgQ0FUQ0g7JykKICAgIG91dC5hcHBlbmQoJyAgICBTRUxFQ1QgQHRvdGFsIEFTIFRvdGFsLCBAcm93cyBBUyBSb3dzU2VlbiwgJWQgQVMgTWFya2VyOycgJSAoNDMgaWYgdmFyaWFudCBlbHNlIDQyKSkKICAgIG91dC5hcHBlbmQoJ0VORCcpCiAgICByZXR1cm4gJ1xuJy5qb2luKG91dCkgKyAnXG4nCgoKZGVmIGZ1bmNfYm9keShuYW1lLCB2YXJpYW50KToKICAgIG4gPSAxOAogICAgb3V0ID0gW10KICAgIG91dC5hcHBlbmQoJ0NSRUFURSBGVU5DVElPTiAlcyAoQElkIGludCwgQE1vZGUgdGlueWludCknICUgbmFtZSkKICAgIG91dC5hcHBlbmQoJ1JFVFVSTlMgZGVjaW1hbCgxOCwyKScpCiAgICBvdXQuYXBwZW5kKCdBUycpCiAgICBvdXQuYXBwZW5kKCdCRUdJTicpCiAgICBvdXQuYXBwZW5kKCcgICAgREVDTEFSRSBAciBkZWNpbWFsKDE4LDIpID0gMDsnKQogICAgb3V0LmFwcGVuZCgnICAgIERFQ0xBUkUgQHBpY2sgaW50ID0gQElkOycpCiAgICBmb3IgaSBpbiByYW5nZSgxLCBuICsgMSk6CiAgICAgICAgaWR4ID0gKChpICogMjMpICUgVEFCTEVTKSArIDEKICAgICAgICB0YmwgPSAnJXMuVCUwM2QnICUgKHNjaGVtYV9vZihpZHgpLCBpZHgpCiAgICAgICAgb3V0LmFwcGVuZCgnICAgIC0tIGJyYW5jaCAlMDJkIG9mICVzOiB3ZWlnaHRlZCBjb250cmlidXRpb24gZnJvbSB0aGUgJXMgc2xpY2UnICUgKGksIG5hbWUsIHRibCkpCiAgICAgICAgb3V0LmFwcGVuZCgnICAgIFNFTEVDVCBAciA9IEByICsgSVNOVUxMKFNVTShDQVNFIFdIRU4gSWQgJSUgJWQgPSAwIFRIRU4gUGF5bG9hZCAqICVkLjI1IEVMU0UgUGF5bG9hZCBFTkQpLCAwKSBGUk9NICVzIFdIRVJFIElkID0gQHBpY2sgQU5EIElkICUlICVkID0gJWQ7JyAlIChpICsgMSwgaSwgdGJsLCBpICsgMywgaSAlIChpICsgMykpKQogICAgICAgIG91dC5hcHBlbmQoJyAgICBJRiBATW9kZSA9ICVkIFNFVCBAcGljayA9IEBwaWNrICsgMTsnICUgKGkgJSA0KSkKICAgIG91dC5hcHBlbmQoJyAgICBSRVRVUk4gSVNOVUxMKEByLCAlZCk7JyAlICg3IGlmIHZhcmlhbnQgZWxzZSA2KSkKICAgIG91dC5hcHBlbmQoJ0VORCcpCiAgICByZXR1cm4gJ1xuJy5qb2luKG91dCkgKyAnXG4nCgoKZGVmIHZpZXdfYm9keShuYW1lLCB2YXJpYW50KToKICAgIGNvbHMgPSBbXQogICAgam9pbnMgPSBbXQogICAgZm9yIGkgaW4gcmFuZ2UoMSwgNik6CiAgICAgICAgaWR4ID0gKChpICogMzEpICUgVEFCTEVTKSArIDEKICAgICAgICB0YmwgPSAnJXMuVCUwM2QnICUgKHNjaGVtYV9vZihpZHgpLCBpZHgpCiAgICAgICAgam9pbnMuYXBwZW5kKCcgICAgTEVGVCBKT0lOICVzIGolZCBPTiBqJWQuSWQgPSB0LklkICsgJWQnICUgKHRibCwgaSwgaSwgaSkpCiAgICAgICAgY29scy5hcHBlbmQoJyAgICBJU05VTEwoaiVkLlBheWxvYWQsIDApIEFTIFBheWxvYWQlZCwnICUgKGksIGkpKQogICAgICAgIGNvbHMuYXBwZW5kKCcgICAgQ0FTRSBXSEVOIGolZC5JZCBJUyBOVUxMIFRIRU4gMCBFTFNFIDEgRU5EIEFTIEhhcyVkLCcgJSAoaSwgaSkpCiAgICBib3VuZCA9ICc+JyBpZiB2YXJpYW50IGVsc2UgJz49JwogICAgb3V0ID0gWydDUkVBVEUgVklFVyAlcycgJSBuYW1lLCAnQVMnLCAnU0VMRUNUJywgJyAgICB0LklkLCcsICcgICAgdC5QYXlsb2FkIEFTIEJhc2VQYXlsb2FkLCddCiAgICBvdXQuZXh0ZW5kKGNvbHMpCiAgICBvdXQuYXBwZW5kKCcgICAgQ09OVkVSVCh2YXJjaGFyKDMwKSwgdC5JZCkgKyAlcyBBUyBMYWJlbCcgJSAoIictdCciIGlmIHZhcmlhbnQgZWxzZSAiJy1zJyIpKQogICAgb3V0LmFwcGVuZCgnRlJPTSBkYm8uVDAwMSB0JykKICAgIG91dC5leHRlbmQoam9pbnMpCiAgICBvdXQuYXBwZW5kKCdXSEVSRSB0LlBheWxvYWQgJXMgMCBBTkQgdC5JZCA8IDEwMDAwMDsnICUgYm91bmQpCiAgICByZXR1cm4gJ1xuJy5qb2luKG91dCkgKyAnXG4nCgoKZGVmIHdpZGVfdGFibGVfYm9keShuYW1lKToKICAgICIiIk9uZSB0YWJsZSB3aG9zZSBzY3JpcHRlZCBkZWZpbml0aW9uIGlzIGFib3V0IDI5IGsgY2hhcmFjdGVycy4iIiIKICAgIG91dCA9IFsnQ1JFQVRFIFRBQkxFIGRiby4lcyAoJyAlIG5hbWUsICcgICAgSWQgaW50IE5PVCBOVUxMLCcsICcgICAgQ29kZSBpbnQgTk9UIE5VTEwsJ10KICAgIGZvciBpIGluIHJhbmdlKDEsIFdJREVfQ09MVU1OUyArIDEpOgogICAgICAgIGlmIGkgJSA1ID09IDA6CiAgICAgICAgICAgIG91dC5hcHBlbmQoJyAgICBNZWFzdXJlJTAzZCBkZWNpbWFsKDE4LDQpIE5VTEwsJyAlIGkpCiAgICAgICAgZWxpZiBpICUgMyA9PSAwOgogICAgICAgICAgICBvdXQuYXBwZW5kKCcgICAgTGFiZWwlMDNkIG52YXJjaGFyKDEyMCkgTlVMTCwnICUgaSkKICAgICAgICBlbHNlOgogICAgICAgICAgICBvdXQuYXBwZW5kKCcgICAgRmxhZyUwM2QgYml0IE5PVCBOVUxMIENPTlNUUkFJTlQgREZfJXNfRmxhZyUwM2QgREVGQVVMVCAoMCksJyAlIChpLCBuYW1lLCBpKSkKICAgIG91dC5hcHBlbmQoJyAgICBDT05TVFJBSU5UIFBLXyVzIFBSSU1BUlkgS0VZIChJZCknICUgbmFtZSkKICAgIG91dC5hcHBlbmQoJyk7JykKICAgIG91dC5hcHBlbmQoJ0NSRUFURSBOT05DTFVTVEVSRUQgSU5ERVggSVhfJXNfQ29kZSBPTiBkYm8uJXMgKFtDb2RlXSBBU0MpOycgJSAobmFtZSwgbmFtZSkpCiAgICByZXR1cm4gJ1xuJy5qb2luKG91dCkgKyAnXG4nCgoKZGVmIHRhYmxlX2JvZHkobmFtZSwgc2NoZW1hLCBzaWRlLCB3aXRoX3BrKToKICAgIG5hbWVfY29sID0gJ252YXJjaGFyKDgwKScKICAgIGNoZWNrID0gJzAnCiAgICBpZHggPSAnKFtDb2RlXSBBU0MpJwogICAgaWYgc2lkZSA9PSAndGFyZ2V0JzoKICAgICAgICBpZiBuYW1lID09IERJRkZfVEFCTEVfQ09MVU1OOgogICAgICAgICAgICBuYW1lX2NvbCA9ICdudmFyY2hhcig0MCknCiAgICAgICAgaWYgbmFtZSA9PSBESUZGX1RBQkxFX0NIRUNLOgogICAgICAgICAgICBjaGVjayA9ICcxJwogICAgICAgIGlmIG5hbWUgPT0gRElGRl9UQUJMRV9JTkRFWDoKICAgICAgICAgICAgaWR4ID0gJyhbQ29kZV0gQVNDLCBbU3RhdGVdIEFTQyknCiAgICBvdXQgPSBbXQogICAgb3V0LmFwcGVuZCgnQ1JFQVRFIFRBQkxFICVzLiVzICgnICUgKHNjaGVtYSwgbmFtZSkpCiAgICBvdXQuYXBwZW5kKCcgICAgSWQgaW50IE5PVCBOVUxMJXMsJyAlICgnIENPTlNUUkFJTlQgUEtfJXMgUFJJTUFSWSBLRVknICUgbmFtZSBpZiB3aXRoX3BrIGVsc2UgJycpKQogICAgb3V0LmFwcGVuZCgnICAgIE5hbWUgJXMgTlVMTCwnICUgbmFtZV9jb2wpCiAgICBvdXQuYXBwZW5kKCcgICAgQ29kZSBpbnQgTk9UIE5VTEwgQ09OU1RSQUlOVCBERl8lc19Db2RlIERFRkFVTFQgKDApLCcgJSBuYW1lKQogICAgb3V0LmFwcGVuZCgnICAgIFN0YXRlIHRpbnlpbnQgTk9UIE5VTEwgQ09OU1RSQUlOVCBERl8lc19TdGF0ZSBERUZBVUxUICgwKSwnICUgbmFtZSkKICAgIG91dC5hcHBlbmQoJyAgICBQYXlsb2FkIGRlY2ltYWwoMTgsMikgTlVMTCwnKQogICAgb3V0LmFwcGVuZCgnICAgIENyZWF0ZWRBdCBkYXRldGltZTIoMykgTk9UIE5VTEwgQ09OU1RSQUlOVCBERl8lc19DcmVhdGVkIERFRkFVTFQgKFNZU1VUQ0RBVEVUSU1FKCkpLCcgJSBuYW1lKQogICAgb3V0LmFwcGVuZCgnICAgIElzQWN0aXZlIGJpdCBOT1QgTlVMTCBDT05TVFJBSU5UIERGXyVzX0FjdGl2ZSBERUZBVUxUICgxKSwnICUgbmFtZSkKICAgIG91dC5hcHBlbmQoJyAgICBDT05TVFJBSU5UIENLXyVzX0NvZGUgQ0hFQ0sgKENvZGUgPj0gJXMpJyAlIChuYW1lLCBjaGVjaykpCiAgICBvdXQuYXBwZW5kKCcpOycpCiAgICBvdXQuYXBwZW5kKCdDUkVBVEUgTk9OQ0xVU1RFUkVEIElOREVYIElYXyVzIE9OICVzLiVzICVzOycgJSAobmFtZSwgc2NoZW1hLCBuYW1lLCBpZHgpKQogICAgcmV0dXJuICdcbicuam9pbihvdXQpICsgJ1xuJwoKCmRlZiBtYWluKCk6CiAgICBhcCA9IGFyZ3BhcnNlLkFyZ3VtZW50UGFyc2VyKCkKICAgIGFwLmFkZF9hcmd1bWVudCgnLS1zaWRlJywgcmVxdWlyZWQ9VHJ1ZSwgY2hvaWNlcz1bJ3NvdXJjZScsICd0YXJnZXQnXSkKICAgIGFwLmFkZF9hcmd1bWVudCgnLS1vdXQnLCByZXF1aXJlZD1UcnVlKQogICAgYSA9IGFwLnBhcnNlX2FyZ3MoKQogICAgc2lkZSA9IGEuc2lkZQogICAgcGFydHMgPSBbJ1NFVCBOT0NPVU5UIE9OO1xuR09cbiddCgogICAgIyAyNyBzY2hlbWFzCiAgICBmb3IgaSBpbiByYW5nZSgxLCBTQ0hFTUFTKToKICAgICAgICBwYXJ0cy5hcHBlbmQoJ0NSRUFURSBTQ0hFTUEgcyUwMmQ7XG5HT1xuJyAlIGkpCgogICAgIyAyNjAgZGF0YWJhc2UgdXNlcnMgYW5kIDIgcm9sZXMKICAgIGZvciBpIGluIHJhbmdlKDEsIDI2MSk6CiAgICAgICAgcGFydHMuYXBwZW5kKCdDUkVBVEUgVVNFUiBBcHBVc2VyJTAzZCBXSVRIT1VUIExPR0lOO1xuR09cbicgJSBpKQogICAgcGFydHMuYXBwZW5kKCdDUkVBVEUgUk9MRSBSZXBvcnRSZWFkZXJzO1xuR09cbicpCiAgICBwYXJ0cy5hcHBlbmQoJ0NSRUFURSBST0xFIExvYWRXcml0ZXJzO1xuR09cbicpCiAgICBmb3IgaSBpbiByYW5nZSgxLCAyMSk6CiAgICAgICAgcGFydHMuYXBwZW5kKCdBTFRFUiBST0xFIFJlcG9ydFJlYWRlcnMgQUREIE1FTUJFUiBBcHBVc2VyJTAzZDtcbkdPXG4nICUgaSkKCiAgICAjIDU3NSB0YWJsZXM7IDQxOCBvZiB0aGVtIGNhcnJ5IHRoZSBwcmltYXJ5IGtleQogICAgZm9yIGkgaW4gcmFuZ2UoMSwgVEFCTEVTICsgMSk6CiAgICAgICAgbm0gPSAnVCUwM2QnICUgaQogICAgICAgIHBhcnRzLmFwcGVuZCh0YWJsZV9ib2R5KG5tLCBzY2hlbWFfb2YoaSksIHNpZGUsIGkgPD0gNDE4KSkKICAgICAgICBwYXJ0cy5hcHBlbmQoJ0dPXG4nKQogICAgcGFydHMuYXBwZW5kKHdpZGVfdGFibGVfYm9keSgnVFdpZGUnKSkKCiAgICAjIHNpeCBmb3JlaWduIGtleXMKICAgIGZvciBpIGluICgyLCAzLCA0LCA1LCA2LCA3KToKICAgICAgICBwYXJ0cy5hcHBlbmQoJ0FMVEVSIFRBQkxFICVzLlQlMDNkIEFERCBDT05TVFJBSU5UIEZLX1QlMDNkX0hlYWQgRk9SRUlHTiBLRVkgKENvZGUpIFJFRkVSRU5DRVMgJXMuVCUwM2QgKElkKTtcbkdPXG4nCiAgICAgICAgICAgICAgICAgICAgICUgKHNjaGVtYV9vZihpKSwgaSwgaSwgc2NoZW1hX29mKGkgLSAxKSwgaSAtIDEpKQoKICAgIGlmIHNpZGUgPT0gJ3NvdXJjZSc6CiAgICAgICAgcGFydHMuYXBwZW5kKCdDUkVBVEUgVEFCTEUgZGJvLk9ubHlTb3VyY2UgKElkIGludCBOT1QgTlVMTCBQUklNQVJZIEtFWSwgTm90ZSBudmFyY2hhcigyMDApIE5VTEwpO1xuR09cbicpCiAgICBlbHNlOgogICAgICAgIHBhcnRzLmFwcGVuZCgnQ1JFQVRFIFRBQkxFIGRiby5Pbmx5VGFyZ2V0IChJZCBpbnQgTk9UIE5VTEwgUFJJTUFSWSBLRVksIE5vdGUgbnZhcmNoYXIoMjAwKSBOVUxMKTtcbkdPXG4nKQoKICAgIGZvciBpIGluIHJhbmdlKDEsIFZJRVdTICsgMSk6CiAgICAgICAgbm0gPSAnViUwM2QnICUgaQogICAgICAgIHBhcnRzLmFwcGVuZCh2aWV3X2JvZHkoJyVzLiVzJyAlIChzY2hlbWFfb2YoaSAqIDUpLCBubSksIHNpZGUgPT0gJ3RhcmdldCcgYW5kIG5tID09IERJRkZfVklFVykpCiAgICAgICAgcGFydHMuYXBwZW5kKCdHT1xuJykKCiAgICAjIDMsMjQwIHByb2NlZHVyZXM6IHNob3J0IGJvZGllcyBmb3IgbW9zdCwgYSB0YWlsIG9mIGxvbmcgb25lcyBsaWtlIGhpcwogICAgbG9uZ19zaXplcyA9IHsxMDogNTYsIDExOiA1MCwgMzIzNTogNTYsIDMyMzY6IDU0LCAzMjM3OiA1MiwgMzIzODogNTAsIDMyMzk6IDIwLCAzMjQwOiAxOH0KICAgIGZvciBpIGluIHJhbmdlKDEsIFBST0NTICsgMSk6CiAgICAgICAgbm0gPSAnUCUwNGQnICUgaQogICAgICAgIHZhcmlhbnQgPSBzaWRlID09ICd0YXJnZXQnIGFuZCBubSBpbiBESUZGX1BST0NTCiAgICAgICAgbiA9IGxvbmdfc2l6ZXMuZ2V0KGksIDQgaWYgKGkgJSA1KSA8IDIgZWxzZSAzKQogICAgICAgIHBhcnRzLmFwcGVuZChwcm9jX2JvZHkoJyVzLiVzJyAlIChzY2hlbWFfb2YoaSksIG5tKSwgdmFyaWFudCwgbikpCiAgICAgICAgcGFydHMuYXBwZW5kKCdHT1xuJykKCiAgICBmb3IgaSBpbiByYW5nZSgxLCBGVU5DUyArIDEpOgogICAgICAgIG5tID0gJ0YlMDNkJyAlIGkKICAgICAgICBwYXJ0cy5hcHBlbmQoZnVuY19ib2R5KCclcy4lcycgJSAoc2NoZW1hX29mKGkgKiAzKSwgbm0pLCBzaWRlID09ICd0YXJnZXQnIGFuZCBubSA9PSBESUZGX0ZVTkMpKQogICAgICAgIHBhcnRzLmFwcGVuZCgnR09cbicpCgogICAgZm9yIGkgaW4gcmFuZ2UoMSwgMzEpOgogICAgICAgIHBhcnRzLmFwcGVuZCgKICAgICAgICAgICAgJ0lOU0VSVCAlcy5UJTAzZCAoSWQsIE5hbWUsIENvZGUsIFN0YXRlLCBQYXlsb2FkKSAnCiAgICAgICAgICAgICdTRUxFQ1QgVE9QICgxMDApIFJPV19OVU1CRVIoKSBPVkVSIChPUkRFUiBCWSAoU0VMRUNUIE5VTEwpKSwgJwogICAgICAgICAgICAiJ3JvdycsIDEsIDEsIDEyLjUgRlJPTSBzeXMuYWxsX29iamVjdHM7XG5HT1xuIiAlIChzY2hlbWFfb2YoaSksIGkpKQoKICAgIGJvZHkgPSAnJy5qb2luKHBhcnRzKQogICAgd2l0aCBvcGVuKGEub3V0LCAndycsIGVuY29kaW5nPSd1dGYtOCcsIG5ld2xpbmU9J1xyXG4nKSBhcyBmOgogICAgICAgIGYud3JpdGUoYm9keSkKCiAgICAjIHJlcG9ydCB0aGUgbW9kdWxlLXRleHQgdG90YWwgdGhlIHdheSB0aGUgYXBwIHdpbGwgc2VlIGl0CiAgICBtb2R1bGVzID0gMAogICAgZm9yIGNodW5rIGluIGJvZHkuc3BsaXQoJ1xuR09cbicpOgogICAgICAgIHQgPSBjaHVuay5zdHJpcCgpCiAgICAgICAgaWYgdC5zdGFydHN3aXRoKCdDUkVBVEUgUFJPQ0VEVVJFJykgb3IgdC5zdGFydHN3aXRoKCdDUkVBVEUgRlVOQ1RJT04nKSBvciB0LnN0YXJ0c3dpdGgoJ0NSRUFURSBWSUVXJyk6CiAgICAgICAgICAgIG1vZHVsZXMgKz0gbGVuKHQpCiAgICBwcmludCgnd3JvdGUgJXMgc2lkZSAlcyBieXRlcyAlZCBtb2R1bGUgY2hhcnMgJWQnICUgKGEub3V0LCBzaWRlLCBsZW4oYm9keSksIG1vZHVsZXMpKQoKCmlmIF9fbmFtZV9fID09ICdfX21haW5fXyc6CiAgICBtYWluKCkK'
+          [IO.File]::WriteAllBytes($gen, [Convert]::FromBase64String($genB64))
+          if (-not (Test-Path -LiteralPath $gen)) { throw 'The seed generator could not be written to disk' }
+          Note ('Seed generator written: ' + (Get-Item $gen).Length + ' bytes, sha256 ' + (Get-FileHash -LiteralPath $gen -Algorithm SHA256).Hash)
+          $py = 'python'
+          try { & $py --version | Out-Null } catch { $py = 'py' }
+          $seedSw=[Diagnostics.Stopwatch]::StartNew()
+          & $py $gen --side source --out (Join-Path $env:TEMP 'rig654-source.sql') | Out-Null
+          if ($LASTEXITCODE -ne 0) { throw "The seed generator failed for the source side ($LASTEXITCODE)" }
+          & $py $gen --side target --out (Join-Path $env:TEMP 'rig654-target.sql') | Out-Null
+          if ($LASTEXITCODE -ne 0) { throw "The seed generator failed for the target side ($LASTEXITCODE)" }
+          Note ('Seed scripts generated in ' + [Math]::Round($seedSw.Elapsed.TotalSeconds,1) + ' s')
+          foreach ($pair in @(@('Rig654Source','rig654-source.sql'), @('Rig654Target','rig654-target.sql'))) {
+              $dbName=$pair[0]; $seedFile=Join-Path $env:TEMP $pair[1]
+              Sql master "IF DB_ID('$dbName') IS NOT NULL THROW 50101, 'Rig database already exists, refusing to overwrite', 1;" | Out-Null
+              Sql master "CREATE DATABASE [$dbName];" | Out-Null
+              $t0=[Diagnostics.Stopwatch]::StartNew()
+              $seedOut = & sqlcmd -S $Server -d $dbName -b -l 180 -t 3600 -i $seedFile 2>&1
+              $seedCode = $LASTEXITCODE
+              if ($seedCode -ne 0) {
+                  $seedText = @($seedOut | ForEach-Object { [string]$_ }) -join "`n"
+                  $seedText | Set-Content (Join-Path $out 'seed-error.txt') -Encoding UTF8
+                  $script:lines += ('Seed failed on ' + $dbName + ': ' + $seedText)
+                  $script:lines | Set-Content (Join-Path $out 'launch.txt') -Encoding UTF8
+                  throw "The seed script failed on $dbName ($seedCode)"
+              }
+              Note ("Seeded $dbName in " + [Math]::Round($t0.Elapsed.TotalSeconds,1) + ' s from ' + (Get-Item $seedFile).Length + ' bytes of script')
+              Note ("Seed facts $dbName tables/views/procs/functions/module chars: " + (Sql $dbName "SELECT (SELECT COUNT(*) FROM sys.tables WHERE is_ms_shipped=0), (SELECT COUNT(*) FROM sys.views), (SELECT COUNT(*) FROM sys.procedures), (SELECT COUNT(*) FROM sys.objects WHERE type IN ('FN','IF','TF')), (SELECT SUM(DATALENGTH(definition))/2 FROM sys.sql_modules);"))
+          }
+          
+          function Settings([string]$Target,[string]$Address=$Server,[bool]$BadLogin=$false) {
+              $dir = Join-Path ([Environment]::GetFolderPath('ApplicationData')) 'ICS COMPARE'
+              New-Item -ItemType Directory -Force -Path $dir | Out-Null
+              $s = @{Server=$Server; Database=$SourceDb; IntegratedSecurity=$true; UserName=''} | ConvertTo-Json -Compress
+              $tp = @{Server=$Address; Database=$Target; IntegratedSecurity=(-not $BadLogin); UserName=$(if ($BadLogin) {'nonexistent-rig-login'} else {''})}
+              if ($BadLogin) {
+                  Add-Type -AssemblyName System.Security
+                  $codec=[Text.Encoding]::UTF8
+                  $sample=[Guid]::NewGuid().ToString('N')
+                  $protected=[Security.Cryptography.ProtectedData]::Protect($codec.GetBytes($sample),$codec.GetBytes('ICS SQL COMPARE 1.1'),[Security.Cryptography.DataProtectionScope]::CurrentUser)
+                  $tp.ProtectedPassword=[Convert]::ToBase64String($protected)
+              }
+              $t=$tp | ConvertTo-Json -Compress
+              # SettingsFileStore escapes backslash before parsing the JSON values.
+              @('language=English','rememberpasswords=false',('sourceprofile=' + $s.Replace('\','\\')),('targetprofile=' + $t.Replace('\','\\'))) | Set-Content -LiteralPath (Join-Path $dir 'databases.ini') -Encoding UTF8
+          }
+          function Names([IntPtr]$h) {
+              try {
+                  $r=[System.Windows.Automation.AutomationElement]::FromHandle($h)
+                  @($r.FindAll([System.Windows.Automation.TreeScope]::Descendants,[System.Windows.Automation.Condition]::TrueCondition) | ForEach-Object { try { $_.Current.Name } catch {} })
+              } catch { @() }
+          }
+          function Bounds([IntPtr]$h) {
+              $r=New-Object 'W+RECT'; [void][W]::GetWindowRect($h,[ref]$r); '{0}x{1}' -f ($r.Right-$r.Left),($r.Bottom-$r.Top)
+          }
+          function Capture-Sizes([IntPtr]$h) {
+              Note ('Desktop bounds: ' + [System.Windows.Forms.Screen]::PrimaryScreen.Bounds.Size)
+              Note ('Native bounds: ' + (Bounds $h))
+              [void][W]::ShowWindow($h,3); Start-Sleep -Milliseconds 650
+              Shot-Win $h '02-maximized.png'; Note ('Maximized bounds: ' + (Bounds $h))
+              [void][W]::ShowWindow($h,9); Start-Sleep -Milliseconds 300
+              [void][W]::MoveWindow($h,0,0,1024,700,$true); Start-Sleep -Milliseconds 600
+              Shot-Win $h '03-requested-1024x700.png'; Note ('1024x700 requested, observed bounds: ' + (Bounds $h))
+          }
+          function Action([IntPtr]$h,[string]$id) {
+              $control=Find-Id $h $id
+              if (-not $control) { throw "Control not found: $id" }
+              if (-not $control.Current.IsEnabled) { throw "Control disabled: $id" }
+              if ($id -eq 'Compare') {
+                  $invoke=$null
+                  if ($control.TryGetCurrentPattern([System.Windows.Automation.InvokePattern]::Pattern,[ref]$invoke)) { $invoke.Invoke(); return }
+              }
+              # Mouse input returns without waiting for any modal dialog to close.
+              Click-El $control
+          }
+          function Pump([IntPtr]$h) {
+              $r=[IntPtr]::Zero
+              [W]::SendMessageTimeout($h,0,[IntPtr]::Zero,[IntPtr]::Zero,2,350,[ref]$r) -ne [IntPtr]::Zero
+          }
+          function Split-Handle([IntPtr]$h) {
+              $el=Find-Id $h 'PaneSplitter'
+              if ($el) {return $el}
+              $root=[System.Windows.Automation.AutomationElement]::FromHandle($h)
+              foreach ($opt in $root.FindAll([System.Windows.Automation.TreeScope]::Descendants,[System.Windows.Automation.Condition]::TrueCondition)) {
+                  try { $c=$opt.Current; $r=$c.BoundingRectangle; if ($c.ControlType.ProgrammaticName -eq 'ControlType.Thumb' -and $r.Width -le 28 -and $r.Height -ge 100) { return $opt } } catch {}
+              }
+          }
+          function Measure-Split([IntPtr]$h,[string]$tag) {
+              $win=New-Object 'W+RECT'; [void][W]::GetWindowRect($h,[ref]$win)
+              $split=Split-Handle $h
+              if (-not $split) { Note "$tag`: splitter not located"; return }
+              $r=$split.Current.BoundingRectangle
+              Note ("$tag`: window $(Bounds $h); splitter x=$($r.Left), w=$($r.Width), h=$($r.Height); pixels left/right=$([int]($r.Left-$win.Left))/$([int]($win.Right-$r.Right))")
+          }
+          function Drag-Split([IntPtr]$h,[string]$side) {
+              $el=Split-Handle $h
+              if (-not $el) { Note 'Splitter has no verified automation element'; return }
+              $r=$el.Current.BoundingRectangle
+              if ($r.IsEmpty -or $r.Width -gt 28 -or $r.Height -lt 90) { Note ('Not dragging a non-vertical splitter: ' + $r); return }
+              $win=New-Object 'W+RECT'; [void][W]::GetWindowRect($h,[ref]$win)
+              $desk=[Windows.Forms.Screen]::PrimaryScreen.Bounds
+              $dest=switch ($side) { 'right' {[Math]::Min($win.Right-4,$desk.Right-4)} 'left' {[Math]::Max($win.Left+4,$desk.Left+4)} default {[int](($win.Left+$win.Right)/2)} }
+              [W]::DragTo([int]($r.Left+$r.Width/2),[int]($r.Top+$r.Height/2),$dest)
+              Start-Sleep -Milliseconds 600
+              Measure-Split $h "Drag $side"
+              Shot-Win $h "splitter-$side.png"
+          }
+              function Geometry([IntPtr]$w,[string]$tag) {
+                  Measure-Split $w $tag
+                  $el=Find-Id $w 'SourceDefinition'
+                  if ($el) { $rr=$el.Current.BoundingRectangle; Note ("$tag`: SourceDefinition x=$($rr.Left) width=$($rr.Width)") }
+                  $el=Find-Id $w 'TargetDefinition'
+                  if ($el) { $rr=$el.Current.BoundingRectangle; Note ("$tag`: TargetDefinition x=$($rr.Left) width=$($rr.Width)") }
+              }
+              function Probe([IntPtr]$w,[int]$dx,[string]$label) {
+                  $el=Split-Handle $w
+                  if (-not $el) { Note "$label`: no splitter element"; return 0 }
+                  $r=$el.Current.BoundingRectangle
+                  $sx=[int]($r.Left+$r.Width/2); $sy=[int]($r.Top+$r.Height/2)
+                  [W]::DragTo($sx,$sy,($sx+$dx))
+                  Start-Sleep -Milliseconds 400
+                  $after=Split-Handle $w
+                  if (-not $after) { Note "$label`: splitter lost after the probe"; return 0 }
+                  $ar=$after.Current.BoundingRectangle
+                  $d=[int]($ar.Left-$r.Left)
+                  Note ("$label`: asked $dx px; left before=$($r.Left) after=$($ar.Left) delta=$d")
+                  return $d
+              }
+              function Drag-Center([IntPtr]$w,[int]$dest) {
+                  $el=Split-Handle $w
+                  if (-not $el) { Note 'Drag skipped: no splitter element'; return }
+                  $r=$el.Current.BoundingRectangle
+                  [W]::DragTo([int]($r.Left+$r.Width/2),[int]($r.Top+$r.Height/2),$dest)
+                  Start-Sleep -Milliseconds 600
+              }
+              function Keyboard-Travel([IntPtr]$w) {
+                  $el=Split-Handle $w
+                  if (-not $el) { Note 'Keyboard travel skipped: no splitter element'; return }
+                  try {
+                      [void][W]::SetForegroundWindow($w); Start-Sleep -Milliseconds 250
+                      $el.SetFocus(); Start-Sleep -Milliseconds 250
+                      $f=[System.Windows.Automation.AutomationElement]::FocusedElement
+                      Note ("Focus after request: id=$($f.Current.AutomationId); type=$($f.Current.ControlType.ProgrammaticName); hasKeyboardFocus=$($f.Current.HasKeyboardFocus)")
+                      if (-not $f.Current.HasKeyboardFocus) { Note 'Keyboard travel not exercised: the splitter did not take focus'; return }
+                      [System.Windows.Forms.SendKeys]::SendWait('{RIGHT}'); Start-Sleep -Milliseconds 320
+                      Measure-Split $w 'Keyboard after one Right'
+                      [System.Windows.Forms.SendKeys]::SendWait('{RIGHT 200}'); Start-Sleep -Milliseconds 450
+                      Measure-Split $w 'Keyboard after 200 Right'; Shot-Win $w 'keyboard-right.png'
+                      [System.Windows.Forms.SendKeys]::SendWait('{LEFT 200}'); Start-Sleep -Milliseconds 450
+                      Measure-Split $w 'Keyboard after 200 Left'; Shot-Win $w 'keyboard-left.png'
+                  } catch { Note ('Keyboard travel failed: ' + $_.Exception.Message) }
+              }
+              function CodeText([IntPtr]$w,[string]$tag) {
+                  foreach ($id2 in @('SourceDefinition','TargetDefinition')) {
+                      $el=Find-Id $w $id2
+                      if (-not $el) { Note "$tag`: $id2 not found"; continue }
+                      try {
+                          $t=$el.GetCurrentPattern([System.Windows.Automation.TextPattern]::Pattern).DocumentRange.GetText(-1)
+                          $lf=([regex]::Matches($t,'\n')).Count; $cr=([regex]::Matches($t,'\r')).Count
+                          $head=($t.Substring(0,[Math]::Min(60,$t.Length)) -replace '\s+',' ')
+                          Note ("$tag`: $id2 text length=$($t.Length); LF=$lf; CR=$cr; farMarker=$($t.Contains('FAR_RIGHT_SENTINEL')); endMarker=$($t.Contains('MULTILINE_END_SENTINEL')); head=$head")
+                      } catch { Note "$tag`: $id2 TextPattern unavailable" }
+                  }
+              }
+          function Invoke-RigCompare([IntPtr]$h,[System.Diagnostics.Process]$proc,[int]$Round) {
+              $baseline=(Names $h | Where-Object { $_ -match '^Compared |^[0-9,]+ of [0-9,]+ objects selected' } | Select-Object -First 1)
+              $proc.Refresh()
+              $sw=[Diagnostics.Stopwatch]::StartNew()
+              Action $h 'Compare'
+              $busy=$false; $responsive=0; $missed=0; $done=$null; $freshDone=$false; $shotBusy=$false
+              $peak=0L; $startWorking=$proc.WorkingSet64; $lastPhase=""
+              do {
+                  if ($proc.HasExited) { throw "Process exited during compare $Round" }
+                  $proc.Refresh(); $peak=[Math]::Max($peak,$proc.WorkingSet64)
+                  if (Pump $h) { $responsive++ } else { $missed++; Start-Sleep -Milliseconds 150; continue }
+                  $n=@(Names $h)
+                  if ($Round -in @(1,10)) {
+                      $phase=($n | Where-Object { $_ -match '(?i)^(COMPARING|Starting[.…]?|Reading (source|target)|Read (source|target)|Comparing schemas|Comparing objects|Building (the )?script|Planning)' } | Select-Object -Unique) -join ' | '
+                      if ($phase -ne $lastPhase) { Note ("Round $Round progress at $([Math]::Round($sw.Elapsed.TotalSeconds,3)) s: $phase"); $lastPhase=$phase }
+                  }
+                  if (($n -match '(?i)^(COMPARING|Starting|Reading source|Reading target)') -or ((Find-Id $h 'Compare') -and -not (Find-Id $h 'Compare').Current.IsEnabled)) { $busy=$true }
+                  $done=$n | Where-Object { $_ -match '^Compared |^[0-9,]+ of [0-9,]+ objects selected' } | Select-Object -First 1
+                  if ($done -and ($busy -or $done -ne $baseline) -and ((Find-Id $h 'Compare').Current.IsEnabled)) { $freshDone=$true; break }
+                  if ($busy -and -not $shotBusy -and $Round -in @(1,10)) { Shot-Win $h ("busy-compare-$Round.png"); $shotBusy=$true }
+                  Start-Sleep -Milliseconds 120
+              } while ($sw.Elapsed.TotalSeconds -lt 70)
+              if (-not $freshDone) { $done=$null }
+              $proc.Refresh()
+              Note ('Compare {0}: observed completion={1}; elapsed={2:N2}s; initial working set={3}; peak sampled working set={4}; final working set={5}; private={6} bytes; message probes answered={7}; missed={8}; {9}' -f $Round,[bool]$done,$sw.Elapsed.TotalSeconds,$startWorking,$peak,$proc.WorkingSet64,$proc.PrivateMemorySize64,$responsive,$missed,$done)
+              return $done
+          }
+              function Cards([IntPtr]$w,[string]$tag) {
+                  $hits=@()
+                  try {
+                      foreach ($el in [System.Windows.Automation.AutomationElement]::FromHandle($w).FindAll([System.Windows.Automation.TreeScope]::Descendants,[System.Windows.Automation.Condition]::TrueCondition)) {
+                          try {
+                              $n=$el.Current.Name
+                              if (-not $n) { continue }
+                              if ($n -match '(?i)^(changed objects|different|only in source|only in target|objects$|[0-9,]+ of [0-9,]+$)') { $hits+=$n }
+                          } catch {}
+                      }
+                  } catch {}
+                  Note ("$tag card text: " + (($hits | Select-Object -Unique) -join ' | '))
+              }
+              function Header([IntPtr]$w,[string]$tag) {
+                  try {
+                      foreach ($el in [System.Windows.Automation.AutomationElement]::FromHandle($w).FindAll([System.Windows.Automation.TreeScope]::Descendants,[System.Windows.Automation.Condition]::TrueCondition)) {
+                          try {
+                              if ($el.Current.ControlType.ProgrammaticName -ne 'ControlType.Button') { continue }
+                              $r=$el.Current.BoundingRectangle
+                              if ($r.Top -gt 175) { continue }
+                              Note ("$tag header button: id=$($el.Current.AutomationId) name=$($el.Current.Name) x=$([int]$r.Left) y=$([int]$r.Top) w=$([int]$r.Width) h=$([int]$r.Height)")
+                          } catch {}
+                      }
+                  } catch {}
+              }
+              function Wait-Popup([System.Diagnostics.Process]$proc,[object[]]$prior,[string]$Pattern) {
+                  $until=(Get-Date).AddSeconds(12)
+                  do {
+                      foreach ($h3 in [W]::ForPid([uint32]$proc.Id)) { if ($h3 -notin $prior -and [W]::Title($h3) -match $Pattern) { return $h3 } }
+                      Start-Sleep -Milliseconds 300
+                  } while ((Get-Date) -lt $until)
+                  return [IntPtr]::Zero
+              }
+              function Dialog-Text([IntPtr]$h) {
+                  $parts=@()
+                  try {
+                      foreach ($e5 in [System.Windows.Automation.AutomationElement]::FromHandle($h).FindAll([System.Windows.Automation.TreeScope]::Descendants,[System.Windows.Automation.Condition]::TrueCondition)) {
+                          try {
+                              $tp=$null
+                              if ($e5.TryGetCurrentPattern([System.Windows.Automation.TextPattern]::Pattern,[ref]$tp)) { $t=$tp.DocumentRange.GetText(-1); if ($t) { $parts+=($t -replace '\s+',' ').Trim() } }
+                              else { $n=$e5.Current.Name; if ($n) { $parts+=$n.Trim() } }
+                          } catch {}
+                      }
+                  } catch {}
+                  ($parts -join ' ~ ')
+              }
+              function Compare-Script([string]$tag,[string]$preview,[string]$file) {
+                  if (-not $file) { Note "$tag`: no saved script to compare"; return }
+                  $pc=($preview -replace '\s',''); $fc=($file -replace '\s','')
+                  $pcount=([regex]::Match($preview,'([0-9]+) statement')).Groups[1].Value
+                  $fcount=([regex]::Match($file,'Statements:\s*([0-9]+)')).Groups[1].Value
+                  Note ("$tag`: preview statement count=$pcount; file statement count=$fcount; preview chars=$($pc.Length); file chars=$($fc.Length); file-inside-preview=$($pc.Contains($fc))")
+                  foreach ($nm in @('ProbeColumns','ProbeIndexes','ProbeProcedure','SourceOnlyObject','TargetOnlyObject')) { Note ("$tag`: file mentions $nm = " + [bool]($file -match $nm)) }
+              }
+              function Save-Script([IntPtr]$w,[System.Diagnostics.Process]$proc,[string]$name) {
+                  $prior=@([W]::ForPid([uint32]$proc.Id))
+                  Action $w 'SaveScript'
+                  $dlg=Wait-Popup $proc $prior '(?i)save'
+                  if ($dlg -eq [IntPtr]::Zero) {
+                      Note "Save script $name`: no save dialog appeared; the main window's buttons follow"
+                      try {
+                          foreach ($bt in [System.Windows.Automation.AutomationElement]::FromHandle($w).FindAll([System.Windows.Automation.TreeScope]::Descendants,[System.Windows.Automation.Condition]::TrueCondition)) {
+                              try { if ($bt.Current.ControlType.ProgrammaticName -eq 'ControlType.Button') { Note ("Button: id=$($bt.Current.AutomationId) name=$($bt.Current.Name) enabled=$($bt.Current.IsEnabled)") } } catch {}
+                          }
+                      } catch { Note 'Could not list the main window buttons' }
+                      return $null
+                  }
+                  Start-Sleep -Milliseconds 700
+                  $path=Join-Path $PWD ($out + '/' + $name)
+                  [System.Windows.Forms.SendKeys]::SendWait($path)
+                  Start-Sleep -Milliseconds 400
+                  [System.Windows.Forms.SendKeys]::SendWait('{ENTER}')
+                  Start-Sleep -Seconds 2
+                  if (-not (Test-Path -LiteralPath $path)) { Note "Save script $name`: no file at $path"; return $null }
+                  Note ("Save script $name`: wrote " + (Get-Item $path).Length + ' bytes')
+                  return (Get-Content -LiteralPath $path -Raw)
+              }
+          function Measure-Compare([IntPtr]$h,[System.Diagnostics.Process]$proc,[int]$Round) {
+              $baseline=(Names $h | Where-Object { $_ -match '^Compared |^[0-9,]+ of [0-9,]+ objects selected' } | Select-Object -First 1)
+              $proc.Refresh()
+              $sw=[Diagnostics.Stopwatch]::StartNew()
+              Action $h 'Compare'
+              $peakWs=0; $peakHd=0; $nextMem=0; $stageStamps=New-Object System.Collections.Generic.List[double]; $lastText=''; $lastChips=''; $lastSteps=''; $lastDash=''; $shotEarly=$false; $shotMidChips=$false; $shotBand=$false; $pct=0; $shot10=$false; $shot50=$false; $shot100=$false; $done=$null; $fresh=$false; $busy=$false
+              do {
+                  if ($proc.HasExited) { throw "The process exited during compare $Round" }
+                  if (-not (Pump $h)) { Start-Sleep -Milliseconds 150; continue }
+                  $n=@(Names $h)
+                  $progress=($n | Where-Object { $_ -match '(?i)^(COMPARING|Starting|Reading|Read |Comparing|Building|Planning|Writing)' } | Select-Object -Unique) -join ' | '
+                  $pm=([regex]::Match($progress,'([0-9]{1,3})\s*%')).Groups[1].Value
+                  if ($pm) { $pct=[int]$pm }
+                  if ($n -match '(?i)^COMPARING') { $busy=$true }
+                  $cmp=Find-Id $h 'Compare'
+                  if ($cmp -and -not $cmp.Current.IsEnabled) { $busy=$true }
+                  if ($progress -and $progress -ne $lastText) {
+                      Note ("Round $Round at " + [Math]::Round($sw.Elapsed.TotalSeconds,2) + ' s: ' + $progress)
+                      $lastText=$progress
+                      $stageStamps.Add([double]$sw.Elapsed.TotalSeconds)
+                  }
+                  $pctEl=($n | Where-Object { $_ -match '^[0-9]{1,3}%$' } | Select-Object -First 1)
+                  if ($pctEl) { $pct=[int]($pctEl -replace '%','') }
+                  $steps=($n | Where-Object { $_ -match '^[0-9]+ of [0-9]+ steps$' } | Select-Object -First 1)
+                  $proc.Refresh()
+                  $ws=[int]($proc.WorkingSet64/1MB)
+                  if ($ws -gt $peakWs) { $peakWs=$ws }
+                  $hd=$proc.HandleCount
+                  if ($hd -gt $peakHd) { $peakHd=$hd }
+                  if ($sw.Elapsed.TotalSeconds -gt $nextMem) {
+                      $nextMem = $sw.Elapsed.TotalSeconds + 1
+                      Note ("Round $Round memory at " + [Math]::Round($sw.Elapsed.TotalSeconds,1) + ' s: working set ' + $ws + ' MB, peak ' + [int]($proc.PeakWorkingSet64/1MB) + ' MB, handles ' + $hd + ', threads ' + $proc.Threads.Count)
+                  }
+                  $chips=($n | Where-Object { $_ -match '^(All|Tables|Views|Procedures|Functions|Triggers)\b' } | Select-Object -Unique) -join ' | '
+                  if ($chips -and $chips -ne $lastChips) {
+                      Note ("Round $Round chips at " + [Math]::Round($sw.Elapsed.TotalSeconds,2) + ' s: ' + $chips)
+                      $lastChips=$chips
+                      if (-not $shotEarly) { Shot-Win $h ("chips-early-round$Round.png"); $shotEarly=$true; Note ("Round $Round chips photographed at " + [Math]::Round($sw.Elapsed.TotalSeconds,2) + ' s') }
+                  }
+                  $dashNames=($n | Where-Object { $_ -match '(?i)not read|not yet|unknown|dash' } | Select-Object -Unique) -join ' | '
+                  if ($dashNames -and $dashNames -ne $lastDash) { Note ("Round $Round chip text naming an unread type: " + $dashNames); $lastDash=$dashNames }
+                  if ($steps -and $steps -ne $lastSteps) { Note ("Round $Round steps at " + [Math]::Round($sw.Elapsed.TotalSeconds,2) + ' s: ' + $steps + ' at ' + $pct + ' percent'); $lastSteps=$steps }
+                  if (-not $shotBand -and $progress) { Shot-Win $h ("progress-band-round$Round.png"); $shotBand=$true; Note ("Round $Round progress band captured at " + [Math]::Round($sw.Elapsed.TotalSeconds,2) + ' s reading: ' + $progress + ' at ' + $pct + ' percent') }
+                  if (-not $shot10 -and $pct -ge 10) { Shot-Win $h ("progress-10-round$Round.png"); $shot10=$true; Note ("Round $Round photographed at $pct percent after " + [Math]::Round($sw.Elapsed.TotalSeconds,2) + ' s') }
+                  if (-not $shotMidChips -and $pct -ge 50) { Shot-Win $h ("chips-mid-round$Round.png"); $shotMidChips=$true; Note ("Round $Round chips photographed mid-read at $pct percent, " + [Math]::Round($sw.Elapsed.TotalSeconds,2) + ' s') }
+                  if (-not $shot50 -and $pct -ge 50) { Shot-Win $h ("progress-50-round$Round.png"); $shot50=$true; Note ("Round $Round photographed at $pct percent after " + [Math]::Round($sw.Elapsed.TotalSeconds,2) + ' s') }
+                  if (-not $shot100 -and $pct -ge 95) { Shot-Win $h ("progress-95-round$Round.png"); $shot100=$true; Note ("Round $Round photographed at $pct percent after " + [Math]::Round($sw.Elapsed.TotalSeconds,2) + ' s') }
+                  $done=$n | Where-Object { $_ -match '^Compared |^[0-9,]+ of [0-9,]+ objects selected' } | Select-Object -First 1
+                  if ($done -and $cmp -and $cmp.Current.IsEnabled -and ($busy -or $done -ne $baseline)) { $fresh=$true; break }
+                  Start-Sleep -Milliseconds 150
+              } while ($sw.Elapsed.TotalSeconds -lt 900)
+              if ($fresh) { Note ("Round $Round completed in " + [Math]::Round($sw.Elapsed.TotalSeconds,2) + ' s with ' + $done) }
+              else { Note ("Round $Round did not complete inside 900 s; the last progress text was " + $lastText) }
+              if ($stageStamps.Count -ge 2) {
+                  $maxGap=0; $gapAt=''
+                  for ($i=1; $i -lt $stageStamps.Count; $i++) {
+                      $d=$stageStamps[$i]-$stageStamps[$i-1]
+                      if ($d -gt $maxGap) { $maxGap=$d; $gapAt=('after ' + [Math]::Round($stageStamps[$i-1],2) + ' s') }
+                  }
+                  Note ("Round $Round longest quiet gap between stage changes: " + [Math]::Round($maxGap,2) + ' s ' + $gapAt + ', over ' + $stageStamps.Count + ' stage changes')
+              } else { Note ("Round $Round saw " + $stageStamps.Count + ' stage changes, so no gap can be measured') }
+              if (-not $shot10) { Note "Round $Round never reported 10 percent" }
+              if (-not $shot50) { Note "Round $Round never reported 50 percent" }
+              if (-not $shot100) { Note "Round $Round never reported 95 percent or more before completing" }
+              Note ("Round $Round peak working set " + $peakWs + ' MB, peak handles ' + $peakHd + ', final handles ' + $proc.HandleCount)
+              return $fresh
+          }
+          Settings $ScratchDb
+          $exe = Join-Path $PWD 'app/IcsCompare.exe'
+          Note ('ICS_LAYOUT for this run: ' + $env:ICS_LAYOUT)
+          $p = Start-Process $exe -PassThru
+          $p2 = $null
+          try {
+              $main = [IntPtr]::Zero
+              $source = $null
+              $shotAny = $false
+              $dl = (Get-Date).AddSeconds(60)
+              do {
+                  foreach ($h in @([W]::ForPid([uint32]$p.Id))) {
+                      if ([W]::Title($h) -notmatch 'ICS COMPARE') { continue }
+                      if (-not $shotAny) {
+                          $shotAny = $true
+                          Start-Sleep -Milliseconds 900
+                          Shot-Win $h 'rig-00-first-window.png'
+                          Note ('First ICS COMPARE window of this launch: title [' + [W]::Title($h) + '] size ' + [int]$h.GetHashCode())
+                          Note ('Its text: ' + (((Names $h) | Where-Object { $_ } | Select-Object -First 12) -join ' ; '))
+                      }
+                      $source = Find-Id $h 'SourcePill'
+                      if (-not $source) { $source = Cmp-El $h }
+                      if ($source) { $main = $h; break }
+                  }
+                  if (-not $source) { Start-Sleep -Milliseconds 500 }
+              } while (-not $source -and (Get-Date) -lt $dl -and -not $p.HasExited)
+              if (-not $source) { throw 'No stable main-window handle with a source pill' }
+              Start-Sleep -Seconds 2
+              Shot-Win $main 'rig-01-native.png'
+              Note ('FileVersion: ' + (Get-Item $exe).VersionInfo.FileVersion)
+              Note ('Window version text: ' + ((Names $main | Where-Object { $_ -match '(?i)ics compare' }) -join ' | '))
+              Note ('Exception-text matches: ' + @(Names $main | Where-Object { $_ -match '(?i)exception|unhandled|stack trace' }).Count)
+              [void][W]::ShowWindow($main,9); [void][W]::MoveWindow($main,0,0,1024,700,$true); Start-Sleep -Milliseconds 900
+              Note ('Pills: ' + ((Names $main | Where-Object {$_ -match 'Rig654'}) -join ' | '))
+              $waitUntil=(Get-Date).AddMinutes(6)
+              do {
+                  $cmpNow=Cmp-El $main
+                  if ($cmpNow -and $cmpNow.Current.IsEnabled) { break }
+                  Start-Sleep -Milliseconds 500
+              } while ((Get-Date) -lt $waitUntil)
+              Shot-Win $main 'shot-00-ready.png'
+              $script:fn=0
+              function Frame([IntPtr]$h) {
+                  try {
+                      $bb=[Windows.Forms.Screen]::PrimaryScreen.Bounds
+                      $bmp=New-Object System.Drawing.Bitmap($bb.Width,$bb.Height)
+                      $g=[System.Drawing.Graphics]::FromImage($bmp)
+                      $g.CopyFromScreen($bb.Left,$bb.Top,0,0,$bb.Size)
+                      $g.Dispose()
+                      $bmp.Save((Join-Path $PWD ($out + '/frames/f-' + $script:fn.ToString('0000') + '.png')), [System.Drawing.Imaging.ImageFormat]::Png)
+                      $bmp.Dispose(); $script:fn++
+                  } catch {}
+              }
+              New-Item -ItemType Directory -Force -Path (Join-Path $out 'frames') | Out-Null
+              function Roll([IntPtr]$h,[double]$seconds) {
+                  $t=[Diagnostics.Stopwatch]::StartNew()
+                  while ($t.Elapsed.TotalSeconds -lt $seconds) { try { [void](Pump $h) } catch {}; Frame $h; Start-Sleep -Milliseconds 180 }
+              }
+              Roll $main 2
+              Header-Geometry $main 'Before any comparison'
+              Footer-Lines $main 'Before any comparison'
+              Leftover-Check $main 'Before any comparison'
+              Note 'Flow: the state before any comparison, one compare, the same window at rest, a row selected, then the narrowest width the app allows'
+              $sw=[Diagnostics.Stopwatch]::StartNew()
+              Invoke-El (Cmp-El $main)
+              $last=''; $done=$false
+              do {
+                  if (-not (Pump $main)) { Start-Sleep -Milliseconds 150; continue }
+                  $n=@(Names $main)
+                  $stage=($n | Where-Object { $_ -match '(?i)^(COMPARING|Starting|Reading|Read |Compared)' } | Select-Object -Unique) -join ' | '
+                  if ($stage -and $stage -ne $last) { Note ('At ' + [Math]::Round($sw.Elapsed.TotalSeconds,2) + ' s: ' + $stage); $last=$stage }
+                  $cmp=Cmp-El $main
+                  $fin=$n | Where-Object { $_ -match '^Compared ' } | Select-Object -First 1
+                  if ($fin -and $cmp -and $cmp.Current.IsEnabled -and $sw.Elapsed.TotalSeconds -gt 1) { $done=$true; break }
+                  Start-Sleep -Milliseconds 150
+              } while ($sw.Elapsed.TotalSeconds -lt 300)
+              Note ('Compare finished in ' + [Math]::Round($sw.Elapsed.TotalSeconds,2) + ' s, done=' + $done)
+              Start-Sleep -Milliseconds 1200
+              Shot-Win $main 'shot-01-rest-1024x700.png'
+              Header-Geometry $main 'At rest 1024x700'
+              Footer-Lines $main 'At rest 1024x700'
+              Leftover-Check $main 'At rest 1024x700'
+              Note 'Round thirteen: the queue after a change has been selected in the list'
+              function NameSet([IntPtr]$h) { @(Names $h | Where-Object { $_ } | Select-Object -Unique | Sort-Object) }
+              function Count-El([IntPtr]$h) {
+                  try { $root=[System.Windows.Automation.AutomationElement]::FromHandle($h); return $root.FindAll([System.Windows.Automation.TreeScope]::Descendants,[System.Windows.Automation.Condition]::TrueCondition).Count } catch { return -1 }
+              }
+              function El-Desc($el) {
+                  if (-not $el) { return 'none' }
+                  try { $c=$el.Current; return ('name=[' + $c.Name + '] id=[' + $c.AutomationId + '] type=' + $c.ControlType.ProgrammaticName + ' enabled=' + $c.IsEnabled + ' rect=' + [int]$c.BoundingRectangle.Left + ',' + [int]$c.BoundingRectangle.Top + ' ' + [int]$c.BoundingRectangle.Width + 'x' + [int]$c.BoundingRectangle.Height) } catch { return 'unreadable' }
+              }
+              function Find-Like([IntPtr]$h,[string]$pattern) {
+                  try {
+                      $root=[System.Windows.Automation.AutomationElement]::FromHandle($h)
+                      foreach ($el in $root.FindAll([System.Windows.Automation.TreeScope]::Descendants,[System.Windows.Automation.Condition]::TrueCondition)) {
+                          try { $c=$el.Current; if (($c.Name -match $pattern) -or ($c.AutomationId -match $pattern)) { return $el } } catch {}
+                      }
+                  } catch {}
+                  return $null
+              }
+              function All-Like([IntPtr]$h,[string]$pattern) {
+                  $list=@()
+                  try {
+                      $root=[System.Windows.Automation.AutomationElement]::FromHandle($h)
+                      foreach ($el in $root.FindAll([System.Windows.Automation.TreeScope]::Descendants,[System.Windows.Automation.Condition]::TrueCondition)) {
+                          try { $c=$el.Current; if ($c.Name -match $pattern) { $list += (El-Desc $el) } } catch {}
+                      }
+                  } catch {}
+                  return $list
+              }
+              function Park([IntPtr]$h) {
+                  $r=New-Object 'W+RECT'; [void][W]::GetWindowRect($h,[ref]$r)
+                  [void][W]::SetCursorPos([int]($r.Left + ($r.Right-$r.Left)/2), [int]($r.Top + ($r.Bottom-$r.Top) - 30))
+                  Start-Sleep -Milliseconds 400
+              }
+              function Focus-Info() {
+                  try {
+                      $f=[System.Windows.Automation.AutomationElement]::FocusedElement
+                      if (-not $f) { return 'no focused element' }
+                      $c=$f.Current
+                      return ('name=[' + $c.Name + '] id=[' + $c.AutomationId + '] type=' + $c.ControlType.ProgrammaticName)
+                  } catch { return 'focus unreadable' }
+              }
+              function Click-El2($el) {
+                  if (-not $el) { Note 'nothing to click'; return }
+                  $r=$el.Current.BoundingRectangle
+                  if ($r.IsEmpty) { Note 'the element has no bounds'; return }
+                  [void][W]::SetForegroundWindow($main); Start-Sleep -Milliseconds 250
+                  [W]::Click([int]($r.Left+$r.Width/2), [int]($r.Top+$r.Height/2))
+                  Start-Sleep -Milliseconds 1800
+              }
+              function Queue-Facts([IntPtr]$h,[string]$tag) {
+                  Note ($tag + ': ' + (Count-El $h) + ' elements, ' + (NameSet $h).Count + ' named')
+                  $ticks = All-Like $h '(?i)change \d+ of \d+|decided'
+                  $tickText = (@($ticks | Select-Object -First 4) -join ' ; ')
+                  Note ($tag + ': tick strip: ' + $tickText)
+                  $dec = All-Like $h '(?i)leave this out|include in script|include all remaining|^undo$|undecided|left out|included'
+                  $decText = (@($dec | Select-Object -First 12) -join ' ; ')
+                  Note ($tag + ': decision controls: ' + $decText)
+                  Note ($tag + ': the toggle: ' + (El-Desc (Find-Like $h '(?i)view mode|review queue|list view')))
+              }
+              function Key-Press([IntPtr]$h,[string]$keys,[string]$tag) {
+                  [void][W]::SetForegroundWindow($h); Start-Sleep -Milliseconds 300
+                  Note ($tag + ': focus before = ' + (Focus-Info))
+                  [System.Windows.Forms.SendKeys]::SendWait($keys)
+                  Start-Sleep -Milliseconds 1500
+                  Note ($tag + ': focus after = ' + (Focus-Info))
+                  $tk = All-Like $h '(?i)change \d+ of \d+|decided'
+                  $tkText = (@($tk | Select-Object -First 4) -join ' ; ')
+                  Note ($tag + ': tick strip now: ' + $tkText)
+              }
+              Note 'Round fourteen: the queue as it opens, one Leave this out, Include all remaining, and the keys'
+              Note 'Round fifteen: does one Undo take the Include-all-remaining batch back'
+              Note 'Round sixteen: the Soft clay render set, density, and the queue still behaving'
+              Note 'CAPTURE flow run 1'
+              Park $main
+              Note ('Layout under test: ' + $env:ICS_LAYOUT)
+              Note ('Band: ' + (El-Desc (Find-Id $main 'StatChangedOfRead')) + ' | ' + (El-Desc (Find-Id $main 'StatScriptText')) + ' | ' + (El-Desc (Find-Id $main 'TreeStatChangedOfRead')) + ' | ' + (El-Desc (Find-Id $main 'TreeStatScriptText')))
+              Note ('Header: ' + (El-Desc (Find-Id $main 'ResultHeaderDetail')))
+              Note ('Chips: ' + (((All-Like $main '^(Different|Only in source|Only in target)') | Select-Object -First 6) -join ' ; '))
+              if ($env:ICS_LAYOUT -eq 'table') {
+                  Shot-Win $main 'cap-table-r1-01-after-compare.png'
+                  $row = Find-Like $main '^P0010$'
+                  Note ('The procedure row: ' + (El-Desc $row))
+                  Click-El2 $row
+                  Park $main
+                  Start-Sleep -Milliseconds 1200
+                  Shot-Win $main 'cap-table-r1-02-procedure-row-open.png'
+                  Note ('After opening the row, element count ' + (Count-El $main) + ', names: ' + (((Names $main) | Where-Object { $_ -match '(?i)p0010|create procedure|alter procedure|in source|in target' } | Select-Object -First 8) -join ' ; '))
+                  $cb = $null
+                  foreach ($el in @(All-Like $main '^(In script|Left out)$')) { }
+                  $boxes = @()
+                  try {
+                      $root=[System.Windows.Automation.AutomationElement]::FromHandle($main)
+                      foreach ($el in $root.FindAll([System.Windows.Automation.TreeScope]::Descendants,[System.Windows.Automation.Condition]::TrueCondition)) {
+                          try { $c=$el.Current; if ($c.ControlType.ProgrammaticName -eq 'ControlType.CheckBox' -and [Math]::Abs($c.BoundingRectangle.Top - 451) -lt 12) { $boxes += $el } } catch {}
+                      }
+                  } catch {}
+                  Note ('Check boxes on the P0010 row: ' + $boxes.Count)
+                  if ($boxes.Count -gt 0) { Click-El2 $boxes[0] } else { Note 'no check box found on that row' }
+                  Park $main
+                  Start-Sleep -Milliseconds 1200
+                  Shot-Win $main 'cap-table-r1-03-procedure-row-ticked.png'
+                  Note ('The row after ticking: ' + (((All-Like $main '^(In script|Left out)$') | Select-Object -First 12) -join ' ; '))
+                  Note ('Footer after ticking: ' + (El-Desc (Find-Id $main 'SelectionNote')))
+              }
+              if ($env:ICS_LAYOUT -eq 'tree') {
+                  Shot-Win $main 'cap-tree-r1-01-after-compare.png'
+                  $nodes = @()
+                  try {
+                      $root=[System.Windows.Automation.AutomationElement]::FromHandle($main)
+                      foreach ($el in $root.FindAll([System.Windows.Automation.TreeScope]::Descendants,[System.Windows.Automation.Condition]::TrueCondition)) {
+                          try { $c=$el.Current; if ($c.AutomationId -eq 'TreeNode' -and $c.BoundingRectangle.Left -lt 400) { $nodes += $el } } catch {}
+                      }
+                  } catch {}
+                  Note ('Source tree nodes found: ' + $nodes.Count + ' at tops ' + (($nodes | ForEach-Object { [int]$_.Current.BoundingRectangle.Top }) -join ','))
+                  $target = $null
+                  foreach ($n in $nodes) { if ([Math]::Abs($n.Current.BoundingRectangle.Top - 415) -lt 10) { $target = $n } }
+                  if (-not $target) { $target = $nodes[5] }
+                  Note ('The node to select: ' + (El-Desc $target))
+                  Click-El2 $target
+                  Park $main
+                  Start-Sleep -Milliseconds 1200
+                  Shot-Win $main 'cap-tree-r1-02-procedure-selected.png'
+                  Note ('After selecting it: title [' + ((Names $main | Where-Object { $_ -match '(?i)p00' }) -join ' ; ') + '] selection title ' + (El-Desc (Find-Id $main 'TreeSelectionTitle')))
+                  Note ('The decision box: ' + (El-Desc (Find-Id $main 'TreeDecisionCheck')))
+                  Click-El2 (Find-Id $main 'TreeDecisionCheck')
+                  Park $main
+                  Start-Sleep -Milliseconds 1200
+                  Shot-Win $main 'cap-tree-r1-03-procedure-ticked.png'
+                  Note ('After ticking it: ' + (El-Desc (Find-Id $main 'TreeDecisionCheck')) + ' | footer ' + (El-Desc (Find-Id $main 'SelectionNote')))
+              }
+              if ($env:ICS_LAYOUT -eq 'table') {
+                  Shot-Win $main 'acc-01-table-start.png'
+                  Note ('STEP 1 the table: ' + (Count-El $main) + ' elements, band ' + (El-Desc (Find-Id $main 'StatChangedOfRead')) + ', statements ' + (El-Desc (Find-Id $main 'StatScriptText')) + ', footer ' + (El-Desc (Find-Id $main 'SelectionNote')))
+                  Note ('STEP 1 decision labels: ' + (((All-Like $main '^(In script|Left out)$') | Select-Object -First 12) -join ' ; '))
+                  $tg = Find-Id $main 'ViewModeToggle'
+                  Note ('STEP 2 the switch before the press: ' + (El-Desc $tg) + ' | its visible label: ' + (((Names $main) | Where-Object { $_ -match '^(List|List view|Review queue|Flow view|Tree view|Table view)$' }) -join ' ; '))
+                  if ($tg) { Click-El2 $tg }
+                  Park $main
+                  Start-Sleep -Milliseconds 1300
+                  Shot-Win $main 'acc-02-after-switch.png'
+                  Note ('STEP 2 after the press: ' + (Count-El $main) + ' elements, table present ' + [bool](Find-Id $main 'ObjectTable') + ', queue present ' + [bool](Find-Id $main 'QueueStepText') + ', band ' + (El-Desc (Find-Id $main 'StatChangedOfRead')) + ', queue strip ' + (((All-Like $main '(?i)decided') | Select-Object -First 2) -join ' ; '))
+                  Note ('STEP 2 the switch after the press: ' + (El-Desc (Find-Id $main 'ViewModeToggle')) + ' | its visible label: ' + (((Names $main) | Where-Object { $_ -match '^(List|List view|Review queue|Flow view|Tree view|Table view)$' }) -join ' ; '))
+                  Note ('STEP 2 every button on screen: ' + (((All-Like $main '(?i)^(back to table|table view|review queue|include|leave this out|undo|include all remaining|done|next|previous).*$') | Select-Object -First 14) -join ' ; '))
+                  $lo = Find-Like $main '(?i)^leave this out$'
+                  Note ('STEP 3 the decision control: ' + (El-Desc $lo))
+                  if ($lo) { Click-El2 $lo }
+                  Park $main
+                  Start-Sleep -Milliseconds 1000
+                  Shot-Win $main 'acc-03-queue-decision.png'
+                  Note ('STEP 3 after the decision: ' + (((All-Like $main '(?i)decided') | Select-Object -First 3) -join ' ; ') + ' | footer ' + (El-Desc (Find-Id $main 'SelectionNote')))
+                  $tg2 = Find-Id $main 'ViewModeToggle'
+                  Note ('STEP 4 the switch before the second press: ' + (El-Desc $tg2) + ' | its visible label: ' + (((Names $main) | Where-Object { $_ -match '^(List|List view|Review queue|Flow view|Tree view|Table view)$' }) -join ' ; '))
+                  if ($tg2) { Click-El2 $tg2 }
+                  Park $main
+                  Start-Sleep -Milliseconds 1300
+                  Shot-Win $main 'acc-04-table-again.png'
+                  Note ('STEP 4 after the second press: ' + (Count-El $main) + ' elements, table present ' + [bool](Find-Id $main 'ObjectTable') + ', band ' + (El-Desc (Find-Id $main 'StatChangedOfRead')) + ', statements ' + (El-Desc (Find-Id $main 'StatScriptText')) + ', footer ' + (El-Desc (Find-Id $main 'SelectionNote')))
+                  Note ('STEP 4 decision labels on arrival: ' + (((All-Like $main '^(In script|Left out)$') | Select-Object -First 12) -join ' ; '))
+                  $tg3 = Find-Id $main 'ViewModeToggle'
+                  if ($tg3) { Click-El2 $tg3 }
+                  Park $main
+                  Start-Sleep -Milliseconds 1300
+                  Shot-Win $main 'acc-05-queue-again.png'
+                  Note ('STEP 5 after the third press: ' + (Count-El $main) + ' elements, queue present ' + [bool](Find-Id $main 'QueueStepText') + ', table present ' + [bool](Find-Id $main 'ObjectTable') + ', decided ' + (((All-Like $main '(?i)decided') | Select-Object -First 3) -join ' ; ') + ' | footer ' + (El-Desc (Find-Id $main 'SelectionNote')))
+              }
+              Note 'DEFAULT LAUNCH TEST: no ICS_LAYOUT variable is set in this run'
+              $sd = Join-Path ([Environment]::GetFolderPath('ApplicationData')) 'ICS COMPARE'
+              Note ('Settings folder: ' + $sd + ', exists=' + (Test-Path $sd))
+              if (Test-Path $sd) { Get-ChildItem $sd | ForEach-Object { Note ('Settings file before we start: ' + $_.Name + ' ' + $_.Length + ' bytes') } }
+              if (-not $p.HasExited) { Stop-Process -Id $p.Id -Force; Start-Sleep -Milliseconds 900 }
+              if (Test-Path $sd) { Remove-Item -LiteralPath $sd -Recurse -Force; Note 'The settings folder was removed so launch 1 starts with nothing saved' }
+              function Launch-App() {
+                  $proc = Start-Process $exe -PassThru
+                  $h = [IntPtr]::Zero
+                  $dl = (Get-Date).AddSeconds(90)
+                  do {
+                      foreach ($hh in @([W]::ForPid([uint32]$proc.Id))) {
+                          try { if ([W]::Title($hh) -match 'ICS COMPARE') { $h = $hh; break } } catch {}
+                      }
+                      if ($h -eq [IntPtr]::Zero) { Start-Sleep -Milliseconds 500 }
+                  } while ($h -eq [IntPtr]::Zero -and (Get-Date) -lt $dl -and -not $proc.HasExited)
+                  Start-Sleep -Seconds 2
+                  return @($proc, $h)
+              }
+              function Surface([IntPtr]$h) {
+                  $tb = [bool](Find-Id $h 'ObjectTable')
+                  $qu = [bool](Find-Id $h 'QueueStepText')
+                  $fl = [bool](Find-Id $h 'FlowStepText')
+                  $s = 'unknown'
+                  if ($tb) { $s = 'table' } elseif ($qu) { $s = 'queue' } elseif ($fl) { $s = 'flow' }
+                  return $s + ' | elements ' + (Count-El $h) + ', ObjectTable=' + $tb + ', QueueStepText=' + $qu + ', FlowStepText=' + $fl
+              }
+              $r1 = Launch-App; $p1 = $r1[0]; $h1 = $r1[1]
+              Note ('LAUNCH 1 with no variable and an empty settings folder: ' + (Surface $h1))
+              Note ('LAUNCH 1 window text: ' + ((Names $h1 | Where-Object { $_ -match '(?i)ics compare' }) -join ' | '))
+              Shot-Win $h1 'df-01-launch1.png'
+              if (-not $p1.HasExited) { Stop-Process -Id $p1.Id -Force }
+              Start-Sleep -Seconds 2
+              Note ('Settings folder after launch 1: ' + ((Get-ChildItem $sd -ErrorAction SilentlyContinue | ForEach-Object { $_.Name }) -join ', '))
+              $r2 = Launch-App; $p2 = $r2[0]; $h2 = $r2[1]
+              Note ('LAUNCH 2 with no variable, settings left as launch 1 left them: ' + (Surface $h2))
+              Shot-Win $h2 'df-02-launch2.png'
+              $tg = Find-Id $h2 'ViewModeToggle'
+              Note ('The switch in launch 2: ' + (El-Desc $tg))
+              if ($tg) { Click-El2 $tg }
+              Park $h2
+              Start-Sleep -Milliseconds 1400
+              Note ('LAUNCH 2 after one press: ' + (Surface $h2))
+              Shot-Win $h2 'df-03-launch2-after-press.png'
+              if (-not $p2.HasExited) { Stop-Process -Id $p2.Id -Force }
+              Start-Sleep -Seconds 2
+              $r3 = Launch-App; $p3 = $r3[0]; $h3 = $r3[1]
+              Note ('LAUNCH 3 after quitting on the surface launch 2 ended on: ' + (Surface $h3))
+              Shot-Win $h3 'df-04-launch3.png'
+              if (-not $p3.HasExited) { Stop-Process -Id $p3.Id -Force }
+              try {
+                  Compress-Archive -Path (Join-Path $PWD ($out + '/frames/*')) -DestinationPath (Join-Path $PWD ($out + '/frames.zip')) -Force
+                  Note ('frames.zip is ' + [Math]::Round((Get-Item (Join-Path $PWD ($out + '/frames.zip'))).Length/1MB,2) + ' MB')
+              } catch { Note ('Could not zip the frames: ' + $_.Exception.Message) }
+              Remove-Item -LiteralPath (Join-Path $PWD ($out + '/frames')) -Recurse -Force -ErrorAction SilentlyContinue
+          } finally {
+              $script:lines | Set-Content (Join-Path $out 'launch.txt') -Encoding UTF8
+              if (-not $p.HasExited) { Stop-Process -Id $p.Id -Force }
+              if ($p2 -and -not $p2.HasExited) { Stop-Process -Id $p2.Id -Force }
+          }
+      - name: Save the launch evidence to the branch
+        if: always()
+        shell: powershell
+        run: |
+          git config user.email 'actions@github.com'
+          git config user.name 'ui-matrix'
+          git add -f ci/evidence-default-8a181a5e
+          git commit -m 'evidence: the launch of the build under test [skip ci]'
+          if ($LASTEXITCODE -ne 0) { Write-Host 'nothing new to commit' }
+          git pull --rebase origin ci/windows-ui-smoke
+          git push origin HEAD:ci/windows-ui-smoke
+
+      - name: Upload the launch evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: launch-evidence-sw-8a181a5e
+          path: ci/evidence-default-8a181a5e
+          if-no-files-found: warn
