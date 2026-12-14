@@ -1,12 +1,12 @@
 ﻿Seed generator written: 9264 bytes, sha256 FB06F138B8DAF2E225DD58CF0A91A25EAD418943921E1D20225C5D712AE12974
 Seed scripts generated in 0.8 s
-Seeded Rig654Source in 16.8 s from 6180058 bytes of script
+Seeded Rig654Source in 16.2 s from 6180058 bytes of script
 Seed facts Rig654Source tables/views/procs/functions/module chars: 577|83|3240|14|5813480
-Seeded Rig654Target in 16.3 s from 6180078 bytes of script
+Seeded Rig654Target in 15.7 s from 6180078 bytes of script
 Seed facts Rig654Target tables/views/procs/functions/module chars: 577|83|3240|14|5813487
 ICS_LAYOUT for this run: table
-- photographed rig-00-first-window.png
-First ICS COMPARE window of this launch: title [] size 262534
+- no bounds for rig-00-first-window.png
+First ICS COMPARE window of this launch: title [] size 131470
 Its text: 
 - photographed rig-01-native.png
 FileVersion: 3.5.5.0
@@ -58,18 +58,18 @@ Before any comparison footer: [Ready] y=667
 Before any comparison: the footer holds 0 comparison line(s) and 0 read line(s)
 Before any comparison: elements that look like leftovers from the old design: Source database SourcePill ControlType.Button | Target database TargetPill ControlType.Button
 Flow: the state before any comparison, one compare, the same window at rest, a row selected, then the narrowest width the app allows
-At 0.82 s: Starting… | Reading both databases... | COMPARING
-At 1.8 s: Reading source: tables and columns… | Reading both databases... | COMPARING
-At 2.79 s: Reading target: indexes… | Reading both databases... | COMPARING
-At 3.85 s: Reading target: views, procedures and functions… | Reading both databases... | COMPARING
-At 4.86 s: Reading source: synonyms… | Reading both databases... | COMPARING | Reading target: permissions…
-Compare finished in 300.24 s, done=False
+At 0.73 s: Starting… | Reading both databases... | COMPARING
+At 1.48 s: Reading target: tables and columns… | Reading both databases... | COMPARING
+At 2.22 s: Reading target: indexes… | Reading both databases... | COMPARING
+At 3 s: Reading target: views, procedures and functions… | Reading both databases... | COMPARING
+At 5.02 s: Reading source: bodies of the objects that differ, 4 of 4… | Compared 4912 objects · 9 changed · 4.1 s | COMPARING
+Compare finished in 5.39 s, done=True
 - photographed shot-01-rest-1024x700.png
 At rest 1024x700: 60 elements in the header region
 At rest 1024x700 header: [Changed objects] x=41 y=120 w=299 h=41 ControlType.Button
 At rest 1024x700 header: [9] x=41 y=120 w=52 h=41 ControlType.Text
 At rest 1024x700 header: [Changed objects] x=103 y=124 w=237 h=16 ControlType.Text
-At rest 1024x700 header: [of 4,912 read · Rig654Source to Rig654Target · 4.7 s] x=103 y=142 w=237 h=14 ControlType.Text
+At rest 1024x700 header: [of 4,912 read · Rig654Source to Rig654Target · 4.1 s] x=103 y=142 w=237 h=14 ControlType.Text
 At rest 1024x700 header: [Different] x=371 y=126 w=53 h=30 ControlType.Button
 At rest 1024x700 header: [7] x=371 y=133 w=7 h=16 ControlType.Text
 At rest 1024x700 header: [Different] x=383 y=134 w=41 h=14 ControlType.Text
@@ -89,7 +89,7 @@ At rest 1024x700 header: [1] x=228 y=183 w=9 h=20 ControlType.Text
 At rest 1024x700 header: [Only in source] x=242 y=186 w=60 h=17 ControlType.Text
 At rest 1024x700 header: [1] x=318 y=183 w=9 h=20 ControlType.Text
 At rest 1024x700 header: [Only in target] x=332 y=186 w=57 h=17 ControlType.Text
-At rest 1024x700 header: [10 statements · 2 destructive · 4.7 s] x=413 y=189 w=146 h=13 ControlType.Text
+At rest 1024x700 header: [10 statements · 2 destructive · 4.1 s] x=413 y=189 w=146 h=13 ControlType.Text
 At rest 1024x700 header: [OBJECT] x=35 y=229 w=320 h=15 ControlType.Text
 At rest 1024x700 header: [CHANGE] x=355 y=229 w=170 h=15 ControlType.Text
 At rest 1024x700 header: [IN SOURCE] x=525 y=229 w=90 h=15 ControlType.Text
@@ -133,7 +133,7 @@ At rest 1024x700 footer: [Save the script to a file] y=649
 At rest 1024x700 footer: [8 of 9 objects selected] y=649
 At rest 1024x700 footer: [Run on target...] y=657
 At rest 1024x700 footer: [Save script] y=658
-At rest 1024x700 footer: [1 removal from the target starts unticked. 3906 identical objects are hidden. Nothing has been run. Read at 00:13:33.] y=667
+At rest 1024x700 footer: [1 removal from the target starts unticked. 3906 identical objects are hidden. Nothing has been run. Read at 00:23:07.] y=667
 At rest 1024x700: the footer holds 0 comparison line(s) and 0 read line(s)
 At rest 1024x700: elements that look like leftovers from the old design: Source database SourcePill ControlType.Button | Target database TargetPill ControlType.Button
 Round thirteen: the queue after a change has been selected in the list
@@ -142,28 +142,28 @@ Round fifteen: does one Undo take the Include-all-remaining batch back
 Round sixteen: the Soft clay render set, density, and the queue still behaving
 CAPTURE table run 1
 Layout under test: table
-Band: name=[9 of 4,912] id=[StatChangedOfRead] type=ControlType.Text enabled=True rect=43,175 81x24 | name=[10 statements · 2 destructive · 4.7 s] id=[StatScriptText] type=ControlType.Text enabled=True rect=413,189 146x13 | none | none
-Header: name=[of 4,912 read · Rig654Source to Rig654Target · 4.7 s] id=[ResultHeaderDetail] type=ControlType.Text enabled=True rect=103,142 237x14
+Band: name=[9 of 4,912] id=[StatChangedOfRead] type=ControlType.Text enabled=True rect=43,175 81x24 | name=[10 statements · 2 destructive · 4.1 s] id=[StatScriptText] type=ControlType.Text enabled=True rect=413,189 146x13 | none | none
+Header: name=[of 4,912 read · Rig654Source to Rig654Target · 4.1 s] id=[ResultHeaderDetail] type=ControlType.Text enabled=True rect=103,142 237x14
 Chips: name=[Different] id=[StatusDifferent] type=ControlType.Button enabled=True rect=371,126 53x30 ; name=[Different] id=[] type=ControlType.Text enabled=True rect=383,134 41x14 ; name=[Only in source] id=[StatusOnlyInSource] type=ControlType.Button enabled=True rect=428,126 75x30 ; name=[Only in source] id=[] type=ControlType.Text enabled=True rect=437,134 66x14 ; name=[Only in target] id=[StatusOnlyInTarget] type=ControlType.Button enabled=True rect=507,126 73x30 ; name=[Only in target] id=[] type=ControlType.Text enabled=True rect=516,134 64x14
 - photographed cap-table-r1-01-after-compare.png
 The P0010 row at rest: name=[P0010] id=[] type=ControlType.Text enabled=True rect=36,431 36x15
-No decision box was found on the P0010 row, so no tick was made
+The decision box on that row before the click: name [In script] state On rect 706,432,21,13
 - photographed cap-table-r1-02-row-ticked.png
-The decision box on that row could not be found again after the click
-Statements after the tick: name=[10 statements · 2 destructive · 4.7 s] id=[StatScriptText] type=ControlType.Text enabled=True rect=413,189 146x13
-Footer after the tick: name=[1 removal from the target starts unticked. 3906 identical objects are hidden. Nothing has been run. Read at 00:13:33.] id=[SelectionNote] type=ControlType.Text enabled=True rect=24,667 756x15
+The same decision box after the click: name [Left out] state Off
+Statements after the tick: name=[9 statements · 2 destructive · 4.1 s] id=[StatScriptText] type=ControlType.Text enabled=True rect=413,189 141x13
+Footer after the tick: name=[1 removal from the target starts unticked. 3906 identical objects are hidden. Nothing has been run. Read at 00:23:07.] id=[SelectionNote] type=ControlType.Text enabled=True rect=24,667 756x15
 - photographed cap-table-r1-03-drawer.png
 After opening the drawer: 127 elements, names: Only in source ; Only in source ; Only in target ; Only in target ; Only in source ; Only in target ; IN SOURCE ; IN TARGET
-Footer with the drawer open: name=[1 removal from the target starts unticked. 3906 identical objects are hidden. Nothing has been run. Read at 00:13:33.] id=[SelectionNote] type=ControlType.Text enabled=True rect=24,667 756x15
+Footer with the drawer open: name=[1 removal from the target starts unticked. 3906 identical objects are hidden. Nothing has been run. Read at 00:23:07.] id=[SelectionNote] type=ControlType.Text enabled=True rect=24,667 756x15
 The drawer was closed with Done
 COMPARE AGAIN AFTER SWAPPING THE DATABASES
 After the swap, the pills read: name=[Rig654Target] id=[] type=ControlType.Text enabled=True rect=287,52 183x16 ; name=[Rig654Source] id=[] type=ControlType.Text enabled=True rect=558,52 182x16
 - photographed cap-table-r1-04-after-swap.png
-Swapped compare finished in 5.8 s: name=[of 4,912 read · Rig654Target to Rig654Source · 4.4 s] id=[ResultHeaderDetail] type=ControlType.Text enabled=True rect=103,142 237x14
-Band after the swap: name=[9 of 4,912] id=[StatChangedOfRead] type=ControlType.Text enabled=True rect=43,175 81x24 | name=[10 statements · 2 destructive · 4.4 s] id=[StatScriptText] type=ControlType.Text enabled=True rect=413,189 146x13 | none | none
+Swapped compare finished in 3.8 s: name=[of 4,912 read · Rig654Target to Rig654Source · 2.7 s] id=[ResultHeaderDetail] type=ControlType.Text enabled=True rect=103,142 237x14
+Band after the swap: name=[9 of 4,912] id=[StatChangedOfRead] type=ControlType.Text enabled=True rect=43,175 81x24 | name=[10 statements · 2 destructive · 2.7 s] id=[StatScriptText] type=ControlType.Text enabled=True rect=413,189 146x13 | none | none
 Chips after the swap: name=[Different] id=[StatusDifferent] type=ControlType.Button enabled=True rect=371,126 53x30 ; name=[Different] id=[] type=ControlType.Text enabled=True rect=383,134 41x14 ; name=[Only in source] id=[StatusOnlyInSource] type=ControlType.Button enabled=True rect=428,126 75x30 ; name=[Only in source] id=[] type=ControlType.Text enabled=True rect=437,134 66x14 ; name=[Only in target] id=[StatusOnlyInTarget] type=ControlType.Button enabled=True rect=507,126 73x30 ; name=[Only in target] id=[] type=ControlType.Text enabled=True rect=516,134 64x14
 - photographed cap-table-r1-05-after-swapped-compare.png
-Back to the original pair in 3.4 s: name=[of 4,912 read · Rig654Source to Rig654Target · 1.8 s] id=[ResultHeaderDetail] type=ControlType.Text enabled=True rect=103,142 237x14
+Back to the original pair in 4 s: name=[of 4,912 read · Rig654Source to Rig654Target · 3.3 s] id=[ResultHeaderDetail] type=ControlType.Text enabled=True rect=103,142 237x14
 THE FUNCTIONAL PASS IN THE REVIEW QUEUE
 QUEUE AT THE START OF THE PASS: 109 elements, 56 named
 QUEUE AT THE START OF THE PASS: tick strip: name=[Change 1 of 9 · 0 decided] id=[QueueStepText] type=ControlType.Text enabled=True rect=458,190 108x13 ; name=[0 decided · 9 to review] id=[QueueReviewText] type=ControlType.Text enabled=True rect=873,513 104x14
@@ -200,7 +200,7 @@ Final footer: [Save the script to a file] y=649
 Final footer: [8 of 9 objects selected] y=649
 Final footer: [Run on target...] y=657
 Final footer: [Save script] y=658
-Final footer: [1 removal from the target starts unticked. 3906 identical objects are hidden. Nothing has been run. Read at 00:19:05.] y=667
+Final footer: [1 removal from the target starts unticked. 3906 identical objects are hidden. Nothing has been run. Read at 00:23:46.] y=667
 Final: the footer holds 0 comparison line(s) and 0 read line(s)
 CAPTURE FINISHED
 Final: 109 elements
@@ -210,6 +210,6 @@ Final footer: [Save the script to a file] y=649
 Final footer: [8 of 9 objects selected] y=649
 Final footer: [Run on target...] y=657
 Final footer: [Save script] y=658
-Final footer: [1 removal from the target starts unticked. 3906 identical objects are hidden. Nothing has been run. Read at 00:19:05.] y=667
+Final footer: [1 removal from the target starts unticked. 3906 identical objects are hidden. Nothing has been run. Read at 00:23:46.] y=667
 Final: the footer holds 0 comparison line(s) and 0 read line(s)
 frames.zip is 0.78 MB
