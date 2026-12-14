@@ -1,8 +1,8 @@
 /* ==============================================================
    Synchronization Script  -  Compare DB
-   Generated : 2026-12-14 22:14:35
-   Apply To  : runnervm97w80\LOCALDB#A217DC3D / CompareB
-   From      : runnervm97w80\LOCALDB#A217DC3D / CompareA
+   Generated : 2026-12-14 22:26:37
+   Apply To  : runnervm97w80\LOCALDB#D00EA96E / CompareB
+   From      : runnervm97w80\LOCALDB#D00EA96E / CompareA
    Objects   : 11  (2 create, 7 alter, 2 drop)
    ============================================================== */
 
@@ -20,7 +20,16 @@ IF NOT EXISTS (SELECT 1 FROM sys.schemas WHERE name = 'Legacy')
 GO
 
 
-/* ---- 1/11  Table  Sales.Customers  (alter) ---- */
+/* ---- Foreign key  Sales.Orders  (drop) ---- */
+BEGIN TRANSACTION;
+GO
+ALTER TABLE [Sales].[Orders] DROP CONSTRAINT [FK_Sales_Orders_Customers];
+GO
+IF @@TRANCOUNT > 0 COMMIT;
+GO
+
+
+/* ---- 2/11  Table  Sales.Customers  (alter) ---- */
 BEGIN TRANSACTION;
 GO
 ALTER TABLE [Sales].[Customers] DROP CONSTRAINT [CK_Customers_Balance];
@@ -36,7 +45,7 @@ IF @@TRANCOUNT > 0 COMMIT;
 GO
 
 
-/* ---- 2/11  Table  Sales.CustomerTransactions  (alter) ---- */
+/* ---- 3/11  Table  Sales.CustomerTransactions  (alter) ---- */
 BEGIN TRANSACTION;
 GO
 ALTER TABLE [Sales].[CustomerTransactions] ALTER COLUMN [TransactionAmount] decimal(18, 2) NOT NULL;
@@ -47,10 +56,9 @@ IF @@TRANCOUNT > 0 COMMIT;
 GO
 
 
-/* ---- 3/11  Table  Sales.Orders  (alter) ---- */
+/* ---- 4/11  Table  Sales.Orders  (alter) ---- */
 BEGIN TRANSACTION;
 GO
-ALTER TABLE [Sales].[Orders] DROP CONSTRAINT [FK_Sales_Orders_Customers];
 ALTER TABLE [Sales].[Orders] ADD [Note] nvarchar(200) COLLATE SQL_Latin1_General_CP1_CI_AS NULL;
 ALTER TABLE [Sales].[Orders] DROP COLUMN [LegacyCode];
 GO
@@ -67,7 +75,7 @@ IF @@TRANCOUNT > 0 COMMIT;
 GO
 
 
-/* ---- 5/11  View  Website.Customers  (alter) ---- */
+/* ---- 6/11  View  Website.Customers  (alter) ---- */
 BEGIN TRANSACTION;
 GO
 CREATE OR ALTER VIEW Website.Customers AS
@@ -79,7 +87,7 @@ IF @@TRANCOUNT > 0 COMMIT;
 GO
 
 
-/* ---- 6/11  Function  dbo.fnOrderTotal  (alter) ---- */
+/* ---- 7/11  Function  dbo.fnOrderTotal  (alter) ---- */
 BEGIN TRANSACTION;
 GO
 CREATE OR ALTER FUNCTION dbo.fnOrderTotal (@CustomerID int) RETURNS decimal(18,2) AS
@@ -92,7 +100,7 @@ IF @@TRANCOUNT > 0 COMMIT;
 GO
 
 
-/* ---- 7/11  Procedure  Legacy.usp_OldExport  (create) ---- */
+/* ---- 8/11  Procedure  Legacy.usp_OldExport  (create) ---- */
 BEGIN TRANSACTION;
 GO
 CREATE PROCEDURE Legacy.usp_OldExport AS
@@ -105,7 +113,7 @@ IF @@TRANCOUNT > 0 COMMIT;
 GO
 
 
-/* ---- 8/11  Procedure  Website.GetCustomerOrders  (alter) ---- */
+/* ---- 9/11  Procedure  Website.GetCustomerOrders  (alter) ---- */
 BEGIN TRANSACTION;
 GO
 CREATE OR ALTER PROCEDURE Website.GetCustomerOrders @CustomerID int AS
@@ -122,7 +130,7 @@ IF @@TRANCOUNT > 0 COMMIT;
 GO
 
 
-/* ---- 9/11  Trigger  Sales.trgOrdersAudit  (create) ---- */
+/* ---- 10/11  Trigger  Sales.trgOrdersAudit  (create) ---- */
 BEGIN TRANSACTION;
 GO
 CREATE TRIGGER Sales.trgOrdersAudit ON Sales.Orders AFTER INSERT AS
@@ -135,7 +143,7 @@ IF @@TRANCOUNT > 0 COMMIT;
 GO
 
 
-/* ---- 10/11  Sequence  dbo.OrderSeq  (alter) ---- */
+/* ---- 11/11  Sequence  dbo.OrderSeq  (alter) ---- */
 BEGIN TRANSACTION;
 GO
 ALTER SEQUENCE [dbo].[OrderSeq] INCREMENT BY 1 MINVALUE 1 MAXVALUE 999999 NO CYCLE;
@@ -144,7 +152,7 @@ IF @@TRANCOUNT > 0 COMMIT;
 GO
 
 
-/* ---- 11/11  Procedure  dbo.usp_Legacy  (drop) ---- */
+/* ---- 12/11  Procedure  dbo.usp_Legacy  (drop) ---- */
 BEGIN TRANSACTION;
 GO
 IF OBJECT_ID('[dbo].[usp_Legacy]', 'P') IS NOT NULL
@@ -154,7 +162,7 @@ IF @@TRANCOUNT > 0 COMMIT;
 GO
 
 
-/* ---- 12/11  Table  dbo.OldTable  (drop) ---- */
+/* ---- 13/11  Table  dbo.OldTable  (drop) ---- */
 BEGIN TRANSACTION;
 GO
 IF OBJECT_ID('[dbo].[OldTable]', 'U') IS NOT NULL
