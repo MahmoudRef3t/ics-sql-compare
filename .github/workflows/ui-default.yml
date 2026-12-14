@@ -995,7 +995,13 @@ jobs:
                   $dl = (Get-Date).AddSeconds(90)
                   do {
                       foreach ($hh in @([W]::ForPid([uint32]$proc.Id))) {
-                          try { if ([W]::Title($hh) -match 'ICS COMPARE') { $h = $hh; break } } catch {}
+                          try {
+                              if (-not [W]::IsWindowVisible($hh)) { continue }
+                              $rr = New-Object 'W+RECT'; [void][W]::GetWindowRect($hh,[ref]$rr)
+                              $ww = $rr.Right - $rr.Left; $hhh = $rr.Bottom - $rr.Top
+                              Note ('A visible window of the new process: ' + $ww + 'x' + $hhh + ' title [' + [W]::Title($hh) + ']')
+                              if ($ww -gt 400 -and $hhh -gt 300) { $h = $hh; break }
+                          } catch {}
                       }
                       if ($h -eq [IntPtr]::Zero) { Start-Sleep -Milliseconds 500 }
                   } while ($h -eq [IntPtr]::Zero -and (Get-Date) -lt $dl -and -not $proc.HasExited)
