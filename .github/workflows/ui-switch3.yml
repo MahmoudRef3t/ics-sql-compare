@@ -959,7 +959,9 @@ jobs:
                       if ($tg) { Click-El2 $tg } else { Note ('Press ' + $i + ' - no switch on screen to press') }
                       Park $main
                       Start-Sleep -Milliseconds 1200
-                      Note ('Press ' + $i + ' - landed: ' + (Count-El $main) + ' elements, table present ' + [bool](Find-Id $main 'ObjectTable') + ', queue present ' + [bool](Find-Id $main 'QueueStepText') + ', tree present ' + [bool](Find-Id $main 'SourceTree') + ', band ' + (El-Desc (Find-Id $main 'StatChangedOfRead')) + ', queue strip ' + (((All-Like $main '(?i)decided') | Select-Object -First 2) -join ' ; '))
+                      Note ('Press ' + $i + ' - landed: ' + (Count-El $main) + ' elements, table present ' + [bool](Find-Id $main 'ObjectTable') + ', queue present ' + [bool](Find-Id $main 'QueueStepText') + ', tree present ' + [bool](Find-Id $main 'SourceTree') + ', band ' + (El-Desc (Find-Id $main 'StatChangedOfRead')) + ', statements ' + (El-Desc (Find-Id $main 'StatScriptText')) + ', queue strip ' + (((All-Like $main '(?i)decided') | Select-Object -First 2) -join ' ; '))
+                      Note ('Press ' + $i + ' - footer on arrival: ' + (El-Desc (Find-Id $main 'SelectionNote')))
+                      Note ('Press ' + $i + ' - row decision labels on arrival: ' + (((All-Like $main '^(In script|Left out)$') | Select-Object -First 12) -join ' ; '))
                       Shot-Win $main ('sw-0' + $i + '-after-press.png')
                   }
               }
