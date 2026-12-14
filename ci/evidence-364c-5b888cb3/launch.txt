@@ -1,0 +1,26 @@
+﻿Seed generator written: 9264 bytes, sha256 FB06F138B8DAF2E225DD58CF0A91A25EAD418943921E1D20225C5D712AE12974
+Seed scripts generated in 0.7 s
+Seeded Rig654Source in 16.7 s from 6180058 bytes of script
+Seed facts Rig654Source tables/views/procs/functions/module chars: 577|83|3240|14|5813480
+Seeded Rig654Target in 16.3 s from 6180078 bytes of script
+Seed facts Rig654Target tables/views/procs/functions/module chars: 577|83|3240|14|5813487
+COLD BLOCK START
+COLD LAUNCH: no ICS_LAYOUT variable and no settings folder
+COLD LAUNCH handle found=True elements=76 exited=False
+COLD LAUNCH surface: ObjectTable=False QueueStepText=False FlowStepText=False
+- photographed co-01-cold-launch.png
+COLD LAUNCH body probe: ICS COMPARE 3.6.4 | Compare | Compare | No database chosen | No database chosen | SchemaCompare.Desktop.ViewModels.ProjectViewModel | No databases chosen yet | the database to copy from | Source database | Database | No database chosen | the database that changes | Target database | Database | No database chosen | Compare | Compare | Choose the source database. Compare stays dead until both sides name a database. | ctrl+z undo · space ticks · F5 compares
+COLD LAUNCH names: ICS | ICS COMPARE 3.6.4 | Recent pairs, snapshots, about the program | … | no pair chosen yet | Switch between the light and dark theme | not in target | 0 | only in target | 0 | different | 0 | identical | 0 | Find an object | Find an object… | Compare | Compare | Show the script | Save the script to a file | Which object types the list, the script and Apply cover | Ready | Run on target... | SOURCE | No database chosen | no server yet · Windows login | 0 objects | TARGET | No database chosen | no server yet · Windows login | Swap source and target | ⇆ | Saved pairs | 1 pair | Saved pairs | SchemaCompare.Desktop.ViewModels.ProjectViewModel | No databases chosen yet | Run this pair | Run | 1
+warm launch: pid 2820 handle=True elements=76
+GATE FileVersion: 3.6.4.0
+- photographed the screen as hover-pill-different.png
+HOVER pill-different: tooltip text=[Objects on both sides that differ]
+- photographed the screen as hover-showscript.png
+HOVER showscript: tooltip text=[Show the script]
+- photographed the screen as hover-savescript.png
+HOVER savescript: tooltip text=[]
+- photographed the screen as hover-typefilter.png
+HOVER typefilter: tooltip text=[Which object types the list, the script and Apply cover]
+- photographed the screen as hover-moremenu.png
+HOVER moremenu: tooltip text=[Recent pairs, snapshots, about the program]
+- photographed c-final.png
