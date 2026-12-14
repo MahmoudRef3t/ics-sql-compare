@@ -989,22 +989,29 @@ jobs:
               if (Test-Path $sd) { Get-ChildItem $sd | ForEach-Object { Note ('Settings file before we start: ' + $_.Name + ' ' + $_.Length + ' bytes') } }
               if (-not $p.HasExited) { Stop-Process -Id $p.Id -Force; Start-Sleep -Milliseconds 900 }
               if (Test-Path $sd) { Remove-Item -LiteralPath $sd -Recurse -Force; Note 'The settings folder was removed so launch 1 starts with nothing saved' }
-              function Launch-App() {
+              function Launch-App([string]$label) {
                   $proc = Start-Process $exe -PassThru
                   $h = [IntPtr]::Zero
-                  $dl = (Get-Date).AddSeconds(90)
+                  $dl = (Get-Date).AddSeconds(70)
+                  $polls = 0
+                  $seen = 0
                   do {
-                      foreach ($hh in @([W]::ForPid([uint32]$proc.Id))) {
+                      $wins = @([W]::ForPid([uint32]$proc.Id))
+                      $polls++
+                      if ($wins.Count -gt $seen) { $seen = $wins.Count }
+                      foreach ($hh in $wins) {
                           try {
-                              if (-not [W]::IsWindowVisible($hh)) { continue }
-                              $rr = New-Object 'W+RECT'; [void][W]::GetWindowRect($hh,[ref]$rr)
-                              $ww = $rr.Right - $rr.Left; $hhh = $rr.Bottom - $rr.Top
-                              Note ('A visible window of the new process: ' + $ww + 'x' + $hhh + ' title [' + [W]::Title($hh) + ']')
-                              if ($ww -gt 400 -and $hhh -gt 300) { $h = $hh; break }
+                              if (Find-Id $hh 'SourcePill') { $h = $hh; break }
                           } catch {}
+                      }
+                      if ($h -eq [IntPtr]::Zero) {
+                          foreach ($hh in $wins) {
+                              try { if ((Count-El $hh) -gt 5) { $h = $hh; break } } catch {}
+                          }
                       }
                       if ($h -eq [IntPtr]::Zero) { Start-Sleep -Milliseconds 500 }
                   } while ($h -eq [IntPtr]::Zero -and (Get-Date) -lt $dl -and -not $proc.HasExited)
+                  Note ($label + ': pid ' + $proc.Id + ', polls ' + $polls + ', most windows seen at once ' + $seen + ', handle found=' + ($h -ne [IntPtr]::Zero) + ', exited=' + $proc.HasExited)
                   Start-Sleep -Seconds 2
                   return @($proc, $h)
               }
@@ -1016,14 +1023,14 @@ jobs:
                   if ($tb) { $s = 'table' } elseif ($qu) { $s = 'queue' } elseif ($fl) { $s = 'flow' }
                   return $s + ' | elements ' + (Count-El $h) + ', ObjectTable=' + $tb + ', QueueStepText=' + $qu + ', FlowStepText=' + $fl
               }
-              $r1 = Launch-App; $p1 = $r1[0]; $h1 = $r1[1]
+              $r1 = Launch-App 'launch 1'; $p1 = $r1[0]; $h1 = $r1[1]
               Note ('LAUNCH 1 with no variable and an empty settings folder: ' + (Surface $h1))
               Note ('LAUNCH 1 window text: ' + ((Names $h1 | Where-Object { $_ -match '(?i)ics compare' }) -join ' | '))
               Shot-Win $h1 'df-01-launch1.png'
               if (-not $p1.HasExited) { Stop-Process -Id $p1.Id -Force }
               Start-Sleep -Seconds 2
               Note ('Settings folder after launch 1: ' + ((Get-ChildItem $sd -ErrorAction SilentlyContinue | ForEach-Object { $_.Name }) -join ', '))
-              $r2 = Launch-App; $p2 = $r2[0]; $h2 = $r2[1]
+              $r2 = Launch-App 'launch 2'; $p2 = $r2[0]; $h2 = $r2[1]
               Note ('LAUNCH 2 with no variable, settings left as launch 1 left them: ' + (Surface $h2))
               Shot-Win $h2 'df-02-launch2.png'
               $tg = Find-Id $h2 'ViewModeToggle'
@@ -1035,7 +1042,7 @@ jobs:
               Shot-Win $h2 'df-03-launch2-after-press.png'
               if (-not $p2.HasExited) { Stop-Process -Id $p2.Id -Force }
               Start-Sleep -Seconds 2
-              $r3 = Launch-App; $p3 = $r3[0]; $h3 = $r3[1]
+              $r3 = Launch-App 'launch 3'; $p3 = $r3[0]; $h3 = $r3[1]
               Note ('LAUNCH 3 after quitting on the surface launch 2 ended on: ' + (Surface $h3))
               Shot-Win $h3 'df-04-launch3.png'
               if (-not $p3.HasExited) { Stop-Process -Id $p3.Id -Force }
