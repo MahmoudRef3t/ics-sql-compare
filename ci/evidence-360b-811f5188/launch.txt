@@ -1,0 +1,81 @@
+﻿Seed generator written: 9264 bytes, sha256 FB06F138B8DAF2E225DD58CF0A91A25EAD418943921E1D20225C5D712AE12974
+Seed scripts generated in 0.8 s
+Seeded Rig654Source in 21.7 s from 6180058 bytes of script
+Seed facts Rig654Source tables/views/procs/functions/module chars: 577|83|3240|14|5813480
+Seeded Rig654Target in 24 s from 6180078 bytes of script
+Seed facts Rig654Target tables/views/procs/functions/module chars: 577|83|3240|14|5813487
+COLD BLOCK START
+COLD LAUNCH: no ICS_LAYOUT variable and no settings folder
+COLD LAUNCH handle found=True elements=87 exited=False
+COLD LAUNCH surface: ObjectTable=False QueueStepText=False FlowStepText=False
+- photographed co-01-cold-launch.png
+COLD LAUNCH body probe: ICS COMPARE 3.6.0 | Compare | Compare | No database chosen | No database chosen | SchemaCompare.Desktop.ViewModels.ProjectViewModel | not set  →  not set
+not set  ·  never
+Picking a pair fills the two sides and reads nothing. | Source database | !PairDatabaseLabel | No database chosen | Target database | !PairDatabaseLabel | No database chosen | Compare | Compare | Choose the source database. Compare stays dead until both sides name a database.
+COLD LAUNCH names: ICS | ICS COMPARE 3.6.0 | !MenuFile | !MenuEdit | !MenuView | !MenuScript | !MenuTools | Recent pairs, snapshots, about the program | … | no pair chosen yet | Switch between the light and dark theme | !GlyphMinus | 0 | !StateNotInTarget | + | 0 | !StateOnlyInTarget | !GlyphNotEqual | 0 | !StateDifferent | = | 0 | !StateIdentical | Compare | Compare | !GridScriptTip | !GridScript | Save the script to a file | Save script | !GridTypesTip | !GridTypes | Ready | Run on target... | Run on target... | !NavSourceSide | No database chosen | no server yet · Windows login | 0 objects | !NavTargetSide | No database chosen
+COLD: no settings folder, no ICS_LAYOUT
+cold launch: pid 1896 handle=True elements=87
+- photographed p1-pair-screen.png
+GATE FileVersion: 3.6.0.0
+GATE version text: ICS COMPARE 3.6.0
+GATE exception text: 0
+ITEM1 pair screen names: ICS | ICS COMPARE 3.6.0 | !MenuFile | !MenuEdit | !MenuView | !MenuScript | !MenuTools | Recent pairs, snapshots, about the program | … | no pair chosen yet | Switch between the light and dark theme | !GlyphMinus | 0 | !StateNotInTarget | + | 0 | !StateOnlyInTarget | !GlyphNotEqual | 0 | !StateDifferent | = | 0 | !StateIdentical | Compare | Compare | !GridScriptTip | !GridScript | Save the script to a file | Save script | !GridTypesTip
+ITEM1 Compare on the pair screen: name=[Compare] id=[Compare] type=ControlType.Button enabled=False rect=529,55 88x26
+ITEM1 saved pair row: none
+WARM: a saved pair written, no ICS_LAYOUT
+warm launch: pid 9056 handle=True elements=71
+- photographed p3-warm-launch.png
+ITEM2 warm launch counters: notInTarget=0 onlyInTarget=0 different=0 identical=0 status=Ready
+ITEM2 Compare at warm launch: name=[Compare] id=[Compare] type=ControlType.Button enabled=True rect=529,55 88x26
+- photographed p4-after-compare.png
+ITEM2 after compare counters: notInTarget=1 onlyInTarget=1 different=7 identical=3906 status=missing
+ITEM2 after compare footer: 8 of 9 objects selected | 1 removal from the target starts unticked. 3906 identical objects are hidden. Nothing has been run. Read at 08:27:27.
+ITEM2 after compare group bars: All 1 selected | None selected | All 7 selected
+ITEM2 grid rows: OnlySource | OnlyTarget | T010 | T010 | T030 | T030 | T040 | T040 | F010 | F010 | P0010 | P0010 | P0011 | P0011 | OnlySource
+ITEM2 row checkboxes: name=[dbo.OnlySource, Add (Table)] id=[] type=ControlType.CheckBox enabled=True rect=526,171 16x15 ; name=[dbo.OnlyTarget, Remove (Table)] id=[] type=ControlType.CheckBox enabled=True rect=526,219 16x15
+ITEM3 row T010: name=[T010] id=[] type=ControlType.Text enabled=True rect=159,267 362x13
+- photographed p5-t010.png
+ITEM3 detail header: T010 | dbo.T010, Update (Table) | T010 | T010 | Update · 1 change
+ITEM3 source pane: CREATE TABLE [dbo].[T010] ( /     [Id] int NOT NULL, /     [Name] nvarchar(80) NULL, /     [Code] int NOT NULL CONSTRAINT [DF_T010_Code] DEFAULT ((0)), /     [State] tinyint NOT NULL CONSTRAINT [DF_T010_State] DEFAULT ((0)), / ⋯  7 lines
+ITEM3 target pane: CREATE TABLE [dbo].[T010] ( /     [Id] int NOT NULL, /     [Name] nvarchar(40) NULL, /     [Code] int NOT NULL CONSTRAINT [DF_T010_Code] DEFAULT ((0)), /     [State] tinyint NOT NULL CONSTRAINT [DF_T010_State] DEFAULT ((0)), / ⋯  7 lines
+ITEM3 T010 checkbox: name=[dbo.T010, Update (Table)] id=[] type=ControlType.CheckBox enabled=True rect=526,267 16x15
+- photographed p6-t010-decided.png
+ITEM3 after deciding T010 counters: notInTarget=1 onlyInTarget=1 different=7 identical=3906 status=missing
+ITEM3 after deciding T010 footer: 7 of 9 objects selected | 1 removal from the target starts unticked. 3906 identical objects are hidden. Nothing has been run. Read at 08:27:27.
+ITEM3 after deciding T010 group bars: All 1 selected | None selected
+ITEM3 detail after deciding: T010 | dbo.T010, Update (Table) | T010 | T010
+ITEM5 group bar Different: name=[Different] id=[] type=ControlType.CheckBox enabled=True rect=8,243 16x15
+ITEM5 group checkbox: name=[Different] id=[] type=ControlType.CheckBox enabled=True rect=8,243 16x15
+- photographed p7-group-cleared.png
+ITEM5 after clearing the Different group group bars: All 1 selected | None selected | All 7 selected
+ITEM5 after clearing the Different group footer: 8 of 9 objects selected | 1 removal from the target starts unticked. 3906 identical objects are hidden. Nothing has been run. Read at 08:27:27.
+ITEM5 after clearing the Different group counters: notInTarget=1 onlyInTarget=1 different=7 identical=3906 status=missing
+ITEM5 after re-selecting the Different group group bars: All 1 selected | None selected | None selected
+ITEM5 after re-selecting the Different group footer: 1 of 9 objects selected | 1 removal from the target starts unticked. 3906 identical objects are hidden. Nothing has been run. Read at 08:27:27.
+ITEM6 P0010 row: name=[P0010] id=[] type=ControlType.Text enabled=True rect=159,359 362x13
+- photographed p8-p0010-after-group.png
+ITEM6 detail header: P0010 | dbo.P0010, Update (Stored Procedure) | P0010 | P0010 | Update · 1 change
+ITEM6 source pane: ⋯  83 lines /         SET @total = 0; /     END; /     -- stage 12 of dbo.P0010: fold the dbo.T205 slice into the running total /     SELECT @total = @total + ISNULL(SUM(Payload), 0) FROM dbo.T205 WHERE Id BETWEEN @FromId AND @ToId AND Id % 14 = 12; /     SELECT @rows = @rows + COUNT_BIG(*) FROM dbo.T205 WHERE Id > @FromId AND Id <= @ToId AND Payload IS NOT NULL; / ⋯  316 lines /         SELECT @total = 0; /
+ITEM6 target pane: ⋯  83 lines /         SET @total = 0; /     END; /     -- stage 12 of dbo.P0010: fold the dbo.T205 slice into the running totalTrue /     SELECT @total = @total + ISNULL(SUM(Payload), 0) FROM dbo.T205 WHERE Id BETWEEN @FromId AND @ToId AND Id % 14 = 12; /     SELECT @rows = @rows + COUNT_BIG(*) FROM dbo.T205 WHERE Id > @FromId AND Id <= @ToId AND Payload IS NOT NULL; / ⋯  316 lines /         SELECT @total = 0; /
+- photographed p9-ctrlz.png
+ITEM7 after ctrl+z counters: notInTarget=1 onlyInTarget=1 different=7 identical=3906 status=missing
+ITEM7 after ctrl+z footer: 1 of 9 objects selected | 1 removal from the target starts unticked. 3906 identical objects are hidden. Nothing has been run. Read at 08:27:27.
+ITEM7 after ctrl+z group bars: All 1 selected | None selected | None selected
+ITEM8 script button: name=[!GridScriptTip] id=[ShowScript] type=ControlType.Button enabled=True rect=637,55 76x26
+- photographed p10-script.png
+ITEM8 after Script the window elements: 179
+ITEM8 after Script names: !MenuScript | !GridScriptTip | !GridScript | Save the script to a file | Save script | The script of the ticked objects
+ITEM8 after Script source pane: ⋯  83 lines /         SET @total = 0; /     END; /     -- stage 12 of dbo.P0010: fold the dbo.T205 slice into the running total /     SELECT @total = @total + ISNULL(SUM(Payload), 0) FROM dbo.T205 WHERE Id BETWEEN @FromId AND @ToId AND Id % 14 = 12; /     SELECT @rows = @rows + COUNT_BIG(*) FROM dbo.T205 WHERE Id > @FromId AND Id <= @ToId AND Payload IS NOT NULL; / ⋯  316 lines /         SELECT @total = 0; /
+ITEM8 run on target: name=[Run on target...] id=[RunOnTarget] type=ControlType.Button enabled=True rect=917,55 99x26
+ITEM8 windows that appeared after Run on target: 1 [Apply to target — ICS COMPARE]
+ITEM8 dialog text: RUN THESE STATEMENTS? | Apply to  runnervm97w80\LOCALDB#7E9638B1 / Rig654Target | 1 create  ·  0 alter | create table dbo.OnlySource | • | create table dbo.OnlySource | One transaction | — a failure rolls the whole script back |   ·   | rollback script saved next to the log | Cancel | Cancel
+- photographed the screen as p11-run-on-target-screen.png
+ITEM8 after Escape footer: 1 of 9 objects selected | 1 removal from the target starts unticked. 3906 identical objects are hidden. Nothing has been run. Read at 08:27:27.
+RESIZE before: 1040x736
+- photographed p12-1024x700.png
+RESIZE at 1024x700: 1024x700
+RESIZE Compare at 1024x700: name=[Compare] id=[Compare] type=ControlType.Button enabled=True rect=551,63 88x26
+RESIZE Compare text element: name=[Compare] id=[Compare] type=ControlType.Button enabled=True rect=551,63 88x26
+- photographed p13-wide.png
+RESIZE Compare wide: name=[Compare] id=[Compare] type=ControlType.Button enabled=True rect=543,55 88x26
+RESIZE counters wide: name=[1] id=[CountNotInTarget] type=ControlType.Text enabled=True rect=38,61 4x14 ; name=[1] id=[CountOnlyInTarget] type=ControlType.Text enabled=True rect=168,61 4x14 ; name=[7] id=[CountDifferent] type=ControlType.Text enabled=True rect=302,61 6x14 ; name=[3906] id=[CountIdentical] type=ControlType.Text enabled=True rect=421,61 24x14
