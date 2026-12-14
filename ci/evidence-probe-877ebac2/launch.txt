@@ -1,12 +1,12 @@
 ﻿Seed generator written: 9264 bytes, sha256 FB06F138B8DAF2E225DD58CF0A91A25EAD418943921E1D20225C5D712AE12974
-Seed scripts generated in 0.6 s
-Seeded Rig654Source in 11.5 s from 6180058 bytes of script
+Seed scripts generated in 0.9 s
+Seeded Rig654Source in 19.2 s from 6180058 bytes of script
 Seed facts Rig654Source tables/views/procs/functions/module chars: 577|83|3240|14|5813480
-Seeded Rig654Target in 11.3 s from 6180078 bytes of script
+Seeded Rig654Target in 18.2 s from 6180078 bytes of script
 Seed facts Rig654Target tables/views/procs/functions/module chars: 577|83|3240|14|5813487
 ICS_LAYOUT for this run: flow
 - no bounds for rig-00-first-window.png
-First ICS COMPARE window of this launch: title [] size 197004
+First ICS COMPARE window of this launch: title [] size 196944
 Its text: 
 - photographed rig-01-native.png
 FileVersion: 3.5.5.0
@@ -58,17 +58,18 @@ Before any comparison footer: [Ready] y=667
 Before any comparison: the footer holds 0 comparison line(s) and 0 read line(s)
 Before any comparison: elements that look like leftovers from the old design: Source database SourcePill ControlType.Button | Target database TargetPill ControlType.Button
 Flow: the state before any comparison, one compare, the same window at rest, a row selected, then the narrowest width the app allows
-At 0.37 s: Starting… | Reading both databases... | COMPARING
-At 0.82 s: Reading target: tables and columns… | Reading both databases... | COMPARING
-At 1.8 s: Reading target: views, procedures and functions… | Reading both databases... | COMPARING
-At 3.26 s: Reading source: bodies of the objects that differ, 4 of 4…
-Compare finished in 300.21 s, done=False
+At 0.76 s: Starting… | Reading both databases... | COMPARING
+At 1.52 s: Reading target: tables and columns… | Reading both databases... | COMPARING
+At 3.06 s: Reading source: keys and constraints… | Reading both databases... | COMPARING | Reading target: views, procedures and functions…
+At 3.82 s: Reading source: views, procedures and functions… | Reading both databases... | COMPARING
+At 4.57 s: Reading target: synonyms… | Reading both databases... | COMPARING | Reading target: permissions…
+Compare finished in 300.65 s, done=False
 - photographed shot-01-rest-1024x700.png
 At rest 1024x700: 42 elements in the header region
 At rest 1024x700 header: [Changed objects] x=41 y=120 w=299 h=41 ControlType.Button
 At rest 1024x700 header: [9] x=41 y=120 w=52 h=41 ControlType.Text
 At rest 1024x700 header: [Changed objects] x=103 y=124 w=237 h=16 ControlType.Text
-At rest 1024x700 header: [of 4,912 read · Rig654Source to Rig654Target · 2.5 s] x=103 y=142 w=237 h=14 ControlType.Text
+At rest 1024x700 header: [of 4,912 read · Rig654Source to Rig654Target · 4.4 s] x=103 y=142 w=237 h=14 ControlType.Text
 At rest 1024x700 header: [Different] x=371 y=126 w=53 h=30 ControlType.Button
 At rest 1024x700 header: [7] x=371 y=133 w=7 h=16 ControlType.Text
 At rest 1024x700 header: [Different] x=383 y=134 w=41 h=14 ControlType.Text
@@ -114,7 +115,7 @@ At rest 1024x700 footer: [Save the script to a file] y=649
 At rest 1024x700 footer: [8 of 9 objects selected] y=649
 At rest 1024x700 footer: [Run on target...] y=657
 At rest 1024x700 footer: [Save script] y=658
-At rest 1024x700 footer: [1 removal from the target starts unticked. 3906 identical objects are hidden. Nothing has been run. Read at 00:13:25.] y=667
+At rest 1024x700 footer: [1 removal from the target starts unticked. 3906 identical objects are hidden. Nothing has been run. Read at 00:23:30.] y=667
 At rest 1024x700: the footer holds 0 comparison line(s) and 0 read line(s)
 At rest 1024x700: elements that look like leftovers from the old design: Source database SourcePill ControlType.Button | Target database TargetPill ControlType.Button
 Round thirteen: the queue after a change has been selected in the list
@@ -124,7 +125,7 @@ Round sixteen: the Soft clay render set, density, and the queue still behaving
 CAPTURE flow run 1
 Layout under test: flow
 Band: none | none | none | none
-Header: name=[of 4,912 read · Rig654Source to Rig654Target · 2.5 s] id=[ResultHeaderDetail] type=ControlType.Text enabled=True rect=103,142 237x14
+Header: name=[of 4,912 read · Rig654Source to Rig654Target · 4.4 s] id=[ResultHeaderDetail] type=ControlType.Text enabled=True rect=103,142 237x14
 Chips: name=[Different] id=[StatusDifferent] type=ControlType.Button enabled=True rect=371,126 53x30 ; name=[Different] id=[] type=ControlType.Text enabled=True rect=383,134 41x14 ; name=[Only in source] id=[StatusOnlyInSource] type=ControlType.Button enabled=True rect=428,126 75x30 ; name=[Only in source] id=[] type=ControlType.Text enabled=True rect=437,134 66x14 ; name=[Only in target] id=[StatusOnlyInTarget] type=ControlType.Button enabled=True rect=507,126 73x30 ; name=[Only in target] id=[] type=ControlType.Text enabled=True rect=516,134 64x14
 - photographed probe-01-at-rest.png
 At rest in the queue: 68 elements
@@ -137,12 +138,13 @@ A script control in the menu: name [Include in script] type ControlType.Text id 
 A script control in the menu: name [Show the script] type ControlType.Button id [ToggleScriptPane] rect 369,243,286,28
 A script control in the menu: name [Show the script] type ControlType.Text id [] rect 379,249,81,16
 Script controls found with the menu open, excluding Save: 4
-Every name on screen with the menu open: Changed objects ; 9 ; Changed objects ; of 4,912 read · Rig654Source to Rig654Target · 2.5 s ; Different ; 7 ; Different ; Only in source ; 1 ; Only in source ; Only in target ; 1 ; Only in target ; Switch between the review queue and the list ; Review queue ; 9 of 4,912 ; Changed objects ; 0 decided · 9 to review ; 7 ; Different ; 1 ; Only in source ; 1 ; Only in target ; 10 statements · 2 destructive · 2.5 s ; Change 1 of 9 · 0 decided ; OnlySource ; T · Add · 1 change ; Definition ; Definition ; Leave this out ; Leave this out ; Include in script ; Include in script ; Undo ; Undo ; ‹ Previous ; ‹ Previous ; Next › ; Next › ; 8 of 9 objects selected ; 1 removal from the target starts unticked. 3906 identical objects are hidden. Nothing has been run. Read at 00:13:25. ; Run on target... ; Run on target... ; Save the script to a file ; Save script ; ICS COMPARE 3.5.5 ; Databases ; Source database ; SOURCE ; Rig654Source ; (localdb)\MSSQLLocalDB · Windows login ; ▾ ; Target database ; TARGET ; Rig654Target ; (localdb)\MSSQLLocalDB · Windows login ; ▾ ; Swap source and target ; ⇆ ; Compare ; Compare ; Switch between the light and dark theme ; Recent pairs, snapshots, about the program ; … ; Recent pairs ; SchemaCompare.Desktop.ViewModels.ProjectViewModel ; Rig654Source  →  Rig654Target ; Rig654Source  →  Rig654Target ; Source to target ; Source to target ; Target to source ; Target to source ; Show the script ; Show the script ; Snapshots ; Snapshots ; About ICS COMPARE ; About ICS COMPARE
-Pressing: Include in script
+Every name on screen with the menu open: Changed objects ; 9 ; Changed objects ; of 4,912 read · Rig654Source to Rig654Target · 4.4 s ; Different ; 7 ; Different ; Only in source ; 1 ; Only in source ; Only in target ; 1 ; Only in target ; Switch between the review queue and the list ; Review queue ; 9 of 4,912 ; Changed objects ; 0 decided · 9 to review ; 7 ; Different ; 1 ; Only in source ; 1 ; Only in target ; 10 statements · 2 destructive · 4.4 s ; Change 1 of 9 · 0 decided ; OnlySource ; T · Add · 1 change ; Definition ; Definition ; Leave this out ; Leave this out ; Include in script ; Include in script ; Undo ; Undo ; ‹ Previous ; ‹ Previous ; Next › ; Next › ; 8 of 9 objects selected ; 1 removal from the target starts unticked. 3906 identical objects are hidden. Nothing has been run. Read at 00:23:30. ; Run on target... ; Run on target... ; Save the script to a file ; Save script ; ICS COMPARE 3.5.5 ; Databases ; Source database ; SOURCE ; Rig654Source ; (localdb)\MSSQLLocalDB · Windows login ; ▾ ; Target database ; TARGET ; Rig654Target ; (localdb)\MSSQLLocalDB · Windows login ; ▾ ; Swap source and target ; ⇆ ; Compare ; Compare ; Switch between the light and dark theme ; Recent pairs, snapshots, about the program ; … ; Recent pairs ; SchemaCompare.Desktop.ViewModels.ProjectViewModel ; Rig654Source  →  Rig654Target ; Rig654Source  →  Rig654Target ; Source to target ; Source to target ; Target to source ; Target to source ; Show the script ; Show the script ; Snapshots ; Snapshots ; About ICS COMPARE ; About ICS COMPARE
+Controls carrying the ToggleScriptPane id: 1
+Pressing: Show the script
 - photographed probe-03-after-script-control.png
-After pressing it: 68 elements, names with script in them: Include in script ; Include in script ; Save the script to a file ; Save script
+After pressing it: 73 elements, names with script in them: The script of the ticked objects ; Include in script ; Include in script ; Save the script to a file ; Save script
 Document panes now: 
-After Escape: 68 elements
+After Escape: 73 elements
 UNDO BY BUTTON AFTER ONE DECISION
 After one Leave this out: name=[1 decided · 8 to review] id=[] type=ControlType.Text enabled=True rect=45,275 213x14 ; name=[Change 2 of 9 · 1 decided] id=[FlowStepText] type=ControlType.Text enabled=True rect=297,179 680x13
 - photographed probe-04-after-decision.png
@@ -151,7 +153,7 @@ After pressing Undo: name=[0 decided · 9 to review] id=[] type=ControlType.Text
 - photographed probe-05-after-undo-button.png
 UNDO BY CTRL Z AFTER ONE DECISION
 After the second Leave this out: name=[1 decided · 8 to review] id=[] type=ControlType.Text enabled=True rect=45,275 213x14 ; name=[Change 2 of 9 · 1 decided] id=[FlowStepText] type=ControlType.Text enabled=True rect=297,179 680x13
-Focus before ctrl z: name=[Leave this out] id=[] type=ControlType.Button
-After ctrl z: name=[1 decided · 8 to review] id=[] type=ControlType.Text enabled=True rect=45,275 213x14 ; name=[Change 2 of 9 · 1 decided] id=[FlowStepText] type=ControlType.Text enabled=True rect=297,179 680x13 | focus name=[Leave this out] id=[] type=ControlType.Button
+Focus before ctrl z, after clicking the card body: name=[Definition] id=[FlowSourceDefinition] type=ControlType.Document
+After ctrl z: name=[1 decided · 8 to review] id=[] type=ControlType.Text enabled=True rect=45,275 213x14 ; name=[Change 2 of 9 · 1 decided] id=[FlowStepText] type=ControlType.Text enabled=True rect=297,179 680x13 | focus name=[Definition] id=[FlowSourceDefinition] type=ControlType.Document
 - photographed probe-06-after-ctrl-z.png
 frames.zip is 0.74 MB
