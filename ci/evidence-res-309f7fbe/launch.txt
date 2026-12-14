@@ -1,0 +1,17 @@
+﻿Seed generator written: 9264 bytes, sha256 FB06F138B8DAF2E225DD58CF0A91A25EAD418943921E1D20225C5D712AE12974
+Seed scripts generated in 0.8 s
+Seeded Rig654Source in 15.6 s from 6180058 bytes of script
+Seed facts Rig654Source tables/views/procs/functions/module chars: 577|83|3240|14|5813480
+Seeded Rig654Target in 15.1 s from 6180078 bytes of script
+Seed facts Rig654Target tables/views/procs/functions/module chars: 577|83|3240|14|5813487
+COLD BLOCK START
+COLD LAUNCH: no ICS_LAYOUT variable and no settings folder
+COLD LAUNCH handle found=True elements=88 exited=False
+COLD LAUNCH surface: ObjectTable=False QueueStepText=False FlowStepText=False
+- photographed co-01-cold-launch.png
+COLD LAUNCH body probe: ICS COMPARE 3.6.3 | Compare | Compare | No database chosen | No database chosen | SchemaCompare.Desktop.ViewModels.ProjectViewModel | No databases chosen yet | the database to copy from | Source database | Database | No database chosen | the database that changes | Target database | Database | No database chosen | Compare | Compare | Choose the source database. Compare stays dead until both sides name a database. | ctrl+z undo · space ticks · F5 compares
+COLD LAUNCH names: IC | ICS | ICS COMPARE 3.6.3 | Recent pairs, snapshots, about the program | … | no pair chosen yet | Switch between the light and dark theme | not in target | 0 | not in target | only in target | 0 | only in target | different | 0 | different | identical | 0 | identical | Find an object | Find an object… | Compare | Compare | Show the script | Script | Save the script to a file | Save script | Which object types the list, the script and Apply cover | Types | Ready | Run on target... | Run on target... | SOURCE | No database chosen | no server yet · Windows login | 0 objects | TARGET | No database chosen | no server yet · Windows login | Swap source and target
+RESOLUTION before: 1024x768
+RESOLUTION ChangeDisplaySettings returned -2
+RESOLUTION after: 1024x768
+RESOLUTION refused: the desktop would not grow, so the 1400 case cannot be tested on this runner
