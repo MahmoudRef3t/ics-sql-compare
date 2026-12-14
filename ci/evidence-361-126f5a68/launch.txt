@@ -1,0 +1,83 @@
+﻿Seed generator written: 9264 bytes, sha256 FB06F138B8DAF2E225DD58CF0A91A25EAD418943921E1D20225C5D712AE12974
+Seed scripts generated in 1.7 s
+Seeded Rig654Source in 17.6 s from 6180058 bytes of script
+Seed facts Rig654Source tables/views/procs/functions/module chars: 577|83|3240|14|5813480
+Seeded Rig654Target in 15.8 s from 6180078 bytes of script
+Seed facts Rig654Target tables/views/procs/functions/module chars: 577|83|3240|14|5813487
+COLD BLOCK START
+COLD LAUNCH: no ICS_LAYOUT variable and no settings folder
+COLD LAUNCH handle found=True elements=87 exited=False
+COLD LAUNCH surface: ObjectTable=False QueueStepText=False FlowStepText=False
+- photographed co-01-cold-launch.png
+COLD LAUNCH body probe: ICS COMPARE 3.6.1 | Compare | Compare | No database chosen | No database chosen | SchemaCompare.Desktop.ViewModels.ProjectViewModel | No databases chosen yet | the database to copy from | Source database | Database | No database chosen | the database that changes | Target database | Database | No database chosen | Compare | Compare | Choose the source database. Compare stays dead until both sides name a database. | ctrl+z undo · space ticks · F5 compares
+COLD LAUNCH names: ICS | ICS COMPARE 3.6.1 | File | Edit | View | Script | Tools | Recent pairs, snapshots, about the program | … | no pair chosen yet | Switch between the light and dark theme | − | 0 | not in target | + | 0 | only in target | ≠ | 0 | different | = | 0 | identical | Compare | Compare | Show the script | Script | Save the script to a file | Save script | Which object types the list, the script and Apply cover | Types | Ready | Run on target... | Run on target... | SOURCE | No database chosen | no server yet · Windows login | 0 objects | TARGET | No database chosen
+ITEM1 COLD: no settings folder, no ICS_LAYOUT
+cold launch: pid 3928 handle=True elements=87
+- photographed p1-cold-pair.png
+GATE FileVersion: 3.6.1.0
+GATE version text: ICS COMPARE 3.6.1
+GATE exception text: 0
+ITEM1 cold KEY COUNT: 0 :: 
+ITEM1 pair-screen markers: no pair chosen yet | No database chosen | No database chosen | No database chosen | No database chosen | Choose the source database. Compare stays dead until both sides name a database.
+ITEM1 grid present at cold: False
+ITEM2 WARM: a saved pair written, no ICS_LAYOUT
+warm launch: pid 8576 handle=True elements=87
+- photographed p2-home.png
+ITEM2 home KEY COUNT: 0 :: 
+ITEM2 grid present at launch: False
+ITEM2 pair-screen markers: 
+ITEM3 pair rows: Rig654Source → Rig654Target | Rig654Source | Rig654Target | Rig654Source | Rig654Target
+ITEM2 run control on the pair row: name=[Run] id=[] type=ControlType.Text enabled=True rect=351,165 19x13
+- photographed p3-after-run.png
+ITEM2 after Run grid present: True counters 7
+ITEM2 results counters: notInTarget=1 onlyInTarget=1 different=7 identical=3906 status=missing
+ITEM2 results footer: 8 of 9 objects selected | 1 removal from the target starts unticked. 3906 identical objects are hidden. Nothing has been run. Read at 09:13:52.
+ITEM2 results group bars: All 1 selected | None selected | All 7 selected
+- photographed p4-results.png
+ITEM4 detail header: T010 | T010 | T010 | Update · 1 change
+ITEM4 T010 detail-area checkboxes: 1 :: Include this object in the script [On] at 43,436
+ITEM4 detail tick before: On name=[Include this object in the script] id=[DetailTick] type=ControlType.CheckBox enabled=True rect=43,436 16x15
+ITEM4 after ticking from the detail footer: 7 of 9 objects selected | 1 removal from the target starts unticked. 3906 identical objects are hidden. Nothing has been run. Read at 09:13:52.
+ITEM4 T010 grid checkbox after detail tick: Off
+- photographed p5-detail-tick.png
+ITEM4 P0010 detail-area checkboxes: 1 :: Include this object in the script [On] at 50,436
+ITEM4 detail tick on the new selection: On
+ITEM4 P0010 grid checkbox: On name=[dbo.P0010, Update (Stored Procedure)] id=[] type=ControlType.CheckBox enabled=True rect=550,359 16x15
+ITEM4 detail tick after ticking from the grid: On
+ITEM4 after ticking from the grid footer: 6 of 9 objects selected | 1 removal from the target starts unticked. 3906 identical objects are hidden. Nothing has been run. Read at 09:13:52.
+- photographed p6-grid-tick.png
+ITEM5 group checkbox: name=[Different] id=[] type=ControlType.CheckBox enabled=True rect=30,242 16x15 state=Off
+ITEM5 after clearing the group footer: 8 of 9 objects selected | 1 removal from the target starts unticked. 3906 identical objects are hidden. Nothing has been run. Read at 09:13:52.
+ITEM5 after clearing the group group bars: All 1 selected | None selected | All 7 selected
+- photographed p7-group-cleared.png
+ITEM5 focus before ctrl+z: name=[SchemaCompare.Desktop.ViewModels.GridRowViewModel] type=ControlType.ListItem
+ITEM5 after ctrl+z footer: 6 of 9 objects selected | 1 removal from the target starts unticked. 3906 identical objects are hidden. Nothing has been run. Read at 09:13:52.
+ITEM5 after ctrl+z group bars: All 1 selected | None selected
+- photographed p8-ctrlz.png
+- photographed p9-1024x700.png
+ITEM6 Compare at 1024x700: name=[Compare] id=[Compare] type=ControlType.Button enabled=True rect=620,63 96x28
+ITEM6 Compare text at 1024x700: name=[Compare] id=[Compare] type=ControlType.Button enabled=True rect=620,63 96x28
+ITEM6 Run on target at 1024x700: name=[Run on target...] id=[RunOnTarget] type=ControlType.Button enabled=True rect=909,63 99x26
+ITEM6 type column at 1024x700: View | Table | Table | Table | Table | Table | Scalar Function | Stored Procedure | Stored Procedure | View
+ITEM6 owner columns: name=[dbo] id=[] type=ControlType.Text enabled=True rect=141,179 80x14 ; name=[dbo] id=[] type=ControlType.Text enabled=True rect=925,227 80x14 ; name=[dbo] id=[] type=ControlType.Text enabled=True rect=141,275 80x14 ; name=[dbo] id=[] type=ControlType.Text enabled=True rect=925,275 80x14 ; name=[dbo] id=[] type=ControlType.Text enabled=True rect=141,298 80x14 ; name=[dbo] id=[] type=ControlType.Text enabled=True rect=925,298 80x14 ; name=[dbo] id=[] type=ControlType.Text enabled=True rect=141,321 80x14 ; name=[dbo] id=[] type=ControlType.Text enabled=True rect=925,321 80x14 ; name=[dbo] id=[] type=ControlType.Text enabled=True rect=141,344 80x14 ; name=[dbo] id=[] type=ControlType.Text enabled=True rect=925,344 80x14 ; name=[dbo] id=[] type=ControlType.Text enabled=True rect=141,367 80x14 ; name=[dbo] id=[] type=ControlType.Text enabled=True rect=925,367 80x14 ; name=[dbo] id=[] type=ControlType.Text enabled=True rect=141,390 80x14 ; name=[dbo] id=[] type=ControlType.Text enabled=True rect=925,390 80x14 ; name=[dbo] id=[] type=ControlType.Text enabled=True rect=141,413 80x14 ; name=[dbo] id=[] type=ControlType.Text enabled=True rect=925,413 80x14
+ITEM6 counters at 1024x700: name=[1] id=[CountNotInTarget] type=ControlType.Text enabled=True rect=46,69 4x14 ; name=[1] id=[CountOnlyInTarget] type=ControlType.Text enabled=True rect=154,69 4x14 ; name=[7] id=[CountDifferent] type=ControlType.Text enabled=True rect=266,69 6x14 ; name=[3906] id=[CountIdentical] type=ControlType.Text enabled=True rect=359,69 24x14
+ITEM7 tab Columns: name=[Columns] id=[] type=ControlType.Text enabled=True rect=74,421 41x14
+ITEM7 tab Columns after click: elements 175 source pane [CREATE TABLE [dbo].[OnlySource] ( /     [Id] int NOT NULL, /     [Note] nvarchar(200) NULL, /     CONSTRAINT [PK__OnlySour__3214EC0759A87BF9] PRIMARY KEY CLUSTERED ([Id] ASC) / );]
+ITEM7 tab Indexes: name=[Indexes] id=[] type=ControlType.Text enabled=True rect=139,421 35x14
+ITEM7 tab Indexes after click: elements 175 source pane [CREATE TABLE [dbo].[OnlySource] ( /     [Id] int NOT NULL, /     [Note] nvarchar(200) NULL, /     CONSTRAINT [PK__OnlySour__3214EC0759A87BF9] PRIMARY KEY CLUSTERED ([Id] ASC) / );]
+ITEM7 tab Foreign keys: name=[Foreign keys] id=[] type=ControlType.Text enabled=True rect=198,421 58x14
+ITEM7 tab Foreign keys after click: elements 175 source pane [CREATE TABLE [dbo].[OnlySource] ( /     [Id] int NOT NULL, /     [Note] nvarchar(200) NULL, /     CONSTRAINT [PK__OnlySour__3214EC0759A87BF9] PRIMARY KEY CLUSTERED ([Id] ASC) / );]
+ITEM7 tab Constraints: name=[Constraints] id=[] type=ControlType.Text enabled=True rect=280,421 52x14
+ITEM7 tab Constraints after click: elements 175 source pane [CREATE TABLE [dbo].[OnlySource] ( /     [Id] int NOT NULL, /     [Note] nvarchar(200) NULL, /     CONSTRAINT [PK__OnlySour__3214EC0759A87BF9] PRIMARY KEY CLUSTERED ([Id] ASC) / );]
+ITEM7 tab Triggers: name=[Triggers] id=[] type=ControlType.Text enabled=True rect=356,421 37x14
+ITEM7 tab Triggers after click: elements 175 source pane [CREATE TABLE [dbo].[OnlySource] ( /     [Id] int NOT NULL, /     [Note] nvarchar(200) NULL, /     CONSTRAINT [PK__OnlySour__3214EC0759A87BF9] PRIMARY KEY CLUSTERED ([Id] ASC) / );]
+ITEM7 tab Properties: name=[Properties] id=[] type=ControlType.Text enabled=True rect=417,421 47x14
+ITEM7 tab Properties after click: elements 175 source pane [CREATE TABLE [dbo].[OnlySource] ( /     [Id] int NOT NULL, /     [Note] nvarchar(200) NULL, /     CONSTRAINT [PK__OnlySour__3214EC0759A87BF9] PRIMARY KEY CLUSTERED ([Id] ASC) / );]
+ITEM7 tab Permissions: name=[Permissions] id=[] type=ControlType.Text enabled=True rect=488,421 54x14
+ITEM7 tab Permissions after click: elements 175 source pane [CREATE TABLE [dbo].[OnlySource] ( /     [Id] int NOT NULL, /     [Note] nvarchar(200) NULL, /     CONSTRAINT [PK__OnlySour__3214EC0759A87BF9] PRIMARY KEY CLUSTERED ([Id] ASC) / );]
+- photographed p10-tabs.png
+ITEM8 save script control: name=[Save the script to a file] id=[SaveScript] type=ControlType.Button enabled=True rect=779,64 76x26
+ITEM8 windows after Save script: 1 [Save sync script]
+ITEM8 save dialog text: Command Module | &Help | Details | View Slider | Organize | New folder | Control Host | Navigation Pane | Shell Folder View | Items View
+- photographed the screen as p11-save-script-screen.png
+ITEM8 after Escape elements: 175
