@@ -5,7 +5,7 @@
    55% Loading constraints
    70% Loading modules
    85% Loading synonyms and sequences
-   100% Loaded 6 objects
+   100% Loaded 9 objects
 == loading target CompareB
    10% Loading tables
    20% Loading columns
@@ -13,18 +13,31 @@
    55% Loading constraints
    70% Loading modules
    85% Loading synonyms and sequences
-   100% Loaded 7 objects
-source objects: 6  target objects: 7
-== differences before: 6
+   100% Loaded 9 objects
+source objects: 9  target objects: 9
+compare time: 19 ms for 18 objects
+== differences before: 11
+   Table Sales.Customers  [Different]  Column changed: PhoneNumber nvarchar(20) -> nvarchar(20); Column changed: Region nvarchar(30) -> nvarchar(30); Column changed: Status varchar(20) -> varchar(20); Column changed: Status varchar(20) -> varchar(20); Index added: PK_Sales_Customers; Index dropped: PK_Sales_Customers; Check added: CK_Customers_Balance; Check dropped: CK_Customers_Balance
    Table Sales.CustomerTransactions  [Different]  Column changed: TransactionAmount money -> decimal(18, 2); Column added: OutstandingBalance decimal(18, 2); Index added: IX_CustomerTransactions_TransactionDate
+   Table Sales.Orders  [Different]  Column added: Note nvarchar(200); Column dropped: LegacyCode; Foreign key added: FK_Sales_Orders_Customers; Foreign key dropped: FK_Sales_Orders_Customers
    Table dbo.OldTable  [NotInSource]  Table does not exist in source
    View Website.Customers  [Different]  Definition differs
    Procedure Legacy.usp_OldExport  [NotInTarget]  Procedure does not exist in target
    Procedure Website.GetCustomerOrders  [Different]  Definition differs
    Procedure dbo.usp_Legacy  [NotInSource]  Procedure does not exist in source
-== script written: script.sql (97 lines, create=1 alter=3 drop=2, manual=0)
+   Function dbo.fnOrderTotal  [Different]  Definition differs
+   Trigger Sales.trgOrdersAudit  [NotInTarget]  Trigger does not exist in target
+   Sequence dbo.OrderSeq  [Different]  Sequence properties differ
+script time: 26 ms
+== script written: script.sql (166 lines, create=2 alter=7 drop=2, manual=0)
 == executing script on target
-execute errors: 0
+   error in batch 7: The constraint 'PK_Sales_Customers' is being referenced by table 'Orders', foreign key constraint 'FK_Sales_Orders_Customers'.
+Could not drop constraint. See previous errors.
+execute errors: 1
+   ALTER TABLE [Sales].[Customers] DROP CONSTRAINT [CK_Customers_Balance];  =>  The constraint 'PK_Sales_Customers' is being referenced by table 'Orders', foreign key constraint 'FK_Sales_Orders_Customers'.
+Could not drop constraint. See previous errors.
 == reloading target and comparing again
-== differences after: 0
-RESULT: PASS - target matches source, zero differences
+reload after execute: 52 ms
+== differences after: 1
+   Table Sales.Customers  [Different]  Column changed: PhoneNumber nvarchar(20) -> nvarchar(20); Column changed: Region nvarchar(30) -> nvarchar(30); Column changed: Status varchar(20) -> varchar(20); Column changed: Status varchar(20) -> varchar(20); Index added: PK_Sales_Customers; Index dropped: PK_Sales_Customers; Check added: CK_Customers_Balance; Check dropped: CK_Customers_Balance
+RESULT: FAIL
