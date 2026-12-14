@@ -51,7 +51,7 @@ jobs:
         shell: powershell
         run: |
           $ErrorActionPreference = 'Stop'
-          $out = 'ci/evidence-364b-5b888cb3'
+          $out = 'ci/evidence-364c-5b888cb3'
           New-Item -ItemType Directory -Force -Path $out | Out-Null
           $script:lines = @()
           @'
@@ -1009,38 +1009,35 @@ jobs:
               $sd = Join-Path ([Environment]::GetFolderPath('ApplicationData')) 'ICS COMPARE'
               if (Test-Path $sd) { Remove-Item -LiteralPath $sd -Recurse -Force }
               Settings $ScratchDb
-              Note 'WARM: saved pair, no ICS_LAYOUT'
               $rw = Launch-App 'warm launch'
               $p = $rw[0]; $main = $rw[1]
               $script:runPid = $p.Id
-              Note ('GATE FileVersion: ' + (Get-Item $exe).VersionInfo.FileVersion)
               [void][W]::MoveWindow($main, 0, 0, 1024, 700, $true)
-              Start-Sleep -Milliseconds 1200
-              $prun = Find-Like $main '^(?i)Run$'
-              if ($prun) { Click-El2 $prun; Park $main; Start-Sleep -Milliseconds 2500 }
-              $sw=[Diagnostics.Stopwatch]::StartNew()
-              do { Start-Sleep -Milliseconds 900; $f = (Names $main | Where-Object { $_ -match '(?i)of 9 objects selected|objects are hidden' }) -join ' ' } while ($sw.Elapsed.TotalSeconds -lt 90 -and -not $f)
               Start-Sleep -Milliseconds 1500
-              Note ('RUN: after Run the footer reads: ' + $f)
-              Note ('RUN: rows=' + (Rows-Count $main))
-              Shot-Win $main 'r1-results.png'
-              Note ('TABS: the eight tab buttons before clicking: ' + ((Names $main | Where-Object { $_ -match '^(SQL|Columns|Indexes|Foreign keys|Constraints|Triggers|Properties|Permissions)$' }) -join ' | '))
-              foreach ($tn in @('SQL','Columns','Indexes','Foreign keys','Constraints','Triggers','Properties','Permissions')) {
-                  $te = Find-Like $main ('^' + [regex]::Escape($tn) + '$')
-                  if (-not $te) { Note ('TAB ' + $tn + ': not found'); continue }
-                  Click-El2 $te
-                  Park $main
-                  Start-Sleep -Milliseconds 1100
-                  $src = Pane-Text $main 'SourceDefinition'
-                  $tgt = Pane-Text $main 'TargetDefinition'
-                  Note ('TAB ' + $tn + ': source=[' + $src + '] target=[' + $tgt + ']')
-                  Shot-Win $main ('tab-' + ($tn -replace ' ','') + '.png')
+              Note ('GATE FileVersion: ' + (Get-Item $exe).VersionInfo.FileVersion)
+              function Hover-Shot([IntPtr]$h, $el, [string]$name) {
+                  if (-not $el) { Note ('HOVER ' + $name + ': element missing'); return }
+                  $r = $el.Current.BoundingRectangle
+                  [void][W]::SetForegroundWindow($h)
+                  Start-Sleep -Milliseconds 400
+                  [void][W]::SetCursorPos([int]($r.Left + $r.Width/2), [int]($r.Top + $r.Height/2))
+                  Start-Sleep -Milliseconds 2400
+                  Shot-Screen ('hover-' + $name + '.png')
+                  $tips = @()
+                  try {
+                      $cond = New-Object System.Windows.Automation.PropertyCondition -ArgumentList ([System.Windows.Automation.AutomationElement]::ControlTypeProperty), ([System.Windows.Automation.ControlType]::ToolTip)
+                      foreach ($tt in [System.Windows.Automation.AutomationElement]::FromHandle($h).FindAll([System.Windows.Automation.TreeScope]::Descendants, $cond)) { $tips += $tt.Current.Name }
+                  } catch {}
+                  Note ('HOVER ' + $name + ': tooltip text=[' + (($tips | Select-Object -Unique) -join ' / ') + ']')
+                  [void][W]::SetCursorPos(5, 740)
+                  Start-Sleep -Milliseconds 600
               }
-              foreach ($bid in @('ShowScript','SaveScript','TypeFilter','ToggleTheme','MoreMenu','RunOnTarget')) {
-                  $be = Find-Id $main $bid
-                  Tip $main $be ('TIP ' + $bid)
-              }
-              Shot-Win $main 'r2-final.png'
+              Hover-Shot $main (Find-Id $main 'PillDifferent') 'pill-different'
+              Hover-Shot $main (Find-Id $main 'ShowScript') 'showscript'
+              Hover-Shot $main (Find-Id $main 'SaveScript') 'savescript'
+              Hover-Shot $main (Find-Id $main 'TypeFilter') 'typefilter'
+              Hover-Shot $main (Find-Id $main 'MoreMenu') 'moremenu'
+              Shot-Win $main 'c-final.png'
           } finally {
               $script:lines | Set-Content (Join-Path $out 'launch.txt') -Encoding UTF8
               if ($p -and -not $p.HasExited) { Stop-Process -Id $p.Id -Force }
@@ -1054,7 +1051,7 @@ jobs:
         run: |
           git config user.email 'actions@github.com'
           git config user.name 'ui-matrix'
-          git add -f ci/evidence-364b-5b888cb3
+          git add -f ci/evidence-364c-5b888cb3
           git commit -m 'evidence: the launch of the build under test [skip ci]'
           if ($LASTEXITCODE -ne 0) { Write-Host 'nothing new to commit' }
           git pull --rebase origin ci/windows-ui-smoke
@@ -1064,6 +1061,6 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: launch-evidence-364b-5b888cb3
-          path: ci/evidence-364b-5b888cb3
+          name: launch-evidence-364c-5b888cb3
+          path: ci/evidence-364c-5b888cb3
           if-no-files-found: warn
