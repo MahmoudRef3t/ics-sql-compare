@@ -15,7 +15,15 @@ jobs:
           Write-Host ("b64 chars: " + $b64.Length)
           [IO.File]::WriteAllBytes("$PWD\src.zip", [Convert]::FromBase64String($b64))
           Expand-Archive -Path src.zip -DestinationPath . -Force
-          Get-ChildItem
       - name: run end to end
         shell: pwsh
         run: pwsh -File ci.ps1
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: compare-db-e2e
+          path: |
+            e2e.log
+            script.sql
+            app-*.png
+            ci.log
