@@ -1,12 +1,12 @@
 ﻿Seed generator written: 9264 bytes, sha256 FB06F138B8DAF2E225DD58CF0A91A25EAD418943921E1D20225C5D712AE12974
-Seed scripts generated in 0.6 s
-Seeded Rig654Source in 24.8 s from 6180058 bytes of script
+Seed scripts generated in 0.9 s
+Seeded Rig654Source in 24.1 s from 6180058 bytes of script
 Seed facts Rig654Source tables/views/procs/functions/module chars: 577|83|3240|14|5813480
-Seeded Rig654Target in 16.7 s from 6180078 bytes of script
+Seeded Rig654Target in 20.8 s from 6180078 bytes of script
 Seed facts Rig654Target tables/views/procs/functions/module chars: 577|83|3240|14|5813487
 ICS_LAYOUT for this run: 
-- no bounds for rig-00-first-window.png
-First ICS COMPARE window of this launch: title [] size 131480
+- photographed rig-00-first-window.png
+First ICS COMPARE window of this launch: title [] size 327700
 Its text: 
 - photographed rig-01-native.png
 FileVersion: 3.5.7.0
@@ -58,17 +58,18 @@ Before any comparison footer: [Ready] y=667
 Before any comparison: the footer holds 0 comparison line(s) and 0 read line(s)
 Before any comparison: elements that look like leftovers from the old design: Source database SourcePill ControlType.Button | Target database TargetPill ControlType.Button
 Flow: the state before any comparison, one compare, the same window at rest, a row selected, then the narrowest width the app allows
-At 0.5 s: Starting… | Reading both databases... | COMPARING
-At 1.08 s: Reading source: tables and columns… | Reading both databases... | COMPARING
-At 2.36 s: Reading source: keys and constraints… | Reading both databases... | COMPARING
-At 2.92 s: Reading source: views, procedures and functions… | Reading both databases... | COMPARING
-Compare finished in 300.18 s, done=False
+At 0.85 s: Starting… | Reading both databases... | COMPARING
+At 1.85 s: Reading target: tables and columns… | Reading both databases... | COMPARING
+At 2.88 s: Reading source: indexes… | Reading both databases... | COMPARING
+At 3.94 s: Reading source: views, procedures and functions… | Reading both databases... | COMPARING
+At 4.98 s: Reading source: permissions… | Reading both databases... | COMPARING | Reading target: bodies of the objects that differ…
+Compare finished in 300.67 s, done=False
 - photographed shot-01-rest-1024x700.png
 At rest 1024x700: 54 elements in the header region
 At rest 1024x700 header: [Changed objects] x=41 y=120 w=299 h=41 ControlType.Button
 At rest 1024x700 header: [9] x=41 y=120 w=52 h=41 ControlType.Text
 At rest 1024x700 header: [Changed objects] x=103 y=124 w=237 h=16 ControlType.Text
-At rest 1024x700 header: [of 4,912 read · Rig654Source to Rig654Target · 3.7 s] x=103 y=142 w=237 h=14 ControlType.Text
+At rest 1024x700 header: [of 4,912 read · Rig654Source to Rig654Target · 4.7 s] x=103 y=142 w=237 h=14 ControlType.Text
 At rest 1024x700 header: [Different] x=371 y=126 w=53 h=30 ControlType.Button
 At rest 1024x700 header: [7] x=371 y=133 w=7 h=16 ControlType.Text
 At rest 1024x700 header: [Different] x=383 y=134 w=41 h=14 ControlType.Text
@@ -126,7 +127,7 @@ At rest 1024x700 footer: [Save the script to a file] y=649
 At rest 1024x700 footer: [8 of 9 objects selected] y=649
 At rest 1024x700 footer: [Run on target...] y=657
 At rest 1024x700 footer: [Save script] y=658
-At rest 1024x700 footer: [1 removal from the target starts unticked. 3906 identical objects are hidden. Nothing has been run. Read at 01:42:37.] y=667
+At rest 1024x700 footer: [1 removal from the target starts unticked. 3906 identical objects are hidden. Nothing has been run. Read at 01:50:55.] y=667
 At rest 1024x700: the footer holds 0 comparison line(s) and 0 read line(s)
 At rest 1024x700: elements that look like leftovers from the old design: Source database SourcePill ControlType.Button | Target database TargetPill ControlType.Button
 Round thirteen: the queue after a change has been selected in the list
@@ -136,30 +137,27 @@ Round sixteen: the Soft clay render set, density, and the queue still behaving
 CAPTURE flow run 1
 Layout under test: 
 Band: none | none | none | none
-Header: name=[of 4,912 read · Rig654Source to Rig654Target · 3.7 s] id=[ResultHeaderDetail] type=ControlType.Text enabled=True rect=103,142 237x14
+Header: name=[of 4,912 read · Rig654Source to Rig654Target · 4.7 s] id=[ResultHeaderDetail] type=ControlType.Text enabled=True rect=103,142 237x14
 Chips: name=[Different] id=[StatusDifferent] type=ControlType.Button enabled=True rect=371,126 53x30 ; name=[Different] id=[] type=ControlType.Text enabled=True rect=383,134 41x14 ; name=[Only in source] id=[StatusOnlyInSource] type=ControlType.Button enabled=True rect=428,126 75x30 ; name=[Only in source] id=[] type=ControlType.Text enabled=True rect=437,134 66x14 ; name=[Only in target] id=[StatusOnlyInTarget] type=ControlType.Button enabled=True rect=507,126 73x30 ; name=[Only in target] id=[] type=ControlType.Text enabled=True rect=516,134 64x14
 DEFAULT LAUNCH TEST: no ICS_LAYOUT variable is set in this run
 Settings folder: C:\Users\runneradmin\AppData\Roaming\ICS COMPARE, exists=True
 Settings file before we start: logs 1 bytes
 Settings file before we start: databases.ini 1042 bytes
-Settings file before we start: last-comparison.json 5963883 bytes
-Settings file before we start: projects.json 708 bytes
+Settings file before we start: last-comparison.json 5963884 bytes
+Settings file before we start: projects.json 709 bytes
 The settings folder was removed so launch 1 starts with nothing saved
-A visible window of the new process: 460x190 title [ICS COMPARE]
-A visible window of the new process: 1040x736 title [ICS COMPARE - Databases]
+launch 1: pid 2512, polls 3, most windows seen at once 1, handle found=True, exited=False
 LAUNCH 1 with no variable and an empty settings folder: unknown | elements 39, ObjectTable=False, QueueStepText=False, FlowStepText=False
 LAUNCH 1 window text: ICS COMPARE 3.5.7
 - photographed df-01-launch1.png
 Settings folder after launch 1: logs, projects.json
-A visible window of the new process: 460x190 title [ICS COMPARE]
-A visible window of the new process: 1040x736 title [ICS COMPARE - Databases]
+launch 2: pid 5880, polls 3, most windows seen at once 1, handle found=True, exited=False
 LAUNCH 2 with no variable, settings left as launch 1 left them: unknown | elements 39, ObjectTable=False, QueueStepText=False, FlowStepText=False
 - photographed df-02-launch2.png
 The switch in launch 2: none
 LAUNCH 2 after one press: unknown | elements 39, ObjectTable=False, QueueStepText=False, FlowStepText=False
 - photographed df-03-launch2-after-press.png
-A visible window of the new process: 460x190 title [ICS COMPARE]
-A visible window of the new process: 1040x736 title [ICS COMPARE - Databases]
+launch 3: pid 8872, polls 3, most windows seen at once 1, handle found=True, exited=False
 LAUNCH 3 after quitting on the surface launch 2 ended on: unknown | elements 39, ObjectTable=False, QueueStepText=False, FlowStepText=False
 - photographed df-04-launch3.png
 frames.zip is 0.74 MB
