@@ -1,11 +1,11 @@
 ﻿Seed generator written: 9264 bytes, sha256 FB06F138B8DAF2E225DD58CF0A91A25EAD418943921E1D20225C5D712AE12974
-Seed scripts generated in 0.8 s
-Seeded Rig654Source in 15.1 s from 6180058 bytes of script
+Seed scripts generated in 0.6 s
+Seeded Rig654Source in 24.8 s from 6180058 bytes of script
 Seed facts Rig654Source tables/views/procs/functions/module chars: 577|83|3240|14|5813480
-Seeded Rig654Target in 23.7 s from 6180078 bytes of script
+Seeded Rig654Target in 16.7 s from 6180078 bytes of script
 Seed facts Rig654Target tables/views/procs/functions/module chars: 577|83|3240|14|5813487
 ICS_LAYOUT for this run: 
-- photographed rig-00-first-window.png
+- no bounds for rig-00-first-window.png
 First ICS COMPARE window of this launch: title [] size 131480
 Its text: 
 - photographed rig-01-native.png
@@ -58,12 +58,11 @@ Before any comparison footer: [Ready] y=667
 Before any comparison: the footer holds 0 comparison line(s) and 0 read line(s)
 Before any comparison: elements that look like leftovers from the old design: Source database SourcePill ControlType.Button | Target database TargetPill ControlType.Button
 Flow: the state before any comparison, one compare, the same window at rest, a row selected, then the narrowest width the app allows
-At 0.66 s: Starting… | Reading both databases... | COMPARING
-At 1.32 s: Reading target: tables and columns… | Reading both databases... | COMPARING
-At 1.97 s: Reading target: indexes… | Reading both databases... | COMPARING
-At 2.69 s: Reading target: views, procedures and functions… | Reading both databases... | COMPARING
-At 4.44 s: Reading target: bodies of the objects that differ, 4 of 4… | Compared 4912 objects · 9 changed · 3.7 s | COMPARING
-Compare finished in 4.73 s, done=True
+At 0.5 s: Starting… | Reading both databases... | COMPARING
+At 1.08 s: Reading source: tables and columns… | Reading both databases... | COMPARING
+At 2.36 s: Reading source: keys and constraints… | Reading both databases... | COMPARING
+At 2.92 s: Reading source: views, procedures and functions… | Reading both databases... | COMPARING
+Compare finished in 300.18 s, done=False
 - photographed shot-01-rest-1024x700.png
 At rest 1024x700: 54 elements in the header region
 At rest 1024x700 header: [Changed objects] x=41 y=120 w=299 h=41 ControlType.Button
@@ -127,7 +126,7 @@ At rest 1024x700 footer: [Save the script to a file] y=649
 At rest 1024x700 footer: [8 of 9 objects selected] y=649
 At rest 1024x700 footer: [Run on target...] y=657
 At rest 1024x700 footer: [Save script] y=658
-At rest 1024x700 footer: [1 removal from the target starts unticked. 3906 identical objects are hidden. Nothing has been run. Read at 01:38:25.] y=667
+At rest 1024x700 footer: [1 removal from the target starts unticked. 3906 identical objects are hidden. Nothing has been run. Read at 01:42:37.] y=667
 At rest 1024x700: the footer holds 0 comparison line(s) and 0 read line(s)
 At rest 1024x700: elements that look like leftovers from the old design: Source database SourcePill ControlType.Button | Target database TargetPill ControlType.Button
 Round thirteen: the queue after a change has been selected in the list
@@ -143,18 +142,24 @@ DEFAULT LAUNCH TEST: no ICS_LAYOUT variable is set in this run
 Settings folder: C:\Users\runneradmin\AppData\Roaming\ICS COMPARE, exists=True
 Settings file before we start: logs 1 bytes
 Settings file before we start: databases.ini 1042 bytes
-Settings file before we start: last-comparison.json 5963884 bytes
-Settings file before we start: projects.json 709 bytes
+Settings file before we start: last-comparison.json 5963883 bytes
+Settings file before we start: projects.json 708 bytes
 The settings folder was removed so launch 1 starts with nothing saved
-LAUNCH 1 with no variable and an empty settings folder: unknown | elements -1, ObjectTable=False, QueueStepText=False, FlowStepText=False
-LAUNCH 1 window text: 
-- no bounds for df-01-launch1.png
+A visible window of the new process: 460x190 title [ICS COMPARE]
+A visible window of the new process: 1040x736 title [ICS COMPARE - Databases]
+LAUNCH 1 with no variable and an empty settings folder: unknown | elements 39, ObjectTable=False, QueueStepText=False, FlowStepText=False
+LAUNCH 1 window text: ICS COMPARE 3.5.7
+- photographed df-01-launch1.png
 Settings folder after launch 1: logs, projects.json
-LAUNCH 2 with no variable, settings left as launch 1 left them: unknown | elements -1, ObjectTable=False, QueueStepText=False, FlowStepText=False
-- no bounds for df-02-launch2.png
+A visible window of the new process: 460x190 title [ICS COMPARE]
+A visible window of the new process: 1040x736 title [ICS COMPARE - Databases]
+LAUNCH 2 with no variable, settings left as launch 1 left them: unknown | elements 39, ObjectTable=False, QueueStepText=False, FlowStepText=False
+- photographed df-02-launch2.png
 The switch in launch 2: none
-LAUNCH 2 after one press: unknown | elements -1, ObjectTable=False, QueueStepText=False, FlowStepText=False
-- no bounds for df-03-launch2-after-press.png
-LAUNCH 3 after quitting on the surface launch 2 ended on: unknown | elements -1, ObjectTable=False, QueueStepText=False, FlowStepText=False
-- no bounds for df-04-launch3.png
-frames.zip is 0.73 MB
+LAUNCH 2 after one press: unknown | elements 39, ObjectTable=False, QueueStepText=False, FlowStepText=False
+- photographed df-03-launch2-after-press.png
+A visible window of the new process: 460x190 title [ICS COMPARE]
+A visible window of the new process: 1040x736 title [ICS COMPARE - Databases]
+LAUNCH 3 after quitting on the surface launch 2 ended on: unknown | elements 39, ObjectTable=False, QueueStepText=False, FlowStepText=False
+- photographed df-04-launch3.png
+frames.zip is 0.74 MB
