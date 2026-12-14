@@ -1,0 +1,49 @@
+﻿Seed generator written: 9264 bytes, sha256 FB06F138B8DAF2E225DD58CF0A91A25EAD418943921E1D20225C5D712AE12974
+Seed scripts generated in 1.1 s
+Seeded Rig654Source in 19.1 s from 6180058 bytes of script
+Seed facts Rig654Source tables/views/procs/functions/module chars: 577|83|3240|14|5813480
+Seeded Rig654Target in 16.1 s from 6180078 bytes of script
+Seed facts Rig654Target tables/views/procs/functions/module chars: 577|83|3240|14|5813487
+COLD BLOCK START
+COLD LAUNCH: no ICS_LAYOUT variable and no settings folder
+COLD LAUNCH handle found=True elements=76 exited=False
+COLD LAUNCH surface: ObjectTable=False QueueStepText=False FlowStepText=False
+- photographed co-01-cold-launch.png
+COLD LAUNCH body probe: ICS COMPARE 3.6.4 | Compare | Compare | No database chosen | No database chosen | SchemaCompare.Desktop.ViewModels.ProjectViewModel | No databases chosen yet | the database to copy from | Source database | Database | No database chosen | the database that changes | Target database | Database | No database chosen | Compare | Compare | Choose the source database. Compare stays dead until both sides name a database. | ctrl+z undo · space ticks · F5 compares
+COLD LAUNCH names: ICS | ICS COMPARE 3.6.4 | Recent pairs, snapshots, about the program | … | no pair chosen yet | Switch between the light and dark theme | not in target | 0 | only in target | 0 | different | 0 | identical | 0 | Find an object | Find an object… | Compare | Compare | Show the script | Save the script to a file | Which object types the list, the script and Apply cover | Ready | Run on target... | SOURCE | No database chosen | no server yet · Windows login | 0 objects | TARGET | No database chosen | no server yet · Windows login | Swap source and target | ⇆ | Saved pairs | 1 pair | Saved pairs | SchemaCompare.Desktop.ViewModels.ProjectViewModel | No databases chosen yet | Run this pair | Run | 1
+WARM: saved pair, no ICS_LAYOUT
+warm launch: pid 5504 handle=True elements=76
+GATE FileVersion: 3.6.4.0
+RUN: after Run the footer reads: 8 of 9 objects selected 1 removal from the target starts unticked. 3906 identical objects are hidden. Nothing has been run. Read at 10:50:05.
+RUN: rows=9
+- photographed r1-results.png
+TABS: the eight tab buttons before clicking: SQL | SQL | Columns | Columns | Indexes | Indexes | Foreign keys | Foreign keys | Constraints | Constraints | Triggers | Triggers | Properties | Properties | Permissions | Permissions
+TAB SQL: source=[CREATE TABLE [dbo].[OnlySource] ( /     [Id] int NOT NULL, /     [Note] nvarchar(200) NULL, /     CONSTRAINT [PK__OnlySour__3214EC079BFF0294] PRIMARY KEY CLUSTERED ([Id] ASC) / );] target=[]
+- photographed tab-SQL.png
+TAB Columns: source=[Id  int  not null / Note  nvarchar(200)  null] target=[— Id is not in the target / — Note is not in the target]
+- photographed tab-Columns.png
+TAB Indexes: source=[PK__OnlySour__3214EC079BFF0294  primary key  CLUSTERED  (Id)] target=[— PK__OnlySour__3214EC079BFF0294 is not in the target]
+- photographed tab-Indexes.png
+TAB Foreign keys: source=[no foreign keys on either side] target=[no foreign keys on either side]
+- photographed tab-Foreignkeys.png
+TAB Constraints: source=[no check constraints on either side] target=[no check constraints on either side]
+- photographed tab-Constraints.png
+TAB Triggers: source=[no triggers on this object on either side] target=[no triggers on this object on either side]
+- photographed tab-Triggers.png
+TAB Properties: source=[type  Table / schema  dbo / name  OnlySource / database  Rig654Source / server  runnervm97w80\LOCALDB#4769490E / columns  2 / indexes  1 / foreign keys  0 / checks  0] target=[type  Table / schema  dbo / name  OnlySource / database  Rig654Target / server  runnervm97w80\LOCALDB#4769490E / — columns is not in the target / — indexes is not in the target / — foreign keys is not in the target / — checks is not in the target]
+- photographed tab-Properties.png
+TAB Permissions: source=[no grants on this object on either side] target=[no grants on this object on either side]
+- photographed tab-Permissions.png
+- photographed tip-TIPShowScript.png
+TIP ShowScript tooltip: help-text=[Show the script] tips seen=2 :: tooltip:Show the script | in-window:Show the script
+- photographed tip-TIPSaveScript.png
+TIP SaveScript tooltip: help-text=[Save the script to a file] tips seen=2 :: tooltip:Save the script to a file | in-window:Save the script to a file
+- photographed tip-TIPTypeFilter.png
+TIP TypeFilter tooltip: help-text=[Which object types the list, the script and Apply cover] tips seen=2 :: tooltip:Which object types the list, the script and Apply cover | in-window:Which object types the list, the script and Apply cover
+- photographed tip-TIPToggleTheme.png
+TIP ToggleTheme tooltip: help-text=[Switch between the dark and light theme] tips seen=2 :: tooltip:Switch between the dark and light theme | in-window:Switch between the dark and light theme
+- photographed tip-TIPMoreMenu.png
+TIP MoreMenu tooltip: help-text=[Recent pairs, snapshots, about the program] tips seen=2 :: tooltip:Recent pairs, snapshots, about the program | in-window:Recent pairs, snapshots, about the program
+- photographed tip-TIPRunOnTarget.png
+TIP RunOnTarget tooltip: help-text=[Shows the exact script and asks first. Runs the ticked statements in one transaction.] tips seen=2 :: tooltip:Shows the exact script and asks first. Runs the ticked statements in one transaction. | in-window:Shows the exact script and asks first. Runs the ticked statements in one transaction.
+- photographed r2-final.png
