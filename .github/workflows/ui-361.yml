@@ -898,7 +898,7 @@ jobs:
               Keys $main 'ITEM2 home'
               Note ('ITEM2 grid present at launch: ' + [bool](Find-Id $main 'ObjectGrid'))
               Note ('ITEM2 pair-screen markers: ' + ((Names $main | Where-Object { $_ -match '(?i)picking a pair|no pair chosen|Choose the source|last run' }) -join ' | '))
-              Note ('ITEM3 pair rows: ' + ((Names $main | Where-Object { $_ -match '(?i)→|->|never|not set|Rig654' }) -join ' | '))
+              Note ('ITEM3 pair rows: ' + ((Names $main | Where-Object { $_ -match '(?i)never|not set|Rig654' }) -join ' | '))
               $prun = Find-Id $main 'PairRun'
               if (-not $prun) { $prun = Find-Like $main '^(?i)(run|!PairRun)$' }
               Note ('ITEM2 run control on the pair row: ' + (El-Desc $prun))
