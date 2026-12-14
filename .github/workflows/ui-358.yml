@@ -756,7 +756,8 @@ jobs:
                 if ($hc -eq [IntPtr]::Zero) { Start-Sleep -Milliseconds 500 }
             } while ($hc -eq [IntPtr]::Zero -and (Get-Date) -lt $dlc -and -not $pc.HasExited)
             Start-Sleep -Seconds 2
-            Note ('COLD LAUNCH handle found=' + ($hc -ne [IntPtr]::Zero) + ' elements=' + (Count-El $hc) + ' exited=' + $pc.HasExited)
+            $ec = 0; try { $ec = [System.Windows.Automation.AutomationElement]::FromHandle($hc).FindAll([System.Windows.Automation.TreeScope]::Descendants,[System.Windows.Automation.Condition]::TrueCondition).Count } catch {}
+            Note ('COLD LAUNCH handle found=' + ($hc -ne [IntPtr]::Zero) + ' elements=' + $ec + ' exited=' + $pc.HasExited)
             if ($hc -ne [IntPtr]::Zero) {
                 Note ('COLD LAUNCH surface: ObjectTable=' + [bool](Find-Id $hc 'ObjectTable') + ' QueueStepText=' + [bool](Find-Id $hc 'QueueStepText') + ' FlowStepText=' + [bool](Find-Id $hc 'FlowStepText'))
                 Shot-Win $hc 'co-01-cold-launch.png'
@@ -996,10 +997,20 @@ jobs:
                   Note ('QUEUE AFTER NEXT the title: ' + (El-Desc (Find-Like $main '^(?i).*changed.*$')))
                   Note ('QUEUE AFTER NEXT the panes: ' + (Pane-Text $main))
                   $tg2 = Find-Id $main 'ViewModeToggle'
+                  if (-not $tg2) { $tg2 = Find-Like $main '^(?i)table view$' }
+                  Note ('Switch back control: ' + (El-Desc $tg2))
                   if ($tg2) { Click-El2 $tg2 }
                   Park $main
-                  Start-Sleep -Milliseconds 1300
-                  Note ('Back on the table: ' + (Count-El $main) + ' elements, table present ' + [bool](Find-Id $main 'ObjectTable'))
+                  Start-Sleep -Milliseconds 1600
+                  if (-not (Find-Id $main 'ObjectTable')) {
+                      Note 'Switch back did not land on the table on the first click, trying again by label'
+                      $tg3 = Find-Like $main '^(?i)table view$'
+                      if ($tg3) { Click-El2 $tg3 }
+                      Park $main
+                      Start-Sleep -Milliseconds 1600
+                  }
+                  $ecm = 0; try { $ecm = [System.Windows.Automation.AutomationElement]::FromHandle($main).FindAll([System.Windows.Automation.TreeScope]::Descendants,[System.Windows.Automation.Condition]::TrueCondition).Count } catch {}
+                  Note ('Back on the table: ' + $ecm + ' elements, table present ' + [bool](Find-Id $main 'ObjectTable'))
                   $p2 = Find-Like $main '^P0010$'
                   if ($p2) { Click-El2 $p2 }
                   Park $main
