@@ -741,6 +741,7 @@ jobs:
               return $fresh
           }
           $exe = Join-Path $PWD 'app/IcsCompare.exe'
+          New-Item -ItemType Directory -Force -Path (Join-Path $out 'frames') | Out-Null
           $sdC = Join-Path ([Environment]::GetFolderPath('ApplicationData')) 'ICS COMPARE'
           if (Test-Path $sdC) { Remove-Item -LiteralPath $sdC -Recurse -Force }
           Note 'COLD LAUNCH: no ICS_LAYOUT variable and no settings folder'
