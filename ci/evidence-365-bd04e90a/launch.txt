@@ -1,0 +1,147 @@
+﻿Seed generator written: 9264 bytes, sha256 FB06F138B8DAF2E225DD58CF0A91A25EAD418943921E1D20225C5D712AE12974
+Seed scripts generated in 0.8 s
+Seeded Rig654Source in 18.5 s from 6180058 bytes of script
+Seed facts Rig654Source tables/views/procs/functions/module chars: 577|83|3240|14|5813480
+Seeded Rig654Target in 17.2 s from 6180078 bytes of script
+Seed facts Rig654Target tables/views/procs/functions/module chars: 577|83|3240|14|5813487
+COLD BLOCK START
+COLD LAUNCH: no ICS_LAYOUT variable and no settings folder
+COLD LAUNCH handle found=True elements=80 exited=False
+COLD LAUNCH surface: ObjectTable=False QueueStepText=False FlowStepText=False
+- photographed co-01-cold-launch.png
+COLD LAUNCH body probe: ICS COMPARE 3.6.5 | Compare | Compare | No database chosen | No database chosen | SchemaCompare.Desktop.ViewModels.ProjectViewModel | No databases chosen yet | the database to copy from | Source database | Database | No database chosen | the database that changes | Target database | Database | No database chosen | Compare | Compare | Choose the source database. Compare stays dead until both sides name a database. | ctrl+z undo · space ticks · F5 compares
+COLD LAUNCH names: ICS | ICS COMPARE 3.6.5 | Recent pairs, snapshots, about the program | … | no pair chosen yet | Switch between the light and dark theme | not in target | 0 | only in target | 0 | different | 0 | identical | 0 | Find an object | Find an object… | Compare | Compare | Show the script | Script | Save the script to a file | Save script | Which object types the list, the script and Apply cover | Types | Ready | Run on target... | Run on target... | SOURCE | No database chosen | no server yet · Windows login | 0 objects | TARGET | No database chosen | no server yet · Windows login | Swap source and target | ⇆ | Saved pairs | 1 pair | Saved pairs | SchemaCompare.Desktop.ViewModels.ProjectViewModel
+COLD: no settings, no ICS_LAYOUT
+cold launch: pid 7760 handle=True elements=80
+- photographed s1-cold-pair.png
+GATE FileVersion: 3.6.5.0
+GATE version text: ICS COMPARE 3.6.5
+GATE exception text: 0
+ITEM6 cold KEY COUNT: 0 :: 
+WARM: saved pair, no ICS_LAYOUT
+warm launch: pid 1208 handle=True elements=80
+- photographed s2-strip-default.png
+ITEM6 warm KEY COUNT: 0 :: 
+ITEM2 at default size BUTTONS 18: Recent pairs, snapshots, about the program|id=MoreMenu|enabled=True|151,27 31x21 ; Switch between the light and dark theme|id=ToggleTheme|enabled=True|963,25 51x25 ; not in target|id=PillNotInTarget|enabled=True|661,59 42x26 ; only in target|id=PillOnlyInTarget|enabled=True|707,59 42x26 ; different|id=PillDifferent|enabled=True|753,59 42x26 ; identical|id=PillIdentical|enabled=True|799,59 42x26 ; Compare|id=Compare|enabled=True|8,59 96x28 ; Show the script|id=ShowScript|enabled=True|110,60 69x26 ; Save the script to a file|id=SaveScript|enabled=False|185,60 94x26 ; Which object types the list, the script and Apply cover|id=TypeFilter|enabled=True|285,60 68x26 ; Run on target...|id=RunOnTarget|enabled=False|891,59 117x26 ; Swap source and target|id=SwapSides|enabled=True|988,93 24x29 ; Run this pair|id=|enabled=True|340,166 41x19 ; Source database|id=SourcePill|enabled=True|405,159 287x104 ; Copy this side to the target|id=CopySourceToTargetPair|enabled=True|413,267 97x21 ; Target database|id=TargetPill|enabled=True|725,158 288x104 ; Copy this side to the source|id=CopyTargetToSourcePair|enabled=True|733,266 100x21 ; Compare|id=ComparePair|enabled=True|403,640 120x30
+ITEM1 pair text: Recent pairs, snapshots, about the program | Rig654Source → Rig654Target | Rig654Source | Rig654Target | Saved pairs | 1 pair | Saved pairs | Rig654Source  →  Rig654Target | (localdb)\MSSQLLocalDB  ·  never | Run this pair | Rig654Source | Rig654Target
+ITEM3 pills before: not in target | only in target | different | identical counters missing/missing/missing/missing
+ITEM7 after Run grid present: True
+ITEM1 after compare counters: notInTarget=missing onlyInTarget=missing different=missing identical=missing status=missing
+ITEM7 footer: 8 of 9 objects selected | 1 removal from the target starts unticked. 3906 identical objects are hidden. Nothing has been run. Read at 11:04:09.
+ITEM7 full grid rows 9: T | T | T | T | T | F | P | P | V
+ITEM1 full grid list rows=9
+- photographed s3-results.png
+- photographed s5-strip-1024.png
+ITEM1 window rect at 1024: 1024x700
+ITEM2 at 1024 BUTTONS 23: Recent pairs, snapshots, about the program|id=MoreMenu|enabled=True|159,35 31x21 ; Switch between the light and dark theme|id=ToggleTheme|enabled=True|955,33 51x25 ; not in target|id=PillNotInTarget|enabled=True|669,67 40x26 ; only in target|id=PillOnlyInTarget|enabled=True|713,67 40x26 ; different|id=PillDifferent|enabled=True|757,67 42x26 ; identical|id=PillIdentical|enabled=True|803,67 60x26 ; Compare|id=Compare|enabled=True|16,67 96x28 ; Show the script|id=ShowScript|enabled=True|118,68 69x26 ; Save the script to a file|id=SaveScript|enabled=True|193,68 94x26 ; Which object types the list, the script and Apply cover|id=TypeFilter|enabled=True|293,68 68x26 ; Run on target...|id=RunOnTarget|enabled=True|874,67 117x26 ; Swap source and target|id=SwapSides|enabled=True|980,101 24x29 ; Fold or unfold this group|id=GroupExpander|enabled=True|40,158 16x16 ; Fold or unfold this group|id=GroupExpander|enabled=True|40,206 16x16 ; Fold or unfold this group|id=GroupExpander|enabled=True|40,254 16x16 ; SQL|id=|enabled=True|16,422 45x21 ; Columns|id=|enabled=True|62,422 67x21 ; Indexes|id=|enabled=True|130,422 61x21 ; Foreign keys|id=|enabled=True|192,422 84x21 ; Constraints|id=|enabled=True|277,422 78x21 ; Triggers|id=|enabled=True|356,422 63x21 ; Properties|id=|enabled=True|420,422 73x21 ; Permissions|id=|enabled=True|494,422 80x21
+ITEM5 at 1024 band: product-name strings=1 :: ICS COMPARE 3.6.5 :: menu buttons=1
+ITEM5 at 1024 band pair line: Recent pairs, snapshots, about the program | Rig654Source → Rig654Target | Rig654Source | (localdb)\MSSQLLocalDB · Windows login | Rig654Target | (localdb)\MSSQLLocalDB · Windows login | Rig654Source | Rig654Target
+ITEM1 at 1024 PillNotInTarget: name=[not in target] help=[Objects that exist only in the source] rect=669,67 40x26 children=1 :: [Text]1
+ITEM1 at 1024 PillOnlyInTarget: name=[only in target] help=[Objects that exist only in the target] rect=713,67 40x26 children=1 :: [Text]1
+ITEM1 at 1024 PillDifferent: name=[different] help=[Objects on both sides that differ] rect=757,67 42x26 children=1 :: [Text]7
+ITEM1 at 1024 PillIdentical: name=[identical] help=[Objects that came back the same] rect=803,67 60x26 children=1 :: [Text]3906
+ITEM1 scrollbars in the strip region: 1 ::  at 1006,155 10x261
+ITEM1 counters at 1024 counters: notInTarget=missing onlyInTarget=missing different=missing identical=missing status=missing
+ITEM1 group bars: All 1 selected | None selected | All 7 selected
+ITEM2 pill different element: name=[different] id=[PillDifferent] type=ControlType.Button enabled=True rect=757,67 42x26
+ITEM2 pill only in target element: name=[only in target] id=[PillOnlyInTarget] type=ControlType.Button enabled=True rect=713,67 40x26
+ITEM2 pill not in target element: name=[not in target] id=[PillNotInTarget] type=ControlType.Button enabled=True rect=669,67 40x26
+ITEM2 pill identical element: name=[identical] id=[PillIdentical] type=ControlType.Button enabled=True rect=803,67 60x26
+- photographed s6-pill-different.png
+ITEM2 counters while filtered to different counters: notInTarget=missing onlyInTarget=missing different=missing identical=missing status=missing
+ITEM2 while filtered to different footer: 8 of 9 objects selected | 1 removal from the target starts unticked. 3906 identical objects are hidden. Nothing has been run. Read at 11:04:09.
+ITEM2 while filtered to different group bars: All 7 selected
+ITEM2 rows while filtered to different rows 7: T | T | T | F | P | P | V
+ITEM2 rows while filtered to different: 7
+- photographed s7-pill-cleared.png
+ITEM2 counters after clearing the pill counters: notInTarget=missing onlyInTarget=missing different=missing identical=missing status=missing
+ITEM2 rows after clearing the pill: 9
+ITEM2 rows after clearing rows 9: T | T | T | T | T | F | P | P | V
+ITEM2 rows with different active: 7
+- photographed s8-pill-other.png
+ITEM2 counters with only in target clicked second counters: notInTarget=missing onlyInTarget=missing different=missing identical=missing status=missing
+ITEM2 with only in target clicked second footer: 8 of 9 objects selected | 1 removal from the target starts unticked. 3906 identical objects are hidden. Nothing has been run. Read at 11:04:09.
+ITEM2 with only in target clicked second group bars: None selected
+ITEM2 rows with only in target clicked second: 1
+ITEM2 rows with only in target clicked second rows 1: T
+ITEM2 rows after clearing the second pill: 9
+- photographed tip-ITEM3pilldifferent.png
+ITEM3 pill different tooltip: help-text=[Objects on both sides that differ] tips seen=2 :: tooltip:Objects on both sides that differ | in-window:Objects on both sides that differ
+ITEM3 a button with no label: none
+ITEM3 label-less button tooltip: nothing to hover
+ITEM4 search box: name=[Find an object] id=[ObjectSearch] type=ControlType.Edit enabled=True rect=397,73 90x15
+ITEM4 detail before search: T010 | T010 | T010 | Update · 1 change
+ITEM4 typed T01
+- photographed s9-search-T01.png
+ITEM4 rows for T01 rows 10: T | T | T | T | T | T | T | T | T | T
+ITEM4 rows for T01: 10 against 9 before the search
+ITEM4 count line while filtered: 10 of 3,915 objects | 1 of 10 selected | 8 of 9 objects selected
+ITEM4 count line parsed: shown=10 total=3915 shown-not-more-than-total=True total-equals-full-rows=False
+ITEM4 status while filtered: missing
+ITEM4 cleared the search
+- photographed s10-search-cleared.png
+ITEM4 rows after clearing rows 9: T | T | T | T | T | F | P | P | V
+ITEM4 rows after clearing: 9 against 9 before the search
+ITEM4 detail after clearing: All 1 selected | None selected | All 7 selected | T010 | T010 | T010 | Update · 1 change | 8 of 9 objects selected
+ITEM4 selection after clearing: SchemaCompare.Desktop.ViewModels.GridRowViewModel
+ITEM2+4 pill different first, rows=7
+ITEM2+4 typed T01 with the pill on
+- photographed s9b-pill-and-search.png
+ITEM2+4 rows with pill and search rows 1: T
+ITEM2+4 rows with pill and search: 1
+ITEM2+4 count line with pill and search: 1 of 3,915 objects | 8 of 9 objects selected
+ITEM2+4 with pill and search footer: 8 of 9 objects selected | 1 removal from the target starts unticked. 3906 identical objects are hidden. Nothing has been run. Read at 11:04:09.
+ITEM2+4 with pill and search group bars: All 1 selected
+ITEM2+4 cleared the search with the pill still on
+- photographed s9c-pill-only-after-search.png
+ITEM2+4 rows after clearing the search with the pill on: 7
+ITEM2+4 after clearing the search with the pill on footer: 8 of 9 objects selected | 1 removal from the target starts unticked. 3906 identical objects are hidden. Nothing has been run. Read at 11:04:09.
+ITEM2+4 rows after clearing both: 9
+ITEM7 detail header: T010 | T010 | T010 | Update · 1 change
+ITEM7 detail tick before: On
+ITEM7 detail tick after one click: Off
+ITEM7 after the detail tick footer: 7 of 9 objects selected | 1 removal from the target starts unticked. 3906 identical objects are hidden. Nothing has been run. Read at 11:04:09.
+ITEM7 detail tick after a second click: On
+ITEM7 after the second detail tick footer: 8 of 9 objects selected | 1 removal from the target starts unticked. 3906 identical objects are hidden. Nothing has been run. Read at 11:04:09.
+ITEM7 after the group toggle footer: 1 of 9 objects selected | 1 removal from the target starts unticked. 3906 identical objects are hidden. Nothing has been run. Read at 11:04:09.
+ITEM7 rows after the group toggle: 9
+ITEM7 after ctrl+z footer: 8 of 9 objects selected | 1 removal from the target starts unticked. 3906 identical objects are hidden. Nothing has been run. Read at 11:04:09.
+ITEM7 rows after ctrl+z: 9
+ITEM7 tab SQL source=[CREATE TABLE [dbo].[T010] ( /     [Id] int NOT NULL, /     [Name] nvarchar(80) NULL, /     [Code] int NOT NULL CONSTRAINT [DF_T010_Code] DEFAULT ((0)), /     [State] tinyint NOT NULL CONSTRAINT [DF_T010_State] DEFAULT ((0)), / ⋯  7 lines] target=[CREATE TABLE [dbo].[T010] ( /     [Id] int NOT NULL, /     [Name] nvarchar(40) NULL, /     [Code] int NOT NULL CONSTRAINT [DF_T010_Code] DEFAULT ((0)), /     [State] tinyint NOT NULL CONSTRAINT [DF_T010_State] DEFAULT ((0)), / ⋯  7 lines]
+ITEM7 tab Columns source=[Id  int  not null / Name  nvarchar(80)  null / Code  int  not null  default ((0)) / State  tinyint  not null  default ((0)) / Payload  decimal(18,2)  null / CreatedAt  datetime2(3)  not null  default (sysutcdatetime()) / IsActive  bit  not null  default ((1))] target=[Id  int  not null / Name  nvarchar(40)  null / Code  int  not null  default ((0)) / State  tinyint  not null  default ((0)) / Payload  decimal(18,2)  null / CreatedAt  datetime2(3)  not null  default (sysutcdatetime()) / IsActive  bit  not null  default ((1))]
+ITEM7 tab Indexes source=[IX_T010  NONCLUSTERED  (Code) / PK_T010  primary key  CLUSTERED  (Id)] target=[IX_T010  NONCLUSTERED  (Code) / PK_T010  primary key  CLUSTERED  (Id)]
+ITEM7 tab Foreign keys source=[no foreign keys on either side] target=[no foreign keys on either side]
+ITEM7 tab Constraints source=[CK_T010_Code  check (([Code]>=(0)))] target=[CK_T010_Code  check (([Code]>=(0)))]
+ITEM7 tab Triggers source=[no triggers on this object on either side] target=[no triggers on this object on either side]
+ITEM7 tab Properties source=[type  Table / schema  dbo / name  T010 / database  Rig654Source / server  runnervm97w80\LOCALDB#B23F1CF8 / columns  7 / indexes  2 / foreign keys  0 / checks  1] target=[type  Table / schema  dbo / name  T010 / database  Rig654Target / server  runnervm97w80\LOCALDB#B23F1CF8 / columns  7 / indexes  2 / foreign keys  0 / checks  1]
+ITEM7 tab Permissions source=[no grants on this object on either side] target=[no grants on this object on either side]
+- photographed s13-tabs.png
+ITEM6 more button: name=[Recent pairs, snapshots, about the program] id=[MoreMenu] type=ControlType.Button enabled=True rect=159,35 31x21
+- photographed s11-more-menu.png
+ITEM6 menu entries seen: Recent pairs, snapshots, about the program | Show the script | Script | Save the script to a file | Save script | Which object types the list, the script and Apply cover | Include this object in the script | in the script · object 2 of 9 | Recent pairs | Show the script | Show the script | Snapshots | Snapshots | About ICS COMPARE | About ICS COMPARE
+ITEM6 item Recent pairs: name=[Recent pairs] id=[] type=ControlType.Text enabled=True rect=379,130 276x13
+ITEM6 after Recent pairs: 7 new names, 0 gone :: new=About ICS COMPARE | Recent pairs | Rig654Source  →  Rig654Target | SchemaCompare.Desktop.ViewModels.ProjectViewModel | Snapshots | Source to target | Target to source :: gone=
+- photographed s12-Recentpairs.png
+ITEM6 after Recent pairs: grid present=True elements=199 rows=9
+ITEM6 after Recent pairs counters: notInTarget=missing onlyInTarget=missing different=missing identical=missing status=missing
+ITEM6 item Copy to target: none
+ITEM6 item Copy to source: none
+ITEM6 item script: name=[Show the script] id=[ShowScript] type=ControlType.Button enabled=True rect=118,68 69x26
+ITEM6 after script: 1 new names, 0 gone :: new=The script of the ticked objects :: gone=
+- photographed s12-script.png
+ITEM6 after script: grid present=True elements=189 rows=9
+ITEM6 after script counters: notInTarget=missing onlyInTarget=missing different=missing identical=missing status=missing
+ITEM6 item Snapshots: name=[Snapshots] id=[Snapshots] type=ControlType.Button enabled=True rect=369,268 286x27
+ITEM6 after Snapshots: 15 new names, 0 gone :: new=About ICS COMPARE | Close | Compare with the database | Compared 4912 objects · 9 changed · 3.5 s | Delete | Recent pairs | Rig654Source  →  Rig654Target | Save current source as snapshot | Save the source schema now, then compare the database against it later - only the database is read. | SchemaCompare.Desktop.ViewModels.ProjectViewModel | Show the definitions | Snapshots | Snapshots — ICS COMPARE | Source to target :: gone=
+- photographed s12-Snapshots.png
+ITEM6 after Snapshots: grid present=True elements=218 rows=9
+ITEM6 after Snapshots counters: notInTarget=missing onlyInTarget=missing different=missing identical=missing status=missing
+ITEM6 item About: name=[About ICS COMPARE] id=[About] type=ControlType.Button enabled=True rect=369,295 286x27
+ITEM6 after About: 5 new names, 0 gone :: new=About | Close | Compares the schemas of two SQL Server databases and writes the script that makes the target match the source.
+
+Nothing is read until you press Compare, and nothing is written to a database unless you choose Run on target and confirm. | ICS COMPARE - Databases | Version 3.6.5 :: gone=
+- photographed s12-About.png
+ITEM6 after About: grid present=True elements=196 rows=9
+ITEM6 after About counters: notInTarget=missing onlyInTarget=missing different=missing identical=missing status=missing
+- photographed s14-final-1024.png
+ITEM7 final counters: missing/missing/missing/missing
