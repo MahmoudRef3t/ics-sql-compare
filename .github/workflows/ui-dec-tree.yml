@@ -24,9 +24,9 @@ jobs:
         run: |
           Add-Type -AssemblyName System.IO.Compression | Out-Null
           New-Item -ItemType Directory -Force -Path app | Out-Null
-          $expected = 'A725BEA328C88305C936D7649136BEBC77FB132E049E4E1C21DC34FE51131F4C'
+          $expected = '27AE0F84EA880BB2B5E4F1D75C130B7D72CD5AA0EC031EE61FFBF41AE0022C09'
           $exePath = 'app/IcsCompare.exe'
-          $chunks = @(Get-ChildItem -Path . -Filter 'b354-chunk-*.b64' -File | Sort-Object Name)
+          $chunks = @(Get-ChildItem -Path . -Filter 'b355-chunk-*.b64' -File | Sort-Object Name)
           if ($chunks.Count -eq 0) { throw 'no build chunks on the branch, so there is nothing to launch' }
           Write-Host ('assembling the build from ' + $chunks.Count + ' base64 chunks')
           $b64 = (($chunks | ForEach-Object { (Get-Content -LiteralPath $_.FullName -Raw) }) -join '') -replace '\s', ''
@@ -51,7 +51,7 @@ jobs:
         shell: powershell
         run: |
           $ErrorActionPreference = 'Stop'
-          $out = 'ci/evidence-dec-tree-a725bea3'
+          $out = 'ci/evidence-dec-tree-877ebac2'
           New-Item -ItemType Directory -Force -Path $out | Out-Null
           $script:lines = @()
           @'
@@ -966,7 +966,7 @@ jobs:
         run: |
           git config user.email 'actions@github.com'
           git config user.name 'ui-matrix'
-          git add -f ci/evidence-dec-tree-a725bea3
+          git add -f ci/evidence-dec-tree-877ebac2
           git commit -m 'evidence: the launch of the build under test [skip ci]'
           if ($LASTEXITCODE -ne 0) { Write-Host 'nothing new to commit' }
           git pull --rebase origin ci/windows-ui-smoke
@@ -976,6 +976,6 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: launch-evidence-dec-tree-a725bea3
-          path: ci/evidence-dec-tree-a725bea3
+          name: launch-evidence-dec-tree-877ebac2
+          path: ci/evidence-dec-tree-877ebac2
           if-no-files-found: warn
