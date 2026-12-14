@@ -13,7 +13,7 @@ script lines: 138  blocks: 9  create=3 alter=3 drop=2
    script2 lines: 121  remaining: 0
 --- performance: 1200 tables + 300 procedures ---
    objects: 1500  differences: 600
-   compare: 16 ms   script: 49 ms   script lines: 3917
+   compare: 37 ms   script: 28 ms   script lines: 3917
 --- option audit: every option on the screen must change the output ---
 ok    option changes output: SortColumnsBy
 ok    option changes output: PreserveColumnOrder
