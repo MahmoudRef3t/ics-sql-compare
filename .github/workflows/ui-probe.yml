@@ -975,8 +975,17 @@ jobs:
                   } catch {}
                   Note ('Script controls found with the menu open, excluding Save: ' + $cands.Count)
                   Note ('Every name on screen with the menu open: ' + (((Names $main) | Where-Object { $_ }) -join ' ; '))
+                  $named = @()
+                  try {
+                      $root=[System.Windows.Automation.AutomationElement]::FromHandle($main)
+                      foreach ($el in $root.FindAll([System.Windows.Automation.TreeScope]::Descendants,[System.Windows.Automation.Condition]::TrueCondition)) {
+                          try { $c=$el.Current; if ($c.AutomationId -eq 'ToggleScriptPane' -and $c.ControlType.ProgrammaticName -eq 'ControlType.Button') { $named += $el } } catch {}
+                      }
+                  } catch {}
+                  Note ('Controls carrying the ToggleScriptPane id: ' + $named.Count)
                   if ($cands.Count -gt 0) {
                       $pick = $cands[0]
+                      if ($named.Count -gt 0) { $pick = $named[0] }
                       Note ('Pressing: ' + $pick.Current.Name)
                       Click-El2 $pick
                       Park $main
@@ -1008,7 +1017,8 @@ jobs:
                   Start-Sleep -Milliseconds 700
                   Note ('After the second Leave this out: ' + (((All-Like $main '(?i)decided') | Select-Object -First 3) -join ' ; '))
                   [void][W]::SetForegroundWindow($main); Start-Sleep -Milliseconds 300
-                  Note ('Focus before ctrl z: ' + (Focus-Info))
+                  [W]::Click(500,300); Start-Sleep -Milliseconds 400
+                  Note ('Focus before ctrl z, after clicking the card body: ' + (Focus-Info))
                   [System.Windows.Forms.SendKeys]::SendWait('^z')
                   Start-Sleep -Milliseconds 900
                   Note ('After ctrl z: ' + (((All-Like $main '(?i)decided') | Select-Object -First 3) -join ' ; ') + ' | focus ' + (Focus-Info))
