@@ -1,0 +1,76 @@
+﻿Seed generator written: 9264 bytes, sha256 FB06F138B8DAF2E225DD58CF0A91A25EAD418943921E1D20225C5D712AE12974
+Seed scripts generated in 0.8 s
+Seeded Rig654Source in 16.5 s from 6180058 bytes of script
+Seed facts Rig654Source tables/views/procs/functions/module chars: 577|83|3240|14|5813480
+Seeded Rig654Target in 15.6 s from 6180078 bytes of script
+Seed facts Rig654Target tables/views/procs/functions/module chars: 577|83|3240|14|5813487
+COLD BLOCK START
+COLD LAUNCH: no ICS_LAYOUT variable and no settings folder
+COLD LAUNCH handle found=True elements=88 exited=False
+COLD LAUNCH surface: ObjectTable=False QueueStepText=False FlowStepText=False
+- photographed co-01-cold-launch.png
+COLD LAUNCH body probe: ICS COMPARE 3.6.3 | Compare | Compare | No database chosen | No database chosen | SchemaCompare.Desktop.ViewModels.ProjectViewModel | No databases chosen yet | the database to copy from | Source database | Database | No database chosen | the database that changes | Target database | Database | No database chosen | Compare | Compare | Choose the source database. Compare stays dead until both sides name a database. | ctrl+z undo · space ticks · F5 compares
+COLD LAUNCH names: IC | ICS | ICS COMPARE 3.6.3 | Recent pairs, snapshots, about the program | … | no pair chosen yet | Switch between the light and dark theme | not in target | 0 | not in target | only in target | 0 | only in target | different | 0 | different | identical | 0 | identical | Find an object | Find an object… | Compare | Compare | Show the script | Script | Save the script to a file | Save script | Which object types the list, the script and Apply cover | Types | Ready | Run on target... | Run on target... | SOURCE | No database chosen | no server yet · Windows login | 0 objects | TARGET | No database chosen | no server yet · Windows login | Swap source and target
+COLD: no settings, no ICS_LAYOUT
+cold launch: pid 8464 handle=True elements=88
+- photographed s1-cold-pair.png
+GATE FileVersion: 3.6.3.0
+GATE version text: ICS COMPARE 3.6.3
+GATE exception text: 0
+ITEM6 cold KEY COUNT: 0 :: 
+WARM: saved pair, no ICS_LAYOUT
+warm launch: pid 5208 handle=True elements=88
+- photographed s2-strip-default.png
+ITEM6 warm KEY COUNT: 0 :: 
+ITEM2 at default size BUTTONS 18: Recent pairs, snapshots, about the program|id=MoreMenu|enabled=True|177,27 31x21 ; Switch between the light and dark theme|id=ToggleTheme|enabled=True|963,25 51x25 ; not in target|id=PillNotInTarget|enabled=True|8,55 103x26 ; only in target|id=PillOnlyInTarget|enabled=True|115,55 107x26 ; different|id=PillDifferent|enabled=True|226,55 86x26 ; identical|id=PillIdentical|enabled=True|316,55 85x26 ; Compare|id=Compare|enabled=True|515,59 96x28 ; Show the script|id=ShowScript|enabled=True|617,60 69x26 ; Save the script to a file|id=SaveScript|enabled=False|692,60 94x26 ; Which object types the list, the script and Apply cover|id=TypeFilter|enabled=True|792,60 68x26 ; Run on target...|id=RunOnTarget|enabled=False|899,59 117x26 ; Swap source and target|id=SwapSides|enabled=True|988,93 24x29 ; Run this pair|id=|enabled=True|340,166 41x19 ; Source database|id=SourcePill|enabled=True|405,159 287x104 ; Copy this side to the target|id=CopySourceToTargetPair|enabled=True|413,267 97x21 ; Target database|id=TargetPill|enabled=True|725,158 288x104 ; Copy this side to the source|id=CopyTargetToSourcePair|enabled=True|733,266 100x21 ; Compare|id=ComparePair|enabled=True|403,640 120x30
+ITEM1 pair text: Recent pairs, snapshots, about the program | Rig654Source → Rig654Target | Rig654Source | Rig654Target | Saved pairs | 1 pair | Saved pairs | Rig654Source  →  Rig654Target | (localdb)\MSSQLLocalDB  ·  never | Run this pair | Rig654Source | Rig654Target
+ITEM3 pills before: not in target | not in target | only in target | only in target | different | different | identical | identical counters missing/missing/missing/missing
+ITEM7 after Run grid present: False
+ITEM3 counters after compare: missing/missing/missing/missing
+ITEM7 footer: 8 of 9 objects selected | 1 removal from the target starts unticked. 3906 identical objects are hidden. Nothing has been run. Read at 10:16:41.
+ITEM7 full grid rows 9: T | T | T | T | T | F | P | P | V
+- photographed s3-results.png
+- photographed s4-strip-1400.png
+ITEM1 at 1400 BUTTONS 23: Recent pairs, snapshots, about the program|id=MoreMenu|enabled=True|177,27 31x21 ; Switch between the light and dark theme|id=ToggleTheme|enabled=True|963,25 51x25 ; not in target|id=PillNotInTarget|enabled=True|8,55 101x26 ; only in target|id=PillOnlyInTarget|enabled=True|113,55 105x26 ; different|id=PillDifferent|enabled=True|222,55 86x26 ; identical|id=PillIdentical|enabled=True|312,55 103x26 ; Compare|id=Compare|enabled=True|554,59 96x28 ; Show the script|id=ShowScript|enabled=True|656,60 69x26 ; Save the script to a file|id=SaveScript|enabled=True|731,60 94x26 ; Which object types the list, the script and Apply cover|id=TypeFilter|enabled=True|831,60 68x26 ; Run on target...|id=RunOnTarget|enabled=True|899,59 117x26 ; Swap source and target|id=SwapSides|enabled=True|988,93 24x29 ; Fold or unfold this group|id=GroupExpander|enabled=True|32,150 16x16 ; Fold or unfold this group|id=GroupExpander|enabled=True|32,198 16x16 ; Fold or unfold this group|id=GroupExpander|enabled=True|32,246 16x16 ; SQL|id=|enabled=True|8,414 45x21 ; Columns|id=|enabled=True|54,414 67x21 ; Indexes|id=|enabled=True|122,414 61x21 ; Foreign keys|id=|enabled=True|184,414 84x21 ; Constraints|id=|enabled=True|269,414 78x21 ; Triggers|id=|enabled=True|348,414 63x21 ; Properties|id=|enabled=True|412,414 73x21 ; Permissions|id=|enabled=True|486,414 80x21
+ITEM1 at 1400 pills: not in target | not in target | only in target | only in target | different | different | identical | identical | Not in target | Not in target | Only in target | Only in target | Different | Different
+- photographed s5-strip-1024.png
+ITEM1 at 1024 BUTTONS 23: Recent pairs, snapshots, about the program|id=MoreMenu|enabled=True|185,35 31x21 ; Switch between the light and dark theme|id=ToggleTheme|enabled=True|955,33 51x25 ; not in target|id=PillNotInTarget|enabled=True|16,63 101x26 ; only in target|id=PillOnlyInTarget|enabled=True|121,63 105x26 ; different|id=PillDifferent|enabled=True|230,63 86x26 ; identical|id=PillIdentical|enabled=True|320,63 103x26 ; Compare|id=Compare|enabled=True|546,67 96x28 ; Show the script|id=ShowScript|enabled=True|648,68 69x26 ; Save the script to a file|id=SaveScript|enabled=True|723,68 94x26 ; Which object types the list, the script and Apply cover|id=TypeFilter|enabled=True|823,68 68x26 ; Run on target...|id=RunOnTarget|enabled=True|891,67 117x26 ; Swap source and target|id=SwapSides|enabled=True|980,101 24x29 ; Fold or unfold this group|id=GroupExpander|enabled=True|40,158 16x16 ; Fold or unfold this group|id=GroupExpander|enabled=True|40,206 16x16 ; Fold or unfold this group|id=GroupExpander|enabled=True|40,254 16x16 ; SQL|id=|enabled=True|16,422 45x21 ; Columns|id=|enabled=True|62,422 67x21 ; Indexes|id=|enabled=True|130,422 61x21 ; Foreign keys|id=|enabled=True|192,422 84x21 ; Constraints|id=|enabled=True|277,422 78x21 ; Triggers|id=|enabled=True|356,422 63x21 ; Properties|id=|enabled=True|420,422 73x21 ; Permissions|id=|enabled=True|494,422 80x21
+ITEM1 at 1024 pills: not in target | not in target | only in target | only in target | different | different | identical | identical | Not in target | Not in target | Only in target | Only in target | Different | Different
+ITEM3 different pill: name=[different] id=[PillDifferent] type=ControlType.Button enabled=True rect=230,63 86x26
+- photographed s6-pill-different.png
+ITEM3 counters while filtered: missing/missing/missing/missing
+ITEM3 filtered to different rows 9: T | T | T | T | T | F | P | P | V
+- photographed s7-pill-cleared.png
+ITEM3 after clearing the pill rows 9: T | T | T | T | T | F | P | P | V
+- photographed s8-pill-other.png
+ITEM3 with only in target rows 9: T | T | T | T | T | F | P | P | V
+ITEM4 search box: name=[Find an object] id=[ObjectSearch] type=ControlType.Edit enabled=True rect=260,73 190x15
+ITEM4 detail before search: T010 | T010 | T010 | Update · 1 change
+ITEM4 typed T01
+- photographed s9-search-T01.png
+ITEM4 rows for T01 rows 10: T | T | T | T | T | T | T | T | T | T
+ITEM4 cleared the search
+- photographed s10-search-cleared.png
+ITEM4 rows after clearing rows 9: T | T | T | T | T | F | P | P | V
+ITEM4 detail after clearing: All 1 selected | None selected | All 7 selected | T010 | T010 | T010 | Update · 1 change | 8 of 9 objects selected
+ITEM5 more button: name=[Recent pairs, snapshots, about the program] id=[MoreMenu] type=ControlType.Button enabled=True rect=185,35 31x21
+- photographed s11-more-menu.png
+ITEM5 menu items: Recent pairs, snapshots, about the program | Recent pairs | Snapshots | Snapshots | About ICS COMPARE | About ICS COMPARE
+ITEM5 item Recent pairs: name=[Recent pairs] id=[] type=ControlType.Text enabled=True rect=379,130 276x13
+ITEM5 after Recent pairs: elements 211 names Recent pairs, snapshots, about the program | Recent pairs
+- photographed s12-Recentpairs.png
+ITEM5 item Snapshots: none
+ITEM5 item History: none
+ITEM5 item About: none
+ITEM7 detail header: T010 | T010 | T010 | Update · 1 change
+ITEM7 detail tick before: On
+ITEM7 detail tick after: Off
+ITEM7 after the detail tick footer: 7 of 9 objects selected | 1 removal from the target starts unticked. 3906 identical objects are hidden. Nothing has been run. Read at 10:16:41.
+ITEM7 after the group toggle footer: 8 of 9 objects selected | 1 removal from the target starts unticked. 3906 identical objects are hidden. Nothing has been run. Read at 10:16:41.
+ITEM7 after ctrl+z footer: 7 of 9 objects selected | 1 removal from the target starts unticked. 3906 identical objects are hidden. Nothing has been run. Read at 10:16:41.
+ITEM7 tab Columns: [Id  int  not null / Name  nvarchar(80)  null / Code  int  not null  default ((0)) / State  tinyint  not null  default ((0)) / Payload  decimal(18,2)  null / CreatedAt  datetime2(3)  not null  default (sysutcdatetime()) / IsActive  bit  not null  default ((1))]
+ITEM7 tab Indexes: [IX_T010  NONCLUSTERED  (Code) / PK_T010  primary key  CLUSTERED  (Id)]
+ITEM7 tab Permissions: [no grants on this object on either side]
+- photographed s13-tabs.png
+- photographed s14-1024x700.png
+ITEM7 at 1024 BUTTONS 23: Recent pairs, snapshots, about the program|id=MoreMenu|enabled=True|185,35 31x21 ; Switch between the light and dark theme|id=ToggleTheme|enabled=True|955,33 51x25 ; not in target|id=PillNotInTarget|enabled=True|16,63 101x26 ; only in target|id=PillOnlyInTarget|enabled=True|121,63 105x26 ; different|id=PillDifferent|enabled=True|230,63 86x26 ; identical|id=PillIdentical|enabled=True|320,63 103x26 ; Compare|id=Compare|enabled=True|546,67 96x28 ; Show the script|id=ShowScript|enabled=True|648,68 69x26 ; Save the script to a file|id=SaveScript|enabled=True|723,68 94x26 ; Which object types the list, the script and Apply cover|id=TypeFilter|enabled=True|823,68 68x26 ; Run on target...|id=RunOnTarget|enabled=True|891,67 117x26 ; Swap source and target|id=SwapSides|enabled=True|980,101 24x29 ; Fold or unfold this group|id=GroupExpander|enabled=True|40,158 16x16 ; Fold or unfold this group|id=GroupExpander|enabled=True|40,206 16x16 ; Fold or unfold this group|id=GroupExpander|enabled=True|40,254 16x16 ; SQL|id=|enabled=True|16,422 44x21 ; Columns|id=|enabled=True|61,422 67x21 ; Indexes|id=|enabled=True|129,422 61x21 ; Foreign keys|id=|enabled=True|191,422 84x21 ; Constraints|id=|enabled=True|276,422 78x21 ; Triggers|id=|enabled=True|355,422 63x21 ; Properties|id=|enabled=True|419,422 73x21 ; Permissions|id=|enabled=True|493,422 84x21
