@@ -26,7 +26,7 @@ jobs:
           New-Item -ItemType Directory -Force -Path app | Out-Null
           $expected = 'D9650896940BBCD8A3AB74AA0068D012D6DFAEDB08DD09FE7354EEEBC587B7B5'
           $exePath = 'app/IcsCompare.exe'
-          $chunks = @(Get-ChildItem -Path . -Filter 'b358-chunk-*.b64' -File | Sort-Object Name)
+          $chunks = @(Get-ChildItem -Path . -Recurse -Filter 'b358-chunk-*.b64' -File | Sort-Object Name)
           if ($chunks.Count -eq 0) { throw 'no build chunks on the branch, so there is nothing to launch' }
           Write-Host ('assembling the build from ' + $chunks.Count + ' base64 chunks')
           $b64 = (($chunks | ForEach-Object { (Get-Content -LiteralPath $_.FullName -Raw) }) -join '') -replace '\s', ''
