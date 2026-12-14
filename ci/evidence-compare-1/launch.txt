@@ -1,0 +1,21 @@
+﻿Seed generator written: 9264 bytes, sha256 FB06F138B8DAF2E225DD58CF0A91A25EAD418943921E1D20225C5D712AE12974
+Seed scripts generated in 0.9 s
+Seeded Rig654Source in 16.1 s from 6180058 bytes of script
+Seed facts Rig654Source tables/views/procs/functions/module chars: 577|83|3240|14|5813480
+Seeded Rig654Target in 16 s from 6180078 bytes of script
+Seed facts Rig654Target tables/views/procs/functions/module chars: 577|83|3240|14|5813487
+COLD BLOCK START
+COLD LAUNCH: no ICS_LAYOUT variable and no settings folder
+COLD LAUNCH handle found=True elements=87 exited=False
+COLD LAUNCH surface: ObjectTable=False QueueStepText=False FlowStepText=False
+- photographed co-01-cold-launch.png
+COLD LAUNCH body probe: ICS COMPARE 3.6.2 | Compare | Compare | No database chosen | No database chosen | SchemaCompare.Desktop.ViewModels.ProjectViewModel | No databases chosen yet | the database to copy from | Source database | Database | No database chosen | the database that changes | Target database | Database | No database chosen | Compare | Compare | Choose the source database. Compare stays dead until both sides name a database. | ctrl+z undo · space ticks · F5 compares
+COLD LAUNCH names: ICS | ICS COMPARE 3.6.2 | File | Edit | View | Script | Tools | Recent pairs, snapshots, about the program | … | no pair chosen yet | Switch between the light and dark theme | − | 0 | not in target | + | 0 | only in target | ≠ | 0 | different | = | 0 | identical | Compare | Compare | Show the script | Script | Save the script to a file | Save script | Which object types the list, the script and Apply cover | Types | Ready | Run on target... | Run on target... | SOURCE | No database chosen | no server yet · Windows login | 0 objects | TARGET | No database chosen
+==== v342 START ====
+UNPACK chunks342: 14 chunks, sha 2F4A6A6036E35C8FA1D8E2F6CD031BF9F529BB0C5C4D1B565B775CE12B77B77C expected 2F4A6A6036E35C8FA1D8E2F6CD031BF9F529BB0C5C4D1B565B775CE12B77B77C match=True
+v342 launch: handle=True elements=39 exited=False
+- photographed v342-1-first.png
+v342 FileVersion: 3.4.2.0
+v342 window text: ICS COMPARE 3.4.2
+v342 first screen names: Changed objects | — | Changed objects | Nothing read yet | Different | — | Different | Only in source | — | Only in source | Only in target | — | Only in target | Ready | Run on target... | Run on target... | Save the script to a file | Save script | ICS COMPARE 3.4.2 | Databases | Source database | SOURCE | Rig654Source | (localdb)\MSSQLLocalDB · Windows login | ▾ | Target database | TARGET | Rig654Target | (localdb)\MSSQLLocalDB · Windows login | ▾
+v342 compare control: name=[Compare] id=[Compare] type=ControlType.Button enabled=True rect=789,23 96x59
