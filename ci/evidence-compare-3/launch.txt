@@ -1,0 +1,81 @@
+﻿Seed generator written: 9264 bytes, sha256 FB06F138B8DAF2E225DD58CF0A91A25EAD418943921E1D20225C5D712AE12974
+Seed scripts generated in 0.8 s
+Seeded Rig654Source in 14.6 s from 6180058 bytes of script
+Seed facts Rig654Source tables/views/procs/functions/module chars: 577|83|3240|14|5813480
+Seeded Rig654Target in 13.8 s from 6180078 bytes of script
+Seed facts Rig654Target tables/views/procs/functions/module chars: 577|83|3240|14|5813487
+COLD BLOCK START
+COLD LAUNCH: no ICS_LAYOUT variable and no settings folder
+COLD LAUNCH handle found=True elements=87 exited=False
+COLD LAUNCH surface: ObjectTable=False QueueStepText=False FlowStepText=False
+- photographed co-01-cold-launch.png
+COLD LAUNCH body probe: ICS COMPARE 3.6.2 | Compare | Compare | No database chosen | No database chosen | SchemaCompare.Desktop.ViewModels.ProjectViewModel | No databases chosen yet | the database to copy from | Source database | Database | No database chosen | the database that changes | Target database | Database | No database chosen | Compare | Compare | Choose the source database. Compare stays dead until both sides name a database. | ctrl+z undo · space ticks · F5 compares
+COLD LAUNCH names: ICS | ICS COMPARE 3.6.2 | File | Edit | View | Script | Tools | Recent pairs, snapshots, about the program | … | no pair chosen yet | Switch between the light and dark theme | − | 0 | not in target | + | 0 | only in target | ≠ | 0 | different | = | 0 | identical | Compare | Compare | Show the script | Script | Save the script to a file | Save script | Which object types the list, the script and Apply cover | Types | Ready | Run on target... | Run on target... | SOURCE | No database chosen | no server yet · Windows login | 0 objects | TARGET | No database chosen
+==== v342 START ====
+UNPACK chunks342: 14 chunks, sha 2F4A6A6036E35C8FA1D8E2F6CD031BF9F529BB0C5C4D1B565B775CE12B77B77C expected 2F4A6A6036E35C8FA1D8E2F6CD031BF9F529BB0C5C4D1B565B775CE12B77B77C match=True
+v342 launch: handle=True elements=39 exited=False
+- photographed v342-1-first.png
+v342 FileVersion: 3.4.2.0
+v342 window text: ICS COMPARE 3.4.2
+v342 first screen names: Changed objects | — | Changed objects | Nothing read yet | Different | — | Different | Only in source | — | Only in source | Only in target | — | Only in target | Ready | Run on target... | Run on target... | Save the script to a file | Save script | ICS COMPARE 3.4.2 | Databases | Source database | SOURCE | Rig654Source | (localdb)\MSSQLLocalDB · Windows login | ▾ | Target database | TARGET | Rig654Target | (localdb)\MSSQLLocalDB · Windows login | ▾
+v342 compare control: name=[Compare] id=[Compare] type=ControlType.Button enabled=True rect=789,23 96x59
+v342 compare: waited 1.8 s, elements 68 to 109, completion text [of 4,912 read · Rig654Source to Rig654Target · 2.9 s | Change 1 of 9 · 0 decided | 8 of 9 objects selected]
+- photographed v342-2-results.png
+v342 results names: OnlySource | OnlySource | T010 | T030 | T040 | OnlyTarget | F010 | P0010 | P0011 | 8 of 9 objects selected
+v342 row control: name=[OnlySource] id=[QueueCardName] type=ControlType.Text enabled=True rect=80,226 678x18
+- photographed v342-3-detail.png
+v342 detail pane: CREATE TABLE [dbo].[OnlySource] ( /     [Id] int NOT NULL, /     [Note] nvarchar(200) NULL, /     CONSTRAINT [PK__OnlySour__3214EC0747F1D92F] PRIMARY KEY CLUSTERED ([Id] ASC) / );
+v342 exception text: 0
+==== v342 END ====
+==== v350 START ====
+UNPACK chunks350: 14 chunks, sha 183BAE3AC99800BB9E1C44EECC39E8B412784441EB2BE6484C0507A4E2175DFF expected 183BAE3AC99800BB9E1C44EECC39E8B412784441EB2BE6484C0507A4E2175DFF match=True
+v350 launch: handle=False elements=-1 exited=False
+==== v350 NO WINDOW ====
+==== v359 START ====
+UNPACK chunks359: 14 chunks, sha 3E10B740C2E8F37281C2AB8384C4476C05834C456C70E723F4807F77DDF35AAF expected 3E10B740C2E8F37281C2AB8384C4476C05834C456C70E723F4807F77DDF35AAF match=True
+v359 launch: handle=True elements=42 exited=False
+- photographed v359-1-first.png
+v359 FileVersion: 3.5.9.0
+v359 window text: ICS COMPARE 3.5.9
+v359 first screen names: Changed objects | — | Changed objects | Nothing read yet | Different | — | Different | Only in source | — | Only in source | Only in target | — | Only in target | Press Compare to read both databases | Nothing is read until you do, and nothing is written until you run the script. | Ready | Run on target... | Run on target... | Save the script to a file | Save script | ICS COMPARE 3.5.9 | Databases | Source database | SOURCE | Rig654Source | (localdb)\MSSQLLocalDB · Windows login | ▾ | Target database | TARGET | Rig654Target
+v359 compare control: name=[Compare] id=[Compare] type=ControlType.Button enabled=True rect=789,23 96x59
+v359 compare: waited 1.8 s, elements 71 to 109, completion text [of 4,912 read · Rig654Source to Rig654Target · 2.6 s | 8 of 9 objects selected]
+- photographed v359-2-results.png
+v359 results names: 9 of 4,912 | OnlySource | T010 | T030 | T040 | OnlyTarget | F010 | P0010 | P0011 | 8 of 9 objects selected
+v359 row control: name=[OnlySource] id=[] type=ControlType.Text enabled=True rect=28,249 71x15
+- photographed v359-3-detail.png
+v359 detail pane: CREATE TABLE [dbo].[OnlySource] ( /     [Id] int NOT NULL, /     [Note] nvarchar(200) NULL, /     CONSTRAINT [PK__OnlySour__3214EC0747F1D92F] PRIMARY KEY CLUSTERED ([Id] ASC) / );
+v359 exception text: 0
+==== v359 END ====
+==== v361 START ====
+UNPACK chunks361: 14 chunks, sha 97952AD73234D30D56ACA74F314F7B972BFF4C4386766A738B549158C7F7CFFE expected 97952AD73234D30D56ACA74F314F7B972BFF4C4386766A738B549158C7F7CFFE match=True
+v361 launch: handle=True elements=87 exited=False
+- photographed v361-1-first.png
+v361 FileVersion: 3.6.1.0
+v361 window text: ICS COMPARE 3.6.1
+v361 first screen names: ICS | ICS COMPARE 3.6.1 | File | Edit | View | Script | Tools | Recent pairs, snapshots, about the program | … | Rig654Source → Rig654Target | Switch between the light and dark theme | − | 0 | not in target | + | 0 | only in target | ≠ | 0 | different | = | 0 | identical | Compare | Compare | Show the script | Script | Save the script to a file | Save script | Which object types the list, the script and Apply cover
+v361 compare control: name=[Compare] id=[Compare] type=ControlType.Button enabled=True rect=589,55 96x28
+v361 compare: waited 1.4 s, elements 111 to 111, completion text [0 of 0 steps]
+- photographed v361-2-results.png
+v361 results names: 
+v361 row control: none
+- photographed v361-3-detail.png
+v361 detail pane: none
+v361 exception text: 0
+==== v361 END ====
+==== v362 START ====
+UNPACK chunks362: 14 chunks, sha 39C1596D71291D1257B58D0990297D37A386BDE13053566A2773DDB0F05D4FD8 expected 39C1596D71291D1257B58D0990297D37A386BDE13053566A2773DDB0F05D4FD8 match=True
+v362 launch: handle=True elements=87 exited=False
+- photographed v362-1-first.png
+v362 FileVersion: 3.6.2.0
+v362 window text: ICS COMPARE 3.6.2
+v362 first screen names: ICS | ICS COMPARE 3.6.2 | File | Edit | View | Script | Tools | Recent pairs, snapshots, about the program | … | Rig654Source → Rig654Target | Switch between the light and dark theme | − | 0 | not in target | + | 0 | only in target | ≠ | 0 | different | = | 0 | identical | Compare | Compare | Show the script | Script | Save the script to a file | Save script | Which object types the list, the script and Apply cover
+v362 compare control: name=[Compare] id=[Compare] type=ControlType.Button enabled=True rect=589,55 96x28
+v362 compare: waited 1.4 s, elements 111 to 111, completion text [0 of 0 steps]
+- photographed v362-2-results.png
+v362 results names: 
+v362 row control: none
+- photographed v362-3-detail.png
+v362 detail pane: none
+v362 exception text: 0
+==== v362 END ====
