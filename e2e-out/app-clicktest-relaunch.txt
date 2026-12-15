@@ -6,6 +6,7 @@ PASS the Options button is not on screen
 PASS the project tab row is not on screen
 PASS the connect dialog still opens after the header change
 PASS the connect dialog offers a saved-connection picker when there is one :: 2
+PASS the connect dialog with saved connections was captured
 PASS the theme button turns dark mode on
 PASS the host receives setTheme
 PASS the theme button turns dark mode off again
@@ -17,10 +18,10 @@ PASS the Different chip keeps the changed rows and drops the rest :: ok 1
 PASS the All chip brings the whole list back :: 2
 PASS the Sync Script tab takes the click
 PASS the differences list is back on screen
-PASS no horizontal overflow at 1024x720 :: fits
-PASS no vertical overflow at 1024x720 :: fits
-PASS everything is on screen or inside a scroller at 1024x720 :: all reachable
-PASS the difference list and the object tree scroll at 1024x720 :: grows=ok tree=ok
+PASS no horizontal overflow at 1366x768 :: fits
+PASS no vertical overflow at 1366x768 :: fits
+PASS everything is on screen or inside a scroller at 1366x768 :: all reachable
+PASS the difference list and the object tree scroll at 1366x768 :: grows=ok tree=ok
 PASS no horizontal overflow at 1093x614 :: fits
 PASS no vertical overflow at 1093x614 :: fits
 PASS everything is on screen or inside a scroller at 1093x614 :: all reachable
