@@ -3,7 +3,7 @@ script lines: 138  blocks: 9  create=3 alter=3 drop=2
 --- options: IgnoreDefaults + IgnoreIndexes ---
 --- options: IgnoreComments/IgnoreScriptCase (modules equal) ---
 --- fixture 2: every change type ---
-   Table dbo.Customers [Different] Column changed: Name nvarchar(100) -> nvarchar(100); Column changed: Phone nvarchar(20) -> nvarchar(20); Column changed: Status varchar(20) -> varchar(20); Column changed: Status varchar(20) -> varchar(20); Column changed: Balance money -> decimal(18, 2); Column dropped: LegacyCode; Index added: PK_Customers; Index added: IX_Customers_Name; Index dropped: PK_Customers; Check added: CK_Customers_Balance; Check dropped: CK_Customers_Balance
+   Table dbo.Customers [Different] Column changed: Name collation Latin1_General_CS_AS -> Latin1_General_CI_AS; Column changed: Phone NOT NULL -> NULL; Column changed: Status varchar(20) -> varchar(20); Column changed: Status varchar(20) -> varchar(20); Column changed: Balance money -> decimal(18, 2); Column dropped: LegacyCode; Index added: PK_Customers; Index added: IX_Customers_Name; Index dropped: PK_Customers; Check added: CK_Customers_Balance; Check dropped: CK_Customers_Balance
    Table dbo.Orders [Different] Column added: Note nvarchar(200); Foreign key added: FK_Orders_Customers; Foreign key dropped: FK_Orders_Customers
    Table dbo.SourceOnlyTable [NotInTarget] Table does not exist in target
    Table dbo.TargetOnlyTable [NotInSource] Table does not exist in source
@@ -13,7 +13,7 @@ script lines: 138  blocks: 9  create=3 alter=3 drop=2
    script2 lines: 121  remaining: 0
 --- performance: 1200 tables + 300 procedures ---
    objects: 1500  differences: 600
-   compare: 37 ms   script: 28 ms   script lines: 3917
+   compare: 37 ms   script: 32 ms   script lines: 3917
 --- option audit: every option on the screen must change the output ---
 ok    option changes output: SortColumnsBy
 ok    option changes output: PreserveColumnOrder
