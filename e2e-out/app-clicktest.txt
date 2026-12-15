@@ -2,7 +2,10 @@ PASS the page reports ready
 PASS click SOURCE opens the connect dialog
 PASS Cancel closes the connect dialog
 PASS click TARGET opens the connect dialog for the target
-PASS click Options opens the options dialog
+PASS the Options button is not on screen
+PASS the project tab row is not on screen
+PASS the connect dialog still opens after the header change
+PASS the connect dialog offers a saved-connection picker when there is one :: 0
 PASS the theme button turns dark mode on
 PASS the host receives setTheme
 PASS the theme button turns dark mode off again
@@ -10,9 +13,26 @@ PASS Refresh without connections explains what is missing :: Connect both databa
 PASS Script without a compare explains what is missing :: Run a compare first
 PASS Execute without a script explains what is missing :: Generate the sync script first
 PASS a filter chip takes the click
+PASS the Different chip keeps the changed rows and drops the rest :: ok 1
+PASS the All chip brings the whole list back :: 2
 PASS the Sync Script tab takes the click
-PASS no horizontal overflow at width 1024 :: fits
-PASS no horizontal overflow at width 1093 :: fits
-PASS no horizontal overflow at width 1024 :: fits
+PASS the differences list is back on screen
+PASS no horizontal overflow at 1024x720 :: fits
+PASS no vertical overflow at 1024x720 :: fits
+PASS everything is on screen or inside a scroller at 1024x720 :: all reachable
+PASS the difference list and the object tree scroll at 1024x720 :: grows=ok tree=ok
+PASS no horizontal overflow at 1093x614 :: fits
+PASS no vertical overflow at 1093x614 :: fits
+PASS everything is on screen or inside a scroller at 1093x614 :: all reachable
+PASS the difference list and the object tree scroll at 1093x614 :: grows=ok tree=ok
+PASS no horizontal overflow at 1024x700 :: fits
+PASS no vertical overflow at 1024x700 :: fits
+PASS everything is on screen or inside a scroller at 1024x700 :: all reachable
+PASS the difference list and the object tree scroll at 1024x700 :: grows=ok tree=ok
+PASS no horizontal overflow at 1093x560 :: fits
+PASS no vertical overflow at 1093x560 :: fits
+PASS everything is on screen or inside a scroller at 1093x560 :: all reachable
+PASS the difference list and the object tree scroll at 1093x560 :: grows=ok tree=ok
+PASS every clickable control shows the pointer cursor :: ok
 PASS no javascript error reached the host
 CLICKTEST PASSED
