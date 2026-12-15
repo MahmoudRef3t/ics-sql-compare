@@ -13,7 +13,7 @@ jobs:
       - name: unpack sources
         shell: pwsh
         run: |
-          $b64 = ((Get-Content -Raw chunk-00.b64) + (Get-Content -Raw chunk-01.b64) + (Get-Content -Raw chunk-02.b64) + (Get-Content -Raw chunk-03.b64)) -replace "\s",""
+          $b64 = ((Get-ChildItem chunk-*.b64 | Sort-Object Name | ForEach-Object { Get-Content -Raw $_.FullName }) -join "") -replace "\s",""
           Write-Host ("b64 chars: " + $b64.Length)
           [IO.File]::WriteAllBytes("$PWD\src.zip", [Convert]::FromBase64String($b64))
           Expand-Archive -Path src.zip -DestinationPath . -Force
