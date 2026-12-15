@@ -1,0 +1,18 @@
+PASS the page reports ready
+PASS click SOURCE opens the connect dialog
+PASS Cancel closes the connect dialog
+PASS click TARGET opens the connect dialog for the target
+PASS click Options opens the options dialog
+PASS the theme button turns dark mode on
+PASS the host receives setTheme
+PASS the theme button turns dark mode off again
+PASS Refresh without connections explains what is missing :: Connect both databases first
+PASS Script without a compare explains what is missing :: Run a compare first
+PASS Execute without a script explains what is missing :: Generate the sync script first
+PASS a filter chip takes the click
+PASS the Sync Script tab takes the click
+PASS no horizontal overflow at width 1024 :: fits
+PASS no horizontal overflow at width 1093 :: fits
+PASS no horizontal overflow at width 1024 :: fits
+PASS no javascript error reached the host
+CLICKTEST PASSED

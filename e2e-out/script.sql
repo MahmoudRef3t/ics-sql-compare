@@ -1,8 +1,8 @@
 /* ==============================================================
    Synchronization Script  -  Compare DB
-   Generated : 2026-12-15 08:45:30
-   Apply To  : runnervm97w80\LOCALDB#B85942C8 / CompareB
-   From      : runnervm97w80\LOCALDB#B85942C8 / CompareA
+   Generated : 2026-12-15 09:16:53
+   Apply To  : runnervm97w80\LOCALDB#F5C61AB3 / CompareB
+   From      : runnervm97w80\LOCALDB#F5C61AB3 / CompareA
    Objects   : 11  (2 create, 7 alter, 2 drop)
    ============================================================== */
 
